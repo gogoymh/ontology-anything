@@ -2,7 +2,7 @@
 
 # Ontology Anything
 
-<img src="docs/assets/banner.gif" alt="8-bit animation: text, image, audio and video files stream into the engine and grow a knowledge graph" width="100%">
+<img src="docs/assets/banner.gif" alt="8-bit animation: under an aurora sky, text, image, audio and video files stream into the engine, which grows a knowledge graph in rainbow fireworks" width="100%">
 
 ### Any data in. Verified ontology out.
 
