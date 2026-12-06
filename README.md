@@ -364,17 +364,17 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 ### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` (69 self-authored test documents across text, long reports, CSV/JSON/Markdown tables, images, audio, and video; 14,147 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy.
+Measured on `datasets/gold` (76 self-authored test documents across text, long reports, CSV/JSON/Markdown tables, images, audio, and video; 16,413 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy.
 
 | Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Delta / Multiplier |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.0906% (205 / 9,806) | **0.0000%** (0 / 12,493) | **∞× lower** |
-| **Entity F1** | 0.715 | **0.960** | **+0.245** |
-| **Relation F1** | 0.641 | **0.903** | **+0.261** |
-| **AI Cost / Document** | $0.031534 | **$0.001195** | **26.4× cheaper** |
-| **Cold p50 Latency** | 33,591 ms | **7,349 ms** | **4.6× faster** |
+| **Unsupported Fact Rate (UFR)** | 1.9770% (205 / 10,369) | **0.0000%** (0 / 14,483) | **∞× lower** |
+| **Entity F1** | 0.691 | **0.962** | **+0.271** |
+| **Relation F1** | 0.607 | **0.903** | **+0.296** |
+| **AI Cost / Document** | $0.029428 | **$0.001352** | **21.8× cheaper** |
+| **Cold p50 Latency** | 34,558 ms | **8,855 ms** | **3.9× faster** |
 | **Peak Heap / Document** | 1.86 MiB | **0.82 MiB** | **2.3× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | **274.5** | **274.5×** |
+| **Efficiency Index (`E`)** | 1.0 | **193.4** | **193.4×** |
 
 ```bash
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --check

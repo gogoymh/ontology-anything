@@ -1,0 +1,13 @@
+{
+  "key": "dbfb4e13e3c7a99e3993f69d18f174cb8eb8325e9529f5e413788860fcf2c5b8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "bec33ba6c923bff6b467d4555620fc24375ff77e47b902f38e1f61aa44b2f03e",
+  "content": "{\n  \"entities\": [],\n  \"relations\": [\n    {\n      \"id\": \"rel_28\",\n      \"properties\": {},\n      \"source_id\": \"ent_22\",\n      \"target_id\": \"ent_23\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"rel_94\",\n      \"properties\": {},\n      \"source_id\": \"ent_21\",\n      \"target_id\": \"ent_96\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_99\",\n      \"properties\": {},\n      \"source_id\": \"ent_21\",\n      \"target_id\": \"ent_102\",\n      \"type\": \"PART_OF\"\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1015,
+  "cached_tokens": 0,
+  "completion_tokens": 167,
+  "latency_ms": 2852,
+  "reported_cost_usd": 0.00025245,
+  "recorded_at": "2026-12-06T13:27:02.149609+00:00"
+}

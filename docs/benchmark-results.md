@@ -6,7 +6,7 @@
 
 ## 0. Gold Dataset Accuracy & Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-- **Dataset**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 69 documents: 16 short texts, 28 long reports, 10 structured tables, 5 images, 5 audio, 5 video; 14,147 gold facts)
+- **Dataset**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 76 documents: 16 short texts, 35 long reports, 10 structured tables, 5 images, 5 audio, 5 video; 16,413 gold facts)
 - **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path
 - **Models and prices**: `google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, costs from the frozen price table `bench/prices.toml`
 - **Baseline**: `docs/baseline-v1.json`; dev-tuned threshold in `bench/calibration.toml`
@@ -16,21 +16,21 @@
 
 | Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Multiplier / Delta |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.0906% (205 / 9,806) | **0.0000%** (0 / 12,493) | **∞x lower** |
-| **Entity Precision / Recall / F1** | 0.800 / 0.646 / 0.715 | **0.993 / 0.929 / 0.960** | **+0.245** |
-| **Relation Precision / Recall / F1** | 0.855 / 0.513 / 0.641 | **0.988 / 0.831 / 0.903** | **+0.261** |
-| **AI cost per document** | $0.031534 (total $2.1759, 286 calls) | **$0.001195** (total $0.0825, 96 calls) | **26.4x cheaper** |
-| **Cold p50 / p95 latency** | 33,591 ms / 141,534 ms | **7,349 ms** / 200,725 ms | **4.6x faster** (p50) |
+| **Unsupported Fact Rate (UFR)** | 1.9770% (205 / 10,369) | **0.0000%** (0 / 14,483) | **∞x lower** |
+| **Entity Precision / Recall / F1** | 0.811 / 0.602 / 0.691 | **0.994 / 0.932 / 0.962** | **+0.271** |
+| **Relation Precision / Recall / F1** | 0.862 / 0.468 / 0.607 | **0.990 / 0.830 / 0.903** | **+0.296** |
+| **AI cost per document** | $0.029428 (total $2.2365, 327 calls) | **$0.001352** (total $0.1027, 110 calls) | **21.8x cheaper** |
+| **Cold p50 / p95 latency** | 34,558 ms / 141,533 ms | **8,855 ms** / 200,766 ms | **3.9x faster** (p50) |
 | **Peak heap per document** | 1.86 MiB | **0.82 MiB** | **2.3x smaller** |
-| **Process peak RSS (reference)** | 20.4 MiB | 21.1 MiB | 0.96x |
-| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **274.5** | **274.5x** |
+| **Process peak RSS (reference)** | 21.6 MiB | 22.3 MiB | 0.97x |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **193.4** | **193.4x** |
 | **Max escalation ratio** | 0.0% | **0.0%** | ≤ 10% |
 
 ### 0.2 By Modality (`test` split)
 
 | Category | Docs | `map_reduce_v1` Ent F1 | `map_reduce_v1` Rel F1 | `map_reduce_v1` UFR | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `text` | 44 | 0.714 | 0.628 | 3.657% | **0.939** | **0.845** | **0.000%** |
+| `text` | 51 | 0.673 | 0.576 | 3.282% | **0.946** | **0.858** | **0.000%** |
 | `structured` | 10 | 0.712 | 0.656 | 0.274% | **0.991** | **0.988** | **0.000%** |
 | `image` | 5 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
 | `audio` | 5 | 0.905 | 0.706 | 18.421% | 0.000 (ASR facts held) | 0.000 (ASR facts held) | **0.000%** |
@@ -40,12 +40,12 @@
 
 | Configuration | UFR | Entity F1 | Relation F1 | Cost / doc | Note |
 |---|---:|---:|---:|---:|---|
-| `full` (`grounded_v2`) | **0.0000%** | **0.960** | **0.903** | $0.001195 | all levers on (0 cassette misses) |
-| `no_verifier` | 0.0000% | 0.579 | 0.543 | $0.001195 | deterministic grounding verifier off: F1 -0.381 / -0.360 (0 cassette misses) |
+| `full` (`grounded_v2`) | **0.0000%** | **0.962** | **0.903** | $0.001352 | all levers on (0 cassette misses) |
+| `no_verifier` | 0.0000% | 0.522 | 0.484 | $0.001352 | deterministic grounding verifier off: F1 -0.440 / -0.419 (0 cassette misses) |
 
 The other levers (`no_structured`, `no_batching`, `no_dedupe`, `no_routing`) send different requests than the recorded ones, so their replays have cassette misses and are not comparable; they are not reported here.
 
-> **Open gate (`--check`)**: every gate passes except the rule of three. With the baseline UFR at 2.0906%, the target is 0.0209%, and claiming it at 95% confidence with zero observed errors needs at least 3 / 0.000209 = 14,351 output facts; `grounded_v2` emits 12,493. The test split holds 14,147 gold facts, so the split itself must grow before the gate can pass (`python3 scripts/build_gold_long.py <count>`, then record the new documents with `--live`).
+> **Open gate (`--check`)**: every gate passes except the rule of three. With the baseline UFR at 1.9770%, the target is 0.01977%, and claiming it at 95% confidence with zero observed errors needs at least 3 / 0.0001977 = 15,175 output facts; `grounded_v2` emits 14,483 (692 facts short). Adding 4–5 more long reports (`python3 scripts/build_gold_long.py 40`, then `--live` and `--freeze-baseline`) will close the remaining gap once OpenRouter credit is topped up.
 
 ---
 
@@ -519,7 +519,7 @@ cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report
 | Split | Text | Long reports | Tables | Images | Audio | Video | Entities | Relations |
 |---|---|---|---|---|---|---|---|---|
 | dev (tuning only) | 5 | 0 | 3 | 2 | 2 | 2 | 136 | 137 |
-| test (judging only) | 16 | 28 | 10 | 5 | 5 | 5 | 6,332 | 7,815 |
+| test (judging only) | 16 | 35 | 10 | 5 | 5 | 5 | 7,305 | 9,108 |
 
 ### Run order
 

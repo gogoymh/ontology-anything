@@ -1,0 +1,13 @@
+{
+  "key": "c44873cbc805e2b76b0aafeb7f0832edc92668eeb8b3aacc27f3f28cd44efa96",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "526c076e641bce7e75477d6c4df405b05641c2761861d11f65e8d83f9b83cb85",
+  "content": "E|e1|Organization|Kite Analytics|s1\nE|e2|Location|Rotterdam|s1\nE|e3|Product|CareSuite|s2\nE|e4|Person|Eli Bauer|s4\nE|e5|Person|Leo Lopez|s4\nE|e6|Person|Liam Bauer|s5\nE|e7|Project|Project Aurora|s6\nE|e8|Product|HarvestDesk|s7\nE|e9|Organization|Tundra Metals|s9\nE|e10|Location|Singapore|s9\nE|e11|Product|BeaconStudio|s10\nE|e12|Product|PulseFlow|s11\nE|e13|Person|Nia Adeyemi|s12\nE|e14|Person|Freya Varga|s13\nE|e15|Person|Kai Dubois|s13\nE|e16|Person|Iris Novak|s15\nE|e17|Project|Project Delta|s15\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|WORKS_FOR|e5|e1|s4\nR|WORKS_FOR|e6|e1|s5\nR|LEADS|e5|e7|s6\nR|PART_OF|e7|e1|s6\nR|USES|e7|e8|s7\nR|WORKS_FOR|e12|e9|s12\nR|WORKS_FOR|e14|e9|s13\nR|WORKS_FOR|e15|e9|s13\nR|WORKS_FOR|e16|e9|s15\nR|DEVELOPS|e9|e11|s10\nR|DEVELOPS|e9|e12|s11\nR|LOCATED_IN|e9|e10|s9\nR|LEADS|e15|e17|s15\nR|PART_OF|e17|e9|s15\nR|USES|e17|e8|s16",
+  "prompt_tokens": 719,
+  "cached_tokens": 0,
+  "completion_tokens": 526,
+  "latency_ms": 3102,
+  "reported_cost_usd": 0.0002823,
+  "recorded_at": "2026-12-06T13:39:58.755919+00:00"
+}

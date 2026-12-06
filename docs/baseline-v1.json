@@ -1,15 +1,15 @@
 {
-  "ufr": 0.020905568019579848,
-  "precision": 0.8261268611054456,
-  "recall": 0.572630239626776,
-  "f1_entities": 0.7147099930118798,
-  "f1_relations": 0.6413434626149541,
-  "cost_usd_per_doc": 0.0315344884057971,
-  "cold_p50_ms": 33591.159584,
-  "cold_p95_ms": 141533.661583,
-  "peak_rss_bytes": 21364736,
+  "ufr": 0.019770469669206286,
+  "precision": 0.8354711158260199,
+  "recall": 0.5278133187107781,
+  "f1_entities": 0.6910747957259585,
+  "f1_relations": 0.6069446420947773,
+  "cost_usd_per_doc": 0.02942796842105263,
+  "cold_p50_ms": 34557.781624999996,
+  "cold_p95_ms": 141532.537792,
+  "peak_rss_bytes": 22609920,
   "peak_heap_bytes": 1955252,
-  "fact_count": 9806,
+  "fact_count": 10369,
   "detail": {
     "by_category": {
       "audio": {
@@ -79,25 +79,25 @@
         "unsupported": 13
       },
       "text": {
-        "docs": 44,
+        "docs": 51,
         "entities": {
-          "f1": 0.7135365453949525,
-          "fn": 1465,
+          "f1": 0.6729883500406394,
+          "fn": 2131,
           "fp": 283,
-          "precision": 0.884959349593496,
-          "recall": 0.5977484898407468,
-          "tp": 2177
+          "precision": 0.8977231658836284,
+          "recall": 0.5382448537378115,
+          "tp": 2484
         },
-        "output_facts": 4922,
+        "output_facts": 5485,
         "relations": {
-          "f1": 0.628279480806407,
-          "fn": 2505,
-          "fp": 187,
-          "precision": 0.9240454914703493,
-          "recall": 0.47594142259414224,
-          "tp": 2275
+          "f1": 0.5755886702309181,
+          "fn": 3543,
+          "fp": 188,
+          "precision": 0.9308314937454011,
+          "recall": 0.41659805697348923,
+          "tp": 2530
         },
-        "ufr": 0.03657049979683056,
+        "ufr": 0.032816773017319965,
         "unsupported": 180
       },
       "video": {
@@ -124,14 +124,14 @@
       }
     },
     "dataset_version": "1.0.0",
-    "docs": 69,
+    "docs": 76,
     "entities": {
-      "f1": 0.7147099930118798,
-      "fn": 2241,
+      "f1": 0.6910747957259585,
+      "fn": 2907,
       "fp": 1025,
-      "precision": 0.7996481626270524,
-      "recall": 0.6460833859759949,
-      "tp": 4091
+      "precision": 0.8109902268117278,
+      "recall": 0.602053388090349,
+      "tp": 4398
     },
     "errors": [
       "table_05: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Project' is missing required property 'name'; [MISSING_REQUIRED_PROPERTY] e",
@@ -141,17 +141,21 @@
       "long_text_15: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Organization' is missing required property 'name'; [MISSING_REQUIRED_PROPER",
       "long_text_20: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Organization' is missing required property 'name'; [MISSING_REQUIRED_PROPER",
       "long_text_22: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Location' is missing required property 'name'; [MISSING_REQUIRED_PROPERTY] ",
-      "long_text_26: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_26' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_R"
+      "long_text_26: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_26' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_R",
+      "long_text_30: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_4' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_RE",
+      "long_text_32: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_3' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_RE",
+      "long_text_33: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_48' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_R",
+      "long_text_35: validation failed after retries: [INVALID_RELATION_TARGET] relation 'rel_88' of type 'LOCATED_IN' expects target type 'Location' but got 'Product'"
     ],
-    "frozen_at": "2026-12-06T12:50:31.393417+00:00",
+    "frozen_at": "2026-12-06T13:48:18.211635+00:00",
     "price_snapshot": "2026-12-06",
     "relations": {
-      "f1": 0.6413434626149541,
-      "fn": 3805,
-      "fp": 680,
-      "precision": 0.8550106609808102,
-      "recall": 0.5131158029430583,
-      "tp": 4010
+      "f1": 0.6069446420947773,
+      "fn": 4843,
+      "fp": 681,
+      "precision": 0.8623129801860089,
+      "recall": 0.46826965305226176,
+      "tp": 4265
     },
     "split": "test",
     "strategy": "map_reduce_v1",

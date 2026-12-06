@@ -1,0 +1,13 @@
+{
+  "key": "ca8f0bb10c866ad4fbef17b437a5bce7044184fb627854c8307d72525323081d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "d6acf99ccc1c456c1d67bce134e431ed3709b2bbc69ec873255e0a694fd3bf31",
+  "content": "{\n  \"entities\": [],\n  \"relations\": [\n    {\n      \"id\": \"rel_4\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_1\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_10\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_9\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_14\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_16\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_20\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_22\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_23\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_30\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"rel_88\",\n      \"source_id\": \"ent_98\",\n      \"target_id\": \"ent_23\",\n      \"type\": \"LOCATED_IN\"\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_7\",\n    \"rel_12\",\n    \"rel_17\",\n    \"rel_21\",\n    \"rel_25\",\n    \"rel_57\",\n    \"rel_64\",\n    \"rel_70\",\n    \"rel_75\",\n    \"rel_83\"\n  ]\n}",
+  "prompt_tokens": 2827,
+  "cached_tokens": 0,
+  "completion_tokens": 337,
+  "latency_ms": 4683,
+  "reported_cost_usd": 0.00062625,
+  "recorded_at": "2026-12-06T13:31:33.194010+00:00"
+}
