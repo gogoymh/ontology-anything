@@ -1,0 +1,269 @@
+use std::pin::Pin;
+use std::sync::Arc;
+use tokio::io::AsyncWriteExt;
+use tokio::sync::mpsc;
+use tokio_stream::wrappers::ReceiverStream;
+use tokio_stream::{Stream, StreamExt};
+use tonic::{Request, Response, Status, Streaming};
+use uuid::Uuid;
+
+use crate::api::OntologyEngine;
+use crate::error::EngineError;
+use crate::jobs::{remove_spool_file, JobStatus};
+use crate::schema::ExtractionOptions;
+
+pub mod pb {
+    tonic::include_proto!("ontology.v1");
+}
+
+use pb::ontology_service_server::{OntologyService, OntologyServiceServer};
+use pb::submit_job_chunk::Payload;
+use pb::{
+    ExtractOntologyRequest, ExtractOntologyResponse, JobIdRequest, JobStatusResponse,
+    SubmitJobChunk,
+};
+
+pub struct GrpcOntologyService {
+    engine: Arc<OntologyEngine>,
+}
+
+impl GrpcOntologyService {
+    pub fn new(engine: Arc<OntologyEngine>) -> Self {
+        Self { engine }
+    }
+
+    pub fn into_server(self) -> OntologyServiceServer<Self> {
+        OntologyServiceServer::new(self)
+    }
+}
+
+fn to_proto_status(s: &JobStatus) -> JobStatusResponse {
+    JobStatusResponse {
+        job_id: s.job_id.clone(),
+        status: s.status.as_str().to_string(),
+        progress: s.progress,
+        message: s.message.clone(),
+        error: s.error.clone().unwrap_or_default(),
+        created_at: s.created_at.to_rfc3339(),
+        updated_at: s.updated_at.to_rfc3339(),
+    }
+}
+
+fn parse_grpc_options(raw: &str) -> Result<ExtractionOptions, Status> {
+    if raw.trim().is_empty() {
+        return Ok(ExtractionOptions::default());
+    }
+    serde_json::from_str(raw)
+        .or_else(|_| serde_yaml::from_str(raw))
+        .map_err(|e| Status::invalid_argument(format!("invalid options JSON/YAML: {e}")))
+}
+
+fn value_to_extract_response(
+    val: &serde_json::Value,
+    output_format: &str,
+) -> Result<ExtractOntologyResponse, Status> {
+    let result_json = serde_json::to_string(val)
+        .map_err(|e| Status::internal(format!("failed serializing result: {e}")))?;
+    let meta = &val["meta"];
+    Ok(ExtractOntologyResponse {
+        result_json,
+        input_modality: meta["input_modality"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string(),
+        schema_mode: meta["schema_mode"].as_str().unwrap_or_default().to_string(),
+        output_format: output_format.to_string(),
+        cache_hit: meta["cache_hit"].as_bool().unwrap_or(false),
+        provider: meta["provider"].as_str().unwrap_or_default().to_string(),
+        model_used: meta["model_used"].as_str().unwrap_or_default().to_string(),
+        elapsed_ms: meta["elapsed_ms"].as_u64().unwrap_or(0),
+    })
+}
+
+#[tonic::async_trait]
+impl OntologyService for GrpcOntologyService {
+    async fn extract_ontology(
+        &self,
+        request: Request<ExtractOntologyRequest>,
+    ) -> Result<Response<ExtractOntologyResponse>, Status> {
+        let req = request.into_inner();
+        let options = parse_grpc_options(&req.options_json)?;
+        let out_fmt = options.output_format.as_str().to_string();
+        let filename = if req.filename.is_empty() {
+            "grpc_upload".to_string()
+        } else {
+            req.filename
+        };
+        let ct = if req.content_type.is_empty() {
+            None
+        } else {
+            Some(req.content_type)
+        };
+
+        let val = self
+            .engine
+            .extract_sync(&req.data, filename, ct, options)
+            .await
+            .map_err(Status::from)?;
+
+        let resp = value_to_extract_response(&val, &out_fmt)?;
+        Ok(Response::new(resp))
+    }
+
+    async fn submit_extraction_job(
+        &self,
+        request: Request<Streaming<SubmitJobChunk>>,
+    ) -> Result<Response<JobStatusResponse>, Status> {
+        let mut stream = request.into_inner();
+        let max_bytes = self.engine.config.limits.async_max_bytes;
+        let spool_id = Uuid::new_v4().to_string();
+        let spool_path = self.engine.jobs.allocate_spool_path(&spool_id);
+
+        let mut filename = "grpc_stream".to_string();
+        let mut content_type: Option<String> = None;
+        let mut options = ExtractionOptions::default();
+
+        let mut file = tokio::fs::File::create(&spool_path)
+            .await
+            .map_err(|e| Status::internal(format!("failed creating spool file: {e}")))?;
+        let mut written = 0usize;
+
+        while let Some(msg) = stream.next().await {
+            let chunk = match msg {
+                Ok(c) => c,
+                Err(e) => {
+                    drop(file);
+                    remove_spool_file(Some(spool_path));
+                    return Err(e);
+                }
+            };
+
+            match chunk.payload {
+                Some(Payload::Metadata(meta)) => {
+                    if !meta.filename.is_empty() {
+                        filename = meta.filename;
+                    }
+                    if !meta.content_type.is_empty() {
+                        content_type = Some(meta.content_type);
+                    }
+                    match parse_grpc_options(&meta.options_json) {
+                        Ok(o) => options = o,
+                        Err(e) => {
+                            drop(file);
+                            remove_spool_file(Some(spool_path));
+                            return Err(e);
+                        }
+                    }
+                }
+                Some(Payload::ChunkData(bytes)) => {
+                    written = written.saturating_add(bytes.len());
+                    if written > max_bytes {
+                        drop(file);
+                        remove_spool_file(Some(spool_path));
+                        return Err(Status::from(EngineError::PayloadTooLarge(format!(
+                            "streamed payload exceeds async limit of {} bytes",
+                            max_bytes
+                        ))));
+                    }
+                    if let Err(e) = file.write_all(&bytes).await {
+                        drop(file);
+                        remove_spool_file(Some(spool_path));
+                        return Err(Status::internal(format!("spool write failed: {e}")));
+                    }
+                }
+                None => {}
+            }
+        }
+
+        if let Err(e) = file.flush().await {
+            drop(file);
+            remove_spool_file(Some(spool_path));
+            return Err(Status::internal(format!("spool flush failed: {e}")));
+        }
+        drop(file);
+
+        if written == 0 {
+            remove_spool_file(Some(spool_path));
+            return Err(Status::invalid_argument("no chunk_data received"));
+        }
+
+        let status = self
+            .engine
+            .submit_spooled_job(spool_path, filename, content_type, options)
+            .await
+            .map_err(Status::from)?;
+
+        Ok(Response::new(to_proto_status(&status)))
+    }
+
+    async fn get_job_status(
+        &self,
+        request: Request<JobIdRequest>,
+    ) -> Result<Response<JobStatusResponse>, Status> {
+        let status = self
+            .engine
+            .jobs
+            .get_status(&request.into_inner().job_id)
+            .await
+            .map_err(Status::from)?;
+        Ok(Response::new(to_proto_status(&status)))
+    }
+
+    type WatchJobStream = Pin<Box<dyn Stream<Item = Result<JobStatusResponse, Status>> + Send>>;
+
+    async fn watch_job(
+        &self,
+        request: Request<JobIdRequest>,
+    ) -> Result<Response<Self::WatchJobStream>, Status> {
+        let job_id = request.into_inner().job_id;
+        let (initial, mut rx) = self
+            .engine
+            .jobs
+            .subscribe(&job_id)
+            .await
+            .map_err(Status::from)?;
+
+        let (tx, out_rx) = mpsc::channel(16);
+        tokio::spawn(async move {
+            let terminal = initial.status.is_terminal();
+            if tx.send(Ok(to_proto_status(&initial))).await.is_err() || terminal {
+                return;
+            }
+            while let Ok(update) = rx.recv().await {
+                let done = update.status.is_terminal();
+                if tx.send(Ok(to_proto_status(&update))).await.is_err() || done {
+                    break;
+                }
+            }
+        });
+
+        Ok(Response::new(Box::pin(ReceiverStream::new(out_rx))))
+    }
+
+    async fn get_job_result(
+        &self,
+        request: Request<JobIdRequest>,
+    ) -> Result<Response<ExtractOntologyResponse>, Status> {
+        let val = self
+            .engine
+            .jobs
+            .get_result(&request.into_inner().job_id)
+            .await
+            .map_err(Status::from)?;
+        let resp = value_to_extract_response(&val, "")?;
+        Ok(Response::new(resp))
+    }
+
+    async fn cancel_job(
+        &self,
+        request: Request<JobIdRequest>,
+    ) -> Result<Response<JobStatusResponse>, Status> {
+        let status = self
+            .engine
+            .jobs
+            .cancel_job(&request.into_inner().job_id)
+            .await
+            .map_err(Status::from)?;
+        Ok(Response::new(to_proto_status(&status)))
+    }
+}

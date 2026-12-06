@@ -1,0 +1,37 @@
+[server]
+http_addr = "0.0.0.0:8080"
+grpc_addr = "0.0.0.0:50051"
+
+[limits]
+sync_max_bytes = 20971520       # 20 MB
+async_max_bytes = 536870912     # 512 MB
+sync_max_media_secs = 60
+max_concurrent_requests = 16
+max_concurrent_ai_calls = 8
+max_concurrent_jobs = 8
+job_ttl_secs = 3600
+
+[cache]
+max_entries = 1024
+
+[preprocessing]
+text_chunk_chars = 3000
+text_overlap_ratio = 0.12
+image_max_dimension = 1280
+audio_window_secs = 30
+audio_overlap_secs = 3
+video_keyframe_interval_secs = 5
+
+[provider]
+default_provider = "openrouter"
+
+[provider.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+text_model = "google/gemini-2.5-flash"
+vision_model = "google/gemini-2.5-flash"
+audio_model = "google/gemini-2.5-flash"
+fallback_models = ["openai/gpt-4o-mini", "anthropic/claude-3.5-haiku"]
+timeout_secs = 60
+max_retries = 3
+base_backoff_ms = 200

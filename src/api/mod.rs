@@ -1,0 +1,306 @@
+pub mod grpc;
+pub mod http;
+
+use serde_json::Value;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::Instant;
+use tokio::sync::Semaphore;
+use uuid::Uuid;
+
+use crate::cache::ContentCache;
+use crate::config::EngineConfig;
+use crate::error::{EngineError, Result};
+use crate::jobs::{JobManager, JobState, JobStatus};
+use crate::metrics::EngineMetrics;
+use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyRegistry};
+use crate::preprocess::preprocess_input;
+use crate::provider::openrouter::OpenRouterProvider;
+use crate::provider::{ModelProvider, ProviderRegistry};
+use crate::schema::ExtractionOptions;
+use crate::serializer::serialize_ir;
+
+pub struct OntologyEngine {
+    pub config: EngineConfig,
+    pub providers: std::sync::RwLock<ProviderRegistry>,
+    pub strategies: std::sync::RwLock<StrategyRegistry>,
+    pub cache: Arc<ContentCache>,
+    pub request_semaphore: Arc<Semaphore>,
+    pub ai_semaphore: Arc<Semaphore>,
+    pub metrics: Arc<EngineMetrics>,
+    pub jobs: Arc<JobManager>,
+}
+
+impl OntologyEngine {
+    pub fn new(config: EngineConfig) -> Result<Self> {
+        let mut providers = ProviderRegistry::new(config.provider.default_provider.clone());
+        let openrouter = OpenRouterProvider::new(config.provider.openrouter.clone())?;
+        providers.register(Arc::new(openrouter));
+
+        let cache = Arc::new(ContentCache::new(config.cache.max_entries));
+        let request_semaphore = Arc::new(Semaphore::new(config.limits.max_concurrent_requests.max(1)));
+        let ai_semaphore = Arc::new(Semaphore::new(config.limits.max_concurrent_ai_calls.max(1)));
+        let metrics = Arc::new(EngineMetrics::default());
+        let jobs = Arc::new(JobManager::new(
+            config.limits.max_concurrent_jobs,
+            config.limits.job_ttl_secs,
+            None,
+        )?);
+
+        Ok(Self {
+            config,
+            providers: std::sync::RwLock::new(providers),
+            strategies: std::sync::RwLock::new(StrategyRegistry::default()),
+            cache,
+            request_semaphore,
+            ai_semaphore,
+            metrics,
+            jobs,
+        })
+    }
+
+    pub fn register_provider(&self, provider: Arc<dyn ModelProvider>, make_default: bool) {
+        let mut reg = self.providers.write().unwrap();
+        let name = provider.name().to_string();
+        reg.register(provider);
+        if make_default {
+            reg.set_default(name);
+        }
+    }
+
+    pub fn register_strategy(&self, strategy: Arc<dyn ExtractionStrategy>) {
+        let mut reg = self.strategies.write().unwrap();
+        reg.register(strategy);
+    }
+
+    /// Synchronous extraction with concurrency backpressure, size/duration limits,
+    /// BLAKE3 caching, preprocessing, strategy execution, and format serialization.
+    pub async fn extract_sync(
+        self: &Arc<Self>,
+        data: &[u8],
+        filename: String,
+        content_type: Option<String>,
+        options: ExtractionOptions,
+    ) -> Result<Value> {
+        let started = Instant::now();
+
+        // Concurrency backpressure (fail fast with 429 when saturated)
+        let _req_permit = self.request_semaphore.try_acquire().map_err(|_| {
+            self.metrics.record_request(0, false);
+            EngineError::TooManyRequests(
+                "concurrent extraction capacity exceeded; retry later".to_string(),
+            )
+        })?;
+
+        if data.len() > self.config.limits.sync_max_bytes {
+            self.metrics.record_request(0, false);
+            return Err(EngineError::PayloadTooLarge(format!(
+                "payload {} bytes exceeds sync limit of {} bytes; use async /v1/ontology/jobs",
+                data.len(),
+                self.config.limits.sync_max_bytes
+            )));
+        }
+
+        let res = self
+            .extract_internal(data, filename, content_type, options, true)
+            .await;
+
+        let elapsed = started.elapsed().as_millis() as u64;
+        self.metrics.record_request(elapsed, res.is_ok());
+        res
+    }
+
+    async fn extract_internal(
+        self: &Arc<Self>,
+        data: &[u8],
+        filename: String,
+        content_type: Option<String>,
+        options: ExtractionOptions,
+        enforce_sync_duration: bool,
+    ) -> Result<Value> {
+        options.validate()?;
+
+        // Resolve provider & strategy
+        let provider_name = options.provider.as_ref().and_then(|p| p.name.as_deref());
+        let provider = self.providers.read().unwrap().get(provider_name)?;
+        let strategy = self
+            .strategies
+            .read()
+            .unwrap()
+            .get(&options.extraction_strategy)?;
+
+        // Preprocess on blocking pool (CPU bound: image resize, ffmpeg, WAV split, UTF-8 check)
+        let cfg_pre = self.config.preprocessing.clone();
+        let data_owned = data.to_vec();
+        let ct_owned = content_type.clone();
+        let preprocessed = tokio::task::spawn_blocking(move || {
+            preprocess_input(&data_owned, ct_owned.as_deref(), &cfg_pre)
+        })
+        .await
+        .map_err(|e| EngineError::Internal(format!("preprocess task panicked: {e}")))??;
+
+        if enforce_sync_duration {
+            if let Some(dur_ms) = preprocessed.duration_ms {
+                let max_ms = self.config.limits.sync_max_media_secs * 1000;
+                if dur_ms > max_ms {
+                    return Err(EngineError::PayloadTooLarge(format!(
+                        "media duration {}ms exceeds sync limit {}ms; use async /v1/ontology/jobs",
+                        dur_ms, max_ms
+                    )));
+                }
+            }
+        }
+
+        // Compute BLAKE3 cache key
+        let content_hash = ContentCache::hash_bytes(data);
+        let schema_hash = options
+            .ontology_schema
+            .as_ref()
+            .map(|s| s.canonical_hash())
+            .unwrap_or_else(|| "auto".to_string());
+        let model_key = options
+            .provider
+            .as_ref()
+            .and_then(|p| p.model.clone())
+            .unwrap_or_else(|| provider.default_model_for(preprocessed.modality));
+
+        let cache_key = ContentCache::compute_key(
+            &content_hash,
+            &schema_hash,
+            options.schema_mode,
+            strategy.name(),
+            provider.name(),
+            &model_key,
+            options.output_format,
+        );
+
+        if let Some(mut cached) = self.cache.get(&cache_key) {
+            self.metrics.record_cache_hit();
+            if let Some(meta) = cached.get_mut("meta").and_then(|m| m.as_object_mut()) {
+                meta.insert("cache_hit".to_string(), Value::Bool(true));
+                meta.insert("elapsed_ms".to_string(), Value::from(0u64));
+            }
+            return Ok(cached);
+        }
+        self.metrics.record_cache_miss();
+
+        let ctx = PipelineContext {
+            provider,
+            ai_semaphore: self.ai_semaphore.clone(),
+            metrics: self.metrics.clone(),
+            filename,
+        };
+
+        let ir = strategy.extract(&preprocessed, &options, &ctx).await?;
+        let serialized = serialize_ir(&ir, options.output_format);
+        self.cache.insert(cache_key, serialized.clone());
+        Ok(serialized)
+    }
+
+    /// Submits an async job backed by a spooled file on disk.
+    pub async fn submit_spooled_job(
+        self: &Arc<Self>,
+        spool_path: PathBuf,
+        filename: String,
+        content_type: Option<String>,
+        options: ExtractionOptions,
+    ) -> Result<JobStatus> {
+        if let Err(e) = options.validate() {
+            crate::jobs::remove_spool_file(Some(spool_path));
+            return Err(e);
+        }
+
+        let job_id = Uuid::new_v4().to_string();
+        let (status, mut cancel_rx) = self.jobs.create_job(job_id.clone(), spool_path.clone()).await;
+        self.metrics
+            .jobs_submitted
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+
+        let engine = Arc::clone(self);
+        let jid = job_id.clone();
+
+        tokio::spawn(async move {
+            let sem = engine.jobs.worker_semaphore();
+            let _permit = tokio::select! {
+                _ = &mut cancel_rx => {
+                    engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    crate::jobs::remove_spool_file(Some(spool_path));
+                    return;
+                }
+                p = sem.acquire_owned() => match p {
+                    Ok(permit) => permit,
+                    Err(_) => {
+                        engine.jobs.fail_job(&jid, "worker pool closed".to_string()).await;
+                        return;
+                    }
+                }
+            };
+
+            engine
+                .jobs
+                .update_progress(&jid, JobState::Preprocessing, 0.2, "reading spooled media and preprocessing")
+                .await;
+
+            let data = match tokio::fs::read(&spool_path).await {
+                Ok(b) => b,
+                Err(e) => {
+                    engine.metrics.jobs_failed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine
+                        .jobs
+                        .fail_job(&jid, format!("failed to read spool file: {e}"))
+                        .await;
+                    return;
+                }
+            };
+
+            if cancel_rx.try_recv().is_ok() {
+                engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                crate::jobs::remove_spool_file(Some(spool_path));
+                return;
+            }
+
+            engine
+                .jobs
+                .update_progress(&jid, JobState::Extracting, 0.55, "running ontology extraction pipeline")
+                .await;
+
+            let work = engine.extract_internal(&data, filename, content_type, options, false);
+            let outcome = tokio::select! {
+                _ = &mut cancel_rx => {
+                    engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    crate::jobs::remove_spool_file(Some(spool_path));
+                    return;
+                }
+                res = work => res,
+            };
+
+            match outcome {
+                Ok(val) => {
+                    engine
+                        .jobs
+                        .update_progress(&jid, JobState::Merging, 0.9, "finalizing and serializing ontology")
+                        .await;
+                    engine.metrics.jobs_completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine.jobs.complete_job(&jid, val).await;
+                }
+                Err(e) => {
+                    engine.metrics.jobs_failed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine.jobs.fail_job(&jid, e.to_string()).await;
+                }
+            }
+        });
+
+        Ok(status)
+    }
+
+    pub fn spawn_ttl_reaper(self: &Arc<Self>, interval_secs: u64) -> tokio::task::JoinHandle<()> {
+        let jobs = self.jobs.clone();
+        tokio::spawn(async move {
+            let mut ticker = tokio::time::interval(std::time::Duration::from_secs(interval_secs.max(1)));
+            loop {
+                ticker.tick().await;
+                jobs.cleanup_expired().await;
+            }
+        })
+    }
+}
