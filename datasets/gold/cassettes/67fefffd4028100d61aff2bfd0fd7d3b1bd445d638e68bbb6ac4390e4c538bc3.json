@@ -1,0 +1,13 @@
+{
+  "key": "67fefffd4028100d61aff2bfd0fd7d3b1bd445d638e68bbb6ac4390e4c538bc3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "acf048585331ff79d6d9ef363f0312db1d19dd16cf766ae9df28ba57fc67f9df",
+  "content": "E|e1|Organization|Fjord Dynamics|s2,s3,s5\nE|e2|Product|TideSense|s2\nE|e3|Person|Ingrid Holm|s3\nE|e4|Project|Project Harbor|s3\nE|e5|Location|Oslo|s1,s5\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e3|e1|s3\nR|LEADS|e3|e4|s3\nR|PART_OF|e4|e1|s3\nR|LOCATED_IN|e1|e5|s5",
+  "prompt_tokens": 524,
+  "cached_tokens": 0,
+  "completion_tokens": 150,
+  "latency_ms": 1355,
+  "reported_cost_usd": 0.0001124,
+  "recorded_at": "2026-12-06T10:16:06.410836+00:00"
+}

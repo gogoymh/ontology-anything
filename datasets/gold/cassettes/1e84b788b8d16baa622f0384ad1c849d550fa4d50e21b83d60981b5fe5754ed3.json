@@ -1,0 +1,13 @@
+{
+  "key": "1e84b788b8d16baa622f0384ad1c849d550fa4d50e21b83d60981b5fe5754ed3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"green-leaf-foods\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Green Leaf Foods\"],\"evidence\":\"Green Leaf Foods is based in Portland.\"},{\"id\":\"portland\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Portland\"],\"evidence\":\"Green Leaf Foods is based in Portland.\"},{\"id\":\"blue-rock-mining\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Blue Rock Mining\"],\"evidence\":\"Blue Rock Mining is based in Denver.\"},{\"id\":\"denver\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Denver\"],\"evidence\":\"Blue Rock Mining is based in Denver.\"},{\"id\":\"laura-king\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Laura King\"],\"evidence\":\"Laura King works for Green Leaf Foods.\"},{\"id\":\"steve-cole\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Steve Cole\"],\"evidence\":\"Steve Cole works for Blue Rock Mining.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"green-leaf-foods\",\"target_id\":\"portland\",\"evidence\":\"Green Leaf Foods is based in Portland.\",\"id\":\"rel-1\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"blue-rock-mining\",\"target_id\":\"denver\",\"evidence\":\"Blue Rock Mining is based in Denver.\",\"id\":\"rel-2\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"laura-king\",\"target_id\":\"green-leaf-foods\",\"evidence\":\"Laura King works for Green Leaf Foods.\",\"id\":\"rel-3\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"steve-cole\",\"target_id\":\"blue-rock-mining\",\"evidence\":\"Steve Cole works for Blue Rock Mining.\",\"id\":\"rel-4\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 2917,
+  "reported_cost_usd": 0.0023015,
+  "recorded_at": "2026-12-06T10:38:16.107812+00:00"
+}

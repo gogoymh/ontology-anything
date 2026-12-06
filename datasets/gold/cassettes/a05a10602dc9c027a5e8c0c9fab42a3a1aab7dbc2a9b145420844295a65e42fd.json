@@ -1,0 +1,13 @@
+{
+  "key": "a05a10602dc9c027a5e8c0c9fab42a3a1aab7dbc2a9b145420844295a65e42fd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1379b4cd0e90b4f4568a2742c0c7f31054b2e1b8a19314c72259c6895f1a96e0",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Blue Sky Travel\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Blue Sky Travel\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        },\n        {\n          \"chunk_id\": 2,\n          \"end_ms\": 15000,\n          \"evidence\": \"Blue Sky Travel\",\n          \"frame_index\": 2,\n          \"modality\": \"video\",\n          \"start_ms\": 10000\n        },\n        {\n          \"chunk_id\": 3,\n          \"end_ms\": 20000,\n          \"evidence\": \"Blue Sky Travel\",\n          \"frame_index\": 3,\n          \"modality\": \"video\",\n          \"start_ms\": 15000\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"TripDesk\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Product: TripDesk\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Seattle\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 2,\n          \"end_ms\": 15000,\n          \"evidence\": \"Office: Seattle\",\n          \"frame_index\": 2,\n          \"modality\": \"video\",\n          \"start_ms\": 10000\n        },\n        {\n          \"chunk_id\": 3,\n          \"end_ms\": 20000,\n          \"evidence\": \"Office: Seattle\",\n          \"frame_index\": 3,\n          \"modality\": \"video\",\n          \"start_ms\": 15000\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [\n    \"ent_1\",\n    \"ent_2\"\n  ],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1201,
+  "cached_tokens": 0,
+  "completion_tokens": 642,
+  "latency_ms": 4208,
+  "reported_cost_usd": 0.0025265,
+  "recorded_at": "2026-12-06T10:40:18.914402+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "ce408bfd1e6f89b2f8b0bec1912e9145ae048bd4451042f6cb8df1d74326830d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3745d383601cfe5dc550f023d036f88068e49cdf2b3cf2108532bc13e7487535",
+  "content": "{\"entities\":[{\"id\":\"Priya Raman\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Priya Raman (Cobalt Works)\"},{\"id\":\"Tom Becker\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Tom Becker (Cobalt Works)\"},{\"id\":\"Cobalt Works\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Cobalt Works\"},{\"id\":\"Project Falcon\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Project Falcon\"},{\"id\":\"LedgerOne\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"LedgerOne\"},{\"id\":\"Lisbon\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Lisbon\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Priya Raman\",\"target_id\":\"Cobalt Works\",\"evidence\":\"Priya Raman (Cobalt Works)\",\"id\":\"rel_1\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"Tom Becker\",\"target_id\":\"Cobalt Works\",\"evidence\":\"Tom Becker (Cobalt Works)\",\"id\":\"rel_2\",\"properties\":{\n  }\n},{\"type\":\"LEADS\",\"source_id\":\"Priya Raman\",\"target_id\":\"Project Falcon\",\"evidence\":\"Priya Raman leads Project Falcon\",\"id\":\"rel_3\",\"properties\":{\n  }\n},{\"type\":\"PART_OF\",\"source_id\":\"Project Falcon\",\"target_id\":\"Cobalt Works\",\"evidence\":\"Project Falcon, a Cobalt Works program\",\"id\":\"rel_4\",\"properties\":{\n  }\n},{\"type\":\"USES\",\"source_id\":\"Project Falcon\",\"target_id\":\"LedgerOne\",\"evidence\":\"Project Falcon... to move billing onto LedgerOne\",\"id\":\"rel_5\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"Cobalt Works\",\"target_id\":\"Lisbon\",\"evidence\":\"Cobalt Works is headquartered in Lisbon\",\"id\":\"rel_6\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1124,
+  "cached_tokens": 0,
+  "completion_tokens": 443,
+  "latency_ms": 3232,
+  "reported_cost_usd": 0.001891,
+  "recorded_at": "2026-12-06T10:11:03.619817+00:00"
+}

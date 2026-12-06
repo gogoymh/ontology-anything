@@ -6,6 +6,11 @@
 snapshot = "2026-12-06"
 source = "openrouter.ai model pages (list prices, no discounts)"
 
+[models."google/gemini-3-flash-preview"]
+input = 0.50
+cached_input = 0.05
+output = 3.00
+
 [models."google/gemini-2.5-flash"]
 input = 0.30
 cached_input = 0.03

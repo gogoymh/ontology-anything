@@ -1,0 +1,13 @@
+{
+  "key": "c803fe06b2fad94d5d1b9052568a4682b21a86e2a13a0ce3d29fa1f82e09bec3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9c9b5de816d5b38582106d2ebe1717dfab3c2866edc8d82020feaaad324a3138",
+  "content": "E|e1|Person|Priya Raman|s2,s3\nE|e2|Organization|Cobalt Works|s2,s3,s4\nE|e3|Person|Tom Becker|s2,s5\nE|e4|Project|Project Falcon|s3\nE|e5|Product|LedgerOne|s3\nE|e6|Location|Lisbon|s4\nR|WORKS_FOR|e1|e2|s2\nR|WORKS_FOR|e3|e2|s2\nR|LEADS|e1|e4|s3\nR|PART_OF|e4|e2|s3\nR|USES|e4|e5|s3\nR|LOCATED_IN|e2|e6|s4",
+  "prompt_tokens": 522,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 1551,
+  "reported_cost_usd": 0.0001238,
+  "recorded_at": "2026-12-06T10:16:05.052901+00:00"
+}

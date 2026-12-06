@@ -1,0 +1,13 @@
+{
+  "key": "0c2ac1b8f8d8139e79107ee0d7454b253b8038e4eab9c8833af3147a988884b8",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "34c59e7dfd4305674e98971c3b7ebbfdb9ad63b4ba9ff459801c1cea790dbbe8",
+  "content": "E|e1|Organization|Lumen Labs|s1,s2,s3,s4\nE|e2|Location|Busan|s1\nE|e3|Person|Mina Park|s1,s2\nE|e4|Project|Project Aurora|s1\nE|e5|Product|Helix Vision|s2,s3\nE|e6|Person|Daniel Ortiz|s4\nR|LOCATED_IN|e1|e2|s1\nR|LEADS|e3|e4|s1\nR|USES|e4|e5|s2\nR|DEVELOPS|e1|e5|s3\nR|WORKS_FOR|e3|e1|s2\nR|WORKS_FOR|e6|e1|s4",
+  "prompt_tokens": 536,
+  "cached_tokens": 0,
+  "completion_tokens": 181,
+  "latency_ms": 1666,
+  "reported_cost_usd": 0.000126,
+  "recorded_at": "2026-12-06T10:16:01.654935+00:00"
+}

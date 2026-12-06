@@ -1,0 +1,13 @@
+{
+  "key": "4e2e6789603c6d594326351b116a943e49b5afa1beb2607d0aaad2e66df49574",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Coral Systems\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Coral Systems\"},{\"id\":\"ReefOS\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"ReefOS\"},{\"id\":\"Lisbon\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lisbon\"},{\"id\":\"Marta Silva\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Marta Silva\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Coral Systems\",\"target_id\":\"ReefOS\",\"evidence\":\"Coral Systems develops ReefOS.\",\"id\":\"Coral Systems-DEVELOPS-ReefOS\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Coral Systems\",\"target_id\":\"Lisbon\",\"evidence\":\"Coral Systems is located in Lisbon.\",\"id\":\"Coral Systems-LOCATED_IN-Lisbon\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Marta Silva\",\"target_id\":\"Coral Systems\",\"evidence\":\"Marta Silva works for Coral Systems.\",\"id\":\"Marta Silva-WORKS_FOR-Coral Systems\",\"properties\":{}}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 2913,
+  "reported_cost_usd": 0.0017885,
+  "recorded_at": "2026-12-06T10:12:23.932020+00:00"
+}

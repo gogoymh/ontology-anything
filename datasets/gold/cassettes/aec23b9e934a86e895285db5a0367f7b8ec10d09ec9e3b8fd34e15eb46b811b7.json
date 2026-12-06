@@ -1,0 +1,13 @@
+{
+  "key": "aec23b9e934a86e895285db5a0367f7b8ec10d09ec9e3b8fd34e15eb46b811b7",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|49,49,160,34|Org Chart\nO|o2|49,254,778,30|Delta Motors develops RoadMind.\nO|o3|49,330,500,30|Delta Motors is based in Detroit.\nO|o4|49,406,450,30|Susan Ward works for Delta Motors.\nO|o5|49,482,450,30|Mark Bell works for Delta Motors.\nE|e1|Organization|Delta Motors|o2,o3,o4,o5\nE|e2|Product|RoadMind|o2\nR|DEVELOPS|e1|e2|o2\nE|e3|Location|Detroit|o3\nR|LOCATED_IN|e1|e3|o3\nE|e4|Person|Susan Ward|o4\nR|WORKS_FOR|e4|e1|o4\nE|e5|Person|Mark Bell|o5\nR|WORKS_FOR|e5|e1|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 260,
+  "latency_ms": 7316,
+  "reported_cost_usd": 0.0001886,
+  "recorded_at": "2026-12-06T10:41:33.805413+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7a456ab7220b12c7e328b007fb487b959c5c7f1f31babdf5fe025cf8ab0f2ba6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d411c00ad36575daa6e91d731ef7477dad375e42d933667669b357529af614df",
+  "content": "{\"entities\":[{\"id\":\"Lumen Labs\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lumen Labs, a robotics startup\"},{\"id\":\"Busan\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"based in Busan\"},{\"id\":\"Mina Park\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Park\"],\"evidence\":\"Mina Park will lead its new initiative\"},{\"id\":\"Project Aurora\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Aurora\"},{\"id\":\"Helix Vision\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lumen Labs develops Helix Vision in-house\"},{\"id\":\"Daniel Ortiz\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"hired Daniel Ortiz as head of operations\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Lumen Labs\",\"target_id\":\"Busan\",\"evidence\":\"Lumen Labs, a robotics startup based in Busan\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Mina Park\",\"target_id\":\"Project Aurora\",\"evidence\":\"Mina Park will lead its new initiative, Project Aurora\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Mina Park\",\"target_id\":\"Lumen Labs\",\"evidence\":\"Park, who joined Lumen Labs as chief technology officer\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Aurora\",\"target_id\":\"Lumen Labs\",\"evidence\":\"Lumen Labs... announced... its new initiative, Project Aurora\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Aurora\",\"target_id\":\"Helix Vision\",\"evidence\":\"the project will use Helix Vision\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Lumen Labs\",\"target_id\":\"Helix Vision\",\"evidence\":\"Lumen Labs develops Helix Vision in-house\",\"id\":\"rel_6\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Daniel Ortiz\",\"target_id\":\"Lumen Labs\",\"evidence\":\"The company also hired Daniel Ortiz\",\"id\":\"rel_7\",\"properties\":{}}]}",
+  "prompt_tokens": 1129,
+  "cached_tokens": 0,
+  "completion_tokens": 467,
+  "latency_ms": 4020,
+  "reported_cost_usd": 0.0019655,
+  "recorded_at": "2026-12-06T10:10:48.954778+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3d528637b4841b3276cae8c2e53db6f8f3e0885b73a03ab0e9f2ee0a9cc218a3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f7a51297a046bde97e18270704b592c2512bade9281e44e0caf10fe24f103cc",
+  "content": "{\"entities\":[{\"id\":\"강하늘\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"강하늘 셰프\"],\"evidence\":\"강하늘 셰프는 제주에 본점을 둔 바다식탁에서 일한다.\"},{\"id\":\"제주\",\"type\":\"Location\",\"properties\":{  \n  }, \"evidence\":\"제주에 본점을 둔\"},{\"id\":\"바다식탁\",\"type\":\"Organization\",\"properties\":{  \n  }, \"evidence\":\"바다식탁에서 일한다.\"},{\"id\":\"한입오더\",\"type\":\"Product\",\"properties\":{  \n  }, \"evidence\":\"주문 앱 한입오더를 직접 개발했다.\"},{\"id\":\"해녀밥상\",\"type\":\"Project\",\"properties\":{  \n  }, \"evidence\":\"프로젝트 해녀밥상은\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"강하늘\",\"target_id\":\"바다식탁\",\"evidence\":\"강하늘 셰프는 제주에 본점을 둔 바다식탁에서 일한다.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"바다식탁\",\"target_id\":\"제주\",\"evidence\":\"제주에 본점을 둔 바다식탁\"},{\"type\":\"DEVELOPS\",\"source_id\":\"바다식탁\",\"target_id\":\"한입오더\",\"evidence\":\"바다식탁는 주문 앱 한입오더를 직접 개발했다.\"},{\"type\":\"LEADS\",\"source_id\":\"강하늘\",\"target_id\":\"해녀밥상\",\"evidence\":\"강하늘이 이끄는 프로젝트 해녀밥상\"},{\"type\":\"USES\",\"source_id\":\"해녀밥상\",\"target_id\":\"한입오더\",\"evidence\":\"해녀밥상은 한입오더로 예약을 받는다.\"}]}",
+  "prompt_tokens": 1136,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 3114,
+  "reported_cost_usd": 0.001705,
+  "recorded_at": "2026-12-06T10:18:04.381961+00:00"
+}

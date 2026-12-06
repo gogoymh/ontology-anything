@@ -1,0 +1,13 @@
+{
+  "key": "b2886ce1cde55d4f9a00ad2344cdd05813ca4fc9dfcf731db0aa01c19106be73",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d3f7d90c335f76cf6714e92fa1581ae4a49ebc71005d65cbb752d0a0ea369020",
+  "content": "{\"entities\":[{\"id\":\"Redwood Robotics\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Redwood Robotics\"},{\"id\":\"Sprout Arm\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sprout Arm\"},{\"id\":\"Austin\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Austin\"},{\"id\":\"Clayton Metals\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Clayton Metals\"},{\"id\":\"Maya Singh\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maya Singh\"},{\"id\":\"Project Orchard\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Orchard\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Redwood Robotics\",\"target_id\":\"Sprout Arm\",\"evidence\":\"Redwood Robotics develops Sprout Arm\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Redwood Robotics\",\"target_id\":\"Austin\",\"evidence\":\"Redwood Robotics is headquartered. ... in Austin\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Maya Singh\",\"target_id\":\"Redwood Robotics\",\"evidence\":\"Maya Singh works for Redwood Robotics\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Maya Singh\",\"target_id\":\"Project Orchard\",\"evidence\":\"Maya Singh ... leads Project Orchard\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Orchard\",\"target_id\":\"Sprout Arm\",\"evidence\":\"Project Orchard, which uses Sprout Arm\",\"id\":\"rel_5\",\"properties\":{}}]}",
+  "prompt_tokens": 1117,
+  "cached_tokens": 0,
+  "completion_tokens": 344,
+  "latency_ms": 2997,
+  "reported_cost_usd": 0.0015905,
+  "recorded_at": "2026-12-06T10:18:29.521126+00:00"
+}

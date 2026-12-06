@@ -1,0 +1,13 @@
+{
+  "key": "4a3894a17f72dc655405786a21b84111249235e7b1b16c0bf1f71cbcd6209f97",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cbb335667b3c308af87562cbd9d73d048e2fef4e281da552069b25fc7a70b870",
+  "content": "{\"entities\":[{\"id\":\"Kite Payments\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Kite Payments\" ] , \"evidence\" : \"Kite Payments is a fintech company\" } , { \"id\" : \"Nairobi\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Nairobi\" ] , \"evidence\" : \"based in Nairobi\" } , { \"id\" : \"KiteWallet\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"aliases\" : [ \"KiteWallet\" ] , \"evidence\" : \"Kite Payments develops KiteWallet\" } , { \"id\" : \"Wanjiru Mwangi\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Wanjiru Mwangi\" ] , \"evidence\" : \"Head of engineering Wanjiru Mwangi\" } , { \"id\" : \"Project Savanna\" , \"type\" : \"Project\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Project Savanna\" ] , \"evidence\" : \"Wanjiru Mwangi leads Project Savanna\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Kite Payments\" , \"target_id\" : \"Nairobi\" , \"evidence\" : \"Kite Payments is a fintech company based in Nairobi\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Kite Payments\" , \"target_id\" : \"KiteWallet\" , \"evidence\" : \"Kite Payments develops KiteWallet\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Wanjiru Mwangi\" , \"target_id\" : \"Kite Payments\" , \"evidence\" : \"Wanjiru Mwangi works for Kite Payments\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Wanjiru Mwangi\" , \"target_id\" : \"Project Savanna\" , \"evidence\" : \"Wanjiru Mwangi leads Project Savanna\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"Project Savanna\" , \"target_id\" : \"Kite Payments\" , \"evidence\" : \"Project Savanna, a Kite Payments project\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Savanna\" , \"target_id\" : \"KiteWallet\" , \"evidence\" : \"Project Savanna... uses KiteWallet\" } ] }",
+  "prompt_tokens": 1121,
+  "cached_tokens": 0,
+  "completion_tokens": 588,
+  "latency_ms": 3756,
+  "reported_cost_usd": 0.0023245,
+  "recorded_at": "2026-12-06T10:18:43.897283+00:00"
+}

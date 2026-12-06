@@ -1,0 +1,13 @@
+{
+  "key": "20e1e07268ee0f3d40652b118ebef8e6492e68d5155022f91fb2f4ee3f6a04bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddf65222f02798512341f20e909c04584d6f211fd1a9c74674ca3ddfd7245ad7",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Unknown Location\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Unknown Product\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Unknown Project\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 270,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1077,
+  "cached_tokens": 0,
+  "completion_tokens": 632,
+  "latency_ms": 2923,
+  "reported_cost_usd": 0.0024345,
+  "recorded_at": "2026-12-06T10:17:02.889422+00:00"
+}

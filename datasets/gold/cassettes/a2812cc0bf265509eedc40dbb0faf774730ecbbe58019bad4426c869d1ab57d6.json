@@ -1,0 +1,13 @@
+{
+  "key": "a2812cc0bf265509eedc40dbb0faf774730ecbbe58019bad4426c869d1ab57d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "456a7bd4ff500b552972cbf23ee1f2e9b7ae708a2a768a775a08a96fe0c59372",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Vanta Labs\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Seoul\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Grace Hall\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Comet\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"StarDB\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1026,
+  "cached_tokens": 0,
+  "completion_tokens": 248,
+  "latency_ms": 2317,
+  "reported_cost_usd": 0.001257,
+  "recorded_at": "2026-12-06T10:12:21.014214+00:00"
+}

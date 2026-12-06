@@ -1,0 +1,13 @@
+{
+  "key": "da02e7c38166b700052500ea7fd80b36f94a12ef0a5aee1f9d195488075b0833",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1d81b9cf86b1d240df317c5cf6e27c669633e6924bb3b3ccb5c97cab8858b40f",
+  "content": "E|e1|Organization|누리데이터|s1\nE|e2|Location|광주|s1\nE|e3|Person|정민서|s2\nE|e4|Project|프로젝트 은하|s2, s3\nE|e5|Product|별빛DB|s3, s4\nR|LOCATED_IN|e1|e2|s1\nR|WORKS_FOR|e3|e1|s2\nR|LEADS|e3|e4|s2\nR|PART_OF|e4|e1|s3\nR|USES|e4|e5|s3\nR|DEVELOPS|e1|e5|s4",
+  "prompt_tokens": 523,
+  "cached_tokens": 0,
+  "completion_tokens": 163,
+  "latency_ms": 1638,
+  "reported_cost_usd": 0.0001175,
+  "recorded_at": "2026-12-06T10:40:55.247316+00:00"
+}

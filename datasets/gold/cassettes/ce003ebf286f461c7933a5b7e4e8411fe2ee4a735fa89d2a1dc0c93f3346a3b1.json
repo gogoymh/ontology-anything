@@ -1,0 +1,13 @@
+{
+  "key": "ce003ebf286f461c7933a5b7e4e8411fe2ee4a735fa89d2a1dc0c93f3346a3b1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|49,49,346,57|Coral Systems\nO|o2|254,74,570,27|develops ReefOS.\nO|o3|49,114,160,27|Office: Lisbon\nO|o4|49,150,406,27|Coral Systems is located in Lisbon.\nO|o5|49,186,406,27|Marta Silva works for Coral Systems.\nE|e1|Organization|Coral Systems|o1,o2,o4,o5\nE|e2|Product|ReefOS|o2\nR|DEVELOPS|e1|e2|o2\nE|e3|Location|Lisbon|o3,o4\nR|LOCATED_IN|e1|e3|o4\nE|e4|Person|Marta Silva|o5\nR|WORKS_FOR|e4|e1|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 6891,
+  "reported_cost_usd": 0.0001786,
+  "recorded_at": "2026-12-06T10:16:24.023369+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "25de3f0c81829f0603d30bfee3b1130b42c808eefca2497a5f957f62edcca858",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "34728d4b034dee07c2eab2ac26d568ef69a3cb823c90a8bdf5cec4b8fb36d1dc",
+  "content": "{\"entities\":[{\"id\":\"Grace Liu\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Liu\" ] , \"evidence\" : \"Grace Liu, product director at Nimbus Health\" } , { \"id\" : \"Nimbus Health\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"Nimbus Health\" } , { \"id\" : \"CareFlow\" , \"type\" : \"Product\" , \"properties\" : { } , \"evidence\" : \"Nimbus Health built CareFlow\" } , { \"id\" : \"Boston\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"clinics in Boston\" } , { \"id\" : \"Project Beacon\" , \"type\" : \"Project\" , \"properties\" : { } , \"evidence\" : \"Project Beacon\" } ] , \"relations\" : [ { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Grace Liu\" , \"target_id\" : \"Nimbus Health\" , \"evidence\" : \"Grace Liu, product director at Nimbus Health\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Nimbus Health\" , \"target_id\" : \"CareFlow\" , \"evidence\" : \"Nimbus Health built CareFlow\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Nimbus Health\" , \"target_id\" : \"Boston\" , \"evidence\" : \"Boston, the city where Nimbus Health is based\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Grace Liu\" , \"target_id\" : \"Project Beacon\" , \"evidence\" : \"Liu now leads Project Beacon\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Beacon\" , \"target_id\" : \"CareFlow\" , \"evidence\" : \"Project Beacon, which brings CareFlow to rural hospitals\" } ] }",
+  "prompt_tokens": 1106,
+  "cached_tokens": 0,
+  "completion_tokens": 437,
+  "latency_ms": 3433,
+  "reported_cost_usd": 0.001864,
+  "recorded_at": "2026-12-06T10:17:28.341123+00:00"
+}

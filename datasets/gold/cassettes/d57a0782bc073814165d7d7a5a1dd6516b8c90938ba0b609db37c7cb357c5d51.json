@@ -1,0 +1,13 @@
+{
+  "key": "d57a0782bc073814165d7d7a5a1dd6516b8c90938ba0b609db37c7cb357c5d51",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37a18ef92a380af210547b885e6f65fb267f69a34088bf4d32b7fded1a542a3a",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Sofia Alvarez\",\n        \"role\": \"chief operating officer\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Brightline Energy\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Madrid\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Solstice\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"GridPilot\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Voltana Systems\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Lyon\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1228,
+  "cached_tokens": 0,
+  "completion_tokens": 348,
+  "latency_ms": 2398,
+  "reported_cost_usd": 0.001658,
+  "recorded_at": "2026-12-06T10:17:09.412321+00:00"
+}

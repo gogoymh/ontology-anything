@@ -1,0 +1,13 @@
+{
+  "key": "0a804607d1bf3e25a54da7eba434eb3096982f3695bf586db64395fb41a6527e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"stone-bridge-labs\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Stone Bridge Labs\" ] , \"evidence\" : \"Stone Bridge Labs\" } , { \"id\" : \"toronto\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"Toronto\" ] , \"evidence\" : \"Based In Toronto\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"stone-bridge-labs\" , \"target_id\" : \"toronto\" , \"evidence\" : \"Stone Bridge Labs Based In Toronto\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 2928,
+  "reported_cost_usd": 0.0015185,
+  "recorded_at": "2026-12-06T10:12:42.613547+00:00"
+}

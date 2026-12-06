@@ -1,0 +1,13 @@
+{
+  "key": "93a6613f5cf3785201dad1cadb79da85c71793528383ffb113aafc79f65751fc",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8c92458e11ae4768f5d055f37789019e9a219d268650a62ad903f5258da77d3d",
+  "content": "T|t1|0-2000|A quick note from the product team.\nT|t2|3000-6000|Sun Valley Farms develops CropWatch.\nT|t3|7000-9000|Sun Valley Farms is located in Fresno.\nT|t4|10000-13000|Emily Stone works for Sun Valley Farms.\nE|e1|Organization|Sun Valley Farms|t2,t3,t4\nE|e2|Product|CropWatch|t2\nR|DEVELOPS|e1|e2|t2\nE|e3|Location|Fresno|t3\nR|LOCATED_IN|e1|e3|t3\nE|e4|Person|Emily Stone|t4\nR|WORKS_FOR|e4|e1|t4",
+  "prompt_tokens": 1019,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 6302,
+  "reported_cost_usd": 0.0002663,
+  "recorded_at": "2026-12-06T10:42:07.825811+00:00"
+}

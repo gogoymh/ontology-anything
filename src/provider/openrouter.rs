@@ -136,12 +136,21 @@ impl OpenRouterProvider {
         let parsed: Value = serde_json::from_str(&text)
             .map_err(|e| CallFailure::Fatal(format!("invalid JSON from OpenRouter: {e}")))?;
 
-        let content = parsed["choices"][0]["message"]["content"]
-            .as_str()
-            .ok_or_else(|| {
-                CallFailure::Fatal("OpenRouter response missing choices[0].message.content".to_string())
-            })?
-            .to_string();
+        let message = &parsed["choices"][0]["message"];
+        if !message.is_object() {
+            return Err(CallFailure::Fatal(
+                "OpenRouter response missing choices[0].message".to_string(),
+            ));
+        }
+        let content = match &message["content"] {
+            Value::String(s) => s.clone(),
+            Value::Null => String::new(),
+            _ => {
+                return Err(CallFailure::Fatal(
+                    "OpenRouter response missing choices[0].message.content".to_string(),
+                ))
+            }
+        };
 
         let prompt_tokens = parsed["usage"]["prompt_tokens"].as_u64().unwrap_or(0);
         let completion_tokens = parsed["usage"]["completion_tokens"].as_u64().unwrap_or(0);
@@ -214,15 +223,16 @@ impl ModelProvider for OpenRouterProvider {
         let models = self.candidate_models(&request);
         let max_retries = self.config.max_retries.max(1);
         let base_ms = self.config.base_backoff_ms.max(10);
-        let mut last_err = String::new();
+        let mut errors: Vec<String> = Vec::new();
 
         for (model_idx, model) in models.iter().enumerate() {
+            let mut model_err = String::new();
             for attempt in 0..max_retries {
                 debug!(model = %model, attempt = attempt + 1, "calling OpenRouter");
                 match self.call_once(model, &api_key, &request).await {
                     Ok(resp) => return Ok(resp),
                     Err(CallFailure::Retryable(msg)) => {
-                        last_err = msg.clone();
+                        model_err = msg.clone();
                         warn!(model = %model, attempt = attempt + 1, error = %msg, "retryable OpenRouter error");
                         if attempt + 1 < max_retries {
                             let exp = base_ms.saturating_mul(1u64 << attempt.min(6));
@@ -231,11 +241,14 @@ impl ModelProvider for OpenRouterProvider {
                         }
                     }
                     Err(CallFailure::Fatal(msg)) => {
-                        last_err = msg.clone();
+                        model_err = msg.clone();
                         warn!(model = %model, error = %msg, "fatal OpenRouter error on model");
                         break;
                     }
                 }
+            }
+            if !model_err.is_empty() {
+                errors.push(model_err);
             }
             if model_idx + 1 < models.len() {
                 warn!(failed_model = %model, next_model = %models[model_idx + 1], "falling back to next OpenRouter model");
@@ -243,7 +256,8 @@ impl ModelProvider for OpenRouterProvider {
         }
 
         Err(EngineError::Provider(format!(
-            "all OpenRouter models failed: {last_err}"
+            "all OpenRouter models failed: {}",
+            errors.join(" | ")
         )))
     }
 }

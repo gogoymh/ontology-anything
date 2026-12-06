@@ -1,0 +1,13 @@
+{
+  "key": "3a5b9b10279860a97ccab90f478bda1bbb8a1d677feb6bd42fc985a504dd3244",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f05ef7707af7922369eb61ce743538de1f68e84d8ae2cfdca3d7f353baec9dd3",
+  "content": "E|e1|Organization|Kite Payments|s2\nE|e2|Location|Nairobi|s2\nE|e3|Product|KiteWallet|s3\nE|e4|Person|Wanjiru Mwangi|s4\nE|e5|Project|Project Savanna|s5\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s3\nR|WORKS_FOR|e4|e1|s4\nR|LEADS|e4|e5|s5\nR|PART_OF|e5|e1|s5\nR|USES|e5|e3|s5",
+  "prompt_tokens": 527,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 1499,
+  "reported_cost_usd": 0.0001155,
+  "recorded_at": "2026-12-06T10:41:09.448133+00:00"
+}

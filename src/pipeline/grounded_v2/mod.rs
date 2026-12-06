@@ -757,27 +757,31 @@ impl ExtractionStrategy for GroundedV2Strategy {
         match input.modality {
             Modality::Text => {
                 let text = full_text(input);
-                let doc: Vec<char> = text.chars().collect();
-                let mut prose: Vec<(usize, usize)> = vec![(0, doc.len())];
+                let mut prose: Option<Vec<(usize, usize)>> = None;
                 if self.cfg.levers.structured {
                     if let Some(parsed) = structured::detect_and_parse(&text, &input.detected_mime) {
-                        prose = if parsed.kind == StructuredKind::Markdown { parsed.prose.clone() } else { vec![] };
+                        prose = Some(if parsed.kind == StructuredKind::Markdown { parsed.prose.clone() } else { vec![] });
                         self.extract_tables(&parsed, &schema, &mut st, &mut anchors, options, ctx, &ledger, &doc_hash).await?;
                     }
                 }
-                let chunks = text_chunks(&doc, &prose, self.cfg.chunk_chars);
-                for c in chunks.iter().take(5) {
-                    let (a, _) = c.sentences[0];
-                    let (_, b) = *c.sentences.last().unwrap();
-                    passages.push(Passage {
-                        text: doc[a..b].iter().take(300).collect(),
-                        kind: "excerpt".to_string(),
-                        heading: None,
-                        locator: format!("chars {a}-{b}"),
-                        terms: Vec::new(),
-                    });
+                let has_prose = prose.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
+                if has_prose {
+                    let doc: Vec<char> = text.chars().collect();
+                    let ranges = prose.unwrap_or_else(|| vec![(0, doc.len())]);
+                    let chunks = text_chunks(&doc, &ranges, self.cfg.chunk_chars);
+                    for c in chunks.iter().take(5) {
+                        let (a, _) = c.sentences[0];
+                        let (_, b) = *c.sentences.last().unwrap();
+                        passages.push(Passage {
+                            text: doc[a..b].iter().take(300).collect(),
+                            kind: "excerpt".to_string(),
+                            heading: None,
+                            locator: format!("chars {a}-{b}"),
+                            terms: Vec::new(),
+                        });
+                    }
+                    self.extract_text(&doc, chunks, &schema, mode, &mut st, &anchors, options, ctx, &ledger, &doc_hash).await?;
                 }
-                self.extract_text(&doc, chunks, &schema, mode, &mut st, &anchors, options, ctx, &ledger, &doc_hash).await?;
             }
             Modality::Image | Modality::Audio | Modality::Video => {
                 self.extract_media(input, &schema, mode, &mut st, options, ctx, &ledger, &doc_hash, &mut passages).await?;
@@ -838,7 +842,12 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 let needle: Vec<char> = verify::normalize(&e.name).chars().collect();
                 let mentions = doc_units.iter().filter(|u| verify::find_exact(&u.norm.chars, &needle).is_some()).count();
                 let rep = support.get(&(e.ty.clone(), verify::normalize(&e.name))).copied().unwrap_or(1);
-                let mut c = e.quality * (0.7 + if mentions >= 2 { 0.15 } else { 0.0 } + if rep >= 2 { 0.15 } else { 0.0 });
+                let base = match input.modality {
+                    Modality::Text => 0.85,
+                    Modality::Image | Modality::Video => 0.80,
+                    Modality::Audio => 0.65,
+                };
+                let mut c = (e.quality * (base + if mentions >= 2 { 0.08 } else { 0.0 } + if rep >= 2 { 0.07 } else { 0.0 })).min(1.0);
                 if e.route == Route::Escalated {
                     c *= 0.9;
                 }

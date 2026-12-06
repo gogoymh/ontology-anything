@@ -1,0 +1,13 @@
+{
+  "key": "342fc00355b7678b1cb72e77f58b00664839a50072e97e9966ccb1ece5ad7469",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2cfcfb3e7ca7b0048d3b0ed6b2992f4cf97bf1068f88e3bf12040421a6fa8e8b",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Nina Brooks\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Nina Brooks\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12702,\n          \"evidence\": \"Nina Brooks works for Silver Lake Bank\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Silver Lake Bank\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Silver Lake Bank\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12702,\n          \"evidence\": \"Silver Lake Bank is based in Boston\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Boston\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Boston\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12702,\n          \"evidence\": \"Silver Lake Bank is based in Boston\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Project Anchor\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Anchor\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12702,\n          \"evidence\": \"Nina Brooks leads Project Anchor\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 969,
+  "cached_tokens": 0,
+  "completion_tokens": 552,
+  "latency_ms": 3241,
+  "reported_cost_usd": 0.0021405,
+  "recorded_at": "2026-12-06T10:12:33.505242+00:00"
+}

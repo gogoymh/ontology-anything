@@ -1,0 +1,13 @@
+{
+  "key": "c6bfd4d800363190a5520a678ab055b9319d37bf78e11e0cae9b28a5cf4a9e92",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "60afaee63f0e9e6fa81ad90acdd0cb2a1d3f87d171a2f68d7d63d953c9a75cb5",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"CareNote\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"CareNote\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 5000,\n          \"evidence\": \"Maple Health develops CareNote.\",\n          \"frame_index\": 0,\n          \"modality\": \"video\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"aliases\": [\n        \"Rachel Moore\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Rachel Moore\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 5000,\n          \"evidence\": \"Rachel Moore works for Maple Health.\",\n          \"frame_index\": 0,\n          \"modality\": \"video\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Maple Health\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Maple Health\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"CareNote\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Product: CareNote\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 980,
+  "cached_tokens": 0,
+  "completion_tokens": 557,
+  "latency_ms": 3463,
+  "reported_cost_usd": 0.002161,
+  "recorded_at": "2026-12-06T10:15:59.974564+00:00"
+}

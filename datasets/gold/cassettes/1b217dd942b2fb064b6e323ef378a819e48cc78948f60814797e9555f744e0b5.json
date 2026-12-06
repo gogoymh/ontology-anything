@@ -1,0 +1,13 @@
+{
+  "key": "1b217dd942b2fb064b6e323ef378a819e48cc78948f60814797e9555f744e0b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Sun Valley Farms\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sun Valley Farms develops CropWatch\"},{\"id\":\"CropWatch\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sun Valley Farms develops CropWatch\"},{\"id\":\"Fresno\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sun Valley Farms is located in Fresno\"},{\"id\":\"Emily Stone\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emily Stone works for Sun Valley Farms\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Sun Valley Farms\",\"target_id\":\"CropWatch\",\"evidence\":\"Sun Valley Farms develops CropWatch\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Sun Valley Farms\",\"target_id\":\"Fresno\",\"evidence\":\"Sun Valley Farms is located in Fresno\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Emily Stone\",\"target_id\":\"Sun Valley Farms\",\"evidence\":\"Emily Stone works for Sun Valley Farms\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1365,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 2907,
+  "reported_cost_usd": 0.0015545,
+  "recorded_at": "2026-12-06T10:38:36.732233+00:00"
+}

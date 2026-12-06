@@ -15,12 +15,48 @@ use ontology_engine::api::OntologyEngine;
 use ontology_engine::bench::accuracy::{score, AccuracyReport, DocOutput, OutEntity, OutRelation};
 use ontology_engine::bench::gold::{LoadedSplit, SplitPurpose};
 use ontology_engine::bench::prices::PriceTable;
-use ontology_engine::config::EngineConfig;
+use ontology_engine::config::{EngineConfig, OpenRouterConfig};
+use ontology_engine::error::EngineError;
+use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
-use ontology_engine::provider::ModelProvider;
+use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
 use ontology_engine::schema::{ExtractionOptions, OutputFormat, SchemaMode};
+
+/// Lightweight metadata-only provider used in offline Replay mode so the worker
+/// does not initialize a `reqwest::Client` / TLS stack when no network call can happen.
+struct ReplayMetaProvider {
+    cfg: OpenRouterConfig,
+}
+
+#[async_trait::async_trait]
+impl ModelProvider for ReplayMetaProvider {
+    fn name(&self) -> &str {
+        "openrouter"
+    }
+
+    fn capabilities(&self, model: Option<&str>) -> ProviderCapabilities {
+        let m = model.unwrap_or(&self.cfg.text_model).to_lowercase();
+        ProviderCapabilities {
+            vision: !m.contains("text-only"),
+            audio: m.contains("gemini") || m.contains("gpt-4o-audio") || m.contains("audio"),
+            structured_output: true,
+        }
+    }
+
+    fn default_model_for(&self, modality: Modality) -> String {
+        match modality {
+            Modality::Text => self.cfg.text_model.clone(),
+            Modality::Image | Modality::Video => self.cfg.vision_model.clone(),
+            Modality::Audio => self.cfg.audio_model.clone(),
+        }
+    }
+
+    async fn complete(&self, _request: CompletionRequest) -> ontology_engine::error::Result<CompletionResponse> {
+        Err(EngineError::Provider("ReplayMetaProvider cannot make live network calls".into()))
+    }
+}
 
 const BASELINE_PATH: &str = "docs/baseline-v1.json";
 const CALIBRATION_PATH: &str = "bench/calibration.toml";
@@ -209,11 +245,23 @@ fn to_output(id: &str, v: &Value) -> DocOutput {
 
 async fn worker(a: &Args) {
     let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
-    let split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
+    let mut split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
+    // The worker only extracts; drop gold answers immediately so they don't inflate RSS.
+    for d in &mut split.split.docs {
+        d.entities.clear();
+        d.entities.shrink_to_fit();
+        d.relations.clear();
+        d.relations.shrink_to_fit();
+    }
     let mode = if a.live { CassetteMode::Record { budget_usd: a.budget_usd } } else { CassetteMode::Replay };
-    let cfg = EngineConfig::default();
-    let live = OpenRouterProvider::new(cfg.provider.openrouter.clone()).unwrap_or_else(|e| die(&e.to_string()));
-    let provider = Arc::new(CassetteProvider::new(&a.cassettes, mode, Arc::new(live) as Arc<dyn ModelProvider>).with_simulated_latency(!a.live && !a.no_latency));
+    let mut cfg = EngineConfig::default();
+    cfg.cache.max_entries = 0;
+    let inner: Arc<dyn ModelProvider> = if a.live {
+        Arc::new(OpenRouterProvider::new(cfg.provider.openrouter.clone()).unwrap_or_else(|e| die(&e.to_string())))
+    } else {
+        Arc::new(ReplayMetaProvider { cfg: cfg.provider.openrouter.clone() })
+    };
+    let provider = Arc::new(CassetteProvider::new(&a.cassettes, mode, inner).with_simulated_latency(!a.live && !a.no_latency));
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap_or_else(|e| die(&e.to_string())));
     engine.register_provider(provider.clone(), true);
     let levers = Levers::ablate(&a.lever).unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));

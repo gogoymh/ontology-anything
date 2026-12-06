@@ -1,0 +1,13 @@
+{
+  "key": "6d7a329fdb799b27b6d9384b651114e767ecd7577c6a0bb5e2b9fb3bb0817d4b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"swift-cargo\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Swift Cargo\" ] , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"id\" : \"trackpad\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"aliases\" : [ \"TrackPad\" ] , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"id\" : \"project-relay\" , \"type\" : \"Project\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Project Relay\" ] , \"evidence\" : \"Project Relay uses TrackPad.\" } , { \"id\" : \"henry-price\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Henry Price\" ] , \"evidence\" : \"Henry Price leads Project Relay.\" } ] , \"relations\" : [ { \"type\" : \"DEVELOPS\" , \"source_id\" : \"swift-cargo\" , \"target_id\" : \"trackpad\" , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"type\" : \"USES\" , \"source_id\" : \"project-relay\" , \"target_id\" : \"trackpad\" , \"evidence\" : \"Project Relay uses TrackPad.\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"project-relay\" , \"target_id\" : \"swift-cargo\" , \"evidence\" : \"Project Relay is part of Swift Cargo.\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"henry-price\" , \"target_id\" : \"project-relay\" , \"evidence\" : \"Henry Price leads Project Relay.\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 402,
+  "latency_ms": 3577,
+  "reported_cost_usd": 0.0022715,
+  "recorded_at": "2026-12-06T10:38:23.449597+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "2d383755f20593d45955dd8e71b3a9364916a7555085805f55fef1e6f602ab5f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f7496b2466b072c97131f0c25f20dd05ba93281771957af65163265cda246d43",
+  "content": "{\"entities\":[{\"id\":\"새벽모빌리티\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"새벽모빌리티가 부산에 새 본사를 열었다.\"},{\"id\":\"부산\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"새벽모빌리티가 부산에 새 본사를 열었다.\"},{\"id\":\"최지훈\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"새벽모빌리티의 최지훈 대표\"},{\"id\":\"프로젝트 파도\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"자율주행 셔틀 사업인 프로젝트 파도\"},{\"id\":\"길잡이OS\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"새벽모빌리티가 개발한 길잡이OS\"},{\"id\":\"윤하은\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"개발 총괄 윤하은도 새벽모빌리티 소속이다.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"새벽모빌리티\",\"target_id\":\"부산\",\"evidence\":\"새벽모빌리티가 부산에 새 본사를 열었다.\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"최지훈\",\"target_id\":\"새벽모빌리티\",\"evidence\":\"새벽모빌리티의 최지훈 대표\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"최지훈\",\"target_id\":\"프로젝트 파도\",\"evidence\":\"최지훈 대표는 자율주행 셔틀 사업인 프로젝트 파도를 직접 이끌고 있다.\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"프로젝트 파도\",\"target_id\":\"새벽모빌리티\",\"evidence\":\"새벽모빌리티의... 자율주행 셔틀 사업인 프로젝트 파도\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"새벽모빌리티\",\"target_id\":\"길잡이OS\",\"evidence\":\"새벽모빌리티가 개발한 길잡이OS\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"프로젝트 파도\",\"target_id\":\"길잡이OS\",\"evidence\":\"프로젝트 파도의 셔틀에는 새벽모빌리티가 개발한 길잡이OS가 쓰인다.\",\"id\":\"rel_6\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"윤하은\",\"target_id\":\"새벽모빌리티\",\"evidence\":\"윤하은도 새벽모빌리티 소속이다.\",\"id\":\"rel_7\",\"properties\":{}}]}",
+  "prompt_tokens": 1175,
+  "cached_tokens": 0,
+  "completion_tokens": 581,
+  "latency_ms": 3736,
+  "reported_cost_usd": 0.0023305,
+  "recorded_at": "2026-12-06T10:17:21.149760+00:00"
+}

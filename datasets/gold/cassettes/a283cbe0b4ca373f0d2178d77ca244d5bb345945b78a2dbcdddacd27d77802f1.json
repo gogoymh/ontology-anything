@@ -1,0 +1,13 @@
+{
+  "key": "a283cbe0b4ca373f0d2178d77ca244d5bb345945b78a2dbcdddacd27d77802f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e1\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"r2\",\n      \"source_id\": \"e2\",\n      \"target_id\": \"e1\",\n      \"type\": \"USES\"\n    },\n    {\n      \"id\": \"r3\",\n      \"source_id\": \"e2\",\n      \"target_id\": \"e1\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"r4\",\n      \"source_id\": \"e3\",\n      \"target_id\": \"e2\",\n      \"type\": \"LEADS\"\n    }\n  ]\n}",
+  "prompt_tokens": 1280,
+  "cached_tokens": 0,
+  "completion_tokens": 294,
+  "latency_ms": 4293,
+  "reported_cost_usd": 0.000331,
+  "recorded_at": "2026-12-06T10:40:41.335056+00:00"
+}

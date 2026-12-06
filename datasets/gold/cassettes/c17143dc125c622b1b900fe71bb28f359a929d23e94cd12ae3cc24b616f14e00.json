@@ -1,0 +1,13 @@
+{
+  "key": "c17143dc125c622b1b900fe71bb28f359a929d23e94cd12ae3cc24b616f14e00",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Project Orbit\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"Star Point Space\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"George Paul\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"Project Orbit-PART_OF-Star Point Space\",\n      \"source_id\": \"Project Orbit\",\n      \"target_id\": \"Star Point Space\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"George Paul-LEADS-Project Orbit\",\n      \"source_id\": \"George Paul\",\n      \"target_id\": \"Project Orbit\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"George Paul-WORKS_FOR-Star Point Space\",\n      \"source_id\": \"George Paul\",\n      \"target_id\": \"Star Point Space\",\n      \"type\": \"WORKS_FOR\"\n    }\n  ]\n}",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 277,
+  "latency_ms": 4631,
+  "reported_cost_usd": 0.0002948,
+  "recorded_at": "2026-12-06T10:40:25.495634+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c826fa1924588adc4eab3e290cb565993f67f64acdca3b444c8902d0d1a6207c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "618d665dd43055288cfa7b49432d1b0d6c59a3e66c3f54a5abd4258d34e27ede",
+  "content": "E|e1|Organization|Redwood Robotics|s1,s2,s3\nE|e2|Product|Sprout Arm|s1,s2,s3\nE|e3|Location|Austin|s1\nE|e4|Organization|Clayton Metals|s2\nE|e5|Person|Maya Singh|s3\nE|e6|Project|Project Orchard|s3\nR|LOCATED_IN|e1|e3|s1\nR|DEVELOPS|e1|e2|s2\nR|DEVELOPS|e4|e2|s2\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e5|e6|s3\nR|USES|e6|e2|s3",
+  "prompt_tokens": 519,
+  "cached_tokens": 0,
+  "completion_tokens": 178,
+  "latency_ms": 1659,
+  "reported_cost_usd": 0.0001231,
+  "recorded_at": "2026-12-06T10:41:06.221493+00:00"
+}

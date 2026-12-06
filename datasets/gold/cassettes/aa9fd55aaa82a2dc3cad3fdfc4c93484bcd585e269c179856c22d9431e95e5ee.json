@@ -1,0 +1,13 @@
+{
+  "key": "aa9fd55aaa82a2dc3cad3fdfc4c93484bcd585e269c179856c22d9431e95e5ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "958fce5f898507df087950a5821d597526505397e1cefbabb1313737b720f2e1",
+  "content": "{\"entities\":[{\"id\":\"이도윤\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"이도윤 연구원\",\"그\"],\"evidence\":\"이도윤 연구원은\"},{\"id\":\"서울\",\"type\":\"Location\",\"properties\":{  \n  }, \"evidence\":\"서울에\"},{\"id\":\"모아랩스\",\"type\":\"Organization\",\"properties\":{  \n  }, \"evidence\":\"모아랩스에\"},{\"id\":\"소리결\",\"type\":\"Product\",\"properties\":{  \n  }, \"evidence\":\"음성 인식 엔진 소리결을\"},{\"id\":\"프로젝트 바람\",\"type\":\"Project\",\"properties\":{  \n  }, \"aliases\":[\"이 과제\"],\"evidence\":\"프로젝트 바람을\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"이도윤\",\"target_id\":\"모아랩스\",\"evidence\":\"이도윤 연구원은 ... 모아랩스에 다닌다\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"모아랩스\",\"target_id\":\"서울\",\"evidence\":\"서울에 있는 모아랩스\"},{\"type\":\"DEVELOPS\",\"source_id\":\"모아랩스\",\"target_id\":\"소리결\",\"evidence\":\"모아랩스는 음성 인식 엔진 소리결을 개발한다\"},{\"type\":\"LEADS\",\"source_id\":\"이도윤\",\"target_id\":\"프로젝트 바람\",\"evidence\":\"그는 프로젝트 바람을 맡고 있으며\"},{\"type\":\"USES\",\"source_id\":\"프로젝트 바람\",\"target_id\":\"소리결\",\"evidence\":\"이 과제는 소리결을 사용한다\"}]}",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 328,
+  "latency_ms": 2918,
+  "reported_cost_usd": 0.001544,
+  "recorded_at": "2026-12-06T10:11:18.141098+00:00"
+}
