@@ -1,28 +1,63 @@
-# Ontology Engine (`ontology-anything`)
+<div align="center">
 
-**어떤 비정형 멀티모달 데이터(텍스트, 이미지, 음성, 비디오)든 AI 모델을 활용해 사용자가 원하는 온톨로지 구조로 변환하는 Rust 기반 Stateless 마이크로서비스 엔진**입니다.
+# ontology-anything
 
-RAG, 지식 그래프(Knowledge Graph), 에이전트 메모리, 데이터 파이프라인에 즉시 활용할 수 있도록 HTTP REST와 gRPC 단일 진입점으로 멀티모달 입력을 받아 `property_graph`, `json_ld`, `auto_ontology_mcp` 3종 포맷으로 직렬화합니다.
+**Turn any unstructured multimodal data into a verified, schema-grounded ontology — in one Rust microservice.**
+
+[![Rust](https://img.shields.io/badge/Rust-2021%20Edition-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Protocols](https://img.shields.io/badge/API-HTTP%20REST%20%2B%20gRPC-0ea5e9?style=flat-square)](#api-reference)
+[![Modalities](https://img.shields.io/badge/Modalities-Text%20%7C%20Image%20%7C%20Audio%20%7C%20Video-6366f1?style=flat-square)](#key-features)
+[![Cache](https://img.shields.io/badge/Cache-BLAKE3%20Short--Circuit-10b981?style=flat-square)](#benchmarks)
+[![Pipeline](https://img.shields.io/badge/Pipeline-map__reduce__v1-f59e0b?style=flat-square)](#architecture)
+
+<p align="center">
+  <a href="#why-ontology-anything">Why</a> &middot;
+  <a href="#key-features">Key Features</a> &middot;
+  <a href="#architecture">Architecture</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#one-input-three-output-formats">Output Formats</a> &middot;
+  <a href="#benchmarks">Benchmarks</a> &middot;
+  <a href="#api-reference">API Reference</a> &middot;
+  <a href="#configuration">Configuration</a> &middot;
+  <a href="#extensibility">Extensibility</a>
+</p>
+
+</div>
 
 ---
 
-## 주요 기능
+## Why `ontology-anything`?
 
-- **4종 멀티모달 직접 업로드 지원**: 텍스트(`UTF-8`, Markdown, JSON/CSV), 이미지(`PNG`, `JPEG`, `WebP`), 음성(`WAV`, `MP3`, `M4A`, `FLAC`), 비디오(`MP4`, `WebM`, `MOV`)를 매직 바이트로 검증하고 모달리티별 Rust 전처리 파이프라인으로 처리합니다.
-- **3가지 사용자 정의 스키마 모드**:
-  - `strict`: 정의된 엔티티·관계·속성 스키마에 부합하는 항목만 추출하고 미정의 항목은 폐기합니다.
-  - `hybrid`: 사용자 스키마를 최우선으로 따르며, 새롭게 발견된 개념·관계는 `proposed_extensions`로 제안합니다.
-  - `auto`: 스키마가 주어지지 않아도 2-Pass 스키마 유도를 통해 공통 온톨로지 스키마와 인스턴스를 자동 생성합니다.
-- **3종 타겟 출력 포맷**: 내부 통합 `OntologyIR`에서 `property_graph`, `json_ld`, `auto_ontology_mcp` 번들 JSON으로 무손실 직렬화하며, 모든 엔티티·관계에 원본 근거 위치(`Provenance`)를 첨부합니다.
-- **교체 가능한 AI 추상화 (`ModelProvider`)**: 벤더 종속성 없이 모델과 프로바이더를 교체할 수 있으며, 기본 구현체로 **OpenRouter**를 탑재합니다(모달리티별 모델 매핑, 폴백 체인, 지수 백오프 재시도 지원).
-- **교체 가능한 추출 전략 (`ExtractionStrategy`)**: 추출 파이프라인을 전략 패턴으로 분리했으며, 기본 전략으로 6단계 하이브리드 파이프라인 **`map_reduce_v1`**을 제공합니다.
-- **BLAKE3 콘텐츠 캐시 단락(Short-Circuit)**: `BLAKE3(입력 바이트) + 스키마 해시 + 모드 + 전략 + Provider + 모델 + 출력 포맷`을 키로 전처리 이전에 캐시를 조회해 중복 AI 호출과 미디어 디코딩 비용을 0으로 줄입니다.
-- **Union-Find 엔티티 병합 & 결정론적 검증**: 청크별 추출 결과를 Union-Find(Exact + Alias/Fuzzy 유사도)로 중복 병합하고, Rust 검증기가 스키마 제약과 Dangling Edge를 $O(V+E)$로 검증 및 국소 보정(Self-Repair)합니다.
-- **동시성 백프레셔 & 비동기 Job 스풀링**: 세마포어 기반 Fail-Fast 백프레셔(`429 Too Many Requests`)로 과부하를 방지하고, 대용량 파일은 스트리밍 임시 스풀링 기반 비동기 Job API로 처리합니다.
+Real-world knowledge lives across documents, architecture diagrams, meeting recordings, and walkthrough videos. Turning that raw multimodal material into structured entities, typed relations, and grounded provenance for **RAG**, **Knowledge Graphs**, **Agent Memory**, and **data pipelines** usually requires stitching together separate media preprocessors, ad-hoc LLM prompts, custom deduplication scripts, and brittle schema checks.
+
+`ontology-anything` unifies that entire workflow into a **stateless, high-efficiency Rust microservice**:
+
+- **One entrypoint for every modality** — upload text, images, audio, or video over HTTP REST or gRPC and receive a validated ontology JSON payload.
+- **Schema-first control** — enforce strict domain contracts (`strict`), extend your schema safely with model-suggested additions (`hybrid`), or induce a consistent schema automatically (`auto`).
+- **Built for throughput and predictability** — pre-preprocessing BLAKE3 caching, Rust-native media handling, Union-Find entity resolution, $O(V+E)$ deterministic validation, and fail-fast backpressure keep latency and AI costs under tight control.
+- **Zero vendor or algorithm lock-in** — swap AI backends via `ModelProvider` (shipping with **OpenRouter** out of the box) and swap extraction algorithms via `ExtractionStrategy` (shipping with **`map_reduce_v1`**).
 
 ---
 
-## 아키텍처 (`map_reduce_v1` 6단계 파이프라인 & BLAKE3 캐시)
+## Key Features
+
+| Capability | What It Delivers |
+|---|---|
+| **4 Multimodal Inputs** | Direct upload of **Text** (`UTF-8`, Markdown, JSON/CSV), **Image** (`PNG`, `JPEG`, `WebP`), **Audio** (`WAV`, `MP3`, `M4A`, `FLAC`), and **Video** (`MP4`, `WebM`, `MOV`) with magic-byte validation and per-modality Rust preprocessing. |
+| **3 Schema Modes** | `strict` (enforce user schema, discard undefined items), `hybrid` (prioritize user schema and surface new discoveries under `proposed_extensions`), and `auto` (2-Pass schema induction across chunks when no schema is supplied). |
+| **3 Output Formats** | Lossless serialization from a unified internal `OntologyIR` to `property_graph`, `json_ld`, and `auto_ontology_mcp` bundles. |
+| **Grounded Provenance** | Every extracted entity and relation carries source coordinates (character offsets, chunk IDs, image frame indices, audio/video timestamps), automatically mapped to `_locator` and `_evidence` in `auto_ontology_mcp` output. |
+| **BLAKE3 Cache Short-Circuit** | Hashes `BLAKE3(input_bytes) + schema_hash + mode + strategy + provider + model + output_format` **before** preprocessing, cutting warm repeat requests to **0 AI calls** and sub-millisecond latency. |
+| **Union-Find Entity Resolution** | Normalizes text (NFC, whitespace, `snake_case`) and merges cross-chunk duplicates using Exact + Alias/Fuzzy (Jaro-Winkler) matching while remapping relation endpoints and consolidating provenance. |
+| **$O(V+E)$ Validation & Self-Repair** | Deterministic Rust validator checks required properties, value types, relation `source`/`target` constraints, and dangling edges, triggering up to 2 targeted local self-repair passes on violations. |
+| **Backpressure & Async Job Spooling** | Semaphore-guarded fail-fast backpressure (`429 Too Many Requests`) protects latency under bursts; large media files stream to temp-file spooling via the Async Job API with automatic TTL cleanup. |
+| **Pluggable Providers & Strategies** | Clean `ModelProvider` (OpenRouter default with per-modality routing, fallback chains, and exponential backoff) and `ExtractionStrategy` (`map_reduce_v1` default) traits for zero-friction extension. |
+
+---
+
+## Architecture
+
+`ontology-anything` runs a **BLAKE3 cache short-circuit** ahead of its 6-stage **`map_reduce_v1`** hybrid pipeline. Identical requests bypass both media decoding and AI inference completely.
 
 ```mermaid
 flowchart TD
@@ -40,91 +75,39 @@ flowchart TD
     Store --> Resp["JSON Response (property_graph / json_ld / auto_ontology_mcp)"]
 ```
 
----
+### Pipeline Stages (`map_reduce_v1`)
 
-## 입출력 빠른 비교 (`Input -> 3 Output Formats`)
-
-동일한 입력(`datasets/sample/files/architecture_meeting.txt` + `datasets/sample/schemas/org_project.json`)에서 추출된 내부 `OntologyIR`은 `output_format` 옵션에 따라 아래와 같이 직렬화됩니다.
-
-### 입력 예시
-```text
-김철수 CTO가 Rust 기반 Ontology Engine의 v1 아키텍처를 설계하고 Core Platform Team이 전체 파이프라인을 소유하기로 합의했다.
-```
-
-### 출력 포맷 비교
-
-| 포맷 | 주요 용도 | 최상위 키 구조 | 특징 |
-|---|---|---|---|
-| `property_graph` | 그래프 DB(Neo4j 등), RAG, 일반 API | `meta`, `schema`, `entities`, `relations`, `proposed_extensions` | 표준 노드/엣지 배열 + `provenance` 위치 메타데이터 |
-| `json_ld` | 시맨틱 웹, RDF 트리플 스토어 | `@context`, `meta`, `@graph` | `urn:entity:*` 식별자, `snake_case` 관계 링크(`@type: @id`) |
-| `auto_ontology_mcp` | `auto-ontology-mcp` Knowledge Store 적재 | `meta`, `source`, `entities`, `records`, `concepts`, `passages`, `glossary` | `define_entity`/`add_records`/`save_concept` 호환 스키마 및 `_locator`/`_evidence` 자동 매핑 |
-
-```json
-// property_graph (발췌)
-{
-  "entities": [
-    { "id": "ent_1", "type": "Person", "properties": { "name": "김철수", "role": "CTO" } },
-    { "id": "ent_2", "type": "Project", "properties": { "name": "Ontology Engine", "language": "Rust" } }
-  ],
-  "relations": [
-    { "id": "rel_1", "type": "DESIGNS", "source_id": "ent_1", "target_id": "ent_2" }
-  ]
-}
-```
-
-```json
-// json_ld (발췌)
-{
-  "@context": { "ontology": "https://ontology-anything.org/vocab/", "designs": { "@id": "ontology:designs", "@type": "@id" } },
-  "@graph": [
-    { "@id": "urn:entity:ent_1", "@type": "Person", "name": "김철수", "designs": { "@id": "urn:entity:ent_2" } }
-  ]
-}
-```
-
-```json
-// auto_ontology_mcp (발췌)
-{
-  "entities": [{ "name": "Person", "table": "persons", "keys": ["name"], "columns": [{ "name": "name", "type": "text", "required": true }] }],
-  "records": [{ "entity": "Person", "on_conflict": "update", "rows": [{ "name": "김철수", "role": "CTO", "_locator": "chars 0-1624" }] }],
-  "concepts": [{ "name": "김철수", "relations": [{ "relation": "designs", "target": "Ontology Engine" }] }]
-}
-```
+1. **Adaptive Preprocessing & Chunking** — Sentence/boundary text chunking with configurable overlap, aspect-preserving image downscaling, audio header/window segmentation, and `ffmpeg` keyframe + audio track extraction for video.
+2. **Schema Compilation / 2-Pass Induction** — Compiles user schemas (`strict`/`hybrid`) into structured-output JSON Schemas, or runs Pass 1 schema induction on representative chunks (`auto`) so every chunk shares a consistent vocabulary.
+3. **Parallel Chunk Extraction** — Dispatches chunks concurrently through `tokio` and a bounded AI semaphore, injecting lightweight anchor context to preserve entity consistency across chunk boundaries.
+4. **Normalization & Union-Find Entity Resolution** — Applies Unicode NFC and naming normalization, merges duplicates via Union-Find (Exact + Alias/Jaro-Winkler), and remaps relations without orphans.
+5. **Deterministic Validation & Local Self-Repair** — Verifies required fields, types, and `source`/`target` constraints in $O(V+E)$ time; if violations occur, sends only the failing items for up to 2 targeted repair retries.
+6. **Target Format Serialization** — Projects the validated `OntologyIR` into `property_graph`, `json_ld`, or `auto_ontology_mcp` JSON.
 
 ---
 
-## 벤치마크 하이라이트 (`--release`)
+## Quick Start
 
-`ontology-anything-sample-v1` v1.0.0(멀티모달 7종) 기준 `cargo run --release --bin ontology_bench -- --check` 측정 요약입니다. 상세 수치, 4개 스위트 분석, 입출력 JSON 전문은 [docs/benchmark-results.md](docs/benchmark-results.md)를 참고하세요.
+### Prerequisites
 
-| 스위트 | 핵심 지표 | 측정 결과 |
-|---|---|---|
-| **Suite 1: 멀티모달 E2E (BLAKE3 캐시)** | Warm 캐시 히트율 / Warm AI 호출 / 최대 가속비 | **100.0% (70/70)** / **0회** / 최대 **4,234.5x** (`video_demo_walkthrough`: `111.23ms` → `0.026ms`) |
-| **Suite 2: 전처리 (CPU-only)** | 텍스트 6청크 / 1080p PNG 리사이징 / 3초 WAV / 3초 MP4 | `0.007ms` (`781 MB/s`) / `18.82ms` / `0.001ms` / `43.73ms` |
-| **Suite 3: Union-Find 병합 & 검증** | 200 엔티티 병합 / 중복 제거율 / 스키마 검증 | `20.17ms` / **72.5%** (200→55) / `0.0060ms` (위반 `0`건) |
-| **Suite 4: 동시성 & 백프레셔** | 24 동시 요청 vs 제한 8 / 처리량 / 성공 p95 | 성공 **8**, `429` **16**, 오류 **0** / **976.7 req/s** / `24.47ms` |
+- **Rust** (stable toolchain, 2021 edition)
+- **OpenRouter API Key** (`OPENROUTER_API_KEY`) for live model inference
+- **`ffmpeg`** on your `PATH` *(optional — required only for video preprocessing)*
 
----
-
-## 빠른 시작 (Quick Start)
-
-### 1. 설정 파일 및 환경 변수 준비
+### 1. Configure and Run the Server
 
 ```bash
 cp config.example.toml config.toml
 export ONTOLOGY_CONFIG=./config.toml
 export OPENROUTER_API_KEY="sk-or-v1-..."
-```
 
-> 비디오 전처리를 사용하려면 시스템에 `ffmpeg`가 설치되어 있어야 합니다.
-
-### 2. 서버 실행 (HTTP `:8080` + gRPC `:50051`)
-
-```bash
+# Starts HTTP REST on 0.0.0.0:8080 and gRPC on 0.0.0.0:50051
 cargo run --release
 ```
 
-### 3. 동기 추출 요청 예시 (`curl`)
+### 2. Synchronous Extraction (`POST /v1/ontology/extract`)
+
+Ideal for documents, images, and short audio clips (default limit: 20 MB / 60s media):
 
 ```bash
 curl -X POST http://localhost:8080/v1/ontology/extract \
@@ -133,92 +116,456 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
     "schema_mode": "hybrid",
     "output_format": "property_graph",
     "extraction_strategy": "map_reduce_v1",
-    "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash" }
+    "provider": {
+      "name": "openrouter",
+      "model": "google/gemini-2.5-flash"
+    }
   }'
 ```
 
-### 4. 테스트 및 벤치마크 실행
+### 3. Asynchronous Job Extraction (`POST /v1/ontology/jobs`)
+
+Ideal for large videos, long audio recordings, and bulk documents (default limit: 512 MB, streamed to disk spooling):
 
 ```bash
-# 전체 단위·통합 테스트 실행
-cargo test
+# Submit an async extraction job
+JOB_ID=$(curl -s -X POST http://localhost:8080/v1/ontology/jobs \
+  -F "file=@datasets/sample/files/demo_walkthrough.mp4;type=video/mp4" \
+  -F 'options={
+    "schema_mode": "hybrid",
+    "output_format": "auto_ontology_mcp",
+    "extraction_strategy": "map_reduce_v1"
+  }' | jq -r '.job_id')
 
-# 데이터셋 통합 테스트 실행
-cargo test --test dataset_benchmark
+# Poll job status and progress
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq
 
-# 릴리즈 벤치마크 및 임계치(--check) 검증 실행
-cargo run --release --bin ontology_bench -- --check
+# Fetch the completed ontology JSON result
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq
 ```
 
 ---
 
-## API 엔드포인트
+## One Input, Three Output Formats
 
-### HTTP REST API (기본 주소: `0.0.0.0:8080`)
+Given a single unstructured input and schema, the engine builds one internal `OntologyIR` and serializes it into whichever target format your downstream stack expects.
 
-| 메서드 | 경로 | 설명 |
-|---|---|---|
-| `GET` | `/healthz` | 프로세스 Liveness 헬스체크 (`{"status":"ok"}`) |
-| `GET` | `/readyz` | Readiness 상태, 기본 Provider 및 캐시 엔트리 수 조회 |
-| `GET` | `/metrics` | Prometheus 텍스트 포맷 메트릭 노출 |
-| `POST` | `/v1/ontology/extract` | 소용량 멀티모달 동기 온톨로지 추출 (`multipart/form-data`: `file`, `options`) |
-| `POST` | `/v1/ontology/jobs` | 대용량 멀티모달 비동기 Job 접수 (스트리밍 스풀링 후 `job_id` 반환) |
-| `GET` | `/v1/ontology/jobs/{job_id}` | 비동기 Job 상태 및 진행률 조회 |
-| `GET` | `/v1/ontology/jobs/{job_id}/result` | 완료된 비동기 Job의 최종 온톨로지 JSON 결과 조회 |
-| `DELETE` | `/v1/ontology/jobs/{job_id}` | 비동기 Job 취소 및 임시 스풀 파일 정리 |
+**Sample Input**
 
-### gRPC API (기본 주소: `0.0.0.0:50051`, 정의: [`proto/ontology.proto`](proto/ontology.proto))
+```text
+Alex Chen (CTO) architected the Rust-based Ontology Engine v1, and the Core Platform Team
+took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
+```
 
-| RPC (`ontology.v1.OntologyService`) | 요청 → 응답 | 설명 |
-|---|---|---|
-| `ExtractOntology` | `ExtractOntologyRequest` → `ExtractOntologyResponse` | 소용량 동기 온톨로지 추출 |
-| `SubmitExtractionJob` | `stream SubmitJobChunk` → `JobStatusResponse` | 대용량 클라이언트 스트리밍 비동기 Job 접수 |
-| `GetJobStatus` | `JobIdRequest` → `JobStatusResponse` | 비동기 Job 현재 상태 조회 |
-| `WatchJob` | `JobIdRequest` → `stream JobStatusResponse` | 비동기 Job 상태 변화 서버 스트리밍 구독 |
-| `GetJobResult` | `JobIdRequest` → `ExtractOntologyResponse` | 완료된 Job 결과 조회 |
-| `CancelJob` | `JobIdRequest` → `JobStatusResponse` | 비동기 Job 취소 |
+| Format | Best For | Top-Level Keys | Key Characteristics |
+|---|---|---|---|
+| `property_graph` | Graph DBs (e.g. Neo4j), RAG, general APIs | `meta`, `schema`, `entities`, `relations`, `proposed_extensions` | Standard node/edge arrays with full `provenance` metadata and hybrid extension proposals |
+| `json_ld` | Semantic Web, RDF triple stores | `@context`, `meta`, `@graph` | `urn:entity:*` identifiers and `snake_case` typed relation links (`@type: @id`) |
+| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) Knowledge Store ingestion | `meta`, `source`, `entities`, `records`, `concepts`, `passages`, `glossary` | Ready-to-load `define_entity`, `add_records`, and `save_concept` payloads with `_locator` / `_evidence` |
+
+<details>
+<summary><strong>1. <code>property_graph</code> output (click to expand)</strong></summary>
+
+```json
+{
+  "meta": {
+    "input_modality": "text",
+    "schema_mode": "hybrid",
+    "extraction_strategy": "map_reduce_v1",
+    "cache_hit": false,
+    "provider": "openrouter",
+    "model_used": "google/gemini-2.5-flash",
+    "elapsed_ms": 380
+  },
+  "entities": [
+    {
+      "id": "ent_1",
+      "type": "Person",
+      "properties": { "name": "Alex Chen", "role": "CTO" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "ent_2",
+      "type": "Project",
+      "properties": { "name": "Ontology Engine", "language": "Rust", "status": "active" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "ent_3",
+      "type": "Organization",
+      "properties": { "name": "Core Platform Team", "kind": "engineering" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_1",
+      "type": "DESIGNS",
+      "source_id": "ent_1",
+      "target_id": "ent_2",
+      "properties": {},
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "id": "rel_2",
+      "type": "OWNED_BY",
+      "source_id": "ent_2",
+      "target_id": "ent_3",
+      "properties": {},
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    }
+  ],
+  "proposed_extensions": {
+    "entity_types": [
+      {
+        "name": "ExternalService",
+        "description": "External AI model router",
+        "suggested_entities": [{ "name": "OpenRouter" }]
+      }
+    ],
+    "relation_types": [
+      { "name": "USES_SERVICE", "source": "Project", "target": "ExternalService" }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>2. <code>json_ld</code> output (click to expand)</strong></summary>
+
+```json
+{
+  "@context": {
+    "ontology": "https://ontology-anything.org/vocab/",
+    "provenance": "https://ontology-anything.org/vocab/provenance",
+    "Person": "ontology:Person",
+    "Project": "ontology:Project",
+    "Organization": "ontology:Organization",
+    "designs": { "@id": "ontology:designs", "@type": "@id" },
+    "owned_by": { "@id": "ontology:owned_by", "@type": "@id" }
+  },
+  "meta": {
+    "input_modality": "text",
+    "schema_mode": "hybrid",
+    "extraction_strategy": "map_reduce_v1",
+    "cache_hit": false,
+    "provider": "openrouter",
+    "model_used": "google/gemini-2.5-flash",
+    "elapsed_ms": 380
+  },
+  "@graph": [
+    {
+      "@id": "urn:entity:ent_1",
+      "@type": "Person",
+      "name": "Alex Chen",
+      "role": "CTO",
+      "designs": { "@id": "urn:entity:ent_2" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    },
+    {
+      "@id": "urn:entity:ent_2",
+      "@type": "Project",
+      "name": "Ontology Engine",
+      "language": "Rust",
+      "status": "active",
+      "owned_by": { "@id": "urn:entity:ent_3" },
+      "provenance": [
+        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
+      ]
+    }
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary><strong>3. <code>auto_ontology_mcp</code> output (click to expand)</strong></summary>
+
+```json
+{
+  "meta": {
+    "input_modality": "text",
+    "schema_mode": "hybrid",
+    "extraction_strategy": "map_reduce_v1",
+    "cache_hit": false,
+    "provider": "openrouter",
+    "model_used": "google/gemini-2.5-flash",
+    "elapsed_ms": 380
+  },
+  "source": {
+    "title": "Architecture Review Note",
+    "kind": "text",
+    "author": "Alex Chen"
+  },
+  "entities": [
+    {
+      "name": "Person",
+      "table": "persons",
+      "description": "Team member or stakeholder mentioned in the source",
+      "keys": ["name"],
+      "columns": [
+        { "name": "name", "type": "text", "display_name": "Name", "required": true },
+        { "name": "role", "type": "text", "display_name": "Role", "required": false }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "entity": "Person",
+      "on_conflict": "update",
+      "create_missing_refs": true,
+      "rows": [
+        {
+          "name": "Alex Chen",
+          "role": "CTO",
+          "_locator": "chars 0-165",
+          "_evidence": "Alex Chen (CTO) architected the Rust-based Ontology Engine v1."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Alex Chen",
+      "description": "Alex Chen (Person)",
+      "locator": "chars 0-165",
+      "evidence": "Alex Chen (CTO) architected the Rust-based Ontology Engine v1.",
+      "relations": [
+        {
+          "relation": "designs",
+          "target": "Ontology Engine",
+          "description": "designs -> Ontology Engine"
+        }
+      ]
+    }
+  ],
+  "passages": [],
+  "glossary": []
+}
+```
+
+</details>
 
 ---
 
-## 저장소 디렉토리 구조
+## Benchmarks
+
+Measured with `cargo run --release --bin ontology_bench -- --check` against the 7-sample multimodal dataset (`ontology-anything-sample-v1` v1.0.0) on Apple M5 Max (18-core, 36 GiB RAM, `rustc 1.100.0`, `ffmpeg 9.0.2`) using the deterministic offline `DatasetBenchmarkProvider` (`simulated_ai_ms=5ms`).
+
+| Benchmark Suite | Key Metrics | `--release` Result | Status |
+|---|---|---|---|
+| **Suite 1: Multimodal E2E (BLAKE3 Cache)** | Warm hit rate / Warm AI calls / Peak speedup | **100.0% (70/70)** / **0 calls** / **4,234.5x** (`video_demo_walkthrough`: `111.23ms` &rarr; `0.026ms`) | PASS |
+| **Suite 2: Preprocessing (CPU-only)** | Text (6 chunks) / 1080p PNG resize / 3s WAV / 3s MP4 | `0.007ms` (`781 MB/s`) / `18.82ms` / `0.001ms` / `43.73ms` | PASS |
+| **Suite 3: Union-Find Resolution & Validation** | 200-entity merge / Dedup ratio / Schema validation | `20.17ms` / **72.5%** (`200` &rarr; `55`) / `0.0060ms` (`0` violations) | PASS |
+| **Suite 4: Concurrency & Backpressure** | 24 concurrent vs. limit 8 / Throughput / Success p95 | **8** OK, **16** `429`, **0** errors / **976.7 req/s** / `24.47ms` | PASS |
+
+For full per-sample latency distributions, threshold assertions, and end-to-end sample payloads, see the detailed report in [docs/benchmark-results.md](docs/benchmark-results.md).
+
+---
+
+## API Reference
+
+### HTTP REST API (default: `0.0.0.0:8080`)
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/healthz` | Process liveness probe (`{"status":"ok"}`) |
+| `GET` | `/readyz` | Readiness status, default provider name, and active cache entry count |
+| `GET` | `/metrics` | Prometheus text-format metrics (latency, throughput, cache hits, AI usage) |
+| `POST` | `/v1/ontology/extract` | Synchronous multimodal extraction (`multipart/form-data`: `file`, `options`) |
+| `POST` | `/v1/ontology/jobs` | Asynchronous large-file job submission (streamed spooling, returns `job_id`) |
+| `GET` | `/v1/ontology/jobs/{job_id}` | Query asynchronous job status and stage progress |
+| `GET` | `/v1/ontology/jobs/{job_id}/result` | Fetch the completed ontology JSON result for a job |
+| `DELETE` | `/v1/ontology/jobs/{job_id}` | Cancel an active job and clean up its temporary spool file |
+
+### gRPC API (default: `0.0.0.0:50051`, schema: [proto/ontology.proto](proto/ontology.proto))
+
+| RPC (`ontology.v1.OntologyService`) | Request &rarr; Response | Description |
+|---|---|---|
+| `ExtractOntology` | `ExtractOntologyRequest` &rarr; `ExtractOntologyResponse` | Synchronous extraction for small payloads |
+| `SubmitExtractionJob` | `stream SubmitJobChunk` &rarr; `JobStatusResponse` | Client-streaming upload for large async jobs |
+| `GetJobStatus` | `JobIdRequest` &rarr; `JobStatusResponse` | Unary status check for an async job |
+| `WatchJob` | `JobIdRequest` &rarr; `stream JobStatusResponse` | Server-streaming subscription for live job state updates |
+| `GetJobResult` | `JobIdRequest` &rarr; `ExtractOntologyResponse` | Retrieve the final serialized ontology payload |
+| `CancelJob` | `JobIdRequest` &rarr; `JobStatusResponse` | Cancel a queued or running job |
+
+---
+
+## Configuration
+
+Load settings via `ONTOLOGY_CONFIG=./config.toml` (supports TOML and YAML) and provide your OpenRouter key through `OPENROUTER_API_KEY`. Excerpt from [config.example.toml](config.example.toml):
+
+```toml
+[server]
+http_addr = "0.0.0.0:8080"
+grpc_addr = "0.0.0.0:50051"
+
+[limits]
+sync_max_bytes = 20971520       # 20 MB
+async_max_bytes = 536870912     # 512 MB
+sync_max_media_secs = 60
+max_concurrent_requests = 16
+max_concurrent_ai_calls = 8
+max_concurrent_jobs = 8
+job_ttl_secs = 3600
+
+[cache]
+max_entries = 1024
+
+[preprocessing]
+text_chunk_chars = 3000
+text_overlap_ratio = 0.12
+image_max_dimension = 1280
+audio_window_secs = 30
+audio_overlap_secs = 3
+video_keyframe_interval_secs = 5
+
+[provider]
+default_provider = "openrouter"
+
+[provider.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+text_model = "google/gemini-2.5-flash"
+vision_model = "google/gemini-2.5-flash"
+audio_model = "google/gemini-2.5-flash"
+fallback_models = ["openai/gpt-4o-mini", "anthropic/claude-3.5-haiku"]
+timeout_secs = 60
+max_retries = 3
+base_backoff_ms = 200
+```
+
+---
+
+## Extensibility
+
+Both the AI backend and the extraction algorithm are abstracted behind async Rust traits so you can plug in custom providers (e.g. Ollama, vLLM, native Gemini/Anthropic/OpenAI, or local ONNX/Candle runtimes) and custom pipelines without touching server or serializer code.
+
+### Custom AI Provider (`ModelProvider`)
+
+Implement `ModelProvider` in `src/provider/mod.rs` and register it with `ProviderRegistry`:
+
+```rust
+#[async_trait]
+pub trait ModelProvider: Send + Sync {
+    fn name(&self) -> &str;
+
+    fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
+        ProviderCapabilities::default()
+    }
+
+    fn default_model_for(&self, modality: Modality) -> String;
+
+    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
+}
+```
+
+### Custom Extraction Strategy (`ExtractionStrategy`)
+
+Implement `ExtractionStrategy` in `src/pipeline/mod.rs` and register it with `StrategyRegistry`. Individual stages (`SchemaInducer`, `EntityResolver`, `SchemaValidator`) are also exposed as independent traits for targeted experimentation and benchmarking:
+
+```rust
+#[async_trait]
+pub trait ExtractionStrategy: Send + Sync {
+    fn name(&self) -> &str;
+
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR>;
+}
+```
+
+---
+
+## Development & Testing
+
+All tests and benchmarks run completely offline with deterministic mock providers — no external API key required:
+
+```bash
+# Run the full unit and integration test suite
+cargo test
+
+# Run the 7-sample multimodal dataset integration tests
+cargo test --test dataset_benchmark
+
+# Run the 4-suite release benchmark with automated threshold verification
+cargo run --release --bin ontology_bench -- --check
+
+# Export full benchmark metrics to JSON
+cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
+```
+
+---
+
+## Repository Layout
 
 ```text
 .
-├── Cargo.toml                 # 크레이트 메타데이터 및 의존성 정의
-├── build.rs                   # tonic-build 기반 gRPC Protobuf 코드 생성
-├── config.example.toml        # 서버·제한·캐시·전처리·OpenRouter 설정 예시
+├── Cargo.toml                   # Crate metadata and dependencies
+├── build.rs                     # tonic-build gRPC Protobuf code generation
+├── config.example.toml          # Reference server, limits, cache, preprocessing, and OpenRouter config
 ├── proto/
-│   └── ontology.proto         # gRPC OntologyService Protobuf 스키마
+│   └── ontology.proto           # gRPC OntologyService Protobuf definition
 ├── datasets/
 │   └── sample/
-│       ├── manifest.json      # 멀티모달 7종 샘플 매니페스트 (v1.0.0)
-│       ├── files/             # 텍스트, 이미지, 오디오, 비디오 샘플 파일
-│       └── schemas/           # org_project.json, incident_postmortem.json
+│       ├── manifest.json        # 7-sample multimodal dataset manifest (v1.0.0)
+│       ├── files/               # Text, image, audio, and video sample inputs
+│       └── schemas/             # org_project.json, incident_postmortem.json
 ├── docs/
-│   ├── benchmark.md           # 벤치마크 개요 및 실행 가이드
-│   ├── benchmark-results.md   # 릴리즈 벤치마크 상세 결과 보고서 및 입출력 예시
-│   └── prd/                   # 제품 요구사항 문서 (PRD)
+│   ├── benchmark.md             # Benchmark methodology and usage guide
+│   ├── benchmark-results.md     # Detailed --release benchmark report and I/O examples
+│   └── prd/                     # Product requirements documentation
 ├── src/
-│   ├── main.rs                # HTTP/gRPC 서버 엔트리포인트
-│   ├── lib.rs                 # 라이브러리 모듈 공개
-│   ├── config.rs              # TOML/YAML 및 환경 변수 설정 로더
-│   ├── error.rs               # HTTP/gRPC 에러 매핑 타입
-│   ├── metrics.rs             # Prometheus 메트릭 수집기
-│   ├── dataset.rs             # 샘플 매니페스트 로더 및 DatasetBenchmarkProvider
-│   ├── api/                   # OntologyEngine 코어, HTTP(Axum), gRPC(Tonic) 핸들러
-│   ├── cache/                 # BLAKE3 기반 LRU 콘텐츠 캐시
-│   ├── ir/                    # 내부 통합 온톨로지 IR 및 Provenance 모델
-│   ├── jobs/                  # 비동기 Job 관리자 및 임시 스풀링/TTL 정리
-│   ├── pipeline/              # ExtractionStrategy, map_reduce_v1, Union-Find resolver, validator
-│   ├── preprocess/            # 텍스트·이미지·오디오·비디오 매직 바이트 탐지 및 전처리
-│   ├── provider/              # ModelProvider trait, OpenRouterProvider, MockProvider
-│   ├── schema/                # 사용자 정의 온톨로지 스키마 파싱 및 검증
-│   ├── serializer/            # property_graph, json_ld, auto_ontology_mcp 직렬화기
+│   ├── main.rs                  # HTTP + gRPC server entrypoint
+│   ├── lib.rs                   # Library exports
+│   ├── config.rs                # TOML/YAML and environment configuration loader
+│   ├── error.rs                 # Unified HTTP/gRPC error mapping
+│   ├── metrics.rs               # Prometheus metrics collector
+│   ├── dataset.rs               # Sample manifest loader and DatasetBenchmarkProvider
+│   ├── api/                     # OntologyEngine core, Axum HTTP, and Tonic gRPC handlers
+│   ├── cache/                   # BLAKE3-keyed LRU content cache
+│   ├── ir/                      # Unified OntologyIR and Provenance data models
+│   ├── jobs/                    # Async job manager, streaming disk spooling, and TTL cleanup
+│   ├── pipeline/                # ExtractionStrategy, map_reduce_v1, Union-Find resolver, validator
+│   ├── preprocess/              # Magic-byte detection and text/image/audio/video preprocessors
+│   ├── provider/                # ModelProvider trait, OpenRouterProvider, MockProvider
+│   ├── schema/                  # Custom ontology schema parser and validator
+│   ├── serializer/              # property_graph, json_ld, and auto_ontology_mcp serializers
 │   └── bin/
-│       └── ontology_bench.rs  # 4개 스위트 벤치마크 CLI 바이너리
+│       └── ontology_bench.rs    # 4-suite release benchmark CLI
 └── tests/
-    ├── api_http_grpc.rs       # HTTP/gRPC API 통합 테스트
-    ├── dataset_benchmark.rs   # 7종 샘플 데이터셋 통합 테스트
-    ├── e2e_multimodal.rs      # 멀티모달 4종 E2E 테스트
-    └── pipeline_and_provider.rs # 파이프라인 전략·Provider 교체성 테스트
+    ├── api_http_grpc.rs         # HTTP and gRPC API integration tests
+    ├── dataset_benchmark.rs     # 7-sample multimodal dataset tests
+    ├── e2e_multimodal.rs        # 4-modality end-to-end extraction tests
+    └── pipeline_and_provider.rs # Strategy and provider pluggability tests
 ```
+
+---
+
+## Design Scope
+
+`ontology-anything` v1 is intentionally focused on high-throughput, stateless extraction:
+
+- **Stateless transformation** — long-term graph storage and cross-request graph querying (Cypher/SPARQL) are delegated to downstream stores.
+- **Direct upload only** — inputs arrive via HTTP multipart/streaming or gRPC streaming; remote URL and object-storage fetching are deferred beyond v1.
+- **API-first microservice** — ships HTTP REST, gRPC, health probes, and Prometheus metrics without a bundled web dashboard.
+- **OpenRouter-first provider** — ships with a production-ready `OpenRouterProvider` while keeping the `ModelProvider` trait ready for local (vLLM/Ollama/ONNX/Candle) or native cloud adapters.
+- **Finite file and stream processing** — supports bounded uploads rather than continuous live streams (WebRTC/RTMP).
