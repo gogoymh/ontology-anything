@@ -444,21 +444,58 @@ def draw_graph(cv, f):
                 cv.sparkle(sx, sy, (age + s) % 5 % 3, rb(s * 2 + age))
 
 
+TAG_LEFT, TAG_RIGHT = "ANY DATA", "ONTOLOGY"
+TAG_Y = 72
+TAG_W = len(TAG_LEFT) * 6 + 4 + 3 * 6 + 4 + len(TAG_RIGHT) * 6 - 1  # glyphs only, no cursor
+TAG_X = (W - TAG_W) // 2  # centered under the engine
+TAG_GAP = 7               # space between the phrase and its side rails
+
+
+def draw_rail(cv, f, x_near, x_far, side):
+    """Rainbow data rail beside the tagline; bits flow toward the phrase.
+    side=-1 is the left rail (flows right), side=1 the mirrored right rail."""
+    y = TAG_Y + 3
+    n = abs(x_far - x_near)
+    for d in range(n + 1):
+        x = x_near + side * d
+        phase = (d + f) % 6  # moving dashes: 1 px/frame, period 6 divides FRAMES
+        if phase < 3:
+            cv.set(x, y, rb(d // 4 - f // 2) if phase < 2 else DIM)
+        elif d % 2 == 0:
+            cv.set(x, y, GRID)
+    # end caps: a small diamond far out, a chevron pointing at the phrase
+    fx = x_far
+    glow = (f // 5 + (side > 0)) % 2
+    for dx, dy in ((0, -2), (-1, -1), (1, -1), (-2, 0), (2, 0), (-1, 1), (1, 1), (0, 2)):
+        cv.set(fx + dx, y + dy, rb(f // 3 + (6 if side > 0 else 0)))
+    cv.set(fx, y, WHITE if glow else YELLOW)
+    for k in range(3):
+        cv.set(x_near - side * k, y - 2 + k, WHITE if k == 2 else GRAY)
+        cv.set(x_near - side * k, y + 2 - k, WHITE if k == 2 else GRAY)
+    # a twinkle hops along the rail
+    tx = x_near + side * (((f * 2) % (n * 2)) // 2 if n else 0)
+    if (f // 2) % 4 == 0:
+        cv.sparkle(tx, y, 1, rb(f // 4 + (3 if side > 0 else 9)))
+
+
 def draw_tagline(cv, f):
-    left, right = "ANY DATA", "ONTOLOGY"
-    y = 72
-    for i, ch in enumerate(left):
-        cv.glyph(ch, 10 + i * 6, y, GRAY)
-    arrow_x = 10 + len(left) * 6 + 4
+    y = TAG_Y
+    x0 = TAG_X
+    for i, ch in enumerate(TAG_LEFT):
+        cv.glyph(ch, x0 + i * 6, y, GRAY)
+    arrow_x = x0 + len(TAG_LEFT) * 6 + 4
     for k in range(3):
         on = (f // 3 - k) % 3
         cv.glyph(">", arrow_x + k * 6, y, (rb(6 + k * 2 + f // 2), DIM, GRID)[on])
     rx = arrow_x + 3 * 6 + 4
-    for i, ch in enumerate(right):
+    for i, ch in enumerate(TAG_RIGHT):
         cv.glyph(ch, rx + i * 6 + 1, y + 1, DPURPLE)
         cv.glyph(ch, rx + i * 6, y, rb(i - f // 2))
     if (f // 6) % 2 == 0:  # blinking cursor
-        cv.rect(rx + len(right) * 6, y, 4, 7, WHITE)
+        cv.rect(rx + len(TAG_RIGHT) * 6, y, 4, 7, WHITE)
+    # symmetric rails fill the bottom corners so the phrase sits in a balanced frame
+    draw_rail(cv, f, x0 - TAG_GAP, 8, -1)
+    draw_rail(cv, f, x0 + TAG_W + TAG_GAP, W - 9, 1)
 
 
 def render(f):
