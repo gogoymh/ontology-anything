@@ -1,0 +1,13 @@
+{
+  "key": "d10a1c75ba80e531f7f794032bbdeeb88bbce2ce4b2998854feec666994d5a06",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "914a3bb560c787549c2b6b0d39cb41a281d109915c0375c505dd227b3c390cf9",
+  "content": "{\"entities\":[{\"id\":\"project-atlas\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[\"Project Atlas\"],\"evidence\":\"Project Atlas\"},{\"id\":\"olivia-grant\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Olivia Grant\"],\"evidence\":\"Olivia Grant\"}],\"relations\":[{\"type\":\"LEADS\",\"source_id\":\"olivia-grant\",\"target_id\":\"project-atlas\",\"evidence\":\"Project Atlas Led by Olivia Grant\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 2306,
+  "reported_cost_usd": 0.0013505,
+  "recorded_at": "2026-12-06T10:12:41.992309+00:00"
+}

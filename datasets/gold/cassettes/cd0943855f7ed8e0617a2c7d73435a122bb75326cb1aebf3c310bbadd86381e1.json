@@ -1,0 +1,13 @@
+{
+  "key": "cd0943855f7ed8e0617a2c7d73435a122bb75326cb1aebf3c310bbadd86381e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a44df07ecb07890e50d863dfd2e3f5732c95b92e6ea5d5284d731f27aa848ae8",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Robert Hill\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Irongate Security\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Linda Scott\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Phoenix\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 956,
+  "cached_tokens": 0,
+  "completion_tokens": 207,
+  "latency_ms": 1583,
+  "reported_cost_usd": 0.001099,
+  "recorded_at": "2026-12-06T10:38:44.341690+00:00"
+}

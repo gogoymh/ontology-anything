@@ -1,0 +1,13 @@
+{
+  "key": "631df6cc479f0a308bac6022ed586ad8ec19c9f333a59e108273887ceba9e2d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e2953e1262d8ec2ea23f8e5457937594aadcca3b3d240d61be42d2456db2fec9",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Sun Valley Farms\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 13354,\n          \"evidence\": \"Sun Valley Farms develops CropWatch\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"CropWatch\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 13354,\n          \"evidence\": \"Sun Valley Farms develops CropWatch\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Fresno\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 13354,\n          \"evidence\": \"Sun Valley Farms is located in Fresno\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Emily Stone\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 13354,\n          \"evidence\": \"Emily Stone works for Sun Valley Farms\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 949,
+  "cached_tokens": 0,
+  "completion_tokens": 493,
+  "latency_ms": 3412,
+  "reported_cost_usd": 0.0019535,
+  "recorded_at": "2026-12-06T10:38:40.144895+00:00"
+}

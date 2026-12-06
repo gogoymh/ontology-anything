@@ -224,6 +224,8 @@ fn preprocess_wav(
                 start_ms: Some(start_ms),
                 end_ms: Some(end_ms.max(start_ms + 1)),
                 evidence: None,
+                bbox: None,
+                verified: None,
             },
         });
 

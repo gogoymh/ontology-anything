@@ -1,0 +1,13 @@
+{
+  "key": "ebe1de74abeae1bd6734ddfdc10669b7578c62a9eae5d0c9fa5cdbc7b77a2c44",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"river-stone-energy\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"River Stone Energy\"],\"evidence\":\"River Stone Energy\"},{\"id\":\"houston\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"Houston\"],\"evidence\":\"Based In Houston\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"river-stone-energy\",\"target_id\":\"houston\",\"evidence\":\"River Stone Energy Based In Houston\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 6487,
+  "reported_cost_usd": 0.0013565,
+  "recorded_at": "2026-12-06T10:40:04.563026+00:00"
+}

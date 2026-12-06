@@ -1,0 +1,13 @@
+{
+  "key": "bfeb525275e7d500d5263cf44f1fb1666684d26472453bb7aec995fff6a0e5bb",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ca28f10a0f8b25a66b42f6154401092710c59551702b2961c6d8a1efcc992ee1",
+  "content": "T|t1|0-2000|Good morning.\nT|t2|2000-3000|This is the weekly update.\nT|t3|3000-5000|Liam Rox works for Silver Lake Bank.\nT|t4|6000-9000|Silver Lake Bank is based in Boston.\nT|t5|10000-12000|Liam Rox leads project anchor.\nE|e1|Person|Liam Rox|t3,t5\nE|e2|Organization|Silver Lake Bank|t3,t4\nE|e3|Location|Boston|t4\nE|e4|Project|project anchor|t5\nR|WORKS_FOR|e1|e2|t3\nR|LOCATED_IN|e2|e3|t4\nR|LEADS|e1|e4|t5",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 6686,
+  "reported_cost_usd": 0.000266,
+  "recorded_at": "2026-12-06T10:16:30.752285+00:00"
+}

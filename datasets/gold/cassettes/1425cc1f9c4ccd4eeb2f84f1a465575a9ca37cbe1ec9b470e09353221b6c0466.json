@@ -1,0 +1,13 @@
+{
+  "key": "1425cc1f9c4ccd4eeb2f84f1a465575a9ca37cbe1ec9b470e09353221b6c0466",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|47,47,260,40|Quarterly Review\nO|o2|47,247,230,25|Amber Foods is based In Chicago.\nO|o3|47,300,270,25|Peter Grant works for Amber Foods.\nO|o4|47,353,290,25|Peter Grant leads Project Harvest.\nO|o5|47,406,250,25|Project Harvest uses FarmLink.\nE|e1|Organization|Amber Foods|o2\nE|e2|Location|Chicago|o2\nR|LOCATED_IN|e1|e2|o2\nE|e3|Person|Peter Grant|o3,o4\nE|e4|Organization|Amber Foods|o3\nR|WORKS_FOR|e3|e4|o3\nE|e5|Project|Project Harvest|o4,o5\nR|LEADS|e3|e5|o4\nE|e6|Product|FarmLink|o5\nR|USES|e5|e6|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 7519,
+  "reported_cost_usd": 0.0001914,
+  "recorded_at": "2026-12-06T10:41:26.486533+00:00"
+}

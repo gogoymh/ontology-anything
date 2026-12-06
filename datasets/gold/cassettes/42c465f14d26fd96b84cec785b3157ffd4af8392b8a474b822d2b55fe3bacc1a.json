@@ -1,0 +1,13 @@
+{
+  "key": "42c465f14d26fd96b84cec785b3157ffd4af8392b8a474b822d2b55fe3bacc1a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9a6e4098d59d7bbe10b2e7b8ea5435b79374a7b2c1fac1d65639bfef200b6634",
+  "content": "E|e1|Organization|Arcadia Bio|s1\nE|e2|Location|Toronto|s1\nE|e3|Product|GeneMap|s1\nE|e4|Person|Lena Novak|s2\nE|e5|Project|Project Willow|s2\nE|e6|Person|Marcus Lee|s3\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s1\nR|WORKS_FOR|e4|e1|s2\nR|LEADS|e4|e5|s2\nR|USES|e5|e3|s2\nR|WORKS_FOR|e6|e1|s3",
+  "prompt_tokens": 513,
+  "cached_tokens": 0,
+  "completion_tokens": 165,
+  "latency_ms": 1403,
+  "reported_cost_usd": 0.0001173,
+  "recorded_at": "2026-12-06T10:40:45.081099+00:00"
+}

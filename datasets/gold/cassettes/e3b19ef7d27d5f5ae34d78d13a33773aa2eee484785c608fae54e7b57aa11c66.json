@@ -1,0 +1,13 @@
+{
+  "key": "e3b19ef7d27d5f5ae34d78d13a33773aa2eee484785c608fae54e7b57aa11c66",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "af557795fb8ac5d87613a0ee724bd8c1cc47db06adb1de9117f3edb3cc7d3c14",
+  "content": "{\"entities\":[{\"id\":\"Sofia Alvarez\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Alvarez\" ] , \"evidence\" : \"Sofia Alvarez its new chief operating officer\" } , { \"id\" : \"Brightline Energy\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"Brightline Energy today named Sofia Alvarez\" } , { \"id\" : \"Madrid\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"office in Madrid\" } , { \"id\" : \"Project Solstice\" , \"type\" : \"Project\" , \"properties\" : { } , \"evidence\" : \"Project Solstice, a Brightline Energy program\" } , { \"id\" : \"GridPilot\" , \"type\" : \"Product\" , \"properties\" : { } , \"evidence\" : \"GridPilot software\" } , { \"id\" : \"Voltana Systems\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"Voltana Systems, a supplier\" } , { \"id\" : \"Lyon\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"based in Lyon\" } ] , \"relations\" : [ { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Sofia Alvarez\" , \"target_id\" : \"Brightline Energy\" , \"evidence\" : \"Brightline Energy today named Sofia Alvarez its new chief operating officer\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Brightline Energy\" , \"target_id\" : \"Madrid\" , \"evidence\" : \"Madrid, where Brightline Energy is based\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Sofia Alvarez\" , \"target_id\" : \"Project Solstice\" , \"evidence\" : \"She will lead Project Solstice\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"Project Solstice\" , \"target_id\" : \"Brightline Energy\" , \"evidence\" : \"Project Solstice, a Brightline Energy program\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Solstice\" , \"target_id\" : \"GridPilot\" , \"evidence\" : \"Project Solstice... uses GridPilot software\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Voltana Systems\" , \"target_id\" : \"GridPilot\" , \"evidence\" : \"GridPilot is developed by Voltana Systems\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Voltana Systems\" , \"target_id\" : \"Lyon\" , \"evidence\" : \"Voltana Systems, a supplier based in Lyon\" } ] }",
+  "prompt_tokens": 1114,
+  "cached_tokens": 0,
+  "completion_tokens": 636,
+  "latency_ms": 4119,
+  "reported_cost_usd": 0.002465,
+  "recorded_at": "2026-12-06T10:17:07.012388+00:00"
+}

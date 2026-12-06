@@ -1,0 +1,13 @@
+{
+  "key": "791b240ca78ddf5af530acf141a51d360a60decedafe4634abf85d0da39a7d3d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c628e0de87112c15dd0acb0d00ac0ed13f0c0f8746f09b2c561210d8e28622b2",
+  "content": "{\"entities\":[{\"id\":\"Project Spark\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Spark\"},{\"id\":\"PowerGrid\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"PowerGrid\"}],\"relations\":[{\"type\":\"USES\",\"source_id\":\"Project Spark\",\"target_id\":\"PowerGrid\",\"evidence\":\"Project Spark Uses PowerGrid\",\"id\":\"Project Spark_USES_PowerGrid\",\"properties\":{}}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 3049,
+  "reported_cost_usd": 0.0013325,
+  "recorded_at": "2026-12-06T10:40:01.125435+00:00"
+}

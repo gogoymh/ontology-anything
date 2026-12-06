@@ -1,0 +1,13 @@
+{
+  "key": "b30ff0b4a2c1547a45d6c8a668cb90085f3f08a4b9c72e0b0fb3dedb7f0f94eb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f7ada1c1a8b1358fcf3fe9a513c1c96b980af3d055eec628f19c917ce792fe6a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"한결소프트웨어\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"한결소프트웨어는 대전에 본사를 둔 회사다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"대전\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"대전에 본사를 둔\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"김서연\",\n        \"role\": \"팀장\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"김서연 팀장은 한결소프트웨어에서 일하며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"등대\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 등대를 이끈다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"클라우드박스\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"클라우드박스를 사용한다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1055,
+  "cached_tokens": 0,
+  "completion_tokens": 630,
+  "latency_ms": 3559,
+  "reported_cost_usd": 0.0024175,
+  "recorded_at": "2026-12-06T10:11:00.383755+00:00"
+}

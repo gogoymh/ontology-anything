@@ -1,0 +1,13 @@
+{
+  "key": "fc97f8abc6557d9ac931fc483cf2c331f413a9b241d74cb3e6e4fc263a2811aa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2118efd0aadd38c1c9b7cc1e6469273169e9473386112f36c1ff4ab15d2e1b6",
+  "content": "{\"entities\":[{\"id\":\"한유진\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"한유진 박사\"],\"evidence\":\"오름바이오의 한유진 박사는\"},{\"id\":\"오름바이오\",\"type\":\"Organization\",\"properties\":{\n  },\"evidence\":\"오름바이오의\"},{\"id\":\"프로젝트 새싹\",\"type\":\"Project\",\"properties\":{\n  },\"evidence\":\"프로젝트 새싹의 책임자다\"},{\"id\":\"인천\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"인천에 연구소를 두고 있으며\"},{\"id\":\"셀스캔\",\"type\":\"Product\",\"properties\":{\n  },\"evidence\":\"분석 플랫폼 셀스캔을 개발했다\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"한유진\",\"target_id\":\"오름바이오\",\"evidence\":\"오름바이오의 한유진 박사\"},{\"type\":\"LEADS\",\"source_id\":\"한유진\",\"target_id\":\"프로젝트 새싹\",\"evidence\":\"한유진 박사는 신약 후보 탐색 과제 프로젝트 새싹의 책임자다\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"오름바이오\",\"target_id\":\"인천\",\"evidence\":\"오름바이오는 인천에 연구소를 두고 있으며\"},{\"type\":\"DEVELOPS\",\"source_id\":\"오름바이오\",\"target_id\":\"셀스캔\",\"evidence\":\"오름바이오는 ... 분석 플랫폼 셀스캔을 개발했다\"},{\"type\":\"PART_OF\",\"source_id\":\"프로젝트 새싹\",\"target_id\":\"오름바이오\",\"evidence\":\"오름바이오의 ... 프로젝트 새싹\"},{\"type\":\"USES\",\"source_id\":\"프로젝트 새싹\",\"target_id\":\"셀스캔\",\"evidence\":\"프로젝트 새싹은 셀스캔을 활용한다\"}]}",
+  "prompt_tokens": 1130,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 2327,
+  "reported_cost_usd": 0.001702,
+  "recorded_at": "2026-12-06T10:18:24.694265+00:00"
+}

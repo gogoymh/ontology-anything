@@ -1,0 +1,13 @@
+{
+  "key": "25a3e59c85fdb94d518738e1d1af25455befc9a3720366b6309d4fc63f0f6c8b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aa3bcbdf8f50085c52dad7a4a2caf8e32029dfaab980caffb2eddc02230f2bce",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Grace Liu\",\n        \"role\": \"product director\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Nimbus Health\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"CareFlow\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Boston\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Beacon\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1030,
+  "cached_tokens": 0,
+  "completion_tokens": 256,
+  "latency_ms": 1731,
+  "reported_cost_usd": 0.001283,
+  "recorded_at": "2026-12-06T10:17:30.073039+00:00"
+}

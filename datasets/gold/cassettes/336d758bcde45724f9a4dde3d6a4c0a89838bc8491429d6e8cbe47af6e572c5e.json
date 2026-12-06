@@ -1,0 +1,13 @@
+{
+  "key": "336d758bcde45724f9a4dde3d6a4c0a89838bc8491429d6e8cbe47af6e572c5e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "c628e0de87112c15dd0acb0d00ac0ed13f0c0f8746f09b2c561210d8e28622b2",
+  "content": "{\"entities\":[{\"id\":\"1\",\"type\":\"Organization\",\"properties\":{\"name\":\"Maple Health\"},\"evidence\":\"Maple Health\"},{\"id\":\"2\",\"type\":\"Location\",\"properties\":{\"name\":\"Ottawa\"},\"evidence\":\"Office: Ottawa\"}],\"relations\":[{\"id\":\"1\",\"type\":\"LOCATED_IN\",\"source_id\":\"1\",\"target_id\":\"2\",\"properties\":{},\"evidence\":\"Office: Ottawa\"}]}",
+  "prompt_tokens": 14939,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 182364,
+  "reported_cost_usd": 0.00229305,
+  "recorded_at": "2026-12-06T10:15:56.510243+00:00"
+}

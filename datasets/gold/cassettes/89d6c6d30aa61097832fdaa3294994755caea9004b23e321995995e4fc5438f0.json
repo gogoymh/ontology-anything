@@ -1,0 +1,13 @@
+{
+  "key": "89d6c6d30aa61097832fdaa3294994755caea9004b23e321995995e4fc5438f0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5faacac78c134a8882da0c0aa7b0967927cee011af6cebd09745b81fe612ab19",
+  "content": "E|e1|Person|Ana Costa|s2|role=principal engineer\nE|e2|Organization|Seabird Aerospace|s2\nE|e3|Location|Porto|s2\nE|e4|Person|David Kim|s3|role=test pilot\nE|e5|Organization|Kepler Robotics|s4,s5\nE|e6|Person|Elif Demir|s4|role=lead\nE|e7|Project|Project Nova|s4\nE|e8|Location|Istanbul|s5\nE|e9|Product|ArmSuite|s5\nR|WORKS_FOR|e1|e2|s2\nR|LOCATED_IN|e2|e3|s2\nR|WORKS_FOR|e4|e2|s3\nR|LEADS|e6|e7|s4\nR|PART_OF|e7|e5|s4\nR|LOCATED_IN|e5|e8|s5\nR|DEVELOPS|e5|e9|s5",
+  "prompt_tokens": 525,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 2022,
+  "reported_cost_usd": 0.0001489,
+  "recorded_at": "2026-12-06T10:40:57.271199+00:00"
+}

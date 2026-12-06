@@ -1,0 +1,13 @@
+{
+  "key": "e02afc86478286d41e1d3574f5f12eac817f980044a89dc6bbc47f0625761e58",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "120366ab550e82ed2bd477041f542b2ac6ddcfb6a9978edd740baa4637e27cd0",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"한유진\",\n        \"role\": \"박사\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"오름바이오\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"프로젝트 새싹\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"인천\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"셀스캔\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1052,
+  "cached_tokens": 0,
+  "completion_tokens": 263,
+  "latency_ms": 1826,
+  "reported_cost_usd": 0.001315,
+  "recorded_at": "2026-12-06T10:18:26.521778+00:00"
+}

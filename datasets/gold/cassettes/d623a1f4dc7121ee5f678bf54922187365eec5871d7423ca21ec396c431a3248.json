@@ -1,0 +1,13 @@
+{
+  "key": "d623a1f4dc7121ee5f678bf54922187365eec5871d7423ca21ec396c431a3248",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "94b9786cfb5cf7d447679d75719f1e0636df1bbeb0b612009ddf30744aa25bf5",
+  "content": "{\"entities\":[{\"id\":\"한결소프트웨어\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [  \n  ] , \"evidence\" : \"한결소프트웨어는 대전에 본사를 둔 회사다.\" } , { \"id\" : \"대전\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [  \n  ] , \"evidence\" : \"대전에 본사를 둔\" } , { \"id\" : \"김서연\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [  \n  ] , \"evidence\" : \"김서연 팀장은 한결소프트웨어에서 일하며\" } , { \"id\" : \"프로젝트 등대\" , \"type\" : \"Project\" , \"properties\" : {  \n  } , \"aliases\" : [  \n  ] , \"evidence\" : \"프로젝트 등대를 이끈다.\" } , { \"id\" : \"클라우드박스\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"aliases\" : [  \n  ] , \"evidence\" : \"클라우드박스를 사용한다.\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"한결소프트웨어\" , \"target_id\" : \"대전\" , \"evidence\" : \"한결소프트웨어는 대전에 본사를 둔 회사다.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"김서연\" , \"target_id\" : \"한결소프트웨어\" , \"evidence\" : \"김서연 팀장은 한결소프트웨어에서 일하며\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"김서연\" , \"target_id\" : \"프로젝트 등대\" , \"evidence\" : \"김서연 팀장은 ... 프로젝트 등대를 이끈다.\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"프로젝트 등대\" , \"target_id\" : \"한결소프트웨어\" , \"evidence\" : \"프로젝트 등대는 한결소프트웨어의 사내 과제로\" } , { \"type\" : \"USES\" , \"source_id\" : \"프로젝트 등대\" , \"target_id\" : \"클라우드박스\" , \"evidence\" : \"프로젝트 등대는 ... 클라우드박스를 사용한다.\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"한결소프트웨어\" , \"target_id\" : \"클라우드박스\" , \"evidence\" : \"한결소프트웨어는 클라우드박스를 직접 개발했다.\" } ] }",
+  "prompt_tokens": 1162,
+  "cached_tokens": 0,
+  "completion_tokens": 633,
+  "latency_ms": 4018,
+  "reported_cost_usd": 0.00248,
+  "recorded_at": "2026-12-06T10:10:56.823553+00:00"
+}

@@ -164,6 +164,8 @@ impl ModelProvider for MockModelProvider {
             model_used,
             prompt_tokens: 120,
             completion_tokens: 80,
+            cached_tokens: 0,
+            reported_cost_usd: None,
         })
     }
 }

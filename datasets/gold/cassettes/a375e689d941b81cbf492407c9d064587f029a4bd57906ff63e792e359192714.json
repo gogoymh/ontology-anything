@@ -1,0 +1,13 @@
+{
+  "key": "a375e689d941b81cbf492407c9d064587f029a4bd57906ff63e792e359192714",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "af81e652f9e642ef13cf777905fbb93c52b7458b7d207b2ab65d00692e2eb767",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Amber Foods\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Amber Foods\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Amber Foods is based in Chicago.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Chicago\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Chicago\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Amber Foods is based in Chicago.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Peter Grant\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Peter Grant\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Peter Grant works for Amber Foods.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Project Harvest\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Harvest\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Peter Grant leads Project Harvest.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"aliases\": [\n        \"FarmLink\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"FarmLink\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Harvest uses FarmLink.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 609,
+  "latency_ms": 3405,
+  "reported_cost_usd": 0.002338,
+  "recorded_at": "2026-12-06T10:38:00.035347+00:00"
+}

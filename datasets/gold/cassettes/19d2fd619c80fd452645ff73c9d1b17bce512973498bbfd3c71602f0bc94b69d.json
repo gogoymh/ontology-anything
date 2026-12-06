@@ -1,0 +1,13 @@
+{
+  "key": "19d2fd619c80fd452645ff73c9d1b17bce512973498bbfd3c71602f0bc94b69d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f4a4554f693eabd201ac7b368f2e1d5df0d87f987d904df6a947b5caeb05df4a",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Fresh Field Market\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Fresh Field Market\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 5000,\n          \"evidence\": \"Fresh Field Market is based in Atlanta\",\n          \"frame_index\": 0,\n          \"modality\": \"video\",\n          \"start_ms\": 0\n        },\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Fresh Field Market\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Atlanta\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Atlanta\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 5000,\n          \"evidence\": \"Fresh Field Market is based in Atlanta\",\n          \"frame_index\": 0,\n          \"modality\": \"video\",\n          \"start_ms\": 0\n        },\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Atlanta\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 855,
+  "cached_tokens": 0,
+  "completion_tokens": 454,
+  "latency_ms": 2775,
+  "reported_cost_usd": 0.0017895,
+  "recorded_at": "2026-12-06T10:40:36.950259+00:00"
+}

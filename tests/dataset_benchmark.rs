@@ -288,7 +288,10 @@ fn test_preprocessing_and_entity_resolution_scale() {
                 start_ms: None,
                 end_ms: None,
                 evidence: None,
+                bbox: None,
+                verified: None,
             }],
+            confidence: None,
         });
         if i > 0 && i % 2 == 1 {
             relations.push(Relation {
@@ -298,6 +301,7 @@ fn test_preprocessing_and_entity_resolution_scale() {
                 target_id: format!("e_{i}"),
                 properties: BTreeMap::new(),
                 provenance: vec![],
+                confidence: None,
             });
         }
     }

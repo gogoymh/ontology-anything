@@ -531,6 +531,7 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                     properties: re.properties,
                     aliases: re.aliases,
                     provenance: vec![prov],
+                    confidence: None,
                 });
             }
 
@@ -545,6 +546,7 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                     target_id: format!("c{}_{}", chunk_id, rr.target_id),
                     properties: rr.properties,
                     provenance: vec![prov],
+                    confidence: None,
                 });
             }
 
@@ -703,6 +705,11 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                 provider: ctx.provider.name().to_string(),
                 model_used,
                 elapsed_ms: started.elapsed().as_millis() as u64,
+                cost_usd: None,
+                tokens_in: None,
+                tokens_out: None,
+                ai_calls: None,
+                route: None,
             },
             schema: active_schema,
             entities,
@@ -715,6 +722,7 @@ impl ExtractionStrategy for MapReduceV1Strategy {
             source,
             passages,
             glossary,
+            held: Vec::new(),
         })
     }
 }

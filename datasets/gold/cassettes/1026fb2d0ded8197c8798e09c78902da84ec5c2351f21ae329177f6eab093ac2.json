@@ -1,0 +1,13 @@
+{
+  "key": "1026fb2d0ded8197c8798e09c78902da84ec5c2351f21ae329177f6eab093ac2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "cc74ac9a4f23331589876bfcf740938602925cdb603f075e354c9a4441d8b999",
+  "content": "T|t1|0-2000|This is the project review.\nT|t2|2000-4000|Project Falcon is part of Northwind Air.\nT|t3|6000-8000|Karen White leads Project Falcon.\nT|t4|9000-11000|Project Falcon uses Sky Plan.\nT|t5|12000-15000|Northwind Air develops Sky Plan.\nE|e1|Project|Project Falcon|t2,t3,t4\nE|e2|Organization|Northwind Air|t2,t5\nR|PART_OF|e1|e2|t2\nE|e3|Person|Karen White|t3\nR|LEADS|e3|e1|t3\nE|e4|Product|Sky Plan|t4,t5\nR|USES|e1|e4|t4\nR|DEVELOPS|e2|e4|t5",
+  "prompt_tokens": 1087,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 7277,
+  "reported_cost_usd": 0.0003019,
+  "recorded_at": "2026-12-06T10:42:21.234526+00:00"
+}

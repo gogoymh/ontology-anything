@@ -1,0 +1,13 @@
+{
+  "key": "bd84ef1184147b08222462d98aed782dba13380c89510a1b889aba98cdf4b958",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"fresh-field-market\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Fresh Field Market\" ] , \"evidence\" : \"Fresh Field Market\" } , { \"id\" : \"atlanta\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Atlanta\" ] , \"evidence\" : \"Atlanta\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"fresh-field-market\" , \"target_id\" : \"atlanta\" , \"evidence\" : \"Fresh Field Market Based in Atlanta\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 2995,
+  "reported_cost_usd": 0.0015215,
+  "recorded_at": "2026-12-06T10:40:33.564712+00:00"
+}

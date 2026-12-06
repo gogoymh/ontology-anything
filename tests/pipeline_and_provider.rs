@@ -48,6 +48,11 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
                 provider: ctx.provider.name().to_string(),
                 model_used: ctx.provider.default_model_for(input.modality),
                 elapsed_ms: 1,
+                cost_usd: None,
+                tokens_in: None,
+                tokens_out: None,
+                ai_calls: None,
+                route: None,
             },
             schema: options.ontology_schema.clone().unwrap_or_default(),
             entities: vec![Entity {
@@ -64,13 +69,17 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
                     start_ms: None,
                     end_ms: None,
                     evidence: Some("custom strategy".to_string()),
+                    bbox: None,
+                    verified: None,
                 }],
+                confidence: None,
             }],
             relations: vec![],
             proposed_extensions: ProposedExtensions::default(),
             source: SourceMetadata::default(),
             passages: vec![],
             glossary: vec![],
+            held: Vec::new(),
         })
     }
 }

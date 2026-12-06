@@ -431,6 +431,8 @@ impl ModelProvider for DatasetBenchmarkProvider {
             model_used,
             prompt_tokens: 180,
             completion_tokens: 110,
+            cached_tokens: 0,
+            reported_cost_usd: None,
         })
     }
 }

@@ -1,0 +1,13 @@
+{
+  "key": "46fa47ccabdc9d3de98548a06f1cee99aa581fa738716c1e12265db8b80411ce",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e62eba5241e797fc966ab5448fc2fb038356f18cda48a2330fe35c1356217d9f",
+  "content": "T|t1|0-2000|Welcome to the morning call.\nT|t2|2500-5500|James Carter works for Oak tree insurance.\nT|t3|6000-8500|Oak tree insurance is based in Dallas.\nT|t4|9500-11500|James Carter leads project shield.\nT|t5|12500-15560|Project shield uses claim task.\nE|e1|Person|James Carter|t2,t4\nE|e2|Organization|Oak tree insurance|t2,t3\nE|e3|Location|Dallas|t3\nE|e4|Project|project shield|t4,t5\nE|e5|Product|claim task|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5",
+  "prompt_tokens": 1089,
+  "cached_tokens": 0,
+  "completion_tokens": 245,
+  "latency_ms": 7166,
+  "reported_cost_usd": 0.0003065,
+  "recorded_at": "2026-12-06T10:42:01.487270+00:00"
+}

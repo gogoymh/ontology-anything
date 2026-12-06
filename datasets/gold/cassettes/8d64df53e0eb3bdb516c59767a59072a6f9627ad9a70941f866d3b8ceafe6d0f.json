@@ -1,0 +1,13 @@
+{
+  "key": "8d64df53e0eb3bdb516c59767a59072a6f9627ad9a70941f866d3b8ceafe6d0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5cfbb08591288ca3b274063ef7e53519340259b8292d4b4a6d117c4f81ce3aac",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Falcon\"\n      },\n      \"aliases\": [\n        \"Falcon\"\n      ],\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15471,\n          \"evidence\": \"Project Falcon is part of Northwind Air\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Northwind Air\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15471,\n          \"evidence\": \"Project Falcon is part of Northwind Air\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Karen White\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15471,\n          \"evidence\": \"Karen White leads Project Falcon\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Skyplan\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15471,\n          \"evidence\": \"Project Falcon uses Skyplan\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 953,
+  "cached_tokens": 0,
+  "completion_tokens": 507,
+  "latency_ms": 3476,
+  "reported_cost_usd": 0.0019975,
+  "recorded_at": "2026-12-06T10:39:51.684350+00:00"
+}

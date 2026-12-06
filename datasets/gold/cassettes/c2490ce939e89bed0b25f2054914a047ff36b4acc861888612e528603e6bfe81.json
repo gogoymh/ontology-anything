@@ -1,0 +1,13 @@
+{
+  "key": "c2490ce939e89bed0b25f2054914a047ff36b4acc861888612e528603e6bfe81",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ab656c8605d2b30b5936092c1f14d2228e168864069c8416afe0a08ce519dff3",
+  "content": "E|e1|Organization|한결소프트웨어|s1,s2,s3,s4\nE|e2|Location|대전|s1\nE|e3|Person|김서연|s2\nE|e4|Project|프로젝트 등대|s2,s3\nE|e5|Product|클라우드박스|s3,s4\nR|LOCATED_IN|e1|e2|s1\nR|WORKS_FOR|e3|e1|s2\nR|LEADS|e3|e4|s2\nR|PART_OF|e4|e1|s3\nR|USES|e4|e5|s3\nR|DEVELOPS|e1|e5|s4",
+  "prompt_tokens": 534,
+  "cached_tokens": 0,
+  "completion_tokens": 175,
+  "latency_ms": 1839,
+  "reported_cost_usd": 0.0001234,
+  "recorded_at": "2026-12-06T10:16:03.498105+00:00"
+}

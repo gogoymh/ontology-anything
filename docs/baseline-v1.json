@@ -1,0 +1,152 @@
+{
+  "ufr": 0.00747737111373475,
+  "precision": 0.7534435261707989,
+  "recall": 0.6466813038338118,
+  "f1_entities": 0.7235654998195598,
+  "f1_relations": 0.6680095220655559,
+  "cost_usd_per_doc": 0.0355790463414634,
+  "cold_p50_ms": 7306.002916,
+  "cold_p95_ms": 141516.59325,
+  "peak_rss_bytes": 25051136,
+  "fact_count": 5082,
+  "detail": {
+    "by_category": {
+      "audio": {
+        "docs": 5,
+        "entities": {
+          "f1": 0.9047619047619048,
+          "fn": 2,
+          "fp": 2,
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "tp": 19
+        },
+        "output_facts": 38,
+        "relations": {
+          "f1": 0.7058823529411765,
+          "fn": 5,
+          "fp": 5,
+          "precision": 0.7058823529411765,
+          "recall": 0.7058823529411765,
+          "tp": 12
+        },
+        "ufr": 0.18421052631578946,
+        "unsupported": 7
+      },
+      "image": {
+        "docs": 5,
+        "entities": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 24
+        },
+        "output_facts": 44,
+        "relations": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 20
+        },
+        "ufr": 0.0,
+        "unsupported": 0
+      },
+      "structured": {
+        "docs": 10,
+        "entities": {
+          "f1": 0.7120076849183478,
+          "fn": 772,
+          "fp": 727,
+          "precision": 0.7182170542635659,
+          "recall": 0.7059047619047619,
+          "tp": 1853
+        },
+        "output_facts": 4751,
+        "relations": {
+          "f1": 0.656444099378882,
+          "fn": 1290,
+          "fp": 480,
+          "precision": 0.7789037309995394,
+          "recall": 0.5672593089567259,
+          "tp": 1691
+        },
+        "ufr": 0.0027362660492527887,
+        "unsupported": 13
+      },
+      "text": {
+        "docs": 16,
+        "entities": {
+          "f1": 0.9285714285714286,
+          "fn": 7,
+          "fp": 7,
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "tp": 91
+        },
+        "output_facts": 198,
+        "relations": {
+          "f1": 0.8989898989898989,
+          "fn": 9,
+          "fp": 11,
+          "precision": 0.89,
+          "recall": 0.9081632653061225,
+          "tp": 89
+        },
+        "ufr": 0.06565656565656566,
+        "unsupported": 13
+      },
+      "video": {
+        "docs": 5,
+        "entities": {
+          "f1": 0.7058823529411764,
+          "fn": 2,
+          "fp": 13,
+          "precision": 0.5806451612903226,
+          "recall": 0.9,
+          "tp": 18
+        },
+        "output_facts": 51,
+        "relations": {
+          "f1": 0.6486486486486486,
+          "fn": 5,
+          "fp": 8,
+          "precision": 0.6,
+          "recall": 0.7058823529411765,
+          "tp": 12
+        },
+        "ufr": 0.09803921568627451,
+        "unsupported": 5
+      }
+    },
+    "dataset_version": "1.0.0",
+    "docs": 41,
+    "entities": {
+      "f1": 0.7235654998195598,
+      "fn": 783,
+      "fp": 749,
+      "precision": 0.7280319535221496,
+      "recall": 0.7191535150645624,
+      "tp": 2005
+    },
+    "errors": [
+      "table_05: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Project' is missing required property 'name'; [MISSING_REQUIRED_PROPERTY] e"
+    ],
+    "frozen_at": "2026-12-06T11:07:53.781018+00:00",
+    "price_snapshot": "2026-12-06",
+    "relations": {
+      "f1": 0.6680095220655559,
+      "fn": 1309,
+      "fp": 504,
+      "precision": 0.7835051546391752,
+      "recall": 0.5821895946377275,
+      "tp": 1824
+    },
+    "split": "test",
+    "strategy": "map_reduce_v1",
+    "unsupported": 38
+  }
+}

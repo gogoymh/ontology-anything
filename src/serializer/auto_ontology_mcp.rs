@@ -44,6 +44,15 @@ fn pluralize_table(name: &str) -> String {
     }
 }
 
+/// Only evidence that was not rejected by the verifier is carried into MCP records.
+/// Grounded strategies mark every emitted quote `verified: true`; legacy strategies leave it unset.
+fn verified_evidence(p: &crate::ir::Provenance) -> Option<&str> {
+    if p.verified == Some(false) {
+        return None;
+    }
+    p.evidence.as_deref()
+}
+
 pub fn serialize(ir: &OntologyIR) -> Value {
     // 1. Entity schema definitions -> `define_entity` compatible objects
     let entity_defs: Vec<Value> = ir
@@ -107,8 +116,8 @@ pub fn serialize(ir: &OntologyIR) -> Value {
         }
         if let Some(first_prov) = ent.provenance.first() {
             row.insert("_locator".to_string(), Value::String(first_prov.to_locator()));
-            if let Some(ref ev) = first_prov.evidence {
-                row.insert("_evidence".to_string(), Value::String(ev.clone()));
+            if let Some(ev) = verified_evidence(first_prov) {
+                row.insert("_evidence".to_string(), Value::String(ev.to_string()));
             }
         }
         rows_by_entity
@@ -140,7 +149,8 @@ pub fn serialize(ir: &OntologyIR) -> Value {
         let evidence = rel
             .provenance
             .first()
-            .and_then(|p| p.evidence.clone())
+            .and_then(verified_evidence)
+            .map(str::to_string)
             .unwrap_or_default();
 
         rels_by_source
@@ -167,7 +177,8 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             let evidence = ent
                 .provenance
                 .first()
-                .and_then(|p| p.evidence.clone())
+                .and_then(verified_evidence)
+                .map(str::to_string)
                 .unwrap_or_default();
             let description = format!("{} ({})", name, ent.entity_type);
             let body = format!(

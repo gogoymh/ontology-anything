@@ -1,0 +1,13 @@
+{
+  "key": "e670c3b01de629f7bd2668407736c6b8a97a8d6e086d5472f4a74ff8fc624d9c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"River Stone Energy\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"River Stone Energy is based in Houston\"},{\"id\":\"Houston\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"River Stone Energy is based in Houston\"},{\"id\":\"Daniel Ward\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Ward works for River Stone Energy\"},{\"id\":\"Project Spark\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Ward leads Project Spark\"},{\"id\":\"PowerGrid\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Spark uses PowerGrid\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"River Stone Energy\",\"target_id\":\"Houston\",\"evidence\":\"River Stone Energy is based in Houston\",\"id\":\"River Stone Energy_LOCATED_IN_Houston\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Daniel Ward\",\"target_id\":\"River Stone Energy\",\"evidence\":\"Daniel Ward works for River Stone Energy\",\"id\":\"Daniel Ward_WORKS_FOR_River Stone Energy\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Daniel Ward\",\"target_id\":\"Project Spark\",\"evidence\":\"Daniel Ward leads Project Spark\",\"id\":\"Daniel Ward_LEADS_Project Spark\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Spark\",\"target_id\":\"River Stone Energy\",\"evidence\":\"Project Spark belongs to River Stone Energy\",\"id\":\"Project Spark_PART_OF_River Stone Energy\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Spark\",\"target_id\":\"PowerGrid\",\"evidence\":\"Project Spark uses PowerGrid\",\"id\":\"Project Spark_USES_PowerGrid\",\"properties\":{}}]}",
+  "prompt_tokens": 2446,
+  "cached_tokens": 0,
+  "completion_tokens": 363,
+  "latency_ms": 4528,
+  "reported_cost_usd": 0.0024695,
+  "recorded_at": "2026-12-06T10:40:02.603710+00:00"
+}

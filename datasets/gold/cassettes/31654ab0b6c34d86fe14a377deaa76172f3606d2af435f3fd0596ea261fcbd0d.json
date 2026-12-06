@@ -1,0 +1,13 @@
+{
+  "key": "31654ab0b6c34d86fe14a377deaa76172f3606d2af435f3fd0596ea261fcbd0d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8294950bda10168cc93f7b02b1cacd695127d821cb12c6e020ca5610b98f9d21",
+  "content": "E|e1|Organization|Pixelforge|s1,s2,s3,s4\nE|e2|Product|Canvas Live|s1,s4\nE|e3|Product|Frame Studio|s1\nE|e4|Location|Montreal|s2\nE|e5|Person|Chloé Martin|s3\nE|e6|Person|Omar Haddad|s4\nE|e7|Project|Project Prism|s4\nR|LOCATED_IN|e1|e4|s2\nR|DEVELOPS|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e6|e7|s4\nR|PART_OF|e7|e1|s4\nR|USES|e7|e2|s4",
+  "prompt_tokens": 526,
+  "cached_tokens": 0,
+  "completion_tokens": 207,
+  "latency_ms": 1555,
+  "reported_cost_usd": 0.0001354,
+  "recorded_at": "2026-12-06T10:40:58.831534+00:00"
+}

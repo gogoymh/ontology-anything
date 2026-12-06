@@ -1,0 +1,13 @@
+{
+  "key": "f07c9cf1bab54251a51e57fa08ea145e0ceabf66568934bf686270d77eb6ed1c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "284171bafdbb37612fe7404f08469c7af5eb0ed650fbeff83effa04882137eee",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Red Fox Games\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12785,\n          \"evidence\": \"Red Fox Games develops Spaddledeck\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Spaddledeck\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12785,\n          \"evidence\": \"Red Fox Games develops Spaddledeck\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Austin\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12785,\n          \"evidence\": \"Red Fox Games is located in Austin\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Paul Young\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12785,\n          \"evidence\": \"Paul Young works for Red Fox Games\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 951,
+  "cached_tokens": 0,
+  "completion_tokens": 495,
+  "latency_ms": 3126,
+  "reported_cost_usd": 0.0019605,
+  "recorded_at": "2026-12-06T10:12:39.603830+00:00"
+}

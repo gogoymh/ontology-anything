@@ -1,0 +1,13 @@
+{
+  "key": "5f7a20b726ef92a8e5d3da7ee4fa8880dd37b8d7305b1f2967027cb433d84289",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dc1635eb62582895348067747f54d474f5f38f98bcb33f600ebad0e106773e0d",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"강하늘\",\n        \"role\": \"셰프\"\n      },\n      \"aliases\": [\n        \"강하늘 셰프\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 90,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"강하늘 셰프는 제주에 본점을 둔 바다식탁에서 일한다.\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"제주\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 90,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"제주에 본점을 둔\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"바다식탁\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 90,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"바다식탁에서 일한다.\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"한입오더\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 90,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"주문 앱 한입오더를 직접 개발했다.\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"해녀밥상\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 90,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 해녀밥상은\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1063,
+  "cached_tokens": 0,
+  "completion_tokens": 649,
+  "latency_ms": 3114,
+  "reported_cost_usd": 0.0024785,
+  "recorded_at": "2026-12-06T10:18:07.497180+00:00"
+}

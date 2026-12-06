@@ -1,0 +1,13 @@
+{
+  "key": "32a29d5e23deb39f9ce9d23c5744177371c45d5ab8d43d90d2620111e81b333d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "042e83a5ccfcaed0f7bebfcd11034a691a06f7c06bfe18906ca008498ee9e75c",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Arcadia Bio\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"Toronto\",\n      \"type\": \"Location\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"GeneMap\",\n      \"type\": \"Product\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"Lena Novak\",\n      \"type\": \"Person\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"Project Willow\",\n      \"type\": \"Project\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"Marcus Lee\",\n      \"type\": \"Person\",\n      \"properties\": {\n          }\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"Arcadia Bio\",\n      \"target_id\": \"Toronto\",\n      \"evidence\": \"Arcadia Bio, headquartered in Toronto\"\n    },\n    {\n      \"type\": \"DEVELOPS\",\n      \"source_id\": \"Arcadia Bio\",\n      \"target_id\": \"GeneMap\",\n      \"evidence\": \"Arcadia Bio... develops GeneMap\"\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Lena Novak\",\n      \"target_id\": \"Arcadia Bio\",\n      \"evidence\": \"Lena Novak has worked for Arcadia Bio\"\n    },\n    {\n      \"type\": \"LEADS\",\n      \"source_id\": \"Lena Novak\",\n      \"target_id\": \"Project Willow\",\n      \"evidence\": \"Lena Novak... leads Project Willow\"\n    },\n    {\n      \"type\": \"USES\",\n      \"source_id\": \"Project Willow\",\n      \"target_id\": \"GeneMap\",\n      \"evidence\": \"Project Willow, which uses GeneMap\"\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Marcus Lee\",\n      \"target_id\": \"Arcadia Bio\",\n      \"evidence\": \"Marcus Lee also works for Arcadia Bio\"\n    }\n  ]\n}",
+  "prompt_tokens": 1113,
+  "cached_tokens": 0,
+  "completion_tokens": 531,
+  "latency_ms": 3706,
+  "reported_cost_usd": 0.0021495,
+  "recorded_at": "2026-12-06T10:16:59.964976+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "29fc76ec5e60c2c76d9723cbfade691a0ff8481aab1b8c18d0813013a488fa74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "914a3bb560c787549c2b6b0d39cb41a281d109915c0375c505dd227b3c390cf9",
+  "content": "{\"entities\":[{\"id\":\"Project Express\",\"type\":\"Project\",\"properties\" : {  \n  } , \"evidence\" : \"Project Express\" } , { \"id\" : \"RailView\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"evidence\" : \"RailView\" } ] , \"relations\" : [ { \"type\" : \"USES\" , \"source_id\" : \"Project Express\" , \"target_id\" : \"RailView\" , \"evidence\" : \"Project Express Uses RailView\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 120,
+  "latency_ms": 2674,
+  "reported_cost_usd": 0.0014255,
+  "recorded_at": "2026-12-06T10:40:39.716651+00:00"
+}

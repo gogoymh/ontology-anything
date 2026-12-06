@@ -1,0 +1,13 @@
+{
+  "key": "a2dc46f9d9c5eb0478f9e45a5fff0e7b646098a72be7eda9d5b7764802e0fc30",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"Silver Line Rail\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Silver Line Rail\"},{\"id\":\"RailView\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Product: RailView\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Silver Line Rail\",\"target_id\":\"RailView\",\"evidence\":\"Silver Line Rail Product: RailView\",\"id\":\"Silver Line Rail-DEVELOPS-RailView\",\"properties\":{}}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 1840,
+  "reported_cost_usd": 0.0013685,
+  "recorded_at": "2026-12-06T10:40:38.882416+00:00"
+}

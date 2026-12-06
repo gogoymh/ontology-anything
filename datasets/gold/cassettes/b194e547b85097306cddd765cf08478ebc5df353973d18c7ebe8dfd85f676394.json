@@ -1,0 +1,13 @@
+{
+  "key": "b194e547b85097306cddd765cf08478ebc5df353973d18c7ebe8dfd85f676394",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "309bf798c6c776eb8676a34253b217ed704f9e3190d8e2f1b19d15f926c92f6e",
+  "content": "E|e1|Organization|Tessellate AI|s1,s2,s3,s4,s6\nE|e2|Location|Berlin|s2\nE|e3|Product|WeaveML|s2,s7\nE|e4|Person|Jonas Weber|s3\nE|e5|Project|Project Loom|s6,s7\nE|e6|Person|Amara Okafor|s6\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|PART_OF|e5|e1|s6\nR|LEADS|e6|e5|s6\nR|USES|e5|e3|s7",
+  "prompt_tokens": 554,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 1566,
+  "reported_cost_usd": 0.0001302,
+  "recorded_at": "2026-12-06T10:41:01.791473+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6999415fae0bc0c9d3a2f1e029f53b8fd7432947c70c55b90a6843249b38a123",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab85106a4fc6baa14db295eccbd719515009b124a6125d4c0248cc07075bccd9",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Swift Cargo\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Swift Cargo\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Swift Cargo develops TrackPad.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"TrackPad\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"TrackPad\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Swift Cargo develops TrackPad.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"aliases\": [\n        \"Project Relay\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Project Relay\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Relay uses TrackPad.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"aliases\": [\n        \"Henry Price\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Henry Price\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Henry Price leads Project Relay.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 927,
+  "cached_tokens": 0,
+  "completion_tokens": 494,
+  "latency_ms": 3021,
+  "reported_cost_usd": 0.0019455,
+  "recorded_at": "2026-12-06T10:38:26.471799+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "ed19e5d412dce46db1ebf212e740eec6400f65d4aa9323568569eccd96b26a81",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"maple-health\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Maple Health\" } , { \"id\" : \"carenote\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Product: CareNote\" } ] , \"relations\" : [ { \"type\" : \"DEVELOPS\" , \"source_id\" : \"maple-health\" , \"target_id\" : \"carenote\" , \"evidence\" : \"Maple Health Product: CareNote\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 145,
+  "latency_ms": 62880,
+  "reported_cost_usd": 0.0015005,
+  "recorded_at": "2026-12-06T10:13:57.025750+00:00"
+}
