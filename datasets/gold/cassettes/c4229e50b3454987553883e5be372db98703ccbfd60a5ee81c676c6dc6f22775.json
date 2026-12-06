@@ -1,0 +1,13 @@
+{
+  "key": "c4229e50b3454987553883e5be372db98703ccbfd60a5ee81c676c6dc6f22775",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Person-0\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"Organization-0\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"Location-0\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"Project-0\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"source_id\": \"Person-0\",\n      \"target_id\": \"Organization-0\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"source_id\": \"Organization-0\",\n      \"target_id\": \"Location-0\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"source_id\": \"Person-0\",\n      \"target_id\": \"Project-0\",\n      \"type\": \"LEADS\"\n    }\n  ]\n}",
+  "prompt_tokens": 1002,
+  "cached_tokens": 0,
+  "completion_tokens": 265,
+  "latency_ms": 3837,
+  "reported_cost_usd": 0.0002876,
+  "recorded_at": "2026-12-06T11:58:11.458555+00:00"
+}

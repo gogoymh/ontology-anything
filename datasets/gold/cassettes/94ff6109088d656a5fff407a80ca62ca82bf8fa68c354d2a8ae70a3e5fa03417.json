@@ -1,0 +1,13 @@
+{
+  "key": "94ff6109088d656a5fff407a80ca62ca82bf8fa68c354d2a8ae70a3e5fa03417",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e0206de0fd46aa342505a5cb0a550b2503617fcf759f8c4b5171743f140e06ee",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"e4\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e5\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e6\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e7\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"e8\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e9\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e2\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"r2\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"r3\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e4\",\n      \"type\": \"USES\"\n    },\n    {\n      \"id\": \"r4\",\n      \"source_id\": \"e5\",\n      \"target_id\": \"e4\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"r5\",\n      \"source_id\": \"e5\",\n      \"target_id\": \"e6\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"r6\",\n      \"source_id\": \"e8\",\n      \"target_id\": \"e9\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"r7\",\n      \"source_id\": \"e7\",\n      \"target_id\": \"e8\",\n      \"type\": \"WORKS_FOR\"\n    }\n  ]\n}",
+  "prompt_tokens": 697,
+  "cached_tokens": 0,
+  "completion_tokens": 619,
+  "latency_ms": 3335,
+  "reported_cost_usd": 0.0003173,
+  "recorded_at": "2026-12-06T11:59:04.750175+00:00"
+}

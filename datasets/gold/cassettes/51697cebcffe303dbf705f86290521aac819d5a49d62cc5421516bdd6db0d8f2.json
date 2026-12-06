@@ -1,0 +1,13 @@
+{
+  "key": "51697cebcffe303dbf705f86290521aac819d5a49d62cc5421516bdd6db0d8f2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e5ee844f4df4383799adbbb753768599838a7dbfcd9cadd9c885dba4ff888404",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"Product\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Organization\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Location\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"Person\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}, {\"id\": \"ent_5\", \"properties\": {\"name\": \"Project\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"}, {\"id\": \"ent_6\", \"properties\": {\"name\": \"Person\"}, \"provenance\": [{\"char_end\": 249, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 397,
+  "latency_ms": 2808,
+  "reported_cost_usd": 0.0002667,
+  "recorded_at": "2026-12-06T11:59:43.088264+00:00"
+}

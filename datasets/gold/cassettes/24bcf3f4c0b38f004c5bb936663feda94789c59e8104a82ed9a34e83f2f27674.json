@@ -1,0 +1,13 @@
+{
+  "key": "24bcf3f4c0b38f004c5bb936663feda94789c59e8104a82ed9a34e83f2f27674",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "702c2c4fe3fdf63157ada9c1ea961e151bb99c587021935647199dd21f0945ce",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e4\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"e5\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"e6\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e2\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"r2\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"r3\",\n      \"source_id\": \"e4\",\n      \"target_id\": \"e1\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"r4\",\n      \"source_id\": \"e5\",\n      \"target_id\": \"e1\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"r5\",\n      \"source_id\": \"e6\",\n      \"target_id\": \"e5\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"r6\",\n      \"source_id\": \"e5\",\n      \"target_id\": \"e3\",\n      \"type\": \"USES\"\n    }\n  ]\n}",
+  "prompt_tokens": 725,
+  "cached_tokens": 0,
+  "completion_tokens": 483,
+  "latency_ms": 2601,
+  "reported_cost_usd": 0.0002657,
+  "recorded_at": "2026-12-06T11:59:35.167136+00:00"
+}

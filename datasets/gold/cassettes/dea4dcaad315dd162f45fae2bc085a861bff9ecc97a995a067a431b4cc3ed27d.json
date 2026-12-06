@@ -1,0 +1,13 @@
+{
+  "key": "dea4dcaad315dd162f45fae2bc085a861bff9ecc97a995a067a431b4cc3ed27d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3e27e443f4cf416bcf9d3f3a72ff79e2b2ac03e69a627cfaefdb7b09cbee7489",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"John Smith\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Acme Corporation\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"New York\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Jane Doe\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Peter Jones\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Beta Inc.\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_7\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_8\", \"properties\": {\"name\": \"San Francisco\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_9\", \"properties\": {\"name\": \"Quantum Leap\"}, \"provenance\": [{\"char_end\": 294, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1340,
+  "cached_tokens": 0,
+  "completion_tokens": 605,
+  "latency_ms": 3702,
+  "reported_cost_usd": 0.000376,
+  "recorded_at": "2026-12-06T11:59:21.175375+00:00"
+}

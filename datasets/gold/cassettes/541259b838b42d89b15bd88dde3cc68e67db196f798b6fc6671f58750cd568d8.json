@@ -1,0 +1,13 @@
+{
+  "key": "541259b838b42d89b15bd88dde3cc68e67db196f798b6fc6671f58750cd568d8",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "21b55f3fd4ddabbec4a3eea1f96ad4484f2bf5c2062d768141cbcb135a0d4544",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Acme Corporation\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Metropolis\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"SuperWidget\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Alice\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Bob\"}, \"provenance\": [{\"char_end\": 458, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 2668,
+  "reported_cost_usd": 0.0002731,
+  "recorded_at": "2026-12-06T11:59:37.836492+00:00"
+}

@@ -245,14 +245,7 @@ fn to_output(id: &str, v: &Value) -> DocOutput {
 
 async fn worker(a: &Args) {
     let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
-    let mut split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
-    // The worker only extracts; drop gold answers immediately so they don't inflate RSS.
-    for d in &mut split.split.docs {
-        d.entities.clear();
-        d.entities.shrink_to_fit();
-        d.relations.clear();
-        d.relations.shrink_to_fit();
-    }
+    let split = LoadedSplit::load_inputs(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
     let mode = if a.live { CassetteMode::Record { budget_usd: a.budget_usd } } else { CassetteMode::Replay };
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;

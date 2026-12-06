@@ -1,0 +1,13 @@
+{
+  "key": "6449897093d77500d5ce1859b12aadc61ceca9925e9efddd66564f179c06c490",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "958fce5f898507df087950a5821d597526505397e1cefbabb1313737b720f2e1",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e4\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e5\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"r2\",\n      \"source_id\": \"e3\",\n      \"target_id\": \"e2\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"r3\",\n      \"source_id\": \"e3\",\n      \"target_id\": \"e4\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"r4\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e5\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"r5\",\n      \"source_id\": \"e5\",\n      \"target_id\": \"e4\",\n      \"type\": \"USES\"\n    }\n  ]\n}",
+  "prompt_tokens": 684,
+  "cached_tokens": 0,
+  "completion_tokens": 408,
+  "latency_ms": 2897,
+  "reported_cost_usd": 0.0002316,
+  "recorded_at": "2026-12-06T11:57:09.625635+00:00"
+}

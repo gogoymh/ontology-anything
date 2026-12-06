@@ -1,0 +1,13 @@
+{
+  "key": "32f7034864fc8e3d93e8a6a56d61dee3825d5ea70fe5919bbd285c9119c6e2de",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "fef67eecc0a25077f9cf26d4cc823a6b8e89a314e64138af5ba0437b06c1ae9c",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"Organization\"}, \"provenance\": [{\"char_end\": 120, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Location\"}, \"provenance\": [{\"char_end\": 120, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Person\"}, \"provenance\": [{\"char_end\": 120, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"Project\"}, \"provenance\": [{\"char_end\": 120, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"}, {\"id\": \"ent_5\", \"properties\": {\"name\": \"Product\"}, \"provenance\": [{\"char_end\": 120, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 336,
+  "latency_ms": 2524,
+  "reported_cost_usd": 0.0002336,
+  "recorded_at": "2026-12-06T11:59:13.729086+00:00"
+}

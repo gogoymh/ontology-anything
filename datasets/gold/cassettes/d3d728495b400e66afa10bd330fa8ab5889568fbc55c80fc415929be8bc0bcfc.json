@@ -1,0 +1,13 @@
+{
+  "key": "d3d728495b400e66afa10bd330fa8ab5889568fbc55c80fc415929be8bc0bcfc",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9915825e7f81f99641a5e49de470dc2008c9e05190d0a4a57c1e3fa073866293",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Acme Corporation\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"QuantumLeap\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"DataWeaver\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Metropolis\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Alice\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_7\", \"properties\": {\"name\": \"Bob\"}, \"provenance\": [{\"char_end\": 288, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1166,
+  "cached_tokens": 0,
+  "completion_tokens": 476,
+  "latency_ms": 3118,
+  "reported_cost_usd": 0.000307,
+  "recorded_at": "2026-12-06T11:59:27.383702+00:00"
+}

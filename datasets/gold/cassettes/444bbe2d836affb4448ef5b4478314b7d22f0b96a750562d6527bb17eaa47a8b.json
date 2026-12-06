@@ -1,0 +1,13 @@
+{
+  "key": "444bbe2d836affb4448ef5b4478314b7d22f0b96a750562d6527bb17eaa47a8b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "21d0742d37a39ac90cd140c3d4e0285ad4dcb8bf03fe6fd9df95a861cc37ffc8",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"John Doe\"}, \"provenance\": [{\"chunk_id\": 0, \"end_ms\": 12702, \"modality\": \"audio\", \"start_ms\": 0}], \"type\": \"Person\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Acme Corp\"}, \"provenance\": [{\"chunk_id\": 0, \"end_ms\": 12702, \"modality\": \"audio\", \"start_ms\": 0}], \"type\": \"Organization\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"New York\"}, \"provenance\": [{\"chunk_id\": 0, \"end_ms\": 12702, \"modality\": \"audio\", \"start_ms\": 0}], \"type\": \"Location\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"chunk_id\": 0, \"end_ms\": 12702, \"modality\": \"audio\", \"start_ms\": 0}], \"type\": \"Project\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 913,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2448,
+  "reported_cost_usd": 0.0002049,
+  "recorded_at": "2026-12-06T11:58:13.907642+00:00"
+}

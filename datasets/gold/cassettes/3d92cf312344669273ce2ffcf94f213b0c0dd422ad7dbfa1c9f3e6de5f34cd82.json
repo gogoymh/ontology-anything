@@ -1,0 +1,13 @@
+{
+  "key": "3d92cf312344669273ce2ffcf94f213b0c0dd422ad7dbfa1c9f3e6de5f34cd82",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d94d7f559c6067260c5bdff9a9973dde7237539d3a58591c0b8f843392a9a166",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"John Doe\"}, \"type\": \"Person\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Acme Corp\"}, \"type\": \"Organization\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Project Phoenix\"}, \"type\": \"Product\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"New York\"}, \"type\": \"Location\"}, {\"id\": \"ent_5\", \"properties\": {\"name\": \"Alpha Initiative\"}, \"type\": \"Project\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1684,
+  "reported_cost_usd": 0.0001604,
+  "recorded_at": "2026-12-06T11:59:01.413802+00:00"
+}

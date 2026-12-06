@@ -1,0 +1,13 @@
+{
+  "key": "8d282e7eb295b04ae253a94911973ca981dd4aca7eb3c9514e469bb211280289",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3855bef156661bdc2c56974319c222b20b43dab5a5d7f196c9a5c8e6046e67b8",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"Google\"}, \"provenance\": [{\"chunk_id\": 0, \"frame_index\": 0, \"modality\": \"image\"}], \"type\": \"Organization\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Mountain View\"}, \"provenance\": [{\"chunk_id\": 0, \"frame_index\": 0, \"modality\": \"image\"}], \"type\": \"Location\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Sundar Pichai\"}, \"provenance\": [{\"chunk_id\": 0, \"frame_index\": 0, \"modality\": \"image\"}], \"type\": \"Person\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"Android\"}, \"provenance\": [{\"chunk_id\": 0, \"frame_index\": 0, \"modality\": \"image\"}], \"type\": \"Project\"}, {\"id\": \"ent_5\", \"properties\": {\"name\": \"TensorFlow\"}, \"provenance\": [{\"chunk_id\": 0, \"frame_index\": 0, \"modality\": \"image\"}], \"type\": \"Product\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 952,
+  "cached_tokens": 0,
+  "completion_tokens": 291,
+  "latency_ms": 2490,
+  "reported_cost_usd": 0.0002116,
+  "recorded_at": "2026-12-06T11:58:04.680542+00:00"
+}

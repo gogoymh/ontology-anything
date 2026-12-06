@@ -1,0 +1,13 @@
+{
+  "key": "c2d92c548b28d253dbd617a9f49a3fe0173ecad147c0ffeb525803dbc8e91aa5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "38c1c3f3bb328591f743b6561c3d66c140864d2c9355c581c2a6f37361ebcb88",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Organization 1\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Product 1\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Location 1\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Organization 2\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Product 2\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Location 2\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_7\", \"properties\": {\"name\": \"Organization 3\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_8\", \"properties\": {\"name\": \"Product 3\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_9\", \"properties\": {\"name\": \"Location 3\"}, \"provenance\": [{\"char_end\": 1226, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 621,
+  "latency_ms": 3900,
+  "reported_cost_usd": 0.0003833,
+  "recorded_at": "2026-12-06T11:57:58.784928+00:00"
+}

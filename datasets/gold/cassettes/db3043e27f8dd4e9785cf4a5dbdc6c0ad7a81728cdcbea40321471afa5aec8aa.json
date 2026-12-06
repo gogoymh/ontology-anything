@@ -1,0 +1,13 @@
+{
+  "key": "db3043e27f8dd4e9785cf4a5dbdc6c0ad7a81728cdcbea40321471afa5aec8aa",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ddf65222f02798512341f20e909c04584d6f211fd1a9c74674ca3ddfd7245ad7",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Google\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Mountain View\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"TensorFlow\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Jeff Dean\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"AI Research\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Sundar Pichai\"}, \"provenance\": [{\"char_end\": 270, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 417,
+  "latency_ms": 2624,
+  "reported_cost_usd": 0.0002747,
+  "recorded_at": "2026-12-06T11:58:40.415232+00:00"
+}

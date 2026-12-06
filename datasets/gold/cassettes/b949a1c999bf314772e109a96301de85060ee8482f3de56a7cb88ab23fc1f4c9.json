@@ -1,0 +1,13 @@
+{
+  "key": "b949a1c999bf314772e109a96301de85060ee8482f3de56a7cb88ab23fc1f4c9",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Coral Systems\"\n      },\n      \"evidence\": \"Coral Systems\"\n    },\n    {\n      \"id\": \"e2\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"ReefOS\"\n      },\n      \"evidence\": \"ReefOS\"\n    },\n    {\n      \"id\": \"e3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Lisbon\"\n      },\n      \"evidence\": \"Lisbon\"\n    },\n    {\n      \"id\": \"e4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Marta Silva\"\n      },\n      \"evidence\": \"Marta Silva\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"type\": \"DEVELOPS\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e2\",\n      \"evidence\": \"Coral Systems develops ReefOS.\"\n    },\n    {\n      \"id\": \"r2\",\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"evidence\": \"Coral Systems is located in Lisbon.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"e4\",\n      \"target_id\": \"e1\",\n      \"evidence\": \"Marta Silva works for Coral Systems.\"\n    }\n  ]\n}",
+  "prompt_tokens": 853,
+  "cached_tokens": 0,
+  "completion_tokens": 402,
+  "latency_ms": 2879,
+  "reported_cost_usd": 0.0002461,
+  "recorded_at": "2026-12-06T11:58:07.561248+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "75f6840f88e1450d6052675e2eaad95b5269a4d489e6fdf345c4fef15044b562",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "02cc0cec29bfc109db94aac03e0583086e084fc1009dc347768f1b21fb77e5fe",
+  "content": "```json\n{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"John Doe\"}, \"type\": \"Person\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Acme Corp\"}, \"type\": \"Organization\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Project Phoenix\"}, \"type\": \"Project\"}, {\"id\": \"ent_4\", \"properties\": {\"name\": \"New York\"}, \"type\": \"Location\"}, {\"id\": \"ent_5\", \"properties\": {\"name\": \"Quantum Leap\"}, \"type\": \"Product\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1676,
+  "reported_cost_usd": 0.00016,
+  "recorded_at": "2026-12-06T11:59:47.482982+00:00"
+}
