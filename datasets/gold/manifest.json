@@ -1,0 +1,57 @@
+{
+ "dataset_name": "ontology-gold",
+ "version": "1.0.0",
+ "schema": "schema.json",
+ "splits": {
+  "dev": "dev/gold.json",
+  "test": "test/gold.json"
+ },
+ "test_minimums": {
+  "text": 15,
+  "structured": 10,
+  "image": 5,
+  "audio": 5,
+  "video": 5
+ },
+ "sources": [
+  {
+   "id": "self-authored-prose",
+   "kind": "self-authored",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "notes": "Fictional articles, memos and notes written for this project (English and Korean). Names, companies and events are invented."
+  },
+  {
+   "id": "self-authored-generated-tables",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold.py",
+   "notes": "CSV, TSV, JSON and Markdown tables built from fictional name pools with fixed seeds."
+  },
+  {
+   "id": "self-authored-rendered-images",
+   "kind": "self-authored (rendered)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "Pillow default font (Aileron Regular, CC0 public domain)",
+   "notes": "Slides rendered from the scripts in scripts/build_gold.py."
+  },
+  {
+   "id": "self-authored-synthesized-speech",
+   "kind": "self-authored (synthesized)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "eSpeak NG 1.52 + ffmpeg/libmp3lame",
+   "notes": "Speech synthesized from our own scripts. The tools' licenses cover the programs, not the audio they output."
+  },
+  {
+   "id": "self-authored-rendered-video",
+   "kind": "self-authored (rendered)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "Pillow + eSpeak NG + ffmpeg/libx264",
+   "notes": "Slide videos with synthesized narration, built from our own scripts."
+  }
+ ]
+}

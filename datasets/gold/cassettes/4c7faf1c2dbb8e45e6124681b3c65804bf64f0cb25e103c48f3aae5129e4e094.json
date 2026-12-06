@@ -1,0 +1,13 @@
+{
+  "key": "4c7faf1c2dbb8e45e6124681b3c65804bf64f0cb25e103c48f3aae5129e4e094",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a3b7ba276036dd021a9a39001500f12b7ea5a186b85bd008012d240c6d7df0a3",
+  "content": "{\"entities\":[{\"id\":\"Atlas CRM\",\"type\":\"Product\",\"properties\" : {  } ,\"aliases\":[\"Atlas CRM 4.2\"],\"evidence\":\"Atlas CRM is developed by Summit Apps\"},{\"id\":\"Summit Apps\",\"type\":\"Organization\",\"properties\" : {  } ,\"aliases\":[],\"evidence\":\"Summit Apps, a company based in Denver\"},{\"id\":\"Denver\",\"type\":\"Location\",\"properties\" : {  } ,\"aliases\":[],\"evidence\":\"based in Denver\"},{\"id\":\"Kevin Brooks\",\"type\":\"Person\",\"properties\" : {  } ,\"aliases\":[],\"evidence\":\"Release manager Kevin Brooks\"},{\"id\":\"Project Ridge\",\"type\":\"Project\",\"properties\" : {  } ,\"aliases\":[],\"evidence\":\"Project Ridge, led by Nadia Petrova\"},{\"id\":\"Nadia Petrova\",\"type\":\"Person\",\"properties\" : {  } ,\"aliases\":[],\"evidence\":\"Nadia Petrova\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Summit Apps\",\"target_id\":\"Atlas CRM\",\"evidence\":\"Atlas CRM is developed by Summit Apps\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"Summit Apps\",\"target_id\":\"Denver\",\"evidence\":\"Summit Apps, a company based in Denver\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"Kevin Brooks\",\"target_id\":\"Summit Apps\",\"evidence\":\"Kevin Brooks, who works for Summit Apps\"},{\"type\":\"LEADS\",\"source_id\":\"Nadia Petrova\",\"target_id\":\"Project Ridge\",\"evidence\":\"Project Ridge, led by Nadia Petrova\"},{\"type\":\"USES\",\"source_id\":\"Project Ridge\",\"target_id\":\"Atlas CRM\",\"evidence\":\"Project Ridge... already uses Atlas CRM 4.2\"}]}",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 336,
+  "latency_ms": 2768,
+  "reported_cost_usd": 0.0015655,
+  "recorded_at": "2026-12-06T10:18:18.346935+00:00"
+}

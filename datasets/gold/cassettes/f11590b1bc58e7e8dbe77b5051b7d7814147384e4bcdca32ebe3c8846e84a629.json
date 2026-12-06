@@ -1,0 +1,13 @@
+{
+  "key": "f11590b1bc58e7e8dbe77b5051b7d7814147384e4bcdca32ebe3c8846e84a629",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f499382ad0967f9ad0d2c30ed5ec0420793c17049c6f47c907db36350c7829d1",
+  "content": "{\"entities\":[{\"id\":\"Hannah Cho\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Hannah Cho from Quill Analytics\"},{\"id\":\"Quill Analytics\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Quill Analytics\"},{\"id\":\"Project Mosaic\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Project Mosaic\"},{\"id\":\"InsightDeck\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"InsightDeck\"},{\"id\":\"Singapore\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Singapore\"},{\"id\":\"Raj Mehta\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Raj Mehta\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Hannah Cho\",\"target_id\":\"Quill Analytics\",\"evidence\":\"Hannah Cho from Quill Analytics\",\"id\":\"Hannah Cho_WORKS_FOR_Quill Analytics\",\"properties\":{\n  }\n},{\"type\":\"LEADS\",\"source_id\":\"Hannah Cho\",\"target_id\":\"Project Mosaic\",\"evidence\":\"She leads Project Mosaic\",\"id\":\"Hannah Cho_LEADS_Project Mosaic\",\"properties\":{\n  }\n},{\"type\":\"PART_OF\",\"source_id\":\"Project Mosaic\",\"target_id\":\"Quill Analytics\",\"evidence\":\"Project Mosaic at Quill Analytics\",\"id\":\"Project Mosaic_PART_OF_Quill Analytics\",\"properties\":{\n  }\n},{\"type\":\"USES\",\"source_id\":\"Project Mosaic\",\"target_id\":\"InsightDeck\",\"evidence\":\"the project is built on InsightDeck\",\"id\":\"Project Mosaic_USES_InsightDeck\",\"properties\":{\n  }\n},{\"type\":\"DEVELOPS\",\"source_id\":\"Quill Analytics\",\"target_id\":\"InsightDeck\",\"evidence\":\"Quill Analytics makes InsightDeck\",\"id\":\"Quill Analytics_DEVELOPS_InsightDeck\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"Quill Analytics\",\"target_id\":\"Singapore\",\"evidence\":\"Quill Analytics ... has its main office in Singapore\",\"id\":\"Quill Analytics_LOCATED_IN_Singapore\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1106,
+  "cached_tokens": 0,
+  "completion_tokens": 456,
+  "latency_ms": 4397,
+  "reported_cost_usd": 0.001921,
+  "recorded_at": "2026-12-06T10:17:13.813581+00:00"
+}

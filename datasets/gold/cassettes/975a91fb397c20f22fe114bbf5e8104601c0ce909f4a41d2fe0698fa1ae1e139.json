@@ -1,0 +1,13 @@
+{
+  "key": "975a91fb397c20f22fe114bbf5e8104601c0ce909f4a41d2fe0698fa1ae1e139",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"maple-health\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"Maple Health\"],\"evidence\":\"Maple Health develops CareNote. Maple Health is located in Ottawa. Rachel Moore works for Maple Health.\"},{\"id\":\"carenote\",\"type\":\"Product\",\"properties\":{\n  }, \"aliases\":[\"CareNote\"],\"evidence\":\"Maple Health develops CareNote.\"},{\"id\":\"ottawa\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"Ottawa\"],\"evidence\":\"Maple Health is located in Ottawa.\"},{\"id\":\"rachel-moore\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"Rachel Moore\"],\"evidence\":\"Rachel Moore works for Maple Health.\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"maple-health\",\"target_id\":\"carenote\",\"evidence\":\"Maple Health develops CareNote.\",\"id\":\"rel-maple-health-develops-carenote\",\"properties\":{\n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"maple-health\",\"target_id\":\"ottawa\",\"evidence\":\"Maple Health is located in Ottawa.\",\"id\":\"rel-maple-health-located-in-ottawa\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"rachel-moore\",\"target_id\":\"maple-health\",\"evidence\":\"Rachel Moore works for Maple Health.\",\"id\":\"rel-rachel-moore-works-for-maple-health\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 2352,
+  "cached_tokens": 0,
+  "completion_tokens": 319,
+  "latency_ms": 123928,
+  "reported_cost_usd": 0.0022435,
+  "recorded_at": "2026-12-06T10:14:58.073290+00:00"
+}

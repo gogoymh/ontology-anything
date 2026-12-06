@@ -1,0 +1,13 @@
+{
+  "key": "9831063695dc3c8d5bdf7223aa56d186f34793b700363ab53e3c568dd4828588",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Project Falcon\",\"type\":\"Project\",\"properties\":{\n  },\n  \"aliases\":[\"Falcon\"],\n  \"evidence\":\"Project Falcon is part of Northwind Air\"},\n  {\"id\":\"Northwind Air\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"Project Falcon is part of Northwind Air\"},\n  {\"id\":\"Karen White\",\"type\":\"Person\",\"properties\":{\n    },\n    \"aliases\":[],\n    \"evidence\":\"Karen White leads Project Falcon\"},\n    {\"id\":\"Skyplan\",\"type\":\"Product\",\"properties\":{\n      },\n      \"aliases\":[],\n      \"evidence\":\"Project Falcon uses Skyplan\"}],\n      \"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"Project Falcon\",\"target_id\":\"Northwind Air\",\"evidence\":\"Project Falcon is part of Northwind Air\",\"id\":\"rel_1\",\"properties\":{\n      }},\n      {\"type\":\"LEADS\",\"source_id\":\"Karen White\",\"target_id\":\"Project Falcon\",\"evidence\":\"Karen White leads Project Falcon\",\"id\":\"rel_2\",\"properties\":{\n      }},\n      {\"type\":\"USES\",\"source_id\":\"Project Falcon\",\"target_id\":\"Skyplan\",\"evidence\":\"Project Falcon uses Skyplan\",\"id\":\"rel_3\",\"properties\":{\n      }},\n      {\"type\":\"DEVELOPS\",\"source_id\":\"Northwind Air\",\"target_id\":\"Skyplan\",\"evidence\":\"Northwind Air develops Skyplan\",\"id\":\"rel_4\",\"properties\":{\n      }}]}",
+  "prompt_tokens": 1418,
+  "cached_tokens": 0,
+  "completion_tokens": 324,
+  "latency_ms": 63828,
+  "reported_cost_usd": 0.0018745,
+  "recorded_at": "2026-12-06T10:39:48.206647+00:00"
+}

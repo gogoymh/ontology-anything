@@ -1,3 +1,4 @@
+pub mod grounded_v2;
 pub mod map_reduce_v1;
 pub mod resolver;
 pub mod validator;
@@ -98,6 +99,7 @@ impl Default for StrategyRegistry {
             default_name: "map_reduce_v1".to_string(),
         };
         reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
+        reg.register(Arc::new(grounded_v2::GroundedV2Strategy::default()));
         reg
     }
 }

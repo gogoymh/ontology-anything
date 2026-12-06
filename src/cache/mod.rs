@@ -19,7 +19,7 @@ impl ContentCache {
     pub fn new(capacity: usize) -> Self {
         Self {
             inner: Mutex::new(LruInner {
-                capacity: capacity.max(1),
+                capacity,
                 map: HashMap::new(),
                 order: VecDeque::new(),
             }),
@@ -68,6 +68,9 @@ impl ContentCache {
 
     pub fn insert(&self, key: String, value: Value) {
         let mut inner = self.inner.lock().unwrap();
+        if inner.capacity == 0 {
+            return;
+        }
         if inner.map.contains_key(&key) {
             if let Some(pos) = inner.order.iter().position(|k| k == &key) {
                 inner.order.remove(pos);

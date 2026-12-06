@@ -1,0 +1,13 @@
+{
+  "key": "08bf0f0f90de571e4e15d36278155355837987c09161db28850f2d7a6a5f808f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1ed0b292e976222483973ce29fb592ca6db620ab05bb8eeb25395fcbb8cea089",
+  "content": "{\"entities\":[{\"id\":\"Lucas Moreau\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucas Moreau\"},{\"id\":\"Zara Ahmed\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Zara Ahmed\"},{\"id\":\"Helio Studios\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Helio Studios\"},{\"id\":\"Paris\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"Project Lantern\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Lantern\"},{\"id\":\"Spark Render\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spark Render\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Lucas Moreau\",\"target_id\":\"Helio Studios\",\"evidence\":\"Lucas Moreau and Zara Ahmed both work for Helio Studios\",\"id\":\"Lucas Moreau_WORKS_FOR_Helio Studios\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Zara Ahmed\",\"target_id\":\"Helio Studios\",\"evidence\":\"Lucas Moreau and Zara Ahmed both work for Helio Studios\",\"id\":\"Zara Ahmed_WORKS_FOR_Helio Studios\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Helio Studios\",\"target_id\":\"Paris\",\"evidence\":\"Helio Studios, which is based in Paris\",\"id\":\"Helio Studios_LOCATED_IN_Paris\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Zara Ahmed\",\"target_id\":\"Project Lantern\",\"evidence\":\"Zara Ahmed leads Project Lantern\",\"id\":\"Zara Ahmed_LEADS_Project Lantern\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Lantern\",\"target_id\":\"Helio Studios\",\"evidence\":\"Project Lantern belongs to Helio Studios\",\"id\":\"Project Lantern_PART_OF_Helio Studios\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Lantern\",\"target_id\":\"Spark Render\",\"evidence\":\"Project Lantern ... uses Spark Render\",\"id\":\"Project Lantern_USES_Spark Render\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Helio Studios\",\"target_id\":\"Spark Render\",\"evidence\":\"Spark Render, a renderer developed by Helio Studios\",\"id\":\"Helio Studios_DEVELOPS_Spark Render\",\"properties\":{}}]}",
+  "prompt_tokens": 1097,
+  "cached_tokens": 0,
+  "completion_tokens": 471,
+  "latency_ms": 3218,
+  "reported_cost_usd": 0.0019615,
+  "recorded_at": "2026-12-06T10:18:36.513408+00:00"
+}

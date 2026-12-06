@@ -1,0 +1,13 @@
+{
+  "key": "dca1b04f5e9fe5cd36f7ff80a23dbf1b339faebeb642185eb87a4adf4d06269e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "91fad9f4b981ac84f080cacbf733b6305f4c0a5cb146b4a3adfbce60b15d868b",
+  "content": "{\"entities\":[{\"id\":\"Oslo\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oslo\"},{\"id\":\"Fjord Dynamics\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fjord Dynamics\"},{\"id\":\"TideSense\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"TideSense\"},{\"id\":\"Ingrid Holm\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ingrid Holm\"},{\"id\":\"Project Harbor\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Harbor\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Fjord Dynamics\",\"target_id\":\"Oslo\",\"evidence\":\"Fjord Dynamics is based in Oslo\",\"id\":\"Fjord Dynamics_LOCATED_IN_Oslo\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Fjord Dynamics\",\"target_id\":\"TideSense\",\"evidence\":\"Fjord Dynamics builds TideSense\",\"id\":\"Fjord Dynamics_DEVELOPS_TideSense\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Ingrid Holm\",\"target_id\":\"Fjord Dynamics\",\"evidence\":\"Ingrid Holm works for Fjord Dynamics\",\"id\":\"Ingrid Holm_WORKS_FOR_Fjord Dynamics\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Ingrid Holm\",\"target_id\":\"Project Harbor\",\"evidence\":\"Ingrid Holm... leads Project Harbor\",\"id\":\"Ingrid Holm_LEADS_Project Harbor\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Harbor\",\"target_id\":\"Fjord Dynamics\",\"evidence\":\"Ingrid Holm works for Fjord Dynamics and leads Project Harbor\",\"id\":\"Project Harbor_PART_OF_Fjord Dynamics\",\"properties\":{}}]}",
+  "prompt_tokens": 1113,
+  "cached_tokens": 0,
+  "completion_tokens": 371,
+  "latency_ms": 3199,
+  "reported_cost_usd": 0.0016695,
+  "recorded_at": "2026-12-06T10:11:10.495232+00:00"
+}

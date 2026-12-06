@@ -1,0 +1,13 @@
+{
+  "key": "1628c5cdaf01ec65e033b596e5298d968ad2a85bbddd284be08060ca81df54f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"fresh-field-market\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Fresh Field Market\" ] , \"evidence\" : \"Fresh Field Market is based in Atlanta\" } , { \"id\" : \"atlanta\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Atlanta\" ] , \"evidence\" : \"Fresh Field Market is based in Atlanta\" } , { \"id\" : \"amy-clark\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Amy Clark\" ] , \"evidence\" : \"Amy Clark works for Fresh Field Market\" } , { \"id\" : \"ben-lewis\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Ben Lewis\" ] , \"evidence\" : \"Ben Lewis works for Fresh Field Market\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"fresh-field-market\" , \"target_id\" : \"atlanta\" , \"evidence\" : \"Fresh Field Market is based in Atlanta\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"amy-clark\" , \"target_id\" : \"fresh-field-market\" , \"evidence\" : \"Amy Clark works for Fresh Field Market\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"ben-lewis\" , \"target_id\" : \"fresh-field-market\" , \"evidence\" : \"Ben Lewis works for Fresh Field Market\" } ] }",
+  "prompt_tokens": 2388,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 3605,
+  "reported_cost_usd": 0.0024655,
+  "recorded_at": "2026-12-06T10:40:34.174656+00:00"
+}

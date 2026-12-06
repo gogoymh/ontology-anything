@@ -1,0 +1,141 @@
+{
+ "entity_types": [
+  {
+   "name": "Person",
+   "description": "A named individual",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "employee",
+    "staff",
+    "member",
+    "lead",
+    "owner",
+    "contact"
+   ]
+  },
+  {
+   "name": "Organization",
+   "description": "A company or institution",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "company",
+    "org",
+    "organisation",
+    "employer",
+    "vendor"
+   ]
+  },
+  {
+   "name": "Location",
+   "description": "A city or place",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "city",
+    "office",
+    "site"
+   ]
+  },
+  {
+   "name": "Project",
+   "description": "A named project or initiative",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "project",
+    "initiative",
+    "program"
+   ]
+  },
+  {
+   "name": "Product",
+   "description": "A named product, tool or platform",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "product",
+    "tool",
+    "platform"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "WORKS_FOR",
+   "source": "Person",
+   "target": "Organization",
+   "description": "Person is employed by or affiliated with Organization"
+  },
+  {
+   "name": "LEADS",
+   "source": "Person",
+   "target": "Project",
+   "description": "Person leads Project"
+  },
+  {
+   "name": "LOCATED_IN",
+   "source": "Organization",
+   "target": "Location",
+   "description": "Organization is based in Location"
+  },
+  {
+   "name": "DEVELOPS",
+   "source": "Organization",
+   "target": "Product",
+   "description": "Organization builds Product"
+  },
+  {
+   "name": "PART_OF",
+   "source": "Project",
+   "target": "Organization",
+   "description": "Project belongs to Organization"
+  },
+  {
+   "name": "USES",
+   "source": "Project",
+   "target": "Product",
+   "description": "Project uses Product"
+  }
+ ],
+ "constraints": []
+}

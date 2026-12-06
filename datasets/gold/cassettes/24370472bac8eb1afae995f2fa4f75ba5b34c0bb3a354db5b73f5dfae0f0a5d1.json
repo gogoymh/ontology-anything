@@ -1,0 +1,13 @@
+{
+  "key": "24370472bac8eb1afae995f2fa4f75ba5b34c0bb3a354db5b73f5dfae0f0a5d1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "914a3bb560c787549c2b6b0d39cb41a281d109915c0375c505dd227b3c390cf9",
+  "content": "{\"entities\":[{\"id\":\"Project Orbit\",\"type\":\"Project\",\"properties\" : {  \n  } , \"aliases\" : [ \"Project Orbit\" ] , \"evidence\" : \"Project Orbit\" } , { \"id\" : \"George Hall\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"George Hall\" ] , \"evidence\" : \"Lead: George Hall\" } ] , \"relations\" : [ { \"type\" : \"LEADS\" , \"source_id\" : \"George Hall\" , \"target_id\" : \"Project Orbit\" , \"evidence\" : \"Lead: George Hall\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 144,
+  "latency_ms": 3004,
+  "reported_cost_usd": 0.0014975,
+  "recorded_at": "2026-12-06T10:40:23.868653+00:00"
+}

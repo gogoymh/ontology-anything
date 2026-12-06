@@ -1,0 +1,13 @@
+{
+  "key": "d24d51ff1a495c8046fcd029220d8fd52362c6011f2fdbce5937f4e64e07b966",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d638425645a52da1548bbddbd9e773ba90b6c35ff7310688f0cf53d94704bc55",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Unknown Product\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Unknown Project\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Silver Line Rail\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"RailView\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Express\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"RailView\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Express\"\n      }\n    },\n    {\n      \"id\": \"ent_9\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"RailView\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_1\",\n    \"rel_3\"\n  ]\n}\n```",
+  "prompt_tokens": 1708,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 2289,
+  "reported_cost_usd": 0.002171,
+  "recorded_at": "2026-12-06T10:40:43.624920+00:00"
+}

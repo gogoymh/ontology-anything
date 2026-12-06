@@ -1,0 +1,13 @@
+{
+  "key": "b50353f0a2a06309de1fdd7ec5602a53a2137c7dedb0ed337629e7f997658a2a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bc41a8d4038e6cffde9acc76c94f00029d63c6a21cd2f526d22946f625f4afe2",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Project Glacier\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Glacier\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Polar Data\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Polar Data\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Anna Fox\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Anna Fox\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"SnowBase\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"SnowBase\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 891,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 3770,
+  "reported_cost_usd": 0.0017115,
+  "recorded_at": "2026-12-06T10:38:13.188683+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "65dcc8d5d5678ac42d7d624ba9f82444a64862412752dc111f93eaeabbd2e919",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3310f2839741d5c9bed27a844b0bbb9c97ebb989b01ddc982caa76663b2f7a28",
+  "content": "E|e1|Person|한유진|s1\nE|e2|Organization|오름바이오|s1,s2\nE|e3|Project|프로젝트 새싹|s1,s3\nE|e4|Product|셀스캔|s2,s3\nE|e5|Location|인천|s2\nR|LEADS|e1|e3|s1\nR|LOCATED_IN|e2|e5|s2\nR|DEVELOPS|e2|e4|s2\nR|USES|e3|e4|s3\nR|PART_OF|e3|e2|s1",
+  "prompt_tokens": 513,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1375,
+  "reported_cost_usd": 0.0001121,
+  "recorded_at": "2026-12-06T10:41:04.561582+00:00"
+}

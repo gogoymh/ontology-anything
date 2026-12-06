@@ -1,5 +1,7 @@
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use crate::ir::HeldReason;
+
 #[derive(Debug, Default)]
 pub struct EngineMetrics {
     pub requests_total: AtomicU64,
@@ -15,6 +17,15 @@ pub struct EngineMetrics {
     pub jobs_failed: AtomicU64,
     pub jobs_cancelled: AtomicU64,
     pub total_latency_ms: AtomicU64,
+    pub evidence_verified_total: AtomicU64,
+    /// Indexed like `HeldReason::ALL`.
+    pub facts_held: [AtomicU64; 5],
+    /// deterministic, small, escalated.
+    pub routes: [AtomicU64; 3],
+    pub chunk_cache_hits: AtomicU64,
+    pub chunk_cache_misses: AtomicU64,
+    /// Model cost in nano-USD (1e-9), to keep sub-cent calls exact.
+    pub cost_nano_usd: AtomicU64,
 }
 
 impl EngineMetrics {
@@ -44,6 +55,80 @@ impl EngineMetrics {
         if !ok {
             self.ai_calls_failed.fetch_add(1, Ordering::Relaxed);
         }
+    }
+
+    pub fn record_evidence_verified(&self) {
+        self.evidence_verified_total.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub fn record_held(&self, reason: HeldReason) {
+        let i = HeldReason::ALL.iter().position(|r| *r == reason).unwrap_or(0);
+        self.facts_held[i].fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub fn record_route(&self, route: &str) {
+        let i = match route {
+            "deterministic" => 0,
+            "small" => 1,
+            _ => 2,
+        };
+        self.routes[i].fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub fn record_chunk_cache(&self, hit: bool) {
+        if hit {
+            self.chunk_cache_hits.fetch_add(1, Ordering::Relaxed);
+        } else {
+            self.chunk_cache_misses.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+
+    pub fn record_cost(&self, usd: f64) {
+        if usd.is_finite() && usd > 0.0 {
+            self.cost_nano_usd.fetch_add((usd * 1e9).round() as u64, Ordering::Relaxed);
+        }
+    }
+
+    fn render_grounded(&self) -> String {
+        let mut s = String::new();
+        s.push_str("# HELP ontology_evidence_verified_total Facts whose evidence passed the deterministic verifier
+");
+        s.push_str("# TYPE ontology_evidence_verified_total counter
+");
+        s.push_str(&format!("ontology_evidence_verified_total {}
+", self.evidence_verified_total.load(Ordering::Relaxed)));
+        s.push_str("# HELP ontology_facts_held_total Candidate facts held back, by reason
+");
+        s.push_str("# TYPE ontology_facts_held_total counter
+");
+        for (i, r) in HeldReason::ALL.iter().enumerate() {
+            s.push_str(&format!("ontology_facts_held_total{{reason=\"{}\"}} {}
+", r.as_str(), self.facts_held[i].load(Ordering::Relaxed)));
+        }
+        s.push_str("# HELP ontology_route_total Routing decisions by rung
+");
+        s.push_str("# TYPE ontology_route_total counter
+");
+        for (i, r) in ["deterministic", "small", "escalated"].iter().enumerate() {
+            s.push_str(&format!("ontology_route_total{{route=\"{r}\"}} {}
+", self.routes[i].load(Ordering::Relaxed)));
+        }
+        let hits = self.chunk_cache_hits.load(Ordering::Relaxed);
+        let misses = self.chunk_cache_misses.load(Ordering::Relaxed);
+        let ratio = if hits + misses == 0 { 0.0 } else { hits as f64 / (hits + misses) as f64 };
+        s.push_str("# HELP ontology_chunk_cache_hit_ratio Share of chunk lookups served from the chunk cache
+");
+        s.push_str("# TYPE ontology_chunk_cache_hit_ratio gauge
+");
+        s.push_str(&format!("ontology_chunk_cache_hit_ratio {ratio:.6}
+"));
+        s.push_str("# HELP ontology_cost_usd_total Model cost priced by the frozen price table
+");
+        s.push_str("# TYPE ontology_cost_usd_total counter
+");
+        s.push_str(&format!("ontology_cost_usd_total {:.9}
+", self.cost_nano_usd.load(Ordering::Relaxed) as f64 / 1e9));
+        s
     }
 
     pub fn render_prometheus(&self) -> String {
@@ -100,7 +185,9 @@ impl EngineMetrics {
              ontology_jobs_cancelled_total {jobs_cancel}\n\
              # HELP ontology_request_latency_ms_sum Cumulative request latency in milliseconds\n\
              # TYPE ontology_request_latency_ms_sum counter\n\
-             ontology_request_latency_ms_sum {lat_ms}\n"
+             ontology_request_latency_ms_sum {lat_ms}\n\
+             {grounded}",
+            grounded = self.render_grounded()
         )
     }
 }

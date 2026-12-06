@@ -1,0 +1,13 @@
+{
+  "key": "6a8fc7130ce1c81a3953aed73c49dd54655291266bea2665375873f66a3a994e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5c486fcb262176aaa0862237a3e5bebc3ef9c134bb6a4c4a745d0759d434b233",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_71\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"John Doe\"\n      }\n    },\n    {\n      \"id\": \"c1_o1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Acme Corp.\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_62\",\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"ent_71\",\n      \"target_id\": \"c1_o1\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"char_end\": 5568,\n          \"char_start\": 2616,\n          \"chunk_id\": 1,\n          \"evidence\": \"John Doe works for Acme Corp.\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 686,
+  "cached_tokens": 0,
+  "completion_tokens": 263,
+  "latency_ms": 2503,
+  "reported_cost_usd": 0.001132,
+  "recorded_at": "2026-12-06T10:31:59.656654+00:00"
+}

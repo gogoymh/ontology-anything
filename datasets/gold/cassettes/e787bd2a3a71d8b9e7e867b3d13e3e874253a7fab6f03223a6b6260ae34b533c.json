@@ -1,0 +1,13 @@
+{
+  "key": "e787bd2a3a71d8b9e7e867b3d13e3e874253a7fab6f03223a6b6260ae34b533c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Gold Coast Media\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [  ] , \"evidence\" : \"Gold Coast Media is based in Miami.\" } , { \"id\" : \"Miami\" , \"type\" : \"Location\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Gold Coast Media is based in Miami.\" } , { \"id\" : \"Brian Ross\" , \"type\" : \"Person\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Brian Ross works for Gold Coast Media\" } , { \"id\" : \"Project Wave\" , \"type\" : \"Project\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Brian Ross leads Project Wave\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Gold Coast Media\" , \"target_id\" : \"Miami\" , \"evidence\" : \"Gold Coast Media is based in Miami.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Brian Ross\" , \"target_id\" : \"Gold Coast Media\" , \"evidence\" : \"Brian Ross works for Gold Coast Media\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Brian Ross\" , \"target_id\" : \"Project Wave\" , \"evidence\" : \"Brian Ross leads Project Wave\" } ] }",
+  "prompt_tokens": 1332,
+  "cached_tokens": 0,
+  "completion_tokens": 339,
+  "latency_ms": 3324,
+  "reported_cost_usd": 0.0018335,
+  "recorded_at": "2026-12-06T10:39:55.065017+00:00"
+}

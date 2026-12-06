@@ -1,0 +1,13 @@
+{
+  "key": "8aea243bde564334bd4b0425d2da4b0d2aa49a3dae94096cb5890371baa62c56",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "7a5a4e9cb6dd7e1a55694bb2812812015293d0eb539b7efa55b135e366e4b715",
+  "content": "E|e1|Person|이도윤|s1\nE|e2|Organization|모아랩스|s1,s2\nE|e3|Location|서울|s1\nE|e4|Product|소리결|s2,s3\nE|e5|Project|바람|s3\nR|WORKS_FOR|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1\nR|DEVELOPS|e2|e4|s2\nR|LEADS|e1|e5|s3\nR|USES|e5|e4|s3",
+  "prompt_tokens": 508,
+  "cached_tokens": 0,
+  "completion_tokens": 145,
+  "latency_ms": 1547,
+  "reported_cost_usd": 0.0001088,
+  "recorded_at": "2026-12-06T10:16:07.960528+00:00"
+}

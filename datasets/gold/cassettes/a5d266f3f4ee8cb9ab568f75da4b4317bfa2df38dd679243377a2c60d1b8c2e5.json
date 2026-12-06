@@ -1,0 +1,13 @@
+{
+  "key": "a5d266f3f4ee8cb9ab568f75da4b4317bfa2df38dd679243377a2c60d1b8c2e5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b88acfd989369f8a7a95c880784df981f5924c82fd7e5ae331025c1bdbbf295c",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Delta Motors\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Delta Motors\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Delta Motors develops RoadMind.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"RoadMind\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"RoadMind\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Delta Motors develops RoadMind.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"aliases\": [\n        \"Detroit\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Detroit\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Delta Motors is based in Detroit.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Susan Ward\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Susan Ward\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Susan Ward works for Delta Motors.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Mark Bell\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Mark Bell\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Mark Bell works for Delta Motors.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 609,
+  "latency_ms": 3440,
+  "reported_cost_usd": 0.002338,
+  "recorded_at": "2026-12-06T10:38:06.646147+00:00"
+}

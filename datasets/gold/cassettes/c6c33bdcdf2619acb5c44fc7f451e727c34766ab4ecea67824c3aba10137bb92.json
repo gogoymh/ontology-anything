@@ -1,0 +1,13 @@
+{
+  "key": "c6c33bdcdf2619acb5c44fc7f451e727c34766ab4ecea67824c3aba10137bb92",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "db2c1946ba2061ee4bf00c36ecd877e6b4b1d640f2c7f3656d736cf6cf88531c",
+  "content": "E|e1|Project|Project Kestrel|s1,s2,s3\nE|e2|Organization|Orbit Freight|s2,s5,s6\nE|e3|Person|Samuel Adeyemi|s2\nE|e4|Product|PathFinder Pro|s3,s4\nE|e5|Organization|Meridian Software|s4\nE|e6|Location|Dublin|s4\nE|e7|Location|Rotterdam|s5\nE|e8|Person|Yuki Tanaka|s6\nE|e9|Project|QA lead|s6\nR|LEADS|e3|e1|s2\nR|USES|e1|e4|s3\nR|DEVELOPS|e5|e4|s4\nR|LOCATED_IN|e5|e6|s4\nR|LOCATED_IN|e2|e7|s5\nR|WORKS_FOR|e8|e2|s6\nR?|LEADS|e8|e9|s6",
+  "prompt_tokens": 544,
+  "cached_tokens": 0,
+  "completion_tokens": 238,
+  "latency_ms": 2127,
+  "reported_cost_usd": 0.0001496,
+  "recorded_at": "2026-12-06T10:40:53.608239+00:00"
+}

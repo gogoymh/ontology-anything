@@ -1,0 +1,13 @@
+{
+  "key": "a2e29178a85ef9988ad3215199777d2fa3313b4dc06b5ac58bac849ccc9bb1b8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Red Fox Games\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red Fox Games develops Spaddledeck\"},{\"id\":\"Spaddledeck\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red Fox Games develops Spaddledeck\"},{\"id\":\"Austin\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red Fox Games is located in Austin\"},{\"id\":\"Paul Young\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paul Young works for Red Fox Games\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Red Fox Games\",\"target_id\":\"Spaddledeck\",\"evidence\":\"Red Fox Games develops Spaddledeck\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Red Fox Games\",\"target_id\":\"Austin\",\"evidence\":\"Red Fox Games is located in Austin\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Paul Young\",\"target_id\":\"Red Fox Games\",\"evidence\":\"Paul Young works for Red Fox Games\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1351,
+  "cached_tokens": 0,
+  "completion_tokens": 238,
+  "latency_ms": 2930,
+  "reported_cost_usd": 0.0015495,
+  "recorded_at": "2026-12-06T10:12:36.476827+00:00"
+}

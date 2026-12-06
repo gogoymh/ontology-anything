@@ -1,0 +1,13 @@
+{
+  "key": "3f6778eb86a16b9a229a67aa5b269c536769f84d0d9d3910e973d9f713cca409",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c406d2c71f93780e2d1660d65bb293883fd81157c957fb9907d5307b5760623",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Gold Coast Media\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12009,\n          \"evidence\": \"Gold Coast Media is based in Miami.\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Miami\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12009,\n          \"evidence\": \"Gold Coast Media is based in Miami.\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Brian Ross\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12009,\n          \"evidence\": \"Brian Ross works for Gold Coast Media\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Wave\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12009,\n          \"evidence\": \"Brian Ross leads Project Wave\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 951,
+  "cached_tokens": 0,
+  "completion_tokens": 492,
+  "latency_ms": 2934,
+  "reported_cost_usd": 0.0019515,
+  "recorded_at": "2026-12-06T10:39:58.000521+00:00"
+}

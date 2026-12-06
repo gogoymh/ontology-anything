@@ -1,3 +1,4 @@
+pub mod cassette;
 pub mod mock;
 pub mod openrouter;
 
@@ -46,6 +47,10 @@ pub struct CompletionResponse {
     pub model_used: String,
     pub prompt_tokens: u64,
     pub completion_tokens: u64,
+    /// Prompt tokens served from the provider's prompt cache (billed at the cached rate).
+    pub cached_tokens: u64,
+    /// Cost reported by the provider itself, kept for auditing the frozen price table.
+    pub reported_cost_usd: Option<f64>,
 }
 
 #[async_trait]

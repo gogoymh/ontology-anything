@@ -16,5 +16,9 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             .unwrap_or_else(|_| json!({ "entity_types": [], "relation_types": [] }));
     }
 
+    if !ir.held.is_empty() {
+        root["held"] = serde_json::to_value(&ir.held).unwrap_or_else(|_| json!([]));
+    }
+
     root
 }

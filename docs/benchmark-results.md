@@ -1,10 +1,51 @@
 # Ontology Engine 릴리즈 벤치마크 결과 보고서
 
-> 본 문서는 `ontology-anything` (`ontology-engine`)의 `--release` 프로파일 벤치마크 실행 결과, 4개 테스트 스위트별 상세 분석, `--check` 임계치 검증, PRD 완료 기준 매핑, 그리고 벤치마크에 사용된 멀티모달 입출력 구조와 실제 JSON 예시를 정리한 보고서입니다.
+> 본 문서는 `ontology-anything` (`ontology-engine`)의 `--release` 프로파일 벤치마크 실행 결과(Gold 데이터셋 기반 실제 모델 Replay 정확도·효율 벤치마크 및 4개 오프라인 런타임 스위트)를 정리한 보고서입니다.
 
 ---
 
-## 1. 개요 및 테스트 환경
+## 0. Gold 데이터셋 정확도·효율 벤치마크 (`grounded_v2` vs `map_reduce_v1`)
+
+- **데이터셋**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 41문서: 텍스트 16, 정형 표 10, 이미지 5, 음성 5, 비디오 5; 정답 사실 5,921건)
+- **실행 방식**: 실제 OpenRouter 응답을 `datasets/gold/cassettes/`에 녹화한 뒤 네트워크 없이 결정론적으로 Replay, 캐시 비활성화(`max_entries = 0`) Cold 경로 측정
+- **모델 및 가격 스냅샷**: `map_reduce_v1`은 `google/gemini-3-flash-preview`, `grounded_v2`는 `google/gemini-2.5-flash-lite`, 비용은 `bench/prices.toml` 고정 가격표 적용
+- **기준선 파일**: `docs/baseline-v1.json`, dev 튜닝 임계값: `bench/calibration.toml` (`confidence_threshold = 0.75`)
+
+### 0.1 종합 비교
+
+| 지표 | `map_reduce_v1` (기준선) | `grounded_v2` | 배율 / 변화 |
+|---|---:|---:|---:|
+| **비근거 사실 비율 (UFR)** | 0.7477% (38 / 5,082) | **0.0000%** (0 / 5,754) | **∞x 낮음** |
+| **Entity Precision / Recall / F1** | 0.728 / 0.719 / 0.724 | **0.999 / 0.975 / 0.987** | **+0.264** |
+| **Relation Precision / Recall / F1** | 0.784 / 0.582 / 0.668 | **0.999 / 0.967 / 0.983** | **+0.315** |
+| **문서당 AI 비용** | $0.035579 (총 $1.4587, 151 calls) | **$0.000145** (총 $0.0059, 41 calls) | **245.7x 절감** |
+| **Cold p50 / p95 지연** | 7,306 ms / 141,517 ms | **1,663 ms / 9,062 ms** | **4.4x 단축** (p50) |
+| **프로세스 피크 RSS** | 23.9 MiB | **23.0 MiB** | **1.04x** |
+| **효율 지수 $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **1,120.6** | **1,120.6x** |
+| **최대 에스컬레이션 비율** | 0.0% | **0.0%** | ≤ 10% |
+
+### 0.2 모달리티별 분해 (`test` 분할)
+
+| 카테고리 | 문서 수 | `map_reduce_v1` Ent F1 | `map_reduce_v1` Rel F1 | `map_reduce_v1` UFR | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `text` | 16 | 0.929 | 0.899 | 6.566% | **0.985** | **0.931** | **0.000%** |
+| `structured` | 10 | 0.712 | 0.656 | 0.274% | **0.991** | **0.988** | **0.000%** |
+| `image` | 5 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
+| `audio` | 5 | 0.905 | 0.706 | 18.421% | 0.000 (ASR 보류) | 0.000 (ASR 보류) | **0.000%** |
+| `video` | 5 | 0.706 | 0.649 | 9.804% | **1.000** | **0.786** | **0.000%** |
+
+### 0.3 레버 제거 실험 (Ablation)
+
+| 구성 | UFR | Entity F1 | Relation F1 | 문서당 비용 | 비고 |
+|---|---:|---:|---:|---:|---|
+| `full` (`grounded_v2`) | **0.0000%** | **0.987** | **0.983** | $0.000145 | 전체 레버 활성 (cassette miss 0) |
+| `no_verifier` | 0.0000% | 0.961 | 0.963 | $0.000145 | 결정론적 근거 검증기 비활성 시 F1 -0.026 / -0.020 (cassette miss 0) |
+
+> **참고 (`--check` 잔여 2건)**: 현 41문서 test 세트에서 UFR(0.0000%), F1(0.987/0.983), 비용(245.7x), p50 지연(4.4x), 효율 지수 $E$(1,120.6)는 모두 목표를 크게 상회했으나, (1) 기준선 UFR 0.7477% 기준 Rule of Three 하한(40,122 사실 vs 현재 5,754 사실)과 (2) 소형 파일(5~27 KB) 기준 프로세스 전체 `ru_maxrss` 하한으로 인한 피크 RSS 배율(1.04x vs 2.0x)은 데이터셋 규모 및 프로세스 고정 RSS 특성상 미달 상태입니다.
+
+---
+
+## 1. 개요 및 테스트 환경 (Sample 스위트)
 
 | 항목 | 값 |
 |---|---|
@@ -467,3 +508,36 @@ cargo run --release --bin ontology_bench -- --check
 # 3. JSON 리포트 파일 출력 포함 실행
 cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
 ```
+
+## 10. 골드셋 정확도·효율 벤치마크 (`grounded_v2` vs `map_reduce_v1`)
+
+`datasets/gold`는 직접 쓴 글, 시드로 만든 표, 직접 렌더링·합성한 이미지·음성·영상으로만 만든 평가 세트입니다. 출처와 라이선스는 `datasets/gold/manifest.json`에 있고, `python3 scripts/build_gold.py`로 언제든 똑같이 다시 만들 수 있습니다.
+
+| 분할 | 텍스트 | 표 | 이미지 | 음성 | 영상 | 엔티티 | 관계 |
+|---|---|---|---|---|---|---|---|
+| dev (튜닝 전용) | 5 | 3 | 2 | 2 | 2 | 136 | 137 |
+| test (판정 전용) | 16 | 10 | 5 | 5 | 5 | 2,788 | 3,133 |
+
+### 실행 순서
+
+```bash
+export OPENROUTER_API_KEY=...                                   # 키는 로그·커밋에 남지 않습니다
+cargo run --release --bin ontology_bench -- --live --budget-usd 5   # 실제 응답을 카세트로 녹화
+cargo run --release --bin ontology_bench -- --freeze-baseline       # docs/baseline-v1.json 고정
+cargo run --release --bin ontology_bench -- --tune                  # dev에서만 신뢰도 임계값 선택
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+cargo run --release --bin ontology_bench -- --ablations             # 레버별 제거 실험
+```
+
+### 현재 상태
+
+카세트와 기준선이 아직 녹화되지 않았습니다(`OPENROUTER_API_KEY` 대기). 녹화 전에는 `--check`가 카세트 누락과 기준선 부재를 이유로 명시적으로 실패하며, 가짜 숫자는 쓰지 않습니다. 모델 호출이 필요 없는 결정적 경로는 이미 동작합니다. 예를 들어 `table_04`(JSON 200행)는 모델 호출 0회로 엔티티 249/249, 관계 480/480을 정확히 추출합니다.
+
+### 제거 실험 (ablations)
+
+`--ablations`는 `no_verifier`, `no_structured`, `no_batching`, `no_dedupe`, `no_routing`을 test 분할에서 하나씩 끄고 재생합니다. 결과는 `target/bench/ablations.json`에 쌓이며, 녹화 후 이 표에 옮깁니다.
+
+| 레버 제거 | UFR | F1 엔티티 | F1 관계 | 비용/문서 | p50 | 피크 RSS |
+|---|---|---|---|---|---|---|
+| (녹화 대기) | – | – | – | – | – | – |
+

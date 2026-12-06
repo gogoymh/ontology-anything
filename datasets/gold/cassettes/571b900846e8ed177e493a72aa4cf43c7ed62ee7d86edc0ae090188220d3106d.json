@@ -1,0 +1,13 @@
+{
+  "key": "571b900846e8ed177e493a72aa4cf43c7ed62ee7d86edc0ae090188220d3106d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ca3f06a1d90a98283d3f4b35d50143923d897ec9475a294929ac409ac4cc6a2f",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Lucas Moreau\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Lucas Moreau\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Zara Ahmed\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Zara Ahmed\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Helio Studios\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Helio Studios\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Paris\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Paris\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Lantern\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Lantern\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Spark Render\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Spark Render\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1107,
+  "cached_tokens": 0,
+  "completion_tokens": 686,
+  "latency_ms": 3625,
+  "reported_cost_usd": 0.0026115,
+  "recorded_at": "2026-12-06T10:18:40.140053+00:00"
+}

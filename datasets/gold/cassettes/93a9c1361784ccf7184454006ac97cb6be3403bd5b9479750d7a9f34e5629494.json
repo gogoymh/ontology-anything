@@ -1,0 +1,13 @@
+{
+  "key": "93a9c1361784ccf7184454006ac97cb6be3403bd5b9479750d7a9f34e5629494",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Nina Brooks\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Nina Brooks\" ] , \"evidence\" : \"Nina Brooks works for Silver Lake Bank\" } , { \"id\" : \"Silver Lake Bank\" , \"type\" : \"Organization\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Silver Lake Bank\" ] , \"evidence\" : \"Silver Lake Bank is based in Boston\" } , { \"id\" : \"Boston\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Boston\" ] , \"evidence\" : \"Silver Lake Bank is based in Boston\" } , { \"id\" : \"Project Anchor\" , \"type\" : \"Project\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Project Anchor\" ] , \"evidence\" : \"Nina Brooks leads Project Anchor\" } ] , \"relations\" : [ { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Nina Brooks\" , \"target_id\" : \"Silver Lake Bank\" , \"evidence\" : \"Nina Brooks works for Silver Lake Bank\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Silver Lake Bank\" , \"target_id\" : \"Boston\" , \"evidence\" : \"Silver Lake Bank is based in Boston\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Nina Brooks\" , \"target_id\" : \"Project Anchor\" , \"evidence\" : \"Nina Brooks leads Project Anchor\" } ] }",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 357,
+  "latency_ms": 3351,
+  "reported_cost_usd": 0.0019045,
+  "recorded_at": "2026-12-06T10:12:30.262970+00:00"
+}

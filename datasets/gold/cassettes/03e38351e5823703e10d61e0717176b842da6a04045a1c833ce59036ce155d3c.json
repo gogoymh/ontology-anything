@@ -1,0 +1,13 @@
+{
+  "key": "03e38351e5823703e10d61e0717176b842da6a04045a1c833ce59036ce155d3c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "702c2c4fe3fdf63157ada9c1ea961e151bb99c587021935647199dd21f0945ce",
+  "content": "{\"entities\":[{\"id\":\"Tessellate AI\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Tessellate AI is based in Berlin\" } , { \"id\" : \"Berlin\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Tessellate AI is based in Berlin\" } , { \"id\" : \"WeaveML\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"develops WeaveML\" } , { \"id\" : \"Jonas Weber\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Our CEO, Jonas Weber, works for Tessellate AI\" } , { \"id\" : \"Project Loom\" , \"type\" : \"Project\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Project Loom is a Tessellate AI initiative\" } , { \"id\" : \"Amara Okafor\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"led by Amara Okafor\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Tessellate AI\" , \"target_id\" : \"Berlin\" , \"evidence\" : \"Tessellate AI is based in Berlin\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Tessellate AI\" , \"target_id\" : \"WeaveML\" , \"evidence\" : \"Tessellate AI... develops WeaveML\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Jonas Weber\" , \"target_id\" : \"Tessellate AI\" , \"evidence\" : \"Jonas Weber, works for Tessellate AI\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"Project Loom\" , \"target_id\" : \"Tessellate AI\" , \"evidence\" : \"Project Loom is a Tessellate AI initiative\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Amara Okafor\" , \"target_id\" : \"Project Loom\" , \"evidence\" : \"Project Loom is a Tessellate AI initiative led by Amara Okafor\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Loom\" , \"target_id\" : \"WeaveML\" , \"evidence\" : \"Project Loom uses WeaveML\" } ] }",
+  "prompt_tokens": 1161,
+  "cached_tokens": 0,
+  "completion_tokens": 619,
+  "latency_ms": 3960,
+  "reported_cost_usd": 0.0024375,
+  "recorded_at": "2026-12-06T10:18:11.459258+00:00"
+}

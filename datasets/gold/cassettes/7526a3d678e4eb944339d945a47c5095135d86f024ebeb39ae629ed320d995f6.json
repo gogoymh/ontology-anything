@@ -1,0 +1,13 @@
+{
+  "key": "7526a3d678e4eb944339d945a47c5095135d86f024ebeb39ae629ed320d995f6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"James Carter\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"James Carter\"],\"evidence\":\"James Carter works for Oak Tree Insurance\"},{\"id\":\"Oak Tree Insurance\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Oak Tree Insurance\"],\"evidence\":\"James Carter works for Oak Tree Insurance\"},{\"id\":\"Dallas\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Dallas\"],\"evidence\":\"Oak Tree Insurance is based in Dallas\"},{\"id\":\"Project Shield\",\"type\":\"Project\",\"properties\":{  \n  }, \"aliases\":[\"Project Shield\"],\"evidence\":\"James Carter leads Project Shield\"},{\"id\":\"ClaimDesk\",\"type\":\"Product\",\"properties\":{  \n  }, \"aliases\":[\"ClaimDesk\"],\"evidence\":\"Project Shield uses ClaimDesk\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"James Carter\",\"target_id\":\"Oak Tree Insurance\",\"evidence\":\"James Carter works for Oak Tree Insurance\",\"id\":\"James Carter_WORKS_FOR_Oak Tree Insurance\",\"properties\":{  \n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"Oak Tree Insurance\",\"target_id\":\"Dallas\",\"evidence\":\"Oak Tree Insurance is based in Dallas\",\"id\":\"Oak Tree Insurance_LOCATED_IN_Dallas\",\"properties\":{  \n  }},{\"type\":\"LEADS\",\"source_id\":\"James Carter\",\"target_id\":\"Project Shield\",\"evidence\":\"James Carter leads Project Shield\",\"id\":\"James Carter_LEADS_Project Shield\",\"properties\":{  \n  }},{\"type\":\"USES\",\"source_id\":\"Project Shield\",\"target_id\":\"ClaimDesk\",\"evidence\":\"Project Shield uses ClaimDesk\",\"id\":\"Project Shield_USES_ClaimDesk\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1421,
+  "cached_tokens": 0,
+  "completion_tokens": 356,
+  "latency_ms": 3284,
+  "reported_cost_usd": 0.0019735,
+  "recorded_at": "2026-12-06T10:38:29.896641+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "9107297583b2bca5ad78932cf19c008e7ae540d22b134d8e8807a57f9db249c9",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,50,300,30|Vanta Labs - Team Board\nO|o2|50,100,300,20|Vanta Labs is based in Seoul.\nO|o3|50,150,300,20|Grace Hall works for Vanta Labs.\nO|o4|50,200,300,20|Grace Hall leads Project Comet.\nO|o5|50,250,300,20|Project Comet uses StarDB.\nE|e1|Organization|Vanta Labs|o1,o2,o3\nE|e2|Location|Seoul|o2\nR|LOCATED_IN|e1|e2|o2\nE|e3|Person|Grace Hall|o3,o4\nR|WORKS_FOR|e3|e1|o3\nE|e4|Project|Project Comet|o4,o5\nR|LEADS|e3|e4|o4\nE|e5|Product|StarDB|o5\nR|USES|e4|e5|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 6761,
+  "reported_cost_usd": 0.0001914,
+  "recorded_at": "2026-12-06T10:16:17.129677+00:00"
+}

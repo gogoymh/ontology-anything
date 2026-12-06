@@ -1,0 +1,13 @@
+{
+  "key": "2b4bc16693ad29b6264b1f93e320c61620a1af47451ed2204cb64770735ae1ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c54fbed4a35ddbf7554c1f3274f33e52b3a456235c84ae1181b6e36f8452f644",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Orbit\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Project Orbit\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Star Point Space\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 1,\n          \"end_ms\": 10000,\n          \"evidence\": \"Star Point Space\",\n          \"frame_index\": 1,\n          \"modality\": \"video\",\n          \"start_ms\": 5000\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Orbit\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 2,\n          \"end_ms\": 15000,\n          \"evidence\": \"Project Orbit\",\n          \"frame_index\": 2,\n          \"modality\": \"video\",\n          \"start_ms\": 10000\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"George Hall\",\n        \"role\": \"Lead\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 2,\n          \"end_ms\": 15000,\n          \"evidence\": \"Lead: George Hall\",\n          \"frame_index\": 2,\n          \"modality\": \"video\",\n          \"start_ms\": 10000\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [\n    \"ent_1\",\n    \"ent_2\",\n    \"ent_3\",\n    \"ent_8\",\n    \"ent_9\"\n  ],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1466,
+  "cached_tokens": 0,
+  "completion_tokens": 577,
+  "latency_ms": 3456,
+  "reported_cost_usd": 0.002464,
+  "recorded_at": "2026-12-06T10:40:28.953196+00:00"
+}

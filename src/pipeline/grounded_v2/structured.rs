@@ -1,0 +1,761 @@
+//! Deterministic extractor for CSV, JSON and Markdown tables.
+//!
+//! Rows are read by Rust, so every value is a verbatim source cell and cannot be
+//! hallucinated. A model is asked at most once per document, and only to map headers
+//! the schema cannot map by itself.
+
+use serde_json::Value;
+use std::collections::BTreeMap;
+
+use crate::schema::OntologySchema;
+
+use super::verify::normalize;
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Cell {
+    pub value: String,
+    /// Char offsets of the value in the document text.
+    pub char_start: usize,
+    pub char_end: usize,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Table {
+    pub headers: Vec<String>,
+    pub rows: Vec<Vec<Option<Cell>>>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StructuredKind {
+    Csv,
+    Json,
+    Markdown,
+}
+
+#[derive(Debug, Clone)]
+pub struct ParsedStructured {
+    pub kind: StructuredKind,
+    pub tables: Vec<Table>,
+    /// Char ranges of free text outside tables (Markdown prose), for the text route.
+    pub prose: Vec<(usize, usize)>,
+}
+
+/// Detects tabular content by MIME first, then by shape.
+pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
+    let mime = mime.to_lowercase();
+    let trimmed = text.trim_start();
+    if mime.contains("json") || trimmed.starts_with('[') || trimmed.starts_with('{') {
+        if let Some(p) = parse_json(text) {
+            return Some(p);
+        }
+    }
+    if mime.contains("csv") || mime.contains("tab-separated") {
+        if let Some(t) = parse_csv(text) {
+            return Some(ParsedStructured { kind: StructuredKind::Csv, tables: vec![t], prose: vec![] });
+        }
+    }
+    if let Some(p) = parse_markdown(text) {
+        return Some(p);
+    }
+    if !mime.contains("markdown") {
+        if let Some(t) = parse_csv(text) {
+            return Some(ParsedStructured { kind: StructuredKind::Csv, tables: vec![t], prose: vec![] });
+        }
+    }
+    None
+}
+
+// ---------------------------------------------------------------------------
+// CSV
+// ---------------------------------------------------------------------------
+
+fn detect_delimiter(first_line: &str) -> char {
+    let mut best = (',', 0usize);
+    for d in [',', ';', '\t', '|'] {
+        let mut n = 0;
+        let mut in_q = false;
+        for c in first_line.chars() {
+            if c == '"' {
+                in_q = !in_q;
+            } else if c == d && !in_q {
+                n += 1;
+            }
+        }
+        if n > best.1 {
+            best = (d, n);
+        }
+    }
+    best.0
+}
+
+/// RFC 4180 CSV with quote handling and char offsets. Requires a consistent shape.
+pub fn parse_csv(text: &str) -> Option<Table> {
+    let first_line = text.lines().find(|l| !l.trim().is_empty())?;
+    let delim = detect_delimiter(first_line);
+    let chars: Vec<char> = text.chars().collect();
+    let mut records: Vec<Vec<Cell>> = Vec::new();
+    let mut row: Vec<Cell> = Vec::new();
+    let mut i = 0usize;
+    let mut field = String::new();
+    let mut fstart = 0usize;
+    let mut fend = 0usize;
+    let mut in_q = false;
+    let mut quoted = false;
+    let mut at_field_start = true;
+
+    let finish_field = |row: &mut Vec<Cell>, field: &mut String, fs: usize, fe: usize| {
+        let raw = std::mem::take(field);
+        let lead = raw.len() - raw.trim_start().len();
+        let lead_chars = raw[..lead].chars().count();
+        let val = raw.trim().to_string();
+        let s = fs + lead_chars;
+        row.push(Cell { char_start: s, char_end: s + val.chars().count(), value: val });
+        let _ = fe;
+    };
+
+    while i < chars.len() {
+        let c = chars[i];
+        if in_q {
+            if c == '"' {
+                if chars.get(i + 1) == Some(&'"') {
+                    field.push('"');
+                    i += 2;
+                    continue;
+                }
+                in_q = false;
+                fend = i;
+            } else {
+                field.push(c);
+            }
+            i += 1;
+            continue;
+        }
+        if at_field_start {
+            fstart = i;
+            at_field_start = false;
+            if c == '"' {
+                in_q = true;
+                quoted = true;
+                fstart = i + 1;
+                i += 1;
+                continue;
+            }
+        }
+        if c == delim {
+            finish_field(&mut row, &mut field, fstart, fend);
+            at_field_start = true;
+            quoted = false;
+        } else if c == '\n' || c == '\r' {
+            if !(row.is_empty() && field.trim().is_empty() && !quoted) {
+                finish_field(&mut row, &mut field, fstart, fend);
+                records.push(std::mem::take(&mut row));
+            } else {
+                field.clear();
+            }
+            if c == '\r' && chars.get(i + 1) == Some(&'\n') {
+                i += 1;
+            }
+            at_field_start = true;
+            quoted = false;
+        } else if !quoted {
+            field.push(c);
+        }
+        i += 1;
+    }
+    if !at_field_start || !row.is_empty() {
+        finish_field(&mut row, &mut field, fstart, fend);
+        records.push(row);
+    }
+
+    if records.len() < 2 {
+        return None;
+    }
+    let width = records[0].len();
+    if width < 2 {
+        return None;
+    }
+    let consistent = records.iter().filter(|r| r.len() == width).count();
+    if consistent * 10 < records.len() * 9 {
+        return None;
+    }
+    let headers: Vec<String> = records[0].iter().map(|c| c.value.clone()).collect();
+    let rows = records
+        .into_iter()
+        .skip(1)
+        .filter(|r| r.len() == width)
+        .map(|r| r.into_iter().map(|c| (!c.value.is_empty()).then_some(c)).collect())
+        .collect();
+    Some(Table { headers, rows })
+}
+
+// ---------------------------------------------------------------------------
+// JSON
+// ---------------------------------------------------------------------------
+
+fn scalar_text(v: &Value) -> Option<String> {
+    match v {
+        Value::String(s) => Some(s.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        Value::Bool(b) => Some(b.to_string()),
+        _ => None,
+    }
+}
+
+fn flatten(prefix: &str, v: &Value, out: &mut Vec<(String, String)>) {
+    match v {
+        Value::Object(m) => {
+            for (k, child) in m {
+                let key = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
+                flatten(&key, child, out);
+            }
+        }
+        other => {
+            if let Some(s) = scalar_text(other) {
+                out.push((prefix.to_string(), s));
+            }
+        }
+    }
+}
+
+/// Locates `needle` (a JSON scalar) in `chars` from `from`, returning char offsets of
+/// the value itself (inside quotes for strings).
+fn locate(chars: &[char], needle: &str, is_string: bool, from: usize) -> Option<(usize, usize)> {
+    let encoded: Vec<char> = if is_string {
+        serde_json::to_string(needle).ok()?.chars().collect()
+    } else {
+        needle.chars().collect()
+    };
+    if encoded.is_empty() || from >= chars.len() {
+        return None;
+    }
+    let mut i = from;
+    while i + encoded.len() <= chars.len() {
+        if chars[i..i + encoded.len()] == encoded[..] {
+            return Some(if is_string {
+                (i + 1, i + encoded.len() - 1)
+            } else {
+                (i, i + encoded.len())
+            });
+        }
+        i += 1;
+    }
+    None
+}
+
+pub fn parse_json(text: &str) -> Option<ParsedStructured> {
+    let root: Value = serde_json::from_str(text).ok()?;
+    let chars: Vec<char> = text.chars().collect();
+    let mut tables = Vec::new();
+
+    let build = |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
+        if items.is_empty() || !items.iter().all(|v| v.is_object()) {
+            return None;
+        }
+        let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
+        let mut flat_rows = Vec::with_capacity(items.len());
+        for it in items {
+            let mut f = Vec::new();
+            flatten("", it, &mut f);
+            for (k, _) in &f {
+                if !headers.contains(k) {
+                    headers.push(k.clone());
+                }
+            }
+            flat_rows.push(f);
+        }
+        // serde_json sorts object keys; restore the author's column order from where each
+        // key first appears in the source (flattened keys use their last segment).
+        let first_at = |k: &str| -> usize {
+            let leaf = k.rsplit('.').next().unwrap_or(k);
+            text.find(&format!("\"{leaf}\"")).unwrap_or(usize::MAX)
+        };
+        let ctx_n = context.len();
+        headers[ctx_n..].sort_by_key(|k| first_at(k));
+        // Context cells: located once, shared by every row.
+        let ctx_cells: Vec<Option<Cell>> = context
+            .iter()
+            .map(|(_, v)| {
+                let s = scalar_text(v)?;
+                let (a, b) = locate(&chars, &s, v.is_string(), 0)?;
+                Some(Cell { value: s, char_start: a, char_end: b })
+            })
+            .collect();
+        let mut rows = Vec::with_capacity(items.len());
+        for it in items.iter() {
+            let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+            for (i, c) in ctx_cells.iter().enumerate() {
+                row[i] = c.clone();
+            }
+            let mut row_end = *cursor;
+            let mut leaves = Vec::new();
+            flatten_values("", it, &mut leaves);
+            for (k, s, is_str) in leaves {
+                let Some(col) = headers.iter().position(|h| *h == k) else { continue };
+                if let Some((a, b)) = locate(&chars, &s, is_str, *cursor) {
+                    row_end = row_end.max(b);
+                    row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+                }
+            }
+            *cursor = row_end;
+            rows.push(row);
+        }
+        Some(Table { headers, rows })
+    };
+
+    let mut cursor = 0usize;
+    match &root {
+        Value::Array(items) => {
+            if let Some(t) = build(&[], items, &mut cursor) {
+                tables.push(t);
+            }
+        }
+        Value::Object(map) => {
+            let context: Vec<(String, Value)> = map
+                .iter()
+                .filter(|(_, v)| scalar_text(v).is_some())
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect();
+            for (_, v) in map.iter() {
+                if let Value::Array(items) = v {
+                    if let Some(t) = build(&context, items, &mut cursor) {
+                        tables.push(t);
+                    }
+                }
+            }
+            if tables.is_empty() && !context.is_empty() {
+                if let Some(t) = build(&[], &[root.clone()], &mut cursor) {
+                    tables.push(t);
+                }
+            }
+        }
+        _ => {}
+    }
+    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Json, tables, prose: vec![] })
+}
+
+fn flatten_values(prefix: &str, v: &Value, out: &mut Vec<(String, String, bool)>) {
+    match v {
+        Value::Object(m) => {
+            for (k, child) in m {
+                let key = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
+                flatten_values(&key, child, out);
+            }
+        }
+        other => {
+            if let Some(s) = scalar_text(other) {
+                out.push((prefix.to_string(), s, other.is_string()));
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Markdown
+// ---------------------------------------------------------------------------
+
+fn is_separator_row(line: &str) -> bool {
+    let t = line.trim();
+    t.starts_with('|')
+        && t.contains('-')
+        && t.chars().all(|c| matches!(c, '|' | '-' | ':' | ' ' | '\t'))
+}
+
+fn split_md_row(line: &str, line_start: usize) -> Vec<Cell> {
+    let chars: Vec<char> = line.chars().collect();
+    let mut cells = Vec::new();
+    let mut seg_start: Option<usize> = None;
+    for (i, &c) in chars.iter().enumerate() {
+        if c == '|' && (i == 0 || chars[i - 1] != '\\') {
+            if let Some(s) = seg_start {
+                let seg: String = chars[s..i].iter().collect();
+                let lead = seg.chars().take_while(|c| c.is_whitespace()).count();
+                let val = seg.trim().to_string();
+                let a = line_start + s + lead;
+                cells.push(Cell { char_end: a + val.chars().count(), char_start: a, value: val });
+            }
+            seg_start = Some(i + 1);
+        }
+    }
+    cells
+}
+
+pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
+    let mut lines: Vec<(usize, &str)> = Vec::new();
+    let mut offset = 0usize;
+    for l in text.split('\n') {
+        lines.push((offset, l));
+        offset += l.chars().count() + 1;
+    }
+    let mut tables = Vec::new();
+    let mut prose = Vec::new();
+    let mut prose_start: Option<usize> = None;
+    let mut i = 0usize;
+    while i < lines.len() {
+        let (off, l) = lines[i];
+        let is_table = l.trim_start().starts_with('|')
+            && i + 1 < lines.len()
+            && is_separator_row(lines[i + 1].1);
+        if is_table {
+            if let Some(ps) = prose_start.take() {
+                prose.push((ps, off));
+            }
+            let lead = l.chars().take_while(|c| c.is_whitespace()).count();
+            let headers: Vec<String> = split_md_row(l.trim_start(), off + lead).into_iter().map(|c| c.value).collect();
+            let mut rows = Vec::new();
+            let mut j = i + 2;
+            while j < lines.len() && lines[j].1.trim_start().starts_with('|') {
+                let (ro, rl) = lines[j];
+                let lead = rl.chars().take_while(|c| c.is_whitespace()).count();
+                let mut cells: Vec<Option<Cell>> = split_md_row(rl.trim_start(), ro + lead)
+                    .into_iter()
+                    .map(|c| (!c.value.is_empty()).then_some(c))
+                    .collect();
+                cells.resize(headers.len(), None);
+                rows.push(cells);
+                j += 1;
+            }
+            if headers.len() >= 2 && !rows.is_empty() {
+                tables.push(Table { headers, rows });
+            }
+            i = j;
+            continue;
+        }
+        if prose_start.is_none() && !l.trim().is_empty() {
+            prose_start = Some(off);
+        }
+        i += 1;
+    }
+    if let Some(ps) = prose_start {
+        prose.push((ps, text.chars().count()));
+    }
+    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Markdown, tables, prose })
+}
+
+// ---------------------------------------------------------------------------
+// Header -> schema mapping
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ColumnRole {
+    /// The column holds the name of an entity of this type.
+    EntityName(String),
+    /// The column holds a property of the entity of this type in the same row.
+    Property(String, String),
+    Ignore,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct HeaderMapping {
+    pub columns: Vec<Option<ColumnRole>>,
+    /// Explicit relation choices for column pairs: (relation, source col, target col).
+    pub links: Vec<(String, usize, usize)>,
+}
+
+fn type_aliases(schema: &OntologySchema) -> Vec<(String, Vec<String>)> {
+    schema
+        .entity_types
+        .iter()
+        .map(|et| {
+            let mut names = vec![normalize(&et.name)];
+            names.extend(et.synonyms.iter().map(|s| normalize(s)));
+            (et.name.clone(), names)
+        })
+        .collect()
+}
+
+/// Maps the headers the schema can map without a model. `None` = unresolved.
+pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> HeaderMapping {
+    let aliases = type_aliases(schema);
+    let mut columns: Vec<Option<ColumnRole>> = Vec::with_capacity(headers.len());
+    for h in headers {
+        let n = normalize(h);
+        let mut role = None;
+        for (ty, names) in &aliases {
+            if names.iter().any(|a| *a == n || format!("{a} name") == n) {
+                role = Some(ColumnRole::EntityName(ty.clone()));
+                break;
+            }
+        }
+        if role.is_none() {
+            // `<type> <prop>` such as `company city` is left for the model: it may be a link.
+            for (ty, names) in &aliases {
+                let et = schema.entity_types.iter().find(|e| &e.name == ty).unwrap();
+                for prop in et.properties.keys().filter(|p| p.as_str() != "name") {
+                    let pn = normalize(prop);
+                    if names.iter().any(|a| format!("{a} {pn}") == n) {
+                        role = Some(ColumnRole::Property(ty.clone(), prop.clone()));
+                    }
+                }
+            }
+        }
+        if role.is_none() {
+            let owners: Vec<&str> = schema
+                .entity_types
+                .iter()
+                .filter(|e| e.properties.keys().any(|p| p != "name" && normalize(p) == n))
+                .map(|e| e.name.as_str())
+                .collect();
+            if owners.len() == 1 {
+                role = Some(ColumnRole::Property(owners[0].to_string(), header_prop(schema, owners[0], &n)));
+            }
+        }
+        if role.is_none() && n == "name" && schema.entity_types.len() == 1 {
+            role = Some(ColumnRole::EntityName(schema.entity_types[0].name.clone()));
+        }
+        columns.push(role);
+    }
+    HeaderMapping { columns, links: Vec::new() }
+}
+
+fn header_prop(schema: &OntologySchema, ty: &str, norm: &str) -> String {
+    schema
+        .entity_types
+        .iter()
+        .find(|e| e.name == ty)
+        .and_then(|e| e.properties.keys().find(|p| normalize(p) == norm).cloned())
+        .unwrap_or_else(|| norm.to_string())
+}
+
+/// Relation types that connect two entity types, with direction (true = a is source).
+pub fn relations_between(schema: &OntologySchema, a: &str, b: &str) -> Vec<(String, bool)> {
+    let mut out = Vec::new();
+    for rt in &schema.relation_types {
+        if rt.source == a && rt.target == b {
+            out.push((rt.name.clone(), true));
+        } else if rt.source == b && rt.target == a && a != b {
+            out.push((rt.name.clone(), false));
+        }
+    }
+    out
+}
+
+/// Column pairs whose relation the schema cannot decide alone (0 or >1 candidates are
+/// ambiguous only when >1).
+pub fn ambiguous_pairs(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(usize, usize)> {
+    let ents: Vec<(usize, &str)> = mapping
+        .columns
+        .iter()
+        .enumerate()
+        .filter_map(|(i, r)| match r {
+            Some(ColumnRole::EntityName(t)) => Some((i, t.as_str())),
+            _ => None,
+        })
+        .collect();
+    let mut out = Vec::new();
+    for x in 0..ents.len() {
+        for y in (x + 1)..ents.len() {
+            if relations_between(schema, ents[x].1, ents[y].1).len() > 1 {
+                out.push((ents[x].0, ents[y].0));
+            }
+        }
+    }
+    out
+}
+
+/// Applies `M|col|Type[.prop]` / `M|col|-` / `L|REL|a|b` lines proposed by a model,
+/// accepting only schema-valid values for still-unresolved columns.
+pub fn apply_model_mapping(mapping: &mut HeaderMapping, schema: &OntologySchema, response: &str) {
+    for line in response.lines() {
+        let parts: Vec<&str> = line.trim().split('|').map(str::trim).collect();
+        match parts.as_slice() {
+            ["M", col, target] => {
+                let Ok(col) = col.parse::<usize>() else { continue };
+                if col >= mapping.columns.len() || mapping.columns[col].is_some() {
+                    continue;
+                }
+                if *target == "-" {
+                    mapping.columns[col] = Some(ColumnRole::Ignore);
+                    continue;
+                }
+                let (ty, prop) = match target.split_once('.') {
+                    Some((t, p)) => (t, Some(p)),
+                    None => (*target, None),
+                };
+                let Some(et) = schema.entity_types.iter().find(|e| e.name == ty) else { continue };
+                match prop {
+                    None | Some("name") => mapping.columns[col] = Some(ColumnRole::EntityName(et.name.clone())),
+                    Some(p) if et.properties.contains_key(p) => {
+                        mapping.columns[col] = Some(ColumnRole::Property(et.name.clone(), p.to_string()))
+                    }
+                    _ => {}
+                }
+            }
+            ["L", rel, a, b] => {
+                let (Ok(a), Ok(b)) = (a.parse::<usize>(), b.parse::<usize>()) else { continue };
+                if schema.relation_types.iter().any(|r| r.name == *rel) {
+                    mapping.links.push((rel.to_string(), a, b));
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// A deterministic fact produced from a table row.
+#[derive(Debug, Clone)]
+pub struct RowEntity {
+    pub entity_type: String,
+    pub name: Cell,
+    pub properties: BTreeMap<String, Cell>,
+    pub row: usize,
+}
+
+#[derive(Debug, Clone)]
+pub struct RowRelation {
+    pub relation_type: String,
+    /// Indices into the entity list returned alongside.
+    pub source: usize,
+    pub target: usize,
+    pub row: usize,
+}
+
+/// Which entity-column pairs a row relates: every column links to the row's subject
+/// (its hub entity column) when the schema has exactly one relation for that pair;
+/// otherwise to the nearest other column it has exactly one relation with. A row that
+/// lists `project, lead, organization, tool` therefore yields LEADS, PART_OF and USES,
+/// never WORKS_FOR(lead, organization). Model-proposed links override a pair.
+pub fn row_links(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(String, usize, usize)> {
+    let ents: Vec<(usize, &str)> = mapping
+        .columns
+        .iter()
+        .enumerate()
+        .filter_map(|(i, r)| match r {
+            Some(ColumnRole::EntityName(t)) => Some((i, t.as_str())),
+            _ => None,
+        })
+        .collect();
+    let mut links: Vec<(String, usize, usize)> = Vec::new();
+    let unique = |a: &str, b: &str| -> Option<(String, bool)> {
+        let opts = relations_between(schema, a, b);
+        (opts.len() == 1).then(|| opts[0].clone())
+    };
+    // The row's subject is the hub column: the one with a unique schema relation to the
+    // most other columns (ties go to the leftmost), so column order does not matter.
+    let hub = ents
+        .iter()
+        .enumerate()
+        .max_by_key(|(k, (c, t))| {
+            let n = ents.iter().filter(|(c2, t2)| c2 != c && unique(t, t2).is_some()).count();
+            (n, std::cmp::Reverse(*k))
+        })
+        .map(|(_, e)| *e);
+    if let Some((subject, subject_ty)) = hub {
+        for &(col, ty) in ents.iter().filter(|(c, _)| *c != subject) {
+            let target = if let Some(r) = unique(subject_ty, ty) {
+                Some((subject, r))
+            } else {
+                ents.iter()
+                    .filter(|(c, _)| *c != col && *c != subject)
+                    .min_by_key(|(c, _)| c.abs_diff(col))
+                    .and_then(|&(c, t)| unique(t, ty).map(|r| (c, r)))
+            };
+            if let Some((other, (rel, other_is_source))) = target {
+                let (s, t) = if other_is_source { (other, col) } else { (col, other) };
+                links.push((rel, s, t));
+            }
+        }
+    }
+    for (rel, a, b) in &mapping.links {
+        links.retain(|(_, x, y)| !((x == a && y == b) || (x == b && y == a)));
+        links.push((rel.clone(), *a, *b));
+    }
+    links
+}
+
+/// Turns mapped rows into entities and relations. Columns still unresolved are ignored.
+pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema) -> (Vec<RowEntity>, Vec<RowRelation>) {
+    let links = row_links(mapping, schema);
+    let mut ents = Vec::new();
+    let mut rels = Vec::new();
+    for (ri, row) in table.rows.iter().enumerate() {
+        let mut col_ent: BTreeMap<usize, usize> = BTreeMap::new(); // column -> entity index
+        for (ci, role) in mapping.columns.iter().enumerate() {
+            if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) = (role, row.get(ci)) {
+                col_ent.insert(ci, ents.len());
+                ents.push(RowEntity { entity_type: ty.clone(), name: cell.clone(), properties: BTreeMap::new(), row: ri });
+            }
+        }
+        for (ci, role) in mapping.columns.iter().enumerate() {
+            if let (Some(ColumnRole::Property(ty, prop)), Some(Some(cell))) = (role, row.get(ci)) {
+                if let Some(&ei) = col_ent.values().find(|ei| ents[**ei].entity_type == *ty) {
+                    ents[ei].properties.insert(prop.clone(), cell.clone());
+                }
+            }
+        }
+        for (rel, a, b) in &links {
+            if let (Some(&s), Some(&t)) = (col_ent.get(a), col_ent.get(b)) {
+                if schema_allows(schema, rel, &ents[s].entity_type, &ents[t].entity_type) {
+                    rels.push(RowRelation { relation_type: rel.clone(), source: s, target: t, row: ri });
+                }
+            }
+        }
+    }
+    (ents, rels)
+}
+
+fn schema_allows(schema: &OntologySchema, rel: &str, src: &str, dst: &str) -> bool {
+    schema
+        .relation_types
+        .iter()
+        .any(|r| r.name == rel && (r.source == "*" || r.source == src) && (r.target == "*" || r.target == dst))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn slice(text: &str, c: &Cell) -> String {
+        text.chars().skip(c.char_start).take(c.char_end - c.char_start).collect()
+    }
+
+    #[test]
+    fn csv_offsets_point_at_cells() {
+        let text = "name,company\n\"Park, Mina\",Lumen Labs\nJo Kim,  Acme \n";
+        let t = parse_csv(text).unwrap();
+        assert_eq!(t.headers, vec!["name", "company"]);
+        let c = t.rows[0][0].as_ref().unwrap();
+        assert_eq!(c.value, "Park, Mina");
+        assert_eq!(slice(text, c), "Park, Mina");
+        let c = t.rows[1][1].as_ref().unwrap();
+        assert_eq!(slice(text, c), "Acme");
+    }
+
+    #[test]
+    fn json_rows_with_context_and_offsets() {
+        let text = r#"{"company": "Lumen Labs", "employees": [{"name": "Mina Park", "role": "CTO"}, {"name": "Jo Kim", "role": "PM"}]}"#;
+        let p = parse_json(text).unwrap();
+        let t = &p.tables[0];
+        assert_eq!(t.rows.len(), 2);
+        let name_col = t.headers.iter().position(|h| h == "name").unwrap();
+        let c = t.rows[1][name_col].as_ref().unwrap();
+        assert_eq!(slice(text, c), "Jo Kim");
+        let comp_col = t.headers.iter().position(|h| h == "company").unwrap();
+        assert_eq!(t.rows[1][comp_col].as_ref().unwrap().value, "Lumen Labs");
+    }
+
+    #[test]
+    fn markdown_table_and_prose_split() {
+        let text = "# Team\nMina leads it.\n\n| Person | Company |\n|---|---|\n| Mina Park | Lumen Labs |\n\nAfter.";
+        let p = parse_markdown(text).unwrap();
+        assert_eq!(p.tables.len(), 1);
+        let c = p.tables[0].rows[0][1].as_ref().unwrap();
+        assert_eq!(slice(text, c), "Lumen Labs");
+        assert_eq!(p.prose.len(), 2);
+    }
+
+    #[test]
+    fn json_keeps_column_order_and_links_rows_through_the_hub() {
+        let schema: OntologySchema = serde_json::from_str(include_str!("../../../datasets/gold/schema.json")).unwrap();
+        let text = r#"[{"project": "Project Nova", "lead": "Elif Demir", "organization": "Kepler Robotics", "tool": "ArmSuite"}]"#;
+        let t = &parse_json(text).unwrap().tables[0];
+        assert_eq!(t.headers, vec!["project", "lead", "organization", "tool"]);
+        let m = deterministic_mapping(&t.headers, &schema);
+        let (ents, rels) = extract_rows(t, &m, &schema);
+        let mut got: Vec<String> = rels
+            .iter()
+            .map(|r| format!("{}:{}>{}", r.relation_type, ents[r.source].name.value, ents[r.target].name.value))
+            .collect();
+        got.sort();
+        assert_eq!(got, vec!["LEADS:Elif Demir>Project Nova", "PART_OF:Project Nova>Kepler Robotics", "USES:Project Nova>ArmSuite"]);
+    }
+}

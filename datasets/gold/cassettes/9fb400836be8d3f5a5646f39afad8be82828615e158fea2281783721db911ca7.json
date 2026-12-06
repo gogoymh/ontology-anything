@@ -1,0 +1,13 @@
+{
+  "key": "9fb400836be8d3f5a5646f39afad8be82828615e158fea2281783721db911ca7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b75e462b8aa57afb70fd4ab60ccf6715fb17765ef25f3dbfc1d9821ffef5f6bf",
+  "content": "{\"entities\":[{\"id\":\"Pixelforge\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pixelforge launched two products\"},{\"id\":\"Canvas Live\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canvas Live and Frame Studio\"},{\"id\":\"Frame Studio\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canvas Live and Frame Studio\"},{\"id\":\"Montreal\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Montreal, where the company is based\"},{\"id\":\"Chloé Martin\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lead designer Chloé Martin\"},{\"id\":\"Project Prism\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Prism, a Pixelforge research effort\"},{\"id\":\"Omar Haddad\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"led by Omar Haddad\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Pixelforge\",\"target_id\":\"Canvas Live\",\"evidence\":\"Pixelforge launched two products this week: Canvas Live\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Pixelforge\",\"target_id\":\"Frame Studio\",\"evidence\":\"Pixelforge launched two products this week: Canvas Live and Frame Studio\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Pixelforge\",\"target_id\":\"Montreal\",\"evidence\":\"Montreal, where the company is based\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Chloé Martin\",\"target_id\":\"Pixelforge\",\"evidence\":\"Chloé Martin works for Pixelforge\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Prism\",\"target_id\":\"Pixelforge\",\"evidence\":\"Project Prism, a Pixelforge research effort\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Omar Haddad\",\"target_id\":\"Project Prism\",\"evidence\":\"Project Prism, a Pixelforge research effort led by Omar Haddad\",\"id\":\"rel_6\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Prism\",\"target_id\":\"Canvas Live\",\"evidence\":\"Project Prism... uses Canvas Live\",\"id\":\"rel_7\",\"properties\":{}}]}",
+  "prompt_tokens": 1121,
+  "cached_tokens": 0,
+  "completion_tokens": 494,
+  "latency_ms": 3475,
+  "reported_cost_usd": 0.0020425,
+  "recorded_at": "2026-12-06T10:17:57.096577+00:00"
+}

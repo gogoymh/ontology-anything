@@ -1,0 +1,13 @@
+{
+  "key": "60856de871cd8dae02264141a6ebaaa70a1f793003be0456bee721308aefc972",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,40,200,30|Project Orbit\nO|f1o2|40,80,240,20|Part of Star Point Space\nO|f2o1|40,40,200,30|Project Orbit\nO|f2o2|40,80,170,20|Lead: George Hall\nT|t1|1-3000|Project Orbit is part of Star Point Space\nT|t2|4000-6000|George Hall leads Project Orbit\nT|t3|7000-9000|George Hall works for Star Point Space\nE|e1|Project|Project Orbit|f1o1,f2o1,t1,t2\nE|e2|Organization|Star Point Space|f1o2,t1,t3\nE|e3|Person|George Hall|f2o2,t2,t3\nR|PART_OF|e1|e2|f1o2,t1\nR|LEADS|e3|e1|f2o2,t2\nR|WORKS_FOR|e3|e2|t3",
+  "prompt_tokens": 1572,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 8970,
+  "reported_cost_usd": 0.0003362,
+  "recorded_at": "2026-12-06T10:42:53.425952+00:00"
+}

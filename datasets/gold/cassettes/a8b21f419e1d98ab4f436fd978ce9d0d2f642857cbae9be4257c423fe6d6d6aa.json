@@ -1,0 +1,13 @@
+{
+  "key": "a8b21f419e1d98ab4f436fd978ce9d0d2f642857cbae9be4257c423fe6d6d6aa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "858d311353a1966bd080aaa6b06c1c9ac88f3349d251e7eb709d33b667a3c9b1",
+  "content": "{\"entities\":[{\"id\":\"누리데이터\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"누리데이터는 광주에 자리한 데이터 회사입니다.\"},{\"id\":\"광주\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"누리데이터는 광주에 자리한 데이터 회사입니다.\"},{\"id\":\"정민서\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"정민서 이사가 누리데이터에서 프로젝트 은하를 총괄합니다.\"},{\"id\":\"프로젝트 은하\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"정민서 이사가 누리데이터에서 프로젝트 은하를 총괄합니다.\"},{\"id\":\"별빛DB\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"별빛DB는 누리데이터가 만든 제품입니다.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"누리데이터\",\"target_id\":\"광주\",\"evidence\":\"누리데이터는 광주에 자리한 데이터 회사입니다.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"정민서\",\"target_id\":\"누리데이터\",\"evidence\":\"정민서 이사가 누리데이터에서 프로젝트 은하를 총괄합니다.\"},{\"type\":\"LEADS\",\"source_id\":\"정민서\",\"target_id\":\"프로젝트 은하\",\"evidence\":\"정민서 이사가 누리데이터에서 프로젝트 은하를 총괄합니다.\"},{\"type\":\"PART_OF\",\"source_id\":\"프로젝트 은하\",\"target_id\":\"누리데이터\",\"evidence\":\"프로젝트 은하는 누리데이터의 핵심 과제이며\"},{\"type\":\"USES\",\"source_id\":\"프로젝트 은하\",\"target_id\":\"별빛DB\",\"evidence\":\"프로젝트 은하는 ... 별빛DB를 기반으로 합니다.\"},{\"type\":\"DEVELOPS\",\"source_id\":\"누리데이터\",\"target_id\":\"별빛DB\",\"evidence\":\"별빛DB는 누리데이터가 만든 제품입니다.\"}]}",
+  "prompt_tokens": 1140,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 3107,
+  "reported_cost_usd": 0.001806,
+  "recorded_at": "2026-12-06T10:17:41.289129+00:00"
+}

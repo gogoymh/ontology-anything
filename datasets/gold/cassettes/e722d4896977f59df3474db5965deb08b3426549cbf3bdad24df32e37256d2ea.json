@@ -1,0 +1,13 @@
+{
+  "key": "e722d4896977f59df3474db5965deb08b3426549cbf3bdad24df32e37256d2ea",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"blue-sky-travel\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"Blue Sky Travel\"],\"evidence\":\"Blue Sky Travel\"},{\"id\":\"tripdesk\",\"type\":\"Product\",\"properties\":{\n  }, \"aliases\":[\"TripDesk\"],\"evidence\":\"Product: TripDesk\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"blue-sky-travel\",\"target_id\":\"tripdesk\",\"evidence\":\"Blue Sky Travel Product: TripDesk\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 2595,
+  "reported_cost_usd": 0.0013625,
+  "recorded_at": "2026-12-06T10:40:13.791925+00:00"
+}

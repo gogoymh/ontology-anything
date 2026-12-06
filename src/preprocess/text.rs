@@ -70,6 +70,8 @@ pub fn preprocess_text(
                 start_ms: None,
                 end_ms: None,
                 evidence: None,
+                bbox: None,
+                verified: None,
             },
         });
 

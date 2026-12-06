@@ -1,0 +1,13 @@
+{
+  "key": "388cc637b7892b00d18638221641e4c3bf1961d893899bb0a52159f577c2dbec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Robert Hill\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Robert Hill works for Irongate Security\"},{\"id\":\"Irongate Security\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Irongate Security is based in Phoenix\"},{\"id\":\"Linda Scott\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Linda Scott also works for Irongate Security\"},{\"id\":\"Phoenix\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Irongate Security is based in Phoenix\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Robert Hill\",\"target_id\":\"Irongate Security\",\"evidence\":\"Robert Hill works for Irongate Security\",\"id\":\"Robert Hill_WORKS_FOR_Irongate Security\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"Linda Scott\",\"target_id\":\"Irongate Security\",\"evidence\":\"Linda Scott also works for Irongate Security\",\"id\":\"Linda Scott_WORKS_FOR_Irongate Security\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"Irongate Security\",\"target_id\":\"Phoenix\",\"evidence\":\"Irongate Security is based in Phoenix\",\"id\":\"Irongate Security_LOCATED_IN_Phoenix\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1375,
+  "cached_tokens": 0,
+  "completion_tokens": 298,
+  "latency_ms": 2583,
+  "reported_cost_usd": 0.0017535,
+  "recorded_at": "2026-12-06T10:38:42.758096+00:00"
+}

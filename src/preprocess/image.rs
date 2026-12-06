@@ -50,6 +50,8 @@ pub fn preprocess_image(
             start_ms: None,
             end_ms: None,
             evidence: None,
+            bbox: None,
+            verified: None,
         },
     };
 

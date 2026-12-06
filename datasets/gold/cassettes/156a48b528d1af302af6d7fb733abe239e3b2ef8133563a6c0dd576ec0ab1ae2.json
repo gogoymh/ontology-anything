@@ -1,0 +1,13 @@
+{
+  "key": "156a48b528d1af302af6d7fb733abe239e3b2ef8133563a6c0dd576ec0ab1ae2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "586fe84a26260f8354143c840c9ef28657ac6bd29d3d41c9f8d11fcd35e07107",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Hannah Cho\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Hannah Cho from Quill Analytics\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Quill Analytics\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Quill Analytics\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Project Mosaic\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Mosaic\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"InsightDeck\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"InsightDeck\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Singapore\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Singapore\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Raj Mehta\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 248,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Raj Mehta\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1110,
+  "cached_tokens": 0,
+  "completion_tokens": 689,
+  "latency_ms": 3590,
+  "reported_cost_usd": 0.002622,
+  "recorded_at": "2026-12-06T10:17:17.409490+00:00"
+}

@@ -362,7 +362,27 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 ## Benchmarks
 
-`cargo run --release --bin ontology_bench -- --check` on the 7-sample multimodal dataset (`ontology-anything-sample-v1`), Apple M5 Max, deterministic offline provider (`simulated_ai_ms=5ms`).
+### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
+
+Measured on `datasets/gold` (41 self-authored test documents across text, CSV/JSON/Markdown tables, images, audio, and video; 5,921 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled):
+
+| Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Delta / Multiplier |
+|---|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 0.7477% (38 / 5,082) | **0.0000%** (0 / 5,754) | **∞× lower** |
+| **Entity F1** | 0.724 | **0.987** | **+0.264** |
+| **Relation F1** | 0.668 | **0.983** | **+0.315** |
+| **AI Cost / Document** | $0.035579 | **$0.000145** | **245.7× cheaper** |
+| **Cold p50 Latency** | 7,306 ms | **1,663 ms** | **4.4× faster** |
+| **Peak RSS** | 23.9 MiB | **23.0 MiB** | **1.04×** |
+| **Efficiency Index (`E`)** | 1.0 | **1,120.6** | **1,120.6×** |
+
+```bash
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+```
+
+### Runtime & Cache Microbenchmarks
+
+`cargo run --release --bin ontology_bench -- --check` on the 7-sample multimodal dataset (`ontology-anything-sample-v1`), Apple M5 Max, deterministic offline provider (`simulated_ai_ms=5ms`):
 
 | Suite | Result |
 |---|---|
@@ -371,7 +391,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 | **Resolution & validation** | 200 entities merged in `20.17 ms` (**72.5%** dedup, 200 → 55) · validation `0.006 ms`, 0 violations |
 | **Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **976.7 req/s** · p95 `24.47 ms` |
 
-Full distributions and thresholds: [docs/benchmark-results.md](docs/benchmark-results.md) · Methodology: [docs/benchmark.md](docs/benchmark.md)
+Full per-modality breakdown, ablations, and distributions: [docs/benchmark-results.md](docs/benchmark-results.md) · Methodology: [docs/benchmark.md](docs/benchmark.md)
 
 ## API
 
@@ -441,10 +461,10 @@ default_provider = "openrouter"
 [provider.openrouter]
 base_url = "https://openrouter.ai/api/v1"
 api_key_env = "OPENROUTER_API_KEY"
-text_model = "google/gemini-2.5-flash"
-vision_model = "google/gemini-2.5-flash"
-audio_model = "google/gemini-2.5-flash"
-fallback_models = ["openai/gpt-4o-mini", "anthropic/claude-3.5-haiku"]
+text_model = "google/gemini-3-flash-preview"
+vision_model = "google/gemini-3-flash-preview"
+audio_model = "google/gemini-3-flash-preview"
+fallback_models = ["openai/gpt-4o-mini", "google/gemini-2.5-flash-lite"]
 timeout_secs = 60
 max_retries = 3
 base_backoff_ms = 200
