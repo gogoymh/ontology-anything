@@ -129,6 +129,44 @@ impl OntologyEngine {
             .unwrap()
             .get(&options.extraction_strategy)?;
 
+        // Fast magic-byte modality detection before heavy CPU/ffmpeg preprocessing
+        // so BLAKE3 cache hits skip image resizing and video decoding entirely.
+        let (detected_modality, _) =
+            crate::preprocess::detect_modality(data, content_type.as_deref())?;
+
+        // Compute BLAKE3 cache key
+        let content_hash = ContentCache::hash_bytes(data);
+        let schema_hash = options
+            .ontology_schema
+            .as_ref()
+            .map(|s| s.canonical_hash())
+            .unwrap_or_else(|| "auto".to_string());
+        let model_key = options
+            .provider
+            .as_ref()
+            .and_then(|p| p.model.clone())
+            .unwrap_or_else(|| provider.default_model_for(detected_modality));
+
+        let cache_key = ContentCache::compute_key(
+            &content_hash,
+            &schema_hash,
+            options.schema_mode,
+            strategy.name(),
+            provider.name(),
+            &model_key,
+            options.output_format,
+        );
+
+        if let Some(mut cached) = self.cache.get(&cache_key) {
+            self.metrics.record_cache_hit();
+            if let Some(meta) = cached.get_mut("meta").and_then(|m| m.as_object_mut()) {
+                meta.insert("cache_hit".to_string(), Value::Bool(true));
+                meta.insert("elapsed_ms".to_string(), Value::from(0u64));
+            }
+            return Ok(cached);
+        }
+        self.metrics.record_cache_miss();
+
         // Preprocess on blocking pool (CPU bound: image resize, ffmpeg, WAV split, UTF-8 check)
         let cfg_pre = self.config.preprocessing.clone();
         let data_owned = data.to_vec();
@@ -150,39 +188,6 @@ impl OntologyEngine {
                 }
             }
         }
-
-        // Compute BLAKE3 cache key
-        let content_hash = ContentCache::hash_bytes(data);
-        let schema_hash = options
-            .ontology_schema
-            .as_ref()
-            .map(|s| s.canonical_hash())
-            .unwrap_or_else(|| "auto".to_string());
-        let model_key = options
-            .provider
-            .as_ref()
-            .and_then(|p| p.model.clone())
-            .unwrap_or_else(|| provider.default_model_for(preprocessed.modality));
-
-        let cache_key = ContentCache::compute_key(
-            &content_hash,
-            &schema_hash,
-            options.schema_mode,
-            strategy.name(),
-            provider.name(),
-            &model_key,
-            options.output_format,
-        );
-
-        if let Some(mut cached) = self.cache.get(&cache_key) {
-            self.metrics.record_cache_hit();
-            if let Some(meta) = cached.get_mut("meta").and_then(|m| m.as_object_mut()) {
-                meta.insert("cache_hit".to_string(), Value::Bool(true));
-                meta.insert("elapsed_ms".to_string(), Value::from(0u64));
-            }
-            return Ok(cached);
-        }
-        self.metrics.record_cache_miss();
 
         let ctx = PipelineContext {
             provider,

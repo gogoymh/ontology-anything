@@ -1,0 +1,56 @@
+{
+  "entity_types": [
+    {
+      "name": "Person",
+      "description": "Team member or stakeholder mentioned in the source",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Full name" },
+        "role": { "type": "string", "required": false, "description": "Job title or role" }
+      },
+      "keys": ["name"],
+      "synonyms": ["인물", "담당자"]
+    },
+    {
+      "name": "Project",
+      "description": "Software system, engine, or engineering initiative",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Project name" },
+        "language": { "type": "string", "required": false, "description": "Primary implementation language" },
+        "status": { "type": "string", "required": false, "description": "Lifecycle status" }
+      },
+      "keys": ["name"],
+      "synonyms": ["프로젝트", "시스템"]
+    },
+    {
+      "name": "Organization",
+      "description": "Company, team, or external vendor",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Organization name" },
+        "kind": { "type": "string", "required": false, "description": "Team or vendor type" }
+      },
+      "keys": ["name"],
+      "synonyms": ["조직", "팀"]
+    }
+  ],
+  "relation_types": [
+    {
+      "name": "DESIGNS",
+      "description": "Person designs or architects a Project",
+      "source": "Person",
+      "target": "Project"
+    },
+    {
+      "name": "WORKS_AT",
+      "description": "Person belongs to an Organization",
+      "source": "Person",
+      "target": "Organization"
+    },
+    {
+      "name": "OWNED_BY",
+      "description": "Project is owned by an Organization",
+      "source": "Project",
+      "target": "Organization"
+    }
+  ],
+  "constraints": []
+}
