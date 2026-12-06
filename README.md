@@ -13,6 +13,7 @@ with provenance for every fact, from one stateless Rust microservice.
 [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
 [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#highlights)
 [![Cache](https://img.shields.io/badge/Warm%20cache-0%20AI%20calls-10b981?style=for-the-badge)](#benchmarks)
+[![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 
 [Quick Start](#quick-start) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
@@ -484,6 +485,10 @@ cargo run --release --bin ontology_bench -- --check      # 4-suite benchmark wit
 ## Scope
 
 v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as an API with health probes and Prometheus metrics, not a dashboard.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it.
 
 <div align="center">
 <br>
