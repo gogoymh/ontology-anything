@@ -1,0 +1,13 @@
+{
+  "key": "34136702099713c1d62a43fac5576719b3edbd710ee0e28f4213cfc4c4e434d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"green-leaf-foods\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Green Leaf Foods\"],\"evidence\":\"Green Leaf Foods\"},{\"id\":\"portland\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Portland\"],\"evidence\":\"Portland\"},{\"id\":\"blue-rock-mining\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Blue Rock Mining\"],\"evidence\":\"Blue Rock Mining\"},{\"id\":\"denver\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Denver\"],\"evidence\":\"Denver\"},{\"id\":\"laura-king\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Laura King\"],\"evidence\":\"Laura King\"},{\"id\":\"steve-cole\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Steve Cole\"],\"evidence\":\"Steve Cole\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"green-leaf-foods\",\"target_id\":\"portland\",\"evidence\":\"Green Leaf Foods is based in Portland.\",\"id\":\"rel-1\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"blue-rock-mining\",\"target_id\":\"denver\",\"evidence\":\"Blue Rock Mining is based in Denver.\",\"id\":\"rel-2\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"laura-king\",\"target_id\":\"green-leaf-foods\",\"evidence\":\"Laura King works for Green Leaf Foods.\",\"id\":\"rel-3\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"steve-cole\",\"target_id\":\"blue-rock-mining\",\"evidence\":\"Steve Cole works for Blue Rock Mining.\",\"id\":\"rel-4\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 3129,
+  "reported_cost_usd": 0.0021935,
+  "recorded_at": "2026-12-06T12:07:22.940966+00:00"
+}

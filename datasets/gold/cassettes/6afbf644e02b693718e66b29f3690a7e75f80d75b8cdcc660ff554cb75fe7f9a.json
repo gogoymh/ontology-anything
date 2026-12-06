@@ -1,0 +1,13 @@
+{
+  "key": "6afbf644e02b693718e66b29f3690a7e75f80d75b8cdcc660ff554cb75fe7f9a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b12043f2611db05b33027c3361246448345ec3c0d5e7ef832a0f55f75d478a14",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Glacier\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Polar Data\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Anna Fox\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"SnowBase\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 911,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 2688,
+  "reported_cost_usd": 0.0010735,
+  "recorded_at": "2026-12-06T12:07:19.810810+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "66d7ddb748d19be6179cb5d6f2ea9a59edfd46dbad7c4871a1c4616c3ec20412",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "590e1b9b188b26c8f3866dcc84cc1036a91578fc7d2cfe16affce082c69d9ab7",
+  "content": "E|e1|Organization|Pixel Metals|s1,s2,s4,s6,s8,s10\nE|e2|Location|Boston|s1\nE|e3|Product|SignalHub|s2\nE|e4|Product|ArmSuite|s4\nE|e5|Person|Leo Choi|s6\nE|e6|Person|Nora Lee|s6,s10\nE|e7|Person|Xavi Kowalski|s7,s8\nE|e8|Project|Project Ermine|s8,s9\nE|e9|Product|GeneBox|s9\nE|e10|Project|Project Echo|s10,s11\nE|e11|Product|SparkHub|s11\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s6\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s7\nR|LEADS|e7|e8|s8\nR|PART_OF|e8|e1|s8\nR|USES|e8|e9|s9\nR|PART_OF|e10|e1|s10\nR|LEADS|e6|e10|s10\nR|USES|e10|e11|s11",
+  "prompt_tokens": 640,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 2392,
+  "reported_cost_usd": 0.0002088,
+  "recorded_at": "2026-12-06T12:32:19.287863+00:00"
+}

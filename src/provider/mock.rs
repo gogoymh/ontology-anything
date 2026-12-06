@@ -73,6 +73,18 @@ impl ModelProvider for MockModelProvider {
 
         let content = if let Some(ref handler) = self.handler {
             handler(&request, idx)?
+        } else if request.modality == Modality::Text && request.system_prompt.contains("E|<id>|<Type>|") {
+            // grounded_v2 compact format: cite every `[sN]` unit that names the person.
+            let mut out = String::new();
+            for line in request.user_prompt.lines() {
+                let Some(rest) = line.strip_prefix("[s") else { continue };
+                let Some((n, text)) = rest.split_once("] ") else { continue };
+                if text.contains("김철수") {
+                    let role = if text.contains("CTO") { "|role=CTO" } else { "" };
+                    out.push_str(&format!("E|e{n}|Person|김철수|s{n}{role}\n"));
+                }
+            }
+            out
         } else if request.system_prompt.contains("SCHEMA_INDUCTION") {
             json!({
                 "entity_types": [

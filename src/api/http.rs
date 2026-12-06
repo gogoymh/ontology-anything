@@ -121,9 +121,9 @@ async fn extract_sync(
     })?;
 
     let result = engine
-        .extract_sync(&bytes, filename, content_type, options)
+        .extract_sync_json(&bytes, filename, content_type, options)
         .await?;
-    Ok((StatusCode::OK, Json(result)))
+    Ok((StatusCode::OK, [(axum::http::header::CONTENT_TYPE, "application/json")], result))
 }
 
 async fn submit_job(

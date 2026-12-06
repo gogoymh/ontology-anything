@@ -618,6 +618,9 @@ def main():
         for d in docs[split]:
             cats[d["category"]] = cats.get(d["category"], 0) + 1
         print(f"{split}: {len(docs[split])} docs {cats}, {n_e} entities, {n_r} relations")
+    # Long reports that give the test split enough facts for the rule-of-three gate.
+    import build_gold_long
+    build_gold_long.main()
 
 
 if __name__ == "__main__":

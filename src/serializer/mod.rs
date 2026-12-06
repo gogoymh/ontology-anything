@@ -14,3 +14,12 @@ pub fn serialize_ir(ir: &OntologyIR, format: OutputFormat) -> Value {
         OutputFormat::AutoOntologyMcp => auto_ontology_mcp::serialize(ir),
     }
 }
+
+/// Serializes straight to JSON bytes. The property graph is written from the IR without
+/// building an intermediate `Value` tree, which would cost several times the output size.
+pub fn serialize_ir_bytes(ir: &OntologyIR, format: OutputFormat) -> Vec<u8> {
+    match format {
+        OutputFormat::PropertyGraph => property_graph::to_vec(ir),
+        other => serde_json::to_vec(&serialize_ir(ir, other)).unwrap_or_default(),
+    }
+}

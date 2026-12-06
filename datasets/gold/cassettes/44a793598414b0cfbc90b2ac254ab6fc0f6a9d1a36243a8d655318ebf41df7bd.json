@@ -1,0 +1,13 @@
+{
+  "key": "44a793598414b0cfbc90b2ac254ab6fc0f6a9d1a36243a8d655318ebf41df7bd",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f13c278b3a931cfa3868a6e1d4af134e02fd0ddc760dd8da9f42673a889e0ed9",
+  "content": "E|e1|Organization|Kite Analytics|s1,s2,s3,s4,s5,s8\nE|e2|Location|Krakow|s1\nE|e3|Product|HelixDesk|s2\nE|e4|Person|Bea Adeyemi|s3\nE|e5|Person|Tara Ibrahim|s4,s5,s8\nE|e6|Project|Project Sierra|s5,s6\nE|e7|Product|SignalSuite|s6\nE|e8|Project|Project Thistle|s8,s9\nE|e9|Product|CanvasFlow|s9\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s4\nR|PART_OF|e6|e1|s5\nR|LEADS|e5|e6|s5\nR|USES|e6|e7|s6\nR|PART_OF|e8|e1|s8\nR|LEADS|e5|e8|s8\nR|USES|e8|e9|s9",
+  "prompt_tokens": 599,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 2189,
+  "reported_cost_usd": 0.0001767,
+  "recorded_at": "2026-12-06T11:56:44.017995+00:00"
+}

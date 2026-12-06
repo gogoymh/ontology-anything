@@ -1,0 +1,13 @@
+{
+  "key": "54fa9e4c8a133eac01c79c2266f251fe993f20cdab3f06b5588ed439766c8518",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1c62bf467b841585a3fc2d37f82f3f4ea2855dadfc05792855775c8cf1de5314",
+  "content": "E|e1|Organization|Brightline Labs|s1\nE|e2|Location|Denver|s1\nE|e3|Product|GridFlow|s2\nE|e4|Product|HelixDesk|s4\nE|e5|Person|Pia Adeyemi|s6\nE|e6|Person|Ari Demir|s6\nE|e7|Person|Yara Singh|s7\nE|e8|Project|Project Nova|s8\nE|e9|Product|CanvasFlow|s9\nE|e10|Project|Project Zephyr|s10\nE|e11|Product|WeaveEngine|s11\nE|e12|Organization|Tundra Dynamics|s13\nE|e13|Location|Porto|s13\nE|e14|Product|HarvestStudio|s14\nE|e15|Person|Zoe Oliveira|s16\nE|e16|Person|Ari Tanaka|s16\nE|e17|Person|Dara Morales|s17\nE|e18|Person|Zoe Nilsen|s18\nE|e19|Project|Project Solstice|s19\nE|e20|Product|AtlasStudio|s20\nE|e21|Project|Project Anchor|s22\nE|e22|Product|ArmSuite|s23\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s6\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s7\nR|LEADS|e5|e8|s8\nR|PART_OF|e8|e1|s8\nR|USES|e8|e9|s9\nR|PART_OF|e10|e1|s10\nR|LEADS|e7|e10|s10\nR|USES|e10|e11|s11\nR|LOCATED_IN|e12|e13|s13\nR|DEVELOPS|e12|e14|s14\nR|WORKS_FOR|e15|e12|s16\nR|WORKS_FOR|e16|e12|s16\nR|WORKS_FOR|e17|e12|s17\nR|WORKS_FOR|e18|e12|s18\nR|LEADS|e16|e19|s19\nR|USES|e19|e20|s20\nR|USES|e19|e3|s21\nR|LEADS|e18|e21|s22\nR|USES|e21|e22|s23",
+  "prompt_tokens": 875,
+  "cached_tokens": 0,
+  "completion_tokens": 693,
+  "latency_ms": 3584,
+  "reported_cost_usd": 0.0003647,
+  "recorded_at": "2026-12-06T11:47:28.304685+00:00"
+}

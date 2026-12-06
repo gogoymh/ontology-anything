@@ -10,7 +10,8 @@ use crate::ir::{Modality, Provenance};
 #[derive(Debug, Clone)]
 pub struct ImagePayload {
     pub mime_type: String,
-    pub bytes: Vec<u8>,
+    /// Shared buffer: requests and work items clone the payload without copying it.
+    pub bytes: bytes::Bytes,
     pub width: u32,
     pub height: u32,
     pub frame_index: usize,
@@ -19,7 +20,8 @@ pub struct ImagePayload {
 #[derive(Debug, Clone)]
 pub struct AudioPayload {
     pub mime_type: String,
-    pub bytes: Vec<u8>,
+    /// Shared buffer: requests and work items clone the payload without copying it.
+    pub bytes: bytes::Bytes,
     pub duration_ms: u64,
 }
 

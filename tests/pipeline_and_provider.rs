@@ -305,6 +305,8 @@ async fn test_strategy_pipeline_and_cache() {
                     name: Some("repair_mock".to_string()),
                     model: None,
                 }),
+                // Self-repair belongs to map_reduce_v1's JSON contract.
+                extraction_strategy: "map_reduce_v1".into(),
                 ..Default::default()
             },
         )

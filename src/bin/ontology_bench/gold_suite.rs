@@ -2,6 +2,9 @@
 //! peak RSS), replay cassettes, baseline freezing, dev-only tuning and the M3 verdict.
 //!
 //! Every strategy run happens in a child process (`--worker`) so its peak RSS is its own.
+//! Memory is compared on the strategy's own heap: a counting allocator records, for each
+//! document, the highest heap size reached during extraction above the heap held before
+//! it started, and the worker reports the largest such value over the split.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -13,7 +16,8 @@ use std::time::Instant;
 
 use ontology_engine::api::OntologyEngine;
 use ontology_engine::bench::accuracy::{score, AccuracyReport, DocOutput, OutEntity, OutRelation};
-use ontology_engine::bench::gold::{LoadedSplit, SplitPurpose};
+use ontology_engine::bench::gold::{GoldDoc, LoadedSplit, SplitPurpose};
+use ontology_engine::bench::heap;
 use ontology_engine::bench::prices::PriceTable;
 use ontology_engine::config::{EngineConfig, OpenRouterConfig};
 use ontology_engine::error::EngineError;
@@ -92,6 +96,7 @@ struct Args {
     out: Option<PathBuf>,
     no_latency: bool,
     tuning: bool,
+    lanes: Option<usize>,
 }
 
 fn parse(args: &[String]) -> Args {
@@ -114,6 +119,7 @@ fn parse(args: &[String]) -> Args {
         out: None,
         no_latency: false,
         tuning: false,
+        lanes: None,
     };
     let mut it = args.iter();
     while let Some(f) = it.next() {
@@ -137,6 +143,7 @@ fn parse(args: &[String]) -> Args {
             "--out" => a.out = Some(PathBuf::from(val())),
             "--no-latency" => a.no_latency = true,
             "--tuning" => a.tuning = true,
+            "--lanes" => a.lanes = Some(val().parse().unwrap_or_else(|_| die("--lanes needs a number"))),
             "-h" | "--help" => {
                 println!(
                     "Gold suite:\n\
@@ -145,7 +152,7 @@ fn parse(args: &[String]) -> Args {
                      \t--freeze-baseline                   run map_reduce_v1 on the test split (replay) and write docs/baseline-v1.json\n\
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
-                     \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency"
+                     \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
                 );
                 std::process::exit(0);
             }
@@ -179,6 +186,9 @@ struct WorkerDoc {
     unpriced_models: Vec<String>,
     route: Option<String>,
     stats: Option<DocStats>,
+    /// Heap high-water mark of this extraction above the heap live before it started.
+    #[serde(default)]
+    peak_heap_bytes: u64,
     output: DocOutput,
 }
 
@@ -189,6 +199,9 @@ struct WorkerResult {
     split: String,
     docs: Vec<WorkerDoc>,
     peak_rss_bytes: u64,
+    /// Largest per-document `peak_heap_bytes`: the strategy's working memory.
+    #[serde(default)]
+    peak_heap_bytes: u64,
     wall_ms: f64,
     live_spent_usd: f64,
 }
@@ -243,17 +256,22 @@ fn to_output(id: &str, v: &Value) -> DocOutput {
     DocOutput { doc_id: id.to_string(), entities, relations }
 }
 
-async fn worker(a: &Args) {
-    let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
-    let mut split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
-    // The worker only extracts; drop gold answers immediately so they don't inflate RSS.
-    for d in &mut split.split.docs {
-        d.entities.clear();
-        d.entities.shrink_to_fit();
-        d.relations.clear();
-        d.relations.shrink_to_fit();
-    }
-    let mode = if a.live { CassetteMode::Record { budget_usd: a.budget_usd } } else { CassetteMode::Replay };
+/// Documents run in parallel lanes when timing replays or recording live: each lane has
+/// its own engine and provider (own semaphores and usage ledger), so a document's
+/// latency is only its own; lanes take the next document from a shared queue. Replays
+/// only sleep for the recorded latency, so they use many lanes; live recording uses a
+/// few. Memory is measured in the sequential `--no-latency` run, where one document at
+/// a time owns the heap counter.
+const REPLAY_LANES: usize = 64;
+const LIVE_LANES: usize = 4;
+
+struct Lane {
+    provider: Arc<CassetteProvider>,
+    engine: Arc<OntologyEngine>,
+}
+
+fn make_lane(a: &Args, budget_usd: f64) -> Lane {
+    let mode = if a.live { CassetteMode::Record { budget_usd } } else { CassetteMode::Replay };
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
     let inner: Arc<dyn ModelProvider> = if a.live {
@@ -264,77 +282,121 @@ async fn worker(a: &Args) {
     let provider = Arc::new(CassetteProvider::new(&a.cassettes, mode, inner).with_simulated_latency(!a.live && !a.no_latency));
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap_or_else(|e| die(&e.to_string())));
     engine.register_provider(provider.clone(), true);
+    Lane { provider, engine }
+}
+
+async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers: Levers, measure_heap: bool) -> WorkerDoc {
+    let bytes = std::fs::read(split.doc_path(d)).unwrap_or_else(|e| die(&format!("read {}: {e}", d.id)));
+    let name = Path::new(&d.file).file_name().and_then(|s| s.to_str()).unwrap_or("doc").to_string();
+    let opts = ExtractionOptions {
+        schema_mode: SchemaMode::Strict,
+        output_format: OutputFormat::PropertyGraph,
+        extraction_strategy: a.strategy.clone(),
+        provider: None,
+        ontology_schema: Some(split.schema.clone()),
+        source_title: Some(d.id.clone()),
+        source_author: None,
+    };
+    // Memory window: everything the strategy allocates from here until it returns.
+    let heap_base = heap::reset_peak();
+    // Cold path: a fresh strategy (empty chunk cache) for every document.
+    let mut gcfg = GroundedV2Config { levers, ..GroundedV2Config::default() };
+    if let Some(t) = a.threshold {
+        gcfg.confidence_threshold = t;
+    }
+    let v2 = Arc::new(GroundedV2Strategy::new(gcfg));
+    lane.engine.register_strategy(v2.clone());
+    let t0 = Instant::now();
+    let res = lane.engine.extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts).await;
+    let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
+    let peak_heap_bytes = if measure_heap { heap::peak().saturating_sub(heap_base) as u64 } else { 0 };
+    // Scoring happens outside the memory window.
+    let res = res.and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string())));
+    let usage = lane.provider.take_usage();
+    let stats = v2.take_stats().pop();
+    let mut wd = WorkerDoc {
+        id: d.id.clone(),
+        category: d.category.clone(),
+        latency_ms,
+        cost_usd: usage.cost_usd,
+        tokens_in: usage.prompt_tokens,
+        tokens_out: usage.completion_tokens,
+        cached_tokens: usage.cached_tokens,
+        ai_calls: usage.calls,
+        cassette_misses: usage.misses.len(),
+        unpriced_models: usage.unpriced_models.into_iter().collect(),
+        stats,
+        peak_heap_bytes,
+        ..Default::default()
+    };
+    match res {
+        Ok(v) => {
+            wd.route = v["meta"]["route"].as_str().map(str::to_string);
+            wd.output = to_output(&d.id, &v);
+        }
+        Err(e) => {
+            wd.error = Some(e.to_string());
+            wd.output = DocOutput { doc_id: d.id.clone(), ..Default::default() };
+        }
+    }
+    eprintln!(
+        "  [{}] {:<18} {:>9.0} ms  calls={:<3} ${:.5}{}{}",
+        a.strategy,
+        d.id,
+        latency_ms,
+        wd.ai_calls,
+        wd.cost_usd,
+        if measure_heap { format!("  heap {:>7.1} KiB", peak_heap_bytes as f64 / 1024.0) } else { String::new() },
+        wd.error.as_deref().map(|e| format!("  ERROR: {}", first_line(e))).unwrap_or_default()
+    );
+    wd
+}
+
+async fn worker(a: &Args) {
+    let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
+    let mut split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
+    // The worker only extracts; drop gold answers immediately so they don't inflate memory.
+    for d in &mut split.split.docs {
+        d.entities.clear();
+        d.entities.shrink_to_fit();
+        d.relations.clear();
+        d.relations.shrink_to_fit();
+    }
     let levers = Levers::ablate(&a.lever).unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
+    let n = split.split.docs.len();
+    let sequential = a.no_latency && !a.live;
+    let lanes_n = if sequential { 1 } else { a.lanes.unwrap_or(if a.live { LIVE_LANES } else { REPLAY_LANES }).min(n).max(1) };
+    let lanes: Vec<Lane> = (0..lanes_n).map(|_| make_lane(a, a.budget_usd / lanes_n as f64)).collect();
 
     let wall = Instant::now();
-    let mut docs = Vec::new();
-    for d in &split.split.docs {
-        // Cold path: a fresh strategy (empty chunk cache) for every document.
-        let mut gcfg = GroundedV2Config { levers, ..GroundedV2Config::default() };
-        if let Some(t) = a.threshold {
-            gcfg.confidence_threshold = t;
-        }
-        let v2 = Arc::new(GroundedV2Strategy::new(gcfg));
-        engine.register_strategy(v2.clone());
-        let bytes = std::fs::read(split.doc_path(d)).unwrap_or_else(|e| die(&format!("read {}: {e}", d.id)));
-        let opts = ExtractionOptions {
-            schema_mode: SchemaMode::Strict,
-            output_format: OutputFormat::PropertyGraph,
-            extraction_strategy: a.strategy.clone(),
-            provider: None,
-            ontology_schema: Some(split.schema.clone()),
-            source_title: Some(d.id.clone()),
-            source_author: None,
-        };
-        let name = Path::new(&d.file).file_name().and_then(|s| s.to_str()).unwrap_or("doc").to_string();
-        let t0 = Instant::now();
-        let res = engine.extract_sync(&bytes, name, Some(d.content_type.clone()), opts).await;
-        let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
-        let usage = provider.take_usage();
-        let stats = v2.take_stats().pop();
-        let mut wd = WorkerDoc {
-            id: d.id.clone(),
-            category: d.category.clone(),
-            latency_ms,
-            cost_usd: usage.cost_usd,
-            tokens_in: usage.prompt_tokens,
-            tokens_out: usage.completion_tokens,
-            cached_tokens: usage.cached_tokens,
-            ai_calls: usage.calls,
-            cassette_misses: usage.misses.len(),
-            unpriced_models: usage.unpriced_models.into_iter().collect(),
-            stats,
-            ..Default::default()
-        };
-        match res {
-            Ok(v) => {
-                wd.route = v["meta"]["route"].as_str().map(str::to_string);
-                wd.output = to_output(&d.id, &v);
+    let split_ref = &split;
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let next_ref = &next;
+    let per_lane = futures::future::join_all(lanes.iter().map(|lane| async move {
+        let mut out = Vec::new();
+        loop {
+            let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if i >= n {
+                break;
             }
-            Err(e) => {
-                wd.error = Some(e.to_string());
-                wd.output = DocOutput { doc_id: d.id.clone(), ..Default::default() };
-            }
+            out.push((i, run_doc(a, lane, split_ref, &split_ref.split.docs[i], levers, sequential).await));
         }
-        eprintln!(
-            "  [{}] {:<18} {:>9.0} ms  calls={:<3} ${:.5}{}",
-            a.strategy,
-            d.id,
-            latency_ms,
-            wd.ai_calls,
-            wd.cost_usd,
-            wd.error.as_deref().map(|e| format!("  ERROR: {}", first_line(e))).unwrap_or_default()
-        );
-        docs.push(wd);
-    }
+        out
+    }))
+    .await;
+    let mut indexed: Vec<(usize, WorkerDoc)> = per_lane.into_iter().flatten().collect();
+    indexed.sort_by_key(|(i, _)| *i);
+    let docs: Vec<WorkerDoc> = indexed.into_iter().map(|(_, d)| d).collect();
+    let peak_heap_bytes = docs.iter().map(|d| d.peak_heap_bytes).max().unwrap_or(0);
     let result = WorkerResult {
         strategy: a.strategy.clone(),
         lever: a.lever.clone(),
         split: a.split.clone(),
         docs,
         peak_rss_bytes: peak_rss_bytes(),
+        peak_heap_bytes,
         wall_ms: wall.elapsed().as_secs_f64() * 1000.0,
-        live_spent_usd: provider.live_spent_usd(),
+        live_spent_usd: lanes.iter().map(|l| l.provider.live_spent_usd()).sum(),
     };
     let out = a.out.clone().unwrap_or_else(|| PathBuf::from(OUT_DIR).join("worker.json"));
     if let Some(p) = out.parent() {
@@ -372,6 +434,9 @@ fn spawn_worker(a: &Args, strategy: &str, split: &str, lever: &str, live_budget:
     if no_latency {
         cmd.arg("--no-latency");
     }
+    if let Some(l) = a.lanes {
+        cmd.args(["--lanes", &l.to_string()]);
+    }
     let status = cmd.status().unwrap_or_else(|e| die(&format!("spawn worker: {e}")));
     if !status.success() {
         die(&format!("worker for {strategy}/{lever}/{split} failed with {status}"));
@@ -393,7 +458,11 @@ pub struct Baseline {
     pub cost_usd_per_doc: f64,
     pub cold_p50_ms: f64,
     pub cold_p95_ms: f64,
+    /// Process peak RSS of the worker (binary, runtime and split included).
     pub peak_rss_bytes: u64,
+    /// Strategy working memory: largest per-document heap high-water mark.
+    #[serde(default)]
+    pub peak_heap_bytes: u64,
     pub fact_count: usize,
     #[serde(default)]
     pub detail: Value,
@@ -408,6 +477,7 @@ struct RunMetrics {
     cold_p50_ms: f64,
     cold_p95_ms: f64,
     peak_rss_bytes: u64,
+    peak_heap_bytes: u64,
     max_escalation_ratio: f64,
     errors: Vec<String>,
     unpriced_models: Vec<String>,
@@ -447,6 +517,7 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
         cold_p50_ms: percentile(&lat, 50),
         cold_p95_ms: percentile(&lat, 95),
         peak_rss_bytes: run.peak_rss_bytes,
+        peak_heap_bytes: run.peak_heap_bytes,
         max_escalation_ratio: run
             .docs
             .iter()
@@ -500,12 +571,13 @@ fn print_run(label: &str, m: &RunMetrics) {
         a.relations.f1
     );
     println!(
-        "  cost ${:.6}/doc (total ${:.4}, {} calls) | cold p50 {:.0} ms p95 {:.0} ms | peak RSS {:.1} MiB | max escalation {:.1}%",
+        "  cost ${:.6}/doc (total ${:.4}, {} calls) | cold p50 {:.0} ms p95 {:.0} ms | peak heap {:.2} MiB (process RSS {:.1} MiB) | max escalation {:.1}%",
         m.cost_usd_per_doc,
         m.total_cost_usd,
         m.ai_calls,
         m.cold_p50_ms,
         m.cold_p95_ms,
+        m.peak_heap_bytes as f64 / (1024.0 * 1024.0),
         m.peak_rss_bytes as f64 / (1024.0 * 1024.0),
         m.max_escalation_ratio * 100.0
     );
@@ -551,7 +623,11 @@ fn record(a: &Args) {
 fn freeze_baseline(a: &Args) {
     let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
     let run = spawn_worker(a, "map_reduce_v1", "test", "full", None, None, false, false);
-    let m = metrics(&split, &run, None);
+    let mut m = metrics(&split, &run, None);
+    // Memory comes from a sequential run, where one document at a time owns the heap counter.
+    let mem = spawn_worker(a, "map_reduce_v1", "test", "full", None, None, false, true);
+    m.peak_heap_bytes = mem.peak_heap_bytes;
+    m.peak_rss_bytes = mem.peak_rss_bytes;
     print_run("map_reduce_v1 (baseline candidate)", &m);
     if m.cassette_misses > 0 || !m.unpriced_models.is_empty() {
         die(&format!(
@@ -570,6 +646,7 @@ fn freeze_baseline(a: &Args) {
         cold_p50_ms: m.cold_p50_ms,
         cold_p95_ms: m.cold_p95_ms,
         peak_rss_bytes: m.peak_rss_bytes,
+        peak_heap_bytes: m.peak_heap_bytes,
         fact_count: m.accuracy.output_facts,
         detail: serde_json::json!({
             "strategy": "map_reduce_v1",
@@ -666,12 +743,15 @@ fn verdict(a: &Args) {
     println!("=== Gold benchmark: {} v{} / {} split ({} docs) ===", split.manifest.dataset_name, split.manifest.version, a.split, split.split.docs.len());
 
     let run = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, false);
-    let m = metrics(&split, &run, None);
-    print_run(&format!("{} (replay, cold cache)", a.strategy), &m);
+    let mut m = metrics(&split, &run, None);
 
-    // Determinism: a second replay must reproduce every non-timing number.
+    // Determinism: a second, sequential replay must reproduce every non-timing number.
+    // It is also the memory run: one document at a time owns the heap counter.
     let rerun = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, true);
     let m2 = metrics(&split, &rerun, None);
+    m.peak_heap_bytes = m2.peak_heap_bytes;
+    m.peak_rss_bytes = m2.peak_rss_bytes;
+    print_run(&format!("{} (replay, cold cache)", a.strategy), &m);
     let same = m.accuracy.ufr == m2.accuracy.ufr
         && m.accuracy.entities == m2.accuracy.entities
         && m.accuracy.relations == m2.accuracy.relations
@@ -723,11 +803,15 @@ fn verdict(a: &Args) {
             }
             let c = ratio(b.cost_usd_per_doc, m.cost_usd_per_doc);
             let l = ratio(b.cold_p50_ms, m.cold_p50_ms);
-            let mm = ratio(b.peak_rss_bytes as f64, m.peak_rss_bytes as f64);
+            if b.peak_heap_bytes == 0 {
+                failures.push(format!("{BASELINE_PATH} has no peak_heap_bytes: re-freeze it with `ontology_bench --freeze-baseline`"));
+            }
+            let mm = ratio(b.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
             multipliers.insert("cost".into(), c);
             multipliers.insert("latency_p50".into(), l);
             multipliers.insert("latency_p95".into(), ratio(b.cold_p95_ms, m.cold_p95_ms));
             multipliers.insert("memory".into(), mm);
+            multipliers.insert("process_rss".into(), ratio(b.peak_rss_bytes as f64, m.peak_rss_bytes as f64));
             multipliers.insert("ufr".into(), ratio(b.ufr, m.accuracy.ufr));
             let e = c * l * mm;
             e_index = Some(e);
@@ -740,7 +824,7 @@ fn verdict(a: &Args) {
                 failures.push(format!("efficiency index E = {e:.1} < 100"));
             }
             println!(
-                "vs baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | RSS {:.1}x | E = {:.1}",
+                "vs baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
                 ratio(b.ufr, m.accuracy.ufr),
                 m.accuracy.entities.f1 - b.f1_entities,
                 m.accuracy.relations.f1 - b.f1_relations,
@@ -792,13 +876,13 @@ fn ablations(a: &Args) {
         let run = spawn_worker(a, "grounded_v2", "test", lever, None, None, false, a.no_latency);
         let m = metrics(&split, &run, None);
         println!(
-            "{lever:<14} UFR {:.4}%  F1 ent {:.3}  F1 rel {:.3}  ${:.6}/doc  p50 {:.0} ms  RSS {:.1} MiB  misses {}",
+            "{lever:<14} UFR {:.4}%  F1 ent {:.3}  F1 rel {:.3}  ${:.6}/doc  p50 {:.0} ms  heap {:.2} MiB  misses {}",
             m.accuracy.ufr * 100.0,
             m.accuracy.entities.f1,
             m.accuracy.relations.f1,
             m.cost_usd_per_doc,
             m.cold_p50_ms,
-            m.peak_rss_bytes as f64 / 1048576.0,
+            m.peak_heap_bytes as f64 / 1048576.0,
             m.cassette_misses
         );
         let mut slim = m.clone();

@@ -1,0 +1,13 @@
+{
+  "key": "9bf750278c323ada1ed4cc3292641150d326f1cf57a928fbe15116d76f10acfd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "838f76ff382c9693e1cd0fb825357dbd30d234ef7a951500a9d2edbfcfabca18",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Coral Systems\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Coral Systems\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Coral Systems\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"ReefOS\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"ReefOS\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"ReefOS\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"aliases\": [\n        \"Lisbon\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Lisbon\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Lisbon\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Marta Silva\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Marta Silva\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Marta Silva\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 915,
+  "cached_tokens": 0,
+  "completion_tokens": 488,
+  "latency_ms": 2910,
+  "reported_cost_usd": 0.0019215,
+  "recorded_at": "2026-12-06T12:06:47.293325+00:00"
+}

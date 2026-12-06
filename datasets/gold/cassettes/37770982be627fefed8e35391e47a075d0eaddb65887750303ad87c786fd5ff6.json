@@ -1,0 +1,13 @@
+{
+  "key": "37770982be627fefed8e35391e47a075d0eaddb65887750303ad87c786fd5ff6",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "53fa769d22471e273fe1c79548c10efa6f5b6c992a0c2dbb8e7ae46194cbaaa5",
+  "content": "E|e1|Organization|Nimbus Studios|s1\nE|e2|Location|Prague|s1\nE|e3|Product|SproutOS|s2\nE|e4|Person|Yara Mori|s4\nE|e5|Project|Project Tempest|s7\nE|e6|Product|BeaconStudio|s8\nE|e7|Product|VectorLens|s9\nE|e8|Project|Project Rapids|s11\nE|e9|Product|GridStudio|s12\nE|e10|Person|Hugo Park|s5\nE|e11|Person|Ravi Demir|s6\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|PART_OF|e5|e1|s7\nR|LEADS|e4|e5|s7\nR|USES|e5|e6|s8\nR|USES|e5|e7|s9\nR|PART_OF|e8|e1|s11\nR|LEADS|e4|e8|s11\nR|USES|e8|e9|s12\nR|WORKS_FOR|e10|e1|s5\nR|WORKS_FOR|e11|e1|s6",
+  "prompt_tokens": 637,
+  "cached_tokens": 0,
+  "completion_tokens": 327,
+  "latency_ms": 2398,
+  "reported_cost_usd": 0.0001945,
+  "recorded_at": "2026-12-06T12:34:08.834437+00:00"
+}

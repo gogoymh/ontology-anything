@@ -1,0 +1,13 @@
+{
+  "key": "80c6b5bbb1e7938662acc0b72b592f036697751b21bca120a1684a7c8a6649f8",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "39cd96bfce62f33771d116a6e3107813b1fe2794544165415ea30cd5956d1a82",
+  "content": "E|e1|Organization|Kepler Analytics|s1,s2,s4,s5,s7,s9\nE|e2|Location|Oslo|s1\nE|e3|Product|InsightFlow|s2\nE|e4|Person|Dara Demir|s4\nE|e5|Person|Mina Larsen|s5,s7,s9\nE|e6|Person|Anya Adeyemi|s6\nE|e7|Project|Project Echo|s7,s8\nE|e8|Product|GeneDesk|s8\nE|e9|Project|Project Indigo|s9,s10\nE|e10|Product|AtlasStudio|s10\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s6\nR|LEADS|e5|e7|s7\nR|USES|e7|e8|s8\nR|LEADS|e5|e9|s9\nR|PART_OF|e9|e1|s9\nR|USES|e9|e10|s10",
+  "prompt_tokens": 621,
+  "cached_tokens": 0,
+  "completion_tokens": 311,
+  "latency_ms": 2219,
+  "reported_cost_usd": 0.0001865,
+  "recorded_at": "2026-12-06T12:00:14.271244+00:00"
+}
