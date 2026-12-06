@@ -1,0 +1,242 @@
+use async_trait::async_trait;
+use base64::Engine as _;
+use rand::Rng;
+use reqwest::{Client, StatusCode};
+use serde_json::{json, Value};
+use std::time::Duration;
+use tracing::{debug, warn};
+
+use crate::config::OpenRouterConfig;
+use crate::error::{EngineError, Result};
+use crate::ir::Modality;
+use crate::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+
+pub struct OpenRouterProvider {
+    config: OpenRouterConfig,
+    client: Client,
+}
+
+impl OpenRouterProvider {
+    pub fn new(config: OpenRouterConfig) -> Result<Self> {
+        let client = Client::builder()
+            .timeout(Duration::from_secs(config.timeout_secs.max(1)))
+            .build()
+            .map_err(|e| EngineError::Config(format!("failed to build HTTP client: {e}")))?;
+        Ok(Self { config, client })
+    }
+
+    fn candidate_models(&self, req: &CompletionRequest) -> Vec<String> {
+        let primary = req
+            .model_override
+            .clone()
+            .unwrap_or_else(|| self.default_model_for(req.modality));
+        let mut models = vec![primary.clone()];
+        for fb in &self.config.fallback_models {
+            if fb != &primary && !models.contains(fb) {
+                models.push(fb.clone());
+            }
+        }
+        models
+    }
+
+    fn build_payload(&self, model: &str, req: &CompletionRequest) -> Value {
+        let mut user_content: Vec<Value> = vec![json!({
+            "type": "text",
+            "text": req.user_prompt
+        })];
+
+        for img in &req.images {
+            let b64 = base64::engine::general_purpose::STANDARD.encode(&img.bytes);
+            let data_url = format!("data:{};base64,{}", img.mime_type, b64);
+            user_content.push(json!({
+                "type": "image_url",
+                "image_url": { "url": data_url }
+            }));
+        }
+
+        if let Some(ref audio) = req.audio {
+            let b64 = base64::engine::general_purpose::STANDARD.encode(&audio.bytes);
+            let format = match audio.mime_type.as_str() {
+                "audio/mpeg" => "mp3",
+                "audio/flac" => "flac",
+                "audio/mp4" => "m4a",
+                _ => "wav",
+            };
+            user_content.push(json!({
+                "type": "input_audio",
+                "input_audio": {
+                    "data": b64,
+                    "format": format
+                }
+            }));
+        }
+
+        let mut body = json!({
+            "model": model,
+            "temperature": req.temperature.unwrap_or(0.0),
+            "messages": [
+                { "role": "system", "content": req.system_prompt },
+                { "role": "user", "content": user_content }
+            ]
+        });
+
+        if let Some(ref schema) = req.json_schema {
+            body["response_format"] = json!({
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "ontology_extraction",
+                    "strict": false,
+                    "schema": schema
+                }
+            });
+        }
+
+        body
+    }
+
+    async fn call_once(&self, model: &str, api_key: &str, req: &CompletionRequest) -> std::result::Result<CompletionResponse, CallFailure> {
+        let url = format!("{}/chat/completions", self.config.base_url.trim_end_matches('/'));
+        let payload = self.build_payload(model, req);
+
+        let resp = self
+            .client
+            .post(&url)
+            .bearer_auth(api_key)
+            .header("HTTP-Referer", "https://ontology-anything.local")
+            .header("X-Title", "ontology-engine")
+            .json(&payload)
+            .send()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("network/timeout error: {e}")))?;
+
+        let status = resp.status();
+        let text = resp
+            .text()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
+
+        if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
+            return Err(CallFailure::Retryable(format!(
+                "OpenRouter HTTP {} for model '{}'",
+                status.as_u16(),
+                model
+            )));
+        }
+
+        if !status.is_success() {
+            return Err(CallFailure::Fatal(format!(
+                "OpenRouter HTTP {} for model '{}': {}",
+                status.as_u16(),
+                model,
+                truncate(&text, 300)
+            )));
+        }
+
+        let parsed: Value = serde_json::from_str(&text)
+            .map_err(|e| CallFailure::Fatal(format!("invalid JSON from OpenRouter: {e}")))?;
+
+        let content = parsed["choices"][0]["message"]["content"]
+            .as_str()
+            .ok_or_else(|| {
+                CallFailure::Fatal("OpenRouter response missing choices[0].message.content".to_string())
+            })?
+            .to_string();
+
+        let prompt_tokens = parsed["usage"]["prompt_tokens"].as_u64().unwrap_or(0);
+        let completion_tokens = parsed["usage"]["completion_tokens"].as_u64().unwrap_or(0);
+        let model_used = parsed["model"]
+            .as_str()
+            .unwrap_or(model)
+            .to_string();
+
+        Ok(CompletionResponse {
+            content,
+            model_used,
+            prompt_tokens,
+            completion_tokens,
+        })
+    }
+}
+
+enum CallFailure {
+    Retryable(String),
+    Fatal(String),
+}
+
+fn truncate(s: &str, max: usize) -> String {
+    if s.chars().count() <= max {
+        s.to_string()
+    } else {
+        format!("{}...", s.chars().take(max).collect::<String>())
+    }
+}
+
+#[async_trait]
+impl ModelProvider for OpenRouterProvider {
+    fn name(&self) -> &str {
+        "openrouter"
+    }
+
+    fn capabilities(&self, model: Option<&str>) -> ProviderCapabilities {
+        let m = model.unwrap_or(&self.config.text_model).to_lowercase();
+        let audio = m.contains("gemini") || m.contains("gpt-4o-audio") || m.contains("audio");
+        let vision = !m.contains("text-only");
+        ProviderCapabilities {
+            vision,
+            audio,
+            structured_output: true,
+        }
+    }
+
+    fn default_model_for(&self, modality: Modality) -> String {
+        match modality {
+            Modality::Text => self.config.text_model.clone(),
+            Modality::Image | Modality::Video => self.config.vision_model.clone(),
+            Modality::Audio => self.config.audio_model.clone(),
+        }
+    }
+
+    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse> {
+        let api_key = self.config.resolve_api_key().ok_or_else(|| {
+            EngineError::Provider(format!(
+                "OpenRouter API key not configured (set {} env var)",
+                self.config.api_key_env
+            ))
+        })?;
+
+        let models = self.candidate_models(&request);
+        let max_retries = self.config.max_retries.max(1);
+        let base_ms = self.config.base_backoff_ms.max(10);
+        let mut last_err = String::new();
+
+        for (model_idx, model) in models.iter().enumerate() {
+            for attempt in 0..max_retries {
+                debug!(model = %model, attempt = attempt + 1, "calling OpenRouter");
+                match self.call_once(model, &api_key, &request).await {
+                    Ok(resp) => return Ok(resp),
+                    Err(CallFailure::Retryable(msg)) => {
+                        last_err = msg.clone();
+                        warn!(model = %model, attempt = attempt + 1, error = %msg, "retryable OpenRouter error");
+                        if attempt + 1 < max_retries {
+                            let exp = base_ms.saturating_mul(1u64 << attempt.min(6));
+                            let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
+                            tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                        }
+                    }
+                    Err(CallFailure::Fatal(msg)) => {
+                        last_err = msg.clone();
+                        warn!(model = %model, error = %msg, "fatal OpenRouter error on model");
+                        break;
+                    }
+                }
+            }
+            if model_idx + 1 < models.len() {
+                warn!(failed_model = %model, next_model = %models[model_idx + 1], "falling back to next OpenRouter model");
+            }
+        }
+
+        Err(EngineError::Provider(format!(
+            "all OpenRouter models failed: {last_err}"
+        )))
+    }
+}

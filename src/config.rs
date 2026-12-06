@@ -1,0 +1,216 @@
+use serde::{Deserialize, Serialize};
+use std::path::Path;
+
+use crate::error::{EngineError, Result};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EngineConfig {
+    pub server: ServerConfig,
+    pub limits: LimitsConfig,
+    pub cache: CacheConfig,
+    pub preprocessing: PreprocessingConfig,
+    pub provider: ProviderConfig,
+}
+
+impl Default for EngineConfig {
+    fn default() -> Self {
+        Self {
+            server: ServerConfig::default(),
+            limits: LimitsConfig::default(),
+            cache: CacheConfig::default(),
+            preprocessing: PreprocessingConfig::default(),
+            provider: ProviderConfig::default(),
+        }
+    }
+}
+
+impl EngineConfig {
+    pub fn from_file(path: impl AsRef<Path>) -> Result<Self> {
+        let content = std::fs::read_to_string(path.as_ref()).map_err(|e| {
+            EngineError::Config(format!("failed to read config file: {e}"))
+        })?;
+        let ext = path
+            .as_ref()
+            .extension()
+            .and_then(|s| s.to_str())
+            .unwrap_or("toml");
+        match ext {
+            "yaml" | "yml" => serde_yaml::from_str(&content)
+                .map_err(|e| EngineError::Config(format!("invalid YAML config: {e}"))),
+            _ => toml::from_str(&content)
+                .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}"))),
+        }
+    }
+
+    pub fn from_env_or_file() -> Result<Self> {
+        let mut cfg = if let Ok(path) = std::env::var("ONTOLOGY_CONFIG") {
+            Self::from_file(path)?
+        } else {
+            Self::default()
+        };
+
+        if let Ok(v) = std::env::var("ONTOLOGY_HTTP_ADDR") {
+            cfg.server.http_addr = v;
+        }
+        if let Ok(v) = std::env::var("ONTOLOGY_GRPC_ADDR") {
+            cfg.server.grpc_addr = v;
+        }
+        if let Ok(v) = std::env::var("OPENROUTER_BASE_URL") {
+            cfg.provider.openrouter.base_url = v;
+        }
+        if let Ok(v) = std::env::var("OPENROUTER_TEXT_MODEL") {
+            cfg.provider.openrouter.text_model = v;
+        }
+        if let Ok(v) = std::env::var("OPENROUTER_VISION_MODEL") {
+            cfg.provider.openrouter.vision_model = v;
+        }
+        if let Ok(v) = std::env::var("OPENROUTER_AUDIO_MODEL") {
+            cfg.provider.openrouter.audio_model = v;
+        }
+
+        Ok(cfg)
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerConfig {
+    pub http_addr: String,
+    pub grpc_addr: String,
+}
+
+impl Default for ServerConfig {
+    fn default() -> Self {
+        Self {
+            http_addr: "0.0.0.0:8080".to_string(),
+            grpc_addr: "0.0.0.0:50051".to_string(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LimitsConfig {
+    pub sync_max_bytes: usize,
+    pub async_max_bytes: usize,
+    pub sync_max_media_secs: u64,
+    pub max_concurrent_requests: usize,
+    pub max_concurrent_ai_calls: usize,
+    pub max_concurrent_jobs: usize,
+    pub job_ttl_secs: u64,
+}
+
+impl Default for LimitsConfig {
+    fn default() -> Self {
+        Self {
+            sync_max_bytes: 20 * 1024 * 1024,
+            async_max_bytes: 512 * 1024 * 1024,
+            sync_max_media_secs: 60,
+            max_concurrent_requests: 16,
+            max_concurrent_ai_calls: 8,
+            max_concurrent_jobs: 8,
+            job_ttl_secs: 3600,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CacheConfig {
+    pub max_entries: usize,
+}
+
+impl Default for CacheConfig {
+    fn default() -> Self {
+        Self { max_entries: 1024 }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PreprocessingConfig {
+    pub text_chunk_chars: usize,
+    pub text_overlap_ratio: f32,
+    pub image_max_dimension: u32,
+    pub audio_window_secs: u64,
+    pub audio_overlap_secs: u64,
+    pub video_keyframe_interval_secs: u64,
+}
+
+impl Default for PreprocessingConfig {
+    fn default() -> Self {
+        Self {
+            text_chunk_chars: 3000,
+            text_overlap_ratio: 0.12,
+            image_max_dimension: 1280,
+            audio_window_secs: 30,
+            audio_overlap_secs: 3,
+            video_keyframe_interval_secs: 5,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProviderConfig {
+    pub default_provider: String,
+    pub openrouter: OpenRouterConfig,
+}
+
+impl Default for ProviderConfig {
+    fn default() -> Self {
+        Self {
+            default_provider: "openrouter".to_string(),
+            openrouter: OpenRouterConfig::default(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OpenRouterConfig {
+    pub base_url: String,
+    pub api_key: Option<String>,
+    pub api_key_env: String,
+    pub text_model: String,
+    pub vision_model: String,
+    pub audio_model: String,
+    pub fallback_models: Vec<String>,
+    pub timeout_secs: u64,
+    pub max_retries: usize,
+    pub base_backoff_ms: u64,
+}
+
+impl Default for OpenRouterConfig {
+    fn default() -> Self {
+        Self {
+            base_url: "https://openrouter.ai/api/v1".to_string(),
+            api_key: None,
+            api_key_env: "OPENROUTER_API_KEY".to_string(),
+            text_model: "google/gemini-2.5-flash".to_string(),
+            vision_model: "google/gemini-2.5-flash".to_string(),
+            audio_model: "google/gemini-2.5-flash".to_string(),
+            fallback_models: vec![
+                "openai/gpt-4o-mini".to_string(),
+                "anthropic/claude-3.5-haiku".to_string(),
+            ],
+            timeout_secs: 60,
+            max_retries: 3,
+            base_backoff_ms: 200,
+        }
+    }
+}
+
+impl OpenRouterConfig {
+    pub fn resolve_api_key(&self) -> Option<String> {
+        if let Some(ref k) = self.api_key {
+            if !k.trim().is_empty() {
+                return Some(k.clone());
+            }
+        }
+        std::env::var(&self.api_key_env)
+            .ok()
+            .filter(|k| !k.trim().is_empty())
+    }
+}

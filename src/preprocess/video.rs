@@ -1,0 +1,164 @@
+use std::process::Command;
+
+use crate::config::PreprocessingConfig;
+use crate::error::{EngineError, Result};
+use crate::ir::{Modality, Provenance};
+use crate::preprocess::{AudioPayload, ImagePayload, MultimodalChunk, PreprocessedInput};
+
+pub fn preprocess_video(
+    data: &[u8],
+    detected_mime: String,
+    cfg: &PreprocessingConfig,
+) -> Result<PreprocessedInput> {
+    let tmp = tempfile::tempdir()
+        .map_err(|e| EngineError::Internal(format!("tempdir error: {e}")))?;
+    let in_path = tmp.path().join("input_video");
+    let frames_dir = tmp.path().join("frames");
+    std::fs::create_dir_all(&frames_dir)
+        .map_err(|e| EngineError::Internal(format!("create frames dir failed: {e}")))?;
+    std::fs::write(&in_path, data)
+        .map_err(|e| EngineError::Internal(format!("write temp video failed: {e}")))?;
+
+    let interval = cfg.video_keyframe_interval_secs.max(1);
+    let max_dim = cfg.image_max_dimension.max(64);
+    let vf = format!(
+        "fps=1/{interval},scale='min({max_dim},iw)':'min({max_dim},ih)':force_original_aspect_ratio=decrease"
+    );
+    let frame_pattern = frames_dir.join("frame_%04d.png");
+
+    let extract_frames = Command::new("ffmpeg")
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            in_path.to_str().unwrap_or_default(),
+            "-vf",
+            &vf,
+            frame_pattern.to_str().unwrap_or_default(),
+        ])
+        .output()
+        .map_err(|e| EngineError::Internal(format!("failed to invoke ffmpeg: {e}")))?;
+
+    if !extract_frames.status.success() {
+        let stderr = String::from_utf8_lossy(&extract_frames.stderr);
+        return Err(EngineError::InvalidMedia(format!(
+            "corrupted or undecodable video file: {}",
+            stderr.trim()
+        )));
+    }
+
+    let mut frame_paths: Vec<_> = std::fs::read_dir(&frames_dir)
+        .map_err(|e| EngineError::Internal(format!("read frames dir failed: {e}")))?
+        .filter_map(|e| e.ok().map(|entry| entry.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("png"))
+        .collect();
+    frame_paths.sort();
+
+    // If video is shorter than interval, fallback to extracting the first frame.
+    if frame_paths.is_empty() {
+        let single_frame = frames_dir.join("frame_0001.png");
+        let fallback = Command::new("ffmpeg")
+            .args([
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                in_path.to_str().unwrap_or_default(),
+                "-vframes",
+                "1",
+                single_frame.to_str().unwrap_or_default(),
+            ])
+            .output()
+            .map_err(|e| EngineError::Internal(format!("failed to invoke ffmpeg: {e}")))?;
+        if fallback.status.success() && single_frame.exists() {
+            frame_paths.push(single_frame);
+        }
+    }
+
+    if frame_paths.is_empty() {
+        return Err(EngineError::InvalidMedia(
+            "video contains no decodable frames".to_string(),
+        ));
+    }
+
+    // Attempt to extract audio track (optional: silent videos may have no audio stream).
+    let audio_path = tmp.path().join("audio.wav");
+    let audio_out = Command::new("ffmpeg")
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            in_path.to_str().unwrap_or_default(),
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-f",
+            "wav",
+            audio_path.to_str().unwrap_or_default(),
+        ])
+        .output();
+
+    let extracted_audio = match audio_out {
+        Ok(out) if out.status.success() && audio_path.exists() => {
+            std::fs::read(&audio_path).ok().filter(|b| b.len() > 44)
+        }
+        _ => None,
+    };
+
+    let mut chunks = Vec::new();
+    for (idx, path) in frame_paths.iter().enumerate() {
+        let bytes = std::fs::read(path)
+            .map_err(|e| EngineError::Internal(format!("read extracted frame failed: {e}")))?;
+        let img = image::load_from_memory(&bytes)
+            .map_err(|e| EngineError::InvalidMedia(format!("decoded frame invalid: {e}")))?;
+
+        let start_ms = (idx as u64) * interval * 1000;
+        let end_ms = ((idx as u64) + 1) * interval * 1000;
+
+        let chunk_audio = if idx == 0 {
+            extracted_audio.as_ref().map(|b| AudioPayload {
+                mime_type: "audio/wav".to_string(),
+                bytes: b.clone(),
+                duration_ms: (frame_paths.len() as u64) * interval * 1000,
+            })
+        } else {
+            None
+        };
+
+        chunks.push(MultimodalChunk {
+            chunk_id: idx,
+            modality: Modality::Video,
+            text: None,
+            images: vec![ImagePayload {
+                mime_type: "image/png".to_string(),
+                bytes,
+                width: img.width(),
+                height: img.height(),
+                frame_index: idx,
+            }],
+            audio: chunk_audio,
+            provenance: Provenance {
+                modality: Modality::Video,
+                chunk_id: Some(idx),
+                char_start: None,
+                char_end: None,
+                frame_index: Some(idx),
+                start_ms: Some(start_ms),
+                end_ms: Some(end_ms),
+                evidence: None,
+            },
+        });
+    }
+
+    let total_duration_ms = (frame_paths.len() as u64) * interval * 1000;
+    Ok(PreprocessedInput {
+        modality: Modality::Video,
+        detected_mime,
+        duration_ms: Some(total_duration_ms),
+        chunks,
+    })
+}

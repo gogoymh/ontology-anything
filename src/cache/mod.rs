@@ -1,0 +1,91 @@
+use serde_json::Value;
+use std::collections::{HashMap, VecDeque};
+use std::sync::Mutex;
+
+use crate::schema::{OutputFormat, SchemaMode};
+
+#[derive(Debug)]
+struct LruInner {
+    capacity: usize,
+    map: HashMap<String, Value>,
+    order: VecDeque<String>,
+}
+
+pub struct ContentCache {
+    inner: Mutex<LruInner>,
+}
+
+impl ContentCache {
+    pub fn new(capacity: usize) -> Self {
+        Self {
+            inner: Mutex::new(LruInner {
+                capacity: capacity.max(1),
+                map: HashMap::new(),
+                order: VecDeque::new(),
+            }),
+        }
+    }
+
+    pub fn compute_key(
+        content_hash: &str,
+        schema_hash: &str,
+        mode: SchemaMode,
+        strategy: &str,
+        provider: &str,
+        model: &str,
+        output_format: OutputFormat,
+    ) -> String {
+        let mut hasher = blake3::Hasher::new();
+        hasher.update(content_hash.as_bytes());
+        hasher.update(b"|");
+        hasher.update(schema_hash.as_bytes());
+        hasher.update(b"|");
+        hasher.update(mode.as_str().as_bytes());
+        hasher.update(b"|");
+        hasher.update(strategy.as_bytes());
+        hasher.update(b"|");
+        hasher.update(provider.as_bytes());
+        hasher.update(b"|");
+        hasher.update(model.as_bytes());
+        hasher.update(b"|");
+        hasher.update(output_format.as_str().as_bytes());
+        hasher.finalize().to_hex().to_string()
+    }
+
+    pub fn hash_bytes(data: &[u8]) -> String {
+        blake3::hash(data).to_hex().to_string()
+    }
+
+    pub fn get(&self, key: &str) -> Option<Value> {
+        let mut inner = self.inner.lock().unwrap();
+        let val = inner.map.get(key)?.clone();
+        if let Some(pos) = inner.order.iter().position(|k| k == key) {
+            inner.order.remove(pos);
+        }
+        inner.order.push_back(key.to_string());
+        Some(val)
+    }
+
+    pub fn insert(&self, key: String, value: Value) {
+        let mut inner = self.inner.lock().unwrap();
+        if inner.map.contains_key(&key) {
+            if let Some(pos) = inner.order.iter().position(|k| k == &key) {
+                inner.order.remove(pos);
+            }
+        } else if inner.map.len() >= inner.capacity {
+            if let Some(oldest) = inner.order.pop_front() {
+                inner.map.remove(&oldest);
+            }
+        }
+        inner.order.push_back(key.clone());
+        inner.map.insert(key, value);
+    }
+
+    pub fn len(&self) -> usize {
+        self.inner.lock().unwrap().map.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+}

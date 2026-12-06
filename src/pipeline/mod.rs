@@ -1,0 +1,121 @@
+pub mod map_reduce_v1;
+pub mod resolver;
+pub mod validator;
+
+use async_trait::async_trait;
+use std::collections::HashMap;
+use std::sync::Arc;
+use tokio::sync::Semaphore;
+
+use crate::error::{EngineError, Result};
+use crate::ir::{Entity, OntologyIR, Relation};
+use crate::metrics::EngineMetrics;
+use crate::pipeline::validator::ValidationViolation;
+use crate::preprocess::{MultimodalChunk, PreprocessedInput};
+use crate::provider::ModelProvider;
+use crate::schema::{ExtractionOptions, OntologySchema, SchemaMode};
+
+pub struct PipelineContext {
+    pub provider: Arc<dyn ModelProvider>,
+    pub ai_semaphore: Arc<Semaphore>,
+    pub metrics: Arc<EngineMetrics>,
+    pub filename: String,
+}
+
+#[async_trait]
+pub trait ExtractionStrategy: Send + Sync {
+    fn name(&self) -> &str;
+
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR>;
+}
+
+// Modular stage traits for independent stage replacement and benchmarking
+#[async_trait]
+pub trait SchemaInducer: Send + Sync {
+    async fn induce_schema(
+        &self,
+        sample_chunks: &[MultimodalChunk],
+        ctx: &PipelineContext,
+        model_override: Option<&str>,
+    ) -> Result<OntologySchema>;
+}
+
+pub trait EntityResolver: Send + Sync {
+    fn resolve(&self, entities: Vec<Entity>, relations: Vec<Relation>)
+        -> (Vec<Entity>, Vec<Relation>);
+}
+
+pub trait SchemaValidator: Send + Sync {
+    fn validate(
+        &self,
+        schema: &OntologySchema,
+        mode: SchemaMode,
+        entities: &[Entity],
+        relations: &[Relation],
+    ) -> Vec<ValidationViolation>;
+}
+
+pub struct DefaultEntityResolver;
+
+impl EntityResolver for DefaultEntityResolver {
+    fn resolve(
+        &self,
+        entities: Vec<Entity>,
+        relations: Vec<Relation>,
+    ) -> (Vec<Entity>, Vec<Relation>) {
+        resolver::resolve_entities_and_relations(entities, relations)
+    }
+}
+
+pub struct DefaultSchemaValidator;
+
+impl SchemaValidator for DefaultSchemaValidator {
+    fn validate(
+        &self,
+        schema: &OntologySchema,
+        mode: SchemaMode,
+        entities: &[Entity],
+        relations: &[Relation],
+    ) -> Vec<ValidationViolation> {
+        validator::validate_graph(schema, mode, entities, relations)
+    }
+}
+
+pub struct StrategyRegistry {
+    strategies: HashMap<String, Arc<dyn ExtractionStrategy>>,
+    default_name: String,
+}
+
+impl Default for StrategyRegistry {
+    fn default() -> Self {
+        let mut reg = Self {
+            strategies: HashMap::new(),
+            default_name: "map_reduce_v1".to_string(),
+        };
+        reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
+        reg
+    }
+}
+
+impl StrategyRegistry {
+    pub fn register(&mut self, strategy: Arc<dyn ExtractionStrategy>) {
+        self.strategies
+            .insert(strategy.name().to_string(), strategy);
+    }
+
+    pub fn get(&self, name: &str) -> Result<Arc<dyn ExtractionStrategy>> {
+        let key = if name.trim().is_empty() {
+            &self.default_name
+        } else {
+            name
+        };
+        self.strategies.get(key).cloned().ok_or_else(|| {
+            EngineError::BadRequest(format!("unknown extraction_strategy: '{key}'"))
+        })
+    }
+}
