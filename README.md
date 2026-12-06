@@ -1,115 +1,67 @@
 <div align="center">
 
-<img src="docs/assets/banner.gif" alt="Ontology Anything — any data in, ontology out (8-bit banner)" width="100%">
+# Ontology Anything
 
-# ontology-anything
+<img src="docs/assets/banner.gif" alt="8-bit animation: text, image, audio and video files stream into the engine and grow a knowledge graph" width="100%">
 
-**Turn any unstructured multimodal data into a verified, schema-grounded ontology — in one Rust microservice.**
+### Any data in. Verified ontology out.
 
-[![Rust](https://img.shields.io/badge/Rust-2021%20Edition-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Protocols](https://img.shields.io/badge/API-HTTP%20REST%20%2B%20gRPC-0ea5e9?style=flat-square)](#api-reference)
-[![Modalities](https://img.shields.io/badge/Modalities-Text%20%7C%20Image%20%7C%20Audio%20%7C%20Video-6366f1?style=flat-square)](#key-features)
-[![Cache](https://img.shields.io/badge/Cache-BLAKE3%20Short--Circuit-10b981?style=flat-square)](#benchmarks)
-[![Pipeline](https://img.shields.io/badge/Pipeline-map__reduce__v1-f59e0b?style=flat-square)](#architecture)
+Text, images, audio, and video become schema-grounded entities and relations,<br>
+with provenance for every fact, from one stateless Rust microservice.
 
-<p align="center">
-  <a href="#why-ontology-anything">Why</a> &middot;
-  <a href="#key-features">Key Features</a> &middot;
-  <a href="#architecture">Architecture</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#one-input-three-output-formats">Output Formats</a> &middot;
-  <a href="#benchmarks">Benchmarks</a> &middot;
-  <a href="#api-reference">API Reference</a> &middot;
-  <a href="#configuration">Configuration</a> &middot;
-  <a href="#extensibility">Extensibility</a>
-</p>
+[![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
+[![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#highlights)
+[![Cache](https://img.shields.io/badge/Warm%20cache-0%20AI%20calls-10b981?style=for-the-badge)](#benchmarks)
+
+[Quick Start](#quick-start) &nbsp;·&nbsp;
+[How It Works](#how-it-works) &nbsp;·&nbsp;
+[Output Formats](#output-formats) &nbsp;·&nbsp;
+[Benchmarks](#benchmarks) &nbsp;·&nbsp;
+[API](#api) &nbsp;·&nbsp;
+[Extend It](#extend-it)
 
 </div>
 
----
+<br>
 
-## Why `ontology-anything`?
-
-Real-world knowledge lives across documents, architecture diagrams, meeting recordings, and walkthrough videos. Turning that raw multimodal material into structured entities, typed relations, and grounded provenance for **RAG**, **Knowledge Graphs**, **Agent Memory**, and **data pipelines** usually requires stitching together separate media preprocessors, ad-hoc LLM prompts, custom deduplication scripts, and brittle schema checks.
-
-`ontology-anything` unifies that entire workflow into a **stateless, high-efficiency Rust microservice**:
-
-- **One entrypoint for every modality** — upload text, images, audio, or video over HTTP REST or gRPC and receive a validated ontology JSON payload.
-- **Schema-first control** — enforce strict domain contracts (`strict`), extend your schema safely with model-suggested additions (`hybrid`), or induce a consistent schema automatically (`auto`).
-- **Built for throughput and predictability** — pre-preprocessing BLAKE3 caching, Rust-native media handling, Union-Find entity resolution, $O(V+E)$ deterministic validation, and fail-fast backpressure keep latency and AI costs under tight control.
-- **Zero vendor or algorithm lock-in** — swap AI backends via `ModelProvider` (shipping with **OpenRouter** out of the box) and swap extraction algorithms via `ExtractionStrategy` (shipping with **`map_reduce_v1`**).
-
----
-
-## Key Features
-
-| Capability | What It Delivers |
-|---|---|
-| **4 Multimodal Inputs** | Direct upload of **Text** (`UTF-8`, Markdown, JSON/CSV), **Image** (`PNG`, `JPEG`, `WebP`), **Audio** (`WAV`, `MP3`, `M4A`, `FLAC`), and **Video** (`MP4`, `WebM`, `MOV`) with magic-byte validation and per-modality Rust preprocessing. |
-| **3 Schema Modes** | `strict` (enforce user schema, discard undefined items), `hybrid` (prioritize user schema and surface new discoveries under `proposed_extensions`), and `auto` (2-Pass schema induction across chunks when no schema is supplied). |
-| **3 Output Formats** | Lossless serialization from a unified internal `OntologyIR` to `property_graph`, `json_ld`, and `auto_ontology_mcp` bundles. |
-| **Grounded Provenance** | Every extracted entity and relation carries source coordinates (character offsets, chunk IDs, image frame indices, audio/video timestamps), automatically mapped to `_locator` and `_evidence` in `auto_ontology_mcp` output. |
-| **BLAKE3 Cache Short-Circuit** | Hashes `BLAKE3(input_bytes) + schema_hash + mode + strategy + provider + model + output_format` **before** preprocessing, cutting warm repeat requests to **0 AI calls** and sub-millisecond latency. |
-| **Union-Find Entity Resolution** | Normalizes text (NFC, whitespace, `snake_case`) and merges cross-chunk duplicates using Exact + Alias/Fuzzy (Jaro-Winkler) matching while remapping relation endpoints and consolidating provenance. |
-| **$O(V+E)$ Validation & Self-Repair** | Deterministic Rust validator checks required properties, value types, relation `source`/`target` constraints, and dangling edges, triggering up to 2 targeted local self-repair passes on violations. |
-| **Backpressure & Async Job Spooling** | Semaphore-guarded fail-fast backpressure (`429 Too Many Requests`) protects latency under bursts; large media files stream to temp-file spooling via the Async Job API with automatic TTL cleanup. |
-| **Pluggable Providers & Strategies** | Clean `ModelProvider` (OpenRouter default with per-modality routing, fallback chains, and exponential backoff) and `ExtractionStrategy` (`map_reduce_v1` default) traits for zero-friction extension. |
-
----
-
-## Architecture
-
-`ontology-anything` runs a **BLAKE3 cache short-circuit** ahead of its 6-stage **`map_reduce_v1`** hybrid pipeline. Identical requests bypass both media decoding and AI inference completely.
-
-```mermaid
-flowchart TD
-    Req["Client Request (HTTP :8080 / gRPC :50051)"] --> BP["Semaphore Backpressure & Size Limit (429 / 413)"]
-    BP --> Magic["Magic-Byte Modality Detection (detect_modality)"]
-    Magic --> Cache{"BLAKE3 Content Cache Lookup"}
-    Cache -- "Cache Hit (0 AI Calls)" --> FastResp["Immediate Response (cache_hit: true)"]
-    Cache -- "Cache Miss" --> S1["1. Multimodal Preprocessing & Chunking (Text / Image / Audio / Video)"]
-    S1 --> S2["2. Schema Compile / 2-Pass Auto Induction"]
-    S2 --> S3["3. Parallel Chunk Extraction (tokio + AI Semaphore + ModelProvider)"]
-    S3 --> S4["4. Normalization & Union-Find Entity Resolution"]
-    S4 --> S5["5. Deterministic Schema Validation & Local Self-Repair"]
-    S5 --> S6["6. Unified OntologyIR -> Target Format Serialization"]
-    S6 --> Store["Store in BLAKE3 LRU Cache"]
-    Store --> Resp["JSON Response (property_graph / json_ld / auto_ontology_mcp)"]
+```bash
+curl -X POST localhost:8080/v1/ontology/extract \
+  -F "file=@architecture_meeting.txt" -F 'options={"schema_mode":"hybrid"}'
 ```
 
-### Pipeline Stages (`map_reduce_v1`)
+```text
+(Alex Chen:Person) ──DESIGNS──▶ (Ontology Engine:Project) ──OWNED_BY──▶ (Core Platform Team:Organization)
+        └─ provenance: text, chunk 0, chars 0-165 · 0 violations · next identical request: 0 AI calls
+```
 
-1. **Adaptive Preprocessing & Chunking** — Sentence/boundary text chunking with configurable overlap, aspect-preserving image downscaling, audio header/window segmentation, and `ffmpeg` keyframe + audio track extraction for video.
-2. **Schema Compilation / 2-Pass Induction** — Compiles user schemas (`strict`/`hybrid`) into structured-output JSON Schemas, or runs Pass 1 schema induction on representative chunks (`auto`) so every chunk shares a consistent vocabulary.
-3. **Parallel Chunk Extraction** — Dispatches chunks concurrently through `tokio` and a bounded AI semaphore, injecting lightweight anchor context to preserve entity consistency across chunk boundaries.
-4. **Normalization & Union-Find Entity Resolution** — Applies Unicode NFC and naming normalization, merges duplicates via Union-Find (Exact + Alias/Jaro-Winkler), and remaps relations without orphans.
-5. **Deterministic Validation & Local Self-Repair** — Verifies required fields, types, and `source`/`target` constraints in $O(V+E)$ time; if violations occur, sends only the failing items for up to 2 targeted repair retries.
-6. **Target Format Serialization** — Projects the validated `OntologyIR` into `property_graph`, `json_ld`, or `auto_ontology_mcp` JSON.
+Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing behind a single endpoint.
 
----
+## Highlights
+
+|   |   |
+|---|---|
+| **One endpoint, four modalities** | Upload text, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces a schema for you in two passes. |
+| **Grounded provenance** | Every entity and relation keeps its source: character offsets, chunk IDs, frame indices, audio and video timestamps. |
+| **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
+| **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
+| **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`map_reduce_v1` included). |
 
 ## Quick Start
 
-### Prerequisites
-
-- **Rust** (stable toolchain, 2021 edition)
-- **OpenRouter API Key** (`OPENROUTER_API_KEY`) for live model inference
-- **`ffmpeg`** on your `PATH` *(optional — required only for video preprocessing)*
-
-### 1. Configure and Run the Server
+You need stable **Rust**, an **OpenRouter API key**, and **`ffmpeg`** on your `PATH` (video only).
 
 ```bash
 cp config.example.toml config.toml
 export ONTOLOGY_CONFIG=./config.toml
 export OPENROUTER_API_KEY="sk-or-v1-..."
 
-# Starts HTTP REST on 0.0.0.0:8080 and gRPC on 0.0.0.0:50051
-cargo run --release
+cargo run --release          # HTTP on :8080, gRPC on :50051
 ```
 
-### 2. Synchronous Extraction (`POST /v1/ontology/extract`)
-
-Ideal for documents, images, and short audio clips (default limit: 20 MB / 60s media):
+**Extract synchronously** (documents, images, short clips; up to 20 MB / 60 s):
 
 ```bash
 curl -X POST http://localhost:8080/v1/ontology/extract \
@@ -118,55 +70,68 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
     "schema_mode": "hybrid",
     "output_format": "property_graph",
     "extraction_strategy": "map_reduce_v1",
-    "provider": {
-      "name": "openrouter",
-      "model": "google/gemini-2.5-flash"
-    }
+    "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash" }
   }'
 ```
 
-### 3. Asynchronous Job Extraction (`POST /v1/ontology/jobs`)
-
-Ideal for large videos, long audio recordings, and bulk documents (default limit: 512 MB, streamed to disk spooling):
+<details>
+<summary><strong>Large files: async jobs</strong> (long video and audio, up to 512 MB)</summary>
 
 ```bash
-# Submit an async extraction job
+# Submit; the upload streams to a disk spool
 JOB_ID=$(curl -s -X POST http://localhost:8080/v1/ontology/jobs \
   -F "file=@datasets/sample/files/demo_walkthrough.mp4;type=video/mp4" \
-  -F 'options={
-    "schema_mode": "hybrid",
-    "output_format": "auto_ontology_mcp",
-    "extraction_strategy": "map_reduce_v1"
-  }' | jq -r '.job_id')
+  -F 'options={"schema_mode":"hybrid","output_format":"auto_ontology_mcp"}' | jq -r '.job_id')
 
-# Poll job status and progress
-curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq
-
-# Fetch the completed ontology JSON result
-curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq          # status and stage progress
+curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final ontology
 ```
 
----
+</details>
 
-## One Input, Three Output Formats
+## How It Works
 
-Given a single unstructured input and schema, the engine builds one internal `OntologyIR` and serializes it into whichever target format your downstream stack expects.
+A BLAKE3 cache sits in front of the six-stage `map_reduce_v1` pipeline, so identical requests skip both media decoding and AI inference.
 
-**Sample Input**
+```mermaid
+flowchart LR
+    In["HTTP / gRPC"] --> Gate["Backpressure<br/>429 / 413"] --> Cache{"BLAKE3<br/>cache"}
+    Cache -- hit --> Out["Ontology JSON"]
+    Cache -- miss --> P1["1 · Preprocess<br/>& chunk"] --> P2["2 · Compile or<br/>induce schema"] --> P3["3 · Parallel<br/>extraction"]
+    P3 --> P4["4 · Union-Find<br/>resolution"] --> P5["5 · Validate<br/>& self-repair"] --> P6["6 · Serialize"] --> Out
+```
+
+<details>
+<summary><strong>Stage details</strong></summary>
+
+1. **Preprocess & chunk.** Sentence-aware text chunking with overlap, aspect-preserving image downscaling, audio windowing, and `ffmpeg` keyframe plus audio-track extraction for video.
+2. **Schema.** Compiles your schema (`strict`, `hybrid`) into structured-output JSON Schema, or induces one from representative chunks (`auto`) so every chunk shares one vocabulary.
+3. **Extract.** Runs chunks concurrently on `tokio` behind a bounded AI semaphore, with light anchor context to keep entities consistent across chunk boundaries.
+4. **Resolve.** Unicode NFC and naming normalization, then Union-Find merging (exact, alias, Jaro-Winkler). Relations are remapped with no orphans.
+5. **Validate & repair.** Checks required fields, types, and `source`/`target` constraints in $O(V+E)$. Only failing items go back for up to 2 repair retries.
+6. **Serialize.** Projects the unified `OntologyIR` into the requested output format.
+
+</details>
+
+## Output Formats
+
+One internal `OntologyIR`, three lossless projections. Pick with `output_format`.
+
+| Format | Built for | Top-level keys |
+|---|---|---|
+| `property_graph` | Graph DBs (Neo4j), RAG, general APIs | `meta` `schema` `entities` `relations` `proposed_extensions` |
+| `json_ld` | Semantic Web, RDF triple stores | `@context` `meta` `@graph` |
+| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
+
+Sample input for the outputs below:
 
 ```text
 Alex Chen (CTO) architected the Rust-based Ontology Engine v1, and the Core Platform Team
 took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 ```
 
-| Format | Best For | Top-Level Keys | Key Characteristics |
-|---|---|---|---|
-| `property_graph` | Graph DBs (e.g. Neo4j), RAG, general APIs | `meta`, `schema`, `entities`, `relations`, `proposed_extensions` | Standard node/edge arrays with full `provenance` metadata and hybrid extension proposals |
-| `json_ld` | Semantic Web, RDF triple stores | `@context`, `meta`, `@graph` | `urn:entity:*` identifiers and `snake_case` typed relation links (`@type: @id`) |
-| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) Knowledge Store ingestion | `meta`, `source`, `entities`, `records`, `concepts`, `passages`, `glossary` | Ready-to-load `define_entity`, `add_records`, and `save_concept` payloads with `_locator` / `_evidence` |
-
 <details>
-<summary><strong>1. <code>property_graph</code> output (click to expand)</strong></summary>
+<summary><strong><code>property_graph</code></strong> example</summary>
 
 ```json
 {
@@ -245,7 +210,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 </details>
 
 <details>
-<summary><strong>2. <code>json_ld</code> output (click to expand)</strong></summary>
+<summary><strong><code>json_ld</code></strong> example</summary>
 
 ```json
 {
@@ -296,7 +261,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 </details>
 
 <details>
-<summary><strong>3. <code>auto_ontology_mcp</code> output (click to expand)</strong></summary>
+<summary><strong><code>auto_ontology_mcp</code></strong> example</summary>
 
 ```json
 {
@@ -363,54 +328,55 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 </details>
 
----
-
 ## Benchmarks
 
-Measured with `cargo run --release --bin ontology_bench -- --check` against the 7-sample multimodal dataset (`ontology-anything-sample-v1` v1.0.0) on Apple M5 Max (18-core, 36 GiB RAM, `rustc 1.100.0`, `ffmpeg 9.0.2`) using the deterministic offline `DatasetBenchmarkProvider` (`simulated_ai_ms=5ms`).
+`cargo run --release --bin ontology_bench -- --check` on the 7-sample multimodal dataset (`ontology-anything-sample-v1`), Apple M5 Max, deterministic offline provider (`simulated_ai_ms=5ms`).
 
-| Benchmark Suite | Key Metrics | `--release` Result | Status |
-|---|---|---|---|
-| **Suite 1: Multimodal E2E (BLAKE3 Cache)** | Warm hit rate / Warm AI calls / Peak speedup | **100.0% (70/70)** / **0 calls** / **4,234.5x** (`video_demo_walkthrough`: `111.23ms` &rarr; `0.026ms`) | PASS |
-| **Suite 2: Preprocessing (CPU-only)** | Text (6 chunks) / 1080p PNG resize / 3s WAV / 3s MP4 | `0.007ms` (`781 MB/s`) / `18.82ms` / `0.001ms` / `43.73ms` | PASS |
-| **Suite 3: Union-Find Resolution & Validation** | 200-entity merge / Dedup ratio / Schema validation | `20.17ms` / **72.5%** (`200` &rarr; `55`) / `0.0060ms` (`0` violations) | PASS |
-| **Suite 4: Concurrency & Backpressure** | 24 concurrent vs. limit 8 / Throughput / Success p95 | **8** OK, **16** `429`, **0** errors / **976.7 req/s** / `24.47ms` | PASS |
+| Suite | Result |
+|---|---|
+| **Cache, end to end** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **4,234x** faster (`111.23 ms` → `0.026 ms` on video) |
+| **Preprocessing** | text `0.007 ms` (781 MB/s) · 1080p PNG `18.82 ms` · 3 s WAV `0.001 ms` · 3 s MP4 `43.73 ms` |
+| **Resolution & validation** | 200 entities merged in `20.17 ms` (**72.5%** dedup, 200 → 55) · validation `0.006 ms`, 0 violations |
+| **Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **976.7 req/s** · p95 `24.47 ms` |
 
-For full per-sample latency distributions, threshold assertions, and end-to-end sample payloads, see the detailed report in [docs/benchmark-results.md](docs/benchmark-results.md).
+Full distributions and thresholds: [docs/benchmark-results.md](docs/benchmark-results.md) · Methodology: [docs/benchmark.md](docs/benchmark.md)
 
----
+## API
 
-## API Reference
-
-### HTTP REST API (default: `0.0.0.0:8080`)
+<details>
+<summary><strong>HTTP REST</strong> (default <code>0.0.0.0:8080</code>)</summary>
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/healthz` | Process liveness probe (`{"status":"ok"}`) |
-| `GET` | `/readyz` | Readiness status, default provider name, and active cache entry count |
-| `GET` | `/metrics` | Prometheus text-format metrics (latency, throughput, cache hits, AI usage) |
-| `POST` | `/v1/ontology/extract` | Synchronous multimodal extraction (`multipart/form-data`: `file`, `options`) |
-| `POST` | `/v1/ontology/jobs` | Asynchronous large-file job submission (streamed spooling, returns `job_id`) |
-| `GET` | `/v1/ontology/jobs/{job_id}` | Query asynchronous job status and stage progress |
-| `GET` | `/v1/ontology/jobs/{job_id}/result` | Fetch the completed ontology JSON result for a job |
-| `DELETE` | `/v1/ontology/jobs/{job_id}` | Cancel an active job and clean up its temporary spool file |
+| `GET` | `/healthz` | Liveness probe |
+| `GET` | `/readyz` | Readiness, default provider, cache entry count |
+| `GET` | `/metrics` | Prometheus metrics |
+| `POST` | `/v1/ontology/extract` | Synchronous extraction (`multipart/form-data`: `file`, `options`) |
+| `POST` | `/v1/ontology/jobs` | Submit an async job (streamed spool, returns `job_id`) |
+| `GET` | `/v1/ontology/jobs/{job_id}` | Job status and stage progress |
+| `GET` | `/v1/ontology/jobs/{job_id}/result` | Completed ontology JSON |
+| `DELETE` | `/v1/ontology/jobs/{job_id}` | Cancel a job and clean up its spool file |
 
-### gRPC API (default: `0.0.0.0:50051`, schema: [proto/ontology.proto](proto/ontology.proto))
+</details>
 
-| RPC (`ontology.v1.OntologyService`) | Request &rarr; Response | Description |
+<details>
+<summary><strong>gRPC</strong> (default <code>0.0.0.0:50051</code>, schema in <a href="proto/ontology.proto">proto/ontology.proto</a>)</summary>
+
+| RPC (`ontology.v1.OntologyService`) | Request → Response | Description |
 |---|---|---|
-| `ExtractOntology` | `ExtractOntologyRequest` &rarr; `ExtractOntologyResponse` | Synchronous extraction for small payloads |
-| `SubmitExtractionJob` | `stream SubmitJobChunk` &rarr; `JobStatusResponse` | Client-streaming upload for large async jobs |
-| `GetJobStatus` | `JobIdRequest` &rarr; `JobStatusResponse` | Unary status check for an async job |
-| `WatchJob` | `JobIdRequest` &rarr; `stream JobStatusResponse` | Server-streaming subscription for live job state updates |
-| `GetJobResult` | `JobIdRequest` &rarr; `ExtractOntologyResponse` | Retrieve the final serialized ontology payload |
-| `CancelJob` | `JobIdRequest` &rarr; `JobStatusResponse` | Cancel a queued or running job |
+| `ExtractOntology` | `ExtractOntologyRequest` → `ExtractOntologyResponse` | Synchronous extraction |
+| `SubmitExtractionJob` | `stream SubmitJobChunk` → `JobStatusResponse` | Client-streaming upload for async jobs |
+| `GetJobStatus` | `JobIdRequest` → `JobStatusResponse` | Job status |
+| `WatchJob` | `JobIdRequest` → `stream JobStatusResponse` | Live job updates |
+| `GetJobResult` | `JobIdRequest` → `ExtractOntologyResponse` | Final ontology payload |
+| `CancelJob` | `JobIdRequest` → `JobStatusResponse` | Cancel a job |
 
----
+</details>
 
-## Configuration
+<details>
+<summary><strong>Configuration</strong> (TOML or YAML via <code>ONTOLOGY_CONFIG</code>)</summary>
 
-Load settings via `ONTOLOGY_CONFIG=./config.toml` (supports TOML and YAML) and provide your OpenRouter key through `OPENROUTER_API_KEY`. Excerpt from [config.example.toml](config.example.toml):
+Excerpt from [config.example.toml](config.example.toml):
 
 ```toml
 [server]
@@ -452,122 +418,74 @@ max_retries = 3
 base_backoff_ms = 200
 ```
 
----
+</details>
 
-## Extensibility
+## Extend It
 
-Both the AI backend and the extraction algorithm are abstracted behind async Rust traits so you can plug in custom providers (e.g. Ollama, vLLM, native Gemini/Anthropic/OpenAI, or local ONNX/Candle runtimes) and custom pipelines without touching server or serializer code.
-
-### Custom AI Provider (`ModelProvider`)
-
-Implement `ModelProvider` in `src/provider/mod.rs` and register it with `ProviderRegistry`:
+Both the AI backend and the pipeline are async traits. Add Ollama, vLLM, a native cloud API, or a local ONNX/Candle runtime without touching the server or serializers.
 
 ```rust
+// src/provider/mod.rs: register with ProviderRegistry
 #[async_trait]
 pub trait ModelProvider: Send + Sync {
     fn name(&self) -> &str;
-
-    fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities::default()
-    }
-
+    fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities { ProviderCapabilities::default() }
     fn default_model_for(&self, modality: Modality) -> String;
-
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
 }
-```
 
-### Custom Extraction Strategy (`ExtractionStrategy`)
-
-Implement `ExtractionStrategy` in `src/pipeline/mod.rs` and register it with `StrategyRegistry`. Individual stages (`SchemaInducer`, `EntityResolver`, `SchemaValidator`) are also exposed as independent traits for targeted experimentation and benchmarking:
-
-```rust
+// src/pipeline/mod.rs: register with StrategyRegistry
 #[async_trait]
 pub trait ExtractionStrategy: Send + Sync {
     fn name(&self) -> &str;
-
-    async fn extract(
-        &self,
-        input: &PreprocessedInput,
-        options: &ExtractionOptions,
-        ctx: &PipelineContext,
-    ) -> Result<OntologyIR>;
+    async fn extract(&self, input: &PreprocessedInput, options: &ExtractionOptions, ctx: &PipelineContext)
+        -> Result<OntologyIR>;
 }
 ```
 
----
+`SchemaInducer`, `EntityResolver`, and `SchemaValidator` are exposed as separate traits too, so you can swap or benchmark a single stage.
 
-## Development & Testing
+## Development
 
-All tests and benchmarks run completely offline with deterministic mock providers — no external API key required:
+Every test and benchmark runs offline with deterministic mock providers. No API key needed.
 
 ```bash
-# Run the full unit and integration test suite
-cargo test
-
-# Run the 7-sample multimodal dataset integration tests
-cargo test --test dataset_benchmark
-
-# Run the 4-suite release benchmark with automated threshold verification
-cargo run --release --bin ontology_bench -- --check
-
-# Export full benchmark metrics to JSON
-cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
+cargo test                                               # unit + integration
+cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
+cargo run --release --bin ontology_bench -- --check      # 4-suite benchmark with thresholds
 ```
 
----
-
-## Repository Layout
+<details>
+<summary><strong>Repository layout</strong></summary>
 
 ```text
 .
-├── Cargo.toml                   # Crate metadata and dependencies
-├── build.rs                     # tonic-build gRPC Protobuf code generation
-├── config.example.toml          # Reference server, limits, cache, preprocessing, and OpenRouter config
-├── proto/
-│   └── ontology.proto           # gRPC OntologyService Protobuf definition
-├── datasets/
-│   └── sample/
-│       ├── manifest.json        # 7-sample multimodal dataset manifest (v1.0.0)
-│       ├── files/               # Text, image, audio, and video sample inputs
-│       └── schemas/             # org_project.json, incident_postmortem.json
-├── docs/
-│   ├── benchmark.md             # Benchmark methodology and usage guide
-│   ├── benchmark-results.md     # Detailed --release benchmark report and I/O examples
-│   └── prd/                     # Product requirements documentation
+├── config.example.toml      # Reference config
+├── proto/ontology.proto     # gRPC service definition
+├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
+├── docs/                    # Benchmark guide, results, PRD, assets
+├── scripts/make_banner.py   # Renders the README banner
 ├── src/
-│   ├── main.rs                  # HTTP + gRPC server entrypoint
-│   ├── lib.rs                   # Library exports
-│   ├── config.rs                # TOML/YAML and environment configuration loader
-│   ├── error.rs                 # Unified HTTP/gRPC error mapping
-│   ├── metrics.rs               # Prometheus metrics collector
-│   ├── dataset.rs               # Sample manifest loader and DatasetBenchmarkProvider
-│   ├── api/                     # OntologyEngine core, Axum HTTP, and Tonic gRPC handlers
-│   ├── cache/                   # BLAKE3-keyed LRU content cache
-│   ├── ir/                      # Unified OntologyIR and Provenance data models
-│   ├── jobs/                    # Async job manager, streaming disk spooling, and TTL cleanup
-│   ├── pipeline/                # ExtractionStrategy, map_reduce_v1, Union-Find resolver, validator
-│   ├── preprocess/              # Magic-byte detection and text/image/audio/video preprocessors
-│   ├── provider/                # ModelProvider trait, OpenRouterProvider, MockProvider
-│   ├── schema/                  # Custom ontology schema parser and validator
-│   ├── serializer/              # property_graph, json_ld, and auto_ontology_mcp serializers
-│   └── bin/
-│       └── ontology_bench.rs    # 4-suite release benchmark CLI
-└── tests/
-    ├── api_http_grpc.rs         # HTTP and gRPC API integration tests
-    ├── dataset_benchmark.rs     # 7-sample multimodal dataset tests
-    ├── e2e_multimodal.rs        # 4-modality end-to-end extraction tests
-    └── pipeline_and_provider.rs # Strategy and provider pluggability tests
+│   ├── api/                 # OntologyEngine, Axum HTTP, Tonic gRPC
+│   ├── cache/               # BLAKE3-keyed LRU cache
+│   ├── ir/                  # OntologyIR and provenance models
+│   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
+│   ├── pipeline/            # Strategies, map_reduce_v1, resolver, validator
+│   ├── preprocess/          # Modality detection and media preprocessors
+│   ├── provider/            # ModelProvider, OpenRouter, mock
+│   ├── schema/              # Ontology schema parser
+│   ├── serializer/          # property_graph, json_ld, auto_ontology_mcp
+│   └── bin/ontology_bench.rs
+└── tests/                   # HTTP/gRPC, dataset, multimodal E2E, pluggability
 ```
 
----
+</details>
 
-## Design Scope
+## Scope
 
-`ontology-anything` v1 is intentionally focused on high-throughput, stateless extraction:
+v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as an API with health probes and Prometheus metrics, not a dashboard.
 
-- **Stateless transformation** — long-term graph storage and cross-request graph querying (Cypher/SPARQL) are delegated to downstream stores.
-- **Direct upload only** — inputs arrive via HTTP multipart/streaming or gRPC streaming; remote URL and object-storage fetching are deferred beyond v1.
-- **API-first microservice** — ships HTTP REST, gRPC, health probes, and Prometheus metrics without a bundled web dashboard.
-- **OpenRouter-first provider** — ships with a production-ready `OpenRouterProvider` while keeping the `ModelProvider` trait ready for local (vLLM/Ollama/ONNX/Candle) or native cloud adapters.
-- **Finite file and stream processing** — supports bounded uploads rather than continuous live streams (WebRTC/RTMP).
+<div align="center">
+<br>
+<sub>If this saves you a pipeline, a star helps others find it.</sub>
+</div>
