@@ -77,7 +77,8 @@ impl OpenRouterProvider {
             "messages": [
                 { "role": "system", "content": req.system_prompt },
                 { "role": "user", "content": user_content }
-            ]
+            ],
+            "usage": { "include": true }
         });
 
         if let Some(ref schema) = req.json_schema {
@@ -144,6 +145,10 @@ impl OpenRouterProvider {
 
         let prompt_tokens = parsed["usage"]["prompt_tokens"].as_u64().unwrap_or(0);
         let completion_tokens = parsed["usage"]["completion_tokens"].as_u64().unwrap_or(0);
+        let cached_tokens = parsed["usage"]["prompt_tokens_details"]["cached_tokens"]
+            .as_u64()
+            .unwrap_or(0);
+        let reported_cost_usd = parsed["usage"]["cost"].as_f64();
         let model_used = parsed["model"]
             .as_str()
             .unwrap_or(model)
@@ -154,6 +159,8 @@ impl OpenRouterProvider {
             model_used,
             prompt_tokens,
             completion_tokens,
+            cached_tokens,
+            reported_cost_usd,
         })
     }
 }

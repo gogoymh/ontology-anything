@@ -252,6 +252,7 @@ pub fn resolve_entities_and_relations(
             properties: merged_props,
             aliases: merged_aliases,
             provenance: merged_prov,
+            confidence: None,
         });
     }
 
@@ -293,6 +294,7 @@ pub fn resolve_entities_and_relations(
                 target_id: dst,
                 properties: rel.properties,
                 provenance: rel.provenance,
+                confidence: None,
             });
         }
     }

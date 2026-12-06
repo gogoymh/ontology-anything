@@ -150,6 +150,8 @@ pub fn preprocess_video(
                 start_ms: Some(start_ms),
                 end_ms: Some(end_ms),
                 evidence: None,
+                bbox: None,
+                verified: None,
             },
         });
     }

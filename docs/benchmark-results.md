@@ -467,3 +467,36 @@ cargo run --release --bin ontology_bench -- --check
 # 3. JSON 리포트 파일 출력 포함 실행
 cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
 ```
+
+## 10. 골드셋 정확도·효율 벤치마크 (`grounded_v2` vs `map_reduce_v1`)
+
+`datasets/gold`는 직접 쓴 글, 시드로 만든 표, 직접 렌더링·합성한 이미지·음성·영상으로만 만든 평가 세트입니다. 출처와 라이선스는 `datasets/gold/manifest.json`에 있고, `python3 scripts/build_gold.py`로 언제든 똑같이 다시 만들 수 있습니다.
+
+| 분할 | 텍스트 | 표 | 이미지 | 음성 | 영상 | 엔티티 | 관계 |
+|---|---|---|---|---|---|---|---|
+| dev (튜닝 전용) | 5 | 3 | 2 | 2 | 2 | 136 | 137 |
+| test (판정 전용) | 16 | 10 | 5 | 5 | 5 | 2,788 | 3,133 |
+
+### 실행 순서
+
+```bash
+export OPENROUTER_API_KEY=...                                   # 키는 로그·커밋에 남지 않습니다
+cargo run --release --bin ontology_bench -- --live --budget-usd 5   # 실제 응답을 카세트로 녹화
+cargo run --release --bin ontology_bench -- --freeze-baseline       # docs/baseline-v1.json 고정
+cargo run --release --bin ontology_bench -- --tune                  # dev에서만 신뢰도 임계값 선택
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+cargo run --release --bin ontology_bench -- --ablations             # 레버별 제거 실험
+```
+
+### 현재 상태
+
+카세트와 기준선이 아직 녹화되지 않았습니다(`OPENROUTER_API_KEY` 대기). 녹화 전에는 `--check`가 카세트 누락과 기준선 부재를 이유로 명시적으로 실패하며, 가짜 숫자는 쓰지 않습니다. 모델 호출이 필요 없는 결정적 경로는 이미 동작합니다. 예를 들어 `table_04`(JSON 200행)는 모델 호출 0회로 엔티티 249/249, 관계 480/480을 정확히 추출합니다.
+
+### 제거 실험 (ablations)
+
+`--ablations`는 `no_verifier`, `no_structured`, `no_batching`, `no_dedupe`, `no_routing`을 test 분할에서 하나씩 끄고 재생합니다. 결과는 `target/bench/ablations.json`에 쌓이며, 녹화 후 이 표에 옮깁니다.
+
+| 레버 제거 | UFR | F1 엔티티 | F1 관계 | 비용/문서 | p50 | 피크 RSS |
+|---|---|---|---|---|---|---|
+| (녹화 대기) | – | – | – | – | – | – |
+

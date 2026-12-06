@@ -41,6 +41,13 @@ pub struct Provenance {
     pub end_ms: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub evidence: Option<String>,
+    /// Image region `[x, y, w, h]` that holds the evidence (OCR span), when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bbox: Option<[u32; 4]>,
+    /// `Some(true)` when the deterministic evidence verifier matched the quote against the
+    /// source; `Some(false)` when it did not; `None` for strategies that do not verify.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verified: Option<bool>,
 }
 
 impl Provenance {
@@ -86,6 +93,9 @@ pub struct Entity {
     pub aliases: Vec<String>,
     #[serde(default)]
     pub provenance: Vec<Provenance>,
+    /// Calibrated probability (0..1) that this fact is supported by the source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f32>,
 }
 
 impl Entity {
@@ -112,6 +122,8 @@ pub struct Relation {
     pub properties: BTreeMap<String, Value>,
     #[serde(default)]
     pub provenance: Vec<Provenance>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -155,6 +167,65 @@ pub struct ExtractionMeta {
     pub provider: String,
     pub model_used: String,
     pub elapsed_ms: u64,
+    /// Cost of the model calls made for this request, priced by the frozen price table.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cost_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tokens_in: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tokens_out: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ai_calls: Option<u64>,
+    /// Highest routing rung used: `deterministic`, `small` or `escalated`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route: Option<String>,
+}
+
+/// Why a candidate fact was withheld from the verified output.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub enum HeldReason {
+    EvidenceNotFound,
+    TypeConflict,
+    LowAgreement,
+    InferredOnly,
+    EscalationCap,
+}
+
+impl HeldReason {
+    pub const ALL: [HeldReason; 5] = [
+        HeldReason::EvidenceNotFound,
+        HeldReason::TypeConflict,
+        HeldReason::LowAgreement,
+        HeldReason::InferredOnly,
+        HeldReason::EscalationCap,
+    ];
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            HeldReason::EvidenceNotFound => "evidence_not_found",
+            HeldReason::TypeConflict => "type_conflict",
+            HeldReason::LowAgreement => "low_agreement",
+            HeldReason::InferredOnly => "inferred_only",
+            HeldReason::EscalationCap => "escalation_cap",
+        }
+    }
+}
+
+/// A candidate fact that failed verification. Kept apart from `entities`/`relations`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HeldFact {
+    /// `entity` or `relation`.
+    pub kind: String,
+    #[serde(rename = "type")]
+    pub fact_type: String,
+    /// Entity name, or `source -> target` names for a relation.
+    pub name: String,
+    pub reason: HeldReason,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provenance: Option<Provenance>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -200,4 +271,7 @@ pub struct OntologyIR {
     pub passages: Vec<Passage>,
     #[serde(default)]
     pub glossary: Vec<GlossaryItem>,
+    /// Unverified candidates with the reason they were held back (grounded strategies only).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub held: Vec<HeldFact>,
 }

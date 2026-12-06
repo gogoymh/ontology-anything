@@ -1,0 +1,778 @@
+//! Gold-dataset suite: accuracy (UFR, P/R/F1), cold-cache efficiency (cost, latency,
+//! peak RSS), replay cassettes, baseline freezing, dev-only tuning and the M3 verdict.
+//!
+//! Every strategy run happens in a child process (`--worker`) so its peak RSS is its own.
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::{BTreeMap, HashMap};
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::Arc;
+use std::time::Instant;
+
+use ontology_engine::api::OntologyEngine;
+use ontology_engine::bench::accuracy::{score, AccuracyReport, DocOutput, OutEntity, OutRelation};
+use ontology_engine::bench::gold::{LoadedSplit, SplitPurpose};
+use ontology_engine::bench::prices::PriceTable;
+use ontology_engine::config::EngineConfig;
+use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
+use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
+use ontology_engine::provider::openrouter::OpenRouterProvider;
+use ontology_engine::provider::ModelProvider;
+use ontology_engine::schema::{ExtractionOptions, OutputFormat, SchemaMode};
+
+const BASELINE_PATH: &str = "docs/baseline-v1.json";
+const CALIBRATION_PATH: &str = "bench/calibration.toml";
+const OUT_DIR: &str = "target/bench";
+const ABLATIONS: [&str; 5] = ["no_verifier", "no_structured", "no_batching", "no_dedupe", "no_routing"];
+
+pub fn is_gold_invocation(args: &[String]) -> bool {
+    args.iter().any(|a| {
+        matches!(
+            a.as_str(),
+            "--accuracy" | "--efficiency" | "--live" | "--freeze-baseline" | "--tune" | "--worker" | "--ablations"
+        )
+    })
+}
+
+#[derive(Debug, Clone)]
+struct Args {
+    accuracy: bool,
+    efficiency: bool,
+    check: bool,
+    live: bool,
+    budget_usd: f64,
+    freeze_baseline: bool,
+    tune: bool,
+    ablations: bool,
+    worker: bool,
+    gold: PathBuf,
+    cassettes: PathBuf,
+    split: String,
+    strategy: String,
+    lever: String,
+    threshold: Option<f32>,
+    out: Option<PathBuf>,
+    no_latency: bool,
+    tuning: bool,
+}
+
+fn parse(args: &[String]) -> Args {
+    let mut a = Args {
+        accuracy: false,
+        efficiency: false,
+        check: false,
+        live: false,
+        budget_usd: 5.0,
+        freeze_baseline: false,
+        tune: false,
+        ablations: false,
+        worker: false,
+        gold: PathBuf::from("datasets/gold/manifest.json"),
+        cassettes: PathBuf::from("datasets/gold/cassettes"),
+        split: "test".into(),
+        strategy: "grounded_v2".into(),
+        lever: "full".into(),
+        threshold: None,
+        out: None,
+        no_latency: false,
+        tuning: false,
+    };
+    let mut it = args.iter();
+    while let Some(f) = it.next() {
+        let mut val = || it.next().cloned().unwrap_or_else(|| die(&format!("{f} needs a value")));
+        match f.as_str() {
+            "--accuracy" => a.accuracy = true,
+            "--efficiency" => a.efficiency = true,
+            "--check" => a.check = true,
+            "--live" => a.live = true,
+            "--budget-usd" => a.budget_usd = val().parse().unwrap_or_else(|_| die("--budget-usd needs a number")),
+            "--freeze-baseline" => a.freeze_baseline = true,
+            "--tune" => a.tune = true,
+            "--ablations" => a.ablations = true,
+            "--worker" => a.worker = true,
+            "--gold" => a.gold = PathBuf::from(val()),
+            "--cassettes" => a.cassettes = PathBuf::from(val()),
+            "--split" => a.split = val(),
+            "--strategy" => a.strategy = val(),
+            "--lever" => a.lever = val(),
+            "--threshold" => a.threshold = Some(val().parse().unwrap_or_else(|_| die("--threshold needs a number"))),
+            "--out" => a.out = Some(PathBuf::from(val())),
+            "--no-latency" => a.no_latency = true,
+            "--tuning" => a.tuning = true,
+            "-h" | "--help" => {
+                println!(
+                    "Gold suite:\n\
+                     \t--accuracy --efficiency [--check]   score grounded_v2 on the gold test split (replay) against docs/baseline-v1.json\n\
+                     \t--live --budget-usd <USD>           record cassettes with the real OpenRouter provider (OPENROUTER_API_KEY)\n\
+                     \t--freeze-baseline                   run map_reduce_v1 on the test split (replay) and write docs/baseline-v1.json\n\
+                     \t--tune                              pick the confidence threshold on the dev split only\n\
+                     \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
+                     \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency"
+                );
+                std::process::exit(0);
+            }
+            other => die(&format!("unknown argument: {other}")),
+        }
+    }
+    a
+}
+
+fn die(msg: &str) -> ! {
+    eprintln!("ontology_bench: {msg}");
+    std::process::exit(2)
+}
+
+// ---------------------------------------------------------------------------
+// Worker: one strategy over one split, in its own process.
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct WorkerDoc {
+    id: String,
+    category: String,
+    error: Option<String>,
+    latency_ms: f64,
+    cost_usd: f64,
+    tokens_in: u64,
+    tokens_out: u64,
+    cached_tokens: u64,
+    ai_calls: u64,
+    cassette_misses: usize,
+    unpriced_models: Vec<String>,
+    route: Option<String>,
+    stats: Option<DocStats>,
+    output: DocOutput,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct WorkerResult {
+    strategy: String,
+    lever: String,
+    split: String,
+    docs: Vec<WorkerDoc>,
+    peak_rss_bytes: u64,
+    wall_ms: f64,
+    live_spent_usd: f64,
+}
+
+pub fn peak_rss_bytes() -> u64 {
+    #[cfg(unix)]
+    {
+        // SAFETY: getrusage writes into a zeroed, correctly sized struct.
+        let ru = unsafe {
+            let mut ru: libc::rusage = std::mem::zeroed();
+            libc::getrusage(libc::RUSAGE_SELF, &mut ru);
+            ru
+        };
+        let v = ru.ru_maxrss.max(0) as u64;
+        if cfg!(target_os = "macos") {
+            v
+        } else {
+            v * 1024
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        0
+    }
+}
+
+fn to_output(id: &str, v: &Value) -> DocOutput {
+    let mut by_id: HashMap<&str, OutEntity> = HashMap::new();
+    let mut entities = Vec::new();
+    for e in v["entities"].as_array().into_iter().flatten() {
+        let oe = OutEntity {
+            ty: e["type"].as_str().unwrap_or_default().to_string(),
+            name: e["properties"]["name"].as_str().map(str::to_string).unwrap_or_else(|| e["id"].as_str().unwrap_or_default().to_string()),
+            aliases: e["aliases"].as_array().into_iter().flatten().filter_map(|a| a.as_str().map(str::to_string)).collect(),
+            confidence: e["confidence"].as_f64().map(|c| c as f32),
+        };
+        if let Some(i) = e["id"].as_str() {
+            by_id.insert(i, oe.clone());
+        }
+        entities.push(oe);
+    }
+    let relations = v["relations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|r| {
+            let s = by_id.get(r["source_id"].as_str()?)?.clone();
+            let t = by_id.get(r["target_id"].as_str()?)?.clone();
+            Some(OutRelation { ty: r["type"].as_str().unwrap_or_default().to_string(), source: s, target: t, confidence: r["confidence"].as_f64().map(|c| c as f32) })
+        })
+        .collect();
+    DocOutput { doc_id: id.to_string(), entities, relations }
+}
+
+async fn worker(a: &Args) {
+    let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
+    let split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
+    let mode = if a.live { CassetteMode::Record { budget_usd: a.budget_usd } } else { CassetteMode::Replay };
+    let cfg = EngineConfig::default();
+    let live = OpenRouterProvider::new(cfg.provider.openrouter.clone()).unwrap_or_else(|e| die(&e.to_string()));
+    let provider = Arc::new(CassetteProvider::new(&a.cassettes, mode, Arc::new(live) as Arc<dyn ModelProvider>).with_simulated_latency(!a.live && !a.no_latency));
+    let engine = Arc::new(OntologyEngine::new(cfg).unwrap_or_else(|e| die(&e.to_string())));
+    engine.register_provider(provider.clone(), true);
+    let levers = Levers::ablate(&a.lever).unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
+
+    let wall = Instant::now();
+    let mut docs = Vec::new();
+    for d in &split.split.docs {
+        // Cold path: a fresh strategy (empty chunk cache) for every document.
+        let mut gcfg = GroundedV2Config { levers, ..GroundedV2Config::default() };
+        if let Some(t) = a.threshold {
+            gcfg.confidence_threshold = t;
+        }
+        let v2 = Arc::new(GroundedV2Strategy::new(gcfg));
+        engine.register_strategy(v2.clone());
+        let bytes = std::fs::read(split.doc_path(d)).unwrap_or_else(|e| die(&format!("read {}: {e}", d.id)));
+        let opts = ExtractionOptions {
+            schema_mode: SchemaMode::Strict,
+            output_format: OutputFormat::PropertyGraph,
+            extraction_strategy: a.strategy.clone(),
+            provider: None,
+            ontology_schema: Some(split.schema.clone()),
+            source_title: Some(d.id.clone()),
+            source_author: None,
+        };
+        let name = Path::new(&d.file).file_name().and_then(|s| s.to_str()).unwrap_or("doc").to_string();
+        let t0 = Instant::now();
+        let res = engine.extract_sync(&bytes, name, Some(d.content_type.clone()), opts).await;
+        let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
+        let usage = provider.take_usage();
+        let stats = v2.take_stats().pop();
+        let mut wd = WorkerDoc {
+            id: d.id.clone(),
+            category: d.category.clone(),
+            latency_ms,
+            cost_usd: usage.cost_usd,
+            tokens_in: usage.prompt_tokens,
+            tokens_out: usage.completion_tokens,
+            cached_tokens: usage.cached_tokens,
+            ai_calls: usage.calls,
+            cassette_misses: usage.misses.len(),
+            unpriced_models: usage.unpriced_models.into_iter().collect(),
+            stats,
+            ..Default::default()
+        };
+        match res {
+            Ok(v) => {
+                wd.route = v["meta"]["route"].as_str().map(str::to_string);
+                wd.output = to_output(&d.id, &v);
+            }
+            Err(e) => {
+                wd.error = Some(e.to_string());
+                wd.output = DocOutput { doc_id: d.id.clone(), ..Default::default() };
+            }
+        }
+        eprintln!(
+            "  [{}] {:<18} {:>9.0} ms  calls={:<3} ${:.5}{}",
+            a.strategy,
+            d.id,
+            latency_ms,
+            wd.ai_calls,
+            wd.cost_usd,
+            wd.error.as_deref().map(|e| format!("  ERROR: {}", first_line(e))).unwrap_or_default()
+        );
+        docs.push(wd);
+    }
+    let result = WorkerResult {
+        strategy: a.strategy.clone(),
+        lever: a.lever.clone(),
+        split: a.split.clone(),
+        docs,
+        peak_rss_bytes: peak_rss_bytes(),
+        wall_ms: wall.elapsed().as_secs_f64() * 1000.0,
+        live_spent_usd: provider.live_spent_usd(),
+    };
+    let out = a.out.clone().unwrap_or_else(|| PathBuf::from(OUT_DIR).join("worker.json"));
+    if let Some(p) = out.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    std::fs::write(&out, serde_json::to_vec(&result).unwrap()).unwrap_or_else(|e| die(&format!("write worker result: {e}")));
+}
+
+fn first_line(s: &str) -> String {
+    s.lines().next().unwrap_or("").chars().take(160).collect()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn spawn_worker(a: &Args, strategy: &str, split: &str, lever: &str, live_budget: Option<f64>, threshold: Option<f32>, tuning: bool, no_latency: bool) -> WorkerResult {
+    let out = PathBuf::from(OUT_DIR).join(format!("run-{strategy}-{lever}-{split}.json"));
+    let _ = std::fs::remove_file(&out);
+    let exe = std::env::current_exe().unwrap_or_else(|e| die(&e.to_string()));
+    let mut cmd = Command::new(exe);
+    cmd.args(["--worker", "--strategy", strategy, "--split", split, "--lever", lever])
+        .arg("--gold")
+        .arg(&a.gold)
+        .arg("--cassettes")
+        .arg(&a.cassettes)
+        .arg("--out")
+        .arg(&out);
+    if let Some(b) = live_budget {
+        cmd.args(["--live", "--budget-usd", &format!("{b}")]);
+    }
+    if let Some(t) = threshold {
+        cmd.args(["--threshold", &format!("{t}")]);
+    }
+    if tuning {
+        cmd.arg("--tuning");
+    }
+    if no_latency {
+        cmd.arg("--no-latency");
+    }
+    let status = cmd.status().unwrap_or_else(|e| die(&format!("spawn worker: {e}")));
+    if !status.success() {
+        die(&format!("worker for {strategy}/{lever}/{split} failed with {status}"));
+    }
+    serde_json::from_slice(&std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}")))).unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
+}
+
+// ---------------------------------------------------------------------------
+// Metrics
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Baseline {
+    pub ufr: f64,
+    pub precision: f64,
+    pub recall: f64,
+    pub f1_entities: f64,
+    pub f1_relations: f64,
+    pub cost_usd_per_doc: f64,
+    pub cold_p50_ms: f64,
+    pub cold_p95_ms: f64,
+    pub peak_rss_bytes: u64,
+    pub fact_count: usize,
+    #[serde(default)]
+    pub detail: Value,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct RunMetrics {
+    accuracy: AccuracyReport,
+    precision: f64,
+    recall: f64,
+    cost_usd_per_doc: f64,
+    cold_p50_ms: f64,
+    cold_p95_ms: f64,
+    peak_rss_bytes: u64,
+    max_escalation_ratio: f64,
+    errors: Vec<String>,
+    unpriced_models: Vec<String>,
+    cassette_misses: usize,
+    total_cost_usd: f64,
+    ai_calls: u64,
+}
+
+fn percentile(v: &[f64], p: usize) -> f64 {
+    if v.is_empty() {
+        return 0.0;
+    }
+    let mut s = v.to_vec();
+    s.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    // Nearest-rank percentile.
+    let rank = ((p as f64 / 100.0) * s.len() as f64).ceil().max(1.0) as usize;
+    s[rank.min(s.len()) - 1]
+}
+
+fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutput>>) -> RunMetrics {
+    let refs: Vec<String> = split.split.docs.iter().map(|d| split.reference_text(d).unwrap_or_default()).collect();
+    let outs = outputs.unwrap_or_else(|| run.docs.iter().map(|d| d.output.clone()).collect());
+    let acc = score(&split.split.docs, &refs, &outs);
+    let tp = acc.entities.tp + acc.relations.tp;
+    let fp = acc.entities.fp + acc.relations.fp;
+    let fn_ = acc.entities.fn_ + acc.relations.fn_;
+    let lat: Vec<f64> = run.docs.iter().map(|d| d.latency_ms).collect();
+    let total_cost: f64 = run.docs.iter().map(|d| d.cost_usd).sum();
+    let mut unpriced: Vec<String> = run.docs.iter().flat_map(|d| d.unpriced_models.clone()).collect();
+    unpriced.sort();
+    unpriced.dedup();
+    RunMetrics {
+        precision: if tp + fp == 0 { 0.0 } else { tp as f64 / (tp + fp) as f64 },
+        recall: if tp + fn_ == 0 { 0.0 } else { tp as f64 / (tp + fn_) as f64 },
+        accuracy: acc,
+        cost_usd_per_doc: total_cost / run.docs.len().max(1) as f64,
+        cold_p50_ms: percentile(&lat, 50),
+        cold_p95_ms: percentile(&lat, 95),
+        peak_rss_bytes: run.peak_rss_bytes,
+        max_escalation_ratio: run
+            .docs
+            .iter()
+            .filter_map(|d| d.stats.as_ref())
+            .map(|s| if s.candidates == 0 { 0.0 } else { s.escalated as f64 / s.candidates as f64 })
+            .fold(0.0, f64::max),
+        errors: run.docs.iter().filter_map(|d| d.error.as_ref().map(|e| format!("{}: {}", d.id, first_line(e)))).collect(),
+        unpriced_models: unpriced,
+        cassette_misses: run.docs.iter().map(|d| d.cassette_misses).sum(),
+        total_cost_usd: total_cost,
+        ai_calls: run.docs.iter().map(|d| d.ai_calls).sum(),
+    }
+}
+
+fn ratio(a: f64, b: f64) -> f64 {
+    if b <= 0.0 {
+        if a > 0.0 {
+            f64::INFINITY
+        } else {
+            1.0
+        }
+    } else {
+        a / b
+    }
+}
+
+fn load_baseline() -> Option<Baseline> {
+    serde_json::from_slice(&std::fs::read(BASELINE_PATH).ok()?).ok()
+}
+
+fn write_json(path: &Path, v: &impl Serialize) {
+    if let Some(p) = path.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    std::fs::write(path, serde_json::to_vec_pretty(v).unwrap()).unwrap_or_else(|e| die(&format!("write {}: {e}", path.display())));
+}
+
+fn print_run(label: &str, m: &RunMetrics) {
+    let a = &m.accuracy;
+    println!("{label}");
+    println!(
+        "  UFR {:.4}% ({} of {} facts) | entities P {:.3} R {:.3} F1 {:.3} | relations P {:.3} R {:.3} F1 {:.3}",
+        a.ufr * 100.0,
+        a.unsupported,
+        a.output_facts,
+        a.entities.precision,
+        a.entities.recall,
+        a.entities.f1,
+        a.relations.precision,
+        a.relations.recall,
+        a.relations.f1
+    );
+    println!(
+        "  cost ${:.6}/doc (total ${:.4}, {} calls) | cold p50 {:.0} ms p95 {:.0} ms | peak RSS {:.1} MiB | max escalation {:.1}%",
+        m.cost_usd_per_doc,
+        m.total_cost_usd,
+        m.ai_calls,
+        m.cold_p50_ms,
+        m.cold_p95_ms,
+        m.peak_rss_bytes as f64 / (1024.0 * 1024.0),
+        m.max_escalation_ratio * 100.0
+    );
+    println!("  {:<11} {:>5} {:>8} {:>8} {:>8}", "category", "docs", "F1 ent", "F1 rel", "UFR");
+    for (cat, c) in &a.by_category {
+        println!("  {:<11} {:>5} {:>8.3} {:>8.3} {:>7.3}%", cat, c.docs, c.entities.f1, c.relations.f1, c.ufr * 100.0);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Modes
+// ---------------------------------------------------------------------------
+
+fn record(a: &Args) {
+    if std::env::var("OPENROUTER_API_KEY").map(|k| k.trim().is_empty()).unwrap_or(true) {
+        die("OPENROUTER_API_KEY is not set: live cassette recording needs the real OpenRouter provider");
+    }
+    let mut remaining = a.budget_usd;
+    let mut runs: Vec<(&str, &str, &str)> = vec![
+        ("map_reduce_v1", "dev", "full"),
+        ("grounded_v2", "dev", "full"),
+        ("map_reduce_v1", "test", "full"),
+        ("grounded_v2", "test", "full"),
+    ];
+    if a.ablations {
+        for l in ABLATIONS {
+            runs.push(("grounded_v2", "test", l));
+        }
+    }
+    println!("Recording cassettes with the live provider (budget ${:.2})", a.budget_usd);
+    for (strategy, split, lever) in runs {
+        if remaining <= 0.0 {
+            println!("  budget exhausted; stopping before {strategy}/{lever}/{split}");
+            break;
+        }
+        let r = spawn_worker(a, strategy, split, lever, Some(remaining), None, split == "dev", true);
+        remaining -= r.live_spent_usd;
+        let errors = r.docs.iter().filter(|d| d.error.is_some()).count();
+        println!("  {strategy}/{lever}/{split}: spent ${:.4}, {} docs, {errors} errors, ${remaining:.4} left", r.live_spent_usd, r.docs.len());
+    }
+}
+
+fn freeze_baseline(a: &Args) {
+    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let run = spawn_worker(a, "map_reduce_v1", "test", "full", None, None, false, false);
+    let m = metrics(&split, &run, None);
+    print_run("map_reduce_v1 (baseline candidate)", &m);
+    if m.cassette_misses > 0 || !m.unpriced_models.is_empty() {
+        die(&format!(
+            "cannot freeze the baseline: {} cassette misses, unpriced models {:?}. Record cassettes with --live first.",
+            m.cassette_misses, m.unpriced_models
+        ));
+    }
+    let table = PriceTable::frozen();
+    let b = Baseline {
+        ufr: m.accuracy.ufr,
+        precision: m.precision,
+        recall: m.recall,
+        f1_entities: m.accuracy.entities.f1,
+        f1_relations: m.accuracy.relations.f1,
+        cost_usd_per_doc: m.cost_usd_per_doc,
+        cold_p50_ms: m.cold_p50_ms,
+        cold_p95_ms: m.cold_p95_ms,
+        peak_rss_bytes: m.peak_rss_bytes,
+        fact_count: m.accuracy.output_facts,
+        detail: serde_json::json!({
+            "strategy": "map_reduce_v1",
+            "split": "test",
+            "dataset_version": split.manifest.version,
+            "price_snapshot": table.snapshot,
+            "docs": run.docs.len(),
+            "errors": m.errors,
+            "entities": m.accuracy.entities,
+            "relations": m.accuracy.relations,
+            "unsupported": m.accuracy.unsupported,
+            "by_category": m.accuracy.by_category,
+            "frozen_at": chrono::Utc::now().to_rfc3339(),
+        }),
+    };
+    write_json(Path::new(BASELINE_PATH), &b);
+    println!("Froze {BASELINE_PATH}");
+}
+
+fn filter_by_threshold(outs: &[DocOutput], t: f32) -> Vec<DocOutput> {
+    outs.iter()
+        .map(|o| {
+            let keep = |c: Option<f32>| c.unwrap_or(1.0) >= t;
+            DocOutput {
+                doc_id: o.doc_id.clone(),
+                entities: o.entities.iter().filter(|e| keep(e.confidence)).cloned().collect(),
+                relations: o
+                    .relations
+                    .iter()
+                    .filter(|r| keep(r.confidence) && keep(r.source.confidence) && keep(r.target.confidence))
+                    .cloned()
+                    .collect(),
+            }
+        })
+        .collect()
+}
+
+fn tune(a: &Args) {
+    // Dev split only: LoadedSplit refuses anything else for SplitPurpose::Tuning.
+    let split = LoadedSplit::load(&a.gold, "dev", SplitPurpose::Tuning).unwrap_or_else(|e| die(&e.to_string()));
+    let baseline = load_baseline().unwrap_or_else(|| die("docs/baseline-v1.json is missing: freeze the baseline before tuning"));
+    let target = baseline.ufr / 100.0;
+    let run = spawn_worker(a, "grounded_v2", "dev", "full", None, Some(0.0), true, true);
+    let outs: Vec<DocOutput> = run.docs.iter().map(|d| d.output.clone()).collect();
+    let mut best: Option<(f32, f64, f64)> = None;
+    let mut fallback: Option<(f32, f64, f64)> = None;
+    println!("threshold  dev UFR    F1 ent  F1 rel");
+    for step in 0..=19 {
+        let t = step as f32 * 0.05;
+        let m = metrics(&split, &run, Some(filter_by_threshold(&outs, t)));
+        let f1 = m.accuracy.entities.f1.min(m.accuracy.relations.f1);
+        println!("  {t:.2}     {:.4}%  {:.3}   {:.3}", m.accuracy.ufr * 100.0, m.accuracy.entities.f1, m.accuracy.relations.f1);
+        if best.is_none() && m.accuracy.ufr <= target {
+            best = Some((t, m.accuracy.ufr, f1));
+        }
+        if fallback.map(|f| m.accuracy.ufr < f.1).unwrap_or(true) {
+            fallback = Some((t, m.accuracy.ufr, f1));
+        }
+    }
+    let (t, ufr, _) = best.or(fallback).unwrap();
+    let body = format!(
+        "# Output confidence threshold for the `grounded_v2` strategy.\n\
+         # Written by `ontology_bench --tune`, which reads the gold dev split only and refuses\n\
+         # the test split. `tuned = false` means the value is the untuned default.\n\
+         confidence_threshold = {t:.2}\n\
+         tuned = true\n\
+         target_ufr = {target}\n\
+         dev_ufr = {ufr}\n"
+    );
+    std::fs::write(CALIBRATION_PATH, body).unwrap_or_else(|e| die(&format!("write calibration: {e}")));
+    println!("Picked threshold {t:.2} on dev (UFR {:.4}%, target {:.4}%). Wrote {CALIBRATION_PATH}; rebuild to apply.", ufr * 100.0, target * 100.0);
+}
+
+#[derive(Serialize)]
+struct Verdict {
+    passed: bool,
+    failures: Vec<String>,
+    baseline: Option<Baseline>,
+    target_ufr: Option<f64>,
+    multipliers: BTreeMap<String, f64>,
+    efficiency_index: Option<f64>,
+    grounded_v2: RunMetrics,
+    calibration_tuned: bool,
+}
+
+fn verdict(a: &Args) {
+    let started = Instant::now();
+    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let mut failures: Vec<String> = split.check_dataset();
+    if a.split != "test" {
+        failures.push(format!("the verdict runs on the test split, not '{}'", a.split));
+    }
+    let baseline = load_baseline();
+    println!("=== Gold benchmark: {} v{} / {} split ({} docs) ===", split.manifest.dataset_name, split.manifest.version, a.split, split.split.docs.len());
+
+    let run = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, false);
+    let m = metrics(&split, &run, None);
+    print_run(&format!("{} (replay, cold cache)", a.strategy), &m);
+
+    // Determinism: a second replay must reproduce every non-timing number.
+    let rerun = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, true);
+    let m2 = metrics(&split, &rerun, None);
+    let same = m.accuracy.ufr == m2.accuracy.ufr
+        && m.accuracy.entities == m2.accuracy.entities
+        && m.accuracy.relations == m2.accuracy.relations
+        && (m.total_cost_usd - m2.total_cost_usd).abs() < 1e-12
+        && m.ai_calls == m2.ai_calls;
+    if !same {
+        failures.push("replay is not deterministic: a second run produced different accuracy or cost numbers".into());
+    }
+
+    if m.cassette_misses > 0 {
+        failures.push(format!(
+            "{} cassette misses: record real model responses with `ontology_bench --live --budget-usd 5` (needs OPENROUTER_API_KEY)",
+            m.cassette_misses
+        ));
+    }
+    for e in m.errors.iter().take(5) {
+        failures.push(format!("extraction error: {e}"));
+    }
+    if !m.unpriced_models.is_empty() {
+        failures.push(format!("models missing from bench/prices.toml: {:?}", m.unpriced_models));
+    }
+    if m.max_escalation_ratio > 0.10 + 1e-9 {
+        failures.push(format!("escalation ratio {:.1}% exceeds 10% of candidates in a document", m.max_escalation_ratio * 100.0));
+    }
+
+    let mut multipliers = BTreeMap::new();
+    let mut e_index = None;
+    let mut target_ufr = None;
+    match &baseline {
+        None => failures.push(format!("{BASELINE_PATH} is missing: freeze the v1 baseline with `ontology_bench --freeze-baseline` after recording cassettes")),
+        Some(b) => {
+            let target = b.ufr / 100.0;
+            target_ufr = Some(target);
+            if m.accuracy.ufr > target {
+                failures.push(format!("UFR {:.4}% > target {:.4}% (baseline {:.4}% / 100)", m.accuracy.ufr * 100.0, target * 100.0, b.ufr * 100.0));
+            }
+            for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
+                if f1 < base + 0.10 || f1 < 0.85 {
+                    failures.push(format!("{label} F1 {f1:.3} must be >= max(baseline {base:.3} + 0.10, 0.85)"));
+                }
+            }
+            if target <= 0.0 {
+                failures.push("baseline UFR is 0: a 100x lower UFR cannot be demonstrated (rule of three needs a positive target)".into());
+            } else {
+                let need = (3.0 / target).ceil() as usize;
+                if m.accuracy.output_facts < need {
+                    failures.push(format!("rule of three: {} output facts < 3 / target UFR = {need}; enlarge the test set", m.accuracy.output_facts));
+                }
+            }
+            let c = ratio(b.cost_usd_per_doc, m.cost_usd_per_doc);
+            let l = ratio(b.cold_p50_ms, m.cold_p50_ms);
+            let mm = ratio(b.peak_rss_bytes as f64, m.peak_rss_bytes as f64);
+            multipliers.insert("cost".into(), c);
+            multipliers.insert("latency_p50".into(), l);
+            multipliers.insert("latency_p95".into(), ratio(b.cold_p95_ms, m.cold_p95_ms));
+            multipliers.insert("memory".into(), mm);
+            multipliers.insert("ufr".into(), ratio(b.ufr, m.accuracy.ufr));
+            let e = c * l * mm;
+            e_index = Some(e);
+            for (k, v) in [("cost", c), ("latency", l), ("memory", mm)] {
+                if v < 2.0 {
+                    failures.push(format!("{k} improvement {v:.2}x < 2x"));
+                }
+            }
+            if e < 100.0 {
+                failures.push(format!("efficiency index E = {e:.1} < 100"));
+            }
+            println!(
+                "vs baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | RSS {:.1}x | E = {:.1}",
+                ratio(b.ufr, m.accuracy.ufr),
+                m.accuracy.entities.f1 - b.f1_entities,
+                m.accuracy.relations.f1 - b.f1_relations,
+                c,
+                l,
+                mm,
+                e
+            );
+        }
+    }
+    if !Calibration::frozen().tuned {
+        println!("note: bench/calibration.toml holds the untuned default threshold; run --tune on dev after freezing the baseline");
+    }
+
+    let out_dir = PathBuf::from(OUT_DIR);
+    write_json(&out_dir.join("accuracy-diff.json"), &m.accuracy.diffs);
+    let mut slim = m.clone();
+    slim.accuracy.diffs.clear();
+    let v = Verdict {
+        passed: failures.is_empty(),
+        failures: failures.clone(),
+        baseline,
+        target_ufr,
+        multipliers,
+        efficiency_index: e_index,
+        grounded_v2: slim,
+        calibration_tuned: Calibration::frozen().tuned,
+    };
+    write_json(&out_dir.join("report.json"), &v);
+    println!("Per-fact diffs: target/bench/accuracy-diff.json | report: target/bench/report.json | {:.1}s", started.elapsed().as_secs_f64());
+
+    if failures.is_empty() {
+        println!("Gold checks: PASS");
+    } else {
+        eprintln!("Gold checks: FAIL");
+        for f in &failures {
+            eprintln!("  - {f}");
+        }
+        if a.check {
+            std::process::exit(1);
+        }
+    }
+}
+
+fn ablations(a: &Args) {
+    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let mut rows = Vec::new();
+    for lever in std::iter::once("full").chain(ABLATIONS) {
+        let run = spawn_worker(a, "grounded_v2", "test", lever, None, None, false, a.no_latency);
+        let m = metrics(&split, &run, None);
+        println!(
+            "{lever:<14} UFR {:.4}%  F1 ent {:.3}  F1 rel {:.3}  ${:.6}/doc  p50 {:.0} ms  RSS {:.1} MiB  misses {}",
+            m.accuracy.ufr * 100.0,
+            m.accuracy.entities.f1,
+            m.accuracy.relations.f1,
+            m.cost_usd_per_doc,
+            m.cold_p50_ms,
+            m.peak_rss_bytes as f64 / 1048576.0,
+            m.cassette_misses
+        );
+        let mut slim = m.clone();
+        slim.accuracy.diffs.clear();
+        rows.push(serde_json::json!({ "lever": lever, "metrics": slim }));
+    }
+    write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
+}
+
+pub async fn run(raw: &[String]) {
+    let a = parse(raw);
+    if a.worker {
+        worker(&a).await;
+    } else if a.live {
+        record(&a);
+    } else if a.freeze_baseline {
+        freeze_baseline(&a);
+    } else if a.tune {
+        tune(&a);
+    } else if a.ablations {
+        ablations(&a);
+    } else {
+        verdict(&a);
+    }
+}

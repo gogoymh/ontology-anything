@@ -1,0 +1,2680 @@
+{
+ "split": "dev",
+ "docs": [
+  {
+   "id": "dev_text_01",
+   "category": "text",
+   "file": "files/dev_text_01.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-prose",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Lumen Labs",
+     "key": "lumen labs",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 10
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Busan",
+     "key": "busan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 40,
+      "char_end": 45
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mina Park",
+     "key": "mina park",
+     "aliases": [
+      "Park"
+     ],
+     "evidence": {
+      "char_start": 72,
+      "char_end": 81
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Aurora",
+     "key": "project aurora",
+     "aliases": [],
+     "evidence": {
+      "char_start": 112,
+      "char_end": 126
+     }
+    },
+    {
+     "type": "Product",
+     "name": "Helix Vision",
+     "key": "helix vision",
+     "aliases": [],
+     "evidence": {
+      "char_start": 219,
+      "char_end": 231
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Daniel Ortiz",
+     "key": "daniel ortiz",
+     "aliases": [],
+     "evidence": {
+      "char_start": 325,
+      "char_end": 337
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Mina Park",
+     "target": "Lumen Labs",
+     "evidence": {
+      "char_start": 128,
+      "char_end": 155
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Mina Park",
+     "target": "Project Aurora",
+     "evidence": {
+      "char_start": 112,
+      "char_end": 132
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Lumen Labs",
+     "target": "Busan",
+     "evidence": {
+      "char_start": 0,
+      "char_end": 45
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Aurora",
+     "target": "Lumen Labs",
+     "evidence": {
+      "char_start": 112,
+      "char_end": 155
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Aurora",
+     "target": "Helix Vision",
+     "evidence": {
+      "char_start": 112,
+      "char_end": 231
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Lumen Labs",
+     "target": "Helix Vision",
+     "evidence": {
+      "char_start": 259,
+      "char_end": 291
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Daniel Ortiz",
+     "target": "Lumen Labs",
+     "evidence": {
+      "char_start": 259,
+      "char_end": 337
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev_text_02",
+   "category": "text",
+   "file": "files/dev_text_02.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-prose",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "한결소프트웨어",
+     "key": "한결소프트웨어",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 7
+     }
+    },
+    {
+     "type": "Location",
+     "name": "대전",
+     "key": "대전",
+     "aliases": [],
+     "evidence": {
+      "char_start": 9,
+      "char_end": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "김서연",
+     "key": "김서연",
+     "aliases": [],
+     "evidence": {
+      "char_start": 24,
+      "char_end": 27
+     }
+    },
+    {
+     "type": "Project",
+     "name": "프로젝트 등대",
+     "key": "프로젝트 등대",
+     "aliases": [],
+     "evidence": {
+      "char_start": 46,
+      "char_end": 53
+     }
+    },
+    {
+     "type": "Product",
+     "name": "클라우드박스",
+     "key": "클라우드박스",
+     "aliases": [],
+     "evidence": {
+      "char_start": 86,
+      "char_end": 92
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "김서연",
+     "target": "한결소프트웨어",
+     "evidence": {
+      "char_start": 24,
+      "char_end": 39
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "김서연",
+     "target": "프로젝트 등대",
+     "evidence": {
+      "char_start": 24,
+      "char_end": 53
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "한결소프트웨어",
+     "target": "대전",
+     "evidence": {
+      "char_start": 0,
+      "char_end": 11
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "프로젝트 등대",
+     "target": "한결소프트웨어",
+     "evidence": {
+      "char_start": 60,
+      "char_end": 76
+     }
+    },
+    {
+     "type": "USES",
+     "source": "프로젝트 등대",
+     "target": "클라우드박스",
+     "evidence": {
+      "char_start": 60,
+      "char_end": 92
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "한결소프트웨어",
+     "target": "클라우드박스",
+     "evidence": {
+      "char_start": 100,
+      "char_end": 115
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev_text_03",
+   "category": "text",
+   "file": "files/dev_text_03.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-prose",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Priya Raman",
+     "key": "priya raman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 35,
+      "char_end": 46
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Cobalt Works",
+     "key": "cobalt works",
+     "aliases": [],
+     "evidence": {
+      "char_start": 48,
+      "char_end": 60
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tom Becker",
+     "key": "tom becker",
+     "aliases": [
+      "Tom"
+     ],
+     "evidence": {
+      "char_start": 63,
+      "char_end": 73
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Falcon",
+     "key": "project falcon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 108,
+      "char_end": 122
+     }
+    },
+    {
+     "type": "Product",
+     "name": "LedgerOne",
+     "key": "ledgerone",
+     "aliases": [],
+     "evidence": {
+      "char_start": 168,
+      "char_end": 177
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lisbon",
+     "key": "lisbon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 212,
+      "char_end": 218
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Priya Raman",
+     "target": "Cobalt Works",
+     "evidence": {
+      "char_start": 35,
+      "char_end": 60
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Tom Becker",
+     "target": "Cobalt Works",
+     "evidence": {
+      "char_start": 63,
+      "char_end": 87
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Priya Raman",
+     "target": "Project Falcon",
+     "evidence": {
+      "char_start": 90,
+      "char_end": 122
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Falcon",
+     "target": "Cobalt Works",
+     "evidence": {
+      "char_start": 108,
+      "char_end": 138
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Falcon",
+     "target": "LedgerOne",
+     "evidence": {
+      "char_start": 108,
+      "char_end": 177
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Cobalt Works",
+     "target": "Lisbon",
+     "evidence": {
+      "char_start": 179,
+      "char_end": 218
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev_text_04",
+   "category": "text",
+   "file": "files/dev_text_04.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-prose",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Oslo",
+     "key": "oslo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 18,
+      "char_end": 22
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Fjord Dynamics",
+     "key": "fjord dynamics",
+     "aliases": [],
+     "evidence": {
+      "char_start": 24,
+      "char_end": 38
+     }
+    },
+    {
+     "type": "Product",
+     "name": "TideSense",
+     "key": "tidesense",
+     "aliases": [],
+     "evidence": {
+      "char_start": 46,
+      "char_end": 55
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ingrid Holm",
+     "key": "ingrid holm",
+     "aliases": [],
+     "evidence": {
+      "char_start": 95,
+      "char_end": 106
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Harbor",
+     "key": "project harbor",
+     "aliases": [],
+     "evidence": {
+      "char_start": 142,
+      "char_end": 156
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "DEVELOPS",
+     "source": "Fjord Dynamics",
+     "target": "TideSense",
+     "evidence": {
+      "char_start": 24,
+      "char_end": 55
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ingrid Holm",
+     "target": "Fjord Dynamics",
+     "evidence": {
+      "char_start": 95,
+      "char_end": 131
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ingrid Holm",
+     "target": "Project Harbor",
+     "evidence": {
+      "char_start": 95,
+      "char_end": 156
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Fjord Dynamics",
+     "target": "Oslo",
+     "evidence": {
+      "char_start": 18,
+      "char_end": 38
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev_text_05",
+   "category": "text",
+   "file": "files/dev_text_05.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-prose",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "이도윤",
+     "key": "이도윤",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 3
+     }
+    },
+    {
+     "type": "Location",
+     "name": "서울",
+     "key": "서울",
+     "aliases": [],
+     "evidence": {
+      "char_start": 9,
+      "char_end": 11
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "모아랩스",
+     "key": "모아랩스",
+     "aliases": [],
+     "evidence": {
+      "char_start": 16,
+      "char_end": 20
+     }
+    },
+    {
+     "type": "Product",
+     "name": "소리결",
+     "key": "소리결",
+     "aliases": [],
+     "evidence": {
+      "char_start": 42,
+      "char_end": 45
+     }
+    },
+    {
+     "type": "Project",
+     "name": "프로젝트 바람",
+     "key": "프로젝트 바람",
+     "aliases": [],
+     "evidence": {
+      "char_start": 56,
+      "char_end": 63
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "이도윤",
+     "target": "모아랩스",
+     "evidence": {
+      "char_start": 0,
+      "char_end": 20
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "모아랩스",
+     "target": "서울",
+     "evidence": {
+      "char_start": 9,
+      "char_end": 20
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "모아랩스",
+     "target": "소리결",
+     "evidence": {
+      "char_start": 27,
+      "char_end": 45
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "이도윤",
+     "target": "프로젝트 바람",
+     "evidence": {
+      "char_start": 0,
+      "char_end": 63
+     }
+    },
+    {
+     "type": "USES",
+     "source": "프로젝트 바람",
+     "target": "소리결",
+     "evidence": {
+      "char_start": 42,
+      "char_end": 63
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d1",
+   "category": "structured",
+   "file": "files/table_d1.csv",
+   "content_type": "text/csv",
+   "source": "self-authored-generated-tables",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Mei Becker",
+     "key": "mei becker",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Opal Software",
+     "key": "opal software",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Toronto",
+     "key": "toronto",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Santos",
+     "key": "emma santos",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Orbit Payments",
+     "key": "orbit payments",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Istanbul",
+     "key": "istanbul",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anya Park",
+     "key": "anya park",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dana Raman",
+     "key": "dana raman",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Vireo Foods",
+     "key": "vireo foods",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lima",
+     "key": "lima",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hugo Yilmaz",
+     "key": "hugo yilmaz",
+     "aliases": [],
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lucas Weber",
+     "key": "lucas weber",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zane Petrova",
+     "key": "zane petrova",
+     "aliases": [],
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hugo Kim",
+     "key": "hugo kim",
+     "aliases": [],
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ari Ibrahim",
+     "key": "ari ibrahim",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bea Kaur",
+     "key": "bea kaur",
+     "aliases": [],
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Omar Sato",
+     "key": "omar sato",
+     "aliases": [],
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Dubois",
+     "key": "owen dubois",
+     "aliases": [],
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ella Weber",
+     "key": "ella weber",
+     "aliases": [],
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Luz Nilsen",
+     "key": "luz nilsen",
+     "aliases": [],
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Nora Nilsen",
+     "key": "nora nilsen",
+     "aliases": [],
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Noah Demir",
+     "key": "noah demir",
+     "aliases": [],
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dana Becker",
+     "key": "dana becker",
+     "aliases": [],
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Xavi Singh",
+     "key": "xavi singh",
+     "aliases": [],
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Luz Holm",
+     "key": "luz holm",
+     "aliases": [],
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Yuna Kim",
+     "key": "yuna kim",
+     "aliases": [],
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ethan Patel",
+     "key": "ethan patel",
+     "aliases": [],
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Theo Raman",
+     "key": "theo raman",
+     "aliases": [],
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kai Bauer",
+     "key": "kai bauer",
+     "aliases": [],
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Uma Lindqvist",
+     "key": "uma lindqvist",
+     "aliases": [],
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hugo Santos",
+     "key": "hugo santos",
+     "aliases": [],
+     "evidence": {
+      "row": 24
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Xavi Price",
+     "key": "xavi price",
+     "aliases": [],
+     "evidence": {
+      "row": 25
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lila Rossi",
+     "key": "lila rossi",
+     "aliases": [],
+     "evidence": {
+      "row": 26
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Ortiz",
+     "key": "emma ortiz",
+     "aliases": [],
+     "evidence": {
+      "row": 27
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Morales",
+     "key": "owen morales",
+     "aliases": [],
+     "evidence": {
+      "row": 28
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rhea Rossi",
+     "key": "rhea rossi",
+     "aliases": [],
+     "evidence": {
+      "row": 29
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Luz Demir",
+     "key": "luz demir",
+     "aliases": [],
+     "evidence": {
+      "row": 30
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Noah Mehta",
+     "key": "noah mehta",
+     "aliases": [],
+     "evidence": {
+      "row": 31
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mei Santos",
+     "key": "mei santos",
+     "aliases": [],
+     "evidence": {
+      "row": 32
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sara Haddad",
+     "key": "sara haddad",
+     "aliases": [],
+     "evidence": {
+      "row": 33
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Larsen",
+     "key": "emma larsen",
+     "aliases": [],
+     "evidence": {
+      "row": 34
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mina Weber",
+     "key": "mina weber",
+     "aliases": [],
+     "evidence": {
+      "row": 35
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gus Price",
+     "key": "gus price",
+     "aliases": [],
+     "evidence": {
+      "row": 36
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Milo Santos",
+     "key": "milo santos",
+     "aliases": [],
+     "evidence": {
+      "row": 37
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Haddad",
+     "key": "emma haddad",
+     "aliases": [],
+     "evidence": {
+      "row": 38
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Cyrus Herrera",
+     "key": "cyrus herrera",
+     "aliases": [],
+     "evidence": {
+      "row": 39
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Mei Becker",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Opal Software",
+     "target": "Toronto",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Emma Santos",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Orbit Payments",
+     "target": "Istanbul",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Anya Park",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Dana Raman",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Vireo Foods",
+     "target": "Lima",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hugo Yilmaz",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lucas Weber",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Zane Petrova",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hugo Kim",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ari Ibrahim",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Bea Kaur",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Omar Sato",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Owen Dubois",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ella Weber",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Luz Nilsen",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Nora Nilsen",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Noah Demir",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Dana Becker",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Xavi Singh",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Luz Holm",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Yuna Kim",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ethan Patel",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Theo Raman",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kai Bauer",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Uma Lindqvist",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hugo Santos",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 24
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Xavi Price",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 25
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lila Rossi",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 26
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Emma Ortiz",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 27
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Owen Morales",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 28
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Rhea Rossi",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 29
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Luz Demir",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 30
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Noah Mehta",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 31
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Mei Santos",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 32
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Sara Haddad",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 33
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Emma Larsen",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 34
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Mina Weber",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 35
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Gus Price",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 36
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Milo Santos",
+     "target": "Opal Software",
+     "evidence": {
+      "row": 37
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Emma Haddad",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 38
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Cyrus Herrera",
+     "target": "Vireo Foods",
+     "evidence": {
+      "row": 39
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d2",
+   "category": "structured",
+   "file": "files/table_d2.json",
+   "content_type": "application/json",
+   "source": "self-authored-generated-tables",
+   "entities": [
+    {
+     "type": "Project",
+     "name": "Project Solstice",
+     "key": "project solstice",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dara Lee",
+     "key": "dara lee",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Brightline Metals",
+     "key": "brightline metals",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Product",
+     "name": "WalletStudio",
+     "key": "walletstudio",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Loom",
+     "key": "project loom",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anya Lindqvist",
+     "key": "anya lindqvist",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Kepler Payments",
+     "key": "kepler payments",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Pioneer",
+     "key": "project pioneer",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Jansen",
+     "key": "owen jansen",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Product",
+     "name": "Vector Box",
+     "key": "vector box",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Uma Nguyen",
+     "key": "uma nguyen",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Helio Payments",
+     "key": "helio payments",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mia Herrera",
+     "key": "mia herrera",
+     "aliases": [],
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Okafor",
+     "key": "kenji okafor",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ella Larsen",
+     "key": "ella larsen",
+     "aliases": [],
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ethan Santos",
+     "key": "ethan santos",
+     "aliases": [],
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dana Raman",
+     "key": "dana raman",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Product",
+     "name": "HarvestOS",
+     "key": "harvestos",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jonas Lopez",
+     "key": "jonas lopez",
+     "aliases": [],
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Costa",
+     "key": "emma costa",
+     "aliases": [],
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jules Mori",
+     "key": "jules mori",
+     "aliases": [],
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Theo Patel",
+     "key": "theo patel",
+     "aliases": [],
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hana Silva",
+     "key": "hana silva",
+     "aliases": [],
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sami Santos",
+     "key": "sami santos",
+     "aliases": [],
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ari Haddad",
+     "key": "ari haddad",
+     "aliases": [],
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ella Becker",
+     "key": "ella becker",
+     "aliases": [],
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bea Moreau",
+     "key": "bea moreau",
+     "aliases": [],
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mateo Jansen",
+     "key": "mateo jansen",
+     "aliases": [],
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zoe Park",
+     "key": "zoe park",
+     "aliases": [],
+     "evidence": {
+      "row": 19
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LEADS",
+     "source": "Dara Lee",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Solstice",
+     "target": "Brightline Metals",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Solstice",
+     "target": "WalletStudio",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Anya Lindqvist",
+     "target": "Project Loom",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Loom",
+     "target": "Kepler Payments",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Loom",
+     "target": "WalletStudio",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Owen Jansen",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Pioneer",
+     "target": "Brightline Metals",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Pioneer",
+     "target": "Vector Box",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Uma Nguyen",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Solstice",
+     "target": "Helio Payments",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Mia Herrera",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Solstice",
+     "target": "Vector Box",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Kenji Okafor",
+     "target": "Project Loom",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Loom",
+     "target": "Helio Payments",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ella Larsen",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ethan Santos",
+     "target": "Project Loom",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Dana Raman",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Solstice",
+     "target": "Kepler Payments",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Solstice",
+     "target": "HarvestOS",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Jonas Lopez",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Emma Costa",
+     "target": "Project Loom",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Loom",
+     "target": "HarvestOS",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Jules Mori",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Theo Patel",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Hana Silva",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Sami Santos",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Pioneer",
+     "target": "Helio Payments",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ari Haddad",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ella Becker",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Pioneer",
+     "target": "Kepler Payments",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Pioneer",
+     "target": "HarvestOS",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Bea Moreau",
+     "target": "Project Pioneer",
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Mateo Jansen",
+     "target": "Project Loom",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Zoe Park",
+     "target": "Project Solstice",
+     "evidence": {
+      "row": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d3",
+   "category": "structured",
+   "file": "files/table_d3.md",
+   "content_type": "text/markdown",
+   "source": "self-authored-generated-tables",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Brightline Analytics",
+     "key": "brightline analytics",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Product",
+     "name": "HelixEngine",
+     "key": "helixengine",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Perth",
+     "key": "perth",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Kite Analytics",
+     "key": "kite analytics",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Product",
+     "name": "HelixBox",
+     "key": "helixbox",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Osaka",
+     "key": "osaka",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Tessellate Robotics",
+     "key": "tessellate robotics",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Product",
+     "name": "TideHub",
+     "key": "tidehub",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Boston",
+     "key": "boston",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "DEVELOPS",
+     "source": "Brightline Analytics",
+     "target": "HelixEngine",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Brightline Analytics",
+     "target": "Perth",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Kite Analytics",
+     "target": "HelixBox",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Kite Analytics",
+     "target": "Osaka",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Tessellate Robotics",
+     "target": "TideHub",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Tessellate Robotics",
+     "target": "Boston",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Tessellate Robotics",
+     "target": "HelixEngine",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Kite Analytics",
+     "target": "HelixEngine",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Kite Analytics",
+     "target": "TideHub",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Tessellate Robotics",
+     "target": "HelixBox",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Brightline Analytics",
+     "target": "HelixBox",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Brightline Analytics",
+     "target": "TideHub",
+     "evidence": {
+      "row": 24
+     }
+    }
+   ]
+  },
+  {
+   "id": "image_d1",
+   "category": "image",
+   "file": "files/image_d1.png",
+   "content_type": "image/png",
+   "source": "self-authored-rendered-images",
+   "reference_text": "Vanta Labs - Team Board\nVanta Labs is based in Seoul.\nGrace Hall works for Vanta Labs.\nGrace Hall leads Project Comet.\nProject Comet uses StarDB.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Vanta Labs",
+     "key": "vanta labs",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       37,
+       334,
+       21
+      ]
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seoul",
+     "key": "seoul",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       87,
+       313,
+       17
+      ]
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Grace Hall",
+     "key": "grace hall",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       353,
+       18
+      ]
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Comet",
+     "key": "project comet",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       167,
+       341,
+       22
+      ]
+     }
+    },
+    {
+     "type": "Product",
+     "name": "StarDB",
+     "key": "stardb",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       213,
+       297,
+       21
+      ]
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Vanta Labs",
+     "target": "Seoul",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       37,
+       334,
+       21
+      ]
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Grace Hall",
+     "target": "Vanta Labs",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       353,
+       18
+      ]
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Grace Hall",
+     "target": "Project Comet",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       353,
+       18
+      ]
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Comet",
+     "target": "StarDB",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       167,
+       341,
+       22
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "image_d2",
+   "category": "image",
+   "file": "files/image_d2.png",
+   "content_type": "image/png",
+   "source": "self-authored-rendered-images",
+   "reference_text": "Coral Systems\nCoral Systems develops ReefOS.\nOffice: Lisbon\nCoral Systems is located in Lisbon.\nMarta Silva works for Coral Systems.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Coral Systems",
+     "key": "coral systems",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       37,
+       190,
+       27
+      ]
+     }
+    },
+    {
+     "type": "Product",
+     "name": "ReefOS",
+     "key": "reefos",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       92,
+       351,
+       23
+      ]
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lisbon",
+     "key": "lisbon",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       137,
+       150,
+       18
+      ]
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Marta Silva",
+     "key": "marta silva",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       222,
+       392,
+       23
+      ]
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "DEVELOPS",
+     "source": "Coral Systems",
+     "target": "ReefOS",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       37,
+       190,
+       27
+      ]
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Coral Systems",
+     "target": "Lisbon",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       37,
+       190,
+       27
+      ]
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Marta Silva",
+     "target": "Coral Systems",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       222,
+       392,
+       23
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "audio_d1",
+   "category": "audio",
+   "file": "files/audio_d1.mp3",
+   "content_type": "audio/mpeg",
+   "source": "self-authored-synthesized-speech",
+   "reference_text": "Good morning, this is the weekly update.\nNina Brooks works for Silver Lake Bank.\nSilver Lake Bank is based in Boston.\nNina Brooks leads Project Anchor.",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Nina Brooks",
+     "key": "nina brooks",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 3192,
+      "end_ms": 6120
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Silver Lake Bank",
+     "key": "silver lake bank",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 3192,
+      "end_ms": 6120
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Boston",
+     "key": "boston",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 6520,
+      "end_ms": 9380
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Anchor",
+     "key": "project anchor",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 9780,
+      "end_ms": 12301
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Nina Brooks",
+     "target": "Silver Lake Bank",
+     "evidence": {
+      "start_ms": 3192,
+      "end_ms": 6120
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Silver Lake Bank",
+     "target": "Boston",
+     "evidence": {
+      "start_ms": 3192,
+      "end_ms": 6120
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Nina Brooks",
+     "target": "Project Anchor",
+     "evidence": {
+      "start_ms": 3192,
+      "end_ms": 6120
+     }
+    }
+   ]
+  },
+  {
+   "id": "audio_d2",
+   "category": "audio",
+   "file": "files/audio_d2.mp3",
+   "content_type": "audio/mpeg",
+   "source": "self-authored-synthesized-speech",
+   "reference_text": "Here is a short product note.\nRed Fox Games develops Battle Deck.\nRed Fox Games is located in Austin.\nPaul Young works for Red Fox Games.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Red Fox Games",
+     "key": "red fox games",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 2726,
+      "end_ms": 5720
+     }
+    },
+    {
+     "type": "Product",
+     "name": "Battle Deck",
+     "key": "battle deck",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 2726,
+      "end_ms": 5720
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Austin",
+     "key": "austin",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 6120,
+      "end_ms": 9012
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Paul Young",
+     "key": "paul young",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 9412,
+      "end_ms": 12383
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "DEVELOPS",
+     "source": "Red Fox Games",
+     "target": "Battle Deck",
+     "evidence": {
+      "start_ms": 2726,
+      "end_ms": 5720
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Red Fox Games",
+     "target": "Austin",
+     "evidence": {
+      "start_ms": 2726,
+      "end_ms": 5720
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Paul Young",
+     "target": "Red Fox Games",
+     "evidence": {
+      "start_ms": 9412,
+      "end_ms": 12383
+     }
+    }
+   ]
+  },
+  {
+   "id": "video_d1",
+   "category": "video",
+   "file": "files/video_d1.mp4",
+   "content_type": "video/mp4",
+   "source": "self-authored-rendered-video",
+   "reference_text": "Stone Bridge Labs\nBased in Toronto\nProject Atlas\nLed by Olivia Grant\nStone Bridge Labs is based in Toronto.\nOlivia Grant works for Stone Bridge Labs.\nOlivia Grant leads Project Atlas.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Stone Bridge Labs",
+     "key": "stone bridge labs",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Toronto",
+     "key": "toronto",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Atlas",
+     "key": "project atlas",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Olivia Grant",
+     "key": "olivia grant",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Stone Bridge Labs",
+     "target": "Toronto",
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Olivia Grant",
+     "target": "Stone Bridge Labs",
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Olivia Grant",
+     "target": "Project Atlas",
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    }
+   ]
+  },
+  {
+   "id": "video_d2",
+   "category": "video",
+   "file": "files/video_d2.mp4",
+   "content_type": "video/mp4",
+   "source": "self-authored-rendered-video",
+   "reference_text": "Maple Health\nProduct: CareNote\nMaple Health\nOffice: Ottawa\nMaple Health develops CareNote.\nMaple Health is located in Ottawa.\nRachel Moore works for Maple Health.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Maple Health",
+     "key": "maple health",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Product",
+     "name": "CareNote",
+     "key": "carenote",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ottawa",
+     "key": "ottawa",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rachel Moore",
+     "key": "rachel moore",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 5842,
+      "end_ms": 8413
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "DEVELOPS",
+     "source": "Maple Health",
+     "target": "CareNote",
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Maple Health",
+     "target": "Ottawa",
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Rachel Moore",
+     "target": "Maple Health",
+     "evidence": {
+      "start_ms": 5842,
+      "end_ms": 8413
+     }
+    }
+   ]
+  }
+ ]
+}

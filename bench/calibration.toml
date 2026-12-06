@@ -1,0 +1,7 @@
+# Output confidence threshold for the `grounded_v2` strategy.
+# Written by `ontology_bench --tune`, which reads the gold dev split only and refuses
+# the test split. `tuned = false` means the value is the untuned default.
+confidence_threshold = 0.5
+tuned = false
+target_ufr = 0.0
+dev_ufr = 0.0

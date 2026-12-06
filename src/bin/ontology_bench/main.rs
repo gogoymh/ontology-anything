@@ -1,3 +1,5 @@
+mod gold_suite;
+
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -315,7 +317,10 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 start_ms: None,
                 end_ms: None,
                 evidence: Some(format!("segment {i}")),
+                bbox: None,
+                verified: None,
             }],
+            confidence: None,
         });
     }
 
@@ -336,7 +341,10 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 start_ms: None,
                 end_ms: None,
                 evidence: Some(format!("relation {i}")),
+                bbox: None,
+                verified: None,
             }],
+            confidence: None,
         });
     }
 
@@ -345,6 +353,11 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
 
 #[tokio::main]
 async fn main() {
+    let raw: Vec<String> = std::env::args().skip(1).collect();
+    if gold_suite::is_gold_invocation(&raw) {
+        gold_suite::run(&raw).await;
+        return;
+    }
     let args = parse_args();
     let (manifest, base_dir) = DatasetManifest::load(&args.manifest)
         .unwrap_or_else(|e| panic!("failed to load manifest: {e}"));

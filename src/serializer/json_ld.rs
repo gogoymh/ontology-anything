@@ -53,6 +53,9 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             node.insert("aliases".to_string(), json!(ent.aliases));
         }
         node.insert("provenance".to_string(), json!(ent.provenance));
+        if let Some(c) = ent.confidence {
+            node.insert("confidence".to_string(), json!(c));
+        }
 
         if let Some(rels) = outgoing.get(ent.id.as_str()) {
             let mut by_verb: HashMap<String, Vec<Value>> = HashMap::new();
@@ -75,9 +78,13 @@ pub fn serialize(ir: &OntologyIR) -> Value {
         graph.push(Value::Object(node));
     }
 
-    json!({
+    let mut root = json!({
         "@context": Value::Object(context),
         "meta": ir.meta,
         "@graph": graph
-    })
+    });
+    if !ir.held.is_empty() {
+        root["held"] = json!(ir.held);
+    }
+    root
 }

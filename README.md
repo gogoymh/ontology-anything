@@ -371,6 +371,14 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 | **Resolution & validation** | 200 entities merged in `20.17 ms` (**72.5%** dedup, 200 → 55) · validation `0.006 ms`, 0 violations |
 | **Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **976.7 req/s** · p95 `24.47 ms` |
 
+**Accuracy gold set.** `grounded_v2` is scored against `datasets/gold` (41 self-authored test docs across text, tables, images, audio and video; 2,788 entities, 3,133 relations) with replayed real-model responses:
+
+```bash
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+```
+
+It reports unsupported-fact rate, entity and relation F1, cost per doc, cold latency and peak RSS against the frozen `map_reduce_v1` baseline in `docs/baseline-v1.json`.
+
 Full distributions and thresholds: [docs/benchmark-results.md](docs/benchmark-results.md) · Methodology: [docs/benchmark.md](docs/benchmark.md)
 
 ## API
