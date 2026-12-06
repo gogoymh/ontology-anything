@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/banner.gif" alt="Ontology Anything — any data in, ontology out (8-bit banner)" width="100%">
+
 # ontology-anything
 
 **Turn any unstructured multimodal data into a verified, schema-grounded ontology — in one Rust microservice.**
