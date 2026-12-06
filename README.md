@@ -7,8 +7,10 @@
 ### Any data in. Verified ontology out.
 
 Text, images, audio, and video become schema-grounded entities and relations,<br>
-with provenance for every fact, from one stateless Rust microservice.
+with provenance for every fact, from one stateless Rust microservice.<br>
+Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp)**, so Claude, ChatGPT, and any MCP client can query it.
 
+[![auto-ontology-mcp](https://img.shields.io/badge/Works%20with-auto--ontology--mcp-8250df?style=for-the-badge)](#works-with-auto-ontology-mcp)
 [![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
 [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#highlights)
@@ -16,6 +18,7 @@ with provenance for every fact, from one stateless Rust microservice.
 [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 
 [Quick Start](#quick-start) &nbsp;·&nbsp;
+[auto-ontology-mcp](#works-with-auto-ontology-mcp) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
 [Output Formats](#output-formats) &nbsp;·&nbsp;
 [Benchmarks](#benchmarks) &nbsp;·&nbsp;
@@ -37,6 +40,34 @@ curl -X POST localhost:8080/v1/ontology/extract \
 ```
 
 Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing behind a single endpoint.
+
+## Works with auto-ontology-mcp
+
+[**auto-ontology-mcp**](https://github.com/gogoymh/auto-ontology-mcp) gives Claude, ChatGPT, Codex, and any MCP client a knowledge store they can count, search, and cite with SQL. Ontology Anything fills it. Ask for `"output_format": "auto_ontology_mcp"` and every key in the response is already the argument of an auto-ontology-mcp tool: no glue code, no prompt to rewrite it.
+
+```text
+meeting.txt · diagram.png · standup.wav · demo.mp4
+        │
+        ▼  Ontology Anything  ──"output_format": "auto_ontology_mcp"──▶  auto-ontology-mcp
+                                                                    └─ SQL · full-text search · Obsidian vault
+```
+
+| Response key | auto-ontology-mcp tool | What lands in the store |
+|---|---|---|
+| `entities` | `define_entity` | Typed tables with natural keys |
+| `records` | `add_records` | Rows that upsert by key, each with `_locator` and `_evidence` |
+| `concepts` | `save_concept` | Linked concepts with typed relations |
+| `passages` | `save_passages` | Full-text indexed excerpts |
+| `glossary` | `save_glossary` | Abbreviations and jargon |
+| `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
+
+```bash
+curl -X POST localhost:8080/v1/ontology/extract \
+  -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
+  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review"}' > review.json
+```
+
+Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
 
 ## Highlights
 
