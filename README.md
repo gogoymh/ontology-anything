@@ -4,7 +4,7 @@
 
 <img src="docs/assets/banner.gif" alt="8-bit animation: under an aurora sky, text, image, audio and video files stream into the engine, which grows a knowledge graph in rainbow fireworks" width="100%">
 
-### Any data in. Verified ontology out.
+### Turn any data into a verified ontology
 
 Text, images, audio, and video become schema-grounded entities and relations,<br>
 with provenance for every fact, from one stateless Rust microservice.<br>
