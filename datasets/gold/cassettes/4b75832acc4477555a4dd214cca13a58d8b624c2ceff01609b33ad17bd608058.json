@@ -1,0 +1,13 @@
+{
+  "key": "4b75832acc4477555a4dd214cca13a58d8b624c2ceff01609b33ad17bd608058",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "675fb112f6c13866b5162e7120c03f8d20abc0280680b56294e8c647d60385b7",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"John Smith\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Jane Doe\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Acme Corporation\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Metropolis\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Quantum Leap\"}, \"provenance\": [{\"char_end\": 241, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 414,
+  "latency_ms": 2738,
+  "reported_cost_usd": 0.0002735,
+  "recorded_at": "2026-12-06T12:00:00.251944+00:00"
+}

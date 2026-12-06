@@ -1,0 +1,13 @@
+{
+  "key": "6f88d4ed10b3bbbe61ab3ccd686d09a9cc75027dc34c24da3ecb9de2911155bb",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2b5407e90ca68cf4c59f7373667de7e32f17483e9500fbdcf922af964802c9e4",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Acme Corporation\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"QuantumLeap\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Metropolis\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Globex Corp\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"John Smith\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 323, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 416,
+  "latency_ms": 2953,
+  "reported_cost_usd": 0.0002743,
+  "recorded_at": "2026-12-06T11:59:54.265072+00:00"
+}

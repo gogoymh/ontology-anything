@@ -1,0 +1,13 @@
+{
+  "key": "08749f97ed99c4acf44ef488de81785218c1abc57ea9347cbf69665d5b7606e2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "bfcb2d40d848074025372de45eff8e9c6305011d61bb14363e4106929897dc15",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e4\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e5\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e6\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e7\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e8\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e9\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"source_id\": \"e1\",\n      \"target_id\": \"e2\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"source_id\": \"e4\",\n      \"target_id\": \"e5\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"source_id\": \"e4\",\n      \"target_id\": \"e6\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"source_id\": \"e7\",\n      \"target_id\": \"e8\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"source_id\": \"e7\",\n      \"target_id\": \"e9\",\n      \"type\": \"LOCATED_IN\"\n    }\n  ]\n}",
+  "prompt_tokens": 945,
+  "cached_tokens": 0,
+  "completion_tokens": 532,
+  "latency_ms": 3038,
+  "reported_cost_usd": 0.0003073,
+  "recorded_at": "2026-12-06T11:57:54.879759+00:00"
+}

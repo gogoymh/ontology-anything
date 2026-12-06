@@ -1,0 +1,13 @@
+{
+  "key": "bb39e63438eeb818c9af586783e09c750bc40ac77953878cd34b35d759a0829f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "732bbb4bc49d7ad1e455c87cc1875c4d0977950c7703dc8b95b6134cf481c0f3",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Google\"}, \"type\": \"Organization\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Mountain View\"}, \"type\": \"Location\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Sundar Pichai\"}, \"type\": \"Person\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"AI Research\"}, \"type\": \"Project\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Microsoft\"}, \"type\": \"Organization\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Redmond\"}, \"type\": \"Location\"},\n  {\"id\": \"ent_9\", \"properties\": {\"name\": \"Azure\"}, \"type\": \"Project\"},\n  {\"id\": \"ent_10\", \"properties\": {\"name\": \"Satya Nadella\"}, \"type\": \"Person\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1330,
+  "cached_tokens": 0,
+  "completion_tokens": 242,
+  "latency_ms": 2160,
+  "reported_cost_usd": 0.0002298,
+  "recorded_at": "2026-12-06T11:58:26.195835+00:00"
+}

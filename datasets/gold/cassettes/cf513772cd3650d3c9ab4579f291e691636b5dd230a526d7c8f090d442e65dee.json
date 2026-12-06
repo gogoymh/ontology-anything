@@ -1,0 +1,13 @@
+{
+  "key": "cf513772cd3650d3c9ab4579f291e691636b5dd230a526d7c8f090d442e65dee",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "34728d4b034dee07c2eab2ac26d568ef69a3cb823c90a8bdf5cec4b8fb36d1dc",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Person/Grace Liu\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"Organization/Nimbus Health\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"Product/CareFlow\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"Location/Boston\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"Project/Project Beacon\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"Person/Grace Liu-WORKS_FOR-Organization/Nimbus Health\",\n      \"source_id\": \"Person/Grace Liu\",\n      \"target_id\": \"Organization/Nimbus Health\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"Organization/Nimbus Health-DEVELOPS-Product/CareFlow\",\n      \"source_id\": \"Organization/Nimbus Health\",\n      \"target_id\": \"Product/CareFlow\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"Organization/Nimbus Health-LOCATED_IN-Location/Boston\",\n      \"source_id\": \"Organization/Nimbus Health\",\n      \"target_id\": \"Location/Boston\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"Person/Grace Liu-LEADS-Project/Project Beacon\",\n      \"source_id\": \"Person/Grace Liu\",\n      \"target_id\": \"Project/Project Beacon\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"Project/Project Beacon-USES-Product/CareFlow\",\n      \"source_id\": \"Project/Project Beacon\",\n      \"target_id\": \"Product/CareFlow\",\n      \"type\": \"USES\"\n    }\n  ]\n}",
+  "prompt_tokens": 670,
+  "cached_tokens": 0,
+  "completion_tokens": 492,
+  "latency_ms": 2548,
+  "reported_cost_usd": 0.0002638,
+  "recorded_at": "2026-12-06T11:58:59.728558+00:00"
+}

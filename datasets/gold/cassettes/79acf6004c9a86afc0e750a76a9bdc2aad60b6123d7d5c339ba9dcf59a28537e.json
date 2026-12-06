@@ -1,0 +1,13 @@
+{
+  "key": "79acf6004c9a86afc0e750a76a9bdc2aad60b6123d7d5c339ba9dcf59a28537e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "af557795fb8ac5d87613a0ee724bd8c1cc47db06adb1de9117f3edb3cc7d3c14",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"e3\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"e4\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"e5\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"e6\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e7\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"source_id\": \"e2\",\n      \"target_id\": \"e1\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"r2\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e3\",\n      \"type\": \"LOCATED_IN\"\n    },\n    {\n      \"id\": \"r3\",\n      \"source_id\": \"e2\",\n      \"target_id\": \"e4\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"r4\",\n      \"source_id\": \"e4\",\n      \"target_id\": \"e1\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"r5\",\n      \"source_id\": \"e4\",\n      \"target_id\": \"e5\",\n      \"type\": \"USES\"\n    },\n    {\n      \"id\": \"r6\",\n      \"source_id\": \"e1\",\n      \"target_id\": \"e5\",\n      \"type\": \"DEVELOPS\"\n    },\n    {\n      \"id\": \"r7\",\n      \"source_id\": \"e6\",\n      \"target_id\": \"e7\",\n      \"type\": \"LOCATED_IN\"\n    }\n  ]\n}",
+  "prompt_tokens": 678,
+  "cached_tokens": 0,
+  "completion_tokens": 561,
+  "latency_ms": 3500,
+  "reported_cost_usd": 0.0002922,
+  "recorded_at": "2026-12-06T11:58:43.917176+00:00"
+}

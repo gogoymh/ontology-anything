@@ -1,0 +1,13 @@
+{
+  "key": "38ddb9ad8ccae5dc5b4a70479d57b180d5c380a652d1a11d266af5568436b29a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5e218fa715d305dad4dcd210209c2e9989af88354d6024ffbfa053fc047becee",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"New York\"\n      },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Acme Corporation\"\n      },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Quantum Leap\"\n      },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Alice Smith\"\n      },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Phoenix\"\n      },\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 2313,
+  "reported_cost_usd": 0.0001976,
+  "recorded_at": "2026-12-06T11:57:06.724922+00:00"
+}
