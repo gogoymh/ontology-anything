@@ -1,0 +1,55 @@
+{
+  "entity_types": [
+    {
+      "name": "Service",
+      "description": "Production microservice or infrastructure component",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Service name" },
+        "tier": { "type": "string", "required": false, "description": "Criticality tier" }
+      },
+      "keys": ["name"],
+      "synonyms": ["서비스", "컴포넌트"]
+    },
+    {
+      "name": "Incident",
+      "description": "Production outage or latency degradation event",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Incident identifier or title" },
+        "severity": { "type": "string", "required": false, "description": "Severity level (SEV1/SEV2)" }
+      },
+      "keys": ["name"],
+      "synonyms": ["장애", "인시던트"]
+    },
+    {
+      "name": "Engineer",
+      "description": "On-call or responder engineer",
+      "properties": {
+        "name": { "type": "string", "required": true, "description": "Engineer name" },
+        "role": { "type": "string", "required": false, "description": "Incident response role" }
+      },
+      "keys": ["name"],
+      "synonyms": ["엔지니어", "대응자"]
+    }
+  ],
+  "relation_types": [
+    {
+      "name": "AFFECTS",
+      "description": "Incident impacts a Service",
+      "source": "Incident",
+      "target": "Service"
+    },
+    {
+      "name": "MITIGATED_BY",
+      "description": "Incident was mitigated by an Engineer",
+      "source": "Incident",
+      "target": "Engineer"
+    },
+    {
+      "name": "DEPENDS_ON",
+      "description": "Service depends on another Service",
+      "source": "Service",
+      "target": "Service"
+    }
+  ],
+  "constraints": []
+}

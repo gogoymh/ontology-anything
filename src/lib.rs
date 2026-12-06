@@ -1,6 +1,7 @@
 pub mod api;
 pub mod cache;
 pub mod config;
+pub mod dataset;
 pub mod error;
 pub mod ir;
 pub mod jobs;

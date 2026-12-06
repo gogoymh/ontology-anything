@@ -1,0 +1,17 @@
+# 2026-12 Architecture Review Meeting Notes
+
+일시: 2026-12-06 10:00 KST
+참석자: 김철수 (CTO, Core Platform Team), 이영희 (Staff Rust Engineer, Core Platform Team), 박민수 (ML Infra Lead, AI Routing Team)
+
+## 1. 핵심 아키텍처 합의
+김철수 CTO가 Rust 기반 Ontology Engine의 v1 아키텍처를 설계하고 Core Platform Team이 전체 파이프라인을 소유하기로 합의했다.
+Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입력을 단일 HTTP/gRPC 진입점으로 받아 사용자 정의 온톨로지 스키마로 변환한다.
+이영희 엔지니어는 BLAKE3 콘텐츠 캐싱과 Union-Find 기반 엔티티 중복 병합(Entity Resolution) 모듈을 담당하며, 메모리 사용량을 제한하기 위해 비동기 Job 스풀링 구조를 적용한다.
+
+## 2. AI Provider 및 라우팅 전략
+박민수 리드는 AI Routing Team을 대표해 OpenRouter를 1차 기본 ModelProvider로 연동하고, 텍스트·비전·오디오 모달리티별 기본 모델과 폴백 체인을 설정 파일로 분리하기로 했다.
+향후 로컬 vLLM이나 Gemini 네이티브 어댑터를 추가할 때 파이프라인 코드는 수정하지 않고 ModelProvider trait 구현체만 교체한다.
+
+## 3. 출력 포맷 및 외부 연동
+기본 출력 포맷은 property_graph이며, 시맨틱 웹 연동을 위한 json_ld와 auto-ontology-mcp Knowledge Store에 즉시 적재 가능한 auto_ontology_mcp 번들 포맷을 동시 지원한다.
+모든 엔티티와 관계에는 원본 근거 위치(Provenance)를 첨부해 감사 가능성과 추적성을 보장한다.
