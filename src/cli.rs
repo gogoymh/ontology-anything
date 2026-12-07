@@ -250,15 +250,19 @@ pub fn doctor() -> Vec<Check> {
         detail: ff_detail,
     });
 
-    let skill = default_skill_dir().map(|d| d.join(SKILL_NAME).join("SKILL.md"));
-    let skill_ok = skill.as_ref().map(|p| p.exists()).unwrap_or(false);
+    let home = home_dir();
+    let cwd = std::env::current_dir().ok();
+    let installed = installed_skill_paths(home.as_deref(), cwd.as_deref());
+    let skill_ok = !installed.is_empty();
     checks.push(Check {
         name: "agent_skill",
         ok: skill_ok,
         required: false,
-        detail: match skill {
-            Some(p) if skill_ok => format!("installed at {}", p.display()),
-            _ => "not installed; run `ontology-anything skill install`".to_string(),
+        detail: if skill_ok {
+            let paths: Vec<String> = installed.iter().map(|p| p.display().to_string()).collect();
+            format!("installed at {}", paths.join(", "))
+        } else {
+            "not installed; run `ontology-anything skill install` (or `--agent <name>`)".to_string()
         },
     });
 
@@ -268,10 +272,134 @@ pub fn doctor() -> Vec<Check> {
     checks
 }
 
-/// `~/.claude/skills`, where Claude Code looks for personal skills.
+/// Coding agents whose skill folders `skill install` and `doctor` know about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum SkillAgent {
+    /// Cross-agent Agent Skills standard (`~/.agents/skills`, `.agents/skills`).
+    Agents,
+    Claude,
+    Codex,
+    Cursor,
+    Gemini,
+    Opencode,
+    Copilot,
+    Windsurf,
+}
+
+impl SkillAgent {
+    pub const ALL: &'static [SkillAgent] = &[
+        SkillAgent::Agents,
+        SkillAgent::Claude,
+        SkillAgent::Codex,
+        SkillAgent::Cursor,
+        SkillAgent::Gemini,
+        SkillAgent::Opencode,
+        SkillAgent::Copilot,
+        SkillAgent::Windsurf,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            SkillAgent::Agents => "agents",
+            SkillAgent::Claude => "claude",
+            SkillAgent::Codex => "codex",
+            SkillAgent::Cursor => "cursor",
+            SkillAgent::Gemini => "gemini",
+            SkillAgent::Opencode => "opencode",
+            SkillAgent::Copilot => "copilot",
+            SkillAgent::Windsurf => "windsurf",
+        }
+    }
+
+    /// Personal skills folder under `home`.
+    pub fn personal_dir(self, home: &Path) -> PathBuf {
+        match self {
+            SkillAgent::Agents => home.join(".agents").join("skills"),
+            SkillAgent::Claude => home.join(".claude").join("skills"),
+            SkillAgent::Codex => home.join(".codex").join("skills"),
+            SkillAgent::Cursor => home.join(".cursor").join("skills"),
+            SkillAgent::Gemini => home.join(".gemini").join("skills"),
+            SkillAgent::Opencode => home.join(".config").join("opencode").join("skills"),
+            SkillAgent::Copilot => home.join(".copilot").join("skills"),
+            SkillAgent::Windsurf => home.join(".codeium").join("windsurf").join("skills"),
+        }
+    }
+
+    /// Project-scoped skills folder under a repository root.
+    pub fn project_dir(self, root: &Path) -> PathBuf {
+        match self {
+            SkillAgent::Agents => root.join(".agents").join("skills"),
+            SkillAgent::Claude => root.join(".claude").join("skills"),
+            SkillAgent::Codex => root.join(".codex").join("skills"),
+            SkillAgent::Cursor => root.join(".cursor").join("skills"),
+            SkillAgent::Gemini => root.join(".gemini").join("skills"),
+            SkillAgent::Opencode => root.join(".opencode").join("skills"),
+            SkillAgent::Copilot => root.join(".github").join("skills"),
+            SkillAgent::Windsurf => root.join(".windsurf").join("skills"),
+        }
+    }
+
+    fn config_root(self, home: &Path) -> PathBuf {
+        match self {
+            SkillAgent::Agents => home.join(".agents"),
+            SkillAgent::Claude => home.join(".claude"),
+            SkillAgent::Codex => home.join(".codex"),
+            SkillAgent::Cursor => home.join(".cursor"),
+            SkillAgent::Gemini => home.join(".gemini"),
+            SkillAgent::Opencode => home.join(".config").join("opencode"),
+            SkillAgent::Copilot => home.join(".copilot"),
+            SkillAgent::Windsurf => home.join(".codeium").join("windsurf"),
+        }
+    }
+}
+
+/// Returns the user's home directory from `HOME` or `USERPROFILE`.
+pub fn home_dir() -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+}
+
+/// `~/.agents/skills`, the cross-agent Agent Skills folder.
 pub fn default_skill_dir() -> Option<PathBuf> {
-    let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))?;
-    Some(PathBuf::from(home).join(".claude").join("skills"))
+    Some(SkillAgent::Agents.personal_dir(&home_dir()?))
+}
+
+/// Returns `~/.agents/skills` plus the personal skills folder of every agent whose
+/// config folder already exists under `home`.
+pub fn auto_skill_dirs(home: &Path) -> Vec<PathBuf> {
+    let mut dirs = vec![SkillAgent::Agents.personal_dir(home)];
+    for &agent in SkillAgent::ALL {
+        if agent == SkillAgent::Agents {
+            continue;
+        }
+        if agent.config_root(home).is_dir() {
+            dirs.push(agent.personal_dir(home));
+        }
+    }
+    dirs
+}
+
+/// Every known personal or project `SKILL.md` path that currently exists on disk.
+pub fn installed_skill_paths(home: Option<&Path>, cwd: Option<&Path>) -> Vec<PathBuf> {
+    let mut found = Vec::new();
+    if let Some(home) = home {
+        for &agent in SkillAgent::ALL {
+            let path = agent.personal_dir(home).join(SKILL_NAME).join("SKILL.md");
+            if path.exists() {
+                found.push(path);
+            }
+        }
+    }
+    if let Some(cwd) = cwd {
+        for &agent in SkillAgent::ALL {
+            let path = agent.project_dir(cwd).join(SKILL_NAME).join("SKILL.md");
+            if path.exists() && !found.contains(&path) {
+                found.push(path);
+            }
+        }
+    }
+    found
 }
 
 /// Writes `<dir>/ontology-anything/SKILL.md` and returns its path.

@@ -149,15 +149,185 @@ fn skill_install_writes_skill_md() {
 }
 
 #[test]
+fn skill_install_defaults_to_agents_standard_and_detected_agents() {
+    let expected = std::fs::read_to_string("skills/ontology-anything/SKILL.md").unwrap();
+
+    // Fresh HOME: only the cross-agent ~/.agents/skills folder is written.
+    let home = tempfile::tempdir().unwrap();
+    let out = bin()
+        .args(["skill", "install"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert_eq!(
+        std::fs::read_to_string(home.path().join(".agents/skills/ontology-anything/SKILL.md")).unwrap(),
+        expected
+    );
+    assert!(!home.path().join(".claude/skills/ontology-anything/SKILL.md").exists());
+
+    // When specific agent config dirs exist, install into them as well.
+    std::fs::create_dir_all(home.path().join(".codex")).unwrap();
+    std::fs::create_dir_all(home.path().join(".cursor")).unwrap();
+    let out = bin()
+        .args(["skill", "install"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    for rel in [
+        ".agents/skills/ontology-anything/SKILL.md",
+        ".codex/skills/ontology-anything/SKILL.md",
+        ".cursor/skills/ontology-anything/SKILL.md",
+    ] {
+        assert_eq!(std::fs::read_to_string(home.path().join(rel)).unwrap(), expected, "{rel}");
+    }
+    assert!(!home.path().join(".claude/skills/ontology-anything/SKILL.md").exists());
+}
+
+#[test]
+fn skill_install_supports_each_agent_and_all() {
+    let expected = std::fs::read_to_string("skills/ontology-anything/SKILL.md").unwrap();
+    let cases = [
+        ("agents", ".agents/skills/ontology-anything/SKILL.md"),
+        ("claude", ".claude/skills/ontology-anything/SKILL.md"),
+        ("codex", ".codex/skills/ontology-anything/SKILL.md"),
+        ("cursor", ".cursor/skills/ontology-anything/SKILL.md"),
+        ("gemini", ".gemini/skills/ontology-anything/SKILL.md"),
+        ("opencode", ".config/opencode/skills/ontology-anything/SKILL.md"),
+        ("copilot", ".copilot/skills/ontology-anything/SKILL.md"),
+        ("windsurf", ".codeium/windsurf/skills/ontology-anything/SKILL.md"),
+    ];
+    for (agent, rel) in cases {
+        let home = tempfile::tempdir().unwrap();
+        let out = bin()
+            .args(["skill", "install", "--agent", agent])
+            .env("HOME", home.path())
+            .env("USERPROFILE", home.path())
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{agent}: {}", String::from_utf8_lossy(&out.stderr));
+        assert_eq!(std::fs::read_to_string(home.path().join(rel)).unwrap(), expected, "{agent}");
+    }
+
+    let home = tempfile::tempdir().unwrap();
+    let out = bin()
+        .args(["skill", "install", "--agent", "all"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    for (_, rel) in cases {
+        assert!(home.path().join(rel).exists(), "missing {rel} for --agent all");
+    }
+}
+
+#[test]
+fn skill_install_supports_project_scope() {
+    let expected = std::fs::read_to_string("skills/ontology-anything/SKILL.md").unwrap();
+    let project = tempfile::tempdir().unwrap();
+    let home = tempfile::tempdir().unwrap();
+
+    // Default --project writes .agents/skills
+    let out = bin()
+        .current_dir(project.path())
+        .args(["skill", "install", "--project"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert_eq!(
+        std::fs::read_to_string(project.path().join(".agents/skills/ontology-anything/SKILL.md")).unwrap(),
+        expected
+    );
+
+    // Agent-specific --project writes that agent's project folder (e.g. .github/skills for copilot)
+    let out = bin()
+        .current_dir(project.path())
+        .args(["skill", "install", "--project", "--agent", "copilot"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert_eq!(
+        std::fs::read_to_string(project.path().join(".github/skills/ontology-anything/SKILL.md")).unwrap(),
+        expected
+    );
+}
+
+#[test]
 fn doctor_reports_checks_as_json() {
     let home = tempfile::tempdir().unwrap();
-    let out = bin().args(["doctor", "--json"]).env("HOME", home.path()).output().unwrap();
+    let out = bin()
+        .args(["doctor", "--json"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
     // No API key is a warning, not a failure.
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stdout));
     let checks: Value = serde_json::from_slice(&out.stdout).unwrap();
     let names: Vec<&str> = checks.as_array().unwrap().iter().map(|c| c["name"].as_str().unwrap()).collect();
     assert_eq!(names, ["config", "api_key", "ffmpeg", "agent_skill"]);
     assert_eq!(checks[1]["ok"], false);
+    assert_eq!(checks[3]["ok"], false);
+}
+
+#[test]
+fn doctor_detects_skills_for_any_agent_or_project() {
+    // Personal install for a non-Claude agent (codex) is detected.
+    let home = tempfile::tempdir().unwrap();
+    let project = tempfile::tempdir().unwrap();
+    let install = bin()
+        .current_dir(project.path())
+        .args(["skill", "install", "--agent", "codex"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(install.status.success());
+
+    let out = bin()
+        .current_dir(project.path())
+        .args(["doctor", "--json"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let checks: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(checks[3]["name"], "agent_skill");
+    assert_eq!(checks[3]["ok"], true);
+    assert!(checks[3]["detail"].as_str().unwrap().contains(".codex"));
+
+    // Project-scoped install (e.g. .github/skills for copilot) is also detected.
+    let fresh_home = tempfile::tempdir().unwrap();
+    let install = bin()
+        .current_dir(project.path())
+        .args(["skill", "install", "--project", "--agent", "copilot"])
+        .env("HOME", fresh_home.path())
+        .env("USERPROFILE", fresh_home.path())
+        .output()
+        .unwrap();
+    assert!(install.status.success());
+
+    let out = bin()
+        .current_dir(project.path())
+        .args(["doctor", "--json"])
+        .env("HOME", fresh_home.path())
+        .env("USERPROFILE", fresh_home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let checks: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(checks[3]["name"], "agent_skill");
+    assert_eq!(checks[3]["ok"], true);
+    assert!(checks[3]["detail"].as_str().unwrap().contains(".github"));
 }
 
 #[test]
