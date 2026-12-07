@@ -51,6 +51,8 @@ const RUBY_SIZE: f64 = 0.6;
 /// body's (the body glyphs' ascent, give or take the font). A line of small print set
 /// above body text with ordinary leading sits further up, a superscript lower.
 const RUBY_RISE: std::ops::RangeInclusive<f64> = 0.6..=1.1;
+/// Ruby longer than its base is centred over it to within this many ruby font sizes.
+const RUBY_CENTRE: f64 = 0.2;
 /// A CJK glyph wider than this many font sizes has a misread width.
 const CJK_MAX_WIDTH: f64 = 1.5;
 /// Ruby longer than its base overhangs a column's first or last glyph by up to this many
@@ -713,7 +715,11 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
             (a.size - b.size).abs() < 0.2 * a.size && b.x - (a.x + a.w) < a.size
         });
         for run in runs {
-            if !run.iter().all(|&k| is_cjk(&glyphs[k].text)) {
+            // Furigana spells a reading: kana (or hangul over hanja). A run of
+            // ideographs alone is small print, such as a chapter label over a heading.
+            if !run.iter().all(|&k| is_cjk(&glyphs[k].text))
+                || !run.iter().any(|&k| is_phonetic(&glyphs[k].text))
+            {
                 continue;
             }
             let first = &glyphs[run[0]];
@@ -732,8 +738,8 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
                     let (b0, b1) = line_extent(glyphs, l);
                     size <= RUBY_SIZE * l.size
                         && RUBY_RISE.contains(&((l.y - line.y) / l.size))
-                        && x0 >= b0 - 0.5 * l.size
-                        && x1 <= b1 + 0.5 * l.size
+                        && ((x0 >= b0 - 0.5 * l.size && x1 <= b1 + 0.5 * l.size)
+                            || centred_over(glyphs, l, x0, x1, size))
                 });
             if let Some((i, _)) = body {
                 for &k in run {
@@ -765,6 +771,37 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
         !drop[k - 1]
     });
     debug!(ruby, left = glyphs.len(), "pdf horizontal ruby left out");
+}
+
+/// Whether ruby from `x0` to `x1` is centred over the body glyphs whose centres it
+/// covers. Ruby much longer than its base, such as five kana over one ideograph at a
+/// line's start or end, overhangs the line's edge by more than half an em; Chrome still
+/// centres it over its base. Small print running past a line is not centred on it.
+fn centred_over(glyphs: &[Glyph], line: &Baseline, x0: f64, x1: f64, size: f64) -> bool {
+    let mid = 0.5 * (x0 + x1);
+    let mut base = line
+        .members
+        .iter()
+        .map(|&k| &glyphs[k])
+        .filter(|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)));
+    let Some(first) = base.next() else {
+        return false;
+    };
+    let end = base.next_back().unwrap_or(first);
+    (0.5 * (first.x + end.x + end.w) - mid).abs() <= RUBY_CENTRE * size
+}
+
+/// Hiragana, katakana, bopomofo or hangul: the scripts ruby spells readings in.
+fn is_phonetic(text: &str) -> bool {
+    text.chars().all(|c| {
+        matches!(c,
+            '\u{1100}'..='\u{11FF}'
+            | '\u{3041}'..='\u{30FF}'
+            | '\u{3100}'..='\u{318F}'
+            | '\u{31F0}'..='\u{31FF}'
+            | '\u{AC00}'..='\u{D7AF}'
+            | '\u{FF66}'..='\u{FF9F}')
+    })
 }
 
 /// The left and right edge of a baseline's glyphs.
@@ -1661,6 +1698,32 @@ mod tests {
         );
         body(&mut glyphs);
         assert!(page(glyphs).text().contains("とても長い小さな文字の行"));
+    }
+
+    #[test]
+    fn horizontal_ruby_overhanging_a_line_edge_is_left_out() {
+        // Chrome: [志]を持って進む。 with こころざし centred over 志, which is moved in
+        // from the line's start; then これは[志] with the ruby past the line's end.
+        let mut glyphs = line(51.75, 111.0, 12.0, 18.0, "志を");
+        glyphs.extend(line(81.75, 111.0, 12.0, 12.0, "持って進む。"));
+        glyphs.extend(line(42.75, 99.75, 6.0, 6.0, "こころざし"));
+        glyphs.extend(line(42.75, 183.0, 12.0, 12.0, "これは"));
+        glyphs.extend(line(84.75, 183.0, 12.0, 12.0, "志"));
+        glyphs.extend(line(75.75, 171.75, 6.0, 6.0, "こころざし"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["志を持って進む。", "これは志"], "{text}");
+    }
+
+    #[test]
+    fn small_kanji_label_over_a_heading_is_not_horizontal_ruby() {
+        // A 10 pt chapter label set solid right above a 24 pt heading: ruby spells a
+        // reading in kana, not ideographs.
+        let mut glyphs = line(42.75, 52.5, 10.0, 10.0, "第三章");
+        glyphs.extend(line(42.75, 78.0, 24.0, 24.0, "河川の調査報告書"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["第三章", "河川の調査報告書"], "{text}");
     }
 
     #[test]
