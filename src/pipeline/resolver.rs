@@ -46,31 +46,47 @@ pub fn to_snake_case(s: &str) -> String {
     out.trim_matches('_').to_string()
 }
 
-fn trigrams(s: &str) -> HashSet<String> {
-    let padded = format!("  {s}  ");
-    let chars: Vec<char> = padded.chars().collect();
-    let mut set = HashSet::new();
-    if chars.len() >= 3 {
-        for w in chars.windows(3) {
-            set.insert(w.iter().collect());
+fn trigram_vec(s: &str) -> Vec<[char; 3]> {
+    let mut chars: Vec<char> = Vec::with_capacity(s.len() + 4);
+    chars.push(' ');
+    chars.push(' ');
+    chars.extend(s.chars());
+    chars.push(' ');
+    chars.push(' ');
+    let mut out: Vec<[char; 3]> = chars.windows(3).map(|w| [w[0], w[1], w[2]]).collect();
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
+fn sorted_trigram_jaccard(a: &[[char; 3]], b: &[[char; 3]]) -> f64 {
+    if a.is_empty() && b.is_empty() {
+        return 1.0;
+    }
+    let (mut i, mut j, mut inter) = (0usize, 0usize, 0usize);
+    while i < a.len() && j < b.len() {
+        match a[i].cmp(&b[j]) {
+            std::cmp::Ordering::Equal => {
+                inter += 1;
+                i += 1;
+                j += 1;
+            }
+            std::cmp::Ordering::Less => i += 1,
+            std::cmp::Ordering::Greater => j += 1,
         }
     }
-    set
+    let union = a.len() + b.len() - inter;
+    if union == 0 {
+        0.0
+    } else {
+        inter as f64 / union as f64
+    }
 }
 
 pub fn trigram_jaccard(a: &str, b: &str) -> f64 {
-    let ta = trigrams(a);
-    let tb = trigrams(b);
-    if ta.is_empty() && tb.is_empty() {
-        return 1.0;
-    }
-    let inter = ta.intersection(&tb).count() as f64;
-    let union = ta.union(&tb).count() as f64;
-    if union == 0.0 {
-        0.0
-    } else {
-        inter / union
-    }
+    let ta = trigram_vec(a);
+    let tb = trigram_vec(b);
+    sorted_trigram_jaccard(&ta, &tb)
 }
 
 pub struct UnionFind {
@@ -134,61 +150,130 @@ pub fn resolve_entities_and_relations(
     let n = entities.len();
     let mut uf = UnionFind::new(n);
 
-    // Precompute normalized name + alias sets per entity
+    // Precompute normalized type + name per entity
+    let mut type_keys: Vec<String> = Vec::with_capacity(n);
     let mut names: Vec<Option<String>> = Vec::with_capacity(n);
-    let mut alias_sets: Vec<HashSet<String>> = Vec::with_capacity(n);
     for ent in &entities {
-        let norm_name = ent.display_name().map(|s| normalize_key(&s));
-        let mut set = HashSet::new();
-        if let Some(ref nn) = norm_name {
-            set.insert(nn.clone());
-        }
-        for a in &ent.aliases {
-            set.insert(normalize_key(a));
-        }
-        names.push(norm_name);
-        alias_sets.push(set);
+        type_keys.push(ent.entity_type.to_lowercase());
+        names.push(ent.display_name().map(|s| normalize_key(&s)));
     }
 
-    // 2. Exact match by (entity_type, normalized_name)
-    let mut exact_map: HashMap<(String, String), usize> = HashMap::new();
+    // 2. O(N) exact match + alias inverted index within same entity_type
+    let mut alias_index: HashMap<(&str, String), usize> = HashMap::with_capacity(n * 2);
     for i in 0..n {
+        let tk = type_keys[i].as_str();
         if let Some(ref nn) = names[i] {
-            let key = (entities[i].entity_type.to_lowercase(), nn.clone());
-            if let Some(&prev) = exact_map.get(&key) {
+            if let Some(&prev) = alias_index.get(&(tk, nn.clone())) {
                 uf.union(prev, i);
             } else {
-                exact_map.insert(key, i);
+                alias_index.insert((tk, nn.clone()), i);
+            }
+        }
+        for a in &entities[i].aliases {
+            let ak = normalize_key(a);
+            if let Some(&prev) = alias_index.get(&(tk, ak.clone())) {
+                uf.union(prev, i);
+            } else {
+                alias_index.insert((tk, ak), i);
             }
         }
     }
+    drop(alias_index);
 
-    // 3. Alias intersection & fuzzy similarity (Trigram + Jaro-Winkler) within same entity_type
+    // 3. Type-blocked fuzzy similarity (Trigram + Prefix inverted index -> Jaro-Winkler)
+    // Only compare distinct cluster representatives after exact/alias union.
+    let mut by_type: HashMap<&str, Vec<usize>> = HashMap::new();
+    let mut rep_seen: HashSet<usize> = HashSet::new();
     for i in 0..n {
-        for j in (i + 1)..n {
-            if !entities[i]
-                .entity_type
-                .eq_ignore_ascii_case(&entities[j].entity_type)
-            {
-                continue;
-            }
-            if uf.find(i) == uf.find(j) {
-                continue;
-            }
+        let r = uf.find(i);
+        if names[r].as_ref().map(|s| s.chars().count() >= 4).unwrap_or(false) && rep_seen.insert(r) {
+            by_type.entry(type_keys[r].as_str()).or_default().push(r);
+        }
+    }
 
-            let alias_overlap = alias_sets[i].iter().any(|a| alias_sets[j].contains(a));
-            if alias_overlap {
-                uf.union(i, j);
-                continue;
-            }
+    for (_tk, reps) in by_type {
+        let m = reps.len();
+        if m < 2 {
+            continue;
+        }
+        let char_lens: Vec<usize> = reps
+            .iter()
+            .map(|&r| names[r].as_deref().unwrap().chars().count())
+            .collect();
+        let tris: Vec<Vec<[char; 3]>> = reps
+            .iter()
+            .map(|&r| trigram_vec(names[r].as_deref().unwrap()))
+            .collect();
 
-            if let (Some(ref ni), Some(ref nj)) = (&names[i], &names[j]) {
-                if ni.chars().count() >= 4 && nj.chars().count() >= 4 {
-                    let jw = strsim::jaro_winkler(ni, nj);
-                    let tri = trigram_jaccard(ni, nj);
-                    if jw >= 0.90 || (jw >= 0.85 && tri >= 0.60) {
-                        uf.union(i, j);
+        // Build trigram + 2-char prefix inverted indices for sub-quadratic blocking
+        let mut tri_idx: HashMap<[char; 3], Vec<usize>> = HashMap::with_capacity(m * 6);
+        let mut pfx_idx: HashMap<(char, char), Vec<usize>> = HashMap::with_capacity(m);
+        for (li, &r) in reps.iter().enumerate() {
+            for &tg in &tris[li] {
+                tri_idx.entry(tg).or_default().push(li);
+            }
+            let mut ch = names[r].as_deref().unwrap().chars();
+            if let (Some(c0), Some(c1)) = (ch.next(), ch.next()) {
+                pfx_idx.entry((c0, c1)).or_default().push(li);
+            }
+        }
+
+        let mut stamp = vec![0u32; m];
+        let mut cur_stamp = 0u32;
+        let mut candidates: Vec<usize> = Vec::new();
+
+        for a in 0..m {
+            cur_stamp = cur_stamp.wrapping_add(1);
+            if cur_stamp == 0 {
+                stamp.fill(0);
+                cur_stamp = 1;
+            }
+            candidates.clear();
+
+            for &tg in &tris[a] {
+                if let Some(bucket) = tri_idx.get(&tg) {
+                    if bucket.len() > 256 {
+                        continue; // skip ultra-common trigrams (e.g., "  a", "th ")
                     }
+                    for &b in bucket {
+                        if b > a && stamp[b] != cur_stamp {
+                            stamp[b] = cur_stamp;
+                            candidates.push(b);
+                        }
+                    }
+                }
+            }
+            let na = names[reps[a]].as_deref().unwrap();
+            let mut ch = na.chars();
+            if let (Some(c0), Some(c1)) = (ch.next(), ch.next()) {
+                if let Some(bucket) = pfx_idx.get(&(c0, c1)) {
+                    if bucket.len() <= 256 {
+                        for &b in bucket {
+                            if b > a && stamp[b] != cur_stamp {
+                                stamp[b] = cur_stamp;
+                                candidates.push(b);
+                            }
+                        }
+                    }
+                }
+            }
+
+            let la = char_lens[a];
+            for &b in &candidates {
+                let ra = reps[a];
+                let rb = reps[b];
+                if uf.find(ra) == uf.find(rb) {
+                    continue;
+                }
+                let lb = char_lens[b];
+                let (lo, hi) = if la <= lb { (la, lb) } else { (lb, la) };
+                if lo * 3 < hi * 2 {
+                    continue;
+                }
+                let nb = names[rb].as_deref().unwrap();
+                let jw = strsim::jaro_winkler(na, nb);
+                if jw >= 0.90 || (jw >= 0.85 && sorted_trigram_jaccard(&tris[a], &tris[b]) >= 0.60) {
+                    uf.union(ra, rb);
                 }
             }
         }

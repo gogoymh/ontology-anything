@@ -1,0 +1,13 @@
+{
+  "key": "7a4ce9d70c410a79846e2f057d1b54e3322120de33e590fe70c156aed4422652",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dc987b2500cfc4dc2df8cdfedea665986da0ed4e0cb88b442ff79bf5b6f7faad",
+  "content": "T|t1|0-1800|Product launch update.\nT|t2|1800-5000|Blue Ridge Software develops CodeDesk.\nT|t3|5000-8000|Blue Ridge Software is located in Atlanta.\nT|t4|8000-12574|David Brent works for Blue Ridge Software.\nE|e1|Organization|Blue Ridge Software|t2,t3,t4\nE|e2|Product|CodeDesk|t2\nE|e3|Location|Atlanta|t3\nE|e4|Person|David Brent|t4\nR|DEVELOPS|e1|e2|t2\nR|LOCATED_IN|e1|e3|t3\nR|WORKS_FOR|e4|e1|t4",
+  "prompt_tokens": 904,
+  "cached_tokens": 0,
+  "completion_tokens": 192,
+  "latency_ms": 2174,
+  "reported_cost_usd": 0.0011855,
+  "recorded_at": "2026-12-07T03:26:57.811136+00:00"
+}

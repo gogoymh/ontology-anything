@@ -1,0 +1,13 @@
+{
+  "key": "37bb5ca2e8a19fdae2c0070001687bf49c07159e8a763087d729ac18e91d3010",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3af20b2c46c0a7f7d927eadff7aac9fe3e099d5b994ab4da3da86e472b7eaae6",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"해솔바이오\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 150,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"해솔바이오는 청주에 연구소를 두고 있으며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"청주\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 150,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"해솔바이오는 청주에 연구소를 두고 있으며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"맑은스캔\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 150,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"맑은스캔을 개발했다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"서예린\",\n        \"role\": \"박사\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 150,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"서예린 박사는 해솔바이오 소속이며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"열매\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 150,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 열매를 이끈다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1056,
+  "cached_tokens": 0,
+  "completion_tokens": 631,
+  "latency_ms": 3553,
+  "reported_cost_usd": 0.002421,
+  "recorded_at": "2026-12-07T02:06:00.312259+00:00"
+}

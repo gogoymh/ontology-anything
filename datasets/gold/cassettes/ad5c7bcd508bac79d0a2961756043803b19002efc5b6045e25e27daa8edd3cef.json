@@ -1,0 +1,13 @@
+{
+  "key": "ad5c7bcd508bac79d0a2961756043803b19002efc5b6045e25e27daa8edd3cef",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|49,49,270,39|Regional Offices\nO|o2|49,100,320,23|Pine Logistics is based in Denver.\nO|o3|49,147,310,23|Cedar Health is based in Boston.\nO|o4|49,194,300,23|Nora Adams works for Pine Logistics.\nO|o5|49,241,270,23|Paul Baker works for Cedar Health.\nE|e1|Organization|Pine Logistics|o2\nE|e2|Location|Denver|o2\nR|LOCATED_IN|e1|e2|o2\nE|e3|Organization|Cedar Health|o3\nE|e4|Location|Boston|o3\nR|LOCATED_IN|e3|e4|o3\nE|e5|Person|Nora Adams|o4\nR|WORKS_FOR|e5|e1|o4\nE|e6|Person|Paul Baker|o5\nR|WORKS_FOR|e6|e3|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 6976,
+  "reported_cost_usd": 0.0001914,
+  "recorded_at": "2026-12-07T02:27:16.093792+00:00"
+}

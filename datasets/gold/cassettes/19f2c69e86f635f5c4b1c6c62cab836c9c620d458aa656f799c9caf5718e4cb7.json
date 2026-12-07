@@ -1,0 +1,13 @@
+{
+  "key": "19f2c69e86f635f5c4b1c6c62cab836c9c620d458aa656f799c9caf5718e4cb7",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "dc987b2500cfc4dc2df8cdfedea665986da0ed4e0cb88b442ff79bf5b6f7faad",
+  "content": "T|t1|0-1|product\nT|t2|1-2|launcher\nT|t3|2-3|beta\nT|t4|3-5|BlueRidge Software develops CodeDesk\nT|t5|6-8|BlueRidge Software is located in Atlanta\nT|t6|9-11|David Brant works for BlueRidge Software\nE|e1|Product|product|t1\nE|e2|Product|launcher|t2\nE|e3|Product|beta|t3\nE|e4|Organization|BlueRidge Software|t4,t5\nE|e5|Product|CodeDesk|t4\nE|e6|Location|Atlanta|t5\nE|e7|Person|David Brant|t6\nR|DEVELOPS|e4|e5|t4\nR|LOCATED_IN|e4|e6|t5\nR|WORKS_FOR|e7|e4|t6",
+  "prompt_tokens": 994,
+  "cached_tokens": 0,
+  "completion_tokens": 219,
+  "latency_ms": 3894,
+  "reported_cost_usd": 0.0002676,
+  "recorded_at": "2026-12-07T02:27:20.045216+00:00"
+}

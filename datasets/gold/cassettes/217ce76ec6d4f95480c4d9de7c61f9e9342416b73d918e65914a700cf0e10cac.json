@@ -1,0 +1,13 @@
+{
+  "key": "217ce76ec6d4f95480c4d9de7c61f9e9342416b73d918e65914a700cf0e10cac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fd63db32458afba19097864a87b3cf3e10d85c4d2c37d42638bec1bbe9954215",
+  "content": "{\"entities\":[{\"id\":\"Northstar Foods\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northstar Foods is located in Chicago\"},{\"id\":\"Chicago\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northstar Foods is located in Chicago\"},{\"id\":\"HarvestFlow\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"develops HarvestFlow\"},{\"id\":\"Liam Brooks\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Liam Brooks works for Northstar Foods\"},{\"id\":\"Project Meadow\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"leads Project Meadow\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Northstar Foods\",\"target_id\":\"Chicago\",\"evidence\":\"Northstar Foods is located in Chicago\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Northstar Foods\",\"target_id\":\"HarvestFlow\",\"evidence\":\"Northstar Foods... develops HarvestFlow\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Liam Brooks\",\"target_id\":\"Northstar Foods\",\"evidence\":\"Liam Brooks works for Northstar Foods\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Liam Brooks\",\"target_id\":\"Project Meadow\",\"evidence\":\"Liam Brooks... leads Project Meadow\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Meadow\",\"target_id\":\"Northstar Foods\",\"evidence\":\"Project Meadow is part of Northstar Foods\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Meadow\",\"target_id\":\"HarvestFlow\",\"evidence\":\"Project Meadow... relies on HarvestFlow\",\"id\":\"rel_6\",\"properties\":{}}]}",
+  "prompt_tokens": 1148,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 2449,
+  "reported_cost_usd": 0.001702,
+  "recorded_at": "2026-12-07T02:05:50.278946+00:00"
+}

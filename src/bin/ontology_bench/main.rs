@@ -16,14 +16,17 @@ use ontology_engine::api::OntologyEngine;
 use ontology_engine::config::{EngineConfig, PreprocessingConfig};
 use ontology_engine::dataset::{DatasetBenchmarkProvider, DatasetManifest};
 use ontology_engine::error::EngineError;
-use ontology_engine::ir::{Entity, Modality, Provenance, Relation};
+use ontology_engine::ir::{Entity, ExtractionMeta, Modality, OntologyIR, Provenance, Relation, SourceMetadata};
+use ontology_engine::pipeline::grounded_v2::{dedupe, structured, verify, GroundedV2Config, GroundedV2Strategy};
 use ontology_engine::pipeline::resolver::resolve_entities_and_relations;
 use ontology_engine::pipeline::validator::validate_graph;
+use ontology_engine::pipeline::{ExtractionStrategy, PipelineContext};
 use ontology_engine::preprocess::preprocess_input;
 use ontology_engine::schema::{
     EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
     SchemaMode,
 };
+use ontology_engine::serializer::serialize_ir;
 
 struct CliArgs {
     manifest: PathBuf,
@@ -188,6 +191,46 @@ struct ConcurrencyBenchResult {
 }
 
 #[derive(Debug, Serialize)]
+struct StructuredVerifierBenchResult {
+    csv_rows: usize,
+    csv_ms: f64,
+    csv_rows_per_sec: f64,
+    jsonl_rows: usize,
+    jsonl_ms: f64,
+    jsonl_rows_per_sec: f64,
+    yaml_rows: usize,
+    yaml_ms: f64,
+    yaml_rows_per_sec: f64,
+    markdown_rows: usize,
+    markdown_ms: f64,
+    markdown_rows_per_sec: f64,
+    verifier_checks: usize,
+    verifier_ms: f64,
+    verifications_per_sec: f64,
+}
+
+#[derive(Debug, Serialize)]
+struct IncrementalCacheBenchResult {
+    chunks_total: usize,
+    cold_ai_calls: usize,
+    incremental_ai_calls: usize,
+    cold_ms: f64,
+    incremental_ms: f64,
+    speedup: f64,
+    simhash_ops_per_sec: f64,
+}
+
+#[derive(Debug, Serialize)]
+struct SerializationBenchResult {
+    format: String,
+    entities: usize,
+    relations: usize,
+    output_bytes: usize,
+    stats: LatencyStats,
+    ops_per_sec: f64,
+}
+
+#[derive(Debug, Serialize)]
 struct BenchmarkReport {
     dataset_name: String,
     dataset_version: String,
@@ -198,6 +241,9 @@ struct BenchmarkReport {
     preprocessing: Vec<PreprocessBenchResult>,
     entity_resolution: Vec<ResolverBenchResult>,
     concurrency: ConcurrencyBenchResult,
+    structured_verifier: StructuredVerifierBenchResult,
+    incremental_cache: IncrementalCacheBenchResult,
+    serialization: Vec<SerializationBenchResult>,
     checks_passed: bool,
     check_failures: Vec<String>,
 }
@@ -416,7 +462,7 @@ async fn run_sample_bench() {
     let mut total_warm_ai_calls = 0usize;
     let mut loaded_samples = Vec::new();
 
-    println!("[1/4] Multimodal Dataset E2E (Cold vs. Warm BLAKE3 Cache)");
+    println!("[1/7] Multimodal Dataset E2E (Cold vs. Warm BLAKE3 Cache)");
     println!(
         "{:<28} {:<7} {:>8} {:>10} {:>10} {:>9} {:>8}",
         "Sample ID", "Mod", "Bytes", "Cold(ms)", "Warm(ms)", "Speedup", "WarmAI"
@@ -521,7 +567,7 @@ async fn run_sample_bench() {
     // -------------------------------------------------------------------------
     // Suite 2: Preprocessing Micro-Benchmarks
     // -------------------------------------------------------------------------
-    println!("[2/4] Preprocessing Micro-Benchmarks (CPU-only, no AI)");
+    println!("[2/7] Preprocessing Micro-Benchmarks (CPU-only, no AI)");
     println!(
         "{:<28} {:<7} {:>7} {:>10} {:>10} {:>10} {:>10}",
         "Sample ID", "Mod", "Chunks", "Mean(ms)", "P95(ms)", "Ops/sec", "MB/sec"
@@ -596,17 +642,17 @@ async fn run_sample_bench() {
     // -------------------------------------------------------------------------
     // Suite 3: Entity Resolution & Graph Validation Scale Benchmark
     // -------------------------------------------------------------------------
-    println!("[3/4] Entity Resolution (Union-Find) & Schema Validation Benchmark");
+    println!("[3/7] Entity Resolution (Union-Find + Trigram Index) & Schema Validation Benchmark");
     println!(
         "{:>10} {:>10} {:>9} {:>12} {:>12} {:>10}",
         "RawEnts", "Merged", "Dedup%", "Resolve(ms)", "Validate(ms)", "Violations"
     );
 
     let mut resolver_results = Vec::new();
-    for &scale in &[50usize, 200, 500] {
+    for &scale in &[50usize, 200, 500, 1000, 2000, 5000] {
         let (schema, raw_ents, raw_rels) = synthetic_graph(scale);
-        let iters = if scale >= 500 {
-            args.iterations.min(3)
+        let iters = if scale >= 2000 {
+            args.iterations.min(5)
         } else {
             args.iterations
         };
@@ -661,7 +707,7 @@ async fn run_sample_bench() {
     // -------------------------------------------------------------------------
     // Suite 4: Concurrent Throughput & Backpressure Benchmark
     // -------------------------------------------------------------------------
-    println!("[4/4] Concurrency Throughput & Backpressure Load Test");
+    println!("[4/7] Concurrency Throughput & Backpressure Load Test");
     let max_concurrent_limit = 8usize;
     let mut load_cfg = EngineConfig::default();
     load_cfg.limits.max_concurrent_requests = max_concurrent_limit;
@@ -753,6 +799,322 @@ async fn run_sample_bench() {
     };
 
     // -------------------------------------------------------------------------
+    // Suite 5: Deterministic Structured Extraction & Evidence Verifier Throughput
+    // -------------------------------------------------------------------------
+    println!("[5/7] Deterministic Structured Parser & Evidence Verifier Throughput");
+    let gold_schema: OntologySchema = serde_json::from_str(
+        include_str!("../../../datasets/gold/schema.json"),
+    )
+    .expect("parse gold schema");
+
+    let csv_rows = 5000usize;
+    let mut csv_buf = String::from("employee,role,company,city\n");
+    for i in 0..csv_rows {
+        csv_buf.push_str(&format!(
+            "Person {i},Engineer,Org {},City {}\n",
+            i % 50,
+            i % 20
+        ));
+    }
+    let t_csv = Instant::now();
+    let parsed_csv = structured::detect_and_parse(&csv_buf, "text/csv").expect("parse csv");
+    let map_csv = structured::deterministic_mapping(&parsed_csv.tables[0].headers, &gold_schema);
+    let mut csv_ent_count = 0usize;
+    structured::for_each_row(&parsed_csv.tables[0], &map_csv, &gold_schema, |e, _| {
+        csv_ent_count += e.len();
+    });
+    let csv_ms = t_csv.elapsed().as_secs_f64() * 1000.0;
+    let csv_rows_per_sec = (csv_rows as f64) / (csv_ms / 1000.0).max(1e-9);
+    assert!(csv_ent_count >= csv_rows);
+
+    let jsonl_rows = 1000usize;
+    let mut jsonl_buf = String::new();
+    for i in 0..jsonl_rows {
+        jsonl_buf.push_str(&format!(
+            "{{\"employee\":\"Person {i}\",\"role\":\"Engineer\",\"company\":\"Org {}\",\"city\":\"City {}\"}}\n",
+            i % 50,
+            i % 20
+        ));
+    }
+    let t_jsonl = Instant::now();
+    let parsed_jsonl =
+        structured::detect_and_parse(&jsonl_buf, "application/x-ndjson").expect("parse jsonl");
+    let map_jsonl =
+        structured::deterministic_mapping(&parsed_jsonl.tables[0].headers, &gold_schema);
+    let mut jsonl_ent_count = 0usize;
+    structured::for_each_row(&parsed_jsonl.tables[0], &map_jsonl, &gold_schema, |e, _| {
+        jsonl_ent_count += e.len();
+    });
+    let jsonl_ms = t_jsonl.elapsed().as_secs_f64() * 1000.0;
+    let jsonl_rows_per_sec = (jsonl_rows as f64) / (jsonl_ms / 1000.0).max(1e-9);
+    assert!(jsonl_ent_count >= jsonl_rows);
+
+    let yaml_rows = 500usize;
+    let mut yaml_buf = String::from("---\n");
+    for i in 0..yaml_rows {
+        yaml_buf.push_str(&format!(
+            "- employee: Person {i}\n  role: Engineer\n  company: Org {}\n  city: City {}\n",
+            i % 50,
+            i % 20
+        ));
+    }
+    let t_yaml = Instant::now();
+    let parsed_yaml =
+        structured::detect_and_parse(&yaml_buf, "application/yaml").expect("parse yaml");
+    let map_yaml = structured::deterministic_mapping(&parsed_yaml.tables[0].headers, &gold_schema);
+    let mut yaml_ent_count = 0usize;
+    structured::for_each_row(&parsed_yaml.tables[0], &map_yaml, &gold_schema, |e, _| {
+        yaml_ent_count += e.len();
+    });
+    let yaml_ms = t_yaml.elapsed().as_secs_f64() * 1000.0;
+    let yaml_rows_per_sec = (yaml_rows as f64) / (yaml_ms / 1000.0).max(1e-9);
+    assert!(yaml_ent_count >= yaml_rows);
+
+    let md_rows = 1000usize;
+    let mut md_buf = String::from("| employee | role | company | city |\n|---|---|---|---|\n");
+    for i in 0..md_rows {
+        md_buf.push_str(&format!(
+            "| Person {i} | Engineer | Org {} | City {} |\n",
+            i % 50,
+            i % 20
+        ));
+    }
+    let t_md = Instant::now();
+    let parsed_md = structured::detect_and_parse(&md_buf, "text/markdown").expect("parse md");
+    let map_md = structured::deterministic_mapping(&parsed_md.tables[0].headers, &gold_schema);
+    let mut md_ent_count = 0usize;
+    structured::for_each_row(&parsed_md.tables[0], &map_md, &gold_schema, |e, _| {
+        md_ent_count += e.len();
+    });
+    let markdown_ms = t_md.elapsed().as_secs_f64() * 1000.0;
+    let markdown_rows_per_sec = (md_rows as f64) / (markdown_ms / 1000.0).max(1e-9);
+    assert!(md_ent_count >= md_rows);
+
+    let verifier_checks = 2000usize;
+    let units: Vec<verify::Unit> = (0..200)
+        .map(|i| {
+            verify::Unit::new(format!(
+                "Mina Park {i} works for Lumen Labs {} in Busan and leads Project Aurora {i}.",
+                i % 25
+            ))
+        })
+        .collect();
+    let t_ver = Instant::now();
+    let mut verified_hits = 0usize;
+    for i in 0..verifier_checks {
+        let u = i % units.len();
+        let name = format!("Mina Park {u}");
+        if verify::match_name(&units, &[u], &[], &name).is_some() {
+            verified_hits += 1;
+        }
+    }
+    let verifier_ms = t_ver.elapsed().as_secs_f64() * 1000.0;
+    let verifications_per_sec = (verifier_checks as f64) / (verifier_ms / 1000.0).max(1e-9);
+    assert_eq!(verified_hits, verifier_checks);
+
+    println!(
+        "  CSV ({csv_rows} rows): {:.2}ms ({:.0} rows/s) | JSONL ({jsonl_rows}): {:.2}ms ({:.0} rows/s) | YAML ({yaml_rows}): {:.2}ms ({:.0} rows/s) | MD ({md_rows}): {:.2}ms ({:.0} rows/s)",
+        csv_ms, csv_rows_per_sec, jsonl_ms, jsonl_rows_per_sec, yaml_ms, yaml_rows_per_sec, markdown_ms, markdown_rows_per_sec
+    );
+    println!(
+        "  Evidence Verifier ({verifier_checks} exact checks): {:.2}ms ({:.0} checks/s)\n",
+        verifier_ms, verifications_per_sec
+    );
+
+    let structured_verifier = StructuredVerifierBenchResult {
+        csv_rows,
+        csv_ms,
+        csv_rows_per_sec,
+        jsonl_rows,
+        jsonl_ms,
+        jsonl_rows_per_sec,
+        yaml_rows,
+        yaml_ms,
+        yaml_rows_per_sec,
+        markdown_rows: md_rows,
+        markdown_ms,
+        markdown_rows_per_sec,
+        verifier_checks,
+        verifier_ms,
+        verifications_per_sec,
+    };
+
+    // -------------------------------------------------------------------------
+    // Suite 6: Incremental Chunk-Cache & SimHash Near-Duplicate Benchmark
+    // -------------------------------------------------------------------------
+    println!("[6/7] Incremental Chunk-Cache & SimHash Near-Duplicate Benchmark");
+    let inc_provider = Arc::new(DatasetBenchmarkProvider::new(
+        "inc_provider",
+        args.simulated_ai_ms.max(8),
+    ));
+    let inc_calls = inc_provider.call_counter();
+    let inc_strategy = GroundedV2Strategy::new(GroundedV2Config {
+        batch_chars: 220,
+        chunk_chars: 220,
+        max_parallel_calls: 1,
+        ..GroundedV2Config::default()
+    });
+    let mut paras: Vec<String> = (0..10)
+        .map(|i| {
+            format!(
+                "Section {i}: Lumen Labs {i} is based in Busan and employs Mina Park {i} to lead Project Aurora {i} using Helix Vision {i}."
+            )
+        })
+        .collect();
+    let doc_v1 = paras.join("\n\n");
+    paras[5] = "Section 5 (edited): Lumen Labs 5 relocated to Seoul and hired Daniel Ortiz to lead Project Comet using StarDB.".to_string();
+    let doc_v2 = paras.join("\n\n");
+
+    let inc_opts = ExtractionOptions {
+        schema_mode: SchemaMode::Strict,
+        output_format: OutputFormat::PropertyGraph,
+        extraction_strategy: "grounded_v2".to_string(),
+        provider: None,
+        ontology_schema: Some(gold_schema.clone()),
+        source_title: Some("inc_doc".to_string()),
+        source_author: None,
+    };
+    let inc_pre_cfg = PreprocessingConfig {
+        text_chunk_chars: 4000,
+        text_overlap_ratio: 0.0,
+        ..PreprocessingConfig::default()
+    };
+    let inc_metrics = Arc::new(ontology_engine::metrics::EngineMetrics::default());
+    let inc_sem = Arc::new(tokio::sync::Semaphore::new(4));
+    let inc_ctx = PipelineContext {
+        provider: inc_provider.clone(),
+        ai_semaphore: inc_sem,
+        metrics: inc_metrics,
+        filename: "inc_doc.txt".to_string(),
+    };
+
+    let pre_v1 = preprocess_input(doc_v1.as_bytes(), Some("text/plain"), &inc_pre_cfg)
+        .expect("preprocess v1");
+    let pre_v2 = preprocess_input(doc_v2.as_bytes(), Some("text/plain"), &inc_pre_cfg)
+        .expect("preprocess v2");
+
+    let calls_0 = inc_calls.load(Ordering::SeqCst);
+    let t_inc_cold = Instant::now();
+    let _ = inc_strategy
+        .extract(&pre_v1, &inc_opts, &inc_ctx)
+        .await
+        .expect("cold incremental extract");
+    let inc_cold_ms = t_inc_cold.elapsed().as_secs_f64() * 1000.0;
+    let inc_cold_calls = inc_calls.load(Ordering::SeqCst) - calls_0;
+
+    let calls_1 = inc_calls.load(Ordering::SeqCst);
+    let t_inc_warm = Instant::now();
+    let _ = inc_strategy
+        .extract(&pre_v2, &inc_opts, &inc_ctx)
+        .await
+        .expect("incremental edit extract");
+    let inc_warm_ms = t_inc_warm.elapsed().as_secs_f64() * 1000.0;
+    let inc_warm_calls = inc_calls.load(Ordering::SeqCst) - calls_1;
+    let inc_speedup = inc_cold_ms / inc_warm_ms.max(0.001);
+
+    let simhash_n = 2000usize;
+    let t_sh = Instant::now();
+    let mut sh_acc = 0u64;
+    for i in 0..simhash_n {
+        sh_acc ^= dedupe::simhash(&paras[i % paras.len()]);
+    }
+    let sh_ms = t_sh.elapsed().as_secs_f64() * 1000.0;
+    let simhash_ops_per_sec = (simhash_n as f64) / (sh_ms / 1000.0).max(1e-9);
+    assert_ne!(sh_acc, u64::MAX);
+
+    println!(
+        "  10-chunk doc (1 chunk edited): cold {} calls ({:.2}ms) -> incremental {} call ({:.2}ms) = {:.1}x speedup | SimHash: {:.0} ops/s\n",
+        inc_cold_calls, inc_cold_ms, inc_warm_calls, inc_warm_ms, inc_speedup, simhash_ops_per_sec
+    );
+
+    let incremental_cache = IncrementalCacheBenchResult {
+        chunks_total: 10,
+        cold_ai_calls: inc_cold_calls,
+        incremental_ai_calls: inc_warm_calls,
+        cold_ms: inc_cold_ms,
+        incremental_ms: inc_warm_ms,
+        speedup: inc_speedup,
+        simhash_ops_per_sec,
+    };
+
+    // -------------------------------------------------------------------------
+    // Suite 7: Multi-Format Serialization Benchmark
+    // -------------------------------------------------------------------------
+    println!("[7/7] Multi-Format Serialization Benchmark (500-entity graph)");
+    println!(
+        "{:<22} {:>10} {:>10} {:>10} {:>12}",
+        "Format", "Bytes", "Mean(ms)", "P95(ms)", "Ops/sec"
+    );
+    let (ser_schema, ser_raw_e, ser_raw_r) = synthetic_graph(500);
+    let (ser_e, ser_r) = resolve_entities_and_relations(ser_raw_e, ser_raw_r);
+    let sample_ir = OntologyIR {
+        meta: ExtractionMeta {
+            input_modality: Modality::Text,
+            schema_mode: SchemaMode::Strict,
+            extraction_strategy: "grounded_v2".to_string(),
+            cache_hit: false,
+            provider: "bench".to_string(),
+            model_used: "deterministic".to_string(),
+            elapsed_ms: 1,
+            cost_usd: Some(0.0),
+            tokens_in: Some(0),
+            tokens_out: Some(0),
+            ai_calls: Some(0),
+            route: Some("deterministic".to_string()),
+        },
+        schema: ser_schema,
+        entities: ser_e,
+        relations: ser_r,
+        proposed_extensions: Default::default(),
+        source: SourceMetadata {
+            title: "Bench Graph".to_string(),
+            kind: "text".to_string(),
+            author: None,
+            published_on: None,
+            summary: None,
+        },
+        passages: vec![],
+        glossary: vec![],
+        held: vec![],
+    };
+
+    let mut serialization_results = Vec::new();
+    for fmt in [
+        OutputFormat::PropertyGraph,
+        OutputFormat::JsonLd,
+        OutputFormat::AutoOntologyMcp,
+    ] {
+        let mut lats = Vec::with_capacity(args.iterations);
+        let mut out_bytes = 0usize;
+        for _ in 0..args.iterations {
+            let t = Instant::now();
+            let val = serialize_ir(&sample_ir, fmt);
+            let bytes = serde_json::to_vec(&val).expect("encode json");
+            lats.push(t.elapsed().as_secs_f64() * 1000.0);
+            out_bytes = bytes.len();
+        }
+        let stats = compute_stats(&lats);
+        let ops_per_sec = 1000.0 / stats.mean_ms.max(1e-6);
+        println!(
+            "{:<22} {:>10} {:>10.3} {:>10.3} {:>12.1}",
+            fmt.as_str(),
+            out_bytes,
+            stats.mean_ms,
+            stats.p95_ms,
+            ops_per_sec
+        );
+        serialization_results.push(SerializationBenchResult {
+            format: fmt.as_str().to_string(),
+            entities: sample_ir.entities.len(),
+            relations: sample_ir.relations.len(),
+            output_bytes: out_bytes,
+            stats,
+            ops_per_sec,
+        });
+    }
+    println!();
+
+    // -------------------------------------------------------------------------
     // Threshold Verification (--check)
     // -------------------------------------------------------------------------
     let mut check_failures = Vec::new();
@@ -791,23 +1153,25 @@ async fn run_sample_bench() {
             ));
         }
     }
-    if let Some(res200) = resolver_results.iter().find(|r| r.raw_entities == 200) {
-        if res200.resolve_stats.mean_ms > 500.0 {
+    if let Some(res500) = resolver_results.iter().find(|r| r.raw_entities == 500) {
+        if res500.resolve_stats.mean_ms > 25.0 {
             check_failures.push(format!(
-                "entity resolution (200) too slow: {:.2}ms > 500ms",
-                res200.resolve_stats.mean_ms
+                "entity resolution (500) too slow: {:.2}ms > 25ms",
+                res500.resolve_stats.mean_ms
             ));
         }
-        if res200.dedup_ratio < 0.25 {
+        if res500.dedup_ratio < 0.25 {
             check_failures.push(format!(
-                "entity resolution (200) dedup ratio too low: {:.2} < 0.25",
-                res200.dedup_ratio
+                "entity resolution (500) dedup ratio too low: {:.2} < 0.25",
+                res500.dedup_ratio
             ));
         }
-        if res200.violations != 0 {
+    }
+    for r in &resolver_results {
+        if r.violations != 0 {
             check_failures.push(format!(
-                "entity resolution (200) produced {} validation violations",
-                res200.violations
+                "entity resolution ({}) produced {} validation violations",
+                r.raw_entities, r.violations
             ));
         }
     }
@@ -819,6 +1183,38 @@ async fn run_sample_bench() {
     }
     if concurrency.succeeded == 0 {
         check_failures.push("concurrency load test had 0 succeeded requests".to_string());
+    }
+    if structured_verifier.csv_rows_per_sec < 10_000.0 {
+        check_failures.push(format!(
+            "CSV structured parser too slow: {:.0} rows/s < 10000",
+            structured_verifier.csv_rows_per_sec
+        ));
+    }
+    if structured_verifier.verifications_per_sec < 10_000.0 {
+        check_failures.push(format!(
+            "evidence verifier too slow: {:.0} checks/s < 10000",
+            structured_verifier.verifications_per_sec
+        ));
+    }
+    if incremental_cache.incremental_ai_calls >= incremental_cache.cold_ai_calls {
+        check_failures.push(format!(
+            "incremental chunk cache did not reduce AI calls ({} >= {})",
+            incremental_cache.incremental_ai_calls, incremental_cache.cold_ai_calls
+        ));
+    }
+    if incremental_cache.speedup < 2.0 {
+        check_failures.push(format!(
+            "incremental chunk cache speedup {:.2}x < 2.0x",
+            incremental_cache.speedup
+        ));
+    }
+    for s in &serialization_results {
+        if s.stats.mean_ms > 100.0 || s.output_bytes == 0 {
+            check_failures.push(format!(
+                "serialization ({}) failed gate: {:.2}ms, {} bytes",
+                s.format, s.stats.mean_ms, s.output_bytes
+            ));
+        }
     }
 
     let checks_passed = check_failures.is_empty();
@@ -832,6 +1228,9 @@ async fn run_sample_bench() {
         preprocessing: pre_results,
         entity_resolution: resolver_results,
         concurrency,
+        structured_verifier,
+        incremental_cache,
+        serialization: serialization_results,
         checks_passed,
         check_failures: check_failures.clone(),
     };

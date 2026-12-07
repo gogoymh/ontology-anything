@@ -1,0 +1,13 @@
+{
+  "key": "b57ec678135d30ca3770aa686f89c5241916f933ef6f28a8dff8e8ae8d88a2b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6dfe3ca410959eddd74b4578f4bfb2f87e2b8ab41fb314e6729d60ce5a2e908b",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_81\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"도담데이터\"\n      }\n    },\n    {\n      \"id\": \"ent_82\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"청주\"\n      }\n    },\n    {\n      \"id\": \"ent_83\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"별빛오더\"\n      }\n    },\n    {\n      \"id\": \"ent_84\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"소리박스\"\n      }\n    },\n    {\n      \"id\": \"ent_85\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"조준호\",\n        \"role\": \"매니저\"\n      }\n    },\n    {\n      \"id\": \"ent_86\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"강수빈\",\n        \"role\": \"매니저\"\n      }\n    },\n    {\n      \"id\": \"ent_87\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"도약\"\n      }\n    },\n    {\n      \"id\": \"ent_88\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"클라우드렌즈\"\n      }\n    },\n    {\n      \"id\": \"ent_89\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"무지개\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 2234,
+  "cached_tokens": 0,
+  "completion_tokens": 461,
+  "latency_ms": 3357,
+  "reported_cost_usd": 0.0025,
+  "recorded_at": "2026-12-07T02:09:04.806867+00:00"
+}

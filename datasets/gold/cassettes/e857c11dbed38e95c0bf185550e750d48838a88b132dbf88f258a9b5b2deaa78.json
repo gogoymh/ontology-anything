@@ -1,0 +1,13 @@
+{
+  "key": "e857c11dbed38e95c0bf185550e750d48838a88b132dbf88f258a9b5b2deaa78",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6be39ebb72dc01daff2e4e483bfafe96e30892f53bb8197e29c9d7baf6d8d2b3",
+  "content": "E|e1|Organization|Cobalt Harbor|s1,s4,s5\nE|e2|Location|Seattle|s1\nE|e3|Person|Elena Cruz|s4\nE|e4|Project|Project Beacon|s4\nE|e5|Product|PulseHub|s4,s5\nR|LOCATED_IN|e1|e2|s1\nR|WORKS_FOR|e3|e1|s4\nR|LEADS|e3|e4|s4\nR|USES|e4|e5|s4\nR|DEVELOPS|e1|e5|s5",
+  "prompt_tokens": 527,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 1459,
+  "reported_cost_usd": 0.0001111,
+  "recorded_at": "2026-12-07T02:05:39.505542+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fdec580d27002c2f2db44b555cd25d0ce161983fcc355a2c820e1a24b06eacc7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Red River Freight\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red River Freight is based in Houston\"},{\"id\":\"Houston\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red River Freight is based in Houston\"},{\"id\":\"Henry Ward\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Henry Ward works for Red River Freight\"},{\"id\":\"Project Bridge\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Henry Ward leads Project Bridge\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Red River Freight\",\"target_id\":\"Houston\",\"evidence\":\"Red River Freight is based in Houston\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Henry Ward\",\"target_id\":\"Red River Freight\",\"evidence\":\"Henry Ward works for Red River Freight\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Henry Ward\",\"target_id\":\"Project Bridge\",\"evidence\":\"Henry Ward leads Project Bridge\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Bridge\",\"target_id\":\"Red River Freight\",\"evidence\":\"Henry Ward works for Red River Freight... Henry Ward leads Project Bridge\",\"id\":\"rel_4\",\"properties\":{}}]}",
+  "prompt_tokens": 1316,
+  "cached_tokens": 0,
+  "completion_tokens": 278,
+  "latency_ms": 2571,
+  "reported_cost_usd": 0.0016345,
+  "recorded_at": "2026-12-07T02:09:53.295227+00:00"
+}

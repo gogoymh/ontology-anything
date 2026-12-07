@@ -1,0 +1,13 @@
+{
+  "key": "ea739e1239c32886ae2f34996655b665626b40f2345630c8eee318986bf1cae1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"Project Horizon\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[\"Project Horizon\"],\"evidence\":\"Project Horizon\"},{\"id\":\"North Wind Labs\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"North Wind Labs\"],\"evidence\":\"North Wind Labs\"},{\"id\":\"Rachel Scott\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Rachel Scott\"],\"evidence\":\"Rachel Scott\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"Project Horizon\",\"target_id\":\"North Wind Labs\",\"evidence\":\"Project Horizon is part of North Wind Labs\",\"id\":\"Project Horizon_PART_OF_North Wind Labs\",\"properties\":{\n  }\n},{\"type\":\"LEADS\",\"source_id\":\"Rachel Scott\",\"target_id\":\"Project Horizon\",\"evidence\":\"Rachel Scott leads Project Horizon\",\"id\":\"Rachel Scott_LEADS_Project Horizon\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"Rachel Scott\",\"target_id\":\"North Wind Labs\",\"evidence\":\"Rachel Scott works for North Wind Labs\",\"id\":\"Rachel Scott_WORKS_FOR_North Wind Labs\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 2392,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 2976,
+  "reported_cost_usd": 0.0020495,
+  "recorded_at": "2026-12-07T02:10:09.620465+00:00"
+}

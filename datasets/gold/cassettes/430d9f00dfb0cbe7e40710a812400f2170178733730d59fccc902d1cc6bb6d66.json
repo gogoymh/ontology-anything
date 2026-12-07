@@ -1,0 +1,13 @@
+{
+  "key": "430d9f00dfb0cbe7e40710a812400f2170178733730d59fccc902d1cc6bb6d66",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "38f1f151624642b32a3b7e737427632258919b214df1b815af6a9dc338d093a1",
+  "content": "E|e1|Organization|가온시스템즈|s1\nE|e2|Location|대구|s1\nE|e3|Product|코어플로우|s1\nE|e4|Person|윤지민|s2\nE|e5|Person|강현우|s2\nE|e6|Project|프로젝트 여명|s3\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s1\nR|WORKS_FOR|e4|e1|s2\nR|WORKS_FOR|e5|e1|s2\nR|LEADS|e4|e6|s3\nR|PART_OF|e6|e1|s3\nR|USES|e6|e3|s3",
+  "prompt_tokens": 560,
+  "cached_tokens": 0,
+  "completion_tokens": 188,
+  "latency_ms": 1811,
+  "reported_cost_usd": 0.0001312,
+  "recorded_at": "2026-12-07T02:26:46.201480+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "23ec36dd3a078e5e1ea5dc34995c45692ae2ac5821c9b79f71ffd159ae8f45c3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f9d9f08a73e2de8aac55ba0ed4f020330ccb157a9d0727af93313ea9121ae186",
+  "content": "O|f1o1|49,49,308,77|Bright Star Health\nO|f1o2|247,247,107,27|MedFlow\nO|f1o3|49,247,150,27|Product:\nT|t1|0-2000|Bright Star Health develops MedFlow.\nT|t2|2000-4000|Bright Star Health is located in Chicago.\nT|t3|4000-6000|Peter Young works for Bright Star Health.\nE|e1|Organization|Bright Star Health|f1o1,t1,t2,t3\nE|e2|Product|MedFlow|f1o2,t1\nE|e3|Location|Chicago|f1o3,t2\nE|e4|Person|Peter Young|t3\nR|DEVELOPS|e1|e2|f1o1,t1\nR|LOCATED_IN|e1|e3|f1o1,t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 1287,
+  "cached_tokens": 0,
+  "completion_tokens": 268,
+  "latency_ms": 8606,
+  "reported_cost_usd": 0.0002999,
+  "recorded_at": "2026-12-07T02:27:29.706915+00:00"
+}

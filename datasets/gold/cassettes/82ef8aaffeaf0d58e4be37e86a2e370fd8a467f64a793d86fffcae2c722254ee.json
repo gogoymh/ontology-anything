@@ -1,0 +1,13 @@
+{
+  "key": "82ef8aaffeaf0d58e4be37e86a2e370fd8a467f64a793d86fffcae2c722254ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "be4b2b5145fb387db035307327ebcd6ed87487862877435a4c78e8b15b7bfb2d",
+  "content": "{\"entities\":[{\"id\":\"Prague\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"Tundra Freight\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Tundra Freight\"},{\"id\":\"PathBox\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"PathBox\"},{\"id\":\"Vera Novak\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Novak\"],\"evidence\":\"Vera Novak\"},{\"id\":\"Project Quarry\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Project Quarry\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Tundra Freight\",\"target_id\":\"Prague\",\"evidence\":\"Tundra Freight operates from Prague\",\"id\":\"rel_1\",\"properties\":{\n  }\n},{\"type\":\"DEVELOPS\",\"source_id\":\"Tundra Freight\",\"target_id\":\"PathBox\",\"evidence\":\"Tundra Freight ... develops PathBox\",\"id\":\"rel_2\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"Vera Novak\",\"target_id\":\"Tundra Freight\",\"evidence\":\"Vera Novak works for Tundra Freight\",\"id\":\"rel_3\",\"properties\":{\n  }\n},{\"type\":\"LEADS\",\"source_id\":\"Vera Novak\",\"target_id\":\"Project Quarry\",\"evidence\":\"Novak leads Project Quarry\",\"id\":\"rel_4\",\"properties\":{\n  }\n},{\"type\":\"PART_OF\",\"source_id\":\"Project Quarry\",\"target_id\":\"Tundra Freight\",\"evidence\":\"Project Quarry, a Tundra Freight program\",\"id\":\"rel_5\",\"properties\":{\n  }\n},{\"type\":\"USES\",\"source_id\":\"Project Quarry\",\"target_id\":\"PathBox\",\"evidence\":\"Project Quarry uses PathBox\",\"id\":\"rel_6\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1106,
+  "cached_tokens": 0,
+  "completion_tokens": 402,
+  "latency_ms": 2543,
+  "reported_cost_usd": 0.001759,
+  "recorded_at": "2026-12-07T02:05:56.087467+00:00"
+}

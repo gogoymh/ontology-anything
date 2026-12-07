@@ -1,0 +1,13 @@
+{
+  "key": "36218b3a31c136adbe73c71a559032b99b004dc6500fa0469f1c8928053eb66f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "23431e7ed4da6b7f31d07e1935e5c130caff05c6bfd118c78235cb4940bc0d56",
+  "content": "E|e1|Organization|Umber Software|s2\nE|e2|Location|Krakow|s2\nE|e3|Product|LedgerSuite|s2\nE|e4|Person|Pia Kowalski|s3\nE|e5|Organization|Umber Software|s3\nE|e6|Project|Project Jade|s3\nE|e7|Project|Project Jade|s4\nE|e8|Product|LedgerSuite|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e5|s3\nR|LEADS|e4|e6|s3\nR|USES|e7|e8|s4",
+  "prompt_tokens": 523,
+  "cached_tokens": 0,
+  "completion_tokens": 182,
+  "latency_ms": 1603,
+  "reported_cost_usd": 0.0001251,
+  "recorded_at": "2026-12-07T02:26:47.805995+00:00"
+}

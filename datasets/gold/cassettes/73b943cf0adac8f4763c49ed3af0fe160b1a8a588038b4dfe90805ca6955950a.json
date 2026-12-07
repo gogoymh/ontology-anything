@@ -1,0 +1,13 @@
+{
+  "key": "73b943cf0adac8f4763c49ed3af0fe160b1a8a588038b4dfe90805ca6955950a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c1f65eb0aeedff18f4ed4f97a8c664502d3d6f67a709a1e0940ed66f2e4bf825",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Silver Crest Labs\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Silver Crest Labs\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Vancouver\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Vancouver\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"VaultLens\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"VaultLens\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Hannah Park\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Hannah Park\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Glacier\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Glacier\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1015,
+  "cached_tokens": 0,
+  "completion_tokens": 578,
+  "latency_ms": 2673,
+  "reported_cost_usd": 0.0022415,
+  "recorded_at": "2026-12-07T02:05:53.024194+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "76e77332762e5cd4190011e46769c2961f2b58e88627655abbab7708e28126c5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a75b8a453be9eecd3359c0cdbfb582ded8a195ead0a29edc2b9d1e5f0e5f61c9",
+  "content": "E|e1|Organization|Sable Systems|s1\nE|e2|Product|HelixOS|s2\nE|e3|Person|Theo Morales|s4,s7,s9\nE|e4|Organization|Sable Energy|s11\nE|e5|Product|TideOS|s12\nE|e6|Person|Jo Park|s14,s18\nE|e7|Person|Hugo Brooks|s15,s20\nE|e8|Organization|Quartz Energy|s23\nE|e9|Product|SparkStudio|s24\nE|e10|Product|WalletLens|s25\nE|e11|Person|Mia Kaur|s27,s29\nE|e12|Person|Mateo Mori|s28,s33\nE|e13|Project|Project Flint|s7\nE|e14|Project|Project Thistle|s9\nE|e15|Product|SignalDesk|s8\nE|e16|Product|CanvasOS|s10\nE|e17|Project|Project Jetty|s18\nE|e18|Product|AtlasBox|s19\nE|e19|Project|Project Echo|s20\nE|e20|Project|Project Delta|s29\nE|e21|Product|HarvestEngine|s30\nE|e22|Product|SproutLens|s31\nE|e23|Project|Project Orchard|s33\nE|e24|Product|BeaconBox|s34\nE|e25|Location|Busan|s1\nE|e26|Location|Quito|s11\nE|e27|Location|Berlin|s23\nR|LOCATED_IN|e1|e25|s1\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e3|e1|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s7\nR|LEADS|e3|e13|s7\nR|PART_OF|e13|e1|s7\nR|USES|e13|e15|s8\nR|LEADS|e3|e14|s9\nR|PART_OF|e14|e1|s9\nR|USES|e14|e16|s10\nR|LOCATED_IN|e4|e26|s11\nR|DEVELOPS|e4|e5|s12\nR|WORKS_FOR|e6|e4|s14\nR|WORKS_FOR|e7|e4|s15\nR|WORKS_FOR|e8|e4|s16\nR|WORKS_FOR|e9|e4|s17\nR|LEADS|e6|e17|s18\nR|PART_OF|e17|e4|s18\nR|USES|e17|e18|s19\nR|LEADS|e7|e20|s20\nR|PART_OF|e20|e4|s20\nR|USES|e20|e2|s21\nR|LOCATED_IN|e8|e27|s23\nR|DEVELOPS|e8|e9|s24\nR|DEVELOPS|e8|e10|s25\nR|WORKS_FOR|e11|e8|s27\nR|WORKS_FOR|e12|e8|s28\nR|LEADS|e11|e20|s29\nR|PART_OF|e20|e8|s29\nR|USES|e20|e21|s30\nR|USES|e20|e22|s31\nR|LEADS|e12|e23|s33\nR|PART_OF|e23|e8|s33\nR|USES|e23|e24|s34",
+  "prompt_tokens": 1037,
+  "cached_tokens": 0,
+  "completion_tokens": 996,
+  "latency_ms": 4619,
+  "reported_cost_usd": 0.0005021,
+  "recorded_at": "2026-12-07T02:26:52.383504+00:00"
+}

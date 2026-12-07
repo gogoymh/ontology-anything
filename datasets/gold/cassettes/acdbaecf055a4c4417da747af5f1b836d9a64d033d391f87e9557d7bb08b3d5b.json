@@ -1,0 +1,13 @@
+{
+  "key": "acdbaecf055a4c4417da747af5f1b836d9a64d033d391f87e9557d7bb08b3d5b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"summit-bio\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Summit Bio\"],\"evidence\":\"Summit Bio is based in Zurich.\"},{\"id\":\"zurich\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Zurich\"],\"evidence\":\"Summit Bio is based in Zurich.\"},{\"id\":\"clara-reid\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Clara Reid\"],\"evidence\":\"Clara Reid works for Summit Bio.\"},{\"id\":\"project-cedar\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[\"Project Cedar\"],\"evidence\":\"Clara Reid leads Project Cedar.\"},{\"id\":\"biolens\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[\"BioLens\"],\"evidence\":\"Project Cedar uses BioLens.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"summit-bio\",\"target_id\":\"zurich\",\"evidence\":\"Summit Bio is based in Zurich.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"clara-reid\",\"target_id\":\"summit-bio\",\"evidence\":\"Clara Reid works for Summit Bio.\"},{\"type\":\"LEADS\",\"source_id\":\"clara-reid\",\"target_id\":\"project-cedar\",\"evidence\":\"Clara Reid leads Project Cedar.\"},{\"type\":\"USES\",\"source_id\":\"project-cedar\",\"target_id\":\"biolens\",\"evidence\":\"Project Cedar uses BioLens.\"},{\"type\":\"PART_OF\",\"source_id\":\"project-cedar\",\"target_id\":\"summit-bio\",\"evidence\":\"Clara Reid works for Summit Bio. Clara Reid leads Project Cedar.\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 349,
+  "latency_ms": 3574,
+  "reported_cost_usd": 0.0021125,
+  "recorded_at": "2026-12-07T02:05:20.390860+00:00"
+}

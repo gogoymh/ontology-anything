@@ -1,0 +1,13 @@
+{
+  "key": "a3ea452e3be98e3bd973f238ee71fa1f611bb7621b918d10682b323635a8a1d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0b66b7da1acf9e86ce874798793ca22cf042f88ae7d25826e3f46ba5dcec3974",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"푸른솔테크\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 139,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"푸른솔테크는 수원에 본사를 둔 기업이다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"수원\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 139,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"푸른솔테크는 수원에 본사를 둔 기업이다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"박준호\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 139,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"박준호는 푸른솔테크 소속이며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"프로젝트 나침반\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 139,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 나침반를 이끈다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"스마트허브\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 139,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"푸른솔테크가 개발한 스마트허브\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1068,
+  "cached_tokens": 0,
+  "completion_tokens": 642,
+  "latency_ms": 3458,
+  "reported_cost_usd": 0.00246,
+  "recorded_at": "2026-12-07T02:05:23.452923+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f0d2a4856b95fb46bc0385a31c7ed54ab98594945d3e4eec3395d5f51f1ea4f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"pine-logistics\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Pine Logistics\" ] , \"evidence\" : \"Pine Logistics is based in Denver.\" } , { \"id\" : \"denver\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Denver\" ] , \"evidence\" : \"Pine Logistics is based in Denver.\" } , { \"id\" : \"cedar-health\" , \"type\" : \"Organization\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Cedar Health\" ] , \"evidence\" : \"Cedar Health is based in Boston.\" } , { \"id\" : \"boston\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Boston\" ] , \"evidence\" : \"Cedar Health is based in Boston.\" } , { \"id\" : \"nora-adams\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Nora Adams\" ] , \"evidence\" : \"Nora Adams works for Pine Logistics.\" } , { \"id\" : \"paul-baker\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Paul Baker\" ] , \"evidence\" : \"Paul Baker works for Cedar Health.\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"pine-logistics\" , \"target_id\" : \"denver\" , \"evidence\" : \"Pine Logistics is based in Denver.\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"cedar-health\" , \"target_id\" : \"boston\" , \"evidence\" : \"Cedar Health is based in Boston.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"nora-adams\" , \"target_id\" : \"pine-logistics\" , \"evidence\" : \"Nora Adams works for Pine Logistics.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"paul-baker\" , \"target_id\" : \"cedar-health\" , \"evidence\" : \"Paul Baker works for Cedar Health.\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 529,
+  "latency_ms": 4111,
+  "reported_cost_usd": 0.0026525,
+  "recorded_at": "2026-12-07T02:09:33.810012+00:00"
+}

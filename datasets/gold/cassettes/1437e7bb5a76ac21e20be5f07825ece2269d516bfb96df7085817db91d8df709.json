@@ -1,0 +1,13 @@
+{
+  "key": "1437e7bb5a76ac21e20be5f07825ece2269d516bfb96df7085817db91d8df709",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "70c20e71d8a522fe1e024868460041128b3651152d525574d3df5f1487f5752a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Martin Cook\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12083,\n          \"evidence\": \"Martin Cook works for Silver Peak Data\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Silver Peak Data\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12083,\n          \"evidence\": \"Martin Cook works for Silver Peak Data\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Denver\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12083,\n          \"evidence\": \"Silver Peak Data is based in Denver\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Quartz\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12083,\n          \"evidence\": \"Martin Cook leads Project Quartz\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 949,
+  "cached_tokens": 0,
+  "completion_tokens": 492,
+  "latency_ms": 3226,
+  "reported_cost_usd": 0.0019505,
+  "recorded_at": "2026-12-07T02:05:23.568247+00:00"
+}

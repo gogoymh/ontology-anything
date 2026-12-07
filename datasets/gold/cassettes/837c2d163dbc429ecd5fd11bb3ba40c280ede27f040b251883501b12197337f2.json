@@ -1,0 +1,13 @@
+{
+  "key": "837c2d163dbc429ecd5fd11bb3ba40c280ede27f040b251883501b12197337f2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4fe8f05bcde597bfc361b5dd7cd355cebee19188bd4b9eced413ae700546bf38",
+  "content": "E|e1|Person|Amara Okafor|s2\nE|e2|Organization|Quartz Energy|s2,s4,s5\nE|e3|Project|Project Pioneer|s3,s5\nE|e4|Product|GridHub|s4,s5\nE|e5|Location|Houston|s4\nR|WORKS_FOR|e1|e2|s2\nR|LEADS|e1|e3|s3\nR|LOCATED_IN|e2|e5|s4\nR|DEVELOPS|e2|e4|s4\nR|USES|e3|e4|s5\nR|PART_OF|e3|e2|s5",
+  "prompt_tokens": 516,
+  "cached_tokens": 0,
+  "completion_tokens": 165,
+  "latency_ms": 1793,
+  "reported_cost_usd": 0.0001176,
+  "recorded_at": "2026-12-07T02:26:46.183730+00:00"
+}

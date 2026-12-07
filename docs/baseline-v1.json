@@ -1,137 +1,159 @@
 {
-  "ufr": 0.025098149186763882,
-  "precision": 0.8429613011777902,
-  "recall": 0.5782437241511975,
-  "f1_entities": 0.7179612540487686,
-  "f1_relations": 0.6579299277881786,
-  "cost_usd_per_doc": 0.03615969890109891,
-  "cold_p50_ms": 38583.325667,
-  "cold_p95_ms": 128004.860083,
-  "peak_rss_bytes": 26509312,
-  "peak_heap_bytes": 1955252,
-  "fact_count": 14264,
+  "ufr": 0.022512643781049994,
+  "precision": 0.7970729087409927,
+  "recall": 0.6204577918684459,
+  "f1_entities": 0.732492166991278,
+  "f1_relations": 0.667857663701327,
+  "cost_usd_per_doc": 0.035728905633802814,
+  "cold_p50_ms": 36461.525166,
+  "cold_p95_ms": 129391.419459,
+  "peak_rss_bytes": 27181056,
+  "peak_heap_bytes": 2813528,
+  "fact_count": 22343,
   "detail": {
     "by_category": {
-      "audio": {
-        "docs": 5,
+      "adversarial": {
+        "docs": 16,
         "entities": {
-          "f1": 0.9047619047619048,
+          "f1": 0.8705882352941177,
+          "fn": 14,
+          "fp": 8,
+          "precision": 0.9024390243902439,
+          "recall": 0.8409090909090909,
+          "tp": 74
+        },
+        "output_facts": 171,
+        "relations": {
+          "f1": 0.8324324324324325,
+          "fn": 19,
+          "fp": 12,
+          "precision": 0.8651685393258427,
+          "recall": 0.8020833333333334,
+          "tp": 77
+        },
+        "ufr": 0.05847953216374269,
+        "unsupported": 10
+      },
+      "audio": {
+        "docs": 10,
+        "entities": {
+          "f1": 0.9523809523809523,
           "fn": 2,
           "fp": 2,
-          "precision": 0.9047619047619048,
-          "recall": 0.9047619047619048,
-          "tp": 19
+          "precision": 0.9523809523809523,
+          "recall": 0.9523809523809523,
+          "tp": 40
         },
-        "output_facts": 38,
+        "output_facts": 78,
         "relations": {
-          "f1": 0.7058823529411765,
-          "fn": 5,
+          "f1": 0.8857142857142858,
+          "fn": 3,
           "fp": 5,
-          "precision": 0.7058823529411765,
-          "recall": 0.7058823529411765,
-          "tp": 12
+          "precision": 0.8611111111111112,
+          "recall": 0.9117647058823529,
+          "tp": 31
         },
-        "ufr": 0.18421052631578946,
-        "unsupported": 7
+        "ufr": 0.0641025641025641,
+        "unsupported": 5
       },
       "image": {
-        "docs": 5,
+        "docs": 10,
         "entities": {
           "f1": 1.0,
           "fn": 0,
           "fp": 0,
           "precision": 1.0,
           "recall": 1.0,
-          "tp": 24
+          "tp": 48
         },
-        "output_facts": 44,
+        "output_facts": 88,
         "relations": {
           "f1": 1.0,
           "fn": 0,
           "fp": 0,
           "precision": 1.0,
           "recall": 1.0,
-          "tp": 20
+          "tp": 40
         },
         "ufr": 0.0,
         "unsupported": 0
       },
       "structured": {
-        "docs": 10,
+        "docs": 20,
         "entities": {
-          "f1": 0.7120076849183478,
-          "fn": 772,
-          "fp": 727,
-          "precision": 0.7182170542635659,
-          "recall": 0.7059047619047619,
-          "tp": 1853
+          "f1": 0.7082180956143815,
+          "fn": 1217,
+          "fp": 1737,
+          "precision": 0.673618940248027,
+          "recall": 0.746563931695127,
+          "tp": 3585
         },
-        "output_facts": 4751,
+        "output_facts": 10271,
         "relations": {
-          "f1": 0.656444099378882,
-          "fn": 1290,
-          "fp": 480,
-          "precision": 0.7789037309995394,
-          "recall": 0.5672593089567259,
-          "tp": 1691
+          "f1": 0.629753409809412,
+          "fn": 2636,
+          "fp": 1463,
+          "precision": 0.7043847241867044,
+          "recall": 0.569421757595557,
+          "tp": 3486
         },
-        "ufr": 0.0027362660492527887,
-        "unsupported": 13
+        "ufr": 0.014020056469671891,
+        "unsupported": 144
       },
       "text": {
-        "docs": 66,
+        "docs": 76,
         "entities": {
-          "f1": 0.7188889897431242,
-          "fn": 2522,
-          "fp": 575,
-          "precision": 0.8732083792723263,
-          "recall": 0.6109225547670472,
-          "tp": 3960
+          "f1": 0.746147358736487,
+          "fn": 2596,
+          "fp": 715,
+          "precision": 0.8718867586454041,
+          "recall": 0.6521039935674082,
+          "tp": 4866
         },
-        "output_facts": 9380,
+        "output_facts": 11632,
         "relations": {
-          "f1": 0.6573853484216796,
-          "fn": 4172,
-          "fp": 430,
-          "precision": 0.9112487100103199,
-          "recall": 0.5141492954466054,
-          "tp": 4415
+          "f1": 0.6895773234667001,
+          "fn": 4397,
+          "fp": 553,
+          "precision": 0.9086101470831267,
+          "recall": 0.555634158665993,
+          "tp": 5498
         },
-        "ufr": 0.03550106609808102,
+        "ufr": 0.02862792297111417,
         "unsupported": 333
       },
       "video": {
-        "docs": 5,
+        "docs": 10,
         "entities": {
-          "f1": 0.7058823529411764,
-          "fn": 2,
-          "fp": 13,
-          "precision": 0.5806451612903226,
-          "recall": 0.9,
-          "tp": 18
+          "f1": 0.7326732673267327,
+          "fn": 3,
+          "fp": 24,
+          "precision": 0.6065573770491803,
+          "recall": 0.925,
+          "tp": 37
         },
-        "output_facts": 51,
+        "output_facts": 103,
         "relations": {
-          "f1": 0.6486486486486486,
-          "fn": 5,
-          "fp": 8,
-          "precision": 0.6,
-          "recall": 0.7058823529411765,
-          "tp": 12
+          "f1": 0.7105263157894737,
+          "fn": 7,
+          "fp": 15,
+          "precision": 0.6428571428571429,
+          "recall": 0.7941176470588235,
+          "tp": 27
         },
-        "ufr": 0.09803921568627451,
-        "unsupported": 5
+        "ufr": 0.10679611650485436,
+        "unsupported": 11
       }
     },
-    "dataset_version": "1.0.0",
-    "docs": 91,
+    "dataset_version": "2.0.0",
+    "docs": 142,
     "entities": {
-      "f1": 0.7179612540487686,
-      "fn": 3298,
-      "fp": 1317,
-      "precision": 0.8168544013350021,
-      "recall": 0.6404273877017008,
-      "tp": 5874
+      "f1": 0.732492166991278,
+      "fn": 3832,
+      "fp": 2486,
+      "precision": 0.7767600574712644,
+      "recall": 0.6929979170004807,
+      "tp": 8650
     },
     "errors": [
       "table_05: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Project' is missing required property 'name'; [MISSING_REQUIRED_PROPERTY] e",
@@ -145,20 +167,21 @@
       "long_text_30: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_4' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_RE",
       "long_text_32: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_3' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_RE",
       "long_text_33: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_48' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_R",
-      "long_text_35: validation failed after retries: [INVALID_RELATION_TARGET] relation 'rel_88' of type 'LOCATED_IN' expects target type 'Location' but got 'Product'"
+      "long_text_35: validation failed after retries: [INVALID_RELATION_TARGET] relation 'rel_88' of type 'LOCATED_IN' expects target type 'Location' but got 'Product'",
+      "adv_15: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Organization' is missing required property 'name'; [MISSING_REQUIRED_PROPER"
     ],
-    "frozen_at": "2026-12-07T00:55:40.210937+00:00",
+    "frozen_at": "2026-12-07T03:40:08.094061+00:00",
     "price_snapshot": "2026-12-06",
     "relations": {
-      "f1": 0.6579299277881786,
-      "fn": 5472,
-      "fp": 923,
-      "precision": 0.8695037466421603,
-      "recall": 0.5291688177594218,
-      "tp": 6150
+      "f1": 0.667857663701327,
+      "fn": 7062,
+      "fp": 2048,
+      "precision": 0.8172570714731864,
+      "recall": 0.5646384316626595,
+      "tp": 9159
     },
     "split": "test",
     "strategy": "map_reduce_v1",
-    "unsupported": 358
+    "unsupported": 503
   }
 }

@@ -1,0 +1,13 @@
+{
+  "key": "e69fba77be0a47ce47b57ac853bc5612c019a67dc39cb5efbd0adea5d9a6048e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c1a6b7e3e24f3c9a865024cc15dd24e6aec2c2b78f64057438284cbb8dd4e1a8",
+  "content": "E|e1|Organization|Willow Metals|s1\nE|e2|Location|Montreal|s1\nE|e3|Product|PulseEngine|s2\nE|e4|Person|Ivy Kowalski|s4\nE|e5|Person|Ari Costa|s4\nE|e6|Person|Yara Demir|s5\nE|e7|Person|Ella Singh|s6\nE|e8|Project|Project Umbra|s8\nE|e9|Product|HelixOS|s9\nE|e10|Project|Project Yarrow|s10\nE|e11|Product|PulseEngine|s11\nE|e12|Organization|Tessellate Payments|s13\nE|e13|Location|Dublin|s13\nE|e14|Product|BeaconStudio|s14\nE|e15|Product|ArmOS|s15\nE|e16|Person|Jo Larsen|s16\nE|e17|Person|Hugo Price|s17\nE|e18|Person|Mei Nguyen|s18\nE|e19|Project|Project Sequoia|s19\nE|e20|Product|SparkEngine|s20\nE|e21|Organization|Harbor Freight|s21\nE|e22|Location|Dublin|s21\nE|e23|Product|VectorOS|s22\nE|e24|Product|CareBox|s24\nE|e25|Person|Jonas Becker|s25\nE|e26|Person|Bea Moreau|s25\nE|e27|Person|Uma Moreau|s26\nE|e28|Project|Project Onyx|s27\nE|e29|Project|Project Pioneer|s29\nE|e30|Product|VectorFlow|s28\nE|e31|Product|TideDesk|s30\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|WORKS_FOR|e5|e1|s4\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s6\nR|WORKS_FOR|e17|e12|s17\nR|WORKS_FOR|e18|e12|s18\nR|WORKS_FOR|e16|e12|s16\nR|WORKS_FOR|e25|e21|s25\nR|WORKS_FOR|e26|e21|s25\nR|WORKS_FOR|e27|e21|s26\nR|LEADS|e7|e8|s8\nR|PART_OF|e8|e1|s8\nR|USES|e8|e9|s9\nR|LEADS|e7|e10|s10\nR|PART_OF|e10|e1|s10\nR|USES|e10|e3|s11\nR|LOCATED_IN|e12|e13|s13\nR|DEVELOPS|e12|e14|s14\nR|DEVELOPS|e12|e15|s15\nR|LEADS|e17|e19|s19\nR|PART_OF|e19|e12|s19\nR|USES|e19|e20|s20\nR|LOCATED_IN|e21|e22|s21\nR|DEVELOPS|e21|e23|s22\nR|DEVELOPS|e21|e24|s24\nR|LEADS|e25|e28|s27\nR|PART_OF|e28|e21|s27\nR|USES|e28|e30|s28\nR|LEADS|e27|e29|s29\nR|PART_OF|e29|e21|s29\nR|USES|e29|e31|s30\nR|USES|e29|e30|s31\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s6\nR|WORKS_FOR|e17|e12|s17\nR|WORKS_FOR|e18|e12|s18\nR|WORKS_FOR|e16|e12|s16\nR|WORKS_FOR|e25|e21|s25\nR|WORKS_FOR|e26|e21|s25\nR|WORKS_FOR|e27|e21|s26",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 1160,
+  "latency_ms": 5328,
+  "reported_cost_usd": 0.0005631,
+  "recorded_at": "2026-12-07T02:26:52.853567+00:00"
+}

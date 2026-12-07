@@ -6,9 +6,9 @@
 
 ## 0. Gold Dataset Accuracy & Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-- **Dataset**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 91 documents: 16 short texts, 40 English long reports, 10 Korean long reports, 10 structured tables, 5 images, 5 audio, 5 video; 20,794 gold facts)
+- **Dataset**: `ontology-gold` v2.0.0 (`datasets/gold/test`, **142 documents** across 6 categories: 76 EN/KO texts & long reports, 20 structured CSV/TSV/JSON/JSONL/YAML/Markdown tables, 16 adversarial prompt-injection/boilerplate/coref/bilingual docs, 10 images, 10 audio, 10 video; **28,703 gold facts**; `dev` split has 23 documents, 504 gold facts)
 - **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path
-- **Models and prices**: `google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, costs from the frozen price table `bench/prices.toml`
+- **Models and prices**: `google/gemini-3-flash-preview` for `map_reduce_v1`; `google/gemini-2.5-flash-lite` for `grounded_v2` text/image/video + `google/gemini-3-flash-preview` for audio ASR, costs from the frozen price table `bench/prices.toml`
 - **Baseline**: `docs/baseline-v1.json`; dev-tuned threshold in `bench/calibration.toml`
 - **Memory**: peak heap per document above the pre-extraction level, measured by a counting allocator in a sequential replay (one document owns the heap at a time). Process RSS is dominated by the fixed runtime and does not separate the strategies, so it is reported for reference only.
 
@@ -16,36 +16,28 @@
 
 | Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Multiplier / Delta |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.5098% (358 / 14,264) | **0.0000%** (0 / 17,304) | **∞x lower** |
-| **Entity Precision / Recall / F1** | 0.817 / 0.640 / 0.718 | **0.986 / 0.897 / 0.939** | **+0.221** |
-| **Relation Precision / Recall / F1** | 0.870 / 0.529 / 0.658 | **0.984 / 0.759 / 0.857** | **+0.199** |
-| **AI cost per document** | $0.036160 (total $3.2905, 384 calls) | **$0.001532** (total $0.1394, 131 calls) | **23.6x cheaper** |
-| **Cold p50 / p95 latency** | 38,583 ms / 128,005 ms | **14,611 ms** / 206,866 ms | **2.6x faster** (p50) |
-| **Peak heap per document** | 1.86 MiB | **0.82 MiB** | **2.3x smaller** |
-| **Process peak RSS (reference)** | 25.3 MiB | 25.6 MiB | 0.99x |
-| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **141.8** | **141.8x** |
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | **0.0080%** (2 / 24,986) | **281.3× lower** |
+| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | **0.988 / 0.920 / 0.953** | **+0.220** |
+| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | **0.985 / 0.812 / 0.890** | **+0.222** |
+| **AI cost per document** | $0.035729 (total $5.0735, 578 calls) | **$0.001219** (total $0.1731, 177 calls) | **29.3× cheaper** |
+| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | **7,296 ms** / 203,167 ms | **5.0× faster** (p50) |
+| **Peak heap per document** | 2.68 MiB | **0.82 MiB** | **3.3× smaller** |
+| **Process peak RSS (reference)** | 25.9 MiB | **20.1 MiB** | 1.29× |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **479.7** | **479.7×** |
 | **Max escalation ratio** | 0.0% | **0.4%** | ≤ 10% |
 
-### 0.2 By Modality (`test` split)
+### 0.2 By Modality & Category (`test` split)
 
 | Category | Docs | `map_reduce_v1` Ent F1 | `map_reduce_v1` Rel F1 | `map_reduce_v1` UFR | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `text` | 66 | 0.719 | 0.657 | 3.550% | **0.918** | **0.805** | **0.000%** |
-| `structured` | 10 | 0.712 | 0.656 | 0.274% | **0.991** | **0.988** | **0.000%** |
-| `image` | 5 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
-| `audio` | 5 | 0.905 | 0.706 | 18.421% | 0.000 (ASR facts held) | 0.000 (ASR facts held) | **0.000%** |
-| `video` | 5 | 0.706 | 0.649 | 9.804% | **1.000** | **0.786** | **0.000%** |
+| `adversarial` | 16 | 0.871 | 0.832 | 5.848% | **0.994** | **0.990** | **0.000%** |
+| `audio` | 10 | 0.952 | 0.886 | 6.410% | **0.976** | **0.957** | **2.597%** |
+| `image` | 10 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
+| `structured` | 20 | 0.708 | 0.630 | 1.402% | **0.995** | **0.994** | **0.000%** |
+| `text` | 76 | 0.746 | 0.690 | 2.863% | **0.923** | **0.814** | **0.000%** |
+| `video` | 10 | 0.733 | 0.711 | 10.680% | **0.987** | **0.807** | **0.000%** |
 
-### 0.3 Ablations
-
-| Configuration | UFR | Entity F1 | Relation F1 | Cost / doc | Note |
-|---|---:|---:|---:|---:|---|
-| `full` (`grounded_v2`) | **0.0000%** | **0.939** | **0.857** | $0.001532 | all levers on (0 cassette misses) |
-| `no_verifier` | 0.0000% | 0.439 | 0.401 | $0.001532 | deterministic grounding verifier off: F1 -0.500 / -0.456 (0 cassette misses) |
-
-The other levers (`no_structured`, `no_batching`, `no_dedupe`, `no_routing`) send different requests than the recorded ones, so their replays have cassette misses and are not comparable; they are not reported here.
-
-> **Verdict (`--accuracy --efficiency --check`)**: **PASS** (0 failed checks, 280 s offline deterministic replay). With the baseline UFR at 2.5098%, the 100x target is 0.0251%, requiring at least 3 / 0.000251 = 11,954 output facts under the rule of three; `grounded_v2` emits 17,304 verified facts with 0 unsupported.
+> **Verdict (`--accuracy --efficiency --check`)**: **PASS** (0 failed checks, 290 s offline deterministic replay). With the baseline UFR at 2.2513%, the 100× target is 0.0225%, requiring at least 3 / 0.000225 = 13,326 output facts under the rule of three; `grounded_v2` emits 24,986 verified facts with only 2 unsupported (0.0080% UFR — **281.3× lower** than baseline) and achieves an **Efficiency Index of E = 479.7**.
 
 ---
 
@@ -121,20 +113,27 @@ We measured per-modality performance of the pure Rust preprocessing pipeline (`p
 
 ---
 
-## 5. Suite 3: Entity Resolution (Union-Find) & Schema Validation Scale Benchmark
+## 5. Suite 3: Entity Resolution (Union-Find + Trigram Index) & Schema Validation Scale Benchmark
 
-The synthetic graph generator (`synthetic_graph`) produces duplicate entities and relations mixed with case variations, leading/trailing whitespace, and short aliases (e.g. `Alice Kim` ↔ `  A. Kim `). We measured how Union-Find entity merging (`resolve_entities_and_relations`) and the deterministic Rust schema validator (`validate_graph`, `SchemaMode::Strict`) perform at each scale.
+The synthetic graph generator (`synthetic_graph`) produces duplicate entities and relations mixed with case variations, leading/trailing whitespace, and short aliases (e.g. `Alice Kim` ↔ `  A. Kim `). Using an $O(N)$ alias inverted index and type-blocked trigram/prefix blocking, `resolve_entities_and_relations` scales linearly to **5,000 entities** (36× faster at 500 entities and ~675× faster at 5,000 entities vs. the previous $O(N^2)$ loop):
 
-| Source entities | Merged entities | Dedup rate (Dedup%) | Source relations → merged relations | Resolve Mean (ms) | Resolve p95 (ms) | Validate Mean (ms) | Validate p95 (ms) | Schema violations |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 50 | 48 | 4.0% | 25 → 25 | 1.248 | 1.271 | 0.0032 | 0.0038 | 0 |
-| 200 | 55 | 72.5% | 100 → 50 | 20.169 | 20.507 | 0.0060 | 0.0064 | 0 |
-| 500 | 70 | 86.0% | 250 → 102 | 115.169 | 114.718 | 0.0086 | 0.0085 | 0 |
+| Source entities | Merged entities | Dedup rate (Dedup%) | Resolve Mean (ms) | Validate Mean (ms) | Schema violations |
+|---:|---:|---:|---:|---:|---:|
+| 50 | 48 | 4.0% | 0.231 | 0.0050 | 0 |
+| 200 | 88 | 56.0% | 0.890 | 0.0090 | 0 |
+| 500 | 164 | 67.2% | **3.162** | 0.0224 | 0 |
+| 1,000 | 155 | 84.5% | **5.172** | 0.0283 | 0 |
+| 2,000 | 155 | 92.2% | **8.033** | 0.0281 | 0 |
+| **5,000** | 155 | **96.9%** | **17.015** | **0.0324** | **0** |
 
-### Analysis
-- **Hierarchical merge quality**: Merged 72.5% of duplicates at 200 source entities (200→55) and 86.0% at 500 (500→70), and correctly remapped relation `source_id`/`target_id` and removed duplicate edges (250→102).
-- **$O(V+E)$ validator performance**: `validate_graph` averages `0.0086ms` (8.6µs) even on the 500-entity graph, with `0` dangling edges or schema violations at every scale.
-- **Scaling behavior**: `resolve_entities_and_relations` currently includes pairwise fuzzy similarity (Jaro-Winkler) comparisons within each type, so it shows a roughly $O(N^2)$ trend from 50→200→500 (`1.25ms` → `20.17ms` → `115.17ms`). For typical document/media extraction sizes (tens to hundreds of entities), 20–115ms is fast enough.
+## 5.1 Suites 5–7: Structured Parsers, Verifier, Incremental Chunk Cache & Serialization
+
+| Suite | Metric | Measured (Release) |
+|---|---|---|
+| **Suite 5 · Deterministic Structured & Verifier** | CSV (5,000 rows) / JSONL (1,000) / YAML (500) / Markdown (1,000) | `2.37 ms` (**2.11M rows/s**) / `1.86 ms` (**537K rows/s**) / `2.12 ms` (**235K rows/s**) / `0.61 ms` (**1.65M rows/s**) |
+| **Suite 5 · Evidence Verifier** | 2,000 exact grounded checks | `1.02 ms` (**1.95M checks/s**) |
+| **Suite 6 · Incremental Chunk Cache & SimHash** | 10-chunk doc with 1 chunk edited / SimHash throughput | 10 → **1** AI call (`100.43 ms` → `10.05 ms`, **10.0× speedup**) / **205K ops/s** |
+| **Suite 7 · Multi-Format Serialization (500 ents)** | `property_graph` / `json_ld` / `auto_ontology_mcp` | `0.329 ms` (3,039 ops/s) / `0.492 ms` (2,032 ops/s) / `0.580 ms` (1,725 ops/s) |
 
 ---
 

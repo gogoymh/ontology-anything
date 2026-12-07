@@ -1,0 +1,13 @@
+{
+  "key": "fdbe2ea401b88c33df7fc174aa097aa51adb0f658c36bb44acac5afeb9031838",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "296a24234b82e3e45fd1fa4563a100ef09f1d59396f902b2d48e0aaab1fd902e",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Summit Bio\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Summit Bio\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Summit Bio is based in Zurich.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Zurich\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Zurich\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Summit Bio is based in Zurich.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Clara Reid\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Clara Reid\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Clara Reid works for Summit Bio.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Project Cedar\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Cedar\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Clara Reid leads Project Cedar.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"aliases\": [\n        \"BioLens\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"BioLens\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Cedar uses BioLens.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1026,
+  "cached_tokens": 0,
+  "completion_tokens": 615,
+  "latency_ms": 3584,
+  "reported_cost_usd": 0.002358,
+  "recorded_at": "2026-12-07T02:05:23.976179+00:00"
+}

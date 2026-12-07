@@ -274,6 +274,9 @@ fn make_lane(a: &Args, budget_usd: f64) -> Lane {
     let mode = if a.live { CassetteMode::Record { budget_usd } } else { CassetteMode::Replay };
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
+    if a.live {
+        cfg.provider.openrouter.timeout_secs = 180;
+    }
     let inner: Arc<dyn ModelProvider> = if a.live {
         Arc::new(OpenRouterProvider::new(cfg.provider.openrouter.clone()).unwrap_or_else(|e| die(&e.to_string())))
     } else {

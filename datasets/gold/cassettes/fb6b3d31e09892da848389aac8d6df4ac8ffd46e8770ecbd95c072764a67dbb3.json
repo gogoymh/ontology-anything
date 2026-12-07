@@ -1,0 +1,13 @@
+{
+  "key": "fb6b3d31e09892da848389aac8d6df4ac8ffd46e8770ecbd95c072764a67dbb3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b113c35ed18ee37a2f445c2b7c6d3ecb64f8290a29c622c5fe9645434089b58e",
+  "content": "T|t1|0-1800|Team standup summary.\nT|t2|1800-4900|Martin Cook works for Silver Peak Data.\nT|t3|4900-7900|Silver Peak Data is based in Denver.\nT|t4|7900-12083|Martin Cook leads Project Quartz.\nE|e1|Person|Martin Cook|t2,t4\nE|e2|Organization|Silver Peak Data|t2,t3\nE|e3|Location|Denver|t3\nE|e4|Project|Project Quartz|t4\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 892,
+  "cached_tokens": 0,
+  "completion_tokens": 210,
+  "latency_ms": 2318,
+  "reported_cost_usd": 0.0012275,
+  "recorded_at": "2026-12-07T03:26:51.471946+00:00"
+}

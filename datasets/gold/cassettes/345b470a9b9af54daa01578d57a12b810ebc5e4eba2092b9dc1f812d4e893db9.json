@@ -1,0 +1,13 @@
+{
+  "key": "345b470a9b9af54daa01578d57a12b810ebc5e4eba2092b9dc1f812d4e893db9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Martin Cook\",\"type\":\"Person\",\"properties\" : {  \n  }, \"aliases\": [], \"evidence\": \"Martin Cook works for Silver Peak Data\"}, {\"id\":\"Silver Peak Data\",\"type\":\"Organization\",\"properties\" : {  \n  }, \"aliases\": [], \"evidence\": \"Martin Cook works for Silver Peak Data\"}, {\"id\":\"Denver\",\"type\":\"Location\",\"properties\" : {  \n  }, \"aliases\": [], \"evidence\": \"Silver Peak Data is based in Denver\"}, {\"id\":\"Project Quartz\",\"type\":\"Project\",\"properties\" : {  \n  }, \"aliases\": [], \"evidence\": \"Martin Cook leads Project Quartz\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Martin Cook\",\"target_id\":\"Silver Peak Data\",\"evidence\":\"Martin Cook works for Silver Peak Data\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Silver Peak Data\",\"target_id\":\"Denver\",\"evidence\":\"Silver Peak Data is based in Denver\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Martin Cook\",\"target_id\":\"Project Quartz\",\"evidence\":\"Martin Cook leads Project Quartz\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Quartz\",\"target_id\":\"Silver Peak Data\",\"evidence\":\"Martin Cook leads Project Quartz [at Silver Peak Data]\",\"id\":\"rel_4\",\"properties\":{}}]}",
+  "prompt_tokens": 1334,
+  "cached_tokens": 0,
+  "completion_tokens": 307,
+  "latency_ms": 3501,
+  "reported_cost_usd": 0.0017395,
+  "recorded_at": "2026-12-07T02:05:20.341187+00:00"
+}

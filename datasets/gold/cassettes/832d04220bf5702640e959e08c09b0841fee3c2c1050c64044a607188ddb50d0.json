@@ -1,0 +1,13 @@
+{
+  "key": "832d04220bf5702640e959e08c09b0841fee3c2c1050c64044a607188ddb50d0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"silver-peak-energy\",\n      \"type\": \"Organization\",\n      \"properties\": {\n              },\n      \"aliases\": [\n        \"Silver Peak Energy\"\n      ],\n      \"evidence\": \"Silver Peak Energy develops VoltTrack\"\n    },\n    {\n      \"id\": \"volttrack\",\n      \"type\": \"Product\",\n      \"properties\": {\n          },\n      \"aliases\": [\n        \"VoltTrack\"\n      ],\n      \"evidence\": \"Product: VoltTrack\"\n    },\n    {\n      \"id\": \"project-comet\",\n      \"type\": \"Project\",\n      \"properties\": {\n          },\n      \"aliases\": [\n        \"Project Comet\"\n      ],\n      \"evidence\": \"Project Comet uses VoltTrack\"\n    },\n    {\n      \"id\": \"daniel-ross\",\n      \"type\": \"Person\",\n      \"properties\": {\n          },\n      \"aliases\": [\n        \"Daniel Ross\"\n      ],\n      \"evidence\": \"Daniel Ross leads Project Comet\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"DEVELOPS\",\n      \"source_id\": \"silver-peak-energy\",\n      \"target_id\": \"volttrack\",\n      \"evidence\": \"Silver Peak Energy develops VoltTrack\"\n    },\n    {\n      \"type\": \"USES\",\n      \"source_id\": \"project-comet\",\n      \"target_id\": \"volttrack\",\n      \"evidence\": \"Project Comet uses VoltTrack\"\n    },\n    {\n      \"type\": \"PART_OF\",\n      \"source_id\": \"project-comet\",\n      \"target_id\": \"silver-peak-energy\",\n      \"evidence\": \"Project Comet is part of Silver Peak Energy\"\n    },\n    {\n      \"type\": \"LEADS\",\n      \"source_id\": \"daniel-ross\",\n      \"target_id\": \"project-comet\",\n      \"evidence\": \"Daniel Ross leads Project Comet\"\n    }\n  ]\n}",
+  "prompt_tokens": 2472,
+  "cached_tokens": 0,
+  "completion_tokens": 484,
+  "latency_ms": 4937,
+  "reported_cost_usd": 0.0028585,
+  "recorded_at": "2026-12-07T02:10:29.102484+00:00"
+}

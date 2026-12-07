@@ -1,0 +1,13 @@
+{
+  "key": "c2b724f1fae2771925869783ed0c7739e296aa131a67b3b58d03097a3a16a793",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "95d0c262a9e3e29b1f4d2573162a5fc4c800f24bfde573d775fa6906639d24b7",
+  "content": "E|e1|Organization|해솔바이오|s2\nE|e2|Location|청주|s2\nE|e3|Product|맑은스캔|s2,s4\nE|e4|Person|서예린|s3\nE|e5|Project|프로젝트 열매|s3,s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|USES|e5|e3|s4\nR|PART_OF|e5|e1|s3",
+  "prompt_tokens": 550,
+  "cached_tokens": 0,
+  "completion_tokens": 165,
+  "latency_ms": 1467,
+  "reported_cost_usd": 0.000121,
+  "recorded_at": "2026-12-07T02:26:47.458449+00:00"
+}

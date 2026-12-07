@@ -97,6 +97,8 @@ impl Levers {
 pub struct GroundedV2Config {
     /// Rung-2 model. `None` uses the provider default for the modality.
     pub small_model: Option<String>,
+    /// Rung-2 model override for audio (ASR benefits from a stronger acoustic model).
+    pub audio_model: Option<String>,
     /// Rung-3 model. `None` uses the provider default for the modality.
     pub escalation_model: Option<String>,
     pub confidence_threshold: f32,
@@ -111,11 +113,13 @@ pub struct GroundedV2Config {
 }
 
 pub const DEFAULT_SMALL_MODEL: &str = "google/gemini-2.5-flash-lite";
+pub const DEFAULT_AUDIO_MODEL: &str = "google/gemini-3-flash-preview";
 
 impl Default for GroundedV2Config {
     fn default() -> Self {
         Self {
             small_model: Some(DEFAULT_SMALL_MODEL.to_string()),
+            audio_model: Some(DEFAULT_AUDIO_MODEL.to_string()),
             escalation_model: None,
             confidence_threshold: Calibration::frozen().confidence_threshold,
             max_escalation_ratio: 0.10,
@@ -344,7 +348,13 @@ impl GroundedV2Strategy {
             .provider
             .as_ref()
             .and_then(|p| p.model.clone())
-            .or_else(|| self.cfg.small_model.clone())
+            .or_else(|| {
+                if m == Modality::Audio {
+                    self.cfg.audio_model.clone().or_else(|| self.cfg.small_model.clone())
+                } else {
+                    self.cfg.small_model.clone()
+                }
+            })
             .unwrap_or_else(|| ctx.provider.default_model_for(m))
     }
 
@@ -776,21 +786,29 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 }
                 let has_prose = prose.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
                 if has_prose {
-                    let doc: Vec<char> = text.chars().collect();
-                    let ranges = prose.unwrap_or_else(|| vec![(0, doc.len())]);
-                    let chunks = text_chunks(&doc, &ranges, self.cfg.chunk_chars);
-                    for c in chunks.iter().take(5) {
-                        let (a, _) = c.sentences[0];
-                        let (_, b) = *c.sentences.last().unwrap();
-                        passages.push(Passage {
-                            text: doc[a..b].iter().take(300).collect(),
-                            kind: "excerpt".to_string(),
-                            heading: None,
-                            locator: format!("chars {a}-{b}"),
-                            terms: Vec::new(),
-                        });
-                    }
-                    self.extract_text(&doc, chunks, &schema, mode, &mut st, &anchors, options, ctx, &ledger, &doc_hash).await?;
+                    let (chunks, chunk_texts) = {
+                        let doc: Vec<char> = text.chars().collect();
+                        drop(text);
+                        let ranges = prose.unwrap_or_else(|| vec![(0, doc.len())]);
+                        let chunks = text_chunks(&doc, &ranges, self.cfg.chunk_chars);
+                        for c in chunks.iter().take(5) {
+                            let (a, _) = c.sentences[0];
+                            let (_, b) = *c.sentences.last().unwrap();
+                            passages.push(Passage {
+                                text: doc[a..b].iter().take(300).collect(),
+                                kind: "excerpt".to_string(),
+                                heading: None,
+                                locator: format!("chars {a}-{b}"),
+                                terms: Vec::new(),
+                            });
+                        }
+                        let chunk_texts: Vec<Vec<String>> = chunks
+                            .iter()
+                            .map(|c| c.sentences.iter().map(|&(a, b)| doc[a..b].iter().collect()).collect())
+                            .collect();
+                        (chunks, chunk_texts)
+                    };
+                    self.extract_text(chunks, chunk_texts, &schema, mode, &mut st, &anchors, options, ctx, &ledger, &doc_hash).await?;
                 }
             }
             Modality::Image | Modality::Audio | Modality::Video => {
@@ -854,8 +872,7 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 let rep = support.get(&(e.ty.clone(), verify::normalize(&e.name))).copied().unwrap_or(1);
                 let base = match input.modality {
                     Modality::Text => 0.85,
-                    Modality::Image | Modality::Video => 0.80,
-                    Modality::Audio => 0.65,
+                    Modality::Image | Modality::Video | Modality::Audio => 0.80,
                 };
                 let mut c = (e.quality * (base + if mentions >= 2 { 0.08 } else { 0.0 } + if rep >= 2 { 0.07 } else { 0.0 })).min(1.0);
                 if e.route == Route::Escalated {
@@ -1257,8 +1274,8 @@ impl GroundedV2Strategy {
     #[allow(clippy::too_many_arguments)]
     async fn extract_text(
         &self,
-        doc: &[char],
         chunks: Vec<TextChunk>,
+        mut chunk_texts: Vec<Vec<String>>,
         schema: &OntologySchema,
         mode: SchemaMode,
         st: &mut DocState,
@@ -1274,10 +1291,6 @@ impl GroundedV2Strategy {
         let model = self.small_model(options, ctx, Modality::Text);
         let schema_hash = schema.canonical_hash();
         let anchor_block: String = anchors.iter().enumerate().map(|(i, a)| format!("A{}|{}|{}\n", i + 1, a.ty, a.name)).collect();
-        let chunk_texts: Vec<Vec<String>> = chunks
-            .iter()
-            .map(|c| c.sentences.iter().map(|&(a, b)| doc[a..b].iter().collect()).collect())
-            .collect();
 
         // Near-duplicate chunks (boilerplate, repeated footers) are extracted once.
         let mut skip = vec![false; chunks.len()];
@@ -1395,11 +1408,12 @@ impl GroundedV2Strategy {
             }
         }
 
-        for (ci, chunk) in chunks.iter().enumerate() {
-            let units: Vec<Unit> = chunk_texts[ci].iter().map(|s| Unit::new(s.clone())).collect();
+        for (ci, chunk) in chunks.into_iter().enumerate() {
+            let sents = std::mem::take(&mut chunk_texts[ci]);
+            let units: Vec<Unit> = sents.into_iter().map(Unit::new).collect();
             let cu = ChunkUnits {
                 ids: (1..=units.len()).map(|n| format!("s{n}")).collect(),
-                loc: chunk.sentences.iter().map(|&(a, _)| UnitLoc { char_start: Some(a), ..Default::default() }).collect(),
+                loc: chunk.sentences.into_iter().map(|(a, _)| UnitLoc { char_start: Some(a), ..Default::default() }).collect(),
                 units,
             };
             let lines = local_answers[ci].take().unwrap_or_default();

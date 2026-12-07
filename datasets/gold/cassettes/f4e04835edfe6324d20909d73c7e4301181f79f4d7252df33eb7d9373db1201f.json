@@ -1,0 +1,13 @@
+{
+  "key": "f4e04835edfe6324d20909d73c7e4301181f79f4d7252df33eb7d9373db1201f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "db40fd465a5d7dcc4279f5289c2af8b561cde3bb4046fa6ef181084707007843",
+  "content": "{\"entities\":[{\"id\":\"Willow Aerospace\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Willow Aerospace is based in Perth\"},{\"id\":\"Perth\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Willow Aerospace is based in Perth\"},{\"id\":\"VectorCloud\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"develops VectorCloud\"},{\"id\":\"Owen Price\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Owen Price and Tara Patel both work for Willow Aerospace\"},{\"id\":\"Tara Patel\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Owen Price and Tara Patel both work for Willow Aerospace\"},{\"id\":\"Project Quasar\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tara Patel leads Project Quasar\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Willow Aerospace\",\"target_id\":\"Perth\",\"evidence\":\"Willow Aerospace is based in Perth\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Willow Aerospace\",\"target_id\":\"VectorCloud\",\"evidence\":\"Willow Aerospace... develops VectorCloud\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Owen Price\",\"target_id\":\"Willow Aerospace\",\"evidence\":\"Owen Price... work for Willow Aerospace\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Tara Patel\",\"target_id\":\"Willow Aerospace\",\"evidence\":\"Tara Patel both work for Willow Aerospace\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Tara Patel\",\"target_id\":\"Project Quasar\",\"evidence\":\"Tara Patel leads Project Quasar\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Quasar\",\"target_id\":\"Willow Aerospace\",\"evidence\":\"Project Quasar, a Willow Aerospace program\",\"id\":\"rel_6\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Quasar\",\"target_id\":\"VectorCloud\",\"evidence\":\"Project Quasar... uses VectorCloud\",\"id\":\"rel_7\",\"properties\":{}}]}",
+  "prompt_tokens": 1102,
+  "cached_tokens": 0,
+  "completion_tokens": 449,
+  "latency_ms": 3234,
+  "reported_cost_usd": 0.001898,
+  "recorded_at": "2026-12-07T02:06:03.547278+00:00"
+}

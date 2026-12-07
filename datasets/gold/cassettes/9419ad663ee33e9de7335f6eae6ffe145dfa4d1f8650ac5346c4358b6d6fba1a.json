@@ -1,0 +1,13 @@
+{
+  "key": "9419ad663ee33e9de7335f6eae6ffe145dfa4d1f8650ac5346c4358b6d6fba1a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c628e0de87112c15dd0acb0d00ac0ed13f0c0f8746f09b2c561210d8e28622b2",
+  "content": "{\"entities\":[{\"id\":\"Project Horizon\",\"type\":\"Project\",\"properties\" : {  \n  } , \"evidence\" : \"Project Horizon\" } , { \"id\" : \"Rachel Scott\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Lead: Rachel Scott\" } ] , \"relations\" : [ { \"type\" : \"LEADS\" , \"source_id\" : \"Rachel Scott\" , \"target_id\" : \"Project Horizon\" , \"evidence\" : \"Project Horizon Lead: Rachel Scott\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 124,
+  "latency_ms": 3038,
+  "reported_cost_usd": 0.0014375,
+  "recorded_at": "2026-12-07T02:10:09.682577+00:00"
+}

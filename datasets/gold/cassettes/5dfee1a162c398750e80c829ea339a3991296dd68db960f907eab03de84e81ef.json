@@ -1,0 +1,13 @@
+{
+  "key": "5dfee1a162c398750e80c829ea339a3991296dd68db960f907eab03de84e81ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Alice Brooks\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Alice Brooks\"],\"evidence\":\"Alice Brooks works for Green Harbor Energy\"},{\"id\":\"Green Harbor Energy\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Green Harbor Energy\"],\"evidence\":\"Alice Brooks works for Green Harbor Energy\"},{\"id\":\"Portland\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Portland\"],\"evidence\":\"Green Harbor Energy is based in Portland\"},{\"id\":\"Project Tide\",\"type\":\"Project\",\"properties\":{  \n  }, \"aliases\":[\"Project Tide\"],\"evidence\":\"Alice Brooks leads Project Tide\"},{\"id\":\"GridPulse\",\"type\":\"Product\",\"properties\":{  \n  }, \"aliases\":[\"GridPulse\"],\"evidence\":\"Project Tide uses GridPulse\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Alice Brooks\",\"target_id\":\"Green Harbor Energy\",\"evidence\":\"Alice Brooks works for Green Harbor Energy\",\"id\":\"rel_1\",\"properties\":{  \n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"Green Harbor Energy\",\"target_id\":\"Portland\",\"evidence\":\"Green Harbor Energy is based in Portland\",\"id\":\"rel_2\",\"properties\":{  \n  }},{\"type\":\"LEADS\",\"source_id\":\"Alice Brooks\",\"target_id\":\"Project Tide\",\"evidence\":\"Alice Brooks leads Project Tide\",\"id\":\"rel_3\",\"properties\":{  \n  }},{\"type\":\"USES\",\"source_id\":\"Project Tide\",\"target_id\":\"GridPulse\",\"evidence\":\"Project Tide uses GridPulse\",\"id\":\"rel_4\",\"properties\":{  \n  }},{\"type\":\"PART_OF\",\"source_id\":\"Project Tide\",\"target_id\":\"Green Harbor Energy\",\"evidence\":\"Alice Brooks leads Project Tide [at] Green Harbor Energy\",\"id\":\"rel_5\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1405,
+  "cached_tokens": 0,
+  "completion_tokens": 382,
+  "latency_ms": 3535,
+  "reported_cost_usd": 0.0020355,
+  "recorded_at": "2026-12-07T02:09:40.748029+00:00"
+}

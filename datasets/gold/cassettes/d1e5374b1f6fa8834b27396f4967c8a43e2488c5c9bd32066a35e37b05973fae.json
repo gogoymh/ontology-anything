@@ -1,0 +1,13 @@
+{
+  "key": "d1e5374b1f6fa8834b27396f4967c8a43e2488c5c9bd32066a35e37b05973fae",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"project-horizon\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[\"Project Horizon\"],\"evidence\":\"Project Horizon\"},{\"id\":\"north-wind-labs\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"North Wind Labs\"],\"evidence\":\"North Wind Labs\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"project-horizon\",\"target_id\":\"north-wind-labs\",\"evidence\":\"Project Horizon Part of North Wind Labs\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 3080,
+  "reported_cost_usd": 0.0013685,
+  "recorded_at": "2026-12-07T02:10:09.723883+00:00"
+}

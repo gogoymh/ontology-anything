@@ -1,0 +1,13 @@
+{
+  "key": "75c6d9423045908712c33378c5c690d809f5f6558260207b3ab28fa5ccb8e056",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,40,240,40|Silver Peak Energy\nO|f1o2|40,80,140,20|Product: VoltTrack\nO|f2o1|40,40,160,40|Project Comet\nO|f2o2|40,80,140,20|Uses VoltTrack\nT|t1|0-2000|Silver Peak Energy develops VoltTrack.\nT|t2|3000-5000|Project Comet uses VoltTrack.\nT|t3|7000-9000|Project Comet is part of Silver Peak Energy.\nE|e1|Organization|Silver Peak Energy|f1o1,t1,t3\nE|e2|Product|VoltTrack|f1o2,t1,t2\nE|e3|Project|Project Comet|f2o1,t2,t3\nR|DEVELOPS|e1|e2|f1o1,t1\nR|USES|e3|e2|f2o2,t2\nR|PART_OF|e3|e1|t3",
+  "prompt_tokens": 1679,
+  "cached_tokens": 0,
+  "completion_tokens": 278,
+  "latency_ms": 9906,
+  "reported_cost_usd": 0.0003663,
+  "recorded_at": "2026-12-07T02:27:36.088308+00:00"
+}

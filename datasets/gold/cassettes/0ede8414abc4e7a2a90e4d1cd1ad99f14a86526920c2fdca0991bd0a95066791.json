@@ -1,0 +1,13 @@
+{
+  "key": "0ede8414abc4e7a2a90e4d1cd1ad99f14a86526920c2fdca0991bd0a95066791",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f62d658046f97595be6f2b659e943b62d427770e8f812c11b405bb555914a82",
+  "content": "{\"entities\":[{\"id\":\"Cobalt Harbor\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Cobalt Harbor in Seattle.\" } , { \"id\" : \"Seattle\" , \"type\" : \"Location\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Cobalt Harbor in Seattle.\" } , { \"id\" : \"Elena Cruz\" , \"type\" : \"Person\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Elena Cruz works for Cobalt Harbor\" } , { \"id\" : \"Project Beacon\" , \"type\" : \"Project\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"leads Project Beacon\" } , { \"id\" : \"PulseHub\" , \"type\" : \"Product\" , \"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"uses PulseHub\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Cobalt Harbor\" , \"target_id\" : \"Seattle\" , \"evidence\" : \"Cobalt Harbor in Seattle.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Elena Cruz\" , \"target_id\" : \"Cobalt Harbor\" , \"evidence\" : \"Elena Cruz works for Cobalt Harbor\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Elena Cruz\" , \"target_id\" : \"Project Beacon\" , \"evidence\" : \"Elena Cruz ... leads Project Beacon\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Beacon\" , \"target_id\" : \"PulseHub\" , \"evidence\" : \"Project Beacon, which uses PulseHub\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Cobalt Harbor\" , \"target_id\" : \"PulseHub\" , \"evidence\" : \"Cobalt Harbor develops PulseHub\" } ] }",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 467,
+  "latency_ms": 3701,
+  "reported_cost_usd": 0.001961,
+  "recorded_at": "2026-12-07T02:05:20.433167+00:00"
+}

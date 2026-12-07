@@ -1,0 +1,13 @@
+{
+  "key": "38f1eca0b344ea7234e3a0762cbc445e6213df6a6273faf7bd941399ca4b21dc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"cloud_harbor\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Cloud Harbor\"],\"evidence\":\"Cloud Harbor is based in Seattle.\"},{\"id\":\"seattle\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Seattle\"],\"evidence\":\"Cloud Harbor is based in Seattle.\"},{\"id\":\"victor_shaw\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Victor Shaw\"],\"evidence\":\"Victor Shaw works for Cloud Harbor.\"},{\"id\":\"project_drift\",\"type\":\"Project\",\"properties\":{  \n  }, \"aliases\":[\"Project Drift\"],\"evidence\":\"Victor Shaw leads Project Drift.\"},{\"id\":\"harbordb\",\"type\":\"Product\",\"properties\":{  \n  }, \"aliases\":[\"HarborDB\"],\"evidence\":\"Project Drift uses HarborDB.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"cloud_harbor\",\"target_id\":\"seattle\",\"evidence\":\"Cloud Harbor is based in Seattle.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"victor_shaw\",\"target_id\":\"cloud_harbor\",\"evidence\":\"Victor Shaw works for Cloud Harbor.\"},{\"type\":\"LEADS\",\"source_id\":\"victor_shaw\",\"target_id\":\"project_drift\",\"evidence\":\"Victor Shaw leads Project Drift.\"},{\"type\":\"USES\",\"source_id\":\"project_drift\",\"target_id\":\"harbordb\",\"evidence\":\"Project Drift uses HarborDB.\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 297,
+  "latency_ms": 4110,
+  "reported_cost_usd": 0.0019565,
+  "recorded_at": "2026-12-07T02:09:19.076915+00:00"
+}

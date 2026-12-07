@@ -1,0 +1,13 @@
+{
+  "key": "a73d11b7ede104d024793870c22e3a757b3bec5c62aa7f4dd5f563ed28570242",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f0542f239b53d3d3abd478b18c353457cd9dc49a76886c886420ea35a5ae8f4b",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"마루데이터\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"마루데이터는 전주에 본사를 둔 기업이며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"전주\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"전주에 본사를 둔\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"DataHub\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"DataHub를 개발한다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"David Chen\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"David Chen과 정다은은 마루데이터에서 함께 일한다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"정다은\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"정다은은 프로젝트 디딤돌을 이끌며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"디딤돌\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 125,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"정다은은 프로젝트 디딤돌을 이끌며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1158,
+  "cached_tokens": 0,
+  "completion_tokens": 740,
+  "latency_ms": 3401,
+  "reported_cost_usd": 0.002799,
+  "recorded_at": "2026-12-07T02:06:06.486525+00:00"
+}

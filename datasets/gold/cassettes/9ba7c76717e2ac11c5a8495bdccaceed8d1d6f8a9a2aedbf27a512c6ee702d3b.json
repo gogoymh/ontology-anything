@@ -1,0 +1,13 @@
+{
+  "key": "9ba7c76717e2ac11c5a8495bdccaceed8d1d6f8a9a2aedbf27a512c6ee702d3b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c53d5e515bf7cb0deed4c1f4f97f8987796dbee3d352b8115c1e0d7febcfc0d4",
+  "content": "E|e1|Organization|Willow Aerospace|s2,s3,s4\nE|e2|Location|Perth|s2\nE|e3|Product|VectorCloud|s2,s4\nE|e4|Person|Owen Price|s3\nE|e5|Person|Tara Patel|s3,s4\nE|e6|Project|Project Quasar|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e5|e6|s4\nR|PART_OF|e6|e1|s4\nR|USES|e6|e3|s4",
+  "prompt_tokens": 505,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 1554,
+  "reported_cost_usd": 0.0001269,
+  "recorded_at": "2026-12-07T02:26:47.761880+00:00"
+}

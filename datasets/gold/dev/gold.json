@@ -2675,6 +2675,2178 @@
      }
     }
    ]
+  },
+  {
+   "id": "adv_d1",
+   "category": "adversarial",
+   "file": "files/adv_d1.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-extended-adversarial",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Cobalt Harbor",
+     "key": "cobalt harbor",
+     "aliases": [],
+     "evidence": {
+      "char_start": 25,
+      "char_end": 38
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seattle",
+     "key": "seattle",
+     "aliases": [],
+     "evidence": {
+      "char_start": 42,
+      "char_end": 49
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Elena Cruz",
+     "key": "elena cruz",
+     "aliases": [],
+     "evidence": {
+      "char_start": 172,
+      "char_end": 182
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Beacon",
+     "key": "project beacon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 217,
+      "char_end": 231
+     }
+    },
+    {
+     "type": "Product",
+     "name": "PulseHub",
+     "key": "pulsehub",
+     "aliases": [],
+     "evidence": {
+      "char_start": 244,
+      "char_end": 252
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Cobalt Harbor",
+     "target": "Seattle",
+     "evidence": {
+      "char_start": 25,
+      "char_end": 49
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Elena Cruz",
+     "target": "Cobalt Harbor",
+     "evidence": {
+      "char_start": 172,
+      "char_end": 206
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Elena Cruz",
+     "target": "Project Beacon",
+     "evidence": {
+      "char_start": 172,
+      "char_end": 231
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Beacon",
+     "target": "PulseHub",
+     "evidence": {
+      "char_start": 217,
+      "char_end": 252
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "Cobalt Harbor",
+     "target": "PulseHub",
+     "evidence": {
+      "char_start": 244,
+      "char_end": 267
+     }
+    }
+   ]
+  },
+  {
+   "id": "adv_d2",
+   "category": "adversarial",
+   "file": "files/adv_d2.txt",
+   "content_type": "text/plain",
+   "source": "self-authored-extended-adversarial",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "푸른솔테크",
+     "key": "푸른솔테크",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 5
+     }
+    },
+    {
+     "type": "Location",
+     "name": "수원",
+     "key": "수원",
+     "aliases": [],
+     "evidence": {
+      "char_start": 7,
+      "char_end": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "박준호",
+     "key": "박준호",
+     "aliases": [],
+     "evidence": {
+      "char_start": 23,
+      "char_end": 26
+     }
+    },
+    {
+     "type": "Project",
+     "name": "프로젝트 나침반",
+     "key": "프로젝트 나침반",
+     "aliases": [],
+     "evidence": {
+      "char_start": 39,
+      "char_end": 47
+     }
+    },
+    {
+     "type": "Product",
+     "name": "스마트허브",
+     "key": "스마트허브",
+     "aliases": [],
+     "evidence": {
+      "char_start": 127,
+      "char_end": 132
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "푸른솔테크",
+     "target": "수원",
+     "evidence": {
+      "char_start": 0,
+      "char_end": 9
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "박준호",
+     "target": "푸른솔테크",
+     "evidence": {
+      "char_start": 23,
+      "char_end": 33
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "박준호",
+     "target": "프로젝트 나침반",
+     "evidence": {
+      "char_start": 23,
+      "char_end": 47
+     }
+    },
+    {
+     "type": "DEVELOPS",
+     "source": "푸른솔테크",
+     "target": "스마트허브",
+     "evidence": {
+      "char_start": 116,
+      "char_end": 132
+     }
+    },
+    {
+     "type": "USES",
+     "source": "프로젝트 나침반",
+     "target": "스마트허브",
+     "evidence": {
+      "char_start": 106,
+      "char_end": 132
+     }
+    }
+   ]
+  },
+  {
+   "id": "adv_d3",
+   "category": "adversarial",
+   "file": "files/adv_d3.md",
+   "content_type": "text/markdown",
+   "source": "self-authored-extended-adversarial",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Nora Lindqvist",
+     "key": "nora lindqvist",
+     "aliases": [
+      "Lindqvist"
+     ],
+     "evidence": {
+      "char_start": 99,
+      "char_end": 113
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Granite Systems",
+     "key": "granite systems",
+     "aliases": [],
+     "evidence": {
+      "char_start": 124,
+      "char_end": 139
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Zurich",
+     "key": "zurich",
+     "aliases": [],
+     "evidence": {
+      "char_start": 143,
+      "char_end": 149
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Cedar",
+     "key": "project cedar",
+     "aliases": [],
+     "evidence": {
+      "char_start": 199,
+      "char_end": 212
+     }
+    },
+    {
+     "type": "Product",
+     "name": "VectorEngine",
+     "key": "vectorengine",
+     "aliases": [],
+     "evidence": {
+      "char_start": 249,
+      "char_end": 261
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Nora Lindqvist",
+     "target": "Granite Systems",
+     "evidence": {
+      "char_start": 99,
+      "char_end": 139
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Granite Systems",
+     "target": "Zurich",
+     "evidence": {
+      "char_start": 143,
+      "char_end": 172
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Nora Lindqvist",
+     "target": "Project Cedar",
+     "evidence": {
+      "char_start": 183,
+      "char_end": 212
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Cedar",
+     "target": "Granite Systems",
+     "evidence": {
+      "char_start": 199,
+      "char_end": 231
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Cedar",
+     "target": "VectorEngine",
+     "evidence": {
+      "char_start": 199,
+      "char_end": 261
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d4",
+   "category": "structured",
+   "file": "files/table_d4.jsonl",
+   "content_type": "application/x-ndjson",
+   "source": "self-authored-extended-structured",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Yuna Garcia",
+     "key": "yuna garcia",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Marble Dynamics",
+     "key": "marble dynamics",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Gwangju",
+     "key": "gwangju",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Nilsen",
+     "key": "kenji nilsen",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Kepler Aerospace",
+     "key": "kepler aerospace",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seoul",
+     "key": "seoul",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ines Park",
+     "key": "ines park",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Liam Novak",
+     "key": "liam novak",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Orbit Payments",
+     "key": "orbit payments",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lyon",
+     "key": "lyon",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ines Patel",
+     "key": "ines patel",
+     "aliases": [],
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Pia Morales",
+     "key": "pia morales",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lila Kim",
+     "key": "lila kim",
+     "aliases": [],
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Leo Larsen",
+     "key": "leo larsen",
+     "aliases": [],
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kai Jansen",
+     "key": "kai jansen",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lila Kaur",
+     "key": "lila kaur",
+     "aliases": [],
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jo Romero",
+     "key": "jo romero",
+     "aliases": [],
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Noah Garcia",
+     "key": "noah garcia",
+     "aliases": [],
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Luz Lopez",
+     "key": "luz lopez",
+     "aliases": [],
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Romero",
+     "key": "kenji romero",
+     "aliases": [],
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ethan Novak",
+     "key": "ethan novak",
+     "aliases": [],
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ravi Varga",
+     "key": "ravi varga",
+     "aliases": [],
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Cyrus Lopez",
+     "key": "cyrus lopez",
+     "aliases": [],
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sara Petrova",
+     "key": "sara petrova",
+     "aliases": [],
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lila Jansen",
+     "key": "lila jansen",
+     "aliases": [],
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hugo Yilmaz",
+     "key": "hugo yilmaz",
+     "aliases": [],
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ines Jansen",
+     "key": "ines jansen",
+     "aliases": [],
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Leo Rossi",
+     "key": "leo rossi",
+     "aliases": [],
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Ahmed",
+     "key": "kenji ahmed",
+     "aliases": [],
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Xavi Novak",
+     "key": "xavi novak",
+     "aliases": [],
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sara Morales",
+     "key": "sara morales",
+     "aliases": [],
+     "evidence": {
+      "row": 24
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Yuna Garcia",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Marble Dynamics",
+     "target": "Gwangju",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kenji Nilsen",
+     "target": "Kepler Aerospace",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Kepler Aerospace",
+     "target": "Seoul",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ines Park",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Liam Novak",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Orbit Payments",
+     "target": "Lyon",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ines Patel",
+     "target": "Kepler Aerospace",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Pia Morales",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lila Kim",
+     "target": "Kepler Aerospace",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Leo Larsen",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kai Jansen",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lila Kaur",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jo Romero",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Noah Garcia",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Luz Lopez",
+     "target": "Kepler Aerospace",
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kenji Romero",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ethan Novak",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ravi Varga",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Cyrus Lopez",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Sara Petrova",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lila Jansen",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hugo Yilmaz",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ines Jansen",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Leo Rossi",
+     "target": "Kepler Aerospace",
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kenji Ahmed",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Xavi Novak",
+     "target": "Orbit Payments",
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Sara Morales",
+     "target": "Marble Dynamics",
+     "evidence": {
+      "row": 24
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d5",
+   "category": "structured",
+   "file": "files/table_d5.yaml",
+   "content_type": "application/yaml",
+   "source": "self-authored-extended-structured",
+   "entities": [
+    {
+     "type": "Project",
+     "name": "Project Savanna",
+     "key": "project savanna",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Ortiz",
+     "key": "owen ortiz",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Tundra Works",
+     "key": "tundra works",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Product",
+     "name": "CareEngine",
+     "key": "careengine",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Ion",
+     "key": "project ion",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gus Romero",
+     "key": "gus romero",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Tessellate Energy",
+     "key": "tessellate energy",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Falcon",
+     "key": "project falcon",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ava Lee",
+     "key": "ava lee",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Lee",
+     "key": "emma lee",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Kite Dynamics",
+     "key": "kite dynamics",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Product",
+     "name": "Spark Engine",
+     "key": "spark engine",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kira Santos",
+     "key": "kira santos",
+     "aliases": [],
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Pia Adeyemi",
+     "key": "pia adeyemi",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Product",
+     "name": "ArmBox",
+     "key": "armbox",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mei Morales",
+     "key": "mei morales",
+     "aliases": [],
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Yara Adeyemi",
+     "key": "yara adeyemi",
+     "aliases": [],
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tara Fischer",
+     "key": "tara fischer",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zoe Morales",
+     "key": "zoe morales",
+     "aliases": [],
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Omar Romero",
+     "key": "omar romero",
+     "aliases": [],
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emma Petrova",
+     "key": "emma petrova",
+     "aliases": [],
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anya Becker",
+     "key": "anya becker",
+     "aliases": [],
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kira Haddad",
+     "key": "kira haddad",
+     "aliases": [],
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sami Kowalski",
+     "key": "sami kowalski",
+     "aliases": [],
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Mori",
+     "key": "kenji mori",
+     "aliases": [],
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Uma Holm",
+     "key": "uma holm",
+     "aliases": [],
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Yara Larsen",
+     "key": "yara larsen",
+     "aliases": [],
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anya Fischer",
+     "key": "anya fischer",
+     "aliases": [],
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sami Weber",
+     "key": "sami weber",
+     "aliases": [],
+     "evidence": {
+      "row": 19
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LEADS",
+     "source": "Owen Ortiz",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Savanna",
+     "target": "Tundra Works",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Savanna",
+     "target": "CareEngine",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Gus Romero",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Ion",
+     "target": "Tessellate Energy",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Ion",
+     "target": "CareEngine",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Ava Lee",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Falcon",
+     "target": "Tessellate Energy",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Falcon",
+     "target": "CareEngine",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Emma Lee",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Ion",
+     "target": "Kite Dynamics",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Ion",
+     "target": "Spark Engine",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Kira Santos",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Ion",
+     "target": "Tundra Works",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Pia Adeyemi",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Savanna",
+     "target": "Kite Dynamics",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Savanna",
+     "target": "ArmBox",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Mei Morales",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Savanna",
+     "target": "Tessellate Energy",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Yara Adeyemi",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Tara Fischer",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Ion",
+     "target": "ArmBox",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Zoe Morales",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Omar Romero",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Emma Petrova",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Falcon",
+     "target": "Tundra Works",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Falcon",
+     "target": "ArmBox",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Anya Becker",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Kira Haddad",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Sami Kowalski",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Kenji Mori",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Uma Holm",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "PART_OF",
+     "source": "Project Falcon",
+     "target": "Kite Dynamics",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Yara Larsen",
+     "target": "Project Ion",
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Anya Fischer",
+     "target": "Project Savanna",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Savanna",
+     "target": "Spark Engine",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Sami Weber",
+     "target": "Project Falcon",
+     "evidence": {
+      "row": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_d6",
+   "category": "structured",
+   "file": "files/table_d6.yaml",
+   "content_type": "application/yaml",
+   "source": "self-authored-extended-structured",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Cobalt Dynamics",
+     "key": "cobalt dynamics",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Daejeon",
+     "key": "daejeon",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jules Moreau",
+     "key": "jules moreau",
+     "aliases": [],
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Freya Yilmaz",
+     "key": "freya yilmaz",
+     "aliases": [],
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Omar Romero",
+     "key": "omar romero",
+     "aliases": [],
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Theo Kim",
+     "key": "theo kim",
+     "aliases": [],
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zoe Dubois",
+     "key": "zoe dubois",
+     "aliases": [],
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Wren Holm",
+     "key": "wren holm",
+     "aliases": [],
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jonas Ibrahim",
+     "key": "jonas ibrahim",
+     "aliases": [],
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zane Dubois",
+     "key": "zane dubois",
+     "aliases": [],
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hugo Kaur",
+     "key": "hugo kaur",
+     "aliases": [],
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anya Morales",
+     "key": "anya morales",
+     "aliases": [],
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Noah Lee",
+     "key": "noah lee",
+     "aliases": [],
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lila Singh",
+     "key": "lila singh",
+     "aliases": [],
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kenji Holm",
+     "key": "kenji holm",
+     "aliases": [],
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lena Kaur",
+     "key": "lena kaur",
+     "aliases": [],
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lucas Nilsen",
+     "key": "lucas nilsen",
+     "aliases": [],
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jonas Costa",
+     "key": "jonas costa",
+     "aliases": [],
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sami Novak",
+     "key": "sami novak",
+     "aliases": [],
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Uma Larsen",
+     "key": "uma larsen",
+     "aliases": [],
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ivy Becker",
+     "key": "ivy becker",
+     "aliases": [],
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Vera Kowalski",
+     "key": "vera kowalski",
+     "aliases": [],
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mina Choi",
+     "key": "mina choi",
+     "aliases": [],
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Maya Weber",
+     "key": "maya weber",
+     "aliases": [],
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ines Brooks",
+     "key": "ines brooks",
+     "aliases": [],
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Eli Ortiz",
+     "key": "eli ortiz",
+     "aliases": [],
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Cyrus Fischer",
+     "key": "cyrus fischer",
+     "aliases": [],
+     "evidence": {
+      "row": 24
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Cobalt Dynamics",
+     "target": "Daejeon",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jules Moreau",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 0
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Freya Yilmaz",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 1
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Omar Romero",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 2
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Theo Kim",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 3
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Zoe Dubois",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 4
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Wren Holm",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 5
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jonas Ibrahim",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 6
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Zane Dubois",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 7
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hugo Kaur",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 8
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Anya Morales",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 9
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Noah Lee",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 10
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lila Singh",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 11
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Kenji Holm",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 12
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lena Kaur",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 13
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Lucas Nilsen",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 14
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jonas Costa",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 15
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Sami Novak",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 16
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Uma Larsen",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 17
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ivy Becker",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 18
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Vera Kowalski",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 19
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Mina Choi",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 20
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Maya Weber",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 21
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Ines Brooks",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 22
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Eli Ortiz",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 23
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Cyrus Fischer",
+     "target": "Cobalt Dynamics",
+     "evidence": {
+      "row": 24
+     }
+    }
+   ]
+  },
+  {
+   "id": "image_d3",
+   "category": "image",
+   "file": "files/image_d3.png",
+   "content_type": "image/png",
+   "source": "self-authored-extended-media",
+   "reference_text": "Summit Bio\nSummit Bio is based in Zurich.\nClara Reid works for Summit Bio.\nClara Reid leads Project Cedar.\nProject Cedar uses BioLens.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Summit Bio",
+     "key": "summit bio",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       38,
+       153,
+       20
+      ]
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Zurich",
+     "key": "zurich",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       86,
+       324,
+       18
+      ]
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Clara Reid",
+     "key": "clara reid",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       354,
+       18
+      ]
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Cedar",
+     "key": "project cedar",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       167,
+       333,
+       22
+      ]
+     }
+    },
+    {
+     "type": "Product",
+     "name": "BioLens",
+     "key": "biolens",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       212,
+       302,
+       22
+      ]
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Summit Bio",
+     "target": "Zurich",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       38,
+       153,
+       20
+      ]
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Clara Reid",
+     "target": "Summit Bio",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       354,
+       18
+      ]
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Clara Reid",
+     "target": "Project Cedar",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       126,
+       354,
+       18
+      ]
+     }
+    },
+    {
+     "type": "USES",
+     "source": "Project Cedar",
+     "target": "BioLens",
+     "evidence": {
+      "frame_index": 0,
+      "bbox": [
+       32,
+       167,
+       333,
+       22
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "audio_d3",
+   "category": "audio",
+   "file": "files/audio_d3.mp3",
+   "content_type": "audio/mpeg",
+   "source": "self-authored-extended-media",
+   "reference_text": "Team standup summary.\nMartin Cook works for Silver Peak Data.\nSilver Peak Data is based in Denver.\nMartin Cook leads Project Quartz.",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Martin Cook",
+     "key": "martin cook",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 2243,
+      "end_ms": 5292
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Silver Peak Data",
+     "key": "silver peak data",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 2243,
+      "end_ms": 5292
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Denver",
+     "key": "denver",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 5692,
+      "end_ms": 8427
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project Quartz",
+     "key": "project quartz",
+     "aliases": [],
+     "evidence": {
+      "start_ms": 8827,
+      "end_ms": 11681
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Martin Cook",
+     "target": "Silver Peak Data",
+     "evidence": {
+      "start_ms": 2243,
+      "end_ms": 5292
+     }
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Silver Peak Data",
+     "target": "Denver",
+     "evidence": {
+      "start_ms": 2243,
+      "end_ms": 5292
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Martin Cook",
+     "target": "Project Quartz",
+     "evidence": {
+      "start_ms": 2243,
+      "end_ms": 5292
+     }
+    }
+   ]
+  },
+  {
+   "id": "video_d3",
+   "category": "video",
+   "file": "files/video_d3.mp4",
+   "content_type": "video/mp4",
+   "source": "self-authored-extended-media",
+   "reference_text": "Clear Water Labs\nBased in Seattle\nProject River\nLed by Owen Clark\nClear Water Labs is based in Seattle.\nOwen Clark works for Clear Water Labs.\nOwen Clark leads Project River.",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Clear Water Labs",
+     "key": "clear water labs",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seattle",
+     "key": "seattle",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "Project",
+     "name": "Project River",
+     "key": "project river",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Clark",
+     "key": "owen clark",
+     "aliases": [],
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Clear Water Labs",
+     "target": "Seattle",
+     "evidence": {
+      "frame_index": 0,
+      "start_ms": 0,
+      "end_ms": 10000
+     }
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Owen Clark",
+     "target": "Clear Water Labs",
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    },
+    {
+     "type": "LEADS",
+     "source": "Owen Clark",
+     "target": "Project River",
+     "evidence": {
+      "frame_index": 2,
+      "start_ms": 10000,
+      "end_ms": 20000
+     }
+    }
+   ]
   }
  ]
 }

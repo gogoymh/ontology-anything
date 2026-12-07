@@ -1,0 +1,13 @@
+{
+  "key": "02f708da61257744eda05025f5d2b983b3f29e94c749baa5fdbc3db428d90800",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a6a36947dc4b34b76e62836c765e430592bbb5b5dd7e4a7f4a68dea2860ecb35",
+  "content": "{\"entities\":[{\"id\":\"Umber Software\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Umber Software\"],\"evidence\":\"Umber Software is located in Krakow\"},{\"id\":\"Krakow\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Krakow\"],\"evidence\":\"Umber Software is located in Krakow\"},{\"id\":\"LedgerSuite\",\"type\":\"Product\",\"properties\":{  \n  }, \"aliases\":[\"LedgerSuite\"],\"evidence\":\"develops LedgerSuite\"},{\"id\":\"Pia Kowalski\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Pia Kowalski\",\"Kowalski\"],\"evidence\":\"Pia Kowalski works for Umber Software\"},{\"id\":\"Project Jade\",\"type\":\"Project\",\"properties\":{  \n  }, \"aliases\":[\"Project Jade\"],\"evidence\":\"leads Project Jade\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Umber Software\",\"target_id\":\"Krakow\",\"evidence\":\"Umber Software is located in Krakow\"},{\"type\":\"DEVELOPS\",\"source_id\":\"Umber Software\",\"target_id\":\"LedgerSuite\",\"evidence\":\"Umber Software ... develops LedgerSuite\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"Pia Kowalski\",\"target_id\":\"Umber Software\",\"evidence\":\"Pia Kowalski works for Umber Software\"},{\"type\":\"LEADS\",\"source_id\":\"Pia Kowalski\",\"target_id\":\"Project Jade\",\"evidence\":\"Pia Kowalski ... leads Project Jade\"},{\"type\":\"USES\",\"source_id\":\"Project Jade\",\"target_id\":\"LedgerSuite\",\"evidence\":\"Project Jade uses LedgerSuite\"}]}",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 335,
+  "latency_ms": 3085,
+  "reported_cost_usd": 0.001565,
+  "recorded_at": "2026-12-07T02:06:02.881188+00:00"
+}

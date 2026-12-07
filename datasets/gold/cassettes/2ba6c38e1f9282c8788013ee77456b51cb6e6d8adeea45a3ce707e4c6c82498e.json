@@ -1,0 +1,13 @@
+{
+  "key": "2ba6c38e1f9282c8788013ee77456b51cb6e6d8adeea45a3ce707e4c6c82498e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Project Summit\",\"type\":\"Project\",\"properties\":{  \n  },\n  \"aliases\":[\"Project Summit\"],\"evidence\":\"Project Summit is part of Clear Sky Media\"},\n  {\"id\":\"Clear Sky Media\",\"type\":\"Organization\",\"properties\":{  \n  },\n  \"aliases\":[\"Clear Sky Media\"],\"evidence\":\"Project Summit is part of Clear Sky Media\"},\n  {\"id\":\"Laura Bell\",\"type\":\"Person\",\"properties\":{  \n  },\n  \"aliases\":[\"Laura Bell\"],\"evidence\":\"Laura Bell leads Project Summit\"},\n  {\"id\":\"Clips Studio\",\"type\":\"Product\",\"properties\":{  \n  },\n  \"aliases\":[\"Clips Studio\"],\"evidence\":\"Project Summit uses Clips Studio\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"Project Summit\",\"target_id\":\"Clear Sky Media\",\"evidence\":\"Project Summit is part of Clear Sky Media\",\"id\":\"rel_1\",\"properties\":{  \n  }},\n  {\"type\":\"LEADS\",\"source_id\":\"Laura Bell\",\"target_id\":\"Project Summit\",\"evidence\":\"Laura Bell leads Project Summit\",\"id\":\"rel_2\",\"properties\":{  \n  }},\n  {\"type\":\"USES\",\"source_id\":\"Project Summit\",\"target_id\":\"Clips Studio\",\"evidence\":\"Project Summit uses Clips Studio\",\"id\":\"rel_3\",\"properties\":{  \n  }},\n  {\"type\":\"DEVELOPS\",\"source_id\":\"Clear Sky Media\",\"target_id\":\"Clips Studio\",\"evidence\":\"Clear Sky Media develops Clips Studio\",\"id\":\"rel_4\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1420,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 2586,
+  "reported_cost_usd": 0.0019005,
+  "recorded_at": "2026-12-07T02:09:47.480735+00:00"
+}

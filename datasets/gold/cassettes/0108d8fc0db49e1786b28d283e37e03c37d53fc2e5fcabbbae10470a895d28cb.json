@@ -1,0 +1,13 @@
+{
+  "key": "0108d8fc0db49e1786b28d283e37e03c37d53fc2e5fcabbbae10470a895d28cb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"blue_ridge_software\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Blue Ridge Software\"],\"evidence\":\"Blue Ridge Software develops CodeDesk\"},{\"id\":\"codedesk\",\"type\":\"Product\",\"properties\":{  \n  }, \"aliases\":[\"CodeDesk\"],\"evidence\":\"Blue Ridge Software develops CodeDesk\"},{\"id\":\"atlanta\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Atlanta\"],\"evidence\":\"Blue Ridge Software is located in Atlanta\"},{\"id\":\"david_brant\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"David Brant\"],\"evidence\":\"David Brant works for Blue Ridge Software\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"blue_ridge_software\",\"target_id\":\"codedesk\",\"evidence\":\"Blue Ridge Software develops CodeDesk\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"blue_ridge_software\",\"target_id\":\"atlanta\",\"evidence\":\"Blue Ridge Software is located in Atlanta\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"david_brant\",\"target_id\":\"blue_ridge_software\",\"evidence\":\"David Brant works for Blue Ridge Software\"}]}",
+  "prompt_tokens": 1346,
+  "cached_tokens": 0,
+  "completion_tokens": 238,
+  "latency_ms": 2846,
+  "reported_cost_usd": 0.0015445,
+  "recorded_at": "2026-12-07T02:09:41.416882+00:00"
+}

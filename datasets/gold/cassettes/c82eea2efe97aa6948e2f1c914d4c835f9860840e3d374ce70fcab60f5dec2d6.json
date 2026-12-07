@@ -1,0 +1,13 @@
+{
+  "key": "c82eea2efe97aa6948e2f1c914d4c835f9860840e3d374ce70fcab60f5dec2d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Project Ember\",\"type\":\"Project\",\"properties\" : {  \n  } , \"aliases\" : [ \"Project Ember\" ] , \"evidence\" : \"Project Ember is part of Forge Works.\" } , { \"id\" : \"Forge Works\" , \"type\" : \"Organization\" , \"properties\" : { } , \"aliases\" : [ \"Forge Works\" ] , \"evidence\" : \"Project Ember is part of Forge Works.\" } , { \"id\" : \"Kevin Moore\" , \"type\" : \"Person\" , \"properties\" : { } , \"aliases\" : [ \"Kevin Moore\" ] , \"evidence\" : \"Kevin Moore leads Project Ember.\" } , { \"id\" : \"SteelOS\" , \"type\" : \"Product\" , \"properties\" : { } , \"aliases\" : [ \"SteelOS\" ] , \"evidence\" : \"Project Ember uses SteelOS.\" } ] , \"relations\" : [ { \"type\" : \"PART_OF\" , \"source_id\" : \"Project Ember\" , \"target_id\" : \"Forge Works\" , \"evidence\" : \"Project Ember is part of Forge Works.\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Kevin Moore\" , \"target_id\" : \"Project Ember\" , \"evidence\" : \"Kevin Moore leads Project Ember.\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Ember\" , \"target_id\" : \"SteelOS\" , \"evidence\" : \"Project Ember uses SteelOS.\" } , { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Forge Works\" , \"target_id\" : \"SteelOS\" , \"evidence\" : \"Forge Works develops SteelOS.\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 386,
+  "latency_ms": 63847,
+  "reported_cost_usd": 0.0022235,
+  "recorded_at": "2026-12-07T02:10:33.274494+00:00"
+}

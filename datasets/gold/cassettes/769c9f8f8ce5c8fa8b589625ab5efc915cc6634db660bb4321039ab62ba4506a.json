@@ -1,0 +1,13 @@
+{
+  "key": "769c9f8f8ce5c8fa8b589625ab5efc915cc6634db660bb4321039ab62ba4506a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,50,200,35|Release Board\nO|o2|50,100,450,25|Project Ember is part of Forge Works.\nO|o3|50,140,300,25|Kevin Moore leads Project Ember.\nO|o4|50,180,280,25|Project Ember uses SteelOS.\nO|o5|50,220,320,25|Forge Works develops SteelOS.\nE|e1|Project|Project Ember|o2,o3,o4\nE|e2|Organization|Forge Works|o2,o5\nE|e3|Person|Kevin Moore|o3\nE|e4|Product|SteelOS|o4,o5\nR|PART_OF|e1|e2|o2\nR|LEADS|e3|e1|o3\nR|USES|e1|e4|o4\nR|DEVELOPS|e2|e4|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 6772,
+  "reported_cost_usd": 0.000183,
+  "recorded_at": "2026-12-07T02:27:11.724611+00:00"
+}

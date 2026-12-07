@@ -1,0 +1,13 @@
+{
+  "key": "868d86955eeb82f6920fd0eab3d2ab4c9a5c202ad2fd1772dce2cc1e82fae3ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e62eba5241e797fc966ab5448fc2fb038356f18cda48a2330fe35c1356217d9f",
+  "content": "T|t1|0-1500|Welcome to the morning call.\nT|t2|1500-4500|James Carter works for Oak Tree Insurance.\nT|t3|4500-7500|Oak Tree Insurance is based in Dallas.\nT|t4|7500-10500|James Carter leads Project Shield.\nT|t5|10500-13500|Project Shield uses ClaimDesk.\nE|e1|Person|James Carter|t2,t4|role=leads Project Shield\nE|e2|Organization|Oak Tree Insurance|t2,t3\nE|e3|Location|Dallas|t3\nE|e4|Project|Project Shield|t4,t5\nE|e5|Product|ClaimDesk|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 979,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2683,
+  "reported_cost_usd": 0.0014945,
+  "recorded_at": "2026-12-07T03:26:55.093285+00:00"
+}

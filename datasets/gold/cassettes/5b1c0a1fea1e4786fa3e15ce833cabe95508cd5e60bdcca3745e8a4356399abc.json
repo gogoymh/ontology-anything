@@ -1,0 +1,13 @@
+{
+  "key": "5b1c0a1fea1e4786fa3e15ce833cabe95508cd5e60bdcca3745e8a4356399abc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "20ad0991b858a01b55b51c0573063253e3810089ae3d77d14d61c7275a07b5ce",
+  "content": "{\"entities\":[{\"id\":\"해솔바이오\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[],\"evidence\":\"해솔바이오는 청주에 연구소를 두고 있으며\"},{\"id\":\"청주\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[],\"evidence\":\"해솔바이오는 청주에 연구소를 두고 있으며\"},{\"id\":\"맑은스캔\",\"type\":\"Product\",\"properties\":{\n  }, \"aliases\":[],\"evidence\":\"맑은스캔을 개발했다.\"},{\"id\":\"서예린\",\"type\":\"Person\",\"properties\":{\n    }, \"aliases\":[],\"evidence\":\"서예린 박사는 해솔바이오 소속이며\"},{\"id\":\"프로젝트 열매\",\"type\":\"Project\",\"properties\":{\n    }, \"aliases\":[],\"evidence\":\"프로젝트 열매를 이끈다.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"해솔바이오\",\"target_id\":\"청주\",\"evidence\":\"해솔바이오는 청주에 연구소를 두고 있으며\"},{\"type\":\"DEVELOPS\",\"source_id\":\"해솔바이오\",\"target_id\":\"맑은스캔\",\"evidence\":\"해솔바이오는 ... 맑은스캔을 개발했다.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"서예린\",\"target_id\":\"해솔바이오\",\"evidence\":\"서예린 박사는 해솔바이오 소속이며\"},{\"type\":\"LEADS\",\"source_id\":\"서예린\",\"target_id\":\"프로젝트 열매\",\"evidence\":\"서예린 박사는 ... 프로젝트 열매를 이끈다.\"},{\"type\":\"USES\",\"source_id\":\"프로젝트 열매\",\"target_id\":\"맑은스캔\",\"evidence\":\"프로젝트 열매는 맑은스캔을 사용한다.\"}]}",
+  "prompt_tokens": 1200,
+  "cached_tokens": 0,
+  "completion_tokens": 368,
+  "latency_ms": 2917,
+  "reported_cost_usd": 0.001704,
+  "recorded_at": "2026-12-07T02:05:56.757892+00:00"
+}

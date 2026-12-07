@@ -1,0 +1,13 @@
+{
+  "key": "837400e1a33fe7a6a3c08c69e2a73de2e098a9007c80644328db18c04c7c80a5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "914a3bb560c787549c2b6b0d39cb41a281d109915c0375c505dd227b3c390cf9",
+  "content": "{\"entities\":[{\"id\":\"Project Comet\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Comet\"},{\"id\":\"VoltTrack\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"VoltTrack\"}],\"relations\":[{\"type\":\"USES\",\"source_id\":\"Project Comet\",\"target_id\":\"VoltTrack\",\"evidence\":\"Project Comet Uses VoltTrack\",\"id\":\"Project Comet-USES-VoltTrack\",\"properties\":{}}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 4054,
+  "reported_cost_usd": 0.0013325,
+  "recorded_at": "2026-12-07T02:10:28.220229+00:00"
+}

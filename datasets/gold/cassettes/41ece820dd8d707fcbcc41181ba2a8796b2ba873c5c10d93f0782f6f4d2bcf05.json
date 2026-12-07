@@ -1,0 +1,13 @@
+{
+  "key": "41ece820dd8d707fcbcc41181ba2a8796b2ba873c5c10d93f0782f6f4d2bcf05",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "693a0a9d01a81bb924e639417555b80dad54a04fd59773c13b3f75ad9e6e4006",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Willow Aerospace\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Perth\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"VectorCloud\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Owen Price\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Tara Patel\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Project Quasar\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1109,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2947,
+  "reported_cost_usd": 0.00028635,
+  "recorded_at": "2026-12-07T02:06:06.495124+00:00"
+}

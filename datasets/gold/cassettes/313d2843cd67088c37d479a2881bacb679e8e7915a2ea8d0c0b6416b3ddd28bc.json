@@ -1,0 +1,13 @@
+{
+  "key": "313d2843cd67088c37d479a2881bacb679e8e7915a2ea8d0c0b6416b3ddd28bc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e225629e6809edc161ceb0840c73677cfa4ac465f7ec02904d66583abe14860c",
+  "content": "{\"entities\":[{\"id\":\"Harbor Cloud\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harbor Cloud is headquartered in Seoul\"},{\"id\":\"Seoul\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harbor Cloud is headquartered in Seoul\"},{\"id\":\"SignalDesk\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"develops SignalDesk\"},{\"id\":\"최수빈\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"최수빈 엔지니어는 Harbor Cloud에서 일하며\"},{\"id\":\"Project Horizon\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Horizon를 이끈다\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Harbor Cloud\",\"target_id\":\"Seoul\",\"evidence\":\"Harbor Cloud is headquartered in Seoul\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Harbor Cloud\",\"target_id\":\"SignalDesk\",\"evidence\":\"Harbor Cloud... develops SignalDesk\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"최수빈\",\"target_id\":\"Harbor Cloud\",\"evidence\":\"최수빈 엔지니어는 Harbor Cloud에서 일하며\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"최수빈\",\"target_id\":\"Project Horizon\",\"evidence\":\"최수빈 엔지니어는... Project Horizon를 이끈다\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Horizon\",\"target_id\":\"Harbor Cloud\",\"evidence\":\"Project Horizon belongs to Harbor Cloud\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Horizon\",\"target_id\":\"SignalDesk\",\"evidence\":\"Project Horizon... uses SignalDesk for telemetry\",\"id\":\"rel_6\",\"properties\":{}}]}",
+  "prompt_tokens": 1121,
+  "cached_tokens": 0,
+  "completion_tokens": 399,
+  "latency_ms": 3049,
+  "reported_cost_usd": 0.0017575,
+  "recorded_at": "2026-12-07T02:05:50.879423+00:00"
+}

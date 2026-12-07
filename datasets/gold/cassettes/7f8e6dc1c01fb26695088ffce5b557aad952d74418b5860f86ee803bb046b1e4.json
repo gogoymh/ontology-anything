@@ -1,0 +1,13 @@
+{
+  "key": "7f8e6dc1c01fb26695088ffce5b557aad952d74418b5860f86ee803bb046b1e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dde80d3705f76169f6e07300f62d57785719df5d460c3c8ac9435676cf45741f",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Summit\"\n      },\n      \"aliases\": [\n        \"Project Summit\"\n      ],\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15549,\n          \"evidence\": \"Project Summit is part of Clear Sky Media\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Clear Sky Media\"\n      },\n      \"aliases\": [\n        \"Clear Sky Media\"\n      ],\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15549,\n          \"evidence\": \"Project Summit is part of Clear Sky Media\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Laura Bell\"\n      },\n      \"aliases\": [\n        \"Laura Bell\"\n      ],\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15549,\n          \"evidence\": \"Laura Bell leads Project Summit\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Clips Studio\"\n      },\n      \"aliases\": [\n        \"Clips Studio\"\n      ],\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 15549,\n          \"evidence\": \"Project Summit uses Clips Studio\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 971,
+  "cached_tokens": 0,
+  "completion_tokens": 556,
+  "latency_ms": 3219,
+  "reported_cost_usd": 0.0021535,
+  "recorded_at": "2026-12-07T02:09:50.700411+00:00"
+}

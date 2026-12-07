@@ -1,0 +1,13 @@
+{
+  "key": "7b09180ad634bb30e5e3f6efcfd4dc8ff5caddb027cb2c539a2be33b6bba09fa",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "eca26f406309d8f75c8d8ae052b4a805accc47c37c08bb4fe68a0e5a33d344a2",
+  "content": "E|e1|Organization|Harbor Cloud|s2\nE|e2|Product|SignalDesk|s2,s4\nE|e3|Location|Seoul|s2\nE|e4|Person|최수빈|s3\nE|e5|Project|Project Horizon|s3,s4\nR|LOCATED_IN|e1|e3|s2\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e5|e1|s4\nR|USES|e5|e2|s4",
+  "prompt_tokens": 513,
+  "cached_tokens": 0,
+  "completion_tokens": 159,
+  "latency_ms": 1721,
+  "reported_cost_usd": 0.0001149,
+  "recorded_at": "2026-12-07T02:26:46.111538+00:00"
+}

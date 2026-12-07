@@ -1,0 +1,13 @@
+{
+  "key": "194452982b6d76f8540d51a646a9396512db04a349f085b8ee7c1d4bb0f9c1b3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "19434339dd4ce38162cbc4668351907d038bf7ff63d0d616e3f1d945b24ec42b",
+  "content": "E|e1|Organization|마루데이터|s2\nE|e2|Location|전주|s2\nE|e3|Product|DataHub|s2\nE|e4|Person|David Chen|s3\nE|e5|Person|정다은|s3\nE|e6|Project|프로젝트 디딤돌|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e5|e6|s4\nR|USES|e6|e3|s4",
+  "prompt_tokens": 529,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 1687,
+  "reported_cost_usd": 0.0001209,
+  "recorded_at": "2026-12-07T02:26:47.996365+00:00"
+}

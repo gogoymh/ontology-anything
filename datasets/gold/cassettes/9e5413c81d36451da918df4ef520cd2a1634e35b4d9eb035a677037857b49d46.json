@@ -1,0 +1,13 @@
+{
+  "key": "9e5413c81d36451da918df4ef520cd2a1634e35b4d9eb035a677037857b49d46",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7a5a3e87a95e82933a21b12945716d77e2a46122022f0c47411953d7dea6942b",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Opal Analytics\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 267,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Opal Analytics\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Munich\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 267,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Munich\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"BeaconOS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 267,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"BeaconOS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Felix Bauer\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 267,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Felix Bauer\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Flint\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 267,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Flint\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1016,
+  "cached_tokens": 0,
+  "completion_tokens": 585,
+  "latency_ms": 3238,
+  "reported_cost_usd": 0.002263,
+  "recorded_at": "2026-12-07T02:05:53.458376+00:00"
+}

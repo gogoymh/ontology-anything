@@ -364,34 +364,46 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 ### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` (91 self-authored test documents across English and Korean text, long reports, CSV/JSON/Markdown tables, images, audio, and video; 20,794 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy and passes all `--accuracy --efficiency --check` gates.
+Measured on `datasets/gold` v2.0.0 (**142 self-authored test documents** across 6 categories — English & Korean text/long reports, CSV/TSV/JSON/JSONL/YAML/Markdown tables, adversarial prompt-injection & noise cases, images, audio, and video; **28,703 gold facts**) with offline deterministic replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`; `google/gemini-2.5-flash-lite` for `grounded_v2` text/image/video + `google/gemini-3-flash-preview` for audio ASR; frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy and passes all `--accuracy --efficiency --check` gates.
 
 | Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Delta / Multiplier |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.5098% (358 / 14,264) | **0.0000%** (0 / 17,304) | **∞× lower** |
-| **Entity F1** | 0.718 | **0.939** | **+0.221** |
-| **Relation F1** | 0.658 | **0.857** | **+0.199** |
-| **AI Cost / Document** | $0.036160 | **$0.001532** | **23.6× cheaper** |
-| **Cold p50 Latency** | 38,583 ms | **14,611 ms** | **2.6× faster** |
-| **Peak Heap / Document** | 1.86 MiB | **0.82 MiB** | **2.3× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | **141.8** | **141.8×** |
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | **0.0080%** (2 / 24,986) | **281.3× lower** |
+| **Entity F1** | 0.732 | **0.953** | **+0.220** |
+| **Relation F1** | 0.668 | **0.890** | **+0.222** |
+| **AI Cost / Document** | $0.035729 | **$0.001219** | **29.3× cheaper** |
+| **Cold p50 Latency** | 36,462 ms | **7,296 ms** | **5.0× faster** |
+| **Peak Heap / Document** | 2.68 MiB | **0.82 MiB** | **3.3× smaller** |
+| **Efficiency Index (`E`)** | 1.0 | **479.7** | **479.7×** |
+
+| Category (`test` split) | Docs | `map_reduce_v1` Ent / Rel F1 (UFR) | `grounded_v2` Ent / Rel F1 (UFR) |
+|---|---:|---:|---:|
+| **`adversarial`** *(prompt injections, boilerplate, coref, EN+KO)* | 16 | 0.871 / 0.832 (5.848%) | **0.994 / 0.990 (0.000%)** |
+| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, Markdown)* | 20 | 0.708 / 0.630 (1.402%) | **0.995 / 0.994 (0.000%)** |
+| **`text`** *(EN & KO short + long reports)* | 76 | 0.746 / 0.690 (2.863%) | **0.923 / 0.814 (0.000%)** |
+| **`image`** *(rendered slides & boards)* | 10 | 1.000 / 1.000 (0.000%) | **1.000 / 1.000 (0.000%)** |
+| **`audio`** *(synthesized speech clips)* | 10 | 0.952 / 0.886 (6.410%) | **0.976 / 0.957 (2.597%)** |
+| **`video`** *(multi-slide MP4 + narration)* | 10 | 0.733 / 0.711 (10.680%) | **0.987 / 0.807 (0.000%)** |
 
 ```bash
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
 ```
 
-### Runtime & Cache Microbenchmarks
+### Runtime, Scale & Stress Microbenchmarks (7 Suites)
 
-`cargo run --release --bin ontology_bench -- --check` on the 7-sample multimodal dataset (`ontology-anything-sample-v1`), Apple M5 Max, deterministic offline provider (`simulated_ai_ms=5ms`):
+`cargo run --release --bin ontology_bench -- --check` on Apple M5 Max (offline deterministic provider, `simulated_ai_ms=5ms`):
 
 | Suite | Result |
 |---|---|
-| **Cache, end to end** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **4,234x** faster (`111.23 ms` → `0.026 ms` on video) |
-| **Preprocessing** | text `0.007 ms` (781 MB/s) · 1080p PNG `18.82 ms` · 3 s WAV `0.001 ms` · 3 s MP4 `43.73 ms` |
-| **Resolution & validation** | 200 entities merged in `20.17 ms` (**72.5%** dedup, 200 → 55) · validation `0.006 ms`, 0 violations |
-| **Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **976.7 req/s** · p95 `24.47 ms` |
+| **1 · Multimodal E2E & BLAKE3 Cache** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **1,975×** faster (`103.08 ms` → `0.052 ms` on video) |
+| **2 · Preprocessing (CPU-only)** | text `0.009 ms` (563 MB/s) · 1080p PNG `34.13 ms` · 3 s WAV `0.002 ms` · 3 s MP4 `69.05 ms` |
+| **3 · Entity Resolution & Validation (50 → 5,000)** | 500 entities in **`3.16 ms`** (**36.4×** faster than $O(N^2)$) · **5,000 entities** in **`17.02 ms`** (**96.9%** dedup, `0.032 ms` validate, **0** violations) |
+| **4 · Concurrency & Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **1,009.1 req/s** · p95 `23.68 ms` |
+| **5 · Deterministic Parsers & Verifier** | CSV **2.11M rows/s** · Markdown **1.65M rows/s** · JSONL **537K rows/s** · YAML **235K rows/s** · Evidence Verifier **1.95M checks/s** |
+| **6 · Incremental Chunk Cache & SimHash** | 10-chunk doc (1 chunk edited): 10 → **1** AI call (**10.0×** faster) · SimHash **205K ops/s** |
+| **7 · Multi-Format Serialization (500 ents)** | `property_graph` `0.329 ms` (3,039 ops/s) · `json_ld` `0.492 ms` (2,032 ops/s) · `auto_ontology_mcp` `0.580 ms` (1,725 ops/s) |
 
-Full per-modality breakdown, ablations, and distributions: [docs/benchmark-results.md](docs/benchmark-results.md) · Methodology: [docs/benchmark.md](docs/benchmark.md)
+Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-results.md](docs/benchmark-results.md) · Sample guide: [docs/benchmark.md](docs/benchmark.md)
 
 ## API
 
@@ -504,7 +516,7 @@ Every test and benchmark runs offline with deterministic mock providers. No API 
 ```bash
 cargo test                                               # unit + integration
 cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
-cargo run --release --bin ontology_bench -- --check      # 4-suite benchmark with thresholds
+cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & scale benchmark with thresholds
 ```
 
 <details>

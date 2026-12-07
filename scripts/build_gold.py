@@ -623,6 +623,8 @@ def main():
     build_gold_long.main()
     import build_gold_ko
     build_gold_ko.main()
+    import build_gold_extended
+    build_gold_extended.main()
 
 
 if __name__ == "__main__":

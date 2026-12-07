@@ -1,0 +1,13 @@
+{
+  "key": "24e13034dcd1ac8dd21ecf6e863bf3cf343a890fc3cf8ecfc630e293f6b3edb0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e253aa6ac04d807ad4e7252c6ef151724c715dc13a16bca0d5cc08f5ae2ca4d7",
+  "content": "E|e1|Organization|Opal Analytics|s1,s2\nE|e2|Product|BeaconOS|s2,s3\nE|e3|Person|Felix Bauer|s3\nE|e4|Project|Project Flint|s3\nR|LOCATED_IN|e1|A1|s2\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e3|e1|s3\nR|LEADS|e3|e4|s3\nR|USES|e4|e2|s3",
+  "prompt_tokens": 544,
+  "cached_tokens": 0,
+  "completion_tokens": 131,
+  "latency_ms": 1578,
+  "reported_cost_usd": 0.0001068,
+  "recorded_at": "2026-12-07T02:26:45.968063+00:00"
+}

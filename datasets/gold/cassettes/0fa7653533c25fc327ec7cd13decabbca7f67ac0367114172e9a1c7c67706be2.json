@@ -1,0 +1,13 @@
+{
+  "key": "0fa7653533c25fc327ec7cd13decabbca7f67ac0367114172e9a1c7c67706be2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5cbe55b8c8845cb383f04bf7ce5c2801ca584fa9bf873c597ea4fdc2c2dfc673",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Blue Ridge Software\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Blue Ridge Software\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12574,\n          \"evidence\": \"Blue Ridge Software develops CodeDesk\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"CodeDesk\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"CodeDesk\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12574,\n          \"evidence\": \"Blue Ridge Software develops CodeDesk\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"aliases\": [\n        \"Atlanta\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Atlanta\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12574,\n          \"evidence\": \"Blue Ridge Software is located in Atlanta\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"David Brant\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"David Brant\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 12574,\n          \"evidence\": \"David Brant works for Blue Ridge Software\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 969,
+  "cached_tokens": 0,
+  "completion_tokens": 552,
+  "latency_ms": 3449,
+  "reported_cost_usd": 0.0021405,
+  "recorded_at": "2026-12-07T02:09:44.866378+00:00"
+}

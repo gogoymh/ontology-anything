@@ -1,0 +1,13 @@
+{
+  "key": "22a5a24831be9ac3fe2e755b9d24242b28534343eacfb236dfd567fcdc79e513",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3aef92f2256bd6f3e2e5ad2d1ca5a872dc6743ff184eba7b05c53cc42816db57",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Nora Lindqvist\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 361,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nora Lindqvist works for Granite Systems\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Granite Systems\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 361,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Granite Systems in Zurich\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Zurich\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 361,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Zurich\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Cedar\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 361,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Cedar\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"VectorEngine\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 361,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"VectorEngine\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1024,
+  "cached_tokens": 0,
+  "completion_tokens": 590,
+  "latency_ms": 3504,
+  "reported_cost_usd": 0.002282,
+  "recorded_at": "2026-12-07T02:05:22.997894+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "65397cf7c8099a386f5802a388022f1a683b61a044a857a7619bd442f56106d4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7e4f5667f654ab02ac4e9883003498072e5baf887b34398bf653bbe910e28afd",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Prague\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 224,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Prague\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Tundra Freight\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 224,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Tundra Freight\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"PathBox\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 224,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"PathBox\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Vera Novak\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 224,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Vera Novak\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Quarry\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 224,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Quarry\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 582,
+  "latency_ms": 2856,
+  "reported_cost_usd": 0.002257,
+  "recorded_at": "2026-12-07T02:05:58.944176+00:00"
+}

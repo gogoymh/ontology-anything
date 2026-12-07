@@ -1,0 +1,13 @@
+{
+  "key": "66a9916b5a3f64a97e21699f6241f3e0b97dfe26d619edfc28f07df11ebf85bd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d3118306e8c8865bab719f716c237389619b65ccc2b69a0dc965f4a3ddbadec5",
+  "content": "{\"entities\":[{\"id\":\"Silver Crest Labs\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"Silver Crest Labs\"},\n{\"id\":\"Vancouver\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"Vancouver\"},\n{\"id\":\"VaultLens\",\"type\":\"Product\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"VaultLens\"},\n{\"id\":\"Hannah Park\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"Hannah Park\"},\n{\"id\":\"Project Glacier\",\"type\":\"Project\",\"properties\":{\n  },\n  \"aliases\":[],\n  \"evidence\":\"Project Glacier\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Silver Crest Labs\",\"target_id\":\"Vancouver\",\"evidence\":\"Silver Crest Labs is based in Vancouver\",\"id\":\"rel_1\",\"properties\":{\n  }},\n{\"type\":\"DEVELOPS\",\"source_id\":\"Silver Crest Labs\",\"target_id\":\"VaultLens\",\"evidence\":\"Silver Crest Labs ... develops VaultLens\",\"id\":\"rel_2\",\"properties\":{\n  }},\n{\"type\":\"WORKS_FOR\",\"source_id\":\"Hannah Park\",\"target_id\":\"Silver Crest Labs\",\"evidence\":\"Hannah Park works for Silver Crest Labs\",\"id\":\"rel_3\",\"properties\":{\n  }},\n{\"type\":\"LEADS\",\"source_id\":\"Hannah Park\",\"target_id\":\"Project Glacier\",\"evidence\":\"Hannah Park ... leads Project Glacier\",\"id\":\"rel_4\",\"properties\":{\n  }},\n{\"type\":\"USES\",\"source_id\":\"Project Glacier\",\"target_id\":\"VaultLens\",\"evidence\":\"Project Glacier, which uses VaultLens\",\"id\":\"rel_5\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 372,
+  "latency_ms": 2521,
+  "reported_cost_usd": 0.001676,
+  "recorded_at": "2026-12-07T02:05:50.350590+00:00"
+}

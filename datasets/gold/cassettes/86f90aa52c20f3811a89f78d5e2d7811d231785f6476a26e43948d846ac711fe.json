@@ -1,0 +1,13 @@
+{
+  "key": "86f90aa52c20f3811a89f78d5e2d7811d231785f6476a26e43948d846ac711fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bab779ee48204086d376f5b8c334bca6477e3a81d60ad095dcb37c1865771acc",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Vireo Payments\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 244,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Vireo Payments\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Lagos\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 244,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Lagos\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"WalletCloud\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 244,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"WalletCloud\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Sami Ibrahim\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 244,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Sami Ibrahim\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Monsoon\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 244,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Monsoon\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1018,
+  "cached_tokens": 0,
+  "completion_tokens": 584,
+  "latency_ms": 2803,
+  "reported_cost_usd": 0.002261,
+  "recorded_at": "2026-12-07T02:05:59.795262+00:00"
+}

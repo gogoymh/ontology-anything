@@ -1,0 +1,13 @@
+{
+  "key": "aa032baba5863b9103926e038f2d4f5008139f345e8bd3792e19e98431724674",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c2c1e2eb68fafb13682f365f6d1071df515038b16632e1a4a1084c9a0dc9b629",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\"Alice Brooks\"],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Alice Brooks\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 14944,\n          \"evidence\": \"Alice Brooks works for Green Harbor Energy\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\"Green Harbor Energy\"],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Green Harbor Energy\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 14944,\n          \"evidence\": \"Alice Brooks works for Green Harbor Energy\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\"Portland\"],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Portland\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 14944,\n          \"evidence\": \"Green Harbor Energy is based in Portland\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\"Project Tide\"],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Tide\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 14944,\n          \"evidence\": \"Alice Brooks leads Project Tide\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"aliases\": [\"GridPulse\"],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"GridPulse\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"end_ms\": 14944,\n          \"evidence\": \"Project Tide uses GridPulse\",\n          \"modality\": \"audio\",\n          \"start_ms\": 0\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1071,
+  "cached_tokens": 0,
+  "completion_tokens": 649,
+  "latency_ms": 3294,
+  "reported_cost_usd": 0.0024825,
+  "recorded_at": "2026-12-07T02:09:44.042930+00:00"
+}

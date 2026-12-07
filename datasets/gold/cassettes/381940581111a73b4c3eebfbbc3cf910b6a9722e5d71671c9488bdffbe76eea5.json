@@ -1,0 +1,13 @@
+{
+  "key": "381940581111a73b4c3eebfbbc3cf910b6a9722e5d71671c9488bdffbe76eea5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"clear-water-labs\",\n      \"type\": \"Organization\",\n      \"properties\": {\n              },\n      \"aliases\": [\n        \"Clear Water Labs\"\n      ],\n      \"evidence\": \"Clear Water Labs is based in Seattle\"\n    },\n    {\n      \"id\": \"seattle\",\n      \"type\": \"Location\",\n      \"properties\": {\n          },\n      \"aliases\": [\n        \"Seattle\"\n      ],\n      \"evidence\": \"Based in Seattle\"\n    },\n    {\n      \"id\": \"owen-clark\",\n      \"type\": \"Person\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Owen Clark\"\n      ],\n      \"evidence\": \"Owen Clark works for Clear Water Labs\"\n    },\n    {\n      \"id\": \"project-river\",\n      \"type\": \"Project\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Project River\"\n      ],\n      \"evidence\": \"Owen Clark leads Project River\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"clear-water-labs\",\n      \"target_id\": \"seattle\",\n      \"evidence\": \"Clear Water Labs is based in Seattle\",\n      \"id\": \"rel-cwl-seattle\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"owen-clark\",\n      \"target_id\": \"clear-water-labs\",\n      \"evidence\": \"Owen Clark works for Clear Water Labs\",\n      \"id\": \"rel-owen-cwl\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"LEADS\",\n      \"source_id\": \"owen-clark\",\n      \"target_id\": \"project-river\",\n      \"evidence\": \"Owen Clark leads Project River\",\n      \"id\": \"rel-owen-river\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"PART_OF\",\n      \"source_id\": \"project-river\",\n      \"target_id\": \"clear-water-labs\",\n      \"evidence\": \"Owen Clark leads Project River [at] Clear Water Labs\",\n      \"id\": \"rel-river-cwl\",\n      \"properties\": {}\n    }\n  ]\n}",
+  "prompt_tokens": 2372,
+  "cached_tokens": 0,
+  "completion_tokens": 575,
+  "latency_ms": 4942,
+  "reported_cost_usd": 0.0030315,
+  "recorded_at": "2026-12-07T02:05:28.015257+00:00"
+}
