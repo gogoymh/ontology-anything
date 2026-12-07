@@ -7,6 +7,8 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- BOM-less UTF-16 was still rejected when its Korean was in NFD (conjoining jamo, as macOS writes it) or full of syllables like `대` and `가` that put a NUL in the high byte. Both byte orders are now decoded and the one that reads as text wins.
+- In HTML, a `<` or `>` inside a quoted attribute (`title='a<b'`) ended the tag early, so a team table lost its rows or needed a model offline. A table `<caption>` now reads as the table's title, not prose.
 - Korean or other CJK text in UTF-16 without a byte-order mark or charset was rejected as binary, because few of its bytes are NUL. The byte order now comes from where most NULs fall, and the file is accepted only if it decodes to readable text.
 - In HTML, a `<` with no space after it (`a<b.`, `x<y and y>z`) or a `<` inside `noscript` read as a tag and could drop the rest of the page. Now a tag needs a known element name and a closing `>` before the next `<`. A heading inside a table cell no longer splits the row.
 - A table under a Markdown or HTML heading needed a model in `--offline` mode, because the heading line counted as prose. Lines that are only headings are no longer sent to the text route.

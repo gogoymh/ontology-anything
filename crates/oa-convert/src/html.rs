@@ -1,7 +1,7 @@
 //! A forgiving HTML/XHTML to text reader. It does not build a DOM: it scans tags,
 //! drops `script`/`style`/`head`, breaks lines at block elements and keeps headings.
 
-/// One block of visible text. `heading` is 1..=6 for `<h1>`..`<h6>`.
+/// One block of visible text. `heading` is 1..=6 for `<h1>`..`<h6>` and 3 for `<caption>`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Block {
     pub heading: Option<u8>,
@@ -101,6 +101,8 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
             }
             let heading = match name.as_bytes() {
                 [b'h', d @ b'1'..=b'6'] => Some(d - b'0'),
+                // A table's caption is its title, read like a heading rather than prose.
+                b"caption" => Some(3),
                 _ => None,
             };
             if heading.is_some() && cell_depth > 0 {
@@ -187,7 +189,8 @@ pub fn html_to_markdown(html: &str) -> String {
 }
 
 /// Offset of the `>` closing the tag that starts at `s[0] == '<'`, or `None` when it
-/// is not a tag: a `<` comes before the `>`, or the name runs into other characters.
+/// is not a tag: a `<` outside quotes comes before the `>`, or the name runs into
+/// other characters.
 fn tag_end(s: &str) -> Option<usize> {
     let b = s.as_bytes();
     if s.starts_with("<!") || s.starts_with("<?") {
@@ -205,8 +208,19 @@ fn tag_end(s: &str) -> Option<usize> {
     if !name.contains([':', '-']) && !KNOWN_TAGS.contains(&name.as_str()) {
         return None;
     }
-    let end = j + s[j..].find('>')?;
-    (!s[j..end].contains('<')).then_some(end)
+    // Attributes: a `>` or `<` inside a quoted value (`title="a>b"`) is part of the value.
+    let mut quote = None;
+    for (k, &c) in b.iter().enumerate().skip(j) {
+        match (quote, c) {
+            (Some(q), _) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, b'"' | b'\'') => quote = Some(c),
+            (None, b'>') => return Some(k),
+            (None, b'<') => return None,
+            _ => {}
+        }
+    }
+    None
 }
 
 /// HTML element names. A bare name outside this list (`x<y and y>z`) is text; custom
@@ -335,6 +349,12 @@ mod tests {
         let b = html_to_blocks("<p>Compare a<b.</p><p>x<y and y>z</p><noscript>a<b</noscript><p>End</p>");
         let t: Vec<&str> = b.iter().map(|b| b.text.as_str()).collect();
         assert_eq!(t, ["Compare a<b.", "x<y and y>z", "End"]);
+    }
+
+    #[test]
+    fn quoted_attribute_with_angle_brackets_stays_in_tag() {
+        let html = "<table><caption>Staff</caption><tr><th title='a<b'><h4 class=\"n\">name</h4></th><th data-x=\"a>b\">role</th></tr><tr><td><h3 title=\"x<y\">Alice</h3></td><td>Lead</td></tr></table>";
+        assert_eq!(html_to_markdown(html), "### Staff\n\n| name | role |\n|---|---|\n| Alice | Lead |");
     }
 
     #[test]
