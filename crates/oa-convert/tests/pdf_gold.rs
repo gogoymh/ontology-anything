@@ -19,6 +19,8 @@ struct Doc {
     tables: Vec<Vec<Vec<String>>>,
     /// Text inside figures that must never come out as a table cell.
     figure_labels: Vec<String>,
+    /// Ruby (furigana) readings that must not come out inside the body text.
+    ruby: Vec<String>,
     bytes: Vec<u8>,
 }
 
@@ -50,6 +52,7 @@ fn gold() -> Vec<Doc> {
                 features: strings(&d["features"]),
                 figure_labels: strings(&d["figure_labels"]),
                 order: strings(&d["order"]),
+                ruby: strings(&d["ruby"]),
                 tables: d["tables"]
                     .as_array()
                     .into_iter()
@@ -551,5 +554,55 @@ fn radicals_fold_to_unified_ideographs() {
             d.file,
             unfolded(&text)
         );
+    }
+}
+
+#[test]
+fn chrome_vertical_rl_keeps_tate_chu_yoko_digits_and_drops_ruby() {
+    let docs = gold();
+    let docs: Vec<&Doc> = docs
+        .iter()
+        .filter(|d| d.has("tate-chu-yoko") && d.has("ruby"))
+        .collect();
+    assert!(
+        docs.len() >= 2,
+        "only {} tate-chu-yoko documents",
+        docs.len()
+    );
+    for d in docs {
+        assert!(!d.ruby.is_empty(), "{} lists no ruby", d.file);
+        let text = ours(d);
+        let s = score(d, &text);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} read out of column order (text {:.2}, order {:.2}):\n{text}",
+            d.file,
+            s.text,
+            s.order
+        );
+        // Combined digits stay in their column's line, at their place in it.
+        for p in &d.order {
+            assert!(
+                text.lines().any(|l| squeeze(l) == squeeze(p)),
+                "{}: {p:?} is not a line of its own:\n{text}",
+                d.file
+            );
+        }
+        // No digit stands on a line of its own, outside every column.
+        assert!(
+            !text
+                .lines()
+                .any(|l| !l.trim().is_empty() && l.trim().chars().all(|c| c.is_ascii_digit())),
+            "{}: digits fell out of their column:\n{text}",
+            d.file
+        );
+        // Ruby never lands between body text: it is left out.
+        for r in &d.ruby {
+            assert!(
+                !text.contains(r.as_str()),
+                "{}: ruby {r:?} read into the text:\n{text}",
+                d.file
+            );
+        }
     }
 }

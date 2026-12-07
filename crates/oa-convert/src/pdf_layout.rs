@@ -45,6 +45,8 @@ const MIN_STACK: usize = 3;
 /// In a stacked column the usual step down is at most this many font sizes (a table of
 /// one-character cells has taller rows).
 const STACK_STEP: f64 = 1.35;
+/// Ruby (furigana) is set at most this fraction of the size of the text it reads.
+const RUBY_SIZE: f64 = 0.6;
 /// Fewer vertical glyphs than this on a horizontal page are a stamp, read as rotated text.
 const MIN_VERTICAL_GLYPHS: usize = 4;
 
@@ -322,6 +324,11 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
         line.sort_by(|&a, &b| glyphs[a].x.total_cmp(&glyphs[b].x));
         for pair in line.windows(2) {
             let (l, r) = (&glyphs[pair[0]], &glyphs[pair[1]]);
+            // Ruby (furigana) beside a column can sit on a body glyph's baseline; a
+            // glyph of another size is no grid neighbour.
+            if l.size.min(r.size) < RUBY_SIZE * l.size.max(r.size) {
+                continue;
+            }
             if r.x - (l.x + l.w.min(l.size)) < 0.25 * l.size.max(r.size) {
                 touching[pair[0]] = true;
                 touching[pair[1]] = true;
@@ -340,8 +347,7 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
             .then(glyphs[a].y.total_cmp(&glyphs[b].y))
     });
     // Columns: candidates sharing a centre x, then runs about one em apart down them.
-    let mut taken = vec![false; glyphs.len()];
-    let mut out = Vec::new();
+    let mut cols: Vec<Col> = Vec::new();
     let mut start = 0;
     while start < cand.len() {
         let c0 = centre(&glyphs[cand[start]]);
@@ -411,37 +417,149 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
             .filter(|(_, &a)| a)
             .map(|(&i, _)| i)
             .collect();
-        let left = members
-            .iter()
-            .map(|&k| centre(&glyphs[k]) - 0.5 * glyphs[k].size)
-            .sum::<f64>()
-            / members.len() as f64;
-        for k in members {
-            let g = &glyphs[k];
+        let n = members.len() as f64;
+        let ys = members.iter().map(|&k| glyphs[k].y);
+        cols.push(Col {
+            centre: members.iter().map(|&k| centre(&glyphs[k])).sum::<f64>() / n,
+            size: median(members.iter().map(|&k| glyphs[k].size).collect()),
+            top: ys.clone().fold(f64::INFINITY, f64::min),
+            bottom: ys.fold(f64::NEG_INFINITY, f64::max),
+            step,
+            members,
+        });
+    }
+    // Ruby: glyphs at most `RUBY_SIZE` of a column's size right beside it, along its
+    // length. A run of them may have stacked into a column of its own.
+    let beside = |c: &Col, mid: f64, size: f64, y: f64| {
+        let d = (mid - c.centre).abs();
+        size <= RUBY_SIZE * c.size
+            && d >= 0.5 * c.size
+            && d <= 0.5 * (c.size + size) + 0.35 * c.size
+            && (c.top - c.size..=c.bottom + c.size).contains(&y)
+    };
+    let is_ruby: Vec<bool> = cols
+        .iter()
+        .map(|r| {
+            cols.iter().any(|c| {
+                beside(c, r.centre, r.size, r.top) && beside(c, r.centre, r.size, r.bottom)
+            })
+        })
+        .collect();
+    let mut drop = vec![false; glyphs.len()];
+    for (c, _) in cols.iter().zip(&is_ruby).filter(|(_, &r)| r) {
+        for &k in &c.members {
+            drop[k] = true;
+        }
+    }
+    let body: Vec<&Col> = cols
+        .iter()
+        .zip(&is_ruby)
+        .filter(|(_, &r)| !r)
+        .map(|(c, _)| c)
+        .collect();
+    let mut taken = vec![false; glyphs.len()];
+    for c in &body {
+        for &k in &c.members {
             taken[k] = true;
+        }
+    }
+    for (k, g) in glyphs.iter().enumerate() {
+        if !taken[k] && is_cjk(&g.text) && body.iter().any(|c| beside(c, centre(g), g.size, g.y)) {
+            drop[k] = true;
+        }
+    }
+    let mut out = Vec::new();
+    let mut tcy = 0;
+    for c in &body {
+        let left = c.centre - 0.5 * c.size;
+        // Ruby longer than its base spreads the base glyphs apart: no word gap there.
+        let ruby: Vec<(f64, f64)> = (0..glyphs.len())
+            .filter(|&k| drop[k] && beside(c, centre(&glyphs[k]), glyphs[k].size, glyphs[k].y))
+            .map(|k| (glyphs[k].y - glyphs[k].size, glyphs[k].y))
+            .collect();
+        let top = |g: &Glyph| g.y - 0.88 * g.size;
+        for (m, &k) in c.members.iter().enumerate() {
+            let g = &glyphs[k];
+            let mut w = c.step * g.size;
+            if let Some(&next) = c.members.get(m + 1) {
+                let (a, b) = (top(g), top(&glyphs[next]));
+                if ruby.iter().any(|&(r0, r1)| r0 < b && r1 > a) {
+                    w = w.max(b - a);
+                }
+            }
             out.push(Glyph {
                 // The top of the glyph's em box: its baseline less the ascent.
-                x: g.y - 0.88 * g.size,
+                x: top(g),
                 y: right - left,
-                w: step * g.size,
+                w,
                 size: g.size,
                 text: g.text.clone(),
             });
         }
+        // Tate-chu-yoko (`text-combine-upright`): two to four digits or letters set side
+        // by side, upright, in one em cell of the column. They read as one character.
+        let mut cell: Vec<usize> = (0..glyphs.len())
+            .filter(|&k| {
+                let g = &glyphs[k];
+                !taken[k]
+                    && !drop[k]
+                    && !is_cjk(&g.text)
+                    && !g.text.trim().is_empty()
+                    && g.x >= c.centre - 0.75 * c.size
+                    && g.x + g.w.min(g.size) <= c.centre + 0.75 * c.size
+                    && (c.top - c.size..=c.bottom + c.size).contains(&g.y)
+            })
+            .collect();
+        cell.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
+        for run in cell.chunk_by(|&a, &b| (glyphs[b].y - glyphs[a].y).abs() < 0.35 * c.size) {
+            if run.len() > 4 {
+                continue;
+            }
+            let mut run = run.to_vec();
+            run.sort_by(|&a, &b| glyphs[a].x.total_cmp(&glyphs[b].x));
+            let y = run.iter().map(|&k| glyphs[k].y).sum::<f64>() / run.len() as f64;
+            out.push(Glyph {
+                // Digits stand on the baseline, about three quarters of an em high.
+                x: y - 0.75 * c.size,
+                y: right - left,
+                w: c.step * c.size,
+                size: c.size,
+                text: run.iter().map(|&k| glyphs[k].text.as_str()).collect(),
+            });
+            for k in run {
+                taken[k] = true;
+            }
+            tcy += 1;
+        }
     }
-    if !out.is_empty() {
+    let ruby = drop.iter().filter(|&&d| d).count();
+    if !out.is_empty() || ruby > 0 {
         let mut k = 0;
         glyphs.retain(|_| {
             k += 1;
-            !taken[k - 1]
+            !taken[k - 1] && !drop[k - 1]
         });
         debug!(
             stacked = out.len(),
+            tcy,
+            ruby,
             left = glyphs.len(),
             "pdf upright CJK glyphs stacked in vertical columns"
         );
     }
     out
+}
+
+/// A column of upright glyphs found by [`stacked_columns`], in page coordinates.
+struct Col {
+    members: Vec<usize>,
+    /// The usual advance down the column, in font sizes.
+    step: f64,
+    centre: f64,
+    size: f64,
+    /// Baselines of the first and last glyph.
+    top: f64,
+    bottom: f64,
 }
 
 /// Adds stacked columns to the turned glyphs. Glyphs the producer turned (Latin letters,
@@ -480,7 +598,7 @@ fn widen_to_pitch(glyphs: &mut [Glyph]) {
     if pitch > 1.0 {
         debug!(pitch, "vertical glyphs advance more than an em");
         for g in glyphs {
-            g.w = g.size * pitch;
+            g.w = g.w.max(g.size * pitch);
         }
     }
 }
@@ -1213,6 +1331,29 @@ mod tests {
             }
         }
         assert_eq!(page(glyphs).text(), "一二三四\n五六七八");
+    }
+
+    #[test]
+    fn combined_digits_stay_in_the_column_and_ruby_is_left_out() {
+        let mut glyphs = Vec::new();
+        // 水温は[12]月に, with ruby みず beside 水 on its baseline.
+        for (i, c) in ["水", "温", "は", "", "月", "に"].iter().enumerate() {
+            if !c.is_empty() {
+                glyphs.push(glyph(300.0, 100.0 + 18.0 * i as f64, c));
+            }
+        }
+        for (i, d) in ["1", "2"].iter().enumerate() {
+            let mut g = glyph(301.0 + 6.0 * i as f64, 153.0, d);
+            g.w = 6.0;
+            glyphs.push(g);
+        }
+        for (i, c) in ["み", "ず"].iter().enumerate() {
+            let mut g = glyph(314.5, 93.0 + 7.0 * i as f64, c);
+            g.w = 7.0;
+            g.size = 7.0;
+            glyphs.push(g);
+        }
+        assert_eq!(page(glyphs).text(), "水温は12月に");
     }
 
     #[test]

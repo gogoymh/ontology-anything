@@ -234,6 +234,22 @@
       "tables": []
     },
     {
+      "file": "chrome-vertical-rl-tcy-ruby-ja.pdf",
+      "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl with text-combine-upright and <ruby>, Arial Unicode MS as CID Identity-H: two or three digits set side by side, upright, in one em cell of the column; furigana in a third-size column on the right, on the baselines of the body glyphs, whose base glyphs Chrome spreads apart",
+      "features": ["cid", "japanese", "vertical-rl", "tate-chu-yoko", "ruby"],
+      "order": ["令和8年の調査", "水温は12月に3度下がりました。", "柳の木は25本ありました。", "調査団は100回濁りを測りました。", "記録は30冊の帳面に残ります。"],
+      "ruby": ["ちょうさ", "やなぎ", "にご", "ちょうめん"],
+      "tables": []
+    },
+    {
+      "file": "chrome-vertical-rl-tcy-ruby-ko.pdf",
+      "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl with text-combine-upright and <ruby> (ruby-position: under on the last line), AppleGothic as CID Identity-H: Hangul and Hanja upright, digits combined upright in one cell, Hangul ruby over Hanja on the right and on the left",
+      "features": ["cid", "korean", "vertical-rl", "tate-chu-yoko", "ruby"],
+      "order": ["강물 온도는 12월에 3도 내려갔습니다.", "조사단은 100번 濁度를 재었습니다.", "기록은 30권의 帳簿에 남았습니다."],
+      "ruby": ["탁도", "장부"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],
