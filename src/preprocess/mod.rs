@@ -1,11 +1,16 @@
 pub mod audio;
+#[cfg(feature = "documents")]
+pub mod document;
 pub mod image;
+pub mod locator;
 pub mod text;
 pub mod video;
 
 use crate::config::PreprocessingConfig;
 use crate::error::{EngineError, Result};
 use crate::ir::{Modality, Provenance};
+
+pub use locator::LocatorMap;
 
 #[derive(Debug, Clone)]
 pub struct ImagePayload {
@@ -52,7 +57,7 @@ pub fn detect_modality(
         return Err(EngineError::InvalidMedia("empty input payload".to_string()));
     }
 
-    let detected = detect_magic_bytes(data);
+    let detected = detect_magic_bytes(data).or_else(|| detect_document(data, claimed_content_type)).transpose()?;
     let claimed_modality = claimed_content_type.and_then(modality_from_mime);
 
     match (detected, claimed_modality) {
@@ -124,7 +129,37 @@ fn modality_from_mime(mime: &str) -> Option<Modality> {
     }
 }
 
-fn detect_magic_bytes(data: &[u8]) -> Option<(Modality, String)> {
+/// PDF, OOXML (DOCX/PPTX/XLSX), EPUB and e-mail. A document is text-modality input
+/// with its own MIME type; [`preprocess_parts`] converts it. An e-mail is only sniffed
+/// when the caller did not claim a text type, so plain notes that open with
+/// `Subject:` stay text.
+#[cfg(feature = "documents")]
+fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
+    let format = oa_convert::sniff(data)?;
+    if format == oa_convert::Format::Eml {
+        let claimed_base = claimed.map(|c| c.split(';').next().unwrap_or("").trim().to_ascii_lowercase());
+        if matches!(claimed_base.as_deref(), Some(c) if c.starts_with("text/") || c.contains("json") || c.contains("yaml")) {
+            return None;
+        }
+    }
+    Some(Ok((Modality::Text, format.mime().to_string())))
+}
+
+/// Without the `documents` feature, PDF and ZIP input fails with a pointer to it.
+#[cfg(not(feature = "documents"))]
+fn detect_document(data: &[u8], _claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
+    (data.starts_with(b"%PDF-") || data.starts_with(b"PK\x03\x04")).then(|| {
+        Err(EngineError::InvalidMedia(
+            "PDF and Office documents need the `documents` cargo feature (on by default)".to_string(),
+        ))
+    })
+}
+
+fn detect_magic_bytes(data: &[u8]) -> Option<Result<(Modality, String)>> {
+    detect_media(data).map(Ok)
+}
+
+fn detect_media(data: &[u8]) -> Option<(Modality, String)> {
     // PNG: 89 50 4E 47 0D 0A 1A 0A
     if data.len() >= 8 && data.starts_with(&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A]) {
         return Some((Modality::Image, "image/png".to_string()));
@@ -132,6 +167,21 @@ fn detect_magic_bytes(data: &[u8]) -> Option<(Modality, String)> {
     // JPEG: FF D8 FF
     if data.len() >= 3 && data.starts_with(&[0xFF, 0xD8, 0xFF]) {
         return Some((Modality::Image, "image/jpeg".to_string()));
+    }
+    // GIF87a / GIF89a
+    if data.len() >= 6 && (&data[..6] == b"GIF87a" || &data[..6] == b"GIF89a") {
+        return Some((Modality::Image, "image/gif".to_string()));
+    }
+    // TIFF, little or big endian
+    if data.len() >= 8 && (data.starts_with(b"II*\0") || data.starts_with(b"MM\0*")) {
+        return Some((Modality::Image, "image/tiff".to_string()));
+    }
+    // BMP: "BM" alone is too weak (text can start with it), so check the DIB header size.
+    if data.len() >= 26 && data.starts_with(b"BM") {
+        let dib = u32::from_le_bytes([data[14], data[15], data[16], data[17]]);
+        if matches!(dib, 12 | 40 | 52 | 56 | 64 | 108 | 124) {
+            return Some((Modality::Image, "image/bmp".to_string()));
+        }
     }
     // RIFF container: WebP (image) or WAV (audio)
     if data.len() >= 12 && &data[0..4] == b"RIFF" {
@@ -172,13 +222,52 @@ fn detect_magic_bytes(data: &[u8]) -> Option<(Modality, String)> {
     None
 }
 
+/// One unit of work for an extraction strategy. Plain input is a single part; a
+/// document may split into a text part per sheet plus one image part for scanned
+/// pages. `locator` maps the part's offsets and frames back to pages, slides or cells.
+#[derive(Debug, Clone)]
+pub struct LocatedInput {
+    pub input: PreprocessedInput,
+    pub locator: Option<LocatorMap>,
+    /// Document title (PDF metadata, e-mail subject, EPUB title), when known.
+    pub title: Option<String>,
+}
+
+/// Detects the input and preprocesses it into one or more parts.
+pub fn preprocess_parts(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
+    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    #[cfg(feature = "documents")]
+    if let Some(format) = oa_convert::Format::from_mime(&detected_mime) {
+        return document::preprocess_document(data, format, cfg);
+    }
+    let input = preprocess_media(data, modality, detected_mime, cfg)?;
+    Ok(vec![LocatedInput { input, locator: None, title: None }])
+}
+
+/// Preprocesses one input. For a document this is its first part only (its text, or
+/// its page images when it has no text); use [`preprocess_parts`] to get them all.
 pub fn preprocess_input(
     data: &[u8],
     claimed_content_type: Option<&str>,
     cfg: &PreprocessingConfig,
 ) -> Result<PreprocessedInput> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    let mut parts = preprocess_parts(data, claimed_content_type, cfg)?;
+    if parts.is_empty() {
+        return Err(EngineError::InvalidMedia("input has no readable content".to_string()));
+    }
+    Ok(parts.swap_remove(0).input)
+}
 
+fn preprocess_media(
+    data: &[u8],
+    modality: Modality,
+    detected_mime: String,
+    cfg: &PreprocessingConfig,
+) -> Result<PreprocessedInput> {
     match modality {
         Modality::Text => text::preprocess_text(data, detected_mime, cfg),
         Modality::Image => image::preprocess_image(data, detected_mime, cfg),

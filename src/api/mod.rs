@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::Semaphore;
+use tracing::info;
 use uuid::Uuid;
 
 use crate::cache::ContentCache;
@@ -15,7 +16,7 @@ use crate::error::{EngineError, Result};
 use crate::jobs::{JobManager, JobState, JobStatus};
 use crate::metrics::EngineMetrics;
 use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyRegistry};
-use crate::preprocess::preprocess_input;
+use crate::preprocess::preprocess_parts;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
@@ -182,25 +183,25 @@ impl OntologyEngine {
         }
         self.metrics.record_cache_miss();
 
-        // Preprocess on blocking pool (CPU bound: image resize, ffmpeg, WAV split, UTF-8 check)
+        // Preprocess on blocking pool (CPU bound: image resize, ffmpeg, WAV split, UTF-8
+        // check, document conversion). A document may come back as several parts.
         let cfg_pre = self.config.preprocessing.clone();
         let data_owned = data.to_vec();
         let ct_owned = content_type.clone();
-        let preprocessed = tokio::task::spawn_blocking(move || {
-            preprocess_input(&data_owned, ct_owned.as_deref(), &cfg_pre)
+        let parts = tokio::task::spawn_blocking(move || {
+            preprocess_parts(&data_owned, ct_owned.as_deref(), &cfg_pre)
         })
         .await
         .map_err(|e| EngineError::Internal(format!("preprocess task panicked: {e}")))??;
 
         if enforce_sync_duration {
-            if let Some(dur_ms) = preprocessed.duration_ms {
-                let max_ms = self.config.limits.sync_max_media_secs * 1000;
-                if dur_ms > max_ms {
-                    return Err(EngineError::PayloadTooLarge(format!(
-                        "media duration {}ms exceeds sync limit {}ms; use async /v1/ontology/jobs",
-                        dur_ms, max_ms
-                    )));
-                }
+            let total_ms: u64 = parts.iter().filter_map(|p| p.input.duration_ms).sum();
+            let max_ms = self.config.limits.sync_max_media_secs * 1000;
+            if total_ms > max_ms {
+                return Err(EngineError::PayloadTooLarge(format!(
+                    "media duration {}ms exceeds sync limit {}ms; use async /v1/ontology/jobs",
+                    total_ms, max_ms
+                )));
             }
         }
 
@@ -211,8 +212,27 @@ impl OntologyEngine {
             filename,
         };
 
-        let ir = strategy.extract(&preprocessed, &options, &ctx).await?;
-        drop(preprocessed);
+        let mut options = options;
+        if options.source_title.is_none() {
+            options.source_title = parts.iter().find_map(|p| p.title.clone());
+        }
+        let n_parts = parts.len();
+        let mut irs = Vec::with_capacity(n_parts);
+        for (i, part) in parts.into_iter().enumerate() {
+            let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
+            if let Some(map) = &part.locator {
+                map.apply(&mut ir);
+            }
+            // Later parts reuse the schema the first one used or induced.
+            if options.ontology_schema.is_none() && i + 1 < n_parts {
+                options.ontology_schema = Some(ir.schema.clone());
+            }
+            if n_parts > 1 {
+                info!(part = i + 1, parts = n_parts, modality = part.input.modality.as_str(), entities = ir.entities.len(), "document part extracted");
+            }
+            irs.push(ir);
+        }
+        let ir = crate::ir::merge_parts(irs).ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
         let serialized = Bytes::from(serialize_ir_bytes(&ir, options.output_format));
         drop(ir);
         if self.cache.enabled() {

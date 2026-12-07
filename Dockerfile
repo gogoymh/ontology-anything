@@ -4,6 +4,7 @@ WORKDIR /src
 COPY Cargo.toml Cargo.lock build.rs ./
 COPY proto proto
 COPY src src
+COPY crates crates
 COPY skills skills
 COPY bench bench
 RUN cargo build --locked --release --bin ontology-anything

@@ -6,19 +6,20 @@
 
 ### Turn any data into a verified ontology
 
-Text, images, audio, and video become schema-grounded entities and relations,<br>
+Text, documents, images, audio, and video become schema-grounded entities and relations,<br>
 with provenance for every fact, from one stateless Rust microservice.<br>
 Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp)**, so Claude, ChatGPT, and any MCP client can query it.
 
 [![auto-ontology-mcp](https://img.shields.io/badge/Works%20with-auto--ontology--mcp-8250df?style=for-the-badge)](#works-with-auto-ontology-mcp)
 [![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
-[![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#highlights)
+[![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Docs%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#supported-inputs)
 [![Cache](https://img.shields.io/badge/Warm%20cache-0%20AI%20calls-10b981?style=for-the-badge)](#benchmarks)
 [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/gogoymh/ontology-anything/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/gogoymh/ontology-anything/actions/workflows/ci.yml)
 
 [Quick Start](#quick-start) &nbsp;·&nbsp;
+[Inputs](#supported-inputs) &nbsp;·&nbsp;
 [Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
 [auto-ontology-mcp](#works-with-auto-ontology-mcp) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
@@ -74,13 +75,46 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 |   |   |
 |---|---|
-| **One endpoint, four modalities** | Upload text, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **One endpoint, every common format** | Upload text, PDF, Word, PowerPoint, Excel, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces a schema for you in two passes. |
-| **Grounded provenance** | Every entity and relation keeps its source: character offsets, chunk IDs, frame indices, audio and video timestamps. |
+| **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
 | **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`map_reduce_v1` included). |
+
+## Supported inputs
+
+| Kind | Formats | Each fact points to |
+|---|---|---|
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML | Character offsets |
+| Documents | PDF | Page. A scanned page goes through the image path. |
+| | DOCX | Paragraph and the heading above it |
+| | PPTX | Slide, or its speaker notes |
+| | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
+| | EPUB | Chapter |
+| | EML | Header block, body, or attachment list |
+| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
+| Audio | WAV, MP3, M4A, OGG, FLAC | Timestamps |
+| Video | MP4, MOV, WebM, MKV | Keyframe and timestamps |
+
+The locator is stored on each provenance (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`) and shows up in every output format, including `_locator` for auto-ontology-mcp. Documents go through the [`oa-convert`](crates/oa-convert) crate, which is pure Rust and needs no system libraries.
+
+### Use the converter on its own
+
+`oa-convert` turns a document into located segments without running any model. It is a separate crate in this workspace, so other projects can depend on it alone.
+
+```bash
+cargo install --git https://github.com/gogoymh/ontology-anything oa-convert
+oa-convert report.pdf --text     # [page 1] ... lines; --json (default) or --jsonl for tools
+```
+
+```rust
+let doc = oa_convert::convert(&std::fs::read("deck.pptx")?, None)?;
+for seg in &doc.segments {
+    println!("{} => {:?}", seg.locator.describe(), seg.as_text()); // "slide 2, notes" => Some("...")
+}
+```
 
 ## Quick Start
 
@@ -104,9 +138,13 @@ ontology-anything extract meeting.txt                                    # induc
 ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
 ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
 cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
+ontology-anything extract https://example.com/q4.pdf                      # downloads, then sniffs the format
+ontology-anything extract contracts/ -o contracts.jsonl                   # a whole folder, one JSON line per file
 ```
 
 JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
+
+A folder is read recursively in path order. Each supported file adds one line, `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. Hidden files and unknown extensions are skipped with a log line, and the command fails only when no file could be extracted. A URL download is capped at 512 MB; the server's `Content-Type`, the URL's extension and the file's magic bytes decide the format.
 
 ### Run it as a service
 
@@ -564,7 +602,7 @@ pub trait ExtractionStrategy: Send + Sync {
 Every test and benchmark runs offline with deterministic mock providers. No API key needed.
 
 ```bash
-cargo test                                               # unit + integration + CLI
+cargo test --workspace                                   # unit, integration, CLI and oa-convert
 cargo test --test cli                                    # the ontology-anything binary, end to end
 cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
 cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & scale benchmark with thresholds
@@ -578,6 +616,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 ├── .claude-plugin/          # Claude Code plugin and marketplace manifests
 ├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
 ├── config.example.toml      # Reference config
+├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, EPUB and EML to located segments (lib + CLI)
 ├── Dockerfile               # Server image with ffmpeg
 ├── examples/                # Sample table and YAML schema to try --offline
 ├── skills/ontology-anything # Agent skill, embedded in the binary
@@ -591,7 +630,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
 │   ├── pipeline/            # grounded_v2 (default), map_reduce_v1 baseline, resolver, validator
-│   ├── preprocess/          # Modality detection and media preprocessors
+│   ├── preprocess/          # Modality detection, media and document preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser
 │   ├── serializer/          # property_graph, json_ld, auto_ontology_mcp
@@ -605,7 +644,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 
 ## Scope
 
-v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
+v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
 
 ## License
 

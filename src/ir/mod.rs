@@ -48,15 +48,82 @@ pub struct Provenance {
     /// source; `Some(false)` when it did not; `None` for strategies that do not verify.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<bool>,
+    /// Where the fact sits in a source document (page, slide, sheet and cells...).
+    /// Empty, and absent from the JSON, for plain text and media.
+    #[serde(default, flatten)]
+    pub doc: DocLocator,
+}
+
+/// Location inside a converted document. Every field is optional and skipped when
+/// unset, so outputs for non-document input are unchanged.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct DocLocator {
+    /// 1-based PDF page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<u32>,
+    /// 1-based PPTX slide.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub slide: Option<u32>,
+    /// XLSX sheet name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sheet: Option<String>,
+    /// XLSX cell range such as `A1:D20`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cell_range: Option<String>,
+    /// 1-based DOCX paragraph (non-empty blocks only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paragraph: Option<u32>,
+    /// 1-based EPUB chapter.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chapter: Option<u32>,
+    /// Heading, chapter title, `notes`, or e-mail part (`headers`, `body`, `attachments`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
+}
+
+impl DocLocator {
+    pub fn is_empty(&self) -> bool {
+        *self == DocLocator::default()
+    }
+
+    /// Short human form: `page 3`, `slide 2, notes`, `Sales!A1:D20`, `chapter 4, Origins`.
+    pub fn describe(&self) -> String {
+        let mut parts: Vec<String> = Vec::new();
+        if let Some(p) = self.page {
+            parts.push(format!("page {p}"));
+        }
+        if let Some(s) = self.slide {
+            parts.push(format!("slide {s}"));
+        }
+        match (&self.sheet, &self.cell_range) {
+            (Some(s), Some(r)) => parts.push(format!("{s}!{r}")),
+            (Some(s), None) => parts.push(format!("sheet {s}")),
+            (None, Some(r)) => parts.push(r.clone()),
+            (None, None) => {}
+        }
+        if let Some(c) = self.chapter {
+            parts.push(format!("chapter {c}"));
+        }
+        if let Some(p) = self.paragraph {
+            parts.push(format!("paragraph {p}"));
+        }
+        if let Some(s) = &self.section {
+            parts.push(s.clone());
+        }
+        parts.join(", ")
+    }
 }
 
 impl Provenance {
     /// A provenance with only the modality set.
     pub fn empty(modality: Modality) -> Self {
-        Self { modality, chunk_id: None, char_start: None, char_end: None, frame_index: None, start_ms: None, end_ms: None, evidence: None, bbox: None, verified: None }
+        Self { modality, chunk_id: None, char_start: None, char_end: None, frame_index: None, start_ms: None, end_ms: None, evidence: None, bbox: None, verified: None, doc: DocLocator::default() }
     }
 
     pub fn to_locator(&self) -> String {
+        if !self.doc.is_empty() {
+            return self.doc.describe();
+        }
         if let Some(start_ms) = self.start_ms {
             let start_s = format_timestamp(start_ms);
             if let Some(end_ms) = self.end_ms {
@@ -279,4 +346,123 @@ pub struct OntologyIR {
     /// Unverified candidates with the reason they were held back (grounded strategies only).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub held: Vec<HeldFact>,
+}
+
+fn add_opt<T: std::ops::Add<Output = T> + Copy>(a: Option<T>, b: Option<T>) -> Option<T> {
+    match (a, b) {
+        (Some(x), Some(y)) => Some(x + y),
+        (x, None) => x,
+        (None, y) => y,
+    }
+}
+
+/// Merges the results of a document's parts (its text, each sheet, its page images)
+/// into one graph. Entities with the same type and name become one entity that keeps
+/// every provenance; ids that clash get a `_p<N>` suffix. One part is returned as is.
+pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
+    let mut it = parts.into_iter();
+    let mut base = it.next()?;
+    for (k, ir) in it.enumerate() {
+        let part_no = k + 2;
+        let key_of = |e: &Entity| (e.entity_type.clone(), e.display_name().unwrap_or_else(|| e.id.clone()).trim().to_lowercase());
+        let mut index: std::collections::HashMap<(String, String), usize> =
+            base.entities.iter().enumerate().map(|(i, e)| (key_of(e), i)).collect();
+        let mut ids: std::collections::HashSet<String> = base.entities.iter().map(|e| e.id.clone()).collect();
+        let mut remap: std::collections::HashMap<String, String> = std::collections::HashMap::new();
+        for e in ir.entities {
+            let key = key_of(&e);
+            if let Some(&i) = index.get(&key) {
+                let t = &mut base.entities[i];
+                remap.insert(e.id.clone(), t.id.clone());
+                t.provenance.extend(e.provenance);
+                for a in e.aliases {
+                    if !t.aliases.contains(&a) {
+                        t.aliases.push(a);
+                    }
+                }
+                for (pk, pv) in e.properties {
+                    t.properties.entry(pk).or_insert(pv);
+                }
+                t.confidence = match (t.confidence, e.confidence) {
+                    (Some(a), Some(b)) => Some(a.max(b)),
+                    (a, b) => a.or(b),
+                };
+            } else {
+                let mut e = e;
+                let old = e.id.clone();
+                if ids.contains(&e.id) {
+                    e.id = format!("{}_p{part_no}", e.id);
+                }
+                ids.insert(e.id.clone());
+                remap.insert(old, e.id.clone());
+                index.insert(key, base.entities.len());
+                base.entities.push(e);
+            }
+        }
+        let mut rel_ids: std::collections::HashSet<String> = base.relations.iter().map(|r| r.id.clone()).collect();
+        for mut r in ir.relations {
+            r.source_id = remap.get(&r.source_id).cloned().unwrap_or(r.source_id);
+            r.target_id = remap.get(&r.target_id).cloned().unwrap_or(r.target_id);
+            if let Some(t) = base
+                .relations
+                .iter_mut()
+                .find(|x| x.relation_type == r.relation_type && x.source_id == r.source_id && x.target_id == r.target_id)
+            {
+                t.provenance.extend(r.provenance);
+                continue;
+            }
+            if rel_ids.contains(&r.id) {
+                r.id = format!("{}_p{part_no}", r.id);
+            }
+            rel_ids.insert(r.id.clone());
+            base.relations.push(r);
+        }
+        for et in ir.schema.entity_types {
+            if !base.schema.entity_types.iter().any(|x| x.name == et.name) {
+                base.schema.entity_types.push(et);
+            }
+        }
+        for rt in ir.schema.relation_types {
+            if !base.schema.relation_types.iter().any(|x| x.name == rt.name) {
+                base.schema.relation_types.push(rt);
+            }
+        }
+        for et in ir.proposed_extensions.entity_types {
+            if !base.proposed_extensions.entity_types.iter().any(|x| x.name == et.name) {
+                base.proposed_extensions.entity_types.push(et);
+            }
+        }
+        for rt in ir.proposed_extensions.relation_types {
+            if !base.proposed_extensions.relation_types.iter().any(|x| x.name == rt.name) {
+                base.proposed_extensions.relation_types.push(rt);
+            }
+        }
+        for g in ir.glossary {
+            if !base.glossary.iter().any(|x| x.name == g.name) {
+                base.glossary.push(g);
+            }
+        }
+        base.passages.extend(ir.passages);
+        base.held.extend(ir.held);
+        let m = &mut base.meta;
+        m.elapsed_ms += ir.meta.elapsed_ms;
+        m.cache_hit &= ir.meta.cache_hit;
+        m.cost_usd = add_opt(m.cost_usd, ir.meta.cost_usd);
+        m.tokens_in = add_opt(m.tokens_in, ir.meta.tokens_in);
+        m.tokens_out = add_opt(m.tokens_out, ir.meta.tokens_out);
+        m.ai_calls = add_opt(m.ai_calls, ir.meta.ai_calls);
+        let rank = |r: &Option<String>| match r.as_deref() {
+            Some("escalated") => 3,
+            Some("small") => 2,
+            Some("deterministic") => 1,
+            _ => 0,
+        };
+        if rank(&ir.meta.route) > rank(&m.route) {
+            m.route = ir.meta.route;
+        }
+        if base.source.summary.is_none() {
+            base.source.summary = ir.source.summary;
+        }
+    }
+    Some(base)
 }

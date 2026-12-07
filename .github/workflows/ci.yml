@@ -30,7 +30,10 @@ jobs:
         run: cargo build --locked --all-targets
       - name: Test (Linux, macOS)
         if: runner.os != 'Windows'
-        run: cargo test --locked
+        run: cargo test --locked --workspace
+      - name: Check the build without the documents feature (not Windows)
+        if: runner.os != 'Windows'
+        run: cargo check --locked -p ontology-anything --no-default-features
       - name: Test CLI only (Windows)
         if: runner.os == 'Windows'
         run: cargo test --locked --test cli

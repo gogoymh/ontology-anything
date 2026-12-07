@@ -1,0 +1,447 @@
+//! DOCX, PPTX and XLSX: ZIP packages of XML parts.
+
+use std::collections::BTreeMap;
+use tracing::{debug, info};
+
+use crate::xml::{walk, Ev};
+use crate::zipx::{rels, resolve, Archive};
+use crate::{Document, Format, Locator, Role, Segment};
+
+/// `dc:title` from `docProps/core.xml`, when set.
+fn core_title(zip: &mut Archive) -> Option<String> {
+    let xml = zip.text("docProps/core.xml").ok()?;
+    let mut in_title = false;
+    let mut title = String::new();
+    let _ = walk(&xml, |ev| match ev {
+        Ev::Start { name, .. } if name == "title" => in_title = true,
+        Ev::End { name } if name == "title" => in_title = false,
+        Ev::Text(t) if in_title => title.push_str(&t),
+        _ => {}
+    });
+    let t = title.trim();
+    (!t.is_empty()).then(|| t.to_string())
+}
+
+/// Heading level from a paragraph style id such as `Heading2`, `heading 3` or `Title`.
+fn heading_level(style: &str) -> Option<u8> {
+    let s = style.to_ascii_lowercase().replace(' ', "");
+    if s == "title" {
+        return Some(1);
+    }
+    let digits = s.strip_prefix("heading")?;
+    digits.parse::<u8>().ok().filter(|l| (1..=9).contains(l))
+}
+
+pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
+    let mut zip = Archive::open(data, "docx")?;
+    let mut doc = Document::new(Format::Docx);
+    doc.title = core_title(&mut zip);
+    let main = if zip.has("word/document.xml") {
+        "word/document.xml".to_string()
+    } else {
+        zip.names().into_iter().find(|n| n.starts_with("word/document")).ok_or_else(|| crate::malformed("docx", "no word/document.xml"))?
+    };
+    let xml = zip.text(&main)?;
+
+    let mut index = 0u32;
+    let mut section: Option<String> = None;
+    let mut table_depth = 0usize;
+    let mut in_t = false;
+    let mut para = String::new();
+    let mut level: Option<u8> = None;
+    let mut cell = String::new();
+    let mut row: Vec<String> = Vec::new();
+    let mut segments: Vec<Segment> = Vec::new();
+
+    let res = walk(&xml, |ev| match ev {
+        Ev::Start { ref name, .. } => match name.as_str() {
+            "t" => in_t = true,
+            "tab" if !in_t => para.push('\t'),
+            "br" | "cr" => para.push('\n'),
+            "tbl" => table_depth += 1,
+            "tc" if table_depth == 1 => cell.clear(),
+            "tr" if table_depth == 1 => row.clear(),
+            "pStyle" => {
+                if let Some(l) = ev.attr("val").and_then(heading_level) {
+                    level = Some(l);
+                }
+            }
+            "outlineLvl" => {
+                if let Some(l) = ev.attr("val").and_then(|v| v.parse::<u8>().ok()).filter(|l| *l < 9) {
+                    level = Some(l + 1);
+                }
+            }
+            "p" => {
+                para.clear();
+                level = None;
+            }
+            _ => {}
+        },
+        Ev::Text(t) if in_t => para.push_str(&t),
+        Ev::Text(_) => {}
+        Ev::End { ref name } => match name.as_str() {
+            "t" => in_t = false,
+            "p" if table_depth > 0 => {
+                let t = para.trim();
+                if !t.is_empty() {
+                    if !cell.is_empty() {
+                        cell.push(' ');
+                    }
+                    cell.push_str(t);
+                }
+                para.clear();
+            }
+            "p" => {
+                let text = para.trim().to_string();
+                para.clear();
+                if text.is_empty() {
+                    return;
+                }
+                index += 1;
+                let mut seg = Segment::text(
+                    if level.is_some() { Role::Heading } else { Role::Body },
+                    Locator { paragraph: Some(index), section: section.clone(), ..Locator::default() },
+                    text.clone(),
+                );
+                if let Some(l) = level {
+                    seg.level = Some(l);
+                    seg.locator.section = None;
+                    section = Some(text);
+                }
+                segments.push(seg);
+            }
+            "tc" if table_depth == 1 => row.push(std::mem::take(&mut cell)),
+            "tr" if table_depth == 1 => {
+                if row.iter().any(|c| !c.is_empty()) {
+                    index += 1;
+                    segments.push(Segment::text(
+                        Role::Table,
+                        Locator { paragraph: Some(index), section: section.clone(), ..Locator::default() },
+                        row.join(" | "),
+                    ));
+                }
+                row.clear();
+            }
+            "tbl" => table_depth = table_depth.saturating_sub(1),
+            _ => {}
+        },
+    });
+    if let Err(e) = res {
+        if segments.is_empty() {
+            return Err(crate::malformed("docx", e));
+        }
+        doc.warn(format!("document.xml is damaged; kept the {} blocks read before the error: {e}", segments.len()));
+    }
+    info!(blocks = segments.len(), headings = segments.iter().filter(|s| s.role == Role::Heading).count(), "docx read");
+    doc.segments = segments;
+    Ok(doc)
+}
+
+/// Paragraph texts of a DrawingML part (a slide or a notes page), skipping fields such
+/// as the slide number.
+fn drawing_paragraphs(xml: &str) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    let mut para = String::new();
+    let mut in_t = false;
+    let mut fld = 0usize;
+    walk(xml, |ev| match ev {
+        Ev::Start { ref name, .. } => match name.as_str() {
+            "p" => para.clear(),
+            "t" => in_t = true,
+            "fld" => fld += 1,
+            "br" => para.push('\n'),
+            _ => {}
+        },
+        Ev::Text(t) if in_t && fld == 0 => para.push_str(&t),
+        Ev::Text(_) => {}
+        Ev::End { ref name } => match name.as_str() {
+            "t" => in_t = false,
+            "fld" => fld = fld.saturating_sub(1),
+            "p" => {
+                let t = para.trim();
+                if !t.is_empty() {
+                    out.push(t.to_string());
+                }
+                para.clear();
+            }
+            _ => {}
+        },
+    })?;
+    Ok(out)
+}
+
+fn trailing_number(path: &str) -> u32 {
+    let stem = path.rsplit('/').next().unwrap_or(path).trim_end_matches(".xml");
+    let digits: String = stem.chars().rev().take_while(|c| c.is_ascii_digit()).collect::<Vec<_>>().into_iter().rev().collect();
+    digits.parse().unwrap_or(u32::MAX)
+}
+
+pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
+    let mut zip = Archive::open(data, "pptx")?;
+    let mut doc = Document::new(Format::Pptx);
+    doc.title = core_title(&mut zip);
+
+    // Slide order comes from presentation.xml; fall back to slideN numbering.
+    let mut slides: Vec<String> = Vec::new();
+    if let (Ok(pres), Ok(prels)) = (zip.text("ppt/presentation.xml"), zip.text("ppt/_rels/presentation.xml.rels")) {
+        let map: BTreeMap<String, String> = rels(&prels).into_iter().map(|(id, t, _)| (id, resolve("ppt", &t))).collect();
+        let _ = walk(&pres, |ev| {
+            if let Ev::Start { ref name, .. } = ev {
+                if name == "sldId" {
+                    if let Some(p) = ev.attr("r:id").and_then(|id| map.get(id)) {
+                        slides.push(p.clone());
+                    }
+                }
+            }
+        });
+    }
+    if slides.is_empty() {
+        slides = zip.names().into_iter().filter(|n| n.starts_with("ppt/slides/slide") && n.ends_with(".xml")).collect();
+        slides.sort_by_key(|n| trailing_number(n));
+        debug!(slides = slides.len(), "pptx slide order taken from file names");
+    }
+
+    for (i, path) in slides.iter().enumerate() {
+        let n = (i + 1) as u32;
+        let xml = match zip.text(path) {
+            Ok(x) => x,
+            Err(e) => {
+                doc.warn(format!("slide {n} skipped: {e}"));
+                continue;
+            }
+        };
+        match drawing_paragraphs(&xml) {
+            Ok(paras) if !paras.is_empty() => {
+                doc.segments.push(Segment::text(Role::Body, Locator { slide: Some(n), ..Locator::default() }, paras.join("\n")));
+            }
+            Ok(_) => debug!(slide = n, "slide has no text"),
+            Err(e) => doc.warn(format!("slide {n} is damaged: {e}")),
+        }
+        // Speaker notes live in a notesSlide part linked from the slide's rels.
+        let (dir, file) = path.rsplit_once('/').unwrap_or(("", path.as_str()));
+        let rels_path = format!("{dir}/_rels/{file}.rels");
+        let notes = zip
+            .text(&rels_path)
+            .ok()
+            .and_then(|r| rels(&r).into_iter().find(|(_, _, ty)| ty.ends_with("/notesSlide")).map(|(_, t, _)| resolve(dir, &t)));
+        if let Some(np) = notes {
+            if let Ok(nx) = zip.text(&np) {
+                if let Ok(paras) = drawing_paragraphs(&nx) {
+                    if !paras.is_empty() {
+                        doc.segments.push(Segment::text(
+                            Role::Notes,
+                            Locator { slide: Some(n), section: Some("notes".to_string()), ..Locator::default() },
+                            paras.join("\n"),
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    info!(slides = slides.len(), segments = doc.segments.len(), "pptx read");
+    Ok(doc)
+}
+
+/// Column letters for a 1-based column index: 1 -> A, 27 -> AA.
+pub(crate) fn col_name(mut col: u32) -> String {
+    let mut s = Vec::new();
+    while col > 0 {
+        let r = ((col - 1) % 26) as u8;
+        s.push(b'A' + r);
+        col = (col - 1) / 26;
+    }
+    s.reverse();
+    String::from_utf8(s).unwrap_or_default()
+}
+
+/// Parses `B12` into `(col, row)`, both 1-based.
+fn parse_ref(r: &str) -> Option<(u32, u32)> {
+    let letters: String = r.chars().take_while(|c| c.is_ascii_alphabetic()).collect();
+    let row: u32 = r[letters.len()..].parse().ok()?;
+    let mut col = 0u32;
+    for c in letters.chars() {
+        col = col * 26 + (c.to_ascii_uppercase() as u32 - 'A' as u32 + 1);
+    }
+    (col > 0 && row > 0).then_some((col, row))
+}
+
+fn csv_field(s: &str) -> String {
+    if s.contains([',', '"', '\n', '\r']) {
+        format!("\"{}\"", s.replace('"', "\"\""))
+    } else {
+        s.to_string()
+    }
+}
+
+/// Rows per XLSX segment, and a soft cap on its size.
+const SHEET_ROWS_PER_SEGMENT: usize = 50;
+const SHEET_CHARS_PER_SEGMENT: usize = 4000;
+
+pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
+    let mut zip = Archive::open(data, "xlsx")?;
+    let mut doc = Document::new(Format::Xlsx);
+    doc.title = core_title(&mut zip);
+
+    let mut shared: Vec<String> = Vec::new();
+    if let Ok(xml) = zip.text("xl/sharedStrings.xml") {
+        let mut cur: Option<String> = None;
+        let mut in_t = false;
+        let mut phonetic = 0usize;
+        let _ = walk(&xml, |ev| match ev {
+            Ev::Start { ref name, .. } => match name.as_str() {
+                "si" => cur = Some(String::new()),
+                "t" => in_t = true,
+                "rPh" => phonetic += 1,
+                _ => {}
+            },
+            Ev::Text(t) if in_t && phonetic == 0 => {
+                if let Some(c) = cur.as_mut() {
+                    c.push_str(&t);
+                }
+            }
+            Ev::Text(_) => {}
+            Ev::End { ref name } => match name.as_str() {
+                "si" => shared.push(cur.take().unwrap_or_default()),
+                "t" => in_t = false,
+                "rPh" => phonetic = phonetic.saturating_sub(1),
+                _ => {}
+            },
+        });
+    }
+
+    let wb = zip.text("xl/workbook.xml")?;
+    let wrels = zip.text("xl/_rels/workbook.xml.rels").unwrap_or_default();
+    let map: BTreeMap<String, String> = rels(&wrels).into_iter().map(|(id, t, _)| (id, resolve("xl", &t))).collect();
+    let mut sheets: Vec<(String, String)> = Vec::new();
+    let _ = walk(&wb, |ev| {
+        if let Ev::Start { ref name, .. } = ev {
+            if name == "sheet" {
+                let sname = ev.attr("name").unwrap_or("Sheet").to_string();
+                if let Some(p) = ev.attr("r:id").and_then(|id| map.get(id)) {
+                    sheets.push((sname, p.clone()));
+                }
+            }
+        }
+    });
+    if sheets.is_empty() {
+        let mut names: Vec<String> = zip.names().into_iter().filter(|n| n.starts_with("xl/worksheets/sheet") && n.ends_with(".xml")).collect();
+        names.sort_by_key(|n| trailing_number(n));
+        sheets = names.into_iter().enumerate().map(|(i, p)| (format!("Sheet{}", i + 1), p)).collect();
+    }
+
+    for (sname, path) in &sheets {
+        let xml = match zip.text(path) {
+            Ok(x) => x,
+            Err(e) => {
+                doc.warn(format!("sheet {sname} skipped: {e}"));
+                continue;
+            }
+        };
+        let mut rows: BTreeMap<u32, BTreeMap<u32, String>> = BTreeMap::new();
+        let (mut row_no, mut col_no) = (0u32, 0u32);
+        let mut ctype = String::new();
+        let mut value = String::new();
+        let mut in_v = false;
+        let mut in_inline = false;
+        let mut in_t = false;
+        let res = walk(&xml, |ev| match ev {
+            Ev::Start { ref name, .. } => match name.as_str() {
+                "row" => {
+                    row_no = ev.attr("r").and_then(|r| r.parse().ok()).unwrap_or(row_no + 1);
+                    col_no = 0;
+                }
+                "c" => {
+                    match ev.attr("r").and_then(parse_ref) {
+                        Some((c, r)) => {
+                            col_no = c;
+                            row_no = r;
+                        }
+                        None => col_no += 1,
+                    }
+                    ctype = ev.attr("t").unwrap_or("n").to_string();
+                    value.clear();
+                }
+                "v" => in_v = true,
+                "is" => in_inline = true,
+                "t" if in_inline => in_t = true,
+                _ => {}
+            },
+            Ev::Text(t) if in_v || in_t => value.push_str(&t),
+            Ev::Text(_) => {}
+            Ev::End { ref name } => match name.as_str() {
+                "v" => in_v = false,
+                "t" => in_t = false,
+                "is" => in_inline = false,
+                "c" => {
+                    let v = match ctype.as_str() {
+                        "s" => value.trim().parse::<usize>().ok().and_then(|i| shared.get(i)).cloned().unwrap_or_default(),
+                        "b" => if value.trim() == "1" { "TRUE".to_string() } else { "FALSE".to_string() },
+                        _ => value.clone(),
+                    };
+                    if !v.trim().is_empty() {
+                        rows.entry(row_no).or_default().insert(col_no, v);
+                    }
+                }
+                _ => {}
+            },
+        });
+        if let Err(e) = res {
+            doc.warn(format!("sheet {sname} is damaged; kept {} rows: {e}", rows.len()));
+        }
+        if rows.is_empty() {
+            debug!(sheet = %sname, "empty sheet");
+            continue;
+        }
+        let min_col = rows.values().flat_map(|r| r.keys()).copied().min().unwrap_or(1);
+        let max_col = rows.values().flat_map(|r| r.keys()).copied().max().unwrap_or(1);
+
+        let mut block: Vec<String> = Vec::new();
+        let mut block_chars = 0usize;
+        let mut first_row = 0u32;
+        let mut last_row = 0u32;
+        let emit = |block: &mut Vec<String>, first: u32, last: u32, doc: &mut Document| {
+            if block.is_empty() {
+                return;
+            }
+            let range = format!("{}{}:{}{}", col_name(min_col), first, col_name(max_col), last);
+            doc.segments.push(Segment::text(
+                Role::Table,
+                Locator { sheet: Some(sname.clone()), cell_range: Some(range), ..Locator::default() },
+                block.join("\n"),
+            ));
+            block.clear();
+        };
+        for (r, cells) in &rows {
+            if block.is_empty() {
+                first_row = *r;
+                block_chars = 0;
+            }
+            let line = (min_col..=max_col).map(|c| cells.get(&c).map(|v| csv_field(v)).unwrap_or_default()).collect::<Vec<_>>().join(",");
+            block_chars += line.len() + 1;
+            block.push(line);
+            last_row = *r;
+            if block.len() >= SHEET_ROWS_PER_SEGMENT || block_chars >= SHEET_CHARS_PER_SEGMENT {
+                emit(&mut block, first_row, last_row, &mut doc);
+            }
+        }
+        emit(&mut block, first_row, last_row, &mut doc);
+        info!(sheet = %sname, rows = rows.len(), cols = max_col - min_col + 1, "xlsx sheet read");
+    }
+    Ok(doc)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cell_refs_round_trip() {
+        assert_eq!(parse_ref("B12"), Some((2, 12)));
+        assert_eq!(parse_ref("AA1"), Some((27, 1)));
+        assert_eq!(col_name(27), "AA");
+        assert_eq!(col_name(1), "A");
+        assert_eq!(heading_level("Heading2"), Some(2));
+        assert_eq!(heading_level("Title"), Some(1));
+        assert_eq!(heading_level("Normal"), None);
+    }
+}

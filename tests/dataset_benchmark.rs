@@ -290,6 +290,7 @@ fn test_preprocessing_and_entity_resolution_scale() {
                 evidence: None,
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             }],
             confidence: None,
         });

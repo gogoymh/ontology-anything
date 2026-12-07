@@ -89,6 +89,7 @@ fn single_image(detected_mime: String, png_bytes: Vec<u8>, width: u32, height: u
             evidence: None,
             bbox: None,
             verified: None,
+            doc: Default::default(),
         },
     };
 

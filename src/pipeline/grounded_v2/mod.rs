@@ -544,6 +544,7 @@ fn provenance_for(modality: Modality, chunk: usize, cu: &ChunkUnits, unit: usize
         evidence: Some(cu.units[unit].text.clone()),
         bbox: loc.bbox,
         verified: Some(true),
+        doc: Default::default(),
     }
 }
 
@@ -1184,6 +1185,7 @@ impl GroundedV2Strategy {
                         evidence: Some(re.name.value.clone()),
                         bbox: None,
                         verified: Some(true),
+                        doc: Default::default(),
                     };
                     ctx.metrics.record_evidence_verified();
                     let key = (re.entity_type.clone(), verify::normalize(&re.name.value));
@@ -1242,6 +1244,7 @@ impl GroundedV2Strategy {
                         evidence: Some(ev),
                         bbox: None,
                         verified: Some(true),
+                        doc: Default::default(),
                     };
                     let (src, dst) = (slot[rr.source], slot[rr.target]);
                     if let Some(&ri) = rel_at.get(&(rr.relation_type.clone(), src, dst)) {
@@ -1885,6 +1888,7 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
                     evidence: Some(ev),
                     bbox: None,
                     verified: Some(true),
+                    doc: Default::default(),
                 }
             } else {
                 let cu = &chunk_units[r.chunk];

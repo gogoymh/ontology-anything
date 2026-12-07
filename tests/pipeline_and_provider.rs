@@ -71,6 +71,7 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
                     evidence: Some("custom strategy".to_string()),
                     bbox: None,
                     verified: None,
+                    doc: Default::default(),
                 }],
                 confidence: None,
             }],

@@ -259,6 +259,7 @@ fn split_wav(
                 evidence: None,
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             },
         });
 
