@@ -9,11 +9,11 @@ use std::process::ExitCode;
 
 const USAGE: &str = "usage: oa-convert <FILE|-> [--json | --jsonl | --text] [--type <mime|ext>]
 
-Converts PDF, DOCX, PPTX, XLSX, EPUB and EML into located segments.
+Converts PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML into located segments.
   --json    one JSON document (default)
   --jsonl   one JSON segment per line
   --text    `[locator] text` lines; images are listed, not printed
-  --type    format hint when the bytes are ambiguous, e.g. eml or application/pdf";
+  --type    format hint when the bytes are ambiguous, e.g. eml, hwp or application/pdf";
 
 fn main() -> ExitCode {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn"));

@@ -1,6 +1,7 @@
 //! `oa-convert` turns documents into **located segments**: text (or a page image) plus
 //! where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, an
-//! XLSX sheet and cell range, an EPUB chapter or an e-mail header block.
+//! XLSX sheet and cell range, an HWP or HWPX paragraph, an EPUB chapter or an e-mail
+//! header block.
 //!
 //! It is pure Rust with no system libraries, and it never flattens a document into one
 //! Markdown blob, so every fact extracted downstream can point back at its source.
@@ -13,9 +14,11 @@
 //! }
 //! ```
 
+mod cfb;
 mod eml;
 mod epub;
 mod html;
+mod hwp;
 mod ooxml;
 mod pdf;
 mod xml;
@@ -36,10 +39,14 @@ pub enum Format {
     Xlsx,
     Epub,
     Eml,
+    /// Hancom HWP 5.0, the binary word-processor format.
+    Hwp,
+    /// Hancom HWPX (OWPML), the XML word-processor format.
+    Hwpx,
 }
 
 impl Format {
-    pub const ALL: [Format; 6] = [Format::Pdf, Format::Docx, Format::Pptx, Format::Xlsx, Format::Epub, Format::Eml];
+    pub const ALL: [Format; 8] = [Format::Pdf, Format::Docx, Format::Pptx, Format::Xlsx, Format::Epub, Format::Eml, Format::Hwp, Format::Hwpx];
 
     pub fn mime(&self) -> &'static str {
         match self {
@@ -49,6 +56,8 @@ impl Format {
             Format::Xlsx => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             Format::Epub => "application/epub+zip",
             Format::Eml => "message/rfc822",
+            Format::Hwp => "application/x-hwp",
+            Format::Hwpx => hwp::HWPX_MIMETYPE,
         }
     }
 
@@ -60,12 +69,18 @@ impl Format {
             Format::Xlsx => "xlsx",
             Format::Epub => "epub",
             Format::Eml => "eml",
+            Format::Hwp => "hwp",
+            Format::Hwpx => "hwpx",
         }
     }
 
     pub fn from_mime(mime: &str) -> Option<Format> {
         let base = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
-        Format::ALL.into_iter().find(|f| f.mime() == base)
+        match base.as_str() {
+            "application/haansofthwp" | "application/vnd.hancom.hwp" | "application/hwp" => Some(Format::Hwp),
+            "application/haansofthwpx" | "application/vnd.hancom.hwpx" => Some(Format::Hwpx),
+            _ => Format::ALL.into_iter().find(|f| f.mime() == base),
+        }
     }
 
     pub fn from_extension(ext: &str) -> Option<Format> {
@@ -89,7 +104,7 @@ pub struct Locator {
     /// XLSX cell range such as `A1:D20`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cell_range: Option<String>,
-    /// 1-based DOCX block (paragraph or table row) among the non-empty ones.
+    /// 1-based DOCX, HWP or HWPX block (paragraph or table row) among the non-empty ones.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub paragraph: Option<u32>,
     /// 1-based EPUB chapter (spine item).
@@ -222,8 +237,10 @@ impl Document {
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("not a PDF, DOCX, PPTX, XLSX, EPUB or EML file")]
+    #[error("not a PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB or EML file")]
     Unsupported,
+    #[error("cannot read this {format}: {reason}")]
+    Protected { format: &'static str, reason: &'static str },
     #[error("malformed {format}: {detail}")]
     Malformed { format: &'static str, detail: String },
     #[error("{0} has no readable content")]
@@ -236,14 +253,18 @@ pub(crate) fn malformed(format: &'static str, detail: impl std::fmt::Display) ->
     Error::Malformed { format, detail: detail.to_string() }
 }
 
-/// Detects a document format from its bytes: `%PDF-`, a ZIP holding OOXML parts or an
-/// EPUB `mimetype`, or an RFC 822 header block.
+/// Detects a document format from its bytes: `%PDF-`, a ZIP holding OOXML parts, an
+/// HWPX or EPUB `mimetype`, a compound file with an HWP 5.0 header, or an RFC 822
+/// header block.
 pub fn sniff(data: &[u8]) -> Option<Format> {
     if data.len() >= 5 && &data[..5] == b"%PDF-" {
         return Some(Format::Pdf);
     }
     if data.starts_with(b"PK\x03\x04") {
         return zipx::sniff(data);
+    }
+    if data.starts_with(&cfb::MAGIC) {
+        return hwp::is_hwp5(data).then_some(Format::Hwp);
     }
     if eml::looks_like_email(data) {
         return Some(Format::Eml);
@@ -270,6 +291,8 @@ pub fn convert_as(data: &[u8], format: Format) -> Result<Document> {
         Format::Xlsx => ooxml::xlsx(data)?,
         Format::Epub => epub::convert(data)?,
         Format::Eml => eml::convert(data)?,
+        Format::Hwp => hwp::hwp5(data)?,
+        Format::Hwpx => hwp::hwpx(data)?,
     };
     if doc.segments.is_empty() {
         return Err(Error::Empty(format.extension()));

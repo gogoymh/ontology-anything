@@ -75,7 +75,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 |   |   |
 |---|---|
-| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces a schema for you in two passes. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
@@ -92,6 +92,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
 | | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
+| | HWP, HWPX | Paragraph and the outline heading above it. Tables come out row by row. |
 | | EPUB | Chapter |
 | | EML | Header block, body, or attachment list |
 | Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
@@ -616,7 +617,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 ├── .claude-plugin/          # Claude Code plugin and marketplace manifests
 ├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
 ├── config.example.toml      # Reference config
-├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, EPUB and EML to located segments (lib + CLI)
+├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML to located segments (lib + CLI)
 ├── Dockerfile               # Server image with ffmpeg
 ├── examples/                # Sample table and YAML schema to try --offline
 ├── skills/ontology-anything # Agent skill, embedded in the binary
@@ -649,6 +650,8 @@ v1 does extraction and nothing else, statelessly and at high throughput. Graph s
 ## License
 
 Released under the [Apache License 2.0](LICENSE). Commercial use is allowed. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
+The HWP reader was developed with reference to the HWP document file (.hwp) format published by Hancom Inc. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)
 
 <div align="center">
 <br>

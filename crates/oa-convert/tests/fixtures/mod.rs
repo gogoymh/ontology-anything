@@ -292,3 +292,322 @@ pub fn eml() -> String {
     ]
     .join("\r\n")
 }
+
+/// HWPX paragraphs as `(style, text)` with style `Outline1`/`Outline2` or `""`, then a
+/// table; a page header that readers must skip comes first.
+pub fn hwpx(title: &str, paras: &[(&str, &str)], table: &[&[&str]]) -> Vec<u8> {
+    const NS: &str = r#"xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section""#;
+    let p = |style: u32, inner: &str| format!(r#"<hp:p paraPrIDRef="0" styleIDRef="{style}"><hp:run charPrIDRef="0">{inner}</hp:run></hp:p>"#);
+    let mut body = p(0, r#"<hp:ctrl><hp:header><hp:subList><hp:p styleIDRef="0"><hp:run><hp:t>Page header</hp:t></hp:run></hp:p></hp:subList></hp:header></hp:ctrl>"#);
+    for (style, text) in paras {
+        let id = match *style {
+            "Outline1" => 1,
+            "Outline2" => 2,
+            _ => 0,
+        };
+        let inner = esc(text).replace('\n', "<hp:lineBreak/>");
+        body.push_str(&p(id, &format!("<hp:t>{inner}</hp:t>")));
+    }
+    if !table.is_empty() {
+        let mut t = String::from(r#"<hp:tbl rowCnt="1" colCnt="1">"#);
+        for (r, row) in table.iter().enumerate() {
+            t.push_str("<hp:tr>");
+            for (c, cell) in row.iter().enumerate() {
+                t.push_str(&format!(
+                    r#"<hp:tc><hp:subList>{}</hp:subList><hp:cellAddr colAddr="{c}" rowAddr="{r}"/><hp:cellSpan colSpan="1" rowSpan="1"/></hp:tc>"#,
+                    p(0, &format!("<hp:t>{}</hp:t>", esc(cell)))
+                ));
+            }
+            t.push_str("</hp:tr>");
+        }
+        t.push_str("</hp:tbl>");
+        body.push_str(&p(0, &t));
+    }
+    let style = |id: u32, name: &str, eng: &str| format!(r#"<hh:style id="{id}" type="PARA" name="{name}" engName="{eng}" paraPrIDRef="0"/>"#);
+    zip_of(&[
+        ("mimetype", "application/hwp+zip".into()),
+        ("version.xml", r#"<?xml version="1.0" encoding="UTF-8"?><hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" major="5" minor="1"/>"#.into()),
+        (
+            "Contents/content.hpf",
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8"?><opf:package xmlns:opf="http://www.idpf.org/2007/opf/"><opf:metadata><opf:title>{}</opf:title></opf:metadata><opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/><opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/></opf:manifest><opf:spine><opf:itemref idref="header"/><opf:itemref idref="section0"/></opf:spine></opf:package>"#,
+                esc(title)
+            ),
+        ),
+        (
+            "Contents/header.xml",
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8"?><hh:head xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head"><hh:refList><hh:styles>{}{}{}</hh:styles></hh:refList></hh:head>"#,
+                style(0, "바탕글", "Normal"),
+                style(1, "개요 1", "Outline 1"),
+                style(2, "개요 2", "Outline 2")
+            ),
+        ),
+        ("Contents/section0.xml", format!(r#"<?xml version="1.0" encoding="UTF-8"?><hs:sec {NS}>{body}</hs:sec>"#)),
+    ])
+}
+
+/// One HWP 5.0 record: tag (10 bits), level (10 bits), size (12 bits, or 0xFFF + u32).
+fn hwp_record(out: &mut Vec<u8>, tag: u16, level: u16, body: &[u8]) {
+    let small = body.len() < 0xFFF;
+    let size = if small { body.len() as u32 } else { 0xFFF };
+    out.extend_from_slice(&(tag as u32 | (level as u32) << 10 | size << 20).to_le_bytes());
+    if !small {
+        out.extend_from_slice(&(body.len() as u32).to_le_bytes());
+    }
+    out.extend_from_slice(body);
+}
+
+fn utf16(s: &str) -> Vec<u8> {
+    s.encode_utf16().flat_map(|u| u.to_le_bytes()).collect()
+}
+
+/// `PARA_TEXT`: tabs become 8-unit inline controls and the paragraph ends with 13.
+fn hwp_text(s: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    for c in s.chars() {
+        if c == '\t' {
+            out.extend_from_slice(&9u16.to_le_bytes());
+            out.extend_from_slice(&[0u8; 12]);
+            out.extend_from_slice(&9u16.to_le_bytes());
+        } else {
+            out.extend(utf16(&c.to_string()));
+        }
+    }
+    out.extend_from_slice(&13u16.to_le_bytes());
+    out
+}
+
+fn hwp_para(out: &mut Vec<u8>, level: u16, style: u8, text: &[u8]) {
+    let mut h = Vec::new();
+    h.extend_from_slice(&((text.len() / 2) as u32).to_le_bytes());
+    h.extend_from_slice(&0u32.to_le_bytes());
+    h.extend_from_slice(&0u16.to_le_bytes()); // para shape
+    h.push(style);
+    h.extend_from_slice(&[0u8; 11]);
+    hwp_record(out, 0x10 + 50, level, &h);
+    hwp_record(out, 0x10 + 51, level + 1, text);
+}
+
+/// An extended control char (`ch`) plus a `CTRL_HEADER` with a 4-char id, at `level`.
+fn hwp_ctrl_para(out: &mut Vec<u8>, level: u16, ch: u16, id: &[u8; 4]) {
+    let mut text = ch.to_le_bytes().to_vec();
+    text.extend_from_slice(&[0u8; 12]);
+    text.extend_from_slice(&ch.to_le_bytes());
+    text.extend_from_slice(&13u16.to_le_bytes());
+    hwp_para(out, level, 0, &text);
+    let idv = (id[0] as u32) << 24 | (id[1] as u32) << 16 | (id[2] as u32) << 8 | id[3] as u32;
+    hwp_record(out, 0x10 + 55, level + 1, &idv.to_le_bytes());
+}
+
+/// A minimal version-3 compound file (512-byte sectors). Streams under 4 KiB go to the
+/// mini stream, larger ones to regular sectors, so readers exercise both paths.
+pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
+    const END: u32 = 0xFFFF_FFFE;
+    const FREE: u32 = 0xFFFF_FFFF;
+    const FATSECT: u32 = 0xFFFF_FFFD;
+    // Directory: root, then storages and streams with siblings chained to the right.
+    struct E {
+        name: String,
+        kind: u8,
+        child: u32,
+        right: u32,
+        start: u32,
+        size: u32,
+    }
+    let mut dir = vec![E { name: "Root Entry".into(), kind: 5, child: FREE, right: FREE, start: END, size: 0 }];
+    let mut last_child: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+    let mut storages: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut link = |dir: &mut Vec<E>, parent: usize, e: E| -> usize {
+        let id = dir.len();
+        dir.push(e);
+        match last_child.insert(parent, id) {
+            Some(prev) => dir[prev].right = id as u32,
+            None => dir[parent].child = id as u32,
+        }
+        id
+    };
+    let mut stream_ids = Vec::new();
+    for (path, _) in streams {
+        let mut parent = 0;
+        let parts: Vec<&str> = path.split('/').collect();
+        for (i, part) in parts.iter().enumerate() {
+            if i + 1 == parts.len() {
+                stream_ids.push(link(&mut dir, parent, E { name: part.to_string(), kind: 2, child: FREE, right: FREE, start: END, size: 0 }));
+            } else {
+                let key = parts[..=i].join("/");
+                parent = match storages.get(&key) {
+                    Some(&id) => id,
+                    None => {
+                        let id = link(&mut dir, parent, E { name: part.to_string(), kind: 1, child: FREE, right: FREE, start: END, size: 0 });
+                        storages.insert(key, id);
+                        id
+                    }
+                };
+            }
+        }
+    }
+    let mut sectors: Vec<Vec<u8>> = Vec::new();
+    let mut fat: Vec<u32> = Vec::new();
+    let alloc = |sectors: &mut Vec<Vec<u8>>, fat: &mut Vec<u32>, data: &[u8]| -> u32 {
+        if data.is_empty() {
+            return END;
+        }
+        let first = sectors.len() as u32;
+        let n = data.len().div_ceil(512);
+        for (i, chunk) in data.chunks(512).enumerate() {
+            let mut s = chunk.to_vec();
+            s.resize(512, 0);
+            sectors.push(s);
+            fat.push(if i + 1 == n { END } else { first + i as u32 + 1 });
+        }
+        first
+    };
+    let mut mini = Vec::new();
+    let mut minifat: Vec<u32> = Vec::new();
+    for ((_, data), &id) in streams.iter().zip(&stream_ids) {
+        dir[id].size = data.len() as u32;
+        if data.len() < 4096 {
+            let first = (mini.len() / 64) as u32;
+            let n = data.len().div_ceil(64).max(1);
+            for i in 0..n {
+                minifat.push(if i + 1 == n { END } else { first + i as u32 + 1 });
+            }
+            mini.extend_from_slice(data);
+            mini.resize((first as usize + n) * 64, 0);
+            dir[id].start = if data.is_empty() { END } else { first };
+        } else {
+            dir[id].start = alloc(&mut sectors, &mut fat, data);
+        }
+    }
+    dir[0].start = alloc(&mut sectors, &mut fat, &mini);
+    dir[0].size = mini.len() as u32;
+    let minifat_bytes: Vec<u8> = minifat.iter().flat_map(|v| v.to_le_bytes()).collect();
+    let first_minifat = alloc(&mut sectors, &mut fat, &minifat_bytes);
+    let n_minifat = minifat_bytes.len().div_ceil(512) as u32;
+    let mut dir_bytes = Vec::new();
+    for e in &dir {
+        let mut b = vec![0u8; 128];
+        let name = utf16(&e.name);
+        b[..name.len()].copy_from_slice(&name);
+        b[64..66].copy_from_slice(&((name.len() + 2) as u16).to_le_bytes());
+        b[66] = e.kind;
+        b[67] = 1; // black
+        b[68..72].copy_from_slice(&FREE.to_le_bytes());
+        b[72..76].copy_from_slice(&e.right.to_le_bytes());
+        b[76..80].copy_from_slice(&e.child.to_le_bytes());
+        b[116..120].copy_from_slice(&e.start.to_le_bytes());
+        b[120..124].copy_from_slice(&e.size.to_le_bytes());
+        dir_bytes.extend(b);
+    }
+    let first_dir = alloc(&mut sectors, &mut fat, &dir_bytes);
+    // FAT sectors go last; one FAT sector covers 128 sectors.
+    let mut n_fat = 1;
+    while (sectors.len() + n_fat) > n_fat * 128 {
+        n_fat += 1;
+    }
+    let fat_start = sectors.len() as u32;
+    fat.extend(std::iter::repeat_n(FATSECT, n_fat));
+    fat.resize(n_fat * 128, FREE);
+    for c in fat.chunks(128) {
+        sectors.push(c.iter().flat_map(|v| v.to_le_bytes()).collect());
+    }
+    let mut h = vec![0u8; 512];
+    h[..8].copy_from_slice(&[0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]);
+    h[0x18..0x1A].copy_from_slice(&0x3Eu16.to_le_bytes());
+    h[0x1A..0x1C].copy_from_slice(&3u16.to_le_bytes());
+    h[0x1C..0x1E].copy_from_slice(&0xFFFEu16.to_le_bytes());
+    h[0x1E..0x20].copy_from_slice(&9u16.to_le_bytes());
+    h[0x20..0x22].copy_from_slice(&6u16.to_le_bytes());
+    h[0x2C..0x30].copy_from_slice(&(n_fat as u32).to_le_bytes());
+    h[0x30..0x34].copy_from_slice(&first_dir.to_le_bytes());
+    h[0x38..0x3C].copy_from_slice(&4096u32.to_le_bytes());
+    h[0x3C..0x40].copy_from_slice(&first_minifat.to_le_bytes());
+    h[0x40..0x44].copy_from_slice(&n_minifat.to_le_bytes());
+    h[0x44..0x48].copy_from_slice(&END.to_le_bytes());
+    for i in 0..109 {
+        let v = if i < n_fat { fat_start + i as u32 } else { FREE };
+        h[0x4C + i * 4..0x50 + i * 4].copy_from_slice(&v.to_le_bytes());
+    }
+    let mut out = h;
+    for s in sectors {
+        out.extend(s);
+    }
+    out
+}
+
+/// HWP 5.0 options for [`hwp5`].
+#[derive(Clone, Copy, Default)]
+pub struct HwpOpts {
+    pub compressed: bool,
+    pub password: bool,
+    /// Pads the section with filler paragraphs so it exceeds the 4 KiB mini-stream cutoff.
+    pub large: bool,
+}
+
+/// An HWP 5.0 file: paragraphs as `(style, text)` (`Outline1`, `Outline2` or `""`), a
+/// page header that readers must skip, then a table.
+pub fn hwp5(paras: &[(&str, &str)], table: &[&[&str]], opts: HwpOpts) -> Vec<u8> {
+    let mut header = b"HWP Document File".to_vec();
+    header.resize(32, 0);
+    header.extend_from_slice(&0x0501_0000u32.to_le_bytes());
+    let flags = opts.compressed as u32 | (opts.password as u32) << 1;
+    header.extend_from_slice(&flags.to_le_bytes());
+    header.resize(256, 0);
+
+    let mut doc_info = Vec::new();
+    for (name, eng) in [("바탕글", "Normal"), ("개요 1", "Outline 1"), ("개요 2", "Outline 2")] {
+        let mut b = Vec::new();
+        for s in [name, eng] {
+            b.extend_from_slice(&(s.encode_utf16().count() as u16).to_le_bytes());
+            b.extend(utf16(s));
+        }
+        b.extend_from_slice(&[0u8; 10]);
+        hwp_record(&mut doc_info, 0x10 + 10, 0, &b);
+    }
+
+    let mut sec = Vec::new();
+    hwp_ctrl_para(&mut sec, 0, 16, b"head");
+    hwp_record(&mut sec, 0x10 + 56, 2, &[0u8; 8]);
+    hwp_para(&mut sec, 2, 0, &hwp_text("Page header"));
+    for (style, text) in paras {
+        let id = match *style {
+            "Outline1" => 1,
+            "Outline2" => 2,
+            _ => 0,
+        };
+        hwp_para(&mut sec, 0, id, &hwp_text(text));
+    }
+    if !table.is_empty() {
+        hwp_ctrl_para(&mut sec, 0, 11, b"tbl ");
+        hwp_record(&mut sec, 0x10 + 61, 2, &[0u8; 18]);
+        for (r, row) in table.iter().enumerate() {
+            for (c, cell) in row.iter().enumerate() {
+                let mut lh = Vec::new();
+                lh.extend_from_slice(&1u16.to_le_bytes());
+                lh.extend_from_slice(&[0u8; 6]);
+                lh.extend_from_slice(&(c as u16).to_le_bytes());
+                lh.extend_from_slice(&(r as u16).to_le_bytes());
+                lh.extend_from_slice(&[1, 0, 1, 0]);
+                lh.extend_from_slice(&[0u8; 20]);
+                hwp_record(&mut sec, 0x10 + 56, 2, &lh);
+                hwp_para(&mut sec, 2, 0, &hwp_text(cell));
+            }
+        }
+    }
+    if opts.large {
+        for i in 0..80 {
+            hwp_para(&mut sec, 0, 0, &hwp_text(&format!("Filler paragraph number {i} keeps the section large.")));
+        }
+    }
+    let pack = |b: Vec<u8>| {
+        if opts.compressed {
+            let mut e = flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::default());
+            e.write_all(&b).unwrap();
+            e.finish().unwrap()
+        } else {
+            b
+        }
+    };
+    cfb(&[("FileHeader", header), ("DocInfo", pack(doc_info)), ("BodyText/Section0", pack(sec))])
+}

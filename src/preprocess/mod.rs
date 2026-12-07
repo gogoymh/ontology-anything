@@ -129,7 +129,7 @@ fn modality_from_mime(mime: &str) -> Option<Modality> {
     }
 }
 
-/// PDF, OOXML (DOCX/PPTX/XLSX), EPUB and e-mail. A document is text-modality input
+/// PDF, OOXML (DOCX/PPTX/XLSX), HWP/HWPX, EPUB and e-mail. A document is text-modality input
 /// with its own MIME type; [`preprocess_parts`] converts it. An e-mail is only sniffed
 /// when the caller did not claim a text type, so plain notes that open with
 /// `Subject:` stay text.
@@ -148,7 +148,7 @@ fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modalit
 /// Without the `documents` feature, PDF and ZIP input fails with a pointer to it.
 #[cfg(not(feature = "documents"))]
 fn detect_document(data: &[u8], _claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
-    (data.starts_with(b"%PDF-") || data.starts_with(b"PK\x03\x04")).then(|| {
+    (data.starts_with(b"%PDF-") || data.starts_with(b"PK\x03\x04") || data.starts_with(&[0xD0, 0xCF, 0x11, 0xE0])).then(|| {
         Err(EngineError::InvalidMedia(
             "PDF and Office documents need the `documents` cargo feature (on by default)".to_string(),
         ))

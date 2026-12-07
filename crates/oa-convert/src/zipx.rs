@@ -1,4 +1,4 @@
-//! ZIP helpers shared by the OOXML and EPUB readers.
+//! ZIP helpers shared by the OOXML, HWPX and EPUB readers.
 
 use std::io::{Cursor, Read};
 use zip::ZipArchive;
@@ -50,15 +50,22 @@ impl<'a> Archive<'a> {
     }
 }
 
-/// Tells OOXML (by `[Content_Types].xml` and the main part folder) and EPUB (by its
-/// `mimetype` entry) apart. Any other ZIP is not a document.
+/// Tells OOXML (by `[Content_Types].xml` and the main part folder), EPUB and HWPX (by
+/// their `mimetype` entry, or HWPX's `Contents/content.hpf`) apart. Any other ZIP is not a document.
 pub(crate) fn sniff(data: &[u8]) -> Option<Format> {
     let mut zip = ZipArchive::new(Cursor::new(data)).ok()?;
     if let Ok(mut f) = zip.by_name("mimetype") {
         let mut s = String::new();
-        if f.by_ref().take(64).read_to_string(&mut s).is_ok() && s.trim() == "application/epub+zip" {
-            return Some(Format::Epub);
+        if f.by_ref().take(64).read_to_string(&mut s).is_ok() {
+            match s.trim() {
+                "application/epub+zip" => return Some(Format::Epub),
+                crate::hwp::HWPX_MIMETYPE => return Some(Format::Hwpx),
+                _ => {}
+            }
         }
+    }
+    if zip.index_for_name("Contents/content.hpf").is_some() || zip.index_for_name("Contents/section0.xml").is_some() {
+        return Some(Format::Hwpx);
     }
     zip.index_for_name("[Content_Types].xml")?;
     let mut ct = String::new();

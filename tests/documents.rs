@@ -141,6 +141,21 @@ async fn docx_pptx_epub_and_eml_keep_their_locators() {
 }
 
 #[tokio::test]
+async fn hwp_and_hwpx_keep_their_locators() {
+    let engine = engine();
+    let paras: &[(&str, &str)] = &[("Outline1", "Overview"), ("", "Alice Park leads Project Atlas.")];
+    let table: &[&[&str]] = &[&["Bob Lee", "Reviewer"]];
+    let hwp = fixtures::hwp5(paras, table, fixtures::HwpOpts { compressed: true, ..Default::default() });
+    let hwpx = fixtures::hwpx("Atlas", paras, table);
+    for (data, name) in [(hwp, "brief.hwp"), (hwpx, "brief.hwpx")] {
+        let doc = extract(&engine, &data, name, OutputFormat::PropertyGraph).await;
+        let p = prov(&doc, "Alice Park");
+        assert_eq!((p["paragraph"].as_u64(), p["section"].as_str()), (Some(2), Some("Overview")), "{name}");
+        assert_eq!(prov(&doc, "Bob Lee")["paragraph"], 3, "{name}");
+    }
+}
+
+#[tokio::test]
 async fn xlsx_tables_run_offline_with_sheet_and_cells() {
     let engine = Arc::new(OntologyEngine::new(EngineConfig::default()).unwrap());
     engine.register_provider(Arc::new(OfflineProvider), true);
@@ -219,6 +234,8 @@ fn magic_bytes_pick_documents_and_new_image_formats() {
         (fixtures::xlsx(&[("S", &[&["a"]])]), format!("{ooxml}.spreadsheetml.sheet")),
         (fixtures::epub("t", &[("h", &["p"])]), "application/epub+zip".into()),
         (fixtures::eml().into_bytes(), "message/rfc822".into()),
+        (fixtures::hwp5(&[("", "a")], &[], fixtures::HwpOpts::default()), "application/x-hwp".into()),
+        (fixtures::hwpx("t", &[("", "a")], &[]), "application/hwp+zip".into()),
     ];
     for (data, mime) in cases {
         let (m, detected) = detect_modality(&data, None).unwrap();

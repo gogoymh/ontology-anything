@@ -2,11 +2,11 @@
 name = "oa-convert"
 version = "0.1.0"
 edition = "2021"
-description = "Convert PDF, DOCX, PPTX, XLSX, EPUB and EML into located text and image segments"
+description = "Convert PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML into located text and image segments"
 license = "Apache-2.0"
 repository = "https://github.com/gogoymh/ontology-anything"
 readme = "README.md"
-keywords = ["pdf", "docx", "xlsx", "epub", "rag"]
+keywords = ["pdf", "docx", "hwp", "hwpx", "rag"]
 categories = ["parser-implementations", "text-processing"]
 
 [lib]
@@ -19,6 +19,7 @@ path = "src/main.rs"
 
 [dependencies]
 base64 = "0.22"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 pdf-extract = "0.12"
 png = "0.18"
 quick-xml = "0.38"
@@ -30,4 +31,5 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

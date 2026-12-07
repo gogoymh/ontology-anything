@@ -164,7 +164,7 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
 /// PDF text strings are UTF-16BE with a BOM, or PDFDocEncoding (close to Latin-1).
 fn pdf_string(b: &[u8]) -> String {
     if b.starts_with(&[0xFE, 0xFF]) {
-        let units: Vec<u16> = b[2..].chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).collect();
+        let units: Vec<u16> = b[2..].as_chunks::<2>().0.iter().map(|c| u16::from_be_bytes(*c)).collect();
         String::from_utf16_lossy(&units)
     } else {
         b.iter().map(|&c| c as char).collect()

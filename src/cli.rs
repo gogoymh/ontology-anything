@@ -39,6 +39,8 @@ pub fn content_type_for(path: &Path) -> Option<&'static str> {
         "pptx" => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
         "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "epub" => "application/epub+zip",
+        "hwp" => "application/x-hwp",
+        "hwpx" => "application/hwp+zip",
         "eml" => "message/rfc822",
         "wav" => "audio/wav",
         "mp3" => "audio/mpeg",

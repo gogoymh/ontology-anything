@@ -7,6 +7,7 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- HWP 5.0 and HWPX input. Both readers are written from Hancom's public format documents, with no third-party HWP code: a small compound-file reader for HWP and the OWPML XML parts for HWPX. Paragraphs keep their index and outline heading, tables come out row by row, page headers and footers are skipped, and a password-protected or distribution-only file fails with a message that says so.
 - Document input: PDF, DOCX, PPTX, XLSX, EPUB and EML, through the new `oa-convert` workspace crate (pure Rust, usable on its own as a library or the `oa-convert` CLI). It is behind the default-on `documents` cargo feature.
 - Provenance can carry `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` and `section`. Unset fields stay out of the JSON, so earlier outputs are byte-identical. auto-ontology-mcp `_locator` uses them too.
 - The engine sends a PDF page with no text layer through the image path, using the page's embedded image. Rust parses each XLSX sheet as a CSV table, so `--offline` works on spreadsheets.
