@@ -164,13 +164,78 @@ examples hanging with no verb. Attach them to the sentence they explain.
 - Before: `text (or a page image) plus where it came from. A PDF page number, a DOCX paragraph, a PPTX slide, ...`
 - After: `text (or a page image) plus where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, ...`
 
-### 23. One thing named two ways in the same entry
+### 23. Translationese from a Korean (or other) source sentence
+An English line written next to a required Korean notice tends to copy its grammar:
+"참고하여 개발하였습니다" turns into "was developed with reference to". Keep the original-language
+notice word for word (it may be a license condition) and write the English the way a person would.
+- Before: `The HWP reader was developed with reference to the HWP document file (.hwp) format published by Hancom Inc.`
+- After: `We built the HWP reader using the HWP document file (.hwp) format that Hancom Inc. publishes as a reference.`
+
+### 24. A list after a colon whose items are different kinds of thing
+"Both readers ...: a small compound-file reader for HWP and the OWPML XML parts for HWPX."
+The first item is a reader, the second is a file part, so the list does not hold together.
+Give each item its own clause with a subject and a verb.
+- Before: `Both readers are written from Hancom's public format documents, with no third-party HWP code: a small compound-file reader for HWP and the OWPML XML parts for HWPX.`
+- After: `We wrote both readers from Hancom's public format documents and used no third-party HWP code. A small compound-file reader of our own opens HWP files, and the HWPX reader parses the OWPML XML parts directly.`
+
+### 25. "come out", "go in", "sit under" for what a program produces
+Phrasal verbs of motion describe output loosely ("tables come out row by row", "the reader
+under HWP"). Say what the reader gets, in the terms the surrounding text already uses.
+- Before: `| HWP, HWPX | Paragraph and the outline heading above it. Tables come out row by row. |`
+- After: `| HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |`
+- Before: `including the compound-file (OLE2) reader under HWP`
+- After: `and the compound-file (OLE2) reader that opens HWP files`
+
+### 26. Error templates that make the reason repeat the subject
+A template "cannot read this {format}: {reason}" filled with "it is password-protected" prints
+"cannot read this hwp: it is password-protected". The "it is" restates the subject the template
+already named. Put the noun in the template and keep the reason a bare phrase.
+- Before: `"cannot read this {format}: {reason}"` + `"it is password-protected; save a copy without the password"`
+- After: `"cannot read this {format} file: {reason}"` + `"password-protected; save a copy without the password"`
+
+### 27. Telegraphic warnings: "X unreadable, Y not detected"
+Log and warning text written like a status flag drops verbs and hides the consequence in a
+passive. Lead with "cannot ..." like the other errors, then say what the user loses.
+- Before: `DocInfo unreadable, headings are not detected: {e}`
+- After: `cannot read DocInfo, so no paragraph is marked as a heading: {e}`
+
+### 28. Fixing a passive by writing a new passive
+When you rewrite "are written from" you can slide into "are opened with" or "are left out" in
+the next clause. Re-read the whole rewritten sentence, not only the phrase you touched.
+- Before: `HWP files are opened with a small compound-file reader of our own, ... page headers and footers are left out`
+- After: `A small compound-file reader of our own opens HWP files, ... the readers skip page headers and footers`
+
+### 29. Copula avoidance: "serves as", "acts as", "features", "boasts"
+Fancy stand-ins for "is", "has" or "uses" (from Wikipedia's AI-writing list). Use the plain verb.
+- Before: `The CFB module serves as the container layer for HWP 5.0 files.`
+- After: `The CFB module reads the container that HWP 5.0 files are stored in.`
+
+### 30. Significance padding and trailing "-ing" commentary
+"..., ensuring reliable extraction", "marking a key step for Korean documents", "pivotal",
+"crucial", "underscores". A participle tacked onto a fact claims importance without evidence.
+Cut the tail. Replace it only with a fact the source text already states; never invent one.
+- Before: `HWPX support was added, ensuring seamless coverage of Korean public-sector documents.`
+- After: `HWPX support was added.`
+
+### 31. Correcting a claim nobody made: "not X, but Y" / "not just X"
+"It's not just a parser, it's a pipeline" argues with an imaginary reader. State Y.
+- Before: `oa-convert is not just a PDF reader; it's a full document layer.`
+- After: `oa-convert reads PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML.`
+
+### 32. Chatbot residue and notes about the text itself
+"Here is the updated README section", "I hope this helps", "Below is a summary of", "This
+section explains" leak the conversation or describe the document instead of its subject.
+Delete them; the heading already says what follows.
+- Before: `This section explains how HWP input works. HWP files are ...` (under a `## HWP` heading)
+- After: `HWP files are ...`
+
+### 33. One thing named two ways in the same entry
 "OGG audio ... detects Ogg files" makes the reader wonder whether OGG and Ogg differ. Pick one
 spelling per text (the container is "Ogg"; uppercase only in an extension list) and keep it.
 - Before: `OGG audio was rejected as a corrupted header. The engine now detects Ogg files ...`
 - After: `Ogg audio failed with a corrupted-header error. The engine now detects Ogg files ...`
 
-### 24. Changelog fixes that switch to the passive after the problem
+### 34. Changelog fixes that switch to the passive after the problem
 A Fixed entry states the old failure, then drifts into "X is decoded, as is Y" or "it is now
 read as". Name the component once ("The engine now ...") and give each change its own verb.
 - Before: `UTF-16 with a byte-order mark is decoded, as is legacy text such as CP949 ..., picked from the charset ...`
@@ -178,47 +243,25 @@ read as". Name the component once ("The engine now ...") and give each change it
 - Before: `It is now read as Markdown text, and its tables are parsed offline like Markdown tables.`
 - After: `The engine now converts it to Markdown text and parses its tables offline like Markdown tables.`
 
-### 25. Manner adverbs that stand in for a condition
+### 35. Manner adverbs that stand in for a condition
 "reads the file cleanly", "handles it gracefully", "works correctly" sound precise but hide the
 test. Say what has to be true.
 - Before: `the first encoding that reads the whole file cleanly`
 - After: `the first encoding that reads the whole file without an invalid byte`
 
-### 26. Extra sentences crammed into a table cell
+### 36. Extra sentences crammed into a table cell
 A cell that lists formats and then adds "UTF-8, UTF-16 and legacy encodings such as ..." as a
 verbless second sentence reads like notes. Join the fragment to the list, and repeat the noun
 instead of "ones".
 - Before: `| Text | TXT, ..., HTML, XHTML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. HTML tables parse like Markdown ones. |`
 - After: `| Text | TXT, ..., HTML, XHTML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. HTML tables parse like Markdown tables. |`
 
-The next patterns come from open-source guides (see Sources) rather than from this repo, so the
-examples are written in its style.
-
-### 27. "serves as", "acts as", "stands as" instead of "is"
-Wikipedia's "Signs of AI writing" calls this copula avoidance: models dodge a plain "is" or
-"has" with a grander verb. Use "is", "has", or the verb that says what it does.
-- Before: `The oa-convert crate serves as the document layer and boasts a pure-Rust PDF reader.`
-- After: `The oa-convert crate is the document layer and has a pure-Rust PDF reader.`
-
-### 28. "Not just X, it's Y" and "not only ... but also"
-A negative parallelism sets up a contrast nobody raised. State the positive claim.
-- Before: `It's not just a parser, it's a full ontology engine.`
-- After: `It parses the input and builds an ontology from it.`
-- Before: `It not only reads HWP but also keeps paragraph locators.`
-- After: `It reads HWP and keeps paragraph locators.`
-
-### 29. A trailing "-ing" clause that comments on the sentence
-", ensuring ...", ", highlighting ...", ", making it ideal for ..." tacks an opinion or a vague
-benefit onto a fact. Drop it, or say the concrete result in its own clause.
-- Before: `Every extension runs on a real sample, ensuring robust and reliable format support.`
-- After: `Every extension runs on a real sample, so a format with no sample fails the test.`
-
-### 30. "There is" / "there are" openers
+### 37. "There is" / "there are" openers
 write-good flags these: the sentence spends its start on nothing. Make the real subject lead.
 - Before: `There are five legacy encodings that the engine tries in order.`
 - After: `The engine tries five legacy encodings in order.`
 
-### 31. Weasel quantifiers and "simply", "just", "easily"
+### 38. Weasel quantifiers and "simply", "just", "easily"
 "various formats", "many options", "a number of fixes" (write-good's weasel words) hide a count
 you usually know. "Simply run", "just add", "easily" (the Google developer style guide's words
 to avoid) tell a stuck reader the task should have been easy. Give the number or the list, and
@@ -235,12 +278,25 @@ re-run its render script so the image matches the source.
 ## Also watch for
 "stay tuned", "robust", "seamless", "cutting-edge", "leverage", "in order to",
 "it's worth noting that", "out of the box", "under the hood", three-item lists added for rhythm,
-bullet lists of one idea, em dashes where a comma, colon or period would do, and "delve",
-"testament", "pivotal", "crucial", "vibrant", which Wikipedia lists as words models overuse.
+and bullet lists of one idea.
+
+Word-level tells from the sources below: "delve", "tapestry", "testament", "landscape",
+"underscore", "pivotal", "crucial", "vibrant", "intricate", "showcase", "foster", "garner",
+"align with", "boasts", "nestled". Also: em dashes used as the default connector (prefer a
+comma, colon or period), Title Case In Headings (use sentence case), curly quotes in code-adjacent
+text (use straight quotes), bold on words that carry no information, hedges stacked until nothing
+is claimed ("may potentially help"), and "associated with" or "linked to" where the real
+relationship can be named. None of these is proof on its own; fix them when they add nothing.
 
 ## Sources
-Patterns 1 to 26 come from reviewing this repo's merged text. Patterns 27 to 31 and the last
-words above come from these open-source guides; check them again for new patterns:
-- Wikipedia, "Wikipedia:Signs of AI writing" (WikiProject AI Cleanup)
-- write-good, https://github.com/btford/write-good (passive, "there is", weasel words, adverbs)
-- Google developer documentation style guide, https://developers.google.com/style (word list: "easy", "simply", "just")
+Patterns 29 to 32 and the word list above are adapted, in our own words, from:
+- [blader/humanizer](https://github.com/blader/humanizer) (MIT), a Claude Code skill built on the Wikipedia list.
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) by WikiProject AI Cleanup.
+
+Patterns 37 and 38 come from:
+- [write-good](https://github.com/btford/write-good): "there is" openers and weasel words.
+- [Google developer documentation style guide](https://developers.google.com/style): "easy", "simply", "just".
+
+Patterns 1 to 28 and 33 to 36 come from reviews of this repository. When you check the sources for updates,
+add only what applies to READMEs, docs, CLI text and commit messages, and give each new pattern a
+real before/after pair.
