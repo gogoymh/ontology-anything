@@ -16,9 +16,11 @@ Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`
 
 ## PDF layout
 
-`pdf-extract` decodes the glyphs; oa-convert places them. It rebuilds words from glyph gaps, so Korean text in CID fonts keeps its spaces, then reads columns left to right and turns aligned rows into `cell | cell` lines. It moves sideways margin stamps (arXiv IDs) to the end of the page so they no longer split body lines, and it decodes Korean CID fonts that have no `ToUnicode` map (macOS Quartz writes them) through the Adobe-Korea1 collection.
+`pdf-extract` decodes the glyphs; oa-convert places them. It rebuilds words from glyph gaps, so Korean text in CID fonts keeps its spaces, then splits the page into columns and looks for tables inside each column, so a table in one column of a two-column paper keeps the other column's lines out of its rows. Aligned rows become `cell | cell` lines, unless a figure caption follows them: then they are the labels of a diagram. Line numbers in the margins of a review copy are dropped, and sideways margin stamps (arXiv IDs) go to the end of the page.
 
-The gold set in [`tests/pdf-gold`](tests/pdf-gold) has seven PDFs from real producers, Chrome's Skia/PDF and macOS Quartz: CSS and plain-text columns, columns painted line by line across the page, ruled and borderless tables, and Korean in CID and Type3 fonts. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
+CJK CID fonts that `pdf-extract` cannot read on its own are rewritten first. Fonts with no `ToUnicode` map on the Adobe-Japan1, GB1, CNS1 or Korea1 collections (macOS Quartz writes them for Hiragino and Apple SD Gothic Neo) decode through each collection's legacy CMap ranges, taken from Adobe's BSD-licensed [cmap-resources](https://github.com/adobe-type-tools/cmap-resources) by `tools/gen_cid_tables.py`. Fonts on a predefined CMap (`UniJIS-UCS2-H`, `UniGB-UCS2-H`, `UniKS-UCS2-H`, `90ms-RKSJ-H`, `GBK-EUC-H`, `KSCms-UHC-H`, `ETen-B5-H` and their variants) no longer make `pdf-extract` panic.
+
+The gold set in [`tests/pdf-gold`](tests/pdf-gold) has fifteen PDFs from real producers, Chrome's Skia/PDF, macOS Quartz and ReportLab: CSS and plain-text columns, columns painted line by line across the page, an ACL-style review copy with a table in one column, a page of diagram labels next to a real table, ruled and borderless tables, and Japanese, Chinese and Korean in CID, Type3 and non-embedded fonts. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
 
 | Document | Text | Reading order | Table rows |
 |---|---|---|---|
@@ -29,10 +31,18 @@ The gold set in [`tests/pdf-gold`](tests/pdf-gold) has seven PDFs from real prod
 | Borderless table, right-aligned numbers (Chrome) | 1.00 → 1.00 | 1.00 → 1.00 | 0.00 → **1.00** |
 | Korean report with a space-aligned table (Quartz, CID without ToUnicode) | 0.67 → **1.00** | 0.67 → **1.00** | 0.00 → **1.00** |
 | Plain-text columns sharing each line (Quartz) | 0.33 → **1.00** | 0.33 → **1.00** | – |
+| ACL review copy: two columns, line numbers, table in one column (Chrome) | 0.87 → **1.00** | 0.87 → **1.00** | 0.00 → **1.00** |
+| Diagram labels in a grid, a bar chart and a table (Chrome) | 0.80 → **1.00** | 0.80 → **1.00** | 0.00 → **1.00** |
+| Japanese, Hiragino Sans on Adobe-Japan1 (Quartz, CID without ToUnicode) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Chinese, Hiragino Sans GB on Adobe-GB1 (Quartz, CID without ToUnicode) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Japanese set in an Adobe-Korea1 font (Quartz) | 0.33 → **1.00** | 0.33 → **1.00** | – |
+| Japanese on `UniJIS-UCS2-H` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Chinese on `UniGB-UCS2-H` (ReportLab, not embedded) | 1.00 → 1.00 | 1.00 → 1.00 | – |
+| Korean on `UniKS-UCS2-H` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 
 ```bash
 cargo test -p oa-convert --test pdf_gold -- --nocapture   # prints this table
-crates/oa-convert/tests/pdf-gold/build.sh                  # rebuilds the PDFs (macOS, Chrome)
+crates/oa-convert/tests/pdf-gold/build.sh                  # rebuilds the PDFs (macOS, Chrome, reportlab)
 ```
 
 ## CLI

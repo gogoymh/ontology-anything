@@ -163,7 +163,7 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         }
     }
     expand_cid_width_ranges(&mut pdf);
-    add_korean_cid_unicode(&mut pdf);
+    crate::pdf_cjk::fix_cjk_fonts(&mut pdf);
     let mut doc = Document::new(Format::Pdf);
     doc.title = pdf
         .trailer
@@ -309,97 +309,6 @@ fn expand_cid_width_ranges(pdf: &mut Pdf) {
         }
         debug!(font = ?id, "expanded W ranges of a CID font");
     }
-}
-
-/// First CID of the KS X 1001 Hangul syllables (가) in the Adobe-Korea1 collection; the
-/// 2,350 syllables follow in KS X 1001 order. CIDs 1-95 are ASCII 0x20-0x7E.
-const KOREA1_HANGUL: u32 = 1086;
-const KSX1001_HANGUL: u32 = 2350;
-
-/// Type0 fonts on Adobe-Korea1 CIDs with Identity-H and no ToUnicode (macOS Quartz writes
-/// these) decode to nothing in `pdf-extract`. Give them a ToUnicode CMap built from the
-/// collection's ASCII and KS X 1001 Hangul ranges, decoded with `encoding_rs`'s EUC-KR.
-fn add_korean_cid_unicode(pdf: &mut Pdf) {
-    let ids: Vec<ObjectId> = pdf
-        .objects
-        .iter()
-        .filter(|(_, o)| {
-            o.as_dict().is_ok_and(|d| {
-                d.get(b"Subtype")
-                    .and_then(Object::as_name)
-                    .is_ok_and(|n| n == b"Type0")
-                    && d.get(b"ToUnicode").is_err()
-                    && d.get(b"Encoding")
-                        .and_then(Object::as_name)
-                        .is_ok_and(|n| n == b"Identity-H" || n == b"Identity-V")
-            })
-        })
-        .map(|(id, _)| *id)
-        .collect();
-    let mut cmap: Option<ObjectId> = None;
-    for id in ids {
-        let ordering = (|| {
-            let font = pdf.get_dictionary(id).ok()?;
-            let desc = match font.get(b"DescendantFonts").ok()? {
-                Object::Array(a) => a.first()?.clone(),
-                Object::Reference(r) => pdf.get_object(*r).ok()?.as_array().ok()?.first()?.clone(),
-                _ => return None,
-            };
-            let desc = match desc {
-                Object::Reference(r) => pdf.get_dictionary(r).ok()?,
-                _ => return None,
-            };
-            let info = match desc.get(b"CIDSystemInfo").ok()? {
-                Object::Reference(r) => pdf.get_dictionary(*r).ok()?,
-                Object::Dictionary(d) => d,
-                _ => return None,
-            };
-            match info.get(b"Ordering").ok()? {
-                Object::String(s, _) => Some(s.clone()),
-                _ => None,
-            }
-        })();
-        if ordering.as_deref() != Some(b"Korea1") {
-            continue;
-        }
-        let stream = *cmap.get_or_insert_with(|| {
-            let body = korea1_to_unicode();
-            pdf.add_object(pdf_extract::Stream::new(
-                pdf_extract::Dictionary::new(),
-                body.into_bytes(),
-            ))
-        });
-        if let Ok(Object::Dictionary(font)) = pdf.get_object_mut(id) {
-            font.set("ToUnicode", Object::Reference(stream));
-            info!(font = ?id, "added Adobe-Korea1 ToUnicode to a CID font without one");
-        }
-    }
-}
-
-fn korea1_to_unicode() -> String {
-    let mut entries: Vec<(u32, u32)> = Vec::with_capacity(95 + KSX1001_HANGUL as usize);
-    for cid in 1..=95u32 {
-        entries.push((cid, cid + 0x1F));
-    }
-    for i in 0..KSX1001_HANGUL {
-        let bytes = [0xB0 + (i / 94) as u8, 0xA1 + (i % 94) as u8];
-        let (s, _, bad) = encoding_rs::EUC_KR.decode(&bytes);
-        if let (false, Some(c)) = (bad, s.chars().next()) {
-            entries.push((KOREA1_HANGUL + i, c as u32));
-        }
-    }
-    let mut out = String::from(
-        "/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n/CMapName /Adobe-Korea1-UCS2 def /CMapType 2 def\n1 begincodespacerange <0000> <FFFF> endcodespacerange\n",
-    );
-    for chunk in entries.chunks(100) {
-        out.push_str(&format!("{} beginbfchar\n", chunk.len()));
-        for (cid, u) in chunk {
-            out.push_str(&format!("<{cid:04X}> <{u:04X}>\n"));
-        }
-        out.push_str("endbfchar\n");
-    }
-    out.push_str("endcmap CMapName currentdict /CMap defineresource pop end end\n");
-    out
 }
 
 /// PDF text strings are UTF-16BE with a BOM, or PDFDocEncoding (close to Latin-1).

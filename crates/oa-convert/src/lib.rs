@@ -15,12 +15,14 @@
 //! ```
 
 mod cfb;
+mod cid_tables;
 mod eml;
 mod epub;
 mod html;
 mod hwp;
 mod ooxml;
 mod pdf;
+mod pdf_cjk;
 mod pdf_layout;
 mod xml;
 mod zipx;
