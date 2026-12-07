@@ -1,5 +1,5 @@
-//! PDF gold set: real producer output (Chrome's Skia/PDF and macOS Quartz) with
-//! multi-column pages, tables and CID fonts, scored for text recall, reading order and
+//! PDF gold set: real producer output (Chrome's Skia/PDF, macOS Quartz and ReportLab)
+//! with multi-column pages, tables, figures and CJK CID fonts, scored for text recall, reading order and
 //! table rows against hand-written expected text. Rebuild the PDFs with
 //! `tests/pdf-gold/build.sh`; run `cargo test -p oa-convert --test pdf_gold -- --nocapture`
 //! for the score table.
@@ -17,7 +17,15 @@ struct Doc {
     features: Vec<String>,
     order: Vec<String>,
     tables: Vec<Vec<Vec<String>>>,
+    /// Text inside figures that must never come out as a table cell.
+    figure_labels: Vec<String>,
     bytes: Vec<u8>,
+}
+
+impl Doc {
+    fn has(&self, feature: &str) -> bool {
+        self.features.iter().any(|f| f == feature)
+    }
 }
 
 fn strings(v: &Value) -> Vec<String> {
@@ -36,6 +44,7 @@ fn gold() -> Vec<Doc> {
             Doc {
                 bytes: std::fs::read(dir().join(&file)).unwrap_or_else(|e| panic!("{file}: {e}")),
                 features: strings(&d["features"]),
+                figure_labels: strings(&d["figure_labels"]),
                 order: strings(&d["order"]),
                 tables: d["tables"]
                     .as_array()
@@ -134,7 +143,7 @@ fn gold_set_covers_columns_tables_and_cid_fonts() {
         assert!(has(f) >= 2, "only {} documents with {f}", has(f));
     }
     let contains = |b: &[u8], n: &[u8]| b.windows(n.len()).any(|w| w == n);
-    let mut producers = (0, 0);
+    let mut producers = (0, 0, 0);
     for d in &docs {
         assert!(d.bytes.starts_with(b"%PDF-"), "{} is not a PDF", d.file);
         assert!(!d.order.is_empty(), "{} has no expected text", d.file);
@@ -142,8 +151,10 @@ fn gold_set_covers_columns_tables_and_cid_fonts() {
             producers.0 += 1;
         } else if contains(&d.bytes, b"Quartz PDFContext") {
             producers.1 += 1;
+        } else if contains(&d.bytes, b"ReportLab") {
+            producers.2 += 1;
         } else {
-            panic!("{} was not made by Chrome or Quartz", d.file);
+            panic!("{} was not made by Chrome, Quartz or ReportLab", d.file);
         }
         if d.features.iter().any(|f| f == "cid") {
             assert!(contains(&searchable(&d.bytes), b"/Type0"), "{} claims a CID font but has no Type0 font", d.file);
@@ -152,7 +163,10 @@ fn gold_set_covers_columns_tables_and_cid_fonts() {
             assert!(!d.tables.is_empty(), "{} claims a table but has no expected rows", d.file);
         }
     }
-    assert!(producers.0 >= 2 && producers.1 >= 2, "producers: chrome {}, quartz {}", producers.0, producers.1);
+    assert!(producers.0 >= 2 && producers.1 >= 2 && producers.2 >= 1, "producers (chrome, quartz, reportlab): {producers:?}");
+    for f in ["figure", "line-numbers", "adobe-japan1", "adobe-gb1", "predefined-cmap"] {
+        assert!(has(f) >= 1, "no document with {f}");
+    }
 }
 
 #[test]
@@ -212,4 +226,63 @@ fn tables_come_out_as_pipe_rows() {
         println!("{}:\n{text}\n", d.file);
     }
     assert!(all > 0.0 && hit / all >= 0.9, "table rows matched {hit}/{all}");
+}
+
+/// Lines written as table rows, split into trimmed cells.
+fn pipe_rows(text: &str) -> Vec<Vec<String>> {
+    text.lines().filter(|l| l.contains(" | ")).map(|l| l.split('|').map(squeeze).collect()).collect()
+}
+
+#[test]
+fn two_column_paper_tables_stay_in_their_column() {
+    let docs = gold();
+    let papers: Vec<&Doc> = docs.iter().filter(|d| d.has("columns") && d.has("table")).collect();
+    assert!(!papers.is_empty());
+    for d in papers {
+        let text = ours(d);
+        let s = score(d, &text);
+        assert_eq!(s.table, Some(1.0), "{}: table rows missing:\n{text}", d.file);
+        assert_eq!(s.order, 1.0, "{}: read out of order:\n{text}", d.file);
+        // Only the expected rows are rows: no heading, prose or line number of the
+        // other column joined a table.
+        let expected: Vec<&Vec<String>> = d.tables.iter().flatten().collect();
+        for row in pipe_rows(&text) {
+            assert!(expected.contains(&&row), "{}: unexpected table row {row:?}:\n{text}", d.file);
+        }
+        if d.has("line-numbers") {
+            let numbered = text.lines().filter(|l| l.split_whitespace().any(|w| w.len() == 3 && w.bytes().all(|b| b.is_ascii_digit()))).count();
+            assert_eq!(numbered, 0, "{}: margin line numbers left in:\n{text}", d.file);
+        }
+    }
+}
+
+#[test]
+fn figure_labels_are_not_tables() {
+    let docs = gold();
+    let figures: Vec<&Doc> = docs.iter().filter(|d| !d.figure_labels.is_empty()).collect();
+    assert!(!figures.is_empty());
+    for d in figures {
+        let text = ours(d);
+        for row in pipe_rows(&text) {
+            let label = row.iter().find(|c| d.figure_labels.contains(c));
+            assert!(label.is_none(), "{}: figure label {label:?} read as a table cell in {row:?}:\n{text}", d.file);
+        }
+        assert_eq!(score(d, &text).table, Some(1.0), "{}: the real table was lost:\n{text}", d.file);
+    }
+}
+
+#[test]
+fn cjk_cid_fonts_and_predefined_cmaps_decode() {
+    let docs = gold();
+    let cjk: Vec<&Doc> = docs.iter().filter(|d| d.has("adobe-japan1") || d.has("adobe-gb1") || d.has("adobe-korea1") || d.has("predefined-cmap")).collect();
+    let all = cjk.iter().map(|d| searchable(&d.bytes)).collect::<Vec<_>>().concat();
+    let contains = |n: &[u8]| all.windows(n.len()).any(|w| w == n);
+    for needle in [&b"(Japan1)"[..], b"(GB1)", b"(Korea1)", b"/UniKS-UCS2-H", b"/UniJIS-UCS2-H", b"/UniGB-UCS2-H"] {
+        assert!(contains(needle), "gold set has no font with {}", String::from_utf8_lossy(needle));
+    }
+    for d in cjk {
+        let text = ours(d);
+        let s = score(d, &text);
+        assert!(s.text == 1.0 && s.order == 1.0, "{} decoded wrong:\n{text}", d.file);
+    }
 }
