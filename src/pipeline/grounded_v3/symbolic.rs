@@ -287,10 +287,7 @@ pub fn is_filler_or_heading(sent: &str) -> bool {
         "산업별 주요 기업 현황 ",
         "포트폴리오 종합 브리핑 ",
     ];
-    if title_starts.iter().any(|m| lower.starts_with(m) || t.starts_with(m)) {
-        return true;
-    }
-    false
+    title_starts.iter().any(|m| lower.starts_with(m) || t.starts_with(m))
 }
 
 /// Runs schema-compiled symbolic extraction over a sequence of `(sentence_text, doc_char_start)` pairs.
@@ -490,7 +487,7 @@ fn trim_en_np(s: &str) -> &str {
             }
         }
     }
-    t.trim_end_matches(|c: char| matches!(c, '.' | ',' | ';' | ':' | '!' | '?' | ')' | '—' | '–'))
+    t.trim_end_matches(['.', ',', ';', ':', '!', '?', ')', '—', '–'])
         .trim()
 }
 

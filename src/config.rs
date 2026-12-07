@@ -10,7 +10,7 @@ pub fn is_yaml_path(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"))
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct EngineConfig {
     pub server: ServerConfig,
@@ -18,18 +18,6 @@ pub struct EngineConfig {
     pub cache: CacheConfig,
     pub preprocessing: PreprocessingConfig,
     pub provider: ProviderConfig,
-}
-
-impl Default for EngineConfig {
-    fn default() -> Self {
-        Self {
-            server: ServerConfig::default(),
-            limits: LimitsConfig::default(),
-            cache: CacheConfig::default(),
-            preprocessing: PreprocessingConfig::default(),
-            provider: ProviderConfig::default(),
-        }
-    }
 }
 
 impl EngineConfig {

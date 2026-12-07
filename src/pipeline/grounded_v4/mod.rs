@@ -316,7 +316,7 @@ fn markdown_prose_sentences<'a>(text: &'a str, prose: &[(usize, usize)]) -> Vec<
     sents
 }
 
-fn split_sentences_slices<'a>(text: &'a str, base_char: usize) -> Vec<(&'a str, usize)> {
+fn split_sentences_slices(text: &str, base_char: usize) -> Vec<(&str, usize)> {
     let mut out = Vec::new();
     let bytes = text.as_bytes();
     let mut start_b = 0usize;
