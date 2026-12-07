@@ -3,7 +3,7 @@ use std::path::Path;
 
 use crate::error::{EngineError, Result};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct EngineConfig {
     pub server: ServerConfig,
@@ -11,18 +11,6 @@ pub struct EngineConfig {
     pub cache: CacheConfig,
     pub preprocessing: PreprocessingConfig,
     pub provider: ProviderConfig,
-}
-
-impl Default for EngineConfig {
-    fn default() -> Self {
-        Self {
-            server: ServerConfig::default(),
-            limits: LimitsConfig::default(),
-            cache: CacheConfig::default(),
-            preprocessing: PreprocessingConfig::default(),
-            provider: ProviderConfig::default(),
-        }
-    }
 }
 
 impl EngineConfig {

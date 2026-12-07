@@ -41,7 +41,7 @@ fn nfd_hangul(s: &str) -> String {
             let i = u - 0xac00;
             out.push(char::from_u32(0x1100 + i / 588).unwrap());
             out.push(char::from_u32(0x1161 + i % 588 / 28).unwrap());
-            if i % 28 != 0 {
+            if !i.is_multiple_of(28) {
                 out.push(char::from_u32(0x11a7 + i % 28).unwrap());
             }
         } else {
@@ -114,9 +114,12 @@ fn team_html(name: &str, table_open: &str, cell: impl Fn(&str, &str) -> String) 
     path
 }
 
+/// Builds one table cell from a tag name and its content.
+type CellFn = Box<dyn Fn(&str, &str) -> String>;
+
 #[test]
 fn html_table_with_heading_and_attr_in_cell_extracts_offline() {
-    let cases: [(&str, &str, Box<dyn Fn(&str, &str) -> String>); 4] = [
+    let cases: [(&str, &str, CellFn); 4] = [
         ("team_attr.html", "<table>", Box::new(|t, c| format!("<{t} title='a<b'><h4 class=\"n\">{c}</h4></{t}>"))),
         ("team_gt.html", "<table>", Box::new(|t, c| format!("<{t} data-x=\"a>b\"><h4>{c}</h4></{t}>"))),
         ("team_lt.html", "<table>", Box::new(|t, c| format!("<{t}><h3 style=\"color:red\" title=\"x<y\">{c}</h3></{t}>"))),

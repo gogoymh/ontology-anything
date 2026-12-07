@@ -310,7 +310,7 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
                 let Some(col) = headers.iter().position(|h| *h == k) else { continue };
                 if let Some((a, b)) = locate(&chars, &s, is_str, *cursor) {
                     row_end = row_end.max(b);
-                    row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+                    row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
                 }
             }
             *cursor = row_end;
@@ -340,7 +340,7 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
                 }
             }
             if tables.is_empty() && !context.is_empty() {
-                if let Some(t) = build(&[], &[root.clone()], &mut cursor) {
+                if let Some(t) = build(&[], std::slice::from_ref(&root), &mut cursor) {
                     tables.push(t);
                 }
             }
@@ -397,7 +397,7 @@ pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
             let Some(col) = headers.iter().position(|h| *h == k) else { continue };
             if let Some((a, b)) = locate(&chars, &s, is_str, cursor) {
                 row_end = row_end.max(b);
-                row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+                row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
             }
         }
         cursor = row_end;
@@ -475,7 +475,7 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
                 let Some(col) = headers.iter().position(|h| *h == k) else { continue };
                 if let Some((a, b)) = locate_raw(&chars, &s, *cursor) {
                     row_end = row_end.max(b);
-                    row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+                    row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
                 }
             }
             *cursor = row_end;
