@@ -12,7 +12,7 @@ with provenance for every fact, from one stateless Rust microservice.
 [![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
 [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Docs%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#supported-inputs)
-[![Cache](https://img.shields.io/badge/Warm%20cache-0%20AI%20calls-10b981?style=for-the-badge)](#benchmarks)
+[![Grounding](https://img.shields.io/badge/Unsupported%20facts-0%25-10b981?style=for-the-badge)](#benchmarks)
 [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/gogoymh/ontology-anything/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/gogoymh/ontology-anything/actions/workflows/ci.yml)
 
@@ -48,7 +48,7 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you from the first chunk. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
-| **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
+| **Accurate on public data, cold** | With the cache off, on documents nobody here wrote: Re-DocRED entity F1 `0.865` and relation F1 `0.507` (2.0× the naive two-call baseline on the same model), KLUE-NER entity F1 `0.771`, at 3.9× lower AI cost. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v4` default; `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
 
@@ -193,7 +193,7 @@ for seg in &doc.segments {
 
 ## How It Works
 
-A BLAKE3 cache answers repeat requests with zero AI calls. On a miss, the default `grounded_v4` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose runs through the resilient compact v4 protocol with grounded aliases, coreference-aware verification, Korean honorific canonicalization, and deterministic ontology graph closure.
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v4` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose runs through the resilient compact v4 protocol with grounded aliases, coreference-aware verification, Korean honorific canonicalization, and deterministic ontology graph closure.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
