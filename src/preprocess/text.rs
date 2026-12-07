@@ -55,10 +55,12 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
     None
 }
 
-/// UTF-16 byte order guessed from where NULs fall, then confirmed by decoding. ASCII
-/// in UTF-16 puts a NUL in the high byte of each code unit, so one parity carries
-/// most NULs. Hangul or CJK text has few NULs (only its commas, digits and line
-/// breaks), so the count alone proves nothing: the decoded text must also read as text.
+/// UTF-16 byte order of BOM-less input, chosen by decoding both orders. Each order must
+/// read as text ([`is_texty`] for at least 97% of its characters), and the one whose
+/// characters are more often ASCII, Hangul or kana wins: the wrong order turns ASCII
+/// punctuation and line breaks into `U+xx00` and Hangul into scattered code points. NUL
+/// parity alone cannot decide, since Korean text full of `대` (U+B300) or `가` (U+AC00)
+/// puts as many NULs in the high byte as its commas put in the low byte.
 fn utf16_by_nuls(data: &[u8]) -> Option<&'static encoding_rs::Encoding> {
     if data.len() < 4 || !data.len().is_multiple_of(2) {
         return None;
@@ -69,32 +71,37 @@ fn utf16_by_nuls(data: &[u8]) -> Option<&'static encoding_rs::Encoding> {
             if i % 2 == 0 { even += 1 } else { odd += 1 }
         }
     }
-    // Hangul and CJK code units can carry a NUL in either byte (U+AC00 is `00 AC` in
-    // LE), so the parity only needs a clear majority; decoding decides the rest.
-    let enc = if odd > even * 3 {
-        encoding_rs::UTF_16LE
-    } else if even > odd * 3 {
-        encoding_rs::UTF_16BE
-    } else {
-        return None;
-    };
-    let text = enc.decode_without_bom_handling_and_without_replacement(data)?;
-    let total = text.chars().count().max(1);
-    let plausible = text.chars().filter(|c| is_texty(*c)).count();
-    if plausible * 100 < total * 97 {
-        tracing::debug!(encoding = enc.name(), plausible, total, even, odd, "NUL pattern looked like UTF-16 but text did not");
-        return None;
+    let mut best: Option<(usize, bool, &'static encoding_rs::Encoding)> = None;
+    for (enc, parity) in [(encoding_rs::UTF_16LE, odd >= even), (encoding_rs::UTF_16BE, even > odd)] {
+        let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) else { continue };
+        let (mut total, mut plausible, mut common) = (0usize, 0usize, 0usize);
+        for c in text.chars() {
+            total += 1;
+            plausible += usize::from(is_texty(c));
+            common += usize::from(c.is_ascii() || matches!(c as u32, 0xac00..=0xd7a3 | 0x1100..=0x11ff | 0x3040..=0x30ff));
+        }
+        if plausible * 100 < total.max(1) * 97 {
+            tracing::debug!(encoding = enc.name(), plausible, total, even, odd, "NUL pattern looked like UTF-16 but text did not");
+            continue;
+        }
+        if best.is_none_or(|(c, p, _)| (common, parity) > (c, p)) {
+            best = Some((common, parity, enc));
+        }
     }
-    Some(enc)
+    best.map(|(_, _, enc)| enc)
 }
 
-/// A character common in real text: printable ASCII, whitespace, Latin, Greek,
-/// Cyrillic, punctuation, Hangul, kana and CJK ideographs, fullwidth forms.
+/// A character common in real text: printable ASCII, whitespace, Latin (with combining
+/// marks, so NFD text from macOS reads), Greek, Cyrillic, Hebrew, Arabic, Indic, Thai,
+/// Hangul (syllables and the conjoining jamo of NFD Hangul), kana, CJK, punctuation,
+/// symbols, fullwidth forms and emoji.
 fn is_texty(c: char) -> bool {
     matches!(c as u32,
-        0x09 | 0x0a | 0x0d | 0x20..=0x7e | 0xa0..=0x24f | 0x370..=0x52f | 0x2000..=0x206f
-        | 0x20a0..=0x20cf | 0x2100..=0x27bf | 0x3000..=0x30ff | 0x3130..=0x318f | 0x3400..=0x4dbf
-        | 0x4e00..=0x9fff | 0xac00..=0xd7a3 | 0xfe30..=0xfe4f | 0xff00..=0xffef | 0x1f300..=0x1faff)
+        0x09 | 0x0a | 0x0d | 0x20..=0x7e | 0xa0..=0x52f | 0x590..=0x6ff | 0x900..=0xeff
+        | 0x1100..=0x11ff | 0x1e00..=0x1fff | 0x2000..=0x2bff | 0x2e80..=0x2fdf | 0x3000..=0x33ff
+        | 0x3400..=0x4dbf | 0x4e00..=0x9fff | 0xa960..=0xa97f | 0xac00..=0xd7a3 | 0xd7b0..=0xd7ff
+        | 0xf900..=0xfaff | 0xfe00..=0xfe0f | 0xfe30..=0xfe4f | 0xfeff | 0xff00..=0xffef
+        | 0x1f000..=0x1faff | 0x20000..=0x3134f)
 }
 
 /// True for an HTML MIME type (`text/html`, `application/xhtml+xml`).
