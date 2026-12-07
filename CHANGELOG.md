@@ -11,6 +11,11 @@ All notable changes to this project are listed here. The format follows
 - `ontology_bench --compare` replays `map_reduce_v1`, `grounded_v2`, `grounded_v3` and `grounded_v4` on one gold manifest and reports entity, relaxed-entity and relation P/R/F1 per dataset. `datasets/open` adds 100 human-annotated test documents from Re-DocRED (English) and KLUE-NER (Korean) with recorded model responses, so the comparison runs offline.
 
 ### Fixed
+- `grounded_v4` closure relations cited the wrong evidence: once a chain was longer than two hops, every premise index was clamped to the last verified relation, so `WITHIN(Vancouver, North America)` could carry an unrelated `WORKS_FOR` sentence. Each derived relation now cites exactly the relations its chain rests on.
+- `grounded_v4` sent the prose of a Markdown file with tables to the old v3 prompt. The tables stay at $0 (with the same one-call header mapping v3 uses) and the prose now goes through the v4 protocol. A file whose prose adds no facts keeps v3's low peak heap.
+- `grounded_v4` let a pronoun alias ground an entity the model made up (`John Smith`, alias `He`, emitted as `He`). Pronoun aliases no longer count as evidence.
+- `grounded_v4` lost pronoun relations when the antecedent came from a table or the symbolic fast path, because it compared a document sentence index with a batch-local one. Mentions are now compared by document offset.
+- `grounded_v4` cut `모` off Korean given names (`이정모` became `이정`). Only `<surname>모` and `<surname>모씨` are treated as anonymized.
 - The `grounded_v3` symbolic fast path split prose it did not understand into garbled names ("Clara quietly") and kept them as verified facts. Each name now has to pass an entity-boundary check, and a sentence with a failed span goes to the model whole.
 - BOM-less UTF-16 was still rejected when its Korean was in NFD (conjoining jamo, as macOS writes it) or full of syllables like `대` and `가` that put a NUL in the high byte. Both byte orders are now decoded and the one that reads as text wins.
 - In HTML, a `<` or `>` inside a quoted attribute (`title='a<b'`) ended the tag early, so a team table lost its rows or needed a model offline. A table `<caption>` now reads as the table's title, not prose.

@@ -41,6 +41,7 @@ use crate::ir::{
     ProposedEntityType, ProposedExtensions, Provenance, Relation, SourceMetadata,
 };
 use crate::pipeline::grounded_v2::{
+    compact,
     dedupe,
     structured,
     verify::{self, Unit},
@@ -56,7 +57,7 @@ use crate::preprocess::PreprocessedInput;
 use crate::provider::{CompletionRequest, CompletionResponse};
 use crate::schema::{ExtractionOptions, OntologySchema, OutputFormat, SchemaMode};
 
-use closure::{canonicalize_person_name, compute_closure, entity_mentioned_in, has_coref_cue, infer_grounded_aliases, match_bridged_span, ClosureTriple};
+use closure::{canonicalize_person_name, compute_closure, entity_mentioned_in, has_coref_cue, infer_grounded_aliases, is_pronoun_alias, match_bridged_span, ClosureTriple};
 use compact_v4::{LineV4, PROMPT_VERSION_V4};
 
 /// Default model for residual natural-language prose in `grounded_v4`.
@@ -184,9 +185,27 @@ impl GroundedV4Strategy {
         {
             return true;
         }
-        // 2. Any structured document (XML, HTML, TOML, JSON, CSV, or Markdown with tables)
-        if structured_ext::detect_and_parse_extended(&text, &input.detected_mime).is_some() {
-            return true;
+        // 2. Any structured document (XML, HTML, TOML, JSON, CSV). Markdown with tables
+        //    is delegated only when it has no residual prose: its free text must run
+        //    through the v4 prose protocol, not v3's.
+        if let Some(parsed) = structured_ext::detect_and_parse_extended(&text, &input.detected_mime) {
+            if parsed.kind != ExtendedKind::Markdown {
+                return true;
+            }
+            let sents = markdown_prose_sentences(&text, &parsed.prose);
+            if sents.is_empty() {
+                return true;
+            }
+            let covered = self.cfg.enable_symbolic_fast_path
+                && options.schema_mode == SchemaMode::Strict
+                && symbolic::extract_sentences(&sents, schema)
+                    .outcomes
+                    .iter()
+                    .all(|o| *o != SentenceOutcome::Residual);
+            if !covered {
+                tracing::debug!(sentences = sents.len(), "grounded_v4: markdown has residual prose, not delegating to v3");
+            }
+            return covered;
         }
         // 3. 100% symbolically covered Strict prose (0 residual sentences)
         if self.cfg.enable_symbolic_fast_path && options.schema_mode == SchemaMode::Strict {
@@ -221,7 +240,10 @@ struct VerifiedEnt {
     props: BTreeMap<String, Value>,
     provenance: Vec<Provenance>,
     quality: f32,
-    first_unit: usize,
+    /// Document-global char offset of the entity's first grounded mention. Tables,
+    /// symbolic anchors and every LLM batch share this one coordinate space, so
+    /// "introduced earlier" comparisons stay valid across sources and batches.
+    first_char: usize,
 }
 
 struct VerifiedRel {
@@ -278,6 +300,20 @@ fn collect_prose_sentences(text: &str) -> Vec<(&str, usize)> {
         char_cursor += para_chars + 2;
     }
     all_sents
+}
+
+/// Splits the non-table prose ranges (char offsets) of a Markdown document into sentences.
+fn markdown_prose_sentences<'a>(text: &'a str, prose: &[(usize, usize)]) -> Vec<(&'a str, usize)> {
+    let char_indices: Vec<usize> = text.char_indices().map(|(b, _)| b).chain(std::iter::once(text.len())).collect();
+    let mut sents = Vec::new();
+    for &(rs, re) in prose {
+        let bs = *char_indices.get(rs).unwrap_or(&text.len());
+        let be = *char_indices.get(re).unwrap_or(&text.len());
+        if bs < be {
+            sents.extend(split_sentences_slices(&text[bs..be], rs));
+        }
+    }
+    sents
 }
 
 fn split_sentences_slices<'a>(text: &'a str, base_char: usize) -> Vec<(&'a str, usize)> {
@@ -452,6 +488,75 @@ impl GroundedV4Strategy {
         Ok(schema)
     }
 
+    /// Maps Markdown table headers: deterministically where the schema allows, plus one
+    /// small-model call (the same mapping protocol `grounded_v3` uses) only when some
+    /// column is unresolved or an entity pair is ambiguous. A failed call keeps the
+    /// deterministic columns.
+    async fn map_table_headers(
+        &self,
+        tables: &[structured::Table],
+        schema: &OntologySchema,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+        ledger: &Mutex<Ledger>,
+    ) -> Vec<structured::HeaderMapping> {
+        let mut mappings: Vec<structured::HeaderMapping> =
+            tables.iter().map(|t| structured::deterministic_mapping(&t.headers, schema)).collect();
+        let ask = structured::mapping_question(tables, &mappings, schema);
+        if ask.is_empty() {
+            return mappings;
+        }
+        let model = options
+            .provider
+            .as_ref()
+            .and_then(|p| p.model.clone())
+            .or_else(|| self.cfg.small_model.clone())
+            .unwrap_or_else(|| ctx.provider.default_model_for(Modality::Text));
+        let key = chunk_key(&[
+            compact::PROMPT_VERSION.as_bytes(),
+            b"map",
+            model.as_bytes(),
+            schema.canonical_hash().as_bytes(),
+            ask.as_bytes(),
+        ]);
+        let answer: Arc<str> = match self.cfg.enable_chunk_cache.then(|| self.cache.get(&key)).flatten() {
+            Some(a) => {
+                ledger.lock().unwrap().cache_hits += 1;
+                ctx.metrics.record_chunk_cache(true);
+                a
+            }
+            None => {
+                ledger.lock().unwrap().cache_misses += 1;
+                ctx.metrics.record_chunk_cache(false);
+                let req = CompletionRequest {
+                    modality: Modality::Text,
+                    system_prompt: compact::system_mapping(schema),
+                    user_prompt: ask,
+                    images: vec![],
+                    audio: None,
+                    json_schema: None,
+                    model_override: Some(model),
+                    temperature: Some(0.0),
+                };
+                match self.call_llm(ctx, ledger, req).await {
+                    Ok(r) => {
+                        let a: Arc<str> = Arc::from(r.content);
+                        if self.cfg.enable_chunk_cache {
+                            self.cache.insert(key, a.clone());
+                        }
+                        a
+                    }
+                    Err(e) => {
+                        warn!(error = %e, "grounded_v4 header mapping call failed; using deterministic columns only");
+                        Arc::from("")
+                    }
+                }
+            }
+        };
+        structured::apply_mapping_answer(&mut mappings, schema, &answer);
+        mappings
+    }
+
     async fn extract_prose_v4(
         &self,
         input: &PreprocessedInput,
@@ -500,12 +605,14 @@ impl GroundedV4Strategy {
         let all_sents: Vec<(&str, usize)> =
             if let Some(parsed) = structured_ext::detect_and_parse_extended(&text, &input.detected_mime) {
                 if parsed.kind == ExtendedKind::Markdown {
+                    let mappings = self.map_table_headers(&parsed.tables, &schema, options, ctx, &ledger).await;
                     let mut total_rows = 0usize;
-                    for t in &parsed.tables {
+                    let prose_ranges = parsed.prose;
+                    // Consume each table as soon as its rows are materialized (lower peak heap).
+                    for (t, mapping) in parsed.tables.into_iter().zip(&mappings) {
                         total_rows += t.rows.len();
-                        let mapping = structured::deterministic_mapping(&t.headers, &schema);
                         let mut slot: Vec<usize> = Vec::new();
-                        structured::for_each_row(t, &mapping, &schema, |rents, rrels| {
+                        structured::for_each_row(&t, mapping, &schema, |rents, rrels| {
                             slot.clear();
                             for re in rents {
                                 let prov = Provenance {
@@ -536,9 +643,9 @@ impl GroundedV4Strategy {
                                         name: re.name.value.clone(),
                                         aliases: Vec::new(),
                                         props,
-                                        provenance: vec![prov.clone()],
+                                        provenance: vec![prov],
                                         quality: 1.0,
-                                        first_unit: 0,
+                                        first_char: re.name.char_start,
                                     });
                                     i
                                 });
@@ -574,16 +681,7 @@ impl GroundedV4Strategy {
                         });
                     }
                     ledger.lock().unwrap().deterministic_units += total_rows as u64;
-                    let char_indices: Vec<usize> = text.char_indices().map(|(b, _)| b).chain(std::iter::once(text.len())).collect();
-                    let mut sents = Vec::new();
-                    for &(rs, re) in &parsed.prose {
-                        let bs = *char_indices.get(rs).unwrap_or(&text.len());
-                        let be = *char_indices.get(re).unwrap_or(&text.len());
-                        if bs < be {
-                            sents.extend(split_sentences_slices(&text[bs..be], rs));
-                        }
-                    }
-                    sents
+                    markdown_prose_sentences(&text, &prose_ranges)
                 } else {
                     collect_prose_sentences(&text)
                 }
@@ -611,7 +709,7 @@ impl GroundedV4Strategy {
                         props,
                         provenance: vec![prov],
                         quality: 1.0,
-                        first_unit: se.sent_idx,
+                        first_char: se.char_start,
                     });
                     i
                 });
@@ -645,6 +743,10 @@ impl GroundedV4Strategy {
 
         // Step 2: Compact v4 LLM extraction on residual sentences
         let mut llm_candidates = 0usize;
+        // Entities/relations the model contributed after verification. When none, every
+        // fact is already exact-deduplicated deterministic output (tables, symbolic), and
+        // the fuzzy resolver is skipped exactly as v3's all-deterministic path does.
+        let mut llm_verified = 0usize;
         if !residual_sents.is_empty() {
             let model = self.prose_model(options, ctx);
             let schema_hash = schema.canonical_hash();
@@ -791,7 +893,7 @@ impl GroundedV4Strategy {
                             .or_else(|| match_bridged_span(&units, &all_unit_indices, name))
                     }
                     .or_else(|| {
-                        aliases.iter().find_map(|a| {
+                        aliases.iter().filter(|a| !is_pronoun_alias(a)).find_map(|a| {
                             let scope = if !cited.is_empty() { &cited } else { &all_unit_indices };
                             verify::match_name(&units, scope, &all_unit_indices, a)
                         })
@@ -869,11 +971,12 @@ impl GroundedV4Strategy {
                             props: pmap,
                             provenance: vec![prov],
                             quality: m.kind.quality(),
-                            first_unit: m.unit,
+                            first_char: batch[m.unit].1 + m.char_start,
                         });
                         ent_dedup.insert(key, idx);
                         idx
                     };
+                    llm_verified += 1;
                     local_ids.insert(id.clone(), ent_idx);
                     local_ids.insert(id.to_ascii_lowercase(), ent_idx);
                 }
@@ -968,8 +1071,10 @@ impl GroundedV4Strategy {
                     let d_in_wide = d_in_cited || entity_mentioned_in(&units, &widened, &verified_ents[di].name, &verified_ents[di].aliases);
 
                     let has_coref = cited.iter().any(|&u| has_coref_cue(&units[u]));
-                    let s_is_prior_subject = verified_ents[si].first_unit <= *cited.last().unwrap();
-                    let d_is_prior_subject = verified_ents[di].first_unit <= *cited.last().unwrap();
+                    let last_cited = *cited.last().unwrap();
+                    let cited_end = batch[last_cited].1 + batch[last_cited].0.chars().count();
+                    let s_is_prior_subject = verified_ents[si].first_char < cited_end;
+                    let d_is_prior_subject = verified_ents[di].first_char < cited_end;
 
                     let rel_quality = if s_in_cited && d_in_cited {
                         Some(1.0f32)
@@ -1001,6 +1106,7 @@ impl GroundedV4Strategy {
                     };
 
                     if rel_dedup.insert((rel_ty.clone(), si, di)) {
+                        llm_verified += 1;
                         ctx.metrics.record_evidence_verified();
                         let first = cited[0];
                         let last = *cited.last().unwrap();
@@ -1034,22 +1140,17 @@ impl GroundedV4Strategy {
                 })
                 .collect();
             let derived = compute_closure(&schema, &existing);
-            for (triple, i1, i2) in derived {
+            for (triple, premises) in derived {
                 if rel_dedup.insert((triple.rel_ty.clone(), triple.src, triple.dst)) {
-                    let mut provs = Vec::new();
-                    if let Some(p1) = verified_rels.get(i1).and_then(|r| r.provenance.first()) {
-                        provs.push(p1.clone());
-                    }
-                    if i2 != i1 {
-                        if let Some(p2) = verified_rels.get(i2).and_then(|r| r.provenance.first()) {
-                            provs.push(p2.clone());
+                    let mut provs = Vec::with_capacity(premises.len());
+                    let mut q = 1.0f32;
+                    for &pi in &premises {
+                        let r = &verified_rels[pi];
+                        if let Some(p) = r.provenance.first() {
+                            provs.push(p.clone());
                         }
+                        q = q.min(r.quality);
                     }
-                    let q = verified_rels
-                        .get(i1)
-                        .map(|r| r.quality)
-                        .unwrap_or(0.9)
-                        .min(verified_rels.get(i2).map(|r| r.quality).unwrap_or(0.9));
                     verified_rels.push(VerifiedRel {
                         ty: triple.rel_ty,
                         src: triple.src,
@@ -1062,6 +1163,8 @@ impl GroundedV4Strategy {
         }
 
         // Step 5: Materialize IR and run Union-Find entity resolution
+        drop(ent_dedup);
+        drop(rel_dedup);
         let threshold = self.cfg.confidence_threshold;
         let mut raw_entities: Vec<Entity> = Vec::with_capacity(verified_ents.len());
         let mut id_map: HashMap<usize, String> = HashMap::new();
@@ -1101,7 +1204,11 @@ impl GroundedV4Strategy {
             });
         }
 
-        let (entities, relations) = resolver::resolve_entities_and_relations(raw_entities, raw_relations);
+        let (entities, relations) = if llm_verified == 0 {
+            (raw_entities, raw_relations)
+        } else {
+            resolver::resolve_entities_and_relations(raw_entities, raw_relations)
+        };
 
         let mut ext = ProposedExtensions::default();
         if mode == SchemaMode::Hybrid {

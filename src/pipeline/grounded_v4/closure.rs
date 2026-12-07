@@ -23,6 +23,11 @@ pub fn canonicalize_person_name(ty: &str, surface: &str) -> (String, usize) {
             // Only strip when the stem is non-empty and ends with a Hangul syllable
             // (so we never strip English or numeric tokens, and `박씨` -> `박`,
             // `김모` -> `김`, `장가휘님` -> `장가휘`).
+            // The anonymizing `모`/`모씨` only follows a bare surname (`김모`, `남궁모씨`);
+            // on a longer stem it is the given name's last syllable (`이정모`).
+            if suffix.starts_with('모') && !is_bare_surname(stem) {
+                continue;
+            }
             if let Some(last) = stem.chars().last() {
                 if is_hangul_syllable(last) {
                     let removed = trimmed.chars().count() - stem.chars().count();
@@ -32,6 +37,12 @@ pub fn canonicalize_person_name(ty: &str, surface: &str) -> (String, usize) {
         }
     }
     (surface.to_string(), 0)
+}
+
+/// One-syllable surnames, plus the common two-syllable compound surnames.
+fn is_bare_surname(stem: &str) -> bool {
+    const COMPOUND: [&str; 8] = ["남궁", "선우", "제갈", "황보", "독고", "사공", "서문", "동방"];
+    stem.chars().count() == 1 || COMPOUND.contains(&stem)
 }
 
 fn is_hangul_syllable(c: char) -> bool {
@@ -78,9 +89,15 @@ const PRONOUN_STOPWORDS: [&str; 22] = [
     "this",
 ];
 
-fn is_pronoun_alias(s: &str) -> bool {
+const KO_PRONOUN_STOPWORDS: [&str; 12] = [
+    "그", "그녀", "그들", "이들", "그는", "그가", "그의", "그녀는", "그녀가", "그녀의", "그들은", "해당",
+];
+
+/// True when an alias is a bare pronoun (`He`, `she`, `그녀`), which can never ground
+/// an entity on its own: it matches almost any sentence regardless of who is meant.
+pub fn is_pronoun_alias(s: &str) -> bool {
     let n = verify::normalize(s);
-    PRONOUN_STOPWORDS.contains(&n.as_str())
+    PRONOUN_STOPWORDS.contains(&n.as_str()) || KO_PRONOUN_STOPWORDS.contains(&n.as_str())
 }
 
 /// Infers grounded aliases for an entity from model-provided aliases, leading-article
@@ -198,14 +215,14 @@ pub struct ClosureTriple {
 ///    and `L1 --WITHIN--> L2`, derives `Org --LOCATED_IN--> L2`.
 ///
 /// Returns ONLY newly derived triples (not already in `existing`) together with
-/// the pair of source relation indices `(r1_idx, r2_idx)` that entailed them, so
-/// every derived relation carries combined grounded provenance.
+/// the sorted indices into `existing` of every grounded relation that entails them,
+/// so each derived relation carries exactly the provenance of its own premise chain.
 pub fn compute_closure(
     schema: &OntologySchema,
     existing: &[ClosureTriple],
-) -> Vec<(ClosureTriple, usize, usize)> {
+) -> Vec<(ClosureTriple, Vec<usize>)> {
     let mut known: HashSet<ClosureTriple> = existing.iter().cloned().collect();
-    let mut derived: Vec<(ClosureTriple, usize, usize)> = Vec::new();
+    let mut derived: Vec<(ClosureTriple, Vec<usize>)> = Vec::new();
 
     // Identify transitive self-typed relations from the schema.
     let transitive_rels: HashSet<&str> = schema
@@ -221,8 +238,17 @@ pub fn compute_closure(
         .map(|rt| rt.name.as_str())
         .collect();
 
-    // 1. Bounded transitive closure (2 rounds handles chains up to length 4).
+    // Every triple in `all` keeps the indices of the `existing` relations it rests on.
     let mut all: Vec<ClosureTriple> = existing.to_vec();
+    let mut sources: Vec<Vec<usize>> = (0..existing.len()).map(|i| vec![i]).collect();
+    let merge = |a: &[usize], b: &[usize]| -> Vec<usize> {
+        let mut v: Vec<usize> = a.iter().chain(b).copied().collect();
+        v.sort_unstable();
+        v.dedup();
+        v
+    };
+
+    // 1. Bounded transitive closure (2 rounds handles chains up to length 4).
     for _round in 0..2 {
         let mut by_rel_src: HashMap<(&str, usize), Vec<(usize, usize)>> = HashMap::new();
         for (idx, t) in all.iter().enumerate() {
@@ -249,7 +275,7 @@ pub fn compute_closure(
                         dst: c,
                     };
                     if known.insert(cand.clone()) {
-                        round_new.push((cand, i1.min(existing.len().saturating_sub(1)), i2.min(existing.len().saturating_sub(1))));
+                        round_new.push((cand, merge(&sources[i1], &sources[i2])));
                     }
                 }
             }
@@ -257,9 +283,10 @@ pub fn compute_closure(
         if round_new.is_empty() {
             break;
         }
-        for (c, i1, i2) in round_new {
+        for (c, src) in round_new {
             all.push(c.clone());
-            derived.push((c, i1, i2));
+            sources.push(src.clone());
+            derived.push((c, src));
         }
     }
 
@@ -279,10 +306,7 @@ pub fn compute_closure(
         let mut within_map: HashMap<usize, Vec<(usize, usize)>> = HashMap::new();
         for (idx, t) in all.iter().enumerate() {
             if t.rel_ty == "WITHIN" {
-                within_map
-                    .entry(t.src)
-                    .or_default()
-                    .push((t.dst, idx.min(existing.len().saturating_sub(1))));
+                within_map.entry(t.src).or_default().push((t.dst, idx));
             }
         }
         let mut comp_new = Vec::new();
@@ -301,7 +325,7 @@ pub fn compute_closure(
                         dst: l2,
                     };
                     if known.insert(cand.clone()) {
-                        comp_new.push((cand, i1.min(existing.len().saturating_sub(1)), i2));
+                        comp_new.push((cand, merge(&sources[i1], &sources[i2])));
                     }
                 }
             }
@@ -324,6 +348,10 @@ mod tests {
         assert_eq!(canonicalize_person_name("Person", "김모씨"), ("김".to_string(), 2));
         assert_eq!(canonicalize_person_name("Person", "장가휘님"), ("장가휘".to_string(), 1));
         assert_eq!(canonicalize_person_name("Person", "김철수"), ("김철수".to_string(), 0));
+        // A given name ending in `모` is not the anonymizing suffix
+        assert_eq!(canonicalize_person_name("Person", "이정모"), ("이정모".to_string(), 0));
+        assert_eq!(canonicalize_person_name("Person", "이정모씨"), ("이정모".to_string(), 1));
+        assert_eq!(canonicalize_person_name("Person", "남궁모씨"), ("남궁".to_string(), 2));
         // Non-Person entities are untouched
         assert_eq!(canonicalize_person_name("Location", "수원시"), ("수원시".to_string(), 0));
     }
@@ -347,7 +375,7 @@ mod tests {
             ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 1 },
         ];
         let derived = compute_closure(&schema, &existing);
-        let triples: Vec<ClosureTriple> = derived.into_iter().map(|(t, _, _)| t).collect();
+        let triples: Vec<ClosureTriple> = derived.into_iter().map(|(t, _)| t).collect();
         assert!(triples.contains(&ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 3 }));
         assert!(triples.contains(&ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 2 }));
         assert!(triples.contains(&ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 3 }));
