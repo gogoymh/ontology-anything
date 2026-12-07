@@ -1,6 +1,7 @@
 pub mod audio;
 #[cfg(feature = "documents")]
 pub mod document;
+pub mod ffmpeg;
 pub mod image;
 pub mod locator;
 pub mod text;
