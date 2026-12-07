@@ -12,6 +12,8 @@ All notable changes to this project are listed here. The format follows
 - A JSON file starting with a UTF-8 byte-order mark (common in Excel and Windows exports) went to the model instead of the offline table parser.
 - HTML reached the model with its tags, styles and scripts. The engine now converts it to Markdown text and parses its tables offline like Markdown tables.
 - MKV files were reported as `video/webm`.
+- UTF-16 without a byte-order mark was rejected as binary. It is now decoded when the content type declares `charset=utf-16le` or `utf-16be`, or when its NUL bytes show the byte order.
+- HTML tables whose cells hold `<p>` or `<div>` were split into one line per cell, so they went to the model. A `<` inside a `<script>` or `<style>` hid the rest of the page.
 
 ### Added
 - HWP 5.0 and HWPX input. We wrote both readers from Hancom's public format documents and used no third-party HWP code. A small compound-file reader of our own opens HWP files, and the HWPX reader parses the OWPML XML parts directly. Each paragraph keeps its index and outline heading, each table row becomes one segment, the readers skip page headers and footers, and a password-protected or distribution-only file fails with a message that says so.
