@@ -1,0 +1,19 @@
+entity_types:
+  - name: Person
+    properties:
+      name: { type: string, required: true }
+      role: { type: string }
+    keys: [name]
+  - name: Project
+    properties:
+      name: { type: string, required: true }
+      language: { type: string }
+    keys: [name]
+  - name: Organization
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - { name: LEADS, source: Person, target: Project }
+  - { name: WORKS_AT, source: Person, target: Organization }
+  - { name: OWNED_BY, source: Project, target: Organization }

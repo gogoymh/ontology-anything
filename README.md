@@ -16,8 +16,10 @@ Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto
 [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#highlights)
 [![Cache](https://img.shields.io/badge/Warm%20cache-0%20AI%20calls-10b981?style=for-the-badge)](#benchmarks)
 [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/gogoymh/ontology-anything/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/gogoymh/ontology-anything/actions/workflows/ci.yml)
 
 [Quick Start](#quick-start) &nbsp;·&nbsp;
+[Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
 [auto-ontology-mcp](#works-with-auto-ontology-mcp) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
 [Output Formats](#output-formats) &nbsp;·&nbsp;
@@ -30,16 +32,15 @@ Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto
 <br>
 
 ```bash
-curl -X POST localhost:8080/v1/ontology/extract \
-  -F "file=@architecture_meeting.txt" -F 'options={"schema_mode":"hybrid"}'
+ontology-anything extract architecture_meeting.txt --schema org_project.json
 ```
 
 ```text
 (Alex Chen:Person) ──DESIGNS──▶ (Ontology Engine:Project) ──OWNED_BY──▶ (Core Platform Team:Organization)
-        └─ provenance: text, chunk 0, chars 0-165 · 0 violations · next identical request: 0 AI calls
+        └─ provenance: text, chunk 0, chars 0-165 · 0 violations
 ```
 
-Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing behind a single endpoint.
+Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
 
 ## Works with auto-ontology-mcp
 
@@ -83,14 +84,41 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 ## Quick Start
 
-You need stable **Rust**, an **OpenRouter API key**, and **`ffmpeg`** on your `PATH` (video only).
+```bash
+cargo install --git https://github.com/gogoymh/ontology-anything   # or download a binary from Releases
+ontology-anything doctor                                           # shows anything your machine is missing
+```
+
+**No API key yet?** From a clone, run it offline. Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
 
 ```bash
-cp config.example.toml config.toml
-export ONTOLOGY_CONFIG=./config.toml
+ontology-anything extract examples/team.csv --schema examples/team.schema.yaml --offline
+```
+
+Prose, images, audio, and video go through a model on OpenRouter. Video also needs **`ffmpeg`** on your `PATH`.
+
+```bash
 export OPENROUTER_API_KEY="sk-or-v1-..."
 
-cargo run --release          # HTTP on :8080, gRPC on :50051
+ontology-anything extract meeting.txt                                    # induces a schema for you
+ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
+ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
+cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
+```
+
+JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` for every flag.
+
+### Run it as a service
+
+```bash
+ontology-anything serve      # HTTP on :8080, gRPC on :50051 (configure with ONTOLOGY_CONFIG)
+```
+
+Or with Docker, which bundles `ffmpeg`:
+
+```bash
+docker build -t ontology-anything .
+docker run -p 8080:8080 -p 50051:50051 -e OPENROUTER_API_KEY ontology-anything
 ```
 
 **Extract synchronously** (documents, images, short clips; up to 20 MB / 60 s):
@@ -120,6 +148,23 @@ curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final
 ```
 
 </details>
+
+## Use it from your agent
+
+Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Give them the skill and they know the flags, the schema format, and how to read `held` facts and provenance:
+
+```bash
+ontology-anything skill install          # writes ~/.claude/skills/ontology-anything/SKILL.md
+```
+
+Or install it as a Claude Code plugin:
+
+```text
+/plugin marketplace add gogoymh/ontology-anything
+/plugin install ontology-anything@ontology-anything
+```
+
+For other agents, `ontology-anything skill show` prints the same instructions to paste into your `AGENTS.md`.
 
 ## How It Works
 
@@ -519,7 +564,8 @@ pub trait ExtractionStrategy: Send + Sync {
 Every test and benchmark runs offline with deterministic mock providers. No API key needed.
 
 ```bash
-cargo test                                               # unit + integration
+cargo test                                               # unit + integration + CLI
+cargo test --test cli                                    # the ontology-anything binary, end to end
 cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
 cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & scale benchmark with thresholds
 ```
@@ -529,7 +575,12 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 
 ```text
 .
+├── .claude-plugin/          # Claude Code plugin and marketplace manifests
+├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
 ├── config.example.toml      # Reference config
+├── Dockerfile               # Server image with ffmpeg
+├── examples/                # Table and YAML schema that run with --offline
+├── skills/ontology-anything # Agent skill, embedded in the binary
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
 ├── docs/                    # Benchmark guide, results, PRD, assets
@@ -541,22 +592,24 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
 │   ├── pipeline/            # grounded_v2 (default), map_reduce_v1 baseline, resolver, validator
 │   ├── preprocess/          # Modality detection and media preprocessors
-│   ├── provider/            # ModelProvider, OpenRouter, mock
+│   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser
 │   ├── serializer/          # property_graph, json_ld, auto_ontology_mcp
-│   └── bin/ontology_bench.rs
-└── tests/                   # HTTP/gRPC, dataset, multimodal E2E, pluggability
+│   ├── cli.rs               # doctor, skill install, schema loading
+│   ├── main.rs              # ontology-anything CLI (extract, serve, doctor, skill)
+│   └── bin/ontology_bench/  # Accuracy, efficiency and runtime benchmarks
+└── tests/                   # CLI, HTTP/gRPC, dataset, multimodal E2E, pluggability
 ```
 
 </details>
 
 ## Scope
 
-v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as an API with health probes and Prometheus metrics, not a dashboard.
+v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
 
 ## License
 
-Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it.
+Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it. See [CONTRIBUTING.md](CONTRIBUTING.md) to help and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 <div align="center">
 <br>

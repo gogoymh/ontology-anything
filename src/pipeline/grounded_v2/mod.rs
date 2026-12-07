@@ -1106,11 +1106,11 @@ impl GroundedV2Strategy {
             let model = self.small_model(options, ctx, Modality::Text);
             let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"map", model.as_bytes(), schema.canonical_hash().as_bytes(), ask.as_bytes()]);
             let cached = self.cfg.levers.chunk_cache.then(|| self.cache.get(&key)).flatten();
-            let answer: Arc<str> = match cached {
+            let answer: Option<Arc<str>> = match cached {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
-                    a
+                    Some(a)
                 }
                 None => {
                     ledger.lock().unwrap().cache_misses += 1;
@@ -1125,13 +1125,24 @@ impl GroundedV2Strategy {
                         model_override: Some(model),
                         temperature: Some(0.0),
                     };
-                    let a: Arc<str> = Arc::from(self.call(ctx, ledger, req, Route::Small).await?.content);
-                    if self.cfg.levers.chunk_cache {
-                        self.cache.insert(key, a.clone());
+                    // Rows are already parsed: when the model is unreachable (or the run
+                    // is offline), keep the columns Rust mapped instead of failing.
+                    match self.call(ctx, ledger, req, Route::Small).await {
+                        Ok(r) => {
+                            let a: Arc<str> = Arc::from(r.content);
+                            if self.cfg.levers.chunk_cache {
+                                self.cache.insert(key, a.clone());
+                            }
+                            Some(a)
+                        }
+                        Err(e) => {
+                            warn!(error = %e, "header mapping call failed; using deterministic column mapping only");
+                            None
+                        }
                     }
-                    a
                 }
             };
+            let answer: Arc<str> = answer.unwrap_or_else(|| Arc::from(""));
             // Answers are per table, in order: split by `TABLE n` headers if present.
             let mut current = 0usize;
             let mut per_table: Vec<String> = vec![String::new(); parsed.tables.len()];
