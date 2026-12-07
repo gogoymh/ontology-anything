@@ -681,7 +681,12 @@ impl GroundedV4Strategy {
                         });
                     }
                     ledger.lock().unwrap().deterministic_units += total_rows as u64;
-                    markdown_prose_sentences(&text, &prose_ranges)
+                    let chars = prose_ranges.iter().map(|(a, b)| b - a).sum();
+                    if ctx.skip_prose_offline("grounded_v4", chars) {
+                        Vec::new()
+                    } else {
+                        markdown_prose_sentences(&text, &prose_ranges)
+                    }
                 } else {
                     collect_prose_sentences(&text)
                 }
