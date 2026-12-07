@@ -1,5 +1,6 @@
 pub mod api;
 pub mod bench;
+pub mod cli;
 pub mod cache;
 pub mod config;
 pub mod dataset;

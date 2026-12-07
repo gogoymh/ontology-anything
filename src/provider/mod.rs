@@ -1,5 +1,6 @@
 pub mod cassette;
 pub mod mock;
+pub mod offline;
 pub mod openrouter;
 
 use async_trait::async_trait;

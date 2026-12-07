@@ -1,22 +1,172 @@
+//! `ontology-anything`: extract an ontology from a file, or run the HTTP + gRPC server.
+
+use clap::{Parser, Subcommand, ValueEnum};
+use std::io::{IsTerminal, Read, Write};
 use std::net::SocketAddr;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 use std::sync::Arc;
-use tracing::info;
+use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
 
 use ontology_engine::api::grpc::GrpcOntologyService;
 use ontology_engine::api::http;
 use ontology_engine::api::OntologyEngine;
+use ontology_engine::cli;
 use ontology_engine::config::EngineConfig;
+use ontology_engine::provider::offline::OfflineProvider;
+use ontology_engine::schema::{ExtractionOptions, OutputFormat, ProviderOptions, SchemaMode};
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
-        )
-        .json()
-        .init();
+#[derive(Parser)]
+#[command(
+    name = "ontology-anything",
+    version,
+    about = "Turn any data into a verified ontology",
+    long_about = "Turn text, images, audio and video into schema-grounded entities and relations \
+                  with provenance for every fact.\n\nRun without a subcommand to start the server."
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Option<Cmd>,
+}
 
+#[derive(Subcommand)]
+enum Cmd {
+    /// Extract an ontology from a file and print it as JSON
+    Extract(ExtractArgs),
+    /// Run the HTTP (:8080) and gRPC (:50051) server
+    Serve,
+    /// Check the config, API key, ffmpeg and agent skill
+    Doctor {
+        /// Print the checks as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Manage the agent skill for Claude Code and other agents
+    #[command(subcommand)]
+    Skill(SkillCmd),
+}
+
+#[derive(Subcommand)]
+enum SkillCmd {
+    /// Install SKILL.md so agents know how to call this tool
+    Install {
+        /// Skills folder [default: ~/.claude/skills]
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+    /// Print SKILL.md to stdout
+    Show,
+}
+
+#[derive(clap::Args)]
+struct ExtractArgs {
+    /// Input file, or `-` for stdin
+    file: PathBuf,
+    /// Output format
+    #[arg(short, long, value_enum, default_value_t = Format::PropertyGraph)]
+    format: Format,
+    /// Ontology schema (JSON or YAML). Defaults the mode to `hybrid`
+    #[arg(short, long)]
+    schema: Option<PathBuf>,
+    /// Schema mode [default: hybrid with --schema, auto without]
+    #[arg(short, long, value_enum)]
+    mode: Option<Mode>,
+    /// Extraction strategy
+    #[arg(long, default_value = "grounded_v2")]
+    strategy: String,
+    /// Model id for the provider, e.g. google/gemini-2.5-flash
+    #[arg(long)]
+    model: Option<String>,
+    /// MIME type, when the file extension is missing or misleading
+    #[arg(long)]
+    content_type: Option<String>,
+    /// Source title (used by auto_ontology_mcp)
+    #[arg(long)]
+    title: Option<String>,
+    /// Source author (used by auto_ontology_mcp)
+    #[arg(long)]
+    author: Option<String>,
+    /// Never call a model: only deterministic table parsing runs
+    #[arg(long)]
+    offline: bool,
+    /// Write to this file instead of stdout
+    #[arg(short, long)]
+    output: Option<PathBuf>,
+    /// Pretty-print JSON [default: on when writing to a terminal]
+    #[arg(long)]
+    pretty: bool,
+    /// Log progress to stderr
+    #[arg(short, long)]
+    verbose: bool,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+#[value(rename_all = "snake_case")]
+enum Format {
+    PropertyGraph,
+    JsonLd,
+    AutoOntologyMcp,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum Mode {
+    Strict,
+    Hybrid,
+    Auto,
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    let rt = match tokio::runtime::Runtime::new() {
+        Ok(rt) => rt,
+        Err(e) => {
+            eprintln!("error: cannot start the async runtime: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let res = match cli.command.unwrap_or(Cmd::Serve) {
+        Cmd::Serve => {
+            init_logs("info", true);
+            rt.block_on(serve())
+        }
+        Cmd::Extract(args) => {
+            init_logs(if args.verbose { "info" } else { "warn" }, false);
+            rt.block_on(extract(args))
+        }
+        Cmd::Doctor { json } => {
+            init_logs("warn", false);
+            doctor(json)
+        }
+        Cmd::Skill(cmd) => {
+            init_logs("warn", false);
+            skill(cmd)
+        }
+    };
+    match res {
+        Ok(code) => code,
+        Err(e) => {
+            error!(error = %e, "command failed");
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+type AnyResult<T> = Result<T, Box<dyn std::error::Error>>;
+
+/// Logs go to stderr so stdout stays clean JSON for pipes.
+fn init_logs(default_level: &str, json: bool) {
+    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_level));
+    let builder = tracing_subscriber::fmt().with_env_filter(filter).with_writer(std::io::stderr);
+    if json {
+        builder.json().init();
+    } else {
+        builder.compact().without_time().with_target(false).init();
+    }
+}
+
+async fn serve() -> AnyResult<ExitCode> {
     let config = EngineConfig::from_env_or_file()?;
     let http_addr: SocketAddr = config.server.http_addr.parse()?;
     let grpc_addr: SocketAddr = config.server.grpc_addr.parse()?;
@@ -36,7 +186,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .await
             .map_err(|e| format!("HTTP server error: {e}"))
     };
-
     let grpc_srv = async move {
         tonic::transport::Server::builder()
             .add_service(grpc_service)
@@ -46,5 +195,111 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     tokio::try_join!(http_srv, grpc_srv)?;
-    Ok(())
+    Ok(ExitCode::SUCCESS)
+}
+
+async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
+    let stdin = args.file == Path::new("-");
+    let data = if stdin {
+        let mut buf = Vec::new();
+        std::io::stdin().read_to_end(&mut buf)?;
+        buf
+    } else {
+        std::fs::read(&args.file)
+            .map_err(|e| format!("cannot read {}: {e}", args.file.display()))?
+    };
+    let filename = if stdin {
+        "stdin".to_string()
+    } else {
+        args.file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+    };
+    let content_type = args
+        .content_type
+        .clone()
+        .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
+
+    let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
+    let schema_mode = match (args.mode, schema.is_some()) {
+        (Some(Mode::Strict), _) => SchemaMode::Strict,
+        (Some(Mode::Hybrid), _) => SchemaMode::Hybrid,
+        (Some(Mode::Auto), _) | (None, false) => SchemaMode::Auto,
+        (None, true) => SchemaMode::Hybrid,
+    };
+    let options = ExtractionOptions {
+        schema_mode,
+        output_format: match args.format {
+            Format::PropertyGraph => OutputFormat::PropertyGraph,
+            Format::JsonLd => OutputFormat::JsonLd,
+            Format::AutoOntologyMcp => OutputFormat::AutoOntologyMcp,
+        },
+        extraction_strategy: args.strategy.clone(),
+        provider: args.model.clone().map(|m| ProviderOptions { name: None, model: Some(m) }),
+        ontology_schema: schema,
+        source_title: args.title.clone(),
+        source_author: args.author.clone(),
+    };
+
+    // A local run has no reason to keep the server's request-size guards.
+    let mut config = EngineConfig::from_env_or_file()?;
+    config.limits.sync_max_bytes = config.limits.sync_max_bytes.max(config.limits.async_max_bytes);
+    config.limits.sync_max_media_secs = u64::MAX / 1000;
+    let engine = Arc::new(OntologyEngine::new(config)?);
+    if args.offline {
+        engine.register_provider(Arc::new(OfflineProvider), true);
+    }
+    info!(
+        file = %filename,
+        bytes = data.len(),
+        content_type = content_type.as_deref().unwrap_or("auto"),
+        mode = schema_mode.as_str(),
+        offline = args.offline,
+        "extract started"
+    );
+
+    let json = engine.extract_sync(&data, filename, content_type, options).await?;
+    let pretty = args.pretty || (args.output.is_none() && std::io::stdout().is_terminal());
+    let mut bytes = if pretty { serde_json::to_vec_pretty(&json)? } else { serde_json::to_vec(&json)? };
+    bytes.push(b'\n');
+
+    match &args.output {
+        Some(path) => std::fs::write(path, &bytes)
+            .map_err(|e| format!("cannot write {}: {e}", path.display()))?,
+        None => std::io::stdout().lock().write_all(&bytes)?,
+    }
+    let count = |k: &str| json.get(k).and_then(|v| v.as_array()).map_or(0, |a| a.len());
+    info!(
+        entities = count("entities"),
+        relations = count("relations"),
+        output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()),
+        "extract finished"
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn doctor(json: bool) -> AnyResult<ExitCode> {
+    let checks = cli::doctor();
+    if json {
+        println!("{}", serde_json::to_string_pretty(&checks)?);
+    } else {
+        for c in &checks {
+            let mark = if c.ok { "✓" } else if c.required { "✗" } else { "!" };
+            println!("{mark} {:<12} {}", c.name, c.detail);
+        }
+    }
+    let healthy = checks.iter().all(|c| c.ok || !c.required);
+    Ok(if healthy { ExitCode::SUCCESS } else { ExitCode::FAILURE })
+}
+
+fn skill(cmd: SkillCmd) -> AnyResult<ExitCode> {
+    match cmd {
+        SkillCmd::Show => print!("{}", cli::SKILL_MD),
+        SkillCmd::Install { dir } => {
+            let dir = dir
+                .or_else(cli::default_skill_dir)
+                .ok_or("cannot find a home folder; pass --dir")?;
+            let path = cli::install_skill(&dir)?;
+            println!("installed {}", path.display());
+        }
+    }
+    Ok(ExitCode::SUCCESS)
 }

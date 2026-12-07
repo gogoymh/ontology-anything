@@ -1,0 +1,14 @@
+{
+  "name": "ontology-anything",
+  "owner": { "name": "gogoymh" },
+  "metadata": {
+    "description": "Turn any data into a verified ontology."
+  },
+  "plugins": [
+    {
+      "name": "ontology-anything",
+      "source": "./",
+      "description": "Teaches agents to call the ontology-anything CLI and read its output."
+    }
+  ]
+}
