@@ -621,6 +621,8 @@ def main():
     # Long reports that give the test split enough facts for the rule-of-three gate.
     import build_gold_long
     build_gold_long.main()
+    import build_gold_ko
+    build_gold_ko.main()
 
 
 if __name__ == "__main__":

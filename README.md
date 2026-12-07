@@ -364,17 +364,17 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 ### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` (76 self-authored test documents across text, long reports, CSV/JSON/Markdown tables, images, audio, and video; 16,413 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy.
+Measured on `datasets/gold` (91 self-authored test documents across English and Korean text, long reports, CSV/JSON/Markdown tables, images, audio, and video; 20,794 gold facts) with offline replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy and passes all `--accuracy --efficiency --check` gates.
 
 | Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Delta / Multiplier |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 1.9770% (205 / 10,369) | **0.0000%** (0 / 14,483) | **∞× lower** |
-| **Entity F1** | 0.691 | **0.962** | **+0.271** |
-| **Relation F1** | 0.607 | **0.903** | **+0.296** |
-| **AI Cost / Document** | $0.029428 | **$0.001352** | **21.8× cheaper** |
-| **Cold p50 Latency** | 34,558 ms | **8,855 ms** | **3.9× faster** |
+| **Unsupported Fact Rate (UFR)** | 2.5098% (358 / 14,264) | **0.0000%** (0 / 17,304) | **∞× lower** |
+| **Entity F1** | 0.718 | **0.939** | **+0.221** |
+| **Relation F1** | 0.658 | **0.857** | **+0.199** |
+| **AI Cost / Document** | $0.036160 | **$0.001532** | **23.6× cheaper** |
+| **Cold p50 Latency** | 38,583 ms | **14,611 ms** | **2.6× faster** |
 | **Peak Heap / Document** | 1.86 MiB | **0.82 MiB** | **2.3× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | **193.4** | **193.4×** |
+| **Efficiency Index (`E`)** | 1.0 | **141.8** | **141.8×** |
 
 ```bash
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --check

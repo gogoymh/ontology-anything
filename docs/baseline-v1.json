@@ -1,15 +1,15 @@
 {
-  "ufr": 0.019770469669206286,
-  "precision": 0.8354711158260199,
-  "recall": 0.5278133187107781,
-  "f1_entities": 0.6910747957259585,
-  "f1_relations": 0.6069446420947773,
-  "cost_usd_per_doc": 0.02942796842105263,
-  "cold_p50_ms": 34557.781624999996,
-  "cold_p95_ms": 141532.537792,
-  "peak_rss_bytes": 22609920,
+  "ufr": 0.025098149186763882,
+  "precision": 0.8429613011777902,
+  "recall": 0.5782437241511975,
+  "f1_entities": 0.7179612540487686,
+  "f1_relations": 0.6579299277881786,
+  "cost_usd_per_doc": 0.03615969890109891,
+  "cold_p50_ms": 38583.325667,
+  "cold_p95_ms": 128004.860083,
+  "peak_rss_bytes": 26509312,
   "peak_heap_bytes": 1955252,
-  "fact_count": 10369,
+  "fact_count": 14264,
   "detail": {
     "by_category": {
       "audio": {
@@ -79,26 +79,26 @@
         "unsupported": 13
       },
       "text": {
-        "docs": 51,
+        "docs": 66,
         "entities": {
-          "f1": 0.6729883500406394,
-          "fn": 2131,
-          "fp": 283,
-          "precision": 0.8977231658836284,
-          "recall": 0.5382448537378115,
-          "tp": 2484
+          "f1": 0.7188889897431242,
+          "fn": 2522,
+          "fp": 575,
+          "precision": 0.8732083792723263,
+          "recall": 0.6109225547670472,
+          "tp": 3960
         },
-        "output_facts": 5485,
+        "output_facts": 9380,
         "relations": {
-          "f1": 0.5755886702309181,
-          "fn": 3543,
-          "fp": 188,
-          "precision": 0.9308314937454011,
-          "recall": 0.41659805697348923,
-          "tp": 2530
+          "f1": 0.6573853484216796,
+          "fn": 4172,
+          "fp": 430,
+          "precision": 0.9112487100103199,
+          "recall": 0.5141492954466054,
+          "tp": 4415
         },
-        "ufr": 0.032816773017319965,
-        "unsupported": 180
+        "ufr": 0.03550106609808102,
+        "unsupported": 333
       },
       "video": {
         "docs": 5,
@@ -124,14 +124,14 @@
       }
     },
     "dataset_version": "1.0.0",
-    "docs": 76,
+    "docs": 91,
     "entities": {
-      "f1": 0.6910747957259585,
-      "fn": 2907,
-      "fp": 1025,
-      "precision": 0.8109902268117278,
-      "recall": 0.602053388090349,
-      "tp": 4398
+      "f1": 0.7179612540487686,
+      "fn": 3298,
+      "fp": 1317,
+      "precision": 0.8168544013350021,
+      "recall": 0.6404273877017008,
+      "tp": 5874
     },
     "errors": [
       "table_05: validation failed after retries: [MISSING_REQUIRED_PROPERTY] entity 'ent_1' of type 'Project' is missing required property 'name'; [MISSING_REQUIRED_PROPERTY] e",
@@ -147,18 +147,18 @@
       "long_text_33: validation failed after retries: [INVALID_RELATION_SOURCE] relation 'rel_48' of type 'WORKS_FOR' expects source type 'Person' but got 'Organization'; [INVALID_R",
       "long_text_35: validation failed after retries: [INVALID_RELATION_TARGET] relation 'rel_88' of type 'LOCATED_IN' expects target type 'Location' but got 'Product'"
     ],
-    "frozen_at": "2026-12-06T13:48:18.211635+00:00",
+    "frozen_at": "2026-12-07T00:55:40.210937+00:00",
     "price_snapshot": "2026-12-06",
     "relations": {
-      "f1": 0.6069446420947773,
-      "fn": 4843,
-      "fp": 681,
-      "precision": 0.8623129801860089,
-      "recall": 0.46826965305226176,
-      "tp": 4265
+      "f1": 0.6579299277881786,
+      "fn": 5472,
+      "fp": 923,
+      "precision": 0.8695037466421603,
+      "recall": 0.5291688177594218,
+      "tp": 6150
     },
     "split": "test",
     "strategy": "map_reduce_v1",
-    "unsupported": 205
+    "unsupported": 358
   }
 }

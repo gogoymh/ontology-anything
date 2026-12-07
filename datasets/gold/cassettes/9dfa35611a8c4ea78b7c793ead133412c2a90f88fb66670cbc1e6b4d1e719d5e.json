@@ -1,0 +1,13 @@
+{
+  "key": "9dfa35611a8c4ea78b7c793ead133412c2a90f88fb66670cbc1e6b4d1e719d5e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f1880831142cd47221922e96f5cdc2df95b7b39de5735d0234ce8613bf0ef88b",
+  "content": "E|e1|Organization|Seabird Systems|s1,s2,s4,s6,s7,s8,s9,s10,s13\nE|e2|Location|Porto|s1\nE|e3|Product|InsightBox|s2,s11\nE|e4|Product|PathOS|s4\nE|e5|Person|Ines Santos|s6,s10\nE|e6|Person|Eli Novak|s7\nE|e7|Person|Cyrus Santos|s8,s13\nE|e8|Person|Mateo Yilmaz|s9\nE|e9|Project|Project Cedar|s10,s11,s12\nE|e10|Product|AtlasStudio|s12\nE|e11|Project|Project Willow|s13,s14\nE|e12|Product|ArmLens|s14\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s6\nR|WORKS_FOR|e6|e1|s7\nR|WORKS_FOR|e7|e1|s8\nR|WORKS_FOR|e8|e1|s9\nR|PART_OF|e9|e1|s10\nR|LEADS|e5|e9|s10\nR|USES|e9|e3|s11\nR|USES|e9|e10|s12\nR|LEADS|e7|e11|s13\nR|USES|e11|e12|s14",
+  "prompt_tokens": 717,
+  "cached_tokens": 0,
+  "completion_tokens": 417,
+  "latency_ms": 5101,
+  "reported_cost_usd": 0.0002385,
+  "recorded_at": "2026-12-07T00:25:39.043135+00:00"
+}

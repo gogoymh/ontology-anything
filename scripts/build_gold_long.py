@@ -184,7 +184,7 @@ def long_doc(i, rng):
     return rec, text
 
 
-DEFAULT_COUNT = 35
+DEFAULT_COUNT = 40
 
 
 def main(count=None):
