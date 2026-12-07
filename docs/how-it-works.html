@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  Source of the README "How It Works" figure (default strategy: grounded_v2).
+  Render with scripts/render_how_it_works.sh, which screenshots this page in light and
+  dark themes into docs/assets/how-it-works-{light,dark}.png.
+  Open it with #dark to preview the dark theme.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>How It Works</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f6f7fb;
+    --card: #ffffff;
+    --line: #e3e6ef;
+    --ink: #0f1222;
+    --ink-2: #4b5168;
+    --ink-3: #8a90a6;
+    --arrow: #a3a9bf;
+    --accent: #5b5bd6;
+    --accent-soft: #eeeefe;
+    --green: #0f9d6e;
+    --green-soft: #e6f7f0;
+    --blue: #0a84c6;
+    --blue-soft: #e5f3fb;
+    --amber: #c27803;
+    --amber-soft: #fdf3e1;
+    --rose: #d23a5a;
+    --rose-soft: #fdeaee;
+    --shadow: 0 1px 2px rgba(15, 18, 34, .05), 0 6px 18px rgba(15, 18, 34, .06);
+  }
+  body.dark {
+    --bg: #0d1017;
+    --panel: #141823;
+    --card: #191e2b;
+    --line: #272d3d;
+    --ink: #eef0f7;
+    --ink-2: #a9afc4;
+    --ink-3: #6f768d;
+    --arrow: #4e566d;
+    --accent: #8b8bff;
+    --accent-soft: #23244a;
+    --green: #34d399;
+    --green-soft: #12302a;
+    --blue: #4cc2ff;
+    --blue-soft: #10283a;
+    --amber: #f5b544;
+    --amber-soft: #352914;
+    --rose: #ff7a95;
+    --rose-soft: #3a1a24;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  .mono { white-space: nowrap; font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: -.01em; }
+
+  /* layout primitives */
+  .abs { position: absolute; }
+  .card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .card h3 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card p { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+  .card p + p { margin-top: 6px; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .num {
+    flex: none; width: 22px; height: 22px; border-radius: 7px;
+    display: inline-grid; place-items: center;
+    font-size: 12px; font-weight: 700; color: #fff; background: var(--accent);
+  }
+  .green  { --c: var(--green);  --cs: var(--green-soft); }
+  .blue   { --c: var(--blue);   --cs: var(--blue-soft); }
+  .amber  { --c: var(--amber);  --cs: var(--amber-soft); }
+  .rose   { --c: var(--rose);   --cs: var(--rose-soft); }
+  .violet { --c: var(--accent); --cs: var(--accent-soft); }
+  .tinted { border-color: color-mix(in srgb, var(--c) 35%, var(--line)); }
+  .tinted .num { background: var(--c); }
+  .tinted .tag { background: var(--cs); color: var(--c); }
+  .dashed { border-style: dashed; box-shadow: none; background: var(--rose-soft); border-color: color-mix(in srgb, var(--rose) 55%, transparent); }
+
+  .lane-label {
+    position: absolute; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .panel {
+    position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+  }
+  .edge { position: absolute; font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+  .edge.green { color: var(--green); }
+  .edge.rose { color: var(--rose); }
+  .edge.amber { color: var(--amber); }
+
+  header { position: absolute; left: 48px; top: 34px; }
+  header .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; }
+  header h1 span { color: var(--ink-3); font-weight: 600; }
+
+  svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visible; }
+  svg.wires path { fill: none; stroke: var(--arrow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.wires path.hit { stroke: var(--green); }
+  svg.wires path.held { stroke: var(--rose); stroke-dasharray: 5 6; }
+  svg.wires path.esc { stroke: var(--amber); }
+  svg.wires marker path { stroke: none; }
+</style>
+</head>
+<body>
+<script>if (location.hash === "#dark") document.body.classList.add("dark");</script>
+
+<header>
+  <div class="eyebrow">How it works</div>
+  <h1>grounded_v2 <span>· every fact needs evidence Rust can find</span></h1>
+</header>
+
+<!-- ───────── Request path (top row) ───────── -->
+<div class="lane-label" style="left:48px; top:122px">Request</div>
+
+<div class="card" style="left:48px; top:146px; width:230px; height:104px">
+  <h3>Upload</h3>
+  <p>Text, image, audio or video over HTTP or gRPC</p>
+</div>
+
+<div class="card" style="left:338px; top:146px; width:230px; height:104px">
+  <h3>Backpressure</h3>
+  <p>Fails fast with <span class="mono">429</span> when busy, <span class="mono">413</span> when too big</p>
+</div>
+
+<div class="card tinted green" style="left:628px; top:146px; width:250px; height:104px">
+  <h3>BLAKE3 result cache</h3>
+  <p>Same bytes + options + strategy return the stored answer</p>
+</div>
+
+<div class="card tinted violet" style="left:1292px; top:146px; width:260px; height:104px">
+  <h3>Ontology JSON</h3>
+  <p class="mono" style="color:var(--ink-2)">property_graph · json_ld<br>auto_ontology_mcp</p>
+</div>
+
+<div class="edge green" style="left:984px; top:170px">hit · 0 AI calls</div>
+<div class="edge" style="left:766px; top:268px">miss</div>
+
+<!-- ───────── Extraction (main panel) ───────── -->
+<div class="panel" style="left:24px; top:318px; width:1552px; height:556px"></div>
+<div class="lane-label" style="left:48px; top:338px">Extraction</div>
+
+<div class="card" style="left:48px; top:450px; width:230px; height:166px">
+  <h3><span class="num" style="background:var(--ink-3)">0</span>Preprocess</h3>
+  <p>Sentence-aware chunks, downscaled images, audio windows, video keyframes.</p>
+  <p>Schema compiled, or induced once in <span class="mono">auto</span> mode.</p>
+</div>
+
+<!-- routing ladder -->
+<div class="lane-label" style="left:338px; top:338px">Routing ladder</div>
+
+<div class="card tinted green" style="left:338px; top:368px; width:330px; height:142px">
+  <h3><span class="num">1</span>Deterministic <span class="tag">0 AI calls</span></h3>
+  <p>CSV, TSV, JSON, JSONL, YAML and Markdown tables are read by Rust. A model maps unknown headers at most once.</p>
+</div>
+
+<div class="card tinted blue" style="left:338px; top:540px; width:330px; height:176px">
+  <h3><span class="num">2</span>Small model</h3>
+  <p>Prose, OCR and speech go to <span class="mono">gemini-2.5-flash-lite</span>, which answers in compact lines that cite evidence units <span class="mono">[s3]</span>.</p>
+  <p>SimHash, pHash and a chunk cache skip repeated work.</p>
+</div>
+
+<div class="card tinted violet" style="left:728px; top:450px; width:250px; height:166px">
+  <h3>Evidence verifier</h3>
+  <p>Every name must appear in its cited unit: exact, then fuzzy, then the next unit.</p>
+  <p>Relations must fit the schema.</p>
+</div>
+
+<div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
+  <h3>Agreement &amp; confidence</h3>
+  <p>A name typed two ways across chunks is disputed. A calibrated threshold drops weak facts.</p>
+</div>
+
+<div class="card tinted amber" style="left:1038px; top:690px; width:236px; height:164px">
+  <h3><span class="num">3</span>Escalation</h3>
+  <p>Only disputed candidates go to the larger model, capped at <b style="color:var(--amber)">10%</b> of the document's candidates.</p>
+</div>
+
+<div class="card" style="left:1334px; top:450px; width:218px; height:166px">
+  <h3>Resolve &amp; serialize</h3>
+  <p>Union-Find merges names and aliases, then one IR becomes the format you asked for.</p>
+</div>
+
+<div class="card dashed" style="left:728px; top:690px; width:250px; height:164px">
+  <h3 style="color:var(--rose)">Held with a reason</h3>
+  <p class="mono" style="line-height:1.6">evidence_not_found<br>type_conflict<br>low_agreement<br>escalation_cap</p>
+</div>
+
+<div class="edge amber" style="left:1064px; top:640px">disputed</div>
+<div class="edge amber" style="left:1194px; top:640px">decided</div>
+<div class="edge rose" style="left:864px; top:640px">no evidence</div>
+<div class="edge rose" style="left:986px; top:796px">over cap</div>
+
+<!-- ───────── wires ───────── -->
+<svg class="wires" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--arrow)"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--green)"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--rose)"/></marker>
+    <marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--amber)"/></marker>
+  </defs>
+
+  <!-- request row -->
+  <path d="M280 198 H334" marker-end="url(#a)"/>
+  <path d="M570 198 H624" marker-end="url(#a)"/>
+  <path class="hit" d="M880 198 H1288" marker-end="url(#g)"/>
+
+  <!-- miss: cache down, left, into preprocess -->
+  <path d="M753 252 V292 Q753 300 745 300 H171 Q163 300 163 308 V446" marker-end="url(#a)"/>
+
+  <!-- preprocess to rungs -->
+  <path d="M280 533 H302 Q310 533 310 525 V447 Q310 439 318 439 H334" marker-end="url(#a)"/>
+  <path d="M280 533 H302 Q310 533 310 541 V620 Q310 628 318 628 H334" marker-end="url(#a)"/>
+
+  <!-- rungs to verifier -->
+  <path d="M670 439 H692 Q700 439 700 447 V525 Q700 533 708 533 H724" marker-end="url(#a)"/>
+  <path d="M670 628 H692 Q700 628 700 620 V541 Q700 533 708 533 H724" />
+
+  <!-- verifier to agreement -->
+  <path d="M980 533 H1034" marker-end="url(#a)"/>
+
+  <!-- agreement <-> escalation -->
+  <path class="esc" d="M1130 618 V686" marker-end="url(#y)"/>
+  <path class="esc" d="M1182 686 V622" marker-end="url(#y)"/>
+
+  <!-- agreement to resolve -->
+  <path d="M1276 533 H1330" marker-end="url(#a)"/>
+
+  <!-- resolve up to output -->
+  <path d="M1443 448 V254" marker-end="url(#a)"/>
+
+  <!-- held edges -->
+  <path class="held" d="M853 618 V686" marker-end="url(#r)"/>
+  <path class="held" d="M1036 768 H982" marker-end="url(#r)"/>
+</svg>
+</body>
+</html>

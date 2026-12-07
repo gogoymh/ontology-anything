@@ -123,25 +123,27 @@ curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final
 
 ## How It Works
 
-A BLAKE3 cache sits in front of the six-stage `map_reduce_v1` pipeline, so identical requests skip both media decoding and AI inference.
+A BLAKE3 cache answers repeat requests with zero AI calls. On a miss, the default `grounded_v2` strategy hands each part of the input to the cheapest path that can do it, and keeps a fact only when Rust finds its evidence in the source.
 
-```mermaid
-flowchart LR
-    In["HTTP / gRPC"] --> Gate["Backpressure<br/>429 / 413"] --> Cache{"BLAKE3<br/>cache"}
-    Cache -- hit --> Out["Ontology JSON"]
-    Cache -- miss --> P1["1 · Preprocess<br/>& chunk"] --> P2["2 · Compile or<br/>induce schema"] --> P3["3 · Parallel<br/>extraction"]
-    P3 --> P4["4 · Union-Find<br/>resolution"] --> P5["5 · Validate<br/>& self-repair"] --> P6["6 · Serialize"] --> Out
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v2 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of deterministic table parsing and a small citing model, an evidence verifier, agreement and confidence checks with capped escalation to a larger model, held facts with reasons, and Union-Find resolution into the output format" width="100%">
+</picture>
 
 <details>
 <summary><strong>Stage details</strong></summary>
 
-1. **Preprocess & chunk.** Sentence-aware text chunking with overlap, aspect-preserving image downscaling, audio windowing, and `ffmpeg` keyframe plus audio-track extraction for video.
-2. **Schema.** Compiles your schema (`strict`, `hybrid`) into structured-output JSON Schema, or induces one from representative chunks (`auto`) so every chunk shares one vocabulary.
-3. **Extract.** Runs chunks concurrently on `tokio` behind a bounded AI semaphore, with light anchor context to keep entities consistent across chunk boundaries.
-4. **Resolve.** Unicode NFC and naming normalization, then Union-Find merging (exact, alias, Jaro-Winkler). Relations are remapped with no orphans.
-5. **Validate & repair.** Checks required fields, types, and `source`/`target` constraints in $O(V+E)$. Only failing items go back for up to 2 repair retries.
-6. **Serialize.** Projects the unified `OntologyIR` into the requested output format.
+0. **Preprocess.** Sentence-aware text chunking, aspect-preserving image downscaling, audio windowing, and `ffmpeg` keyframe plus audio-track extraction for video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
+1. **Deterministic rung.** CSV, TSV, JSON, JSONL, YAML, and Markdown tables are parsed in Rust. A model is asked at most once to map headers it can't place; everything else costs zero AI calls.
+2. **Small-model rung.** Prose, OCR, and speech go to `google/gemini-2.5-flash-lite` (audio uses `google/gemini-3-flash-preview`). Chunks are batched, and the model answers in a compact line format that cites evidence units by id. SimHash skips near-duplicate chunks, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
+3. **Evidence verifier.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then a bounded edit distance, then the neighboring unit. Relations must match the schema's `source` and `target` types.
+4. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
+5. **Held, not lost.** Anything that fails lands in `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`) instead of disappearing.
+6. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases, then the unified `OntologyIR` is projected into the requested output format.
+
+The previous `map_reduce_v1` strategy (extract every chunk with one large model, then resolve and repair) is still registered as a baseline. Select it with `"extraction_strategy": "map_reduce_v1"`.
+
+Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`.
 
 </details>
 
@@ -531,13 +533,13 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
 ├── docs/                    # Benchmark guide, results, PRD, assets
-├── scripts/make_banner.py   # Renders the README banner
+├── scripts/                 # Banner and How It Works renderers, gold builders
 ├── src/
 │   ├── api/                 # OntologyEngine, Axum HTTP, Tonic gRPC
 │   ├── cache/               # BLAKE3-keyed LRU cache
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
-│   ├── pipeline/            # Strategies, map_reduce_v1, resolver, validator
+│   ├── pipeline/            # grounded_v2 (default), map_reduce_v1 baseline, resolver, validator
 │   ├── preprocess/          # Modality detection and media preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, mock
 │   ├── schema/              # Ontology schema parser
