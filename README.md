@@ -7,10 +7,8 @@
 ### Turn any data into a verified ontology
 
 Text, documents, images, audio, and video become schema-grounded entities and relations,<br>
-with provenance for every fact, from one stateless Rust microservice.<br>
-Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp)**, so Claude, ChatGPT, and any MCP client can query it.
+with provenance for every fact, from one stateless Rust microservice.
 
-[![auto-ontology-mcp](https://img.shields.io/badge/Works%20with-auto--ontology--mcp-8250df?style=for-the-badge)](#works-with-auto-ontology-mcp)
 [![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api)
 [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Docs%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#supported-inputs)
@@ -19,9 +17,8 @@ Output loads straight into **[auto-ontology-mcp](https://github.com/gogoymh/auto
 [![CI](https://img.shields.io/github/actions/workflow/status/gogoymh/ontology-anything/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/gogoymh/ontology-anything/actions/workflows/ci.yml)
 
 [Quick Start](#quick-start) &nbsp;·&nbsp;
-[Inputs](#supported-inputs) &nbsp;·&nbsp;
 [Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
-[auto-ontology-mcp](#works-with-auto-ontology-mcp) &nbsp;·&nbsp;
+[Inputs](#supported-inputs) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
 [Output Formats](#output-formats) &nbsp;·&nbsp;
 [Benchmarks](#benchmarks) &nbsp;·&nbsp;
@@ -43,34 +40,6 @@ ontology-anything extract architecture_meeting.txt --schema org_project.json
 
 Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
 
-## Works with auto-ontology-mcp
-
-[**auto-ontology-mcp**](https://github.com/gogoymh/auto-ontology-mcp) gives Claude, ChatGPT, Codex, and any MCP client a knowledge store they can count, search, and cite with SQL. Ontology Anything fills it. Ask for `"output_format": "auto_ontology_mcp"` and every key in the response is already the argument of an auto-ontology-mcp tool: no glue code, no prompt to rewrite it.
-
-```text
-meeting.txt · diagram.png · standup.wav · demo.mp4
-        │
-        ▼  Ontology Anything  ──"output_format": "auto_ontology_mcp"──▶  auto-ontology-mcp
-                                                                    └─ SQL · full-text search · Obsidian vault
-```
-
-| Response key | auto-ontology-mcp tool | What lands in the store |
-|---|---|---|
-| `entities` | `define_entity` | Typed tables with natural keys |
-| `records` | `add_records` | Rows that upsert by key, each with `_locator` and `_evidence` |
-| `concepts` | `save_concept` | Linked concepts with typed relations |
-| `passages` | `save_passages` | Full-text indexed excerpts |
-| `glossary` | `save_glossary` | Abbreviations and jargon |
-| `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
-
-```bash
-curl -X POST localhost:8080/v1/ontology/extract \
-  -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
-  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review"}' > review.json
-```
-
-Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
-
 ## Highlights
 
 |   |   |
@@ -82,40 +51,6 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`map_reduce_v1` included). |
-
-## Supported inputs
-
-| Kind | Formats | Each fact points to |
-|---|---|---|
-| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. HTML tables parse like Markdown tables. | Character offsets |
-| Documents | PDF | Page. A scanned page goes through the image path. |
-| | DOCX | Paragraph and the heading above it |
-| | PPTX | Slide, or its speaker notes |
-| | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
-| | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
-| | EPUB | Chapter |
-| | EML | Header block, body, or attachment list |
-| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
-| Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
-| Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
-
-Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
-
-### Use the converter on its own
-
-`oa-convert` turns a document into located segments without running any model. It is a separate crate in this workspace, so other projects can depend on it alone.
-
-```bash
-cargo install --git https://github.com/gogoymh/ontology-anything oa-convert
-oa-convert report.pdf --text     # [page 1] ... lines; --json (default) or --jsonl for tools
-```
-
-```rust
-let doc = oa_convert::convert(&std::fs::read("deck.pptx")?, None)?;
-for seg in &doc.segments {
-    println!("{} => {:?}", seg.locator.describe(), seg.as_text()); // "slide 2, notes" => Some("...")
-}
-```
 
 ## Quick Start
 
@@ -221,6 +156,40 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 ```
 
 </details>
+
+## Supported inputs
+
+| Kind | Formats | Each fact points to |
+|---|---|---|
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. HTML tables parse like Markdown tables. | Character offsets |
+| Documents | PDF | Page. A scanned page goes through the image path. |
+| | DOCX | Paragraph and the heading above it |
+| | PPTX | Slide, or its speaker notes |
+| | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
+| | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
+| | EPUB | Chapter |
+| | EML | Header block, body, or attachment list |
+| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
+| Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
+| Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
+
+Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
+
+### Use the converter on its own
+
+`oa-convert` turns a document into located segments without running any model. It is a separate crate in this workspace, so other projects can depend on it alone.
+
+```bash
+cargo install --git https://github.com/gogoymh/ontology-anything oa-convert
+oa-convert report.pdf --text     # [page 1] ... lines; --json (default) or --jsonl for tools
+```
+
+```rust
+let doc = oa_convert::convert(&std::fs::read("deck.pptx")?, None)?;
+for seg in &doc.segments {
+    println!("{} => {:?}", seg.locator.describe(), seg.as_text()); // "slide 2, notes" => Some("...")
+}
+```
 
 ## How It Works
 
@@ -462,6 +431,34 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 ```
 
 </details>
+
+## Works with auto-ontology-mcp
+
+[**auto-ontology-mcp**](https://github.com/gogoymh/auto-ontology-mcp) gives Claude, ChatGPT, Codex, and any MCP client a knowledge store they can count, search, and cite with SQL. Ontology Anything fills it. Ask for `"output_format": "auto_ontology_mcp"` and every key in the response is already the argument of an auto-ontology-mcp tool: no glue code, no prompt to rewrite it.
+
+```text
+meeting.txt · diagram.png · standup.wav · demo.mp4
+        │
+        ▼  Ontology Anything  ──"output_format": "auto_ontology_mcp"──▶  auto-ontology-mcp
+                                                                    └─ SQL · full-text search · Obsidian vault
+```
+
+| Response key | auto-ontology-mcp tool | What lands in the store |
+|---|---|---|
+| `entities` | `define_entity` | Typed tables with natural keys |
+| `records` | `add_records` | Rows that upsert by key, each with `_locator` and `_evidence` |
+| `concepts` | `save_concept` | Linked concepts with typed relations |
+| `passages` | `save_passages` | Full-text indexed excerpts |
+| `glossary` | `save_glossary` | Abbreviations and jargon |
+| `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
+
+```bash
+curl -X POST localhost:8080/v1/ontology/extract \
+  -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
+  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review"}' > review.json
+```
+
+Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
 
 ## Benchmarks
 
