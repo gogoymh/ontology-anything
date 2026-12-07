@@ -14,9 +14,10 @@ use crate::preprocess::{MultimodalChunk, PreprocessedInput};
 const LEGACY: [&encoding_rs::Encoding; 5] =
     [encoding_rs::EUC_KR, encoding_rs::SHIFT_JIS, encoding_rs::GBK, encoding_rs::BIG5, encoding_rs::WINDOWS_1252];
 
-/// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM is decoded, and
+/// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM, a declared UTF-16
+/// charset or a NUL pattern of BOM-less UTF-16 is decoded, and
 /// other non-UTF-8 input is decoded with the `charset` of `claimed` (if any) or the
-/// first [`LEGACY`] encoding that reads it cleanly. `None` when nothing fits.
+/// first [`LEGACY`] encoding that reads it without an invalid sequence. `None` when nothing fits.
 pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, str>> {
     if let Some((enc, bom)) = encoding_rs::Encoding::for_bom(data) {
         let body = &data[bom..];
@@ -27,12 +28,6 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         info!(encoding = enc.name(), bytes = data.len(), "text decoded from BOM encoding");
         return Some(Cow::Owned(text.into_owned()));
     }
-    if let Ok(s) = std::str::from_utf8(data) {
-        return Some(Cow::Borrowed(s));
-    }
-    if data.contains(&0) {
-        return None;
-    }
     let label = claimed.and_then(|c| {
         c.split(';').skip(1).find_map(|p| {
             let (k, v) = p.split_once('=')?;
@@ -40,6 +35,17 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         })
     });
     let named = label.and_then(|l| encoding_rs::Encoding::for_label(l.as_bytes()));
+    if data.contains(&0) {
+        // NUL bytes only occur in text as UTF-16 without a BOM: decode it with the
+        // declared charset, or with the byte order its NUL pattern points to.
+        let enc = named.filter(|e| *e == encoding_rs::UTF_16LE || *e == encoding_rs::UTF_16BE).or_else(|| utf16_by_nuls(data))?;
+        let text = enc.decode_without_bom_handling_and_without_replacement(data)?;
+        info!(encoding = enc.name(), bytes = data.len(), declared = named.is_some(), "text decoded as BOM-less UTF-16");
+        return Some(Cow::Owned(text.into_owned()));
+    }
+    if let Ok(s) = std::str::from_utf8(data) {
+        return Some(Cow::Borrowed(s));
+    }
     for enc in named.into_iter().chain(LEGACY) {
         if let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) {
             info!(encoding = enc.name(), bytes = data.len(), "text decoded from legacy encoding");
@@ -47,6 +53,55 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         }
     }
     None
+}
+
+/// UTF-16 byte order of BOM-less input, chosen by decoding both orders. Each order must
+/// read as text ([`is_texty`] for at least 97% of its characters), and the one whose
+/// characters are more often ASCII, Hangul or kana wins: the wrong order turns ASCII
+/// punctuation and line breaks into `U+xx00` and Hangul into scattered code points. NUL
+/// parity alone cannot decide, since Korean text full of `대` (U+B300) or `가` (U+AC00)
+/// puts as many NULs in the high byte as its commas put in the low byte.
+fn utf16_by_nuls(data: &[u8]) -> Option<&'static encoding_rs::Encoding> {
+    if data.len() < 4 || !data.len().is_multiple_of(2) {
+        return None;
+    }
+    let (mut even, mut odd) = (0usize, 0usize);
+    for (i, b) in data.iter().enumerate() {
+        if *b == 0 {
+            if i % 2 == 0 { even += 1 } else { odd += 1 }
+        }
+    }
+    let mut best: Option<(usize, bool, &'static encoding_rs::Encoding)> = None;
+    for (enc, parity) in [(encoding_rs::UTF_16LE, odd >= even), (encoding_rs::UTF_16BE, even > odd)] {
+        let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) else { continue };
+        let (mut total, mut plausible, mut common) = (0usize, 0usize, 0usize);
+        for c in text.chars() {
+            total += 1;
+            plausible += usize::from(is_texty(c));
+            common += usize::from(c.is_ascii() || matches!(c as u32, 0xac00..=0xd7a3 | 0x1100..=0x11ff | 0x3040..=0x30ff));
+        }
+        if plausible * 100 < total.max(1) * 97 {
+            tracing::debug!(encoding = enc.name(), plausible, total, even, odd, "NUL pattern looked like UTF-16 but text did not");
+            continue;
+        }
+        if best.is_none_or(|(c, p, _)| (common, parity) > (c, p)) {
+            best = Some((common, parity, enc));
+        }
+    }
+    best.map(|(_, _, enc)| enc)
+}
+
+/// A character common in real text: printable ASCII, whitespace, Latin (with combining
+/// marks, so NFD text from macOS reads), Greek, Cyrillic, Hebrew, Arabic, Indic, Thai,
+/// Hangul (syllables and the conjoining jamo of NFD Hangul), kana, CJK, punctuation,
+/// symbols, fullwidth forms and emoji.
+fn is_texty(c: char) -> bool {
+    matches!(c as u32,
+        0x09 | 0x0a | 0x0d | 0x20..=0x7e | 0xa0..=0x52f | 0x590..=0x6ff | 0x900..=0xeff
+        | 0x1100..=0x11ff | 0x1e00..=0x1fff | 0x2000..=0x2bff | 0x2e80..=0x2fdf | 0x3000..=0x33ff
+        | 0x3400..=0x4dbf | 0x4e00..=0x9fff | 0xa960..=0xa97f | 0xac00..=0xd7a3 | 0xd7b0..=0xd7ff
+        | 0xf900..=0xfaff | 0xfe00..=0xfe0f | 0xfe30..=0xfe4f | 0xfeff | 0xff00..=0xffef
+        | 0x1f000..=0x1faff | 0x20000..=0x3134f)
 }
 
 /// True for an HTML MIME type (`text/html`, `application/xhtml+xml`).

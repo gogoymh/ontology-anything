@@ -7,11 +7,18 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Fixed
-- OGG audio was rejected as a corrupted header. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
-- Text that is not UTF-8 failed. UTF-16 with a byte-order mark is decoded, as is legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252, picked from the `charset` in the content type or by the first encoding that reads the whole file cleanly.
+- BOM-less UTF-16 was still rejected when its Korean was in NFD (conjoining jamo, as macOS writes it) or full of syllables like `대` and `가` that put a NUL in the high byte. Both byte orders are now decoded and the one that reads as text wins.
+- In HTML, a `<` or `>` inside a quoted attribute (`title='a<b'`) ended the tag early, so a team table lost its rows or needed a model offline. A table `<caption>` now reads as the table's title, not prose.
+- Korean or other CJK text in UTF-16 without a byte-order mark or charset was rejected as binary, because few of its bytes are NUL. The byte order now comes from where most NULs fall, and the file is accepted only if it decodes to readable text.
+- In HTML, a `<` with no space after it (`a<b.`, `x<y and y>z`) or a `<` inside `noscript` read as a tag and could drop the rest of the page. Now a tag needs a known element name and a closing `>` before the next `<`. A heading inside a table cell no longer splits the row.
+- A table under a Markdown or HTML heading needed a model in `--offline` mode, because the heading line counted as prose. Lines that are only headings are no longer sent to the text route.
+- Ogg audio failed with a corrupted-header error. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
+- Text that is not UTF-8 failed. The engine now decodes UTF-16 with a byte-order mark and legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252. It uses the `charset` in the content type, or else the first encoding that reads the whole file without an invalid byte.
 - A JSON file starting with a UTF-8 byte-order mark (common in Excel and Windows exports) went to the model instead of the offline table parser.
-- HTML reached the model with its tags, styles and scripts. It is now read as Markdown text, and its tables are parsed offline like Markdown tables.
+- HTML reached the model with its tags, styles and scripts. The engine now converts it to Markdown text and parses its tables offline like Markdown tables.
 - MKV files were reported as `video/webm`.
+- UTF-16 without a byte-order mark was rejected as binary. It is now decoded when the content type declares `charset=utf-16le` or `utf-16be`, or when its NUL bytes show the byte order.
+- HTML tables whose cells hold `<p>` or `<div>` were split into one line per cell, so they went to the model. A `<` inside a `<script>` or `<style>` hid the rest of the page.
 
 ### Added
 - HWP 5.0 and HWPX input. We wrote both readers from Hancom's public format documents and used no third-party HWP code. A small compound-file reader of our own opens HWP files, and the HWPX reader parses the OWPML XML parts directly. Each paragraph keeps its index and outline heading, each table row becomes one segment, the readers skip page headers and footers, and a password-protected or distribution-only file fails with a message that says so.
@@ -29,6 +36,7 @@ All notable changes to this project are listed here. The format follows
 - CI on Linux, macOS and Windows, benchmark gates, release binaries for five targets, and a Docker image.
 
 ### Changed
+- `ontology-anything skill install` now defaults to the cross-agent `~/.agents/skills` folder plus any detected coding agent (`~/.claude`, `~/.codex`, `~/.cursor`, `~/.gemini`, `~/.config/opencode`, `~/.copilot`, `~/.codeium/windsurf`), and adds `--agent <name|all>` and `--project`. `ontology-anything doctor` now checks all supported personal and project skill folders instead of only `~/.claude/skills`.
 - The crate is now published as `ontology-anything` (the library is still imported as `ontology_engine`).
 - When the header-mapping model call fails, `grounded_v2` keeps the columns Rust could map instead of failing the whole document.
 

@@ -33,7 +33,7 @@ score, say by how much in the pull request and update the tables in `README.md` 
 | Support a new file type | `src/preprocess/` (detection is by magic bytes, then MIME) |
 | Add an output format | `src/serializer/`; it must be a lossless projection of `OntologyIR` |
 | Change the CLI | `src/main.rs` (arguments) and `src/cli.rs` (testable helpers); tests in `tests/cli.rs` |
-| Teach agents something new | `skills/ontology-anything/SKILL.md`, which the binary embeds |
+| Teach agents something new | `skills/ontology-anything/SKILL.md` (agent-agnostic Agent Skills format, embedded in the binary for all agents) |
 
 ## Conventions
 
