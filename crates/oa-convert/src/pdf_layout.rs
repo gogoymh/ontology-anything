@@ -53,6 +53,9 @@ const RUBY_SIZE: f64 = 0.6;
 const RUBY_RISE: std::ops::RangeInclusive<f64> = 0.6..=1.1;
 /// A CJK glyph wider than this many font sizes has a misread width.
 const CJK_MAX_WIDTH: f64 = 1.5;
+/// Ruby longer than its base overhangs a column's first or last glyph by up to this many
+/// of the column's font sizes.
+const EDGE: f64 = 2.0;
 /// Fewer vertical glyphs than this on a horizontal page are a stamp, read as rotated text.
 const MIN_VERTICAL_GLYPHS: usize = 4;
 
@@ -374,6 +377,10 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> V
             .total_cmp(&centre(&glyphs[b]))
             .then(glyphs[a].y.total_cmp(&glyphs[b].y))
     });
+    // Digits and Latin that may be combined upright (tate-chu-yoko) inside a column.
+    let short: Vec<usize> = (0..glyphs.len())
+        .filter(|&k| !is_cjk(&glyphs[k].text) && !glyphs[k].text.trim().is_empty())
+        .collect();
     let em = median(cand.iter().map(|&i| glyphs[i].size).collect());
     // Sideways glyphs as (centre x on the page, top), y growing downwards.
     let sideways: Vec<(f64, f64)> = vertical
@@ -440,7 +447,10 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> V
             let gap = |k: usize| {
                 let (l, g) = (&glyphs[col[k - 1]], &glyphs[col[k]]);
                 let size = l.size.max(g.size);
-                let d = g.y - l.y;
+                // Em cells of combined digits between them lengthen the step.
+                let d = g.y
+                    - l.y
+                    - g.size * tcy_cells(glyphs, &short, centre(g), l.y, g.y, g.size) as f64;
                 let filled = bridged(c0, l, g);
                 if (0.8 * size..=2.2 * size).contains(&d) && !filled {
                     Some(Some(d / g.size))
@@ -533,7 +543,7 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> V
         size <= RUBY_SIZE * c.size
             && d >= 0.5 * c.size
             && d <= 0.5 * (c.size + size) + 0.35 * c.size
-            && (c.top - c.size..=c.bottom + c.size).contains(&y)
+            && (c.top - EDGE * c.size..=c.bottom + EDGE * c.size).contains(&y)
     };
     let is_ruby: Vec<bool> = cols
         .iter()
@@ -605,7 +615,7 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> V
                     && !g.text.trim().is_empty()
                     && g.x >= c.centre - 0.75 * c.size
                     && g.x + g.w.min(g.size) <= c.centre + 0.75 * c.size
-                    && (c.top - c.size..=c.bottom + c.size).contains(&g.y)
+                    && (c.top - 1.5 * c.size..=c.bottom + 1.5 * c.size).contains(&g.y)
             })
             .collect();
         cell.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
@@ -762,6 +772,24 @@ fn line_extent(glyphs: &[Glyph], line: &Baseline) -> (f64, f64) {
     let first = &glyphs[line.members[0]];
     let last = &glyphs[line.members[line.members.len() - 1]];
     (first.x, last.x + last.w)
+}
+
+/// Em cells of combined digits (tate-chu-yoko) between baselines `y0` and `y1` of a
+/// column centred on `mid`: each such cell lengthens the step between its neighbours.
+fn tcy_cells(glyphs: &[Glyph], short: &[usize], mid: f64, y0: f64, y1: f64, size: f64) -> usize {
+    let mut ys: Vec<f64> = short
+        .iter()
+        .map(|&k| &glyphs[k])
+        .filter(|g| {
+            g.x >= mid - 0.75 * size
+                && g.x + g.w.min(g.size) <= mid + 0.75 * size
+                && g.y > y0 + 0.35 * size
+                && g.y < y1 + 0.35 * size
+        })
+        .map(|g| g.y)
+        .collect();
+    ys.sort_by(|a, b| a.total_cmp(b));
+    ys.chunk_by(|a, b| b - a < 0.35 * size).count()
 }
 
 /// A column of upright glyphs found by [`stacked_columns`], in page coordinates.
@@ -1633,6 +1661,33 @@ mod tests {
         );
         body(&mut glyphs);
         assert!(page(glyphs).text().contains("とても長い小さな文字の行"));
+    }
+
+    #[test]
+    fn a_date_column_with_combined_digits_between_its_glyphs_stays_whole() {
+        // 令和[8]年[12]月[3]日 as Chrome sets it: 1.34 em a glyph, so each combined
+        // cell between two ideographs makes a step of 2.34 em.
+        let mut glyphs = Vec::new();
+        for (c, y) in [
+            ("令", 57.75),
+            ("和", 76.5),
+            ("年", 109.25),
+            ("月", 142.0),
+            ("日", 174.76),
+        ] {
+            glyphs.push(glyph(292.8, y, c));
+        }
+        for (d, x, y) in [
+            ("8", 295.9, 92.9),
+            ("1", 293.6, 125.9),
+            ("2", 301.3, 125.9),
+            ("3", 295.9, 158.1),
+        ] {
+            let mut g = glyph(x, y, d);
+            g.w = 7.8;
+            glyphs.push(g);
+        }
+        assert_eq!(page(glyphs).text(), "令和8年12月3日");
     }
 
     #[test]

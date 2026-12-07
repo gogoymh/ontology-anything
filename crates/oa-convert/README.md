@@ -20,7 +20,7 @@ Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`
 
 CJK CID fonts that `pdf-extract` cannot read on its own are rewritten first. Fonts with no `ToUnicode` map on the Adobe-Japan1, GB1, CNS1 or Korea1 collections (macOS Quartz writes them for Hiragino and Apple SD Gothic Neo) decode through each collection's legacy CMap ranges, taken from Adobe's BSD-licensed [cmap-resources](https://github.com/adobe-type-tools/cmap-resources) by `tools/gen_cid_tables.py`. Fonts on a predefined CMap (`UniJIS-UCS2-H`, `UniGB-UCS2-H`, `UniKS-UCS2-H`, `90ms-RKSJ-H`, `GBK-EUC-H`, `KSCms-UHC-H`, `ETen-B5-H` and their variants) no longer make `pdf-extract` panic.
 
-The gold set in [`tests/pdf-gold`](tests/pdf-gold) has twenty-three PDFs from real producers, Chrome's Skia/PDF, macOS Quartz and ReportLab: CSS and plain-text columns, columns painted line by line across the page, an ACL-style review copy with a table in one column, a page of diagram labels next to a real table, ruled and borderless tables, Japanese, Chinese and Korean in CID, Type3 and non-embedded fonts, and vertical writing both on `-V` CMaps and as Chrome's `writing-mode: vertical-rl`, with digits combined upright in one cell and ruby beside the columns, and horizontal Japanese with ruby over the lines. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
+The gold set in [`tests/pdf-gold`](tests/pdf-gold) has twenty-four PDFs from real producers, Chrome's Skia/PDF, macOS Quartz and ReportLab: CSS and plain-text columns, columns painted line by line across the page, an ACL-style review copy with a table in one column, a page of diagram labels next to a real table, ruled and borderless tables, Japanese, Chinese and Korean in CID, Type3 and non-embedded fonts, and vertical writing both on `-V` CMaps and as Chrome's `writing-mode: vertical-rl`, with digits combined upright in one cell and ruby beside the columns, and horizontal Japanese with ruby over the lines. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
 
 | Document | Text | Reading order | Table rows |
 |---|---|---|---|
@@ -45,6 +45,7 @@ The gold set in [`tests/pdf-gold`](tests/pdf-gold) has twenty-three PDFs from re
 | Vertical Korean, `writing-mode: vertical-rl` (Chrome, CID Identity-H) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 | Vertical Japanese with `text-combine-upright` digits and ruby (Chrome) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 | Vertical Korean with combined digits and ruby on both sides (Chrome) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Vertical Japanese with combined digits at column edges and in dates, long edge ruby (Chrome) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 | Horizontal Japanese with ruby over the lines (Chrome) | 0.83 → **1.00** | 0.83 → **1.00** | – |
 | Chinese whose `ToUnicode` maps ideographs to radicals (Quartz, STHeiti) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 
