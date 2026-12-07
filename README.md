@@ -362,6 +362,9 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 
 ## Benchmarks
 
+> [!NOTE]
+> **Living benchmark.** We're actively improving the extraction algorithms, and the scores below are updated with every release that moves the numbers. Expect them to keep climbing. Full results and methodology live in [docs/benchmark-results.md](docs/benchmark-results.md).
+
 ### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
 Measured on `datasets/gold` v2.0.0 (**142 self-authored test documents** across 6 categories — English & Korean text/long reports, CSV/TSV/JSON/JSONL/YAML/Markdown tables, adversarial prompt-injection & noise cases, images, audio, and video; **28,703 gold facts**) with offline deterministic replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`; `google/gemini-2.5-flash-lite` for `grounded_v2` text/image/video + `google/gemini-3-flash-preview` for audio ASR; frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy and passes all `--accuracy --efficiency --check` gates.
