@@ -54,6 +54,11 @@ pub fn charge_media(ms: u64) {
     MEDIA_MS.fetch_add(ms, Ordering::Relaxed);
 }
 
+/// Held by every unit test that runs ffmpeg, so a test reading the global counters sees
+/// only its own runs.
+#[cfg(test)]
+pub(crate) static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[cfg(test)]
 mod tests {
     use crate::config::PreprocessingConfig;
@@ -73,10 +78,11 @@ mod tests {
         std::fs::read(&path).unwrap()
     }
 
-    /// One test for both media, so no other test's ffmpeg run lands between the reads of
-    /// the global counters.
+    /// One test for both media, holding `TEST_LOCK`, so no other test's ffmpeg run lands
+    /// between the reads of the global counters.
     #[test]
     fn ffmpeg_work_counts_runs_and_media_length_deterministically() {
+        let _lock = super::TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let cfg = PreprocessingConfig::default();
         let mp3 = make(
             &["-f", "lavfi", "-i", "sine=frequency=440:duration=12"],
@@ -117,9 +123,25 @@ mod tests {
         assert_eq!(a1.0.runs, 1);
         assert_eq!(a1.0.media_ms, a1.1);
         assert!((12_000..12_200).contains(&a1.1), "audio length {}", a1.1);
-        // Video: a frame run and an audio run, each decoding the whole 20 s.
-        assert_eq!(v1.0.runs, 2);
-        assert_eq!(v1.0.media_ms, 2 * 20_000);
+        // Video: one run writes the frames and the audio track, decoding the 20 s once.
+        assert_eq!(v1.0.runs, 1);
+        assert_eq!(v1.0.media_ms, 20_000);
+        // A silent video: the combined run fails before decoding, then the frame-only
+        // fallback decodes the 20 s once.
+        let silent = make(
+            &[
+                "-f",
+                "lavfi",
+                "-i",
+                "testsrc=duration=20:size=160x120:rate=5",
+                "-c:v",
+                "mpeg4",
+            ],
+            "mp4",
+        );
+        let s = measure(&|| video::preprocess_video(&silent, "video/mp4".into(), &cfg));
+        assert_eq!(s.0.runs, 2);
+        assert_eq!(s.0.media_ms, 20_000);
         // A WAV needs no ffmpeg.
         let wav = make(
             &["-f", "lavfi", "-i", "sine=frequency=440:duration=3"],
