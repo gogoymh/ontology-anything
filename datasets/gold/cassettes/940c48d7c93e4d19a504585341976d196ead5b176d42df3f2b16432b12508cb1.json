@@ -1,0 +1,13 @@
+{
+  "key": "940c48d7c93e4d19a504585341976d196ead5b176d42df3f2b16432b12508cb1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "652b870a3a5adefd02ba63ed507d72d6bd472de0e64ea8d13365a24751007dd8",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Organization\"\n      },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Location\"\n      },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Product\"\n      },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Person\"\n      },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project\"\n      },\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 240,
+  "latency_ms": 2183,
+  "reported_cost_usd": 0.0001952,
+  "recorded_at": "2026-12-06T12:00:05.349548+00:00"
+}

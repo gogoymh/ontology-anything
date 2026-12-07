@@ -354,14 +354,7 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
 
 async fn worker(a: &Args) {
     let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
-    let mut split = LoadedSplit::load(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
-    // The worker only extracts; drop gold answers immediately so they don't inflate memory.
-    for d in &mut split.split.docs {
-        d.entities.clear();
-        d.entities.shrink_to_fit();
-        d.relations.clear();
-        d.relations.shrink_to_fit();
-    }
+    let split = LoadedSplit::load_inputs(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
     let levers = Levers::ablate(&a.lever).unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
     let n = split.split.docs.len();
     let sequential = a.no_latency && !a.live;

@@ -1,0 +1,13 @@
+{
+  "key": "28773556348283be765b5aeaf88428560d6b4b0b7629130e7f36fc01867edd08",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"e1\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"e2\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"r1\",\n      \"properties\": {\n        },\n      \"source_id\": \"e1\",\n      \"target_id\": \"e2\",\n      \"type\": \"DEVELOPS\"\n    }\n  ]\n}",
+  "prompt_tokens": 853,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 2019,
+  "reported_cost_usd": 0.0001417,
+  "recorded_at": "2026-12-06T11:58:28.289059+00:00"
+}

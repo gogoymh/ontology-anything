@@ -1,0 +1,13 @@
+{
+  "key": "2d64415485a1cd64b5318457678c5ca7a208e83f571dd1e1423577cd18f22575",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3745d383601cfe5dc550f023d036f88068e49cdf2b3cf2108532bc13e7487535",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Person-Priya Raman\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"Organization-Cobalt Works\",\n      \"properties\": {\n        },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"Person-Tom Becker\",\n      \"properties\": {\n        },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"Project-Project Falcon\",\n      \"properties\": {\n        },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"Product-LedgerOne\",\n      \"properties\": {\n        },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"Location-Lisbon\",\n      \"properties\": {\n        },\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"Person-Priya Raman-WORKS_FOR-Organization-Cobalt Works\",\n      \"source_id\": \"Person-Priya Raman\",\n      \"target_id\": \"Organization-Cobalt Works\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"Person-Tom Becker-WORKS_FOR-Organization-Cobalt Works\",\n      \"source_id\": \"Person-Tom Becker\",\n      \"target_id\": \"Organization-Cobalt Works\",\n      \"type\": \"WORKS_FOR\"\n    },\n    {\n      \"id\": \"Person-Priya Raman-LEADS-Project-Project Falcon\",\n      \"source_id\": \"Person-Priya Raman\",\n      \"target_id\": \"Project-Project Falcon\",\n      \"type\": \"LEADS\"\n    },\n    {\n      \"id\": \"Project-Project Falcon-PART_OF-Organization-Cobalt Works\",\n      \"source_id\": \"Project-Project Falcon\",\n      \"target_id\": \"Organization-Cobalt Works\",\n      \"type\": \"PART_OF\"\n    },\n    {\n      \"id\": \"Project-Project Falcon-USES-Product-LedgerOne\",\n      \"source_id\": \"Project-Project Falcon\",\n      \"target_id\": \"Product-LedgerOne\",\n      \"type\": \"USES\"\n    },\n    {\n      \"id\": \"Organization-Cobalt Works-LOCATED_IN-Location-Lisbon\",\n      \"source_id\": \"Organization-Cobalt Works\",\n      \"target_id\": \"Location-Lisbon\",\n      \"type\": \"LOCATED_IN\"\n    }\n  ]\n}",
+  "prompt_tokens": 688,
+  "cached_tokens": 0,
+  "completion_tokens": 606,
+  "latency_ms": 3187,
+  "reported_cost_usd": 0.0003112,
+  "recorded_at": "2026-12-06T11:56:59.185488+00:00"
+}

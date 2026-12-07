@@ -1,0 +1,13 @@
+{
+  "key": "a04dbcfd4bc06cf50339561937df68485b9e282745a1a0fd951db525f4cddc5b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "be8d4027c404fa8d914ff2fb570ee7d210a2e7ae9343814eedadfa8fd48fd75f",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"Project Alpha\"}, \"type\": \"Project\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Tech Solutions Inc.\"}, \"type\": \"Organization\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Alice Smith\"}, \"type\": \"Person\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Data Analytics Platform\"}, \"type\": \"Product\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"Global Innovations Ltd.\"}, \"type\": \"Organization\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"New York\"}, \"type\": \"Location\"},\n  {\"id\": \"ent_7\", \"properties\": {\"name\": \"Bob Johnson\"}, \"type\": \"Person\"},\n  {\"id\": \"ent_8\", \"properties\": {\"name\": \"Cloud Services Corp.\"}, \"type\": \"Organization\"},\n  {\"id\": \"ent_9\", \"properties\": {\"name\": \"San Francisco\"}, \"type\": \"Location\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1340,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2119,
+  "reported_cost_usd": 0.000242,
+  "recorded_at": "2026-12-06T11:59:08.237614+00:00"
+}

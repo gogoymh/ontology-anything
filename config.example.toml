@@ -28,10 +28,10 @@ default_provider = "openrouter"
 [provider.openrouter]
 base_url = "https://openrouter.ai/api/v1"
 api_key_env = "OPENROUTER_API_KEY"
-text_model = "google/gemini-3-flash-preview"
-vision_model = "google/gemini-3-flash-preview"
-audio_model = "google/gemini-3-flash-preview"
-fallback_models = ["openai/gpt-4o-mini", "google/gemini-2.5-flash-lite"]
+text_model = "google/gemini-2.5-flash-lite"
+vision_model = "google/gemini-2.5-flash-lite"
+audio_model = "google/gemini-2.5-flash-lite"
+fallback_models = ["google/gemini-3-flash-preview", "openai/gpt-4o-mini"]
 timeout_secs = 60
 max_retries = 3
 base_backoff_ms = 200

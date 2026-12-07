@@ -124,7 +124,67 @@ fn guard(split: &str, path: &Path, purpose: SplitPurpose) -> Result<()> {
     Ok(())
 }
 
+#[derive(Debug, Clone, Deserialize)]
+struct LightGoldDoc {
+    pub id: String,
+    pub category: String,
+    pub file: String,
+    pub content_type: String,
+    #[serde(default)]
+    pub source: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct LightGoldSplit {
+    pub split: String,
+    pub docs: Vec<LightGoldDoc>,
+}
+
 impl LoadedSplit {
+    /// Loads only document metadata and schema (skipping gold entities/relations)
+    /// so extraction workers do not allocate megabytes of unused ground-truth facts.
+    pub fn load_inputs(manifest_path: &Path, split: &str, purpose: SplitPurpose) -> Result<Self> {
+        guard(split, manifest_path, purpose)?;
+        let raw = std::fs::read(manifest_path)
+            .map_err(|e| EngineError::Config(format!("read gold manifest {}: {e}", manifest_path.display())))?;
+        let manifest: GoldManifest = serde_json::from_slice(&raw)
+            .map_err(|e| EngineError::Config(format!("parse gold manifest: {e}")))?;
+        let base_dir = manifest_path.parent().unwrap_or(Path::new(".")).to_path_buf();
+        let rel = manifest
+            .splits
+            .get(split)
+            .ok_or_else(|| EngineError::BadRequest(format!("gold split '{split}' not in manifest")))?;
+        let split_path = base_dir.join(rel);
+        guard(split, &split_path, purpose)?;
+        let split_raw = std::fs::read(&split_path)
+            .map_err(|e| EngineError::Config(format!("read gold split {}: {e}", split_path.display())))?;
+        let light: LightGoldSplit = serde_json::from_slice(&split_raw)
+            .map_err(|e| EngineError::Config(format!("parse gold split: {e}")))?;
+        let schema_raw = std::fs::read(base_dir.join(&manifest.schema))
+            .map_err(|e| EngineError::Config(format!("read gold schema: {e}")))?;
+        let schema: OntologySchema = serde_json::from_slice(&schema_raw)
+            .map_err(|e| EngineError::Config(format!("parse gold schema: {e}")))?;
+        schema.validate()?;
+        let split_data = GoldSplit {
+            split: light.split,
+            docs: light
+                .docs
+                .into_iter()
+                .map(|d| GoldDoc {
+                    id: d.id,
+                    category: d.category,
+                    file: d.file,
+                    content_type: d.content_type,
+                    source: d.source,
+                    reference_text: None,
+                    entities: Vec::new(),
+                    relations: Vec::new(),
+                })
+                .collect(),
+        };
+        Ok(Self { manifest, split: split_data, schema, base_dir })
+    }
+
     pub fn load(manifest_path: &Path, split: &str, purpose: SplitPurpose) -> Result<Self> {
         guard(split, manifest_path, purpose)?;
         let raw = std::fs::read(manifest_path)

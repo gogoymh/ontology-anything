@@ -1,0 +1,13 @@
+{
+  "key": "e0c3447890e489bbfc9c69bef6e3fb6a4b03c2ffeb052f861a2ab8fa3578042f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "de4fa019dd1d8ce2a5349fd4e6aa2958ecffe59d8c97d1c6acef593b075383f9",
+  "content": "```json\n{\"entities\": [\n  {\"id\": \"ent_1\", \"properties\": {\"name\": \"John Smith\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"},\n  {\"id\": \"ent_2\", \"properties\": {\"name\": \"Tech Innovations Inc.\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"},\n  {\"id\": \"ent_3\", \"properties\": {\"name\": \"Project Phoenix\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Project\"},\n  {\"id\": \"ent_4\", \"properties\": {\"name\": \"Quantum Leap\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Product\"},\n  {\"id\": \"ent_5\", \"properties\": {\"name\": \"San Francisco\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Location\"},\n  {\"id\": \"ent_6\", \"properties\": {\"name\": \"Jane Doe\"}, \"provenance\": [{\"char_end\": 248, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}\n], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 415,
+  "latency_ms": 2825,
+  "reported_cost_usd": 0.0002739,
+  "recorded_at": "2026-12-06T11:58:51.835170+00:00"
+}

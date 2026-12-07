@@ -1,0 +1,13 @@
+{
+  "key": "1119da0cbc4bda2a9cbcf3c1a568d6015ab9a52ff3d4e714740bcdea18d7768f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "88a4171e2507c28a6289715592d88e186270bab4d3832d5bfefabc4b24da541a",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Acme Corporation\"\n      },\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"New York\"\n      },\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Alice\"\n      },\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Phoenix\"\n      },\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Quantum Leap\"\n      },\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Bob\"\n      },\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2330,
+  "reported_cost_usd": 0.0002215,
+  "recorded_at": "2026-12-06T11:56:50.566823+00:00"
+}
