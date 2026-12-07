@@ -1,0 +1,13 @@
+{
+  "key": "eaf98e116b9f72d3c72e2fec1da9c385136c12d638461adc54c778bdcbadc0ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ba48ff4a1ee22269f3dc1915771fe2195232199a5a8b72fda03be06a8f1b42c1",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Wittig\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Reinhold Wittig\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1022,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"The Game is a dice game designed by Reinhold Wittig.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Germany\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1022,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"It was first published in Germany in 1979\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Diego Rodriguez\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1022,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig), Göttingen, in 1979.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Göttingen\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1022,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig), Göttingen, in 1979.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1043,
+  "cached_tokens": 0,
+  "completion_tokens": 552,
+  "latency_ms": 3642,
+  "reported_cost_usd": 0.0021775,
+  "recorded_at": "2026-12-07T08:04:55.688669+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d0310624eb9c31d6b79f21f277844203b7c5f1efb6ee39bcf5cac0d3105f3a9a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b0a7833ea4a32fdbd2e264a6a82b32752c3fe10d09d6e4c484218cfd8a705116",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"입센 로랑\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"입센 로랑\"\n      ],\n      \"evidence\": \"입센 로랑 담배\"\n    },\n    {\n      \"id\": \"한국\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"한국\"\n      ],\n      \"evidence\": \"한국에선\"\n    },\n    {\n      \"id\": \"여수\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"여수\"\n      ],\n      \"evidence\": \"여수\"\n    },\n    {\n      \"id\": \"거문도\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"거문도\"\n      ],\n      \"evidence\": \"거문도\"\n    },\n    {\n      \"id\": \"몽골\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"몽골\"\n      ],\n      \"evidence\": \"몽골 선적\"\n    },\n    {\n      \"id\": \"북한\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"북한\"\n      ],\n      \"evidence\": \"북한 선원\"\n    },\n    {\n      \"id\": \"서울시립미술관\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"서울시립미술관\"\n      ],\n      \"evidence\": \"서울시립미술관에서\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"WITHIN\",\n      \"source_id\": \"거문도\",\n      \"target_id\": \"여수\",\n      \"evidence\": \"여수 거문도\",\n      \"id\": \"rel_1\",\n      \"properties\": {\n        }\n    }\n  ]\n}",
+  "prompt_tokens": 1443,
+  "cached_tokens": 0,
+  "completion_tokens": 509,
+  "latency_ms": 3648,
+  "reported_cost_usd": 0.0022485,
+  "recorded_at": "2026-12-07T08:06:05.238991+00:00"
+}

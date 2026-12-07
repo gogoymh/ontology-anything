@@ -1,0 +1,13 @@
+{
+  "key": "64ba1e1620a016703a311e4830e2fe860ff258e343207f50acffd16a5d69125f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "052c663d7128182b2fdf71e770bd378242ed181b3ee4d496fdf178e55b7a5927",
+  "content": "E|e1|Person|Ruth Patrick|s12\nE|e2|Location|Canada|s1\nE|e3|Location|United States|s7\nE|e4|Location|Yukon|s7\nE|e5|Location|Columbia|s7\nE|e6|Location|Porcupine|s7\nE|e7|Location|Kootenay|s7\nE|e8|Location|Milk|s8\nE|e9|Location|Pend d'Oreille|s8\nE|e10|Location|Saint Lawrence|s8\nE|e11|Location|Red|s8\nE|e12|Location|Saint John|s8\nE|e13|Location|Fraser|s10\nE|e14|Location|Assiniboine|s10\nE|e15|Location|South Saskatchewan|s10\nE|e16|Location|Saskatchewan|s10\nE|e17|Location|Nelson|s10\nE|e18|Location|Winnipeg|s10\nR|WITHIN|e4|e2|s7\nR|WITHIN|e5|e2|s7\nR|WITHIN|e6|e2|s7\nR|WITHIN|e7|e2|s7\nR|WITHIN|e8|e3|s8\nR|WITHIN|e9|e3|s8\nR|WITHIN|e10|e3|s8\nR|WITHIN|e11|e3|s8\nR|WITHIN|e12|e3|s8\nR|WITHIN|e13|e2|s10\nR|WITHIN|e14|e2|s10\nR|WITHIN|e15|e2|s10\nR|WITHIN|e16|e2|s10\nR|WITHIN|e17|e2|s10\nR|WITHIN|e18|e2|s10\nR|WITHIN|e4|e3|s7\nR|WITHIN|e5|e3|s7\nR|WITHIN|e6|e3|s7\nR|WITHIN|e7|e3|s7\nR|WITHIN|e8|e2|s8\nR|WITHIN|e9|e2|s8\nR|WITHIN|e10|e2|s8\nR|WITHIN|e11|e2|s8\nR|WITHIN|e12|e2|s8\nR|WITHIN|e13|e3|s10\nR|WITHIN|e14|e3|s10\nR|WITHIN|e15|e3|s10\nR|WITHIN|e16|e3|s10\nR|WITHIN|e17|e3|s10\nR|WITHIN|e18|e3|s10\nR?|WORKS_FOR|e1|Organization|s12",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 716,
+  "latency_ms": 3711,
+  "reported_cost_usd": 0.0003842,
+  "recorded_at": "2026-12-07T08:18:52.499837+00:00"
+}

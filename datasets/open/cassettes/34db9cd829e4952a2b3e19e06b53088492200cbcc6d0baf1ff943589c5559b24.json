@@ -1,0 +1,13 @@
+{
+  "key": "34db9cd829e4952a2b3e19e06b53088492200cbcc6d0baf1ff943589c5559b24",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8afbd884ecc7115af3c73b88af33d092526ec540b37be38702fbfcde034e08b2",
+  "content": "E|e1|Location|South Africa|s1, s2, s6, s7, s9\nE|e2|Location|South West Africa|s1, s2, s8\nE|e3|Location|Namibia|s1\nE|e4|Location|Transkei|s6\nE|e5|Location|Bophuthatswana|s6\nE|e6|Location|Venda|s6\nE|e7|Location|Ciskei|s6\nE|e8|Location|KwaZulu|s7\nE|e9|Location|Lebowa|s7\nE|e10|Location|QwaQwa|s7\nE|e11|Location|Ovamboland|s8\nE|e12|Location|Kavangoland|s8\nE|e13|Location|East Caprivi|s8\nR|WITHIN|e4|e1|s6\nR|WITHIN|e5|e1|s6\nR|WITHIN|e6|e1|s6\nR|WITHIN|e7|e1|s6\nR|WITHIN|e8|e1|s7\nR|WITHIN|e9|e1|s7\nR|WITHIN|e10|e1|s7\nR|WITHIN|e11|e2|s8\nR|WITHIN|e12|e2|s8\nR|WITHIN|e13|e2|s8\nR|WITHIN|e2|e3|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e2|e1|s2",
+  "prompt_tokens": 943,
+  "cached_tokens": 0,
+  "completion_tokens": 386,
+  "latency_ms": 2447,
+  "reported_cost_usd": 0.0002487,
+  "recorded_at": "2026-12-07T08:18:24.305306+00:00"
+}

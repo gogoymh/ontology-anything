@@ -1,0 +1,13 @@
+{
+  "key": "03863a752fde57069ab907ebe341169d3bec63e3456c041cfef1c0ac492b0fcb",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6d8773126fde9d62623fff19b7c2219007f31d78f64034350cb4bf57986d36c2",
+  "content": "E|e1|Person|최씨|s1\nE|e2|Organization|국악예술단|s1\nE|e3|Location|경남 진해|s1\nR|LOCATED_IN|e2|e3|s1\nE|e4|Person|최모씨|s2\nE|e5|Organization|전자제품 대기업|s2\nR|WORKS_FOR|e4|e5|s2\nE|e6|Organization|원더걸스|s3\nE|e7|Organization|소녀시대|s3\nE|e8|Person|오언조|s5\nE|e9|Person|강리나|s7",
+  "prompt_tokens": 749,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1329,
+  "reported_cost_usd": 0.0001389,
+  "recorded_at": "2026-12-07T08:28:21.535743+00:00"
+}

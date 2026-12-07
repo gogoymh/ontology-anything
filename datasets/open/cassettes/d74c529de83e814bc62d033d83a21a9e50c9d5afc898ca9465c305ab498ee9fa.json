@@ -1,0 +1,13 @@
+{
+  "key": "d74c529de83e814bc62d033d83a21a9e50c9d5afc898ca9465c305ab498ee9fa",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "24adcc236478086ccd6a342ca9c2d2e37af51ac048751f70c72720c6d1e7e491",
+  "content": "E|e1|Person|Vijay Bhatt|s1\nE|e2|Organization|Prakash Pictures|s2\nE|e3|Person|Shankar Rao Vyas|s2\nE|e4|Person|Mohanlal Dave|s3\nE|e5|Person|Pandit Girish|s3\nE|e6|Person|Shobhana Samarth|s4\nE|e7|Person|Prem Adib|s4\nE|e8|Person|Chandra Mohan|s4\nE|e9|Person|Umakant|s4\nE|e10|Person|Amirbai Karnataki|s4\nE|e11|Person|Raj Adib|s4\nE|e12|Person|Rama|s7\nE|e13|Person|Sita|s7\nE|e14|Person|Ravana|s9\nE|e15|Organization|Rambaan|s1\nE|e16|Organization|Bharat Milap|s6\nE|e17|Organization|Ram Rajya|s6\nR|FOUNDED_BY|e15|e1|s1\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e3|e2|s2\nR|WORKS_FOR|e4|e2|s3\nR|WORKS_FOR|e5|e2|s3\nR|WORKS_FOR|e6|e2|s4\nR|WORKS_FOR|e7|e2|s4\nR|WORKS_FOR|e8|e2|s4\nR|WORKS_FOR|e9|e2|s4\nR|WORKS_FOR|e10|e2|s4\nR|WORKS_FOR|e11|e2|s4\nR|WORKS_FOR|e6|e15|s5\nR|WORKS_FOR|e7|e15|s5\nR|WORKS_FOR|e6|e16|s5\nR|WORKS_FOR|e7|e16|s5\nR|WORKS_FOR|e6|e17|s5\nR|WORKS_FOR|e7|e17|s5\nR|WORKS_FOR|e6|e15|s7\nR|WORKS_FOR|e7|e15|s7\nR|WORKS_FOR|e8|e15|s9\nR?|WORKS_FOR|e12|e15|s7\nR?|WORKS_FOR|e13|e15|s7\nR?|WORKS_FOR|e14|e15|s9",
+  "prompt_tokens": 753,
+  "cached_tokens": 0,
+  "completion_tokens": 614,
+  "latency_ms": 3354,
+  "reported_cost_usd": 0.0003209,
+  "recorded_at": "2026-12-07T08:18:39.023684+00:00"
+}

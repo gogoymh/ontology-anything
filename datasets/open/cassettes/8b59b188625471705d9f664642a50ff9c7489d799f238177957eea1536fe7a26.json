@@ -1,0 +1,13 @@
+{
+  "key": "8b59b188625471705d9f664642a50ff9c7489d799f238177957eea1536fe7a26",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "62417fd5cc5773205c27925c31e6cf4a80fb3ac0422e2d2ece452c4810c47f18",
+  "content": "E|e1|Organization|레이디스코드|s1\nE|e2|Location|영동고속도로|s1\nE|e3|Location|신갈분기점|s1\nE|e4|Organization|버거킹|s2\nE|e5|Person|정재영|s3\nE|e6|Organization|서울북부지법 형사1부|s4\nE|e7|Person|강씨|s4\nE|e8|Person|김경도|s5\nE|e9|Organization|길림신문|s5\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e3|e2|s1\nR|WITHIN|e2|e3|s1",
+  "prompt_tokens": 757,
+  "cached_tokens": 0,
+  "completion_tokens": 181,
+  "latency_ms": 1762,
+  "reported_cost_usd": 0.0001481,
+  "recorded_at": "2026-12-07T08:29:07.687703+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c90a4304e9591fedc5e144ff136dea9a2b5e94a4dc8bc37f856d14de74ed6aa5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d7372ac4bd47a5d9b54d5cfd5c1a107d06b1109a9705efa596da1aa8982aeee6",
+  "content": "E|e1|Person|A씨|s4\nE|e2|Person|김모 씨|s4\nE|e3|Location|뉴욕주|s3\nE|e4|Location|미국|s3\nE|e5|Location|부산시|s4\nE|e6|Location|사하구|s4\nE|e7|Location|하단동|s4\nR|CITIZEN_OF|e1|e4|s4\nR|CITIZEN_OF|e2|e4|s4\nR|WITHIN|e3|e4|s3\nR|WITHIN|e5|e4|s3\nR|WITHIN|e6|e5|s4\nR|WITHIN|e7|e6|s4",
+  "prompt_tokens": 770,
+  "cached_tokens": 0,
+  "completion_tokens": 184,
+  "latency_ms": 1638,
+  "reported_cost_usd": 0.0001506,
+  "recorded_at": "2026-12-07T08:28:40.724986+00:00"
+}

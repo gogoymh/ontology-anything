@@ -1,0 +1,13 @@
+{
+  "key": "8416d912015e76a4c734e6fdb0921fb36b075c4470e4d96ffe297d9efbc4b16b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "14d2572cacc00b655b95a69783b5608fa0e6709921d312d37db1ea106b4135d9",
+  "content": "E|e1|Organization|The Game|s1,s2,s5  \nE|e2|Person|Reinhold Wittig|s1,s5  \nE|e3|Location|Germany|s2  \nE|e4|Organization|Diego Rodriguez|s5  \nE|e5|Organization|Spiel des Jahres|s6  \nR|LOCATED_IN(e1,e3)|s1,s2  \nR|FOUNDED_BY(e1,e2)|s1,s5  \nR|LOCATED_IN(e4,e3)|s5  \nR|WORKS_FOR(e2,e4)|s5  \nR|R|e1,e5|s6  ",
+  "prompt_tokens": 774,
+  "cached_tokens": 0,
+  "completion_tokens": 144,
+  "latency_ms": 542931,
+  "reported_cost_usd": 0.0002025,
+  "recorded_at": "2026-12-07T08:28:15.291439+00:00"
+}

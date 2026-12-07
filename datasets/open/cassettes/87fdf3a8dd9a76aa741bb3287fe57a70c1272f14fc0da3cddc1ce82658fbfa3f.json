@@ -1,0 +1,13 @@
+{
+  "key": "87fdf3a8dd9a76aa741bb3287fe57a70c1272f14fc0da3cddc1ce82658fbfa3f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0336612e0fb0a39c449eb15db23c56c49e934dc7de7bcf24266b75457b48942e",
+  "content": "{\"entities\":[{\"id\":\"Consort Mei\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Mei fei\" , \"Jiang Caipin\" , \"Consort Jiang\" ] , \"evidence\" : \"Consort Mei (died 755) was an imperial consort of the Chinese dynasty Tang Dynasty... Her actual name was Jiang Caipin (江采蘋), originally called Consort Jiang.\" } , { \"id\" : \"Tang Dynasty\" , \"type\" : \"Organization\" , \"properties\" : {  \n  } , \"evidence\" : \"the Chinese dynasty Tang Dynasty\" } , { \"id\" : \"Emperor Xuanzong\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Emperor Xuanzong of Tang\" } , { \"id\" : \"Gao Lishi\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Gao Lishi, an eunuch official of Emperor Xuanzong\" } , { \"id\" : \"Consort Wu\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Consort Wu, another favorite concubine of Xuanzong\" } , { \"id\" : \"Yang Guifei\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Yang Yuhuan\" ] , \"evidence\" : \"Yang Yuhuan... offered Yuhuan honorable title as Yang Guifei\" } , { \"id\" : \"Li Mao\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"prince Li Mao, Xuanzong son\" } , { \"id\" : \"An Lushan\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"An Lushan began to create a rebellion\" } , { \"id\" : \"Chang'an\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"evidence\" : \"the capital Chang'an\" } , { \"id\" : \"Chengdu\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"evidence\" : \"flee from the capital Chang'an to Chengdu\" } ] , \"relations\" : [ { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Consort Mei\" , \"target_id\" : \"Tang Dynasty\" , \"evidence\" : \"Consort Mei (died 755) was an imperial consort of the Chinese dynasty Tang Dynasty\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Gao Lishi\" , \"target_id\" : \"Emperor Xuanzong\" , \"evidence\" : \"Gao Lishi, an eunuch official of Emperor Xuanzong\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Tang Dynasty\" , \"target_id\" : \"Chang'an\" , \"evidence\" : \"flee from the capital Chang'an\" } ] }",
+  "prompt_tokens": 1677,
+  "cached_tokens": 0,
+  "completion_tokens": 706,
+  "latency_ms": 4639,
+  "reported_cost_usd": 0.0029565,
+  "recorded_at": "2026-12-07T08:05:22.729913+00:00"
+}

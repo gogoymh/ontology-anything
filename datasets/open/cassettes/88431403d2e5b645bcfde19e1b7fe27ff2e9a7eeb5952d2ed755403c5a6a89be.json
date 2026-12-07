@@ -1,0 +1,13 @@
+{
+  "key": "88431403d2e5b645bcfde19e1b7fe27ff2e9a7eeb5952d2ed755403c5a6a89be",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b91cfe62a73eb749dd946f9593c6a6f4ace48ef204be8998855a43380c286337",
+  "content": "E|e1|Person|프랑크 베옌스 박사|s1\nE|e2|Organization|루뱅대학|s1\nE|e3|Location|벨기에|s1\nE|e4|Person|케리 장관|s2\nE|e5|Location|워싱턴DC|s2\nE|e6|Organization|국무부 청사|s2\nE|e7|Person|윤병세 외교부 장관|s2\nE|e8|Person|최세윤|s3\nE|e9|Location|울주|s3\nE|e10|Person|브라이언 키니|s4\nE|e11|Person|A씨|s5\nE|e12|Location|일본|s5\nE|e13|Location|교토|s5\nR|LOCATED_IN|e2|e3|s1\nR|WORKS_FOR|e1|e2|s1\nR|LOCATED_IN|e6|e5|s2\nR|WORKS_FOR|e4|e6|s2\nR|WORKS_FOR|e7|e6|s2\nR|WITHIN|e5|A1|s2\nR|WITHIN|e13|e12|s5\nR|WITHIN|e12|A2|s5\nR|WORKS_FOR|e11|e13|s5",
+  "prompt_tokens": 781,
+  "cached_tokens": 0,
+  "completion_tokens": 331,
+  "latency_ms": 2118,
+  "reported_cost_usd": 0.0002105,
+  "recorded_at": "2026-12-07T08:28:33.187237+00:00"
+}

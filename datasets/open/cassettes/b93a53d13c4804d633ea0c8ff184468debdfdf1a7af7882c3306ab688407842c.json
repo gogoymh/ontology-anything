@@ -1,0 +1,13 @@
+{
+  "key": "b93a53d13c4804d633ea0c8ff184468debdfdf1a7af7882c3306ab688407842c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d52a4eb21a35f2caef010b5b587614db9a10350de229ca8125f21bc8f8826977",
+  "content": "E|e1|Organization|Arcade Fire|s1\nE|e2|Location|US|s1\nE|e3|Location|UK|s1\nE|e4|Organization|Merge Records|s3\nE|e5|Organization|Neon Bible|s1\nE|e6|Organization|Funeral|s4\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|SUBSIDIARY_OF|e5|e1|s1\nR|SUBSIDIARY_OF|e6|e1|s1\nR|SUBSIDIARY_OF|e4|e1|s1",
+  "prompt_tokens": 698,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 1330,
+  "reported_cost_usd": 0.0001326,
+  "recorded_at": "2026-12-07T08:18:42.806064+00:00"
+}

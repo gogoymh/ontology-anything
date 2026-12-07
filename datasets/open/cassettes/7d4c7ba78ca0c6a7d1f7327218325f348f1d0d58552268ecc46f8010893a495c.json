@@ -1,0 +1,13 @@
+{
+  "key": "7d4c7ba78ca0c6a7d1f7327218325f348f1d0d58552268ecc46f8010893a495c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5505c260fd79a704bf7148d8f5a9e5818ff6cf3862feb3716f770d0631cb696b",
+  "content": "{\"entities\":[{\"id\":\"Johnny Depp\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"조니 뎁\"],\"evidence\":\"조니 뎁이\"},{\"id\":\"Marlon Brando\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"말론브랜도\"],\"evidence\":\"말론브랜도는\"},{\"id\":\"Siwon\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"시원\"],\"evidence\":\"시원처럼\"},{\"id\":\"Korea National University of Transportation\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"한국 교통대 철도대학\"],\"evidence\":\"한국 교통대 철도대학\"},{\"id\":\"Lee Hyun-do\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"이현도\"],\"evidence\":\"가수 이현도 씨가\"},{\"id\":\"MBC\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"MBC\"],\"evidence\":\"MBC '황금어장 라디오스타’\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"Korea National University of Transportation\",\"target_id\":\"Korea National University of Transportation\",\"evidence\":\"한국 교통대 철도대학 재학생이\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Lee Hyun-do\",\"target_id\":\"MBC\",\"evidence\":\"이현도 씨가 지난 7일 방송된 MBC '황금어장 라디오스타’에 출연해\",\"id\":\"rel_2\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1396,
+  "cached_tokens": 0,
+  "completion_tokens": 315,
+  "latency_ms": 2866,
+  "reported_cost_usd": 0.001643,
+  "recorded_at": "2026-12-07T08:06:17.133940+00:00"
+}

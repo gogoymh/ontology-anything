@@ -1,0 +1,13 @@
+{
+  "key": "521230da4b7e18080c2a7caa15d81bc3ae165ba116263d395215c65a78e4c115",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5d83cc0b8ec9d633281061d0b45d137b712e561ce9935976c08934b461e22d3f",
+  "content": "E|e1|Person|Mercè Rodoreda|s1\nE|e2|Location|Catalonia|s1\nE|e3|Location|Barcelona|s3\nE|e4|Location|Gràcia district|s3\nE|e5|Organization|Harold Bloom's The Western Canon|s4\nE|e6|Location|Catalonia|s6\nE|e7|Location|Barcelona|s7\nE|e8|Location|the Second Spanish Republic|s7\nE|e9|Location|the Spanish Civil War|s7\nR|CITIZEN_OF|e1|e2|s1\nR|LOCATED_IN|e3|e2|s3\nR|WITHIN|e4|e3|s3\nR|WORKS_FOR|e1|e5|s4\nR|LOCATED_IN|e3|e2|s7\nR|WITHIN|e8|e2|s7\nR|WITHIN|e9|e2|s7",
+  "prompt_tokens": 821,
+  "cached_tokens": 0,
+  "completion_tokens": 233,
+  "latency_ms": 1728,
+  "reported_cost_usd": 0.0001753,
+  "recorded_at": "2026-12-07T08:18:41.472206+00:00"
+}

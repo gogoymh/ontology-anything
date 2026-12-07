@@ -1,0 +1,13 @@
+{
+  "key": "91f3587cd164937478afc147c20dc56381f4780f4df8d72b407322f4da21e537",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e87f399586e0d33dc22cb5a83b7f5c52feb4b46f949192f62d6f5fdf9209e507",
+  "content": "{\"entities\":[{\"id\":\"노진구\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"노진구\"],\"evidence\":\"노진구와 도라에몽의 끈끈한 우정\"},{\"id\":\"도라에몽\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"도라에몽\"],\"evidence\":\"노진구와 도라에몽의 끈끈한 우정\"},{\"id\":\"노다메\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"노다메\"],\"evidence\":\"노다메의 내적 갈등\"},{\"id\":\"신데렐라\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"신데렐라\"],\"evidence\":\"신데렐라의 따뜻한 마음씨\"},{\"id\":\"김 위원장\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"김 위원장\"],\"evidence\":\"김 위원장을 위한 전용 활주로\"},{\"id\":\"평양\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"평양\"],\"evidence\":\"평양 대성구역\"},{\"id\":\"대성구역\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"대성구역\"],\"evidence\":\"평양 대성구역\"},{\"id\":\"강원도\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"강원도\"],\"evidence\":\"강원도 원산 별장\"},{\"id\":\"원산\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"원산\"],\"evidence\":\"강원도 원산 별장\"},{\"id\":\"갈마비행장\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"갈마비행장\"],\"evidence\":\"갈마비행장내\"},{\"id\":\"평안남도\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"평안남도\"],\"evidence\":\"평안남도 강동\"},{\"id\":\"강동\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"강동\"],\"evidence\":\"평안남도 강동\"},{\"id\":\"묘향산\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"묘향산\"],\"evidence\":\"묘향산에 있는 것으로\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"대성구역\",\"target_id\":\"평양\",\"evidence\":\"평양 대성구역\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WITHIN\",\"source_id\":\"원산\",\"target_id\":\"강원도\",\"evidence\":\"강원도 원산 별장\",\"id\":\"rel_2\",\"properties\":{\n  }},{\"type\":\"WITHIN\",\"source_id\":\"강동\",\"target_id\":\"평안남도\",\"evidence\":\"평안남도 강동\",\"id\":\"rel_3\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1365,
+  "cached_tokens": 0,
+  "completion_tokens": 609,
+  "latency_ms": 3931,
+  "reported_cost_usd": 0.0025095,
+  "recorded_at": "2026-12-07T08:07:29.859962+00:00"
+}

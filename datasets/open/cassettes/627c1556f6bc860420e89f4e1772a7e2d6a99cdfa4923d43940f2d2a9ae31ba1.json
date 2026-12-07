@@ -1,0 +1,13 @@
+{
+  "key": "627c1556f6bc860420e89f4e1772a7e2d6a99cdfa4923d43940f2d2a9ae31ba1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "da96762b27cd79c484422b09d240530fcac89079d5afa5c57d92c2e40cf6d078",
+  "content": "{\"entities\":[{\"id\":\"대한민국\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국에 첫 금메달 소식이 들린\"},{\"id\":\"KBS\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"KBS 뉴스에 소개된\"},{\"id\":\"이상화\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상화의 허벅지 둘레입니다.\"},{\"id\":\"미국 연방 하원\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국 연방 하원은 2007년 7월\"},{\"id\":\"미국\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국 연방 하원\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"이상화\",\"target_id\":\"KBS\",\"evidence\":\"KBS 뉴스에 소개된 이상화\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"미국 연방 하원\",\"target_id\":\"미국\",\"evidence\":\"미국 연방 하원\",\"id\":\"rel_2\",\"properties\":{}}]}",
+  "prompt_tokens": 1371,
+  "cached_tokens": 0,
+  "completion_tokens": 240,
+  "latency_ms": 2391,
+  "reported_cost_usd": 0.0014055,
+  "recorded_at": "2026-12-07T08:07:20.195522+00:00"
+}

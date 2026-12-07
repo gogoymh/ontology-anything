@@ -1,0 +1,13 @@
+{
+  "key": "3e2c35a4d1fa8b15a4c8b8eed86a6125ed810304b01169f408a06cd74330058b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "71a3af72b7707e184c8fe74f27250543ee5556287d548a9dc43cf24da8a382cb",
+  "content": "E|e1|Organization|Portland Golf Club|s1\nE|e2|Location|United States|s1\nE|e3|Location|Portland|s1\nE|e4|Location|Oregon|s1\nE|e5|Location|Raleigh Hills|s2\nE|e6|Location|Washington County|s2\nE|e7|Location|Beaverton|s2\nE|e8|Person|Ben Hogan|s6\nE|e9|Organization|PGA Championship|s5\nE|e10|Organization|PGC|s7\nE|e11|Organization|Ryder Cup|s7\nE|e12|Organization|U.S. team|s9\nE|e13|Organization|Great Britain|s9\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|LOCATED_IN|e1|e5|s2\nR|WITHIN|e5|e6|s2\nR|WITHIN|e3|e6|s2\nR|WITHIN|e6|e4|s2\nR|LOCATED_IN|e1|e7|s2\nR|WITHIN|e7|e3|s2\nR|WITHIN|e3|e4|s2\nR|FOUNDED_BY|e1|e14|s3\nE|e14|Person|nine businessmen|s3\nR|WORKS_FOR|e8|e1|s6\nR|WORKS_FOR|e8|e9|s6\nR|WORKS_FOR|e8|e10|s7\nR|WORKS_FOR|e8|e11|s7\nR|WORKS_FOR|e12|e1|s9\nR|WORKS_FOR|e13|e1|s9",
+  "prompt_tokens": 820,
+  "cached_tokens": 0,
+  "completion_tokens": 449,
+  "latency_ms": 2503,
+  "reported_cost_usd": 0.0002616,
+  "recorded_at": "2026-12-07T08:18:29.420713+00:00"
+}

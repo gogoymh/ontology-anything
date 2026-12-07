@@ -1,0 +1,13 @@
+{
+  "key": "8b6c4446dc9f5ac53ce356e504e7635aea72fca972f6461586d90b3fd22fc548",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "505935b9945fd12187c0f89cbe7485f50d7510f15e2dd89721fa7134ff83d80e",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1768,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Unknown Subsidiary\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1768,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Unknown City\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1768,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1768,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Unknown Country\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1768,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1042,
+  "cached_tokens": 0,
+  "completion_tokens": 538,
+  "latency_ms": 3701,
+  "reported_cost_usd": 0.002135,
+  "recorded_at": "2026-12-07T08:04:24.183657+00:00"
+}

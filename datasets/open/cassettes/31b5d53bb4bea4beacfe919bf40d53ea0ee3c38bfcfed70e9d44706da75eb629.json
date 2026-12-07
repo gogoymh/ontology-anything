@@ -1,0 +1,13 @@
+{
+  "key": "31b5d53bb4bea4beacfe919bf40d53ea0ee3c38bfcfed70e9d44706da75eb629",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4f86ddf82276ca5812ffcfb8d2924ef385ee0452374711c83f256600cafaecc9",
+  "content": "E|e1|Person|존 메이어|s2\nE|e2|Location|잠실 보조경기장|s2\nE|e3|Organization|오릭스|s3\nE|e4|Person|이대호|s3\nE|e5|Person|가네코 지히로|s3\nE|e6|Person|마크 월버그|s4\nR|WORKS_FOR|e1|e7|s2\nR|LOCATED_IN|e7|e8|s2\nR|WORKS_FOR|e4|e3|s3\nR|WORKS_FOR|e5|e3|s3\nR|WORKS_FOR|e6|e9|s4",
+  "prompt_tokens": 768,
+  "cached_tokens": 0,
+  "completion_tokens": 167,
+  "latency_ms": 1356,
+  "reported_cost_usd": 0.0001436,
+  "recorded_at": "2026-12-07T08:28:27.137329+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "db3fb456b83c3e7c85022f1e41c35f62c025f0ca27409a1eda36a25cc4930b37",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b0e0d6ebaa173d40a1bfd4cea468f9670da56cee5bb11e4fd5ba79542f5b9a6d",
+  "content": "{\"entities\":[{\"id\":\"Low Pass\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community\"},{\"id\":\"Lane County\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Lane County\"},{\"id\":\"Oregon\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Oregon\"},{\"id\":\"United States\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"Long Tom River\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Long Tom River\"},{\"id\":\"Blachly\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Blachly\"},{\"id\":\"Cheshire\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Cheshire\"},{\"id\":\"Coast Range\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Coast Range mountains\"},{\"id\":\"High Pass\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"High Pass\"},{\"id\":\"Bureau of Land Management\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Bureau of Land Management\"},{\"id\":\"United States Board on Geographic Names\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"United States Board on Geographic Names\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"Low Pass\",\"target_id\":\"Lane County\",\"evidence\":\"Low Pass is an unincorporated community in Lane County\",\"id\":\"rel_1\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Lane County\",\"target_id\":\"Oregon\",\"evidence\":\"Lane County, Oregon\",\"id\":\"rel_2\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Oregon\",\"target_id\":\"United States\",\"evidence\":\"Oregon, United States\",\"id\":\"rel_3\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1303,
+  "cached_tokens": 0,
+  "completion_tokens": 426,
+  "latency_ms": 2649,
+  "reported_cost_usd": 0.0019295,
+  "recorded_at": "2026-12-07T08:02:02.997995+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "22f1cc0c7c98b718f4809d5d54f7be569303c15fffc4f8bb13c1f584a8e92196",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8af6338b1eaed0bdf9a3ebd996b9da12e8efef3d500a5627d9f36b49b2d2a523",
+  "content": "E|e1|Person|Maggie Simpson|s1,s2\nE|e2|Organization|The Simpsons|s1,s7\nE|e3|Organization|20th Century Fox|s8\nE|e4|Person|James L. Brooks|s3,s5\nE|e5|Person|David Silverman|s4\nE|e6|Person|Al Jean|s5\nE|e7|Person|David Mirkin|s5\nE|e8|Person|Michael Price|s5\nE|e9|Person|Joel H. Cohen|s5,s6\nE|e10|Person|Matt Groening|s6\nE|e11|Location|USA|s10\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e4|e2|s3\nR|WORKS_FOR|e5|e2|s4\nR|WORKS_FOR|e6|e2|s5\nR|WORKS_FOR|e7|e2|s5\nR|WORKS_FOR|e8|e2|s5\nR|WORKS_FOR|e9|e2|s5\nR|WORKS_FOR|e10|e2|s6\nR|WITHIN|e11|A1|s10",
+  "prompt_tokens": 855,
+  "cached_tokens": 0,
+  "completion_tokens": 301,
+  "latency_ms": 2095,
+  "reported_cost_usd": 0.0002059,
+  "recorded_at": "2026-12-07T08:18:54.057263+00:00"
+}

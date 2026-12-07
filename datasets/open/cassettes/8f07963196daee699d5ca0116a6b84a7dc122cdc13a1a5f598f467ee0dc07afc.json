@@ -1,0 +1,13 @@
+{
+  "key": "8f07963196daee699d5ca0116a6b84a7dc122cdc13a1a5f598f467ee0dc07afc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e306398887074636d9b3ab808d8d84222f70fe4c709a77226146a482f3fce84c",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"MiST Land South\"\n      },\n      \"aliases\": [\n        \"GFI Russia\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 1537,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"It was created by MiST Land South (renamed as GFI Russia in 2006)\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Russia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1537,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"GFI Russia\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Hacker\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1537,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"The player starts as a character named \\\"Hacker\\\"\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 917,
+  "cached_tokens": 0,
+  "completion_tokens": 410,
+  "latency_ms": 3866,
+  "reported_cost_usd": 0.0016885,
+  "recorded_at": "2026-12-07T08:01:58.963804+00:00"
+}

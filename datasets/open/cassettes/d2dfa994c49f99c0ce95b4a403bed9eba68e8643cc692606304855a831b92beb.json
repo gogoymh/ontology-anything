@@ -1,0 +1,13 @@
+{
+  "key": "d2dfa994c49f99c0ce95b4a403bed9eba68e8643cc692606304855a831b92beb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bc987ece35ad7c5c9b24609b100dd5bcbf3e06ad4ad5fabc90cfb2d5b6159786",
+  "content": "{\"entities\":[{\"id\":\"Melissa Manchester\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"멜리사 멘체스터\" ] , \"evidence\" : \"멜리사 멘체스터\" } , { \"id\" : \"Police\" , \"type\" : \"Organization\" , \"properties\" : { } , \"aliases\" : [ \"경찰\" ] , \"evidence\" : \"경찰\" } , { \"id\" : \"Saenuri Party\" , \"type\" : \"Organization\" , \"properties\" : { } , \"aliases\" : [ \"새누리당\" ] , \"evidence\" : \"새누리당\" } , { \"id\" : \"Park Geun-hye\" , \"type\" : \"Person\" , \"properties\" : { } , \"aliases\" : [ \"박근혜\" ] , \"evidence\" : \"박근혜\" } , { \"id\" : \"Statham\" , \"type\" : \"Person\" , \"properties\" : { } , \"aliases\" : [ \"스타뎀\" ] , \"evidence\" : \"스타뎀\" } , { \"id\" : \"Kim Sang-seok\" , \"type\" : \"Person\" , \"properties\" : { } , \"aliases\" : [ \"김상석\" ] , \"evidence\" : \"김상석\" } ] , \"relations\" : [ { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Park Geun-hye\" , \"target_id\" : \"Saenuri Party\" , \"evidence\" : \"새누리당 박근혜 후보\" , \"id\" : \"rel_1\" , \"properties\" : { } } ] }",
+  "prompt_tokens": 1340,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 3041,
+  "reported_cost_usd": 0.001801,
+  "recorded_at": "2026-12-07T08:06:10.248414+00:00"
+}

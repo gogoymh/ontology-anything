@@ -1,0 +1,13 @@
+{
+  "key": "1b7c7dc78a5f04b926eaa25f0ac0dd466747ebb9e916b05829e026e8b6774345",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2cdfaa8e7d52f0151f70621ac560e5cdcfaafcbd7db8a4d994c2d4159c58a0b4",
+  "content": "E|e1|Person|Stuart Beattie|s1\nE|e2|Person|Kevin Grevioux|s1\nE|e3|Person|Tom Rosenberg|s2\nE|e4|Person|Gary Lucchesi|s2\nE|e5|Person|Richard Wright|s2\nE|e6|Person|Andrew Mason|s2\nE|e7|Person|Sidney Kimmel|s2\nE|e8|Person|Aaron Eckhart|s3\nE|e9|Person|Bill Nighy|s3\nE|e10|Person|Yvonne Strahovski|s3\nE|e11|Person|Miranda Otto|s3\nE|e12|Person|Jai Courtney|s3\nE|e13|Location|Australia|s1\nE|e14|Location|United States|s5\nE|e15|Organization|I, Frankenstein|s1\nR|WRITTEN_BY|e15|e1|s1\nR|DIRECTED_BY|e15|e1|s1\nR|BASED_ON|e15|e2|s1\nR|PRODUCED_BY|e15|e3|s2\nR|PRODUCED_BY|e15|e4|s2\nR|PRODUCED_BY|e15|e5|s2\nR|PRODUCED_BY|e15|e6|s2\nR|PRODUCED_BY|e15|e7|s2\nR|STARS|e15|e8|s3\nR|STARS|e15|e9|s3\nR|STARS|e15|e10|s3\nR|STARS|e15|e11|s3\nR|STARS|e15|e12|s3\nR|LOCATED_IN|e15|e13|s1\nR|LOCATED_IN|e15|e14|s5\nR|WITHIN|e13|A1|s1\nR|WITHIN|e14|A2|s5",
+  "prompt_tokens": 725,
+  "cached_tokens": 0,
+  "completion_tokens": 490,
+  "latency_ms": 2735,
+  "reported_cost_usd": 0.0002685,
+  "recorded_at": "2026-12-07T08:18:41.765842+00:00"
+}

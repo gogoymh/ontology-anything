@@ -1,0 +1,13 @@
+{
+  "key": "111bea30ad477d31d9dd391c22029e3a388e0d038ff702cbc1b8e77f9d6c0353",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "501452a9ce148a2885e06d6eec14c6e8e34585e6d40c95879c5ee213d4ee0103",
+  "content": "E1|Person|성자|s6\nE2|Location|서울|s5\nE3|Organization|보호관찰소|s4\nE4|Location|분당|s4\nE5|Location|한국|s5\nR|WITHIN|E4|E2|s4\nR|WITHIN|E2|E5|s5",
+  "prompt_tokens": 742,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1252,
+  "reported_cost_usd": 0.0001066,
+  "recorded_at": "2026-12-07T08:09:22.091677+00:00"
+}

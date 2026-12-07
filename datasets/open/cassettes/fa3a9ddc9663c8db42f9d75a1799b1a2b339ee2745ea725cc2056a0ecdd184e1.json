@@ -1,0 +1,13 @@
+{
+  "key": "fa3a9ddc9663c8db42f9d75a1799b1a2b339ee2745ea725cc2056a0ecdd184e1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "334492e231cf0f10d72908c7012b7cec81e389186f68a4dd271a74ffeb3b3f37",
+  "content": "E|e1|Person|Pierre Seghers|s1\nE|e2|Location|Paris|s1\nE|e3|Location|Créteil|s1\nE|e4|Location|France|s1\nE|e5|Organization|French Resistance|s2\nE|e6|Organization|Poètes d’aujourd’hui|s3\nE|e7|Organization|Les Editions de Minuit|s4\nE|e8|Organization|International Botev Prize|s5\nE|e9|Organization|Saint Andrews University|s6\nE|e10|Location|Scotland|s6\nE|e11|Location|Montparnasse Cemetery|s7\nE|e12|Location|Musée du Montparnasse|s8\nE|e13|Location|Paris|s8\nR|BORN_IN|e1|e2|s1\nR|DIED_IN|e1|e3|s1\nR|CITIZEN_OF|e1|e4|s1\nR|WORKS_FOR|e1|e5|s2\nR|FOUNDED_BY|e6|e1|s3\nR|FOUNDED_BY|e7|e1|s4\nR|EDUCATED_AT|e1|e9|s6\nR|LOCATED_IN|e9|e10|s6\nR|LOCATED_IN|e11|e13|s7\nR|LOCATED_IN|e12|e13|s8",
+  "prompt_tokens": 827,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 2028,
+  "reported_cost_usd": 0.0002243,
+  "recorded_at": "2026-12-07T08:19:10.204641+00:00"
+}

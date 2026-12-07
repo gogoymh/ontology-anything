@@ -73,7 +73,7 @@ pub fn is_gold_invocation(args: &[String]) -> bool {
     args.iter().any(|a| {
         matches!(
             a.as_str(),
-            "--accuracy" | "--efficiency" | "--live" | "--freeze-baseline" | "--freeze-baseline-v2" | "--tune" | "--worker" | "--ablations"
+            "--accuracy" | "--efficiency" | "--compare" | "--live" | "--freeze-baseline" | "--freeze-baseline-v2" | "--tune" | "--worker" | "--ablations"
         )
     })
 }
@@ -90,6 +90,8 @@ struct Args {
     include_v1: bool,
     tune: bool,
     ablations: bool,
+    compare: bool,
+    write_results: bool,
     worker: bool,
     gold: PathBuf,
     cassettes: PathBuf,
@@ -115,6 +117,8 @@ fn parse(args: &[String]) -> Args {
         include_v1: false,
         tune: false,
         ablations: false,
+        compare: false,
+        write_results: false,
         worker: false,
         gold: PathBuf::from("datasets/gold/manifest.json"),
         cassettes: PathBuf::from("datasets/gold/cassettes"),
@@ -142,6 +146,8 @@ fn parse(args: &[String]) -> Args {
             "--tune" => a.tune = true,
             "--ablations" => a.ablations = true,
             "--worker" => a.worker = true,
+            "--compare" => a.compare = true,
+            "--write" => a.write_results = true,
             "--gold" => a.gold = PathBuf::from(val()),
             "--cassettes" => a.cassettes = PathBuf::from(val()),
             "--split" => a.split = val(),
@@ -161,6 +167,7 @@ fn parse(args: &[String]) -> Args {
                      \t--freeze-baseline-v2                run grounded_v2 on the test split (replay) and write docs/baseline-v2.json\n\
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
+                     \t--compare [--write] [--check]       replay v1, v2 and v3 on --gold and compare them per category (docs/open-benchmark.json)\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
                 );
                 std::process::exit(0);
@@ -956,6 +963,188 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
+const COMPARE_STRATEGIES: [&str; 3] = ["map_reduce_v1", "grounded_v2", "grounded_v3"];
+const COMPARE_PATH: &str = "docs/open-benchmark.json";
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct CompareCell {
+    docs: usize,
+    gold_entities: usize,
+    gold_relations: usize,
+    entities: ontology_engine::bench::accuracy::Prf,
+    /// Boundary-relaxed entity match: same type and one name contains the other
+    /// ("박씨" for gold "박", "Rihanna" for "Barbadian singer Rihanna").
+    entities_relaxed: ontology_engine::bench::accuracy::Prf,
+    /// None when the category has no gold relations (entity-only benchmarks).
+    relations: Option<ontology_engine::bench::accuracy::Prf>,
+    output_facts: usize,
+    unsupported: usize,
+    ufr: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct CompareRow {
+    strategy: String,
+    ai_calls: u64,
+    cost_usd_per_doc: f64,
+    by_category: BTreeMap<String, CompareCell>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct CompareReport {
+    dataset_name: String,
+    dataset_version: String,
+    split: String,
+    price_snapshot: String,
+    rows: Vec<CompareRow>,
+}
+
+fn prf(tp: usize, fp: usize, fn_: usize) -> ontology_engine::bench::accuracy::Prf {
+    let precision = if tp + fp == 0 { 0.0 } else { tp as f64 / (tp + fp) as f64 };
+    let recall = if tp + fn_ == 0 { 0.0 } else { tp as f64 / (tp + fn_) as f64 };
+    let f1 = if precision + recall == 0.0 { 0.0 } else { 2.0 * precision * recall / (precision + recall) };
+    ontology_engine::bench::accuracy::Prf { tp, fp, fn_, precision, recall, f1 }
+}
+
+/// Entity P/R/F1 per category where a prediction matches an unmatched gold entity of the
+/// same type when either normalized name contains the other (spaces ignored).
+fn relaxed_entities(gold: &[GoldDoc], outputs: &[DocOutput]) -> BTreeMap<String, ontology_engine::bench::accuracy::Prf> {
+    use ontology_engine::pipeline::grounded_v2::verify::normalize;
+    let key = |s: &str| normalize(s).replace(' ', "");
+    let mut counts: BTreeMap<String, (usize, usize, usize)> = BTreeMap::new();
+    for g in gold {
+        let c = counts.entry(g.category.clone()).or_default();
+        let Some(out) = outputs.iter().find(|o| o.doc_id == g.id) else {
+            c.2 += g.entities.len();
+            continue;
+        };
+        let gold_names: Vec<Vec<String>> = g.entities.iter().map(|e| std::iter::once(&e.name).chain(&e.aliases).map(|n| key(n)).filter(|n| !n.is_empty()).collect()).collect();
+        let mut matched = vec![false; g.entities.len()];
+        for e in &out.entities {
+            let names: Vec<String> = std::iter::once(&e.name).chain(&e.aliases).map(|n| key(n)).filter(|n| !n.is_empty()).collect();
+            let hit = (0..g.entities.len()).find(|&i| {
+                !matched[i] && g.entities[i].ty == e.ty && gold_names[i].iter().any(|gn| names.iter().any(|n| n.contains(gn.as_str()) || gn.contains(n.as_str())))
+            });
+            match hit {
+                Some(i) => {
+                    matched[i] = true;
+                    c.0 += 1;
+                }
+                None => c.1 += 1,
+            }
+        }
+        c.2 += matched.iter().filter(|m| !**m).count();
+    }
+    counts.into_iter().map(|(k, (tp, fp, fn_))| (k, prf(tp, fp, fn_))).collect()
+}
+
+fn round6(v: f64) -> f64 {
+    (v * 1e6).round() / 1e6
+}
+
+/// Replays every strategy on one gold manifest (offline cassettes) and reports entity and
+/// relation P/R/F1 per category. `--write` stores the result; `--check` fails on missing
+/// cassettes, extraction errors, or numbers that drift from the stored result.
+fn compare(a: &Args) {
+    let started = Instant::now();
+    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let mut failures = split.check_dataset();
+    println!("=== Strategy comparison: {} v{} / {} split ({} docs) ===", split.manifest.dataset_name, split.manifest.version, a.split, split.split.docs.len());
+    let mut gold_counts: BTreeMap<String, (usize, usize)> = BTreeMap::new();
+    for d in &split.split.docs {
+        let c = gold_counts.entry(d.category.clone()).or_default();
+        c.0 += d.entities.len();
+        c.1 += d.relations.len();
+    }
+    let mut rows = Vec::new();
+    for strategy in COMPARE_STRATEGIES {
+        let run = spawn_worker(a, strategy, &a.split, "full", None, None, false, true);
+        let m = metrics(&split, &run, None);
+        let outs: Vec<DocOutput> = run.docs.iter().map(|d| d.output.clone()).collect();
+        let relaxed = relaxed_entities(&split.split.docs, &outs);
+        if m.cassette_misses > 0 {
+            failures.push(format!("{strategy}: {} cassette misses (record with --live --include-v1 --gold {})", m.cassette_misses, a.gold.display()));
+        }
+        for e in m.errors.iter().take(3) {
+            failures.push(format!("{strategy}: extraction error: {e}"));
+        }
+        let by_category = m
+            .accuracy
+            .by_category
+            .iter()
+            .map(|(cat, c)| {
+                let (ge, gr) = gold_counts.get(cat).copied().unwrap_or_default();
+                let round = |p: ontology_engine::bench::accuracy::Prf| ontology_engine::bench::accuracy::Prf { precision: round6(p.precision), recall: round6(p.recall), f1: round6(p.f1), ..p };
+                let cell = CompareCell {
+                    docs: c.docs,
+                    gold_entities: ge,
+                    gold_relations: gr,
+                    entities: round(c.entities),
+                    entities_relaxed: round(relaxed.get(cat).copied().unwrap_or_default()),
+                    relations: (gr > 0).then(|| round(c.relations)),
+                    output_facts: c.output_facts,
+                    unsupported: c.unsupported,
+                    ufr: round6(c.ufr),
+                };
+                (cat.clone(), cell)
+            })
+            .collect();
+        rows.push(CompareRow { strategy: strategy.to_string(), ai_calls: m.ai_calls, cost_usd_per_doc: round6(m.cost_usd_per_doc), by_category });
+    }
+    let report = CompareReport {
+        dataset_name: split.manifest.dataset_name.clone(),
+        dataset_version: split.manifest.version.clone(),
+        split: a.split.clone(),
+        price_snapshot: PriceTable::frozen().snapshot.clone(),
+        rows,
+    };
+    let cats: Vec<String> = gold_counts.keys().cloned().collect();
+    for cat in &cats {
+        let (ge, gr) = gold_counts[cat];
+        println!("\n[{cat}] {} docs, {ge} gold entities, {gr} gold relations", report.rows[0].by_category.get(cat).map(|c| c.docs).unwrap_or(0));
+        println!("  {:<14} {:>7} {:>7} {:>7} {:>9}   {:>7} {:>7} {:>7}   {:>8}", "strategy", "ent P", "ent R", "ent F1", "relaxed", "rel P", "rel R", "rel F1", "UFR");
+        for r in &report.rows {
+            let Some(c) = r.by_category.get(cat) else { continue };
+            let rel = c.relations.map(|p| format!("{:>7.3} {:>7.3} {:>7.3}", p.precision, p.recall, p.f1)).unwrap_or_else(|| format!("{:>7} {:>7} {:>7}", "-", "-", "-"));
+            println!("  {:<14} {:>7.3} {:>7.3} {:>7.3} {:>9.3}   {}   {:>7.3}%", r.strategy, c.entities.precision, c.entities.recall, c.entities.f1, c.entities_relaxed.f1, rel, c.ufr * 100.0);
+        }
+    }
+    println!();
+    for r in &report.rows {
+        println!("  {:<14} {:>5} AI calls  ${:.6}/doc", r.strategy, r.ai_calls, r.cost_usd_per_doc);
+    }
+    if a.write_results {
+        if failures.is_empty() {
+            write_json(Path::new(COMPARE_PATH), &report);
+            println!("Wrote {COMPARE_PATH}");
+        } else {
+            eprintln!("not writing {COMPARE_PATH}: the run has failures");
+        }
+    } else if a.check {
+        match std::fs::read(COMPARE_PATH).ok().and_then(|b| serde_json::from_slice::<CompareReport>(&b).ok()) {
+            None => failures.push(format!("{COMPARE_PATH} is missing or unreadable: run --compare --write")),
+            Some(stored) if stored.dataset_name != report.dataset_name => {
+                failures.push(format!("{COMPARE_PATH} holds {} results, not {}", stored.dataset_name, report.dataset_name))
+            }
+            Some(stored) if stored != report => failures.push(format!("replay differs from {COMPARE_PATH}: re-run --compare --write and update the README")),
+            Some(_) => {}
+        }
+    }
+    write_json(&PathBuf::from(OUT_DIR).join("compare.json"), &report);
+    println!("Report: target/bench/compare.json | {:.1}s", started.elapsed().as_secs_f64());
+    if failures.is_empty() {
+        println!("Comparison checks: PASS");
+    } else {
+        eprintln!("Comparison checks: FAIL");
+        for f in &failures {
+            eprintln!("  - {f}");
+        }
+        if a.check {
+            std::process::exit(1);
+        }
+    }
+}
+
 pub async fn run(raw: &[String]) {
     let a = parse(raw);
     if a.worker {
@@ -970,6 +1159,8 @@ pub async fn run(raw: &[String]) {
         tune(&a);
     } else if a.ablations {
         ablations(&a);
+    } else if a.compare {
+        compare(&a);
     } else {
         verdict(&a);
     }

@@ -1,0 +1,13 @@
+{
+  "key": "d7c2815a8f013de05bd39581b964a9741a636fce4df000418e71abd1cccb62f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c81035eaa4e7a2511cd98f6f2694191c72e2625f290fc0f7de96751126adea6",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"일본\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"태평양\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"나리타공항\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"용인서부경찰서\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"경기\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"용인시\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"수지구\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"플린\"\n      }\n    },\n    {\n      \"id\": \"ent_9\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"포티아\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1550,
+  "cached_tokens": 0,
+  "completion_tokens": 431,
+  "latency_ms": 2829,
+  "reported_cost_usd": 0.002068,
+  "recorded_at": "2026-12-07T08:07:54.827363+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "af232cf21f5d1c1abf4fb2f03419be3b6760a0c9f6ef9219597c571a15fe1cee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e98c1acf63dc98a4ae35141396a1071342721c024ac4c20573bb04120a59db61",
+  "content": "{\"entities\":[{\"id\":\"강원\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"강원\"],\"evidence\":\"강원 동해안과 산간\"},{\"id\":\"동해안\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"동해안\"],\"evidence\":\"강원 동해안과 산간\"},{\"id\":\"장백지\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"장백지\"],\"evidence\":\"장백지에 빠지게 했.던 영화\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"동해안\",\"target_id\":\"강원\",\"evidence\":\"강원 동해안\",\"id\":\"rel_0\",\"properties\":{}}]}",
+  "prompt_tokens": 1419,
+  "cached_tokens": 0,
+  "completion_tokens": 138,
+  "latency_ms": 1903,
+  "reported_cost_usd": 0.0011235,
+  "recorded_at": "2026-12-07T08:07:06.152082+00:00"
+}

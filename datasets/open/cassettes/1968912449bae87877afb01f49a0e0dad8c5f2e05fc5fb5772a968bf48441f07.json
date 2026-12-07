@@ -1,0 +1,13 @@
+{
+  "key": "1968912449bae87877afb01f49a0e0dad8c5f2e05fc5fb5772a968bf48441f07",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "eac4350164abef301e81b17e5b3204e5b1ae49c22227bc587e44bbdc595d8064",
+  "content": "E|e1|Person|이재현|s2\nE|e2|Organization|CJ|s2\nE|e3|Person|허씨|s2\nE|e4|Person|전 전 청장|s2\nR|WORKS_FOR|e1|e2|s2\nR|WORKS_FOR|e3|e2|s2\nR?|WORKS_FOR|e4|e2|s2",
+  "prompt_tokens": 733,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 1216,
+  "reported_cost_usd": 0.0001129,
+  "recorded_at": "2026-12-07T08:28:46.377851+00:00"
+}

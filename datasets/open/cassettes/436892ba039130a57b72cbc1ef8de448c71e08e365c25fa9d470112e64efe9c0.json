@@ -1,0 +1,13 @@
+{
+  "key": "436892ba039130a57b72cbc1ef8de448c71e08e365c25fa9d470112e64efe9c0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "884ad791e50db0710259121958f237c9f7ed6ad71547b652094edb539da98937",
+  "content": "E|e1|Person|Rihanna|s1,s2,s3,s5\nE|e2|Organization|The Loud Tour|s1,s2,s4,s5,s6,s7\nE|e3|Location|Barbadian|s1\nE|e4|Location|Americas|s2\nE|e5|Location|Europe|s2\nE|e6|Location|United Kingdom|s4\nE|e7|Location|London|s5\nE|e8|Organization|The O2 Arena|s5\nR|CITIZEN_OF|e1|e3|s1\nR|LOCATED_IN|e2|e4|s2\nR|LOCATED_IN|e2|e5|s2\nR|LOCATED_IN|e2|e6|s4\nR|LOCATED_IN|e2|e7|s5\nR|LOCATED_IN|e8|e7|s5",
+  "prompt_tokens": 730,
+  "cached_tokens": 0,
+  "completion_tokens": 225,
+  "latency_ms": 1606,
+  "reported_cost_usd": 0.000163,
+  "recorded_at": "2026-12-07T08:18:23.463317+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b3269262240e2787770edb1e39c47ee554d3dd315a4d27355c1e287114c43e35",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "091fa7735582facf1e0bc5de2cdcb802f156aa448e10301c4fa8972dbb624448",
+  "content": "{\"entities\":[{\"id\":\"박씨\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"박씨\"],\"evidence\":\"박씨의 딸(32)\"},{\"id\":\"김모\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"김모씨\"],\"evidence\":\"성매매 여성 김모(33)씨\"},{\"id\":\"B 씨\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"B 씨\"],\"evidence\":\"B 씨는 사법시험 합격증이 위조된 것인지\"},{\"id\":\"A 씨\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"A 씨\"],\"evidence\":\"A 씨를 더 의심하지 않았다.\"},{\"id\":\"부산\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"부산\"],\"evidence\":\"부산 지역에서 벌어진\"},{\"id\":\"유시진\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"송중기\"],\"evidence\":\"유시진 대위(송중기)\"},{\"id\":\"강모연\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"송혜교\"],\"evidence\":\"의사 강모연 팀장(송혜교)\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"부산\",\"target_id\":\"부산\",\"evidence\":\"부산 지역\",\"id\":\"rel_1\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1444,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 3077,
+  "reported_cost_usd": 0.001574,
+  "recorded_at": "2026-12-07T08:05:42.589379+00:00"
+}

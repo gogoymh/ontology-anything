@@ -1,0 +1,13 @@
+{
+  "key": "980410e0b6d575a077f638fa92d2c00223b97aff450b510ca5c1383f2f46af1c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "99b5065bfa14d42a3263e8679d477a77eaf39b6ed953bf03535e5bf6370477bc",
+  "content": "E|e1|Person|Consort Mei|s1,s2,s3,s4,s5,s6,s7,s8,s13,s16  \nE|e2|Person|Emperor Xuanzong|s1,s2,s5,s8,s9,s10,s11,s12,s15  \nE|e3|Person|Gao Lishi|s5,s9  \nE|e4|Person|Yang Yuhuan|s9,s10,s11,s12  \nE|e5|Location|Tang Dynasty|s1  \nE|e6|Location|Chang'an|s15  \nE|e7|Location|Chengdu|s15  \nR|LOCATED_IN(e2,e5)|s1,s2,s5  \nR|BORN_IN(e1,e5)|s1  \nR|DIED_IN(e1,e6)|s16  \nR|WORKS_FOR(e3,e2)|s5  \nR|WORKS_FOR(e4,e2)|s11  \nR|WITHIN(e6,e7)|s15  \nR?|CITIZEN_OF(e1,e5)|s1  \nR?|CITIZEN_OF(e2,e5)|s1  \nR?|CITIZEN_OF(e3,e5)|s5  \nR?|CITIZEN_OF(e4,e5)|s11  ",
+  "prompt_tokens": 1081,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 547363,
+  "reported_cost_usd": 0.00033195,
+  "recorded_at": "2026-12-07T08:36:57.883390+00:00"
+}

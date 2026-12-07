@@ -1,0 +1,13 @@
+{
+  "key": "67b96b4f0873afbd7b4ffe2553a36ce5f1b09ff90854d85d6d9fb5bbcbea620f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "fbfc23c6128022cb1a6f0a2a6ea01b608233218f3ea8847ef549c33c08f3d67b",
+  "content": "E|e1|Person|정부|\nE|e2|Location|지역|\nE|e3|Organization|지역 의사회|\nE|e4|Location|베이징|\nE|e5|Location|상하이스트|\nR|LOCATED_IN|e3|e2|s6\nR|WITHIN|e2|e4|s7\nR|WORKS_FOR|e1|e3|s6",
+  "prompt_tokens": 702,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 1334,
+  "reported_cost_usd": 0.0001106,
+  "recorded_at": "2026-12-07T08:28:29.471086+00:00"
+}

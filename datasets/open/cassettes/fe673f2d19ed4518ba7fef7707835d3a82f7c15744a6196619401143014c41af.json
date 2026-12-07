@@ -1,0 +1,13 @@
+{
+  "key": "fe673f2d19ed4518ba7fef7707835d3a82f7c15744a6196619401143014c41af",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d59b113a24b59b000a45008a133a72d1e95d6044b37a814ef5634e1101d0a906",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Walter Newman\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"American\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"New York City\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Sherman Oaks\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"California\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Los Angeles\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_1\",\n      \"type\": \"CITIZEN_OF\",\n      \"source_id\": \"ent_1\",\n      \"target_id\": \"ent_2\",\n      \"properties\": {}\n    },\n    {\n      \"id\": \"rel_2\",\n      \"type\": \"BORN_IN\",\n      \"source_id\": \"ent_1\",\n      \"target_id\": \"ent_3\",\n      \"properties\": {}\n    },\n    {\n      \"id\": \"rel_3\",\n      \"type\": \"DIED_IN\",\n      \"source_id\": \"ent_1\",\n      \"target_id\": \"ent_4\",\n      \"properties\": {}\n    },\n    {\n      \"id\": \"rel_4\",\n      \"type\": \"WITHIN\",\n      \"source_id\": \"ent_4\",\n      \"target_id\": \"ent_5\",\n      \"properties\": {}\n    },\n    {\n      \"id\": \"rel_5\",\n      \"type\": \"WITHIN\",\n      \"source_id\": \"ent_4\",\n      \"target_id\": \"ent_6\",\n      \"properties\": {}\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1198,
+  "cached_tokens": 0,
+  "completion_tokens": 580,
+  "latency_ms": 3734,
+  "reported_cost_usd": 0.002339,
+  "recorded_at": "2026-12-07T08:04:33.378196+00:00"
+}

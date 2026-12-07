@@ -1,0 +1,13 @@
+{
+  "key": "48fb33f076ebaaf0a5148ec358158c1366e3965955007d4597e95cc7a370f815",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ce8126d16f4b2ec4f44d5ca796313533e1ce35ff77b71657d5d0e0f24fda2156",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"미야비\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"런닝맨\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"과천\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"한국만화박물관\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"인천종합문화예술회관\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1146,
+  "cached_tokens": 0,
+  "completion_tokens": 261,
+  "latency_ms": 2682,
+  "reported_cost_usd": 0.001356,
+  "recorded_at": "2026-12-07T08:07:25.927036+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f82c835777c888cb52086980c4e322e0701d5e1d2d033c140063ab63cfe8ba4a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "edca75830e4565d6e252481ef6f517168efe166d7fe4910bc1e88198bbf8214a",
+  "content": "E|e1|Location|Metacomet Ridge|s1\nE|e2|Location|Metacomet Ridge Mountains|s1\nE|e3|Location|Metacomet Range|s1\nE|e4|Location|southern New England|s1\nE|e5|Location|New Haven|s4\nE|e6|Location|Branford|s4\nE|e7|Location|Long Island Sound|s4\nE|e8|Location|Connecticut River Valley|s4\nE|e9|Location|Massachusetts|s4\nE|e10|Location|northern Franklin County|s4\nE|e11|Location|Vermont|s4\nE|e12|Location|New Hampshire|s4\nR|WITHIN|e1|e4|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e7|s4\nR|WITHIN|e6|e7|s4\nR|WITHIN|e10|e9|s4\nR?|WITHIN|e1|e5|s4\nR?|WITHIN|e1|e6|s4\nR?|WITHIN|e1|e8|s4\nR?|WITHIN|e1|e9|s4\nR?|WITHIN|e1|e10|s4\nR?|WITHIN|e1|e11|s4\nR?|WITHIN|e1|e12|s4",
+  "prompt_tokens": 820,
+  "cached_tokens": 0,
+  "completion_tokens": 360,
+  "latency_ms": 2318,
+  "reported_cost_usd": 0.000226,
+  "recorded_at": "2026-12-07T08:19:00.978628+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "570f0d3ef7e9d711d3670c0484cd936a8d72dde39e6a81e37b9d9ce2bac751da",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bae8504d8e338fc12b7de9810e58cb5084538432121a22094a723d45969068cb",
+  "content": "{\"entities\":[{\"id\":\"베아트리체 달\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"베아트리체 달\"],\"evidence\":\"베아트리체 달\"},{\"id\":\"엠마\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"엠마\"],\"evidence\":\"엠마\"},{\"id\":\"덱스터\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"덱스터\"],\"evidence\":\"덱스터\"},{\"id\":\"허관걸\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"허관걸\"],\"evidence\":\"허관걸\"},{\"id\":\"이란\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"이란\"],\"evidence\":\"이란\"},{\"id\":\"한국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"한국\"],\"evidence\":\"한국\"},{\"id\":\"양희종\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"양희종\"],\"evidence\":\"양희종\"},{\"id\":\"KGC인삼공사\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"KGC인삼공사\"],\"evidence\":\"KGC인삼공사\"},{\"id\":\"김종규\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"김종규\"],\"evidence\":\"김종규\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"양희종\",\"target_id\":\"KGC인삼공사\",\"evidence\":\"양희종(KGC인삼공사)\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"CITIZEN_OF\",\"source_id\":\"양희종\",\"target_id\":\"한국\",\"evidence\":\"한국은 양희종\",\"id\":\"rel_2\",\"properties\":{\n  }},{\"type\":\"CITIZEN_OF\",\"source_id\":\"김종규\",\"target_id\":\"한국\",\"evidence\":\"한국은 ... 김종규가\",\"id\":\"rel_3\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1325,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 3411,
+  "reported_cost_usd": 0.0019285,
+  "recorded_at": "2026-12-07T08:07:58.239925+00:00"
+}

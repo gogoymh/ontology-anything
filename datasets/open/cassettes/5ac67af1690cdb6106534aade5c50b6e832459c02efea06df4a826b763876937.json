@@ -1,0 +1,13 @@
+{
+  "key": "5ac67af1690cdb6106534aade5c50b6e832459c02efea06df4a826b763876937",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "252ef08bcb1afc8507f9fc31eb965834de5ebb3f6fc2785b90ab237ca6a91fe1",
+  "content": "E|e1|Organization|조중방(조선중앙방송)|[s1]\nE|e2|Organization|노동신문|[s1]\nE|e3|Location|대한민국|[s1]\nE|e4|Location|북한|[s1]\nE|e5|Organization|홈플러스 애완동물 판매점|[s3]\nE|e6|Organization|한미관계 보고서|[s4]\nE|e7|Organization|북미관계, 북핵외교, 북한 내부상황 보고서|[s4]\nR|LOCATED_IN|e1|e4|\nR|LOCATED_IN|e2|e4|\nR|LOCATED_IN|e5|e3|\nR|LOCATED_IN|e6|e3|\nR|LOCATED_IN|e7|e3|",
+  "prompt_tokens": 810,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 1581,
+  "reported_cost_usd": 0.0001614,
+  "recorded_at": "2026-12-07T08:28:36.107493+00:00"
+}

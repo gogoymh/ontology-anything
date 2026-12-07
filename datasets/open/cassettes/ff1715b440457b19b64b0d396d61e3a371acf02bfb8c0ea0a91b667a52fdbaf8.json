@@ -1,0 +1,13 @@
+{
+  "key": "ff1715b440457b19b64b0d396d61e3a371acf02bfb8c0ea0a91b667a52fdbaf8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d09c4b385b29dbd1d3b7488eb955893937b9f93134fc9688e89bd4bbca38253e",
+  "content": "{\"entities\":[{\"id\":\"Discovery Institute\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Discovery Institute\"],\"evidence\":\"The leading proponents of ID are associated with the Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"id\":\"United States\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"U.S.\",\"United States\"],\"evidence\":\"based in the United States.\"},{\"id\":\"John E. Jones III\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"John E. Jones III\"],\"evidence\":\"U.S. District Judge John E. Jones III found that intelligent design was not science\"},{\"id\":\"Dover Area School District\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Dover Area School District\"],\"evidence\":\"Kitzmiller v. Dover Area School District trial\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Discovery Institute\",\"target_id\":\"United States\",\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\",\"id\":\"rel_1\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"John E. Jones III\",\"target_id\":\"United States\",\"evidence\":\"U.S. District Judge John E. Jones III\",\"id\":\"rel_2\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1649,
+  "cached_tokens": 0,
+  "completion_tokens": 291,
+  "latency_ms": 2889,
+  "reported_cost_usd": 0.0016975,
+  "recorded_at": "2026-12-07T08:05:29.304750+00:00"
+}

@@ -1,0 +1,200 @@
+{
+  "dataset_name": "ontology-open",
+  "dataset_version": "1.0.0",
+  "split": "test",
+  "price_snapshot": "2026-12-06",
+  "rows": [
+    {
+      "strategy": "map_reduce_v1",
+      "ai_calls": 201,
+      "cost_usd_per_doc": 0.005606,
+      "by_category": {
+        "klue_ner": {
+          "docs": 40,
+          "gold_entities": 331,
+          "gold_relations": 0,
+          "entities": {
+            "tp": 226,
+            "fp": 92,
+            "fn": 105,
+            "precision": 0.710692,
+            "recall": 0.682779,
+            "f1": 0.696456
+          },
+          "entities_relaxed": {
+            "tp": 264,
+            "fp": 54,
+            "fn": 67,
+            "precision": 0.830189,
+            "recall": 0.797583,
+            "f1": 0.813559
+          },
+          "relations": null,
+          "output_facts": 386,
+          "unsupported": 12,
+          "ufr": 0.031088
+        },
+        "redocred": {
+          "docs": 60,
+          "gold_entities": 666,
+          "gold_relations": 641,
+          "entities": {
+            "tp": 431,
+            "fp": 115,
+            "fn": 235,
+            "precision": 0.789377,
+            "recall": 0.647147,
+            "f1": 0.711221
+          },
+          "entities_relaxed": {
+            "tp": 458,
+            "fp": 88,
+            "fn": 208,
+            "precision": 0.838828,
+            "recall": 0.687688,
+            "f1": 0.755776
+          },
+          "relations": {
+            "tp": 113,
+            "fp": 129,
+            "fn": 528,
+            "precision": 0.466942,
+            "recall": 0.176287,
+            "f1": 0.255946
+          },
+          "output_facts": 788,
+          "unsupported": 114,
+          "ufr": 0.14467
+        }
+      }
+    },
+    {
+      "strategy": "grounded_v2",
+      "ai_calls": 100,
+      "cost_usd_per_doc": 0.000177,
+      "by_category": {
+        "klue_ner": {
+          "docs": 40,
+          "gold_entities": 331,
+          "gold_relations": 0,
+          "entities": {
+            "tp": 152,
+            "fp": 67,
+            "fn": 179,
+            "precision": 0.694064,
+            "recall": 0.459215,
+            "f1": 0.552727
+          },
+          "entities_relaxed": {
+            "tp": 190,
+            "fp": 29,
+            "fn": 141,
+            "precision": 0.86758,
+            "recall": 0.574018,
+            "f1": 0.690909
+          },
+          "relations": null,
+          "output_facts": 260,
+          "unsupported": 0,
+          "ufr": 0.0
+        },
+        "redocred": {
+          "docs": 60,
+          "gold_entities": 666,
+          "gold_relations": 641,
+          "entities": {
+            "tp": 419,
+            "fp": 120,
+            "fn": 247,
+            "precision": 0.777365,
+            "recall": 0.629129,
+            "f1": 0.695436
+          },
+          "entities_relaxed": {
+            "tp": 453,
+            "fp": 86,
+            "fn": 213,
+            "precision": 0.840445,
+            "recall": 0.68018,
+            "f1": 0.751867
+          },
+          "relations": {
+            "tp": 109,
+            "fp": 156,
+            "fn": 532,
+            "precision": 0.411321,
+            "recall": 0.170047,
+            "f1": 0.240618
+          },
+          "output_facts": 804,
+          "unsupported": 0,
+          "ufr": 0.0
+        }
+      }
+    },
+    {
+      "strategy": "grounded_v3",
+      "ai_calls": 100,
+      "cost_usd_per_doc": 0.000177,
+      "by_category": {
+        "klue_ner": {
+          "docs": 40,
+          "gold_entities": 331,
+          "gold_relations": 0,
+          "entities": {
+            "tp": 152,
+            "fp": 67,
+            "fn": 179,
+            "precision": 0.694064,
+            "recall": 0.459215,
+            "f1": 0.552727
+          },
+          "entities_relaxed": {
+            "tp": 190,
+            "fp": 29,
+            "fn": 141,
+            "precision": 0.86758,
+            "recall": 0.574018,
+            "f1": 0.690909
+          },
+          "relations": null,
+          "output_facts": 260,
+          "unsupported": 0,
+          "ufr": 0.0
+        },
+        "redocred": {
+          "docs": 60,
+          "gold_entities": 666,
+          "gold_relations": 641,
+          "entities": {
+            "tp": 420,
+            "fp": 119,
+            "fn": 246,
+            "precision": 0.779221,
+            "recall": 0.630631,
+            "f1": 0.697095
+          },
+          "entities_relaxed": {
+            "tp": 454,
+            "fp": 85,
+            "fn": 212,
+            "precision": 0.842301,
+            "recall": 0.681682,
+            "f1": 0.753527
+          },
+          "relations": {
+            "tp": 109,
+            "fp": 157,
+            "fn": 532,
+            "precision": 0.409774,
+            "recall": 0.170047,
+            "f1": 0.240353
+          },
+          "output_facts": 805,
+          "unsupported": 0,
+          "ufr": 0.0
+        }
+      }
+    }
+  ]
+}

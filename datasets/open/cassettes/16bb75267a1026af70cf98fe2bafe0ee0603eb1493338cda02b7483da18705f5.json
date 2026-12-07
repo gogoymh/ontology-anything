@@ -1,0 +1,13 @@
+{
+  "key": "16bb75267a1026af70cf98fe2bafe0ee0603eb1493338cda02b7483da18705f5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "52dfae80426bb16d758da4e444e0dd0d63bce7df5d8d9aa9f03bb23e856370f2",
+  "content": "E|e1|Location|Mitchell|s1\nE|e2|Location|Madison County|s1\nE|e3|Location|Illinois|s1\nE|e4|Location|Interstate 270|s2\nE|e5|Location|Illinois Route 203|s2\nE|e6|Location|U.S. Highway 66|s3\nE|e7|Location|East St. Louis|s4\nE|e8|Location|Metro East region|s5\nE|e9|Location|St. Louis|s6\nE|e10|Location|Granite City|s8\nE|e11|Location|Pontoon Beach|s8\nE|e12|Location|Edwardsville|s8\nE|e13|Location|Hartford|s8\nE|e14|Location|Gateway Commercial Business Center|s11\nE|e15|Location|Luna Cafe|s12\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e1|e3|s1\nR?|LOCATED_IN|e1|e7|s4\nR?|LOCATED_IN|e1|e8|s5\nR?|LOCATED_IN|e8|e9|s5\nR|WITHIN|e1|e8|s5\nR|WITHIN|e1|e9|s6\nR|WITHIN|e1|e10|s8\nR|WITHIN|e1|e11|s8\nR|WITHIN|e1|e12|s8\nR|WITHIN|e1|e13|s8\nR|WITHIN|e1|e14|s11\nR|WITHIN|e1|e15|s12",
+  "prompt_tokens": 791,
+  "cached_tokens": 0,
+  "completion_tokens": 435,
+  "latency_ms": 2562,
+  "reported_cost_usd": 0.0002531,
+  "recorded_at": "2026-12-07T08:27:46.181352+00:00"
+}

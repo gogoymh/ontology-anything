@@ -1,0 +1,13 @@
+{
+  "key": "f1e8632023fdc12a2e20d7ef6364a4f3d1c096c4bcb4a27d1c3d437e9a53007a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9c3b99f2850e35f628d290891048388968b7fb60f1a00ba66b14dfba1e15aa74",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"북\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"북한\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"북한이 조중방(조선중앙방송)과 노동신문 등 관영매체를 통해\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"조중방\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"조선중앙방송\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"조중방(조선중앙방송)\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"노동신문\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"노동신문 등 관영매체를 통해\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"대한민국\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"대한민국에 대해 심리적 압박을 가하고 있습니다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"홈플러스\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"최근 홈플러스 애완동물 판매점에서\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1130,
+  "cached_tokens": 0,
+  "completion_tokens": 670,
+  "latency_ms": 3690,
+  "reported_cost_usd": 0.002575,
+  "recorded_at": "2026-12-07T08:06:39.102540+00:00"
+}

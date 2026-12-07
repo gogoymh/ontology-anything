@@ -1,0 +1,13 @@
+{
+  "key": "5175db913c6e0da51c18841b64f5b03724b9cbd3055dbd6084ca620a55eddf21",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30672c5f17b45936ed7f155ec180d54212b9091ef2e850de7b6c79b34eb7d1e7",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"12th Division\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Northern Territory Force\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 845,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Australian Army\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 845,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Northern Territory Force was an Australian Army force\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Northern Territory\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 845,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"protecting the Northern Territory\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Darwin\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 845,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"based near Darwin\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"northern Australia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 845,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"northern Australia\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1096,
+  "cached_tokens": 0,
+  "completion_tokens": 621,
+  "latency_ms": 3612,
+  "reported_cost_usd": 0.002411,
+  "recorded_at": "2026-12-07T08:03:40.098703+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6ee407eb855a3b15f74bf73444b6365e88b64db457094472276f93a3970f4066",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b1c462357b5428cd7e3d90ce4ad05b39eef47d31c643e721d9506d8e757502ef",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"조니 뎁\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"말론브랜도\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"시원\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"한국 교통대 철도대학\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"이현도\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"MBC\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_1\"\n  ]\n}",
+  "prompt_tokens": 1342,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 2301,
+  "reported_cost_usd": 0.001598,
+  "recorded_at": "2026-12-07T08:06:19.435813+00:00"
+}

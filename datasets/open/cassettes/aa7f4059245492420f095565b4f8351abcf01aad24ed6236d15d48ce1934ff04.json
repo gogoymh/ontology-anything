@@ -1,0 +1,13 @@
+{
+  "key": "aa7f4059245492420f095565b4f8351abcf01aad24ed6236d15d48ce1934ff04",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "facfe22270909c653c1f52f4f6d54912824a9082a3fd7222f1071fd6b52e5716",
+  "content": "E|e1|Person|Conrad Oberon Johnson|s1,s2,s5,s6,s7,s8,s10,s12\nE|e2|Location|Houston|s1,s2,s5,s12\nE|e3|Location|Texas|s1,s2\nE|e4|Organization|Texas Bandmasters Hall of Fame|s1\nE|e5|Location|Victoria|s2\nE|e6|Organization|Yates High School|s3\nE|e7|Organization|Houston College for Negroes|s3\nE|e8|Organization|Wiley College|s3\nE|e9|Organization|Omega Psi Phi Fraternity|s4\nE|e10|Organization|Kashmere High School|s5,s10\nE|e11|Organization|Kashmere Stage Band|s8\nE|e12|Organization|Count Basie|s6\nE|e13|Organization|Erskine Hawkins|s7\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|BORN_IN|e1|e5|s2\nR|WITHIN|e5|e3|s2\nR|WITHIN|e2|e3|s2\nR|EDUCATED_AT|e1|e6|s3\nR|EDUCATED_AT|e1|e7|s3\nR|EDUCATED_AT|e1|e8|s3\nR|WORKS_FOR|e1|e10|s5\nR|WORKS_FOR|e1|e11|s8\nR|WORKS_FOR|e1|e12|s6\nR|WORKS_FOR|e1|e13|s7\nR|DIED_IN|e1|e2|s12\nR|WITHIN|e2|e3|s12",
+  "prompt_tokens": 916,
+  "cached_tokens": 0,
+  "completion_tokens": 446,
+  "latency_ms": 4273,
+  "reported_cost_usd": 0.00027,
+  "recorded_at": "2026-12-07T08:27:50.457341+00:00"
+}

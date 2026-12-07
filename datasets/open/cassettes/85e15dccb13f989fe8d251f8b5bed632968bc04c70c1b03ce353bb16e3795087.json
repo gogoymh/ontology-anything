@@ -1,0 +1,13 @@
+{
+  "key": "85e15dccb13f989fe8d251f8b5bed632968bc04c70c1b03ce353bb16e3795087",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3edfc87b31c654cb5adf32ec558c3e5f7082c317ac6b71ba3a3f9c9bb88ae604",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Discovery Institute\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"United States\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"John E. Jones III\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Dover Area School District\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_2\"\n  ]\n}\n```",
+  "prompt_tokens": 1184,
+  "cached_tokens": 0,
+  "completion_tokens": 227,
+  "latency_ms": 1761,
+  "reported_cost_usd": 0.001273,
+  "recorded_at": "2026-12-07T08:05:31.066882+00:00"
+}

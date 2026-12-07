@@ -1,0 +1,13 @@
+{
+  "key": "ff041269ef766e2fcea1c4d0c3249985db50958bc74d5279e94f2bf369db594b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2b828f17c609f503f0d017fc34b200b043e5da8e6e56bc3080486513cb758c07",
+  "content": "E|e1|Organization|Discovery Institute|s4,s8\nE|e2|Person|John E. Jones III|s11\nE|e3|Location|United States|s4,s10\nE|e4|Organization|Dover Area School District|s10\nR|LOCATED_IN|e1|e3|s4\nR|WORKS_FOR|e2|e4|s10",
+  "prompt_tokens": 1134,
+  "cached_tokens": 0,
+  "completion_tokens": 98,
+  "latency_ms": 1173,
+  "reported_cost_usd": 0.0001526,
+  "recorded_at": "2026-12-07T08:28:02.133320+00:00"
+}

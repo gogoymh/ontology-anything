@@ -1,0 +1,13 @@
+{
+  "key": "1a041fa5434b4140f7af7130ea6b971302e3d225f6253ce54aa46956cd44d8b2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "06102d974db4b7e7c5a1956e1f223008f25804d6ed533f97087cbc7cc8c41d70",
+  "content": "E|e1|Person|Johannes Cuspinianus|s1,s2,s3,s4,s5,s6,s7,s8  \nE|e2|Location|Spießheim|s2  \nE|e3|Location|Schweinfurt|s2  \nE|e4|Location|Franconia|s2  \nE|e5|Organization|University of Vienna|s3,s4  \nR|LOCATED_IN(e5,e4)|s3,s4  \nR|BORN_IN(e1,e2)|s2  \nR|WITHIN(e2,e3)|s2  \nR|CITIZEN_OF(e1,e4)|s2  \nR|EDUCATED_AT(e1,e5)|s2  \nR|WORKS_FOR(e1,e5)|s3  \nR|WORKS_FOR(e1,e5)|s4  \nR?|FOUNDED_BY(e5,e1)|s3,s4  ",
+  "prompt_tokens": 740,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 543134,
+  "reported_cost_usd": 0.0002316,
+  "recorded_at": "2026-12-07T08:37:07.046436+00:00"
+}

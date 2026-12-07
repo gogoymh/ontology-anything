@@ -1,0 +1,13 @@
+{
+  "key": "b069a3c47637141ee14b029a990fc5e34f1cce4fe79330da3ac2321b23eaaa4f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f34af508a1623a56c54c2f218053b780982cfbf758454ff0fff5b8429e77f343",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"이란\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 194,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"이란영화\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"대한항공\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 194,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"대한항공은\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"조진웅\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 194,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"조진웅씨\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"주이\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 194,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"주이의\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"브래드 피트\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 194,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"브래드 피트\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1069,
+  "cached_tokens": 0,
+  "completion_tokens": 588,
+  "latency_ms": 4670,
+  "reported_cost_usd": 0.0022985,
+  "recorded_at": "2026-12-07T08:07:20.873376+00:00"
+}

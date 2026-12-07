@@ -1,0 +1,13 @@
+{
+  "key": "fc35768cd94c73e8c58a74c1375a5f9355b84feaecc6759d96c1dbc8923eda94",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "cd60af6bf2d57c88ab30445fdc3c8495b20279e6a8a27e00b98656c85291a4fa",
+  "content": "E|e1|Organization|Hutchinson Commons|s1\nE|e2|Organization|Hutchinson Hall|s1\nE|e3|Organization|the hall of Christ Church|s1\nE|e4|Organization|Christ Church|s1\nE|e5|Organization|Oxford University|s1\nE|e6|Location|Chicago|s3\nE|e7|Location|Hyde Park|s3\nE|e8|Organization|the university|s2\nE|e9|Organization|University of Chicago|s1\nE|e10|Person|Charles L. Hutchinson|s5\nE|e11|Organization|the banker|s5\nE|e12|Organization|philanthropist|s5\nE|e13|Organization|university trustee and treasurer|s5\nR|LOCATED_IN|e1|e6|s3\nR|WITHIN|e7|e6|s3\nR|LOCATED_IN|e9|e6|s1\nR|LOCATED_IN|e4|e5|s1\nR|WORKS_FOR|e10|e9|s5\nR|FOUNDED_BY|e1|e10|s5\nR|FOUNDED_BY|e2|e10|s5\nR|SUBSIDIARY_OF|e4|e5|s1\nR|WORKS_FOR|e10|e11|s5\nR|WORKS_FOR|e10|e12|s5\nR|WORKS_FOR|e10|e13|s5",
+  "prompt_tokens": 732,
+  "cached_tokens": 0,
+  "completion_tokens": 364,
+  "latency_ms": 2102,
+  "reported_cost_usd": 0.0002188,
+  "recorded_at": "2026-12-07T08:27:41.615180+00:00"
+}

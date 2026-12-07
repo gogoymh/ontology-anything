@@ -1,0 +1,13 @@
+{
+  "key": "ba27000369ebb550d761a9a974d80da4874beda19b22098b7c3cdad28d96d080",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5b3e018a5f87f4ddfcc8b01bbfcc5e54eea2282318380781171490593f19ec1e",
+  "content": "{\"entities\":[{\"id\":\"Ecuadorian Constituent Assembly\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"constituent assembly\",\"assembly\"],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"Ecuador\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"constitutional assembly in Ecuador\"},{\"id\":\"Rafael Correa\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Correa\"],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"PAIS Alliance\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"party\"],\"evidence\":\"President Rafael Correa's PAIS Alliance won a landslide victory\"},{\"id\":\"Montecristi\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Ecuadorian Constituent Assembly\",\"target_id\":\"Ecuador\",\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Rafael Correa\",\"target_id\":\"PAIS Alliance\",\"evidence\":\"President Rafael Correa's PAIS Alliance\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Ecuadorian Constituent Assembly\",\"target_id\":\"Montecristi\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Montecristi\",\"target_id\":\"Ecuador\",\"evidence\":\"convened on November 29, 2007 in Montecristi, and was given six months to write a new constitution [for Ecuador]\",\"id\":\"rel_4\",\"properties\":{}}]}",
+  "prompt_tokens": 1391,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 3624,
+  "reported_cost_usd": 0.0019315,
+  "recorded_at": "2026-12-07T08:01:07.976396+00:00"
+}

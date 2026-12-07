@@ -1,0 +1,13 @@
+{
+  "key": "db52f7cad1229f5005686d8d71e85ae90c9024a054995657061d24f983db8c52",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f4f11558aebb66bc125dd8e5ce6ba211268699bb544d1ecd238bafe79dafc2cd",
+  "content": "E|e1|Organization|Capistrano Films|s1\nE|e2|Organization|The Soccer Academy|s1\nE|e3|Location|the United States|s2\nE|e4|Location|Africa|s2\nE|e5|Location|the Middle East|s2\nE|e6|Location|Los Angeles|s7\nE|e7|Location|California|s7\nE|e8|Location|Detroit|s7\nE|e9|Location|Michigan|s7\nR|LOCATED_IN|e1|e6|s7\nR|WITHIN|e6|e7|s7\nR|LOCATED_IN|e1|e8|s7\nR|WITHIN|e8|e9|s7",
+  "prompt_tokens": 747,
+  "cached_tokens": 0,
+  "completion_tokens": 174,
+  "latency_ms": 1549,
+  "reported_cost_usd": 0.0001443,
+  "recorded_at": "2026-12-07T08:09:19.869021+00:00"
+}

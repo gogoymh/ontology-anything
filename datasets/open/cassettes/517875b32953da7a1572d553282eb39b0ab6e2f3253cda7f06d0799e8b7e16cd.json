@@ -1,0 +1,13 @@
+{
+  "key": "517875b32953da7a1572d553282eb39b0ab6e2f3253cda7f06d0799e8b7e16cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb202b921cd3d4e471e93f91b1240fbf62c7266147ccf3f9624ed2f0177be0fa",
+  "content": "{\"entities\":[{\"id\":\"최운정\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"최운정\"],\"evidence\":\"최운정은 보기에 그친 장하나를 따돌리고 LPGA 투어 첫 우승의 감격을 누렸다.\"},{\"id\":\"장하나\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"장하나\"],\"evidence\":\"보기에 그친 장하나를 따돌리고\"},{\"id\":\"LPGA\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"LPGA\"],\"evidence\":\"LPGA 투어 첫 우승의 감격을 누렸다.\"},{\"id\":\"신격호\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"신 총괄회장\"],\"evidence\":\"부친 신 총괄회장에게까지\"},{\"id\":\"신동빈\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"신동빈 회장\",\"신 회장\"],\"evidence\":\"신동빈 회장이 '반기'를 든 상황에서 신 회장을 뺀 채\"},{\"id\":\"롯데그룹\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"롯데그룹\"],\"evidence\":\"작금의 롯데그룹 사태에 대한 논의\"},{\"id\":\"저우쉰\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"저우쉰\"],\"evidence\":\"저우쉰과 탕웨이.\"},{\"id\":\"탕웨이\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"탕웨이\"],\"evidence\":\"저우쉰과 탕웨이.\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"최운정\",\"target_id\":\"LPGA\",\"evidence\":\"최운정은 ... LPGA 투어 첫 우승의 감격을 누렸다.\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"장하나\",\"target_id\":\"LPGA\",\"evidence\":\"보기에 그친 장하나를 따돌리고 LPGA 투어\",\"id\":\"rel_2\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"신동빈\",\"target_id\":\"롯데그룹\",\"evidence\":\"신동빈 회장이 ... 롯데그룹 사태\",\"id\":\"rel_3\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"신격호\",\"target_id\":\"롯데그룹\",\"evidence\":\"신 총괄회장 ... 롯데그룹 사태\",\"id\":\"rel_4\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1391,
+  "cached_tokens": 0,
+  "completion_tokens": 542,
+  "latency_ms": 4523,
+  "reported_cost_usd": 0.0023215,
+  "recorded_at": "2026-12-07T08:05:46.558695+00:00"
+}

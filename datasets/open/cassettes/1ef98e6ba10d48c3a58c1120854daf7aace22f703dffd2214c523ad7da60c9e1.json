@@ -1,0 +1,13 @@
+{
+  "key": "1ef98e6ba10d48c3a58c1120854daf7aace22f703dffd2214c523ad7da60c9e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "02ba18fef5078e094079468c437fe4e2e9ff327ca5ada3d6d6f7ec226ec82c04",
+  "content": "{\"entities\":[{\"id\":\"Maggie Simpson\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Maggie Simpson\"],\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"\"},{\"id\":\"American\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"American\"],\"evidence\":\"2012 American traditionally animated 3D comedy short film\"},{\"id\":\"James L. Brooks\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"James L. Brooks\"],\"evidence\":\"Simpsons producer James L. Brooks\"},{\"id\":\"David Silverman\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"David Silverman\"],\"evidence\":\"David Silverman, to direct the film\"},{\"id\":\"Al Jean\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Al Jean\"],\"evidence\":\"producers Brooks, Al Jean\"},{\"id\":\"David Mirkin\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"David Mirkin\"],\"evidence\":\"David Mirkin\"},{\"id\":\"Michael Price\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Michael Price\"],\"evidence\":\"writers Michael Price\"},{\"id\":\"Joel H. Cohen\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Joel H. Cohen\"],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"Matt Groening\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Matt Groening\"],\"evidence\":\"show creator Matt Groening\"},{\"id\":\"20th Century Fox\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"20th Century Fox\"],\"evidence\":\"20th Century Fox release\"},{\"id\":\"USA\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"USA\"],\"evidence\":\"selected theaters in USA\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"Maggie Simpson\",\"target_id\":\"American\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\", or simply The Longest Daycare, is a 2012 American traditionally animated 3D comedy short film\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"James L. Brooks\",\"target_id\":\"20th Century Fox\",\"evidence\":\"The film premiered on July 13, 2012, where it was attached to screenings of the 20th Century Fox release.\"}]}",
+  "prompt_tokens": 1404,
+  "cached_tokens": 0,
+  "completion_tokens": 436,
+  "latency_ms": 3678,
+  "reported_cost_usd": 0.00201,
+  "recorded_at": "2026-12-07T08:04:03.325229+00:00"
+}

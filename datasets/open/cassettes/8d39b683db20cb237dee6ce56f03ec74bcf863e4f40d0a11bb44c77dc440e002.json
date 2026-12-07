@@ -1,0 +1,13 @@
+{
+  "key": "8d39b683db20cb237dee6ce56f03ec74bcf863e4f40d0a11bb44c77dc440e002",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b002f60d725f7789049deaf20e0d07a8fee662df4e661142936b84753dc1996a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Ecuadorian Constituent Assembly\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Ecuador\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Rafael Correa\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"PAIS Alliance\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Montecristi\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1139,
+  "cached_tokens": 0,
+  "completion_tokens": 255,
+  "latency_ms": 2140,
+  "reported_cost_usd": 0.0013345,
+  "recorded_at": "2026-12-07T08:01:10.117221+00:00"
+}

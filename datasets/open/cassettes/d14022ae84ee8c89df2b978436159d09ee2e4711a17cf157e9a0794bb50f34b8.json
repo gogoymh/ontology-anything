@@ -1,0 +1,13 @@
+{
+  "key": "d14022ae84ee8c89df2b978436159d09ee2e4711a17cf157e9a0794bb50f34b8",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4c6781f87c422436606af794fbe5ba0f4a3b0c523d1cade97a9850dd017997c9",
+  "content": "E|e1|Person|Stephenie Meyer|s1\nE|e2|Person|Bella Swan|s2,s3\nE|e3|Person|Edward Cullen|s2\nE|e4|Person|Jacob Black|s3\nE|e5|Location|Seattle|s3\nE|e6|Organization|Twilight Saga|s1\nE|e7|Organization|Eclipse|s1,s4,s5,s6,s7,s8\nE|e8|Organization|New Moon|s4,s6\nE|e9|Organization|Breaking Dawn|s4,s6\nE|e10|Organization|Twilight|s6\nR|WORKS_FOR|e2|e6|s2\nR|WORKS_FOR|e3|e6|s2\nR|WORKS_FOR|e4|e6|s3\nR|LOCATED_IN|e7|e5|s3\nR|WITHIN|e5|A1|s3\nR|SUBSIDIARY_OF|e7|e6|s1,s4\nR|SUBSIDIARY_OF|e8|e6|s4\nR|SUBSIDIARY_OF|e9|e6|s4\nR|SUBSIDIARY_OF|e10|e6|s6",
+  "prompt_tokens": 776,
+  "cached_tokens": 0,
+  "completion_tokens": 297,
+  "latency_ms": 1965,
+  "reported_cost_usd": 0.0001964,
+  "recorded_at": "2026-12-07T08:19:08.175157+00:00"
+}

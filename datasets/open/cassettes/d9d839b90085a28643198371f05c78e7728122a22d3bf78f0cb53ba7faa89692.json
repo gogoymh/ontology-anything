@@ -1,0 +1,13 @@
+{
+  "key": "d9d839b90085a28643198371f05c78e7728122a22d3bf78f0cb53ba7faa89692",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "79a8edc551e63947c4a58b9ce171aa1e0108baea51be93d2ac39174c3a73d7db",
+  "content": "E|e1|Organization|Escuela Latinoamericana de Medicina|s1\nE|e2|Organization|Latin American School of Medicine|s1\nE|e3|Organization|Escuela Latinoamericana de Ciencias Médicas|s1\nE|e4|Organization|Latin American School of Medical Sciences|s1\nE|e5|Location|Cuba|s1\nE|e6|Organization|ELAM|s2\nE|e7|Organization|Cuban government|s2\nE|e8|Location|United States|s4\nE|e9|Organization|Venezuela government|s6\nE|e10|Location|Guri|s6\nE|e11|Location|Bolívar|s6\nE|e12|Location|Venezuela|s6\nE|e13|Organization|Escuela Latinoamericana de Medicina A.P.|s8\nE|e14|Person|Alejandro Próspero Réverénd|s9\nR|LOCATED_IN|e1|e5|s1\nR|LOCATED_IN|e6|e5|s1\nR|WORKS_FOR|e1|e7|s2\nR|WORKS_FOR|e6|e7|s2\nR|LOCATED_IN|e9|e11|s6\nR|LOCATED_IN|e9|e12|s6\nR|LOCATED_IN|e10|e11|s6\nR|LOCATED_IN|e10|e12|s6\nR|FOUNDED_BY|e1|e14|s9\nR|FOUNDED_BY|e13|e14|s9",
+  "prompt_tokens": 827,
+  "cached_tokens": 0,
+  "completion_tokens": 382,
+  "latency_ms": 2481,
+  "reported_cost_usd": 0.0002355,
+  "recorded_at": "2026-12-07T08:09:20.225108+00:00"
+}

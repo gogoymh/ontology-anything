@@ -1,0 +1,13 @@
+{
+  "key": "7fe50a2937f747786871e0ca4b012aba50a9dae37c2292e149b15bb6dbf40422",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "85287ee20e83a7b7dae045558393e994dc241cc9314083f2104bfbce6ec00449",
+  "content": "{\"entities\":[{\"id\":\"Overbrook High School\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Overbrook High School is a comprehensive community four-year public high school\"},{\"id\":\"Pine Hill\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pine Hill, in Camden County, New Jersey, United States\"},{\"id\":\"Camden County\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Camden County, New Jersey, United States\"},{\"id\":\"New Jersey\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Jersey, United States\"},{\"id\":\"United States\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"Pine Hill Schools\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"operating as the lone secondary school of the Pine Hill Schools\"},{\"id\":\"Berlin Township\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"serves the communities of Berlin Township\"},{\"id\":\"Clementon\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"serves the communities of Berlin Township and Clementon\"},{\"id\":\"Adam Lee\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"The principal of Overbrook is Adam Lee\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Overbrook High School\",\"target_id\":\"Pine Hill\",\"evidence\":\"serving students in ninth through twelfth grades from Pine Hill\"},{\"type\":\"WITHIN\",\"source_id\":\"Pine Hill\",\"target_id\":\"Camden County\",\"evidence\":\"Pine Hill, in Camden County\"},{\"type\":\"WITHIN\",\"source_id\":\"Camden County\",\"target_id\":\"New Jersey\",\"evidence\":\"Camden County, New Jersey\"},{\"type\":\"WITHIN\",\"source_id\":\"New Jersey\",\"target_id\":\"United States\",\"evidence\":\"New Jersey, United States\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"Overbrook High School\",\"target_id\":\"Pine Hill Schools\",\"evidence\":\"operating as the lone secondary school of the Pine Hill Schools\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"Adam Lee\",\"target_id\":\"Overbrook High School\",\"evidence\":\"The principal of Overbrook is Adam Lee\"}]}",
+  "prompt_tokens": 1306,
+  "cached_tokens": 0,
+  "completion_tokens": 454,
+  "latency_ms": 2763,
+  "reported_cost_usd": 0.002015,
+  "recorded_at": "2026-12-07T08:02:11.884199+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fb3556dcbdd47d3246d6489ced5208de6d0ccaa46fdc399c24f70806059b32a8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41277d14b5554820f460ce5ba8fdf1b13bd7632f7b0677d8c8093dc2be4ee7e7",
+  "content": "{\"entities\":[{\"id\":\"Albemarle County\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"Piedmont\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"Virginia\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Commonwealth of Virginia\"],\"evidence\":\"Commonwealth of Virginia\"},{\"id\":\"Charlottesville\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Its county seat is Charlottesville\"},{\"id\":\"Goochland County\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County was created in 1744 from the western portion of Goochland County\"},{\"id\":\"Willem Anne van Keppel\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"2nd Earl of Albemarle\"],\"evidence\":\"Albemarle County was named in honor of Willem Anne van Keppel, 2nd Earl of Albemarle.\"},{\"id\":\"Thomas Jefferson\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"its most famous inhabitant was Thomas Jefferson\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"Albemarle County\",\"target_id\":\"Piedmont\",\"evidence\":\"Albemarle County is a county located in the Piedmont region\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Piedmont\",\"target_id\":\"Virginia\",\"evidence\":\"Piedmont region of the Commonwealth of Virginia.\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Charlottesville\",\"target_id\":\"Albemarle County\",\"evidence\":\"Charlottesville, which is an independent city and enclave entirely surrounded by the county.\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1301,
+  "cached_tokens": 0,
+  "completion_tokens": 390,
+  "latency_ms": 2404,
+  "reported_cost_usd": 0.0018205,
+  "recorded_at": "2026-12-07T08:01:49.043360+00:00"
+}

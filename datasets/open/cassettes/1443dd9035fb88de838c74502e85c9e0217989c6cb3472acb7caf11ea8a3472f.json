@@ -1,0 +1,13 @@
+{
+  "key": "1443dd9035fb88de838c74502e85c9e0217989c6cb3472acb7caf11ea8a3472f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "66d1e38b776ea8bb33c6a2214d32b97b75b2d92d9354e81c01abbef0e1ed3ae7",
+  "content": "{\"entities\":[{\"id\":\"경남\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"경남\"],\"evidence\":\"경남\"},{\"id\":\"진해\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"진해\"],\"evidence\":\"진해\"},{\"id\":\"국악예술단\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"국악예술단\"],\"evidence\":\"국악예술단\"},{\"id\":\"최씨\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"최씨\"],\"evidence\":\"최씨\"},{\"id\":\"최모\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"최모\"],\"evidence\":\"최모\"},{\"id\":\"원더걸스\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"원더걸스\"],\"evidence\":\"원더걸스\"},{\"id\":\"소녀시대\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"소녀시대\"],\"evidence\":\"소녀시대\"},{\"id\":\"오언조\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"오언조\"],\"evidence\":\"오언조\"},{\"id\":\"강리나\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"강리나\"],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"진해\",\"target_id\":\"경남\",\"evidence\":\"경남 진해\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"최씨\",\"target_id\":\"국악예술단\",\"evidence\":\"국악예술단 단장을 맡아 국악을 가르치던 최씨\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"국악예술단\",\"target_id\":\"진해\",\"evidence\":\"경남 진해에서 국악예술단\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1407,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 3550,
+  "reported_cost_usd": 0.0018345,
+  "recorded_at": "2026-12-07T08:05:55.444080+00:00"
+}

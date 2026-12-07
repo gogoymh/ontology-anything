@@ -1,0 +1,13 @@
+{
+  "key": "35ecc1b7354e2f48a666f616819b2d62981be1f9b2a6693f12dc81f9ac6c593e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "40c795dacb8c57faf48b409bdad0e81ea84f98199dc46cf02712de9801b77e0b",
+  "content": "{\"entities\":[{\"id\":\"New England\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"southern New England\"],\"evidence\":\"The Metacomet Ridge, Metacomet Ridge Mountains, or Metacomet Range of southern New England\"},{\"id\":\"New Haven\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Metacomet Ridge extends from New Haven\"},{\"id\":\"Branford\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"and Branford, Connecticut\"},{\"id\":\"Connecticut\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Branford, Connecticut\"},{\"id\":\"Long Island Sound\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"on Long Island Sound\"},{\"id\":\"Connecticut River Valley\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"through the Connecticut River Valley region of Massachusetts\"},{\"id\":\"Massachusetts\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"region of Massachusetts\"},{\"id\":\"Franklin County\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"to northern Franklin County, Massachusetts\"},{\"id\":\"Vermont\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"short of the Vermont and New Hampshire borders\"},{\"id\":\"New Hampshire\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"short of the Vermont and New Hampshire borders\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"New Haven\",\"target_id\":\"Connecticut\",\"evidence\":\"New Haven and Branford, Connecticut\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Branford\",\"target_id\":\"Connecticut\",\"evidence\":\"Branford, Connecticut\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Connecticut River Valley\",\"target_id\":\"Massachusetts\",\"evidence\":\"Connecticut River Valley region of Massachusetts\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Franklin County\",\"target_id\":\"Massachusetts\",\"evidence\":\"Franklin County, Massachusetts\",\"id\":\"rel_4\",\"properties\":{}}]}",
+  "prompt_tokens": 1391,
+  "cached_tokens": 0,
+  "completion_tokens": 424,
+  "latency_ms": 3276,
+  "reported_cost_usd": 0.0019675,
+  "recorded_at": "2026-12-07T08:04:27.475758+00:00"
+}

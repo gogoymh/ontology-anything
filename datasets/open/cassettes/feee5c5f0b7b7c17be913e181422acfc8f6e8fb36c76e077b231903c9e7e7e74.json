@@ -1,0 +1,13 @@
+{
+  "key": "feee5c5f0b7b7c17be913e181422acfc8f6e8fb36c76e077b231903c9e7e7e74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1253e6bae7c2c5d0852307510edc61e643d9dadba7abc3529fb69e23c0fbc21f",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Latourell Falls\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Columbia River Gorge\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Oregon\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Guy W. Talbot State Park\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Multnomah Falls\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1094,
+  "cached_tokens": 0,
+  "completion_tokens": 256,
+  "latency_ms": 2898,
+  "reported_cost_usd": 0.001315,
+  "recorded_at": "2026-12-07T08:02:00.348343+00:00"
+}

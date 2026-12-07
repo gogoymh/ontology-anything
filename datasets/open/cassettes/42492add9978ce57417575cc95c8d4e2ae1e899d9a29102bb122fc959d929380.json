@@ -1,0 +1,13 @@
+{
+  "key": "42492add9978ce57417575cc95c8d4e2ae1e899d9a29102bb122fc959d929380",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d04a1abf88594e4d890e67da0bc672756907f05d9aded5424e108d2854e5420b",
+  "content": "{\"entities\":[{\"id\":\"John Cameron Mitchell\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"존 캐머런 밋첼\"],\"evidence\":\"존 캐머런 밋첼\"},{\"id\":\"Sadako\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"사다코\"],\"evidence\":\"사다코\"},{\"id\":\"Ryuji\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"류지\"],\"evidence\":\"류지\"},{\"id\":\"Dolph Lundgren\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"돌프룬드그렌\",\"룬드그렌\"],\"evidence\":\"돌프룬드그렌\"},{\"id\":\"United Kingdom\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"영국\"],\"evidence\":\"영국\"},{\"id\":\"Daily Mail\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"데일리메일\"],\"evidence\":\"데일리메일\"},{\"id\":\"Japan\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"일본\"],\"evidence\":\"일본\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Daily Mail\",\"target_id\":\"United Kingdom\",\"evidence\":\"영국 일간지 데일리메일\"}]}",
+  "prompt_tokens": 1456,
+  "cached_tokens": 0,
+  "completion_tokens": 228,
+  "latency_ms": 4304,
+  "reported_cost_usd": 0.001412,
+  "recorded_at": "2026-12-07T08:07:50.268881+00:00"
+}

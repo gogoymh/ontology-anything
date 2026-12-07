@@ -1,0 +1,13 @@
+{
+  "key": "d2b6cb185c03238d2e98a5e028ab259c7f3d394d4072709b7a14bce816d816d5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3d93eb823083df8a0aaf0a8758cb372e1b2feb64b381ebfcfa7e6baa13fb8288",
+  "content": "E|e1|Person|James Joyce|s1\nE|e2|Location|Irish|s1\nE|e3|Location|Paris|s2\nE|e4|Person|Sylvia Beach|s2\nE|e5|Location|Dublin|s5\nE|e6|Person|Leopold Bloom|s5\nE|e7|Person|Odysseus|s6\nE|e8|Person|Molly Bloom|s6\nE|e9|Person|Penelope|s6\nE|e10|Person|Stephen Dedalus|s6\nE|e11|Person|Telemachus|s6\nE|e12|Location|Ireland|s6\nE|e13|Location|Britain|s6\nE|e14|Location|United States|s8\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e15|s1\nR|LOCATED_IN|e15|e3|s2\nR|FOUNDED_BY|e15|e4|s2\nR|WITHIN|e3|e16|s2\nR|WITHIN|e5|e17|s5\nR|WITHIN|e17|e18|s5\nR|WITHIN|e18|e2|s6\nR|WITHIN|e12|e18|s6\nR|WITHIN|e13|e18|s6\nR|WITHIN|e14|e18|s8",
+  "prompt_tokens": 941,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 2111,
+  "reported_cost_usd": 0.0002389,
+  "recorded_at": "2026-12-07T08:18:58.658737+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1eecfecfcb0b4951846ad065ce9dc71ce4b30f575f4445dd0d2f372f6769e17e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "63258e3355961f60e93fc01da1b5bd30c29a284d1bc32c21dbbdfe92654660e2",
+  "content": "E|e1|Person|Vladimir Mitrofanovich Orlov|s1\nE|e2|Location|Russian|s1\nE|e3|Organization|Soviet Naval Forces|s1\nE|e4|Location|Kherson|s2\nE|e5|Organization|St Petersburg University|s2\nE|e6|Organization|Baltic Fleet|s3\nE|e7|Organization|Bogaty|s3\nE|e8|Organization|Baltic Fleet|s4\nE|e9|Person|Nikolai Yudenich|s4\nE|e10|Location|Petrograd|s4\nE|e11|Organization|Soviet Navy|s7\nE|e12|Organization|Ministry of Defence|s7\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|BORN_IN|e1|e4|s2\nR|EDUCATED_AT|e1|e5|s2\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e1|e8|s4\nR|WORKS_FOR|e1|e11|s7\nR|WORKS_FOR|e1|e12|s7\nR|DIED_IN|e1|s8\nR?|LOCATED_IN|e3|e2|s1\nR?|LOCATED_IN|e6|e2|s3\nR?|LOCATED_IN|e8|e2|s4\nR?|LOCATED_IN|e11|e2|s7\nR?|LOCATED_IN|e12|e2|s7\nR?|WITHIN|e4|e2|s2\nR?|WITHIN|e10|e2|s4",
+  "prompt_tokens": 844,
+  "cached_tokens": 0,
+  "completion_tokens": 427,
+  "latency_ms": 2658,
+  "reported_cost_usd": 0.0002552,
+  "recorded_at": "2026-12-07T08:18:24.516353+00:00"
+}

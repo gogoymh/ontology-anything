@@ -1,0 +1,13 @@
+{
+  "key": "7c312c60cf9150d5f05a7d3ec9cbf16fe3af06bccfe462b6a1d28ad56b1a58a3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c9435bdbb5a2077f85a0bffa24bc7e366d1903fdb0cc4f4fb604311fba33bc8b",
+  "content": "E|e1|Organization|Bell System|s1\nE|e2|Location|USA|s1\nE|e3|Location|Canada|s1\nE|e4|Location|United Kingdom|s1\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1",
+  "prompt_tokens": 830,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1324,
+  "reported_cost_usd": 0.000115,
+  "recorded_at": "2026-12-07T08:28:00.954348+00:00"
+}

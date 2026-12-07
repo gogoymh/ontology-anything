@@ -1,0 +1,13 @@
+{
+  "key": "8f92faf59abe259a163faffb25e643dffb7fa7d68dc94366438183da2bc12b19",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "10f803d5905f08d810d67c25649011f1ab77a09228ecb0a9d8ff210338e6cde5",
+  "content": "{\"entities\":[{\"id\":\"Northern Territory Force\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"12th Division\" ] , \"evidence\" : \"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\" } , { \"id\" : \"Australian Army\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"Northern Territory Force was an Australian Army force\" } , { \"id\" : \"Northern Territory\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"protecting the Northern Territory\" } , { \"id\" : \"Darwin\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"based near Darwin\" } , { \"id\" : \"Australia\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"northern Australia\" } ] , \"relations\" : [ { \"type\" : \"SUBSIDIARY_OF\" , \"source_id\" : \"Northern Territory Force\" , \"target_id\" : \"Australian Army\" , \"evidence\" : \"Northern Territory Force was an Australian Army force\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Northern Territory Force\" , \"target_id\" : \"Northern Territory\" , \"evidence\" : \"responsible for protecting the Northern Territory\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Northern Territory Force\" , \"target_id\" : \"Darwin\" , \"evidence\" : \"Most units assigned to the Northern Territory Force were based near Darwin\" } , { \"type\" : \"WITHIN\" , \"source_id\" : \"Northern Territory\" , \"target_id\" : \"Australia\" , \"evidence\" : \"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory... units were rotated through northern Australia\" } ] }",
+  "prompt_tokens": 1291,
+  "cached_tokens": 0,
+  "completion_tokens": 431,
+  "latency_ms": 3522,
+  "reported_cost_usd": 0.0019385,
+  "recorded_at": "2026-12-07T08:03:36.486028+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "29487062c3abb8219fc54a6124963ea8accf600c30a204419d96790035d1b051",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6567927b574c6fc1cfdcd3a9d1360763c894ddf27ea1a195190bef86779ada48",
+  "content": "E|e1|Person|Medini Ray|s1,s2\nE|e2|Location|Palamu region|s1,s2\nE|e3|Location|Jharkhand|s1\nE|e4|Location|Bihar|s2\nE|e5|Location|South Gaya|s4\nE|e6|Location|Hazaribagh|s4\nE|e7|Location|Surguja|s4\nE|e8|Location|Chhattisgarh|s4\nE|e9|Location|Chhotanagpur|s5\nE|e10|Location|Doisa|s5\nE|e11|Location|Navaratragarh|s5\nE|e12|Location|Ranchi|s5\nE|e13|Location|Satberwa|s6\nR|WITHIN|e2|e3|s1\nR|WITHIN|e2|e4|s2\nR|WITHIN|e5|e4|s4\nR|WITHIN|e6|e4|s4\nR|WITHIN|e7|e8|s4\nR|LOCATED_IN|e9|e8|s5\nR|LOCATED_IN|e9|e4|s5\nR|WITHIN|e10|e9|s5\nR|WITHIN|e11|e10|s5\nR|WITHIN|e11|e12|s5\nR|WITHIN|e13|e12|s6",
+  "prompt_tokens": 731,
+  "cached_tokens": 0,
+  "completion_tokens": 351,
+  "latency_ms": 2316,
+  "reported_cost_usd": 0.0002135,
+  "recorded_at": "2026-12-07T08:18:32.960969+00:00"
+}

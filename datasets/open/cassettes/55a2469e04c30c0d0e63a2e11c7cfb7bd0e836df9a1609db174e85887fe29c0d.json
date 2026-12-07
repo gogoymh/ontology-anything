@@ -1,0 +1,13 @@
+{
+  "key": "55a2469e04c30c0d0e63a2e11c7cfb7bd0e836df9a1609db174e85887fe29c0d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2e015918d42fcc069dd1ddb6e0b970eda39d1b46b42b6ee088a1522e2ba8470f",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Consort Mei\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Tang Dynasty\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Emperor Xuanzong\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Gao Lishi\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Consort Wu\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Yang Yuhuan\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Li Mao\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"An Lushan\"\n      }\n    },\n    {\n      \"id\": \"ent_9\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Chang'an\"\n      }\n    },\n    {\n      \"id\": \"ent_10\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Chengdu\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_2\"\n  ]\n}",
+  "prompt_tokens": 1791,
+  "cached_tokens": 0,
+  "completion_tokens": 480,
+  "latency_ms": 3080,
+  "reported_cost_usd": 0.0023355,
+  "recorded_at": "2026-12-07T08:05:25.810508+00:00"
+}
