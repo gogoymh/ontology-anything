@@ -59,7 +59,7 @@ impl Collection {
 
 /// How the codes of a predefined CMap encode text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-enum Charset {
+pub(crate) enum Charset {
     /// `Uni*-UCS2-*` and `Uni*-UTF16-*`: two-byte UTF-16 code units.
     Utf16,
     /// One- and two-byte legacy codes of a national charset.
@@ -67,7 +67,7 @@ enum Charset {
 }
 
 /// The charset behind a predefined CMap name, for the ones whose codes we can decode.
-fn predefined(name: &str) -> Option<Charset> {
+pub(crate) fn predefined(name: &str) -> Option<Charset> {
     let n = name.strip_suffix("-H").or_else(|| name.strip_suffix("-V"))?;
     if n.starts_with("Uni") && (n.contains("UCS2") || n.contains("UTF16")) {
         return Some(Charset::Utf16);
@@ -98,7 +98,7 @@ impl Charset {
     }
 
     /// Code space as (byte length, first code, last code).
-    fn codespace(self) -> &'static [(u8, u16, u16)] {
+    pub(crate) fn codespace(self) -> &'static [(u8, u16, u16)] {
         match self {
             Charset::Utf16 => &[(2, 0x0000, 0xFFFF)],
             Charset::Legacy(e) if e == SHIFT_JIS => &[(1, 0x00, 0x80), (1, 0xA0, 0xDF), (1, 0xFD, 0xFF), (2, 0x8140, 0x9FFC), (2, 0xE040, 0xFCFC)],

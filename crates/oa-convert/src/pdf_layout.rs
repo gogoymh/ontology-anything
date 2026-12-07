@@ -54,6 +54,10 @@ struct Glyph {
 pub(crate) struct Collector {
     flip_y: f64,
     glyphs: Vec<Glyph>,
+    right: f64,
+    /// Vertical writing (`pdf_vertical` turns each glyph a quarter clockwise), on the
+    /// page turned back: x runs down a column, y runs from the rightmost column leftwards.
+    vertical: Vec<Glyph>,
     /// Text not running left to right (margin stamps, rotated labels), in stream order.
     rotated: String,
 }
@@ -61,6 +65,7 @@ pub(crate) struct Collector {
 impl OutputDev for Collector {
     fn begin_page(&mut self, _n: u32, media_box: &MediaBox, _art: Option<(f64, f64, f64, f64)>) -> Result<(), OutputError> {
         self.flip_y = media_box.ury;
+        self.right = media_box.urx;
         Ok(())
     }
     fn end_page(&mut self) -> Result<(), OutputError> {
@@ -75,6 +80,12 @@ impl OutputDev for Collector {
         // Some producers leave widths out of the font (Chrome subsets, Quartz `W` ranges
         // that `pdf-extract` skips); half an em is closer than zero for those glyphs.
         let w = if width > 0.0 { width * size } else { 0.5 * size };
+        let turned = trm.m11.abs() < 0.1 * scale && trm.m22.abs() < 0.1 * scale && trm.m12 < 0.0 && trm.m21 > 0.0;
+        if turned {
+            // The origin is the top centre of the glyph; a column advances one em down.
+            self.vertical.push(Glyph { x: self.flip_y - trm.m32, y: self.right - trm.m31 + 0.5 * size, w: size, size, text: normalize(ch) });
+            return Ok(());
+        }
         let upright = trm.m11 > 0.0 && trm.m22 > 0.0 && trm.m12.abs() < 0.1 * trm.m11 && trm.m21.abs() < 0.1 * trm.m22;
         if !upright {
             let t = normalize(ch);
@@ -158,62 +169,73 @@ struct Block {
 
 impl Collector {
     pub(crate) fn has_text(&self) -> bool {
-        self.glyphs.iter().any(|g| !g.text.trim().is_empty()) || !self.rotated.trim().is_empty()
+        self.glyphs.iter().chain(&self.vertical).any(|g| !g.text.trim().is_empty()) || !self.rotated.trim().is_empty()
     }
 
     /// Lays the page out in reading order. Paragraphs are separated by a blank line and
     /// table rows are written as `cell | cell`.
+    ///
+    /// A page mostly in vertical writing is read column by column from the right; its
+    /// horizontal text goes before it when it stands above the columns (a title), after
+    /// it otherwise. A few vertical glyphs on a horizontal page join the rotated text.
     pub(crate) fn text(self) -> String {
         if tracing::enabled!(tracing::Level::TRACE) {
-            for g in &self.glyphs {
+            for g in self.glyphs.iter().chain(&self.vertical) {
                 trace!(x = g.x, y = g.y, w = g.w, size = g.size, text = %g.text, "glyph");
             }
         }
-        let glyphs = self.glyphs.len();
-        let rotated = self.rotated.split_whitespace().collect::<Vec<_>>().join(" ");
-        let words = words(self.glyphs);
-        if words.is_empty() {
-            return rotated;
-        }
-        let frags = drop_line_numbers(fragments(words));
-        let blocks = column_blocks(frags);
-        debug!(
-            glyphs,
-            blocks = blocks.len(),
-            tables = blocks.iter().filter(|b| b.table).count(),
-            rotated_chars = rotated.chars().count(),
-            "pdf page laid out"
-        );
-        let mut out = String::new();
-        let mut order = Vec::new();
-        cut(blocks, &mut order);
-        let mut prev: Option<&Block> = None;
-        for b in &order {
-            if let Some(p) = prev {
-                // A block that starts higher than the last one began a new column.
-                let para = p.table || b.table || b.top < p.top || b.top - p.bottom > 0.6 * p.size.max(b.size);
-                out.push_str(if para { "\n\n" } else { "\n" });
+        let mut rotated = self.rotated;
+        let parts = if self.vertical.len() > self.glyphs.len() {
+            let top = self.vertical.iter().map(|g| g.x).fold(f64::INFINITY, f64::min);
+            let (above, below): (Vec<Glyph>, Vec<Glyph>) = self.glyphs.into_iter().partition(|g| g.y < top);
+            debug!(vertical = self.vertical.len(), above = above.len(), below = below.len(), "pdf page in vertical writing");
+            vec![lay_out(above), lay_out(self.vertical), lay_out(below)]
+        } else {
+            for g in &self.vertical {
+                rotated.push_str(if g.text.trim().is_empty() { " " } else { &g.text });
             }
-            let mut last_y: Option<f64> = None;
-            let mut last_size = b.size;
-            for (i, (y, line)) in b.lines.iter().enumerate() {
-                if i > 0 {
-                    // A taller gap than the usual leading inside a block marks a paragraph.
-                    let gap = last_y.map(|ly| y - ly).unwrap_or(0.0);
-                    out.push_str(if !b.table && gap > 1.75 * last_size { "\n\n" } else { "\n" });
-                }
-                out.push_str(line);
-                last_y = Some(*y);
-                last_size = b.size;
-            }
-            prev = Some(b);
-        }
-        if !rotated.is_empty() {
-            out.push_str("\n\n");
-            out.push_str(&rotated);
-        }
-        out
+            vec![lay_out(self.glyphs)]
+        };
+        let rotated = rotated.split_whitespace().collect::<Vec<_>>().join(" ");
+        parts.into_iter().chain([rotated]).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("\n\n")
     }
+}
+
+/// Lays glyphs out in reading order: columns, tables, then XY-cut.
+fn lay_out(glyphs: Vec<Glyph>) -> String {
+    let n = glyphs.len();
+    let words = words(glyphs);
+    if words.is_empty() {
+        return String::new();
+    }
+    let frags = drop_line_numbers(fragments(words));
+    let blocks = column_blocks(frags);
+    debug!(glyphs = n, blocks = blocks.len(), tables = blocks.iter().filter(|b| b.table).count(), "pdf page laid out");
+    let mut out = String::new();
+    let mut order = Vec::new();
+    cut(blocks, &mut order);
+    let mut prev: Option<&Block> = None;
+    for b in &order {
+        if let Some(p) = prev {
+            // A block that starts higher than the last one began a new column.
+            let para = p.table || b.table || b.top < p.top || b.top - p.bottom > 0.6 * p.size.max(b.size);
+            out.push_str(if para { "\n\n" } else { "\n" });
+        }
+        let mut last_y: Option<f64> = None;
+        let mut last_size = b.size;
+        for (i, (y, line)) in b.lines.iter().enumerate() {
+            if i > 0 {
+                // A taller gap than the usual leading inside a block marks a paragraph.
+                let gap = last_y.map(|ly| y - ly).unwrap_or(0.0);
+                out.push_str(if !b.table && gap > 1.75 * last_size { "\n\n" } else { "\n" });
+            }
+            out.push_str(line);
+            last_y = Some(*y);
+            last_size = b.size;
+        }
+        prev = Some(b);
+    }
+    out
 }
 
 fn median(mut v: Vec<f64>) -> f64 {

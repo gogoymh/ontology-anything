@@ -57,8 +57,45 @@ fn visible_chars(s: &str) -> usize {
     s.chars().filter(|c| !c.is_whitespace()).count()
 }
 
-/// Normalizes extracted text: trims each line and squeezes runs of blank lines.
+/// CJK Radicals Supplement → the unified ideograph that looks the same, from Unicode's
+/// `EquivalentUnifiedIdeograph.txt` (NFKC folds only two of them).
+const RADICALS_SUPPLEMENT: &[(char, char)] = &[('\u{2E81}', '\u{5382}'), ('\u{2E82}', '\u{4E5B}'), ('\u{2E83}', '\u{4E5A}'), ('\u{2E84}', '\u{4E59}'), ('\u{2E85}', '\u{4EBB}'), ('\u{2E86}', '\u{5182}'), ('\u{2E87}', '\u{20628}'), ('\u{2E88}', '\u{5200}'), ('\u{2E89}', '\u{5202}'), ('\u{2E8A}', '\u{535C}'), ('\u{2E8B}', '\u{353E}'), ('\u{2E8C}', '\u{5C0F}'), ('\u{2E8D}', '\u{5C0F}'), ('\u{2E8E}', '\u{5140}'), ('\u{2E8F}', '\u{5C23}'), ('\u{2E90}', '\u{5C22}'), ('\u{2E91}', '\u{21BC2}'), ('\u{2E92}', '\u{5DF3}'), ('\u{2E93}', '\u{5E7A}'), ('\u{2E94}', '\u{5F51}'), ('\u{2E95}', '\u{2B739}'), ('\u{2E96}', '\u{5FC4}'), ('\u{2E97}', '\u{5FC3}'), ('\u{2E98}', '\u{624C}'), ('\u{2E99}', '\u{6535}'), ('\u{2E9B}', '\u{65E1}'), ('\u{2E9C}', '\u{65E5}'), ('\u{2E9D}', '\u{6708}'), ('\u{2E9E}', '\u{6B7A}'), ('\u{2E9F}', '\u{6BCD}'), ('\u{2EA0}', '\u{6C11}'), ('\u{2EA1}', '\u{6C35}'), ('\u{2EA2}', '\u{6C3A}'), ('\u{2EA3}', '\u{706C}'), ('\u{2EA4}', '\u{722B}'), ('\u{2EA5}', '\u{722B}'), ('\u{2EA6}', '\u{4E2C}'), ('\u{2EA7}', '\u{725B}'), ('\u{2EA8}', '\u{72AD}'), ('\u{2EA9}', '\u{738B}'), ('\u{2EAA}', '\u{24D14}'), ('\u{2EAB}', '\u{76EE}'), ('\u{2EAC}', '\u{793A}'), ('\u{2EAD}', '\u{793B}'), ('\u{2EAE}', '\u{25AD7}'), ('\u{2EAF}', '\u{7CF9}'), ('\u{2EB0}', '\u{7E9F}'), ('\u{2EB1}', '\u{7F53}'), ('\u{2EB2}', '\u{7F52}'), ('\u{2EB3}', '\u{34C1}'), ('\u{2EB4}', '\u{5197}'), ('\u{2EB5}', '\u{2626B}'), ('\u{2EB6}', '\u{7F8A}'), ('\u{2EB7}', '\u{2634C}'), ('\u{2EB8}', '\u{2634B}'), ('\u{2EB9}', '\u{8002}'), ('\u{2EBA}', '\u{8080}'), ('\u{2EBB}', '\u{807F}'), ('\u{2EBC}', '\u{8089}'), ('\u{2EBD}', '\u{26951}'), ('\u{2EBE}', '\u{8279}'), ('\u{2EBF}', '\u{8279}'), ('\u{2EC0}', '\u{8279}'), ('\u{2EC1}', '\u{864E}'), ('\u{2EC2}', '\u{8864}'), ('\u{2EC3}', '\u{8980}'), ('\u{2EC4}', '\u{897F}'), ('\u{2EC5}', '\u{89C1}'), ('\u{2EC6}', '\u{89D2}'), ('\u{2EC7}', '\u{278B2}'), ('\u{2EC8}', '\u{8BA0}'), ('\u{2EC9}', '\u{8D1D}'), ('\u{2ECA}', '\u{27FB7}'), ('\u{2ECB}', '\u{8F66}'), ('\u{2ECC}', '\u{8FB6}'), ('\u{2ECD}', '\u{8FB6}'), ('\u{2ECE}', '\u{8FB6}'), ('\u{2ECF}', '\u{9091}'), ('\u{2ED0}', '\u{9485}'), ('\u{2ED1}', '\u{9577}'), ('\u{2ED2}', '\u{9578}'), ('\u{2ED3}', '\u{957F}'), ('\u{2ED4}', '\u{95E8}'), ('\u{2ED5}', '\u{28E0F}'), ('\u{2ED6}', '\u{961D}'), ('\u{2ED7}', '\u{96E8}'), ('\u{2ED8}', '\u{9752}'), ('\u{2ED9}', '\u{97E6}'), ('\u{2EDA}', '\u{9875}'), ('\u{2EDB}', '\u{98CE}'), ('\u{2EDC}', '\u{98DE}'), ('\u{2EDD}', '\u{98DF}'), ('\u{2EDE}', '\u{2967F}'), ('\u{2EDF}', '\u{98E0}'), ('\u{2EE0}', '\u{9963}'), ('\u{2EE1}', '\u{29810}'), ('\u{2EE2}', '\u{9A6C}'), ('\u{2EE3}', '\u{9AA8}'), ('\u{2EE4}', '\u{9B3C}'), ('\u{2EE5}', '\u{9C7C}'), ('\u{2EE6}', '\u{9E1F}'), ('\u{2EE7}', '\u{5364}'), ('\u{2EE8}', '\u{9EA6}'), ('\u{2EE9}', '\u{9EC4}'), ('\u{2EEA}', '\u{9EFE}'), ('\u{2EEB}', '\u{6589}'), ('\u{2EEC}', '\u{9F50}'), ('\u{2EED}', '\u{6B6F}'), ('\u{2EEE}', '\u{9F7F}'), ('\u{2EEF}', '\u{7ADC}'), ('\u{2EF0}', '\u{9F99}'), ('\u{2EF1}', '\u{9F9C}'), ('\u{2EF2}', '\u{4E80}'), ('\u{2EF3}', '\u{9F9F}')];
+
+/// Folds radicals and compatibility ideographs into unified ideographs, so `比` finds the
+/// `⽐` (U+2F50) some ToUnicode maps write: Kangxi radicals and CJK compatibility
+/// ideographs by NFKC, the radicals supplement by its table. Other text stays as it is
+/// (full NFKC would also rewrite full-width forms, circled numbers and units).
+fn fold_cjk(s: &str) -> std::borrow::Cow<'_, str> {
+    use unicode_normalization::UnicodeNormalization;
+    let foldable = |c: char| matches!(c, '\u{2E80}'..='\u{2EFF}' | '\u{2F00}'..='\u{2FDF}' | '\u{F900}'..='\u{FAFF}' | '\u{2F800}'..='\u{2FA1F}');
+    if !s.chars().any(foldable) {
+        return s.into();
+    }
+    let mut out = String::with_capacity(s.len());
+    let mut folded = 0usize;
+    for c in s.chars() {
+        if !foldable(c) {
+            out.push(c);
+            continue;
+        }
+        let before = out.len();
+        match RADICALS_SUPPLEMENT.binary_search_by_key(&c, |&(r, _)| r) {
+            Ok(i) => out.push(RADICALS_SUPPLEMENT[i].1),
+            Err(_) => out.extend(std::iter::once(c).nfkc()),
+        }
+        folded += usize::from(out[before..].chars().ne([c]));
+    }
+    debug!(folded, "folded CJK radicals and compatibility ideographs");
+    out.into()
+}
+
+/// Normalizes extracted text: trims each line, squeezes runs of blank lines and folds
+/// CJK radicals and compatibility ideographs.
 fn tidy(s: &str) -> String {
+    tidy_lines(&fold_cjk(s))
+}
+
+fn tidy_lines(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut blank = 0;
     for line in s.lines() {
@@ -147,7 +184,9 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         }
     }
     expand_cid_width_ranges(&mut pdf);
+    let vertical = crate::pdf_vertical::vertical_fonts(&pdf);
     crate::pdf_cjk::fix_cjk_fonts(&mut pdf);
+    crate::pdf_vertical::rewrite_vertical_pages(&mut pdf, &vertical);
     let mut doc = Document::new(Format::Pdf);
     doc.title = pdf
         .trailer
@@ -192,7 +231,7 @@ pub fn baseline_pages(data: &[u8]) -> crate::Result<Vec<String>> {
     let pdf = catch_unwind(AssertUnwindSafe(|| Pdf::load_mem(data)))
         .map_err(|_| crate::malformed("pdf", "parser panicked"))?
         .map_err(|e| crate::malformed("pdf", e))?;
-    Ok(pdf.get_pages().keys().map(|&n| tidy(&plain_page_text(&pdf, n))).collect())
+    Ok(pdf.get_pages().keys().map(|&n| tidy_lines(&plain_page_text(&pdf, n))).collect())
 }
 
 /// `pdf-extract` 0.12 reads the `cfirst clast w` form of a CID font's `W` array as an
@@ -270,5 +309,19 @@ fn pdf_string(b: &[u8]) -> String {
         String::from_utf16_lossy(&units)
     } else {
         b.iter().map(|&c| c as char).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn radicals_and_compatibility_ideographs_fold() {
+        assert!(RADICALS_SUPPLEMENT.windows(2).all(|w| w[0].0 < w[1].0), "table must stay sorted");
+        // Kangxi radical, radicals supplement, compatibility ideographs (BMP and plane 2).
+        assert_eq!(fold_cjk("\u{2F50}较 \u{2ED3}期\u{2EC5} \u{F900}\u{2F800}"), "比较 长期见 豈丽");
+        // Everything else stays: full-width forms, circled numbers, units, kana.
+        assert_eq!(fold_cjk("Ａ① ㎏ ｶﾅ 比"), "Ａ① ㎏ ｶﾅ 比");
     }
 }

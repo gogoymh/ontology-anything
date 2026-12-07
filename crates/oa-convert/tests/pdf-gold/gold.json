@@ -204,6 +204,27 @@
       "features": ["cid", "korean", "predefined-cmap"],
       "order": ["분기 보고서 요약", "서울과 부산의 판매 실적을 비교했습니다.", "The total is 1,250 units."],
       "tables": []
+    },
+    {
+      "file": "reportlab-vertical-ja.pdf",
+      "producer": "ReportLab, non-embedded HeiseiMin-W3 on UniJIS-UCS2-V (vertical writing), Helvetica title above and page number below",
+      "features": ["cid", "japanese", "predefined-cmap", "vertical"],
+      "order": ["Quarterly Report", "縦書きの報告書です。", "東京と大阪の売上を比べました。", "合計は1,250台でした。", "来期も同じ方法で調べます。", "- 1 -"],
+      "tables": []
+    },
+    {
+      "file": "reportlab-vertical-zh.pdf",
+      "producer": "ReportLab, non-embedded STSong-Light on UniGB-UCS2-V (vertical writing), Helvetica title above and page number below",
+      "features": ["cid", "chinese", "predefined-cmap", "vertical"],
+      "order": ["Quarterly Report", "这是竖排的季度报告。", "我们比较了北京和上海的销售数据。", "长期走势见下一页。", "- 1 -"],
+      "tables": []
+    },
+    {
+      "file": "quartz-radicals-zh.pdf",
+      "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
+      "features": ["chinese", "radicals"],
+      "order": ["比较北京和上海的销售数据。", "长期走势见图表。"],
+      "tables": []
     }
   ]
 }
