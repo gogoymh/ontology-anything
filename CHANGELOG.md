@@ -7,6 +7,9 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- Korean or other CJK text in UTF-16 without a byte-order mark or charset was rejected as binary, because few of its bytes are NUL. The byte order now comes from where most NULs fall, and the file is accepted only if it decodes to readable text.
+- In HTML, a `<` with no space after it (`a<b.`, `x<y and y>z`) or a `<` inside `noscript` read as a tag and could drop the rest of the page. Now a tag needs a known element name and a closing `>` before the next `<`. A heading inside a table cell no longer splits the row.
+- A table under a Markdown or HTML heading needed a model in `--offline` mode, because the heading line counted as prose. Lines that are only headings are no longer sent to the text route.
 - Ogg audio failed with a corrupted-header error. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
 - Text that is not UTF-8 failed. The engine now decodes UTF-16 with a byte-order mark and legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252. It uses the `charset` in the content type, or else the first encoding that reads the whole file without an invalid byte.
 - A JSON file starting with a UTF-8 byte-order mark (common in Excel and Windows exports) went to the model instead of the offline table parser.
