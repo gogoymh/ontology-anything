@@ -12,9 +12,11 @@ pub struct CountingAlloc;
 
 static LIVE: AtomicUsize = AtomicUsize::new(0);
 static PEAK: AtomicUsize = AtomicUsize::new(0);
+static ALLOCS: AtomicUsize = AtomicUsize::new(0);
 
 #[inline]
 fn grow(n: usize) {
+    ALLOCS.fetch_add(1, Ordering::Relaxed);
     let now = LIVE.fetch_add(n, Ordering::Relaxed) + n;
     PEAK.fetch_max(now, Ordering::Relaxed);
 }
@@ -69,4 +71,11 @@ pub fn reset_peak() -> usize {
 /// Highest live heap size since the last `reset_peak`.
 pub fn peak() -> usize {
     PEAK.load(Ordering::Relaxed)
+}
+
+/// Allocation calls (alloc, alloc_zeroed and growing reallocs) since the process started.
+/// A deterministic measure of local work: the same input makes the same calls on every
+/// run and every machine, unlike wall time.
+pub fn allocs() -> usize {
+    ALLOCS.load(Ordering::Relaxed)
 }
