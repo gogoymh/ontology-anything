@@ -476,6 +476,53 @@ fn vertical_cmaps_read_columns_right_to_left() {
 }
 
 #[test]
+fn chrome_vertical_rl_reads_columns_right_to_left() {
+    let docs = gold();
+    let vertical: Vec<&Doc> = docs.iter().filter(|d| d.has("vertical-rl")).collect();
+    assert!(
+        vertical.len() >= 2,
+        "only {} vertical-rl documents",
+        vertical.len()
+    );
+    for d in vertical {
+        // Chrome writes the columns with a horizontal CID font: no vertical CMap marks them.
+        let raw = searchable(&d.bytes);
+        let has = |n: &[u8]| raw.windows(n.len()).any(|w| w == n);
+        assert!(has(b"Skia/PDF") && has(b"/Identity-H"), "{}", d.file);
+        assert!(
+            !has(b"/Identity-V") && !has(b"-UCS2-V") && !has(b"/WMode 1"),
+            "{} uses a vertical CMap",
+            d.file
+        );
+        let text = ours(d);
+        let s = score(d, &text);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} read out of column order (text {:.2}, order {:.2}):\n{text}",
+            d.file,
+            s.text,
+            s.order
+        );
+        // Each column is one line, never a character a line.
+        for p in &d.order {
+            assert!(
+                text.lines().any(|l| squeeze(l) == squeeze(p)),
+                "{}: {p:?} is not a line of its own:\n{text}",
+                d.file
+            );
+        }
+        assert!(
+            text.lines()
+                .filter(|l| l.trim().chars().count() == 1)
+                .count()
+                == 0,
+            "{}: single-character lines left:\n{text}",
+            d.file
+        );
+    }
+}
+
+#[test]
 fn radicals_fold_to_unified_ideographs() {
     let docs = gold();
     let radicals: Vec<&Doc> = docs.iter().filter(|d| d.has("radicals")).collect();

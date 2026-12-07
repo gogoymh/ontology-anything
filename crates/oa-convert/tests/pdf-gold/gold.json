@@ -220,6 +220,20 @@
       "tables": []
     },
     {
+      "file": "chrome-vertical-rl-ja.pdf",
+      "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl, Arial Unicode MS as CID Identity-H (no vertical CMap): CJK glyphs drawn upright one under another, digits and Latin turned sideways",
+      "features": ["cid", "japanese", "vertical-rl"],
+      "order": ["春の調査報告", "川の水温は十年で少しずつ上がりました。", "夏には岸の柳を切ったあと、日陰がなくなりました。", "住民の調査団は毎週金曜日に濁りを測りました。", "その記録が公式の空白をほとんど埋めました。", "結果は2026年にPDFで公開します。"],
+      "tables": []
+    },
+    {
+      "file": "chrome-vertical-rl-ko.pdf",
+      "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl, AppleGothic as CID Identity-H (no vertical CMap): Hangul upright, spaces and full stops turned sideways",
+      "features": ["cid", "korean", "vertical-rl"],
+      "order": ["하천 조사 보고", "강 하류의 수온이 꾸준히 올라갔습니다.", "여름철에는 그늘이 사라졌습니다.", "주민 조사단은 매주 탁도를 재었습니다.", "그 공책이 빈칸을 메워 주었습니다."],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],
