@@ -153,3 +153,124 @@ fn benchmark_results_match_the_default_strategy_and_readme() {
         }
     }
 }
+
+/// `1234567.86` with 1 decimal -> "1,234,567.9"; with 0 decimals -> "1,234,568".
+fn grouped(x: f64, decimals: usize) -> String {
+    let s = format!("{x:.decimals$}");
+    let (int, frac) = s
+        .split_once('.')
+        .map_or((s.as_str(), None), |(i, f)| (i, Some(f)));
+    let mut out = String::new();
+    for (i, c) in int.chars().enumerate() {
+        if i > 0 && (int.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    match frac {
+        Some(f) => format!("{out}.{f}"),
+        None => out,
+    }
+}
+
+#[test]
+fn grouped_formats_like_the_docs() {
+    assert_eq!(grouped(116323.62759, 1), "116,323.6");
+    assert_eq!(grouped(21297549.84, 1), "21,297,549.8");
+    assert_eq!(grouped(10501.0, 0), "10,501");
+    assert_eq!(grouped(0.0, 0), "0");
+}
+
+/// The README row whose first cell starts with `row`, in the table whose header starts
+/// with `header`: the default strategy's cell.
+fn readme_cell(readme: &str, header: &str, row: &str, d: &str) -> String {
+    readme_default_column(readme, header, d)
+        .into_iter()
+        .find(|(r, _)| r.starts_with(row))
+        .unwrap_or_else(|| panic!("README table {header} has no row {row}"))
+        .1
+}
+
+/// The verdict writes its deterministic numbers (cold latency on the virtual clock, the
+/// efficiency and quality indices) to `bench/results/<strategy>.json`; the README and the
+/// results page must quote exactly those numbers for the default strategy.
+#[test]
+fn docs_quote_the_recorded_gold_results() {
+    let d = default_strategy();
+    let r: serde_json::Value = serde_json::from_str(&read(&format!("bench/results/{d}.json")))
+        .unwrap_or_else(|e| panic!("bench/results/{d}.json: {e}"));
+    assert_eq!(r["strategy"], d.as_str());
+    assert_eq!(r["passed"], true, "the recorded {d} verdict did not pass");
+    assert!(r["latency_clock"].as_str().unwrap().starts_with("virtual"));
+    let num = |k: &str| r[k].as_f64().unwrap_or_else(|| panic!("results lack {k}"));
+    let p50 = format!("{} ms", grouped(num("cold_p50_ms"), 0));
+    let p95 = format!("{} ms", grouped(num("cold_p95_ms"), 0));
+    let e2 = grouped(num("efficiency_index_vs_v2"), 1);
+    let e1 = grouped(num("efficiency_index_vs_v1"), 1);
+    let q2 = grouped(num("quality_index_vs_v2"), 1);
+    let q1 = grouped(num("quality_index_vs_v1"), 1);
+    let facts = grouped(num("output_facts"), 0);
+
+    let readme = read("README.md");
+    let table = "| Metric | `map_reduce_v1`";
+    let lat = readme_cell(&readme, table, "**Cold p50 Latency**", &d);
+    assert!(
+        lat.starts_with(&format!("**{p50}**")) || lat.starts_with(&p50),
+        "README cold p50 for {d} is {lat}, results say {p50}"
+    );
+    assert!(
+        lat.contains(&format!("p95: {p95}")),
+        "README cold p95 for {d} is {lat}, results say {p95}"
+    );
+    let e = readme_cell(&readme, table, "**Efficiency Index", &d);
+    assert!(
+        e.contains(&format!("{e2}** *(vs v2)*")) || e.contains(&format!("{e2} *(vs v2)*")),
+        "README E vs v2 for {d} is {e}, results say {e2}"
+    );
+    assert!(
+        e.contains(&format!("{e1}** *(vs v1)*")) || e.contains(&format!("{e1} *(vs v1)*")),
+        "README E vs v1 for {d} is {e}, results say {e1}"
+    );
+    let q = readme_cell(&readme, table, "**Quality Index", &d);
+    assert!(
+        q.contains(&q1) && q.contains(&q2),
+        "README Q for {d} is {q}, results say {q1} / {q2}"
+    );
+    for claim in [
+        format!("`E = {e2}×` over `grounded_v2` / `{e1}×` over `map_reduce_v1`"),
+        format!("`Q = {q1}×` over `map_reduce_v1`"),
+        format!("out of {facts} emitted"),
+    ] {
+        assert!(readme.contains(&claim), "README lacks \"{claim}\"");
+    }
+
+    let doc = read("docs/benchmark-results.md");
+    let row = doc
+        .lines()
+        .find(|l| l.starts_with("| **Cold p50 / p95 latency** | 36,462 ms"))
+        .expect("gold latency row");
+    assert!(
+        row.contains(&format!("**{p50}** / **{p95}**")),
+        "results page latency row: {row}"
+    );
+    let row = doc
+        .lines()
+        .find(|l| l.starts_with("| **Efficiency index $E"))
+        .expect("gold efficiency row");
+    assert!(
+        row.contains(&format!(
+            "**{e2}** *(vs v2)* / **{e1}** *(vs v1)* | **{e2}×** | **{e1}×** |"
+        )),
+        "results page E row: {row}"
+    );
+    for claim in [
+        format!("**Efficiency Index E = {e2}× vs `grounded_v2`**"),
+        format!("/ **{e1}× vs `map_reduce_v1`**"),
+        format!("**Efficiency Index `E = {e2}×` vs v2 / `{e1}×` vs v1**"),
+    ] {
+        assert!(
+            doc.contains(&claim),
+            "docs/benchmark-results.md lacks \"{claim}\""
+        );
+    }
+}

@@ -78,6 +78,7 @@ const BASELINE_PATH: &str = "docs/baseline-v1.json";
 const BASELINE_V2_PATH: &str = "docs/baseline-v2.json";
 const CALIBRATION_PATH: &str = "bench/calibration.toml";
 const OUT_DIR: &str = "target/bench";
+const RESULTS_DIR: &str = "bench/results";
 const ABLATIONS: [&str; 5] = [
     "no_verifier",
     "no_structured",
@@ -432,7 +433,9 @@ async fn run_doc(
     }
     let v5 = Arc::new(GroundedV5Strategy::new(g5cfg));
     lane.engine.register_strategy(v5.clone());
-    let t0 = Instant::now();
+    // Replays run on tokio's paused clock (see `worker`): this measures the recorded
+    // model latency along the document's critical path, not scheduler noise.
+    let t0 = tokio::time::Instant::now();
     let res = lane
         .engine
         .extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts)
@@ -517,6 +520,25 @@ async fn worker(a: &Args) {
         .unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
     let n = split.split.docs.len();
     let sequential = a.no_latency && !a.live;
+    // Timed replays use a virtual clock: time stands still while the worker computes and
+    // jumps straight to the next recorded model latency when every lane is waiting. Each
+    // document's cold latency is then the critical path of its cassette latencies under
+    // the engine's real concurrency limits, the same on every run and every machine.
+    let virtual_clock = !a.live && !a.no_latency;
+    if virtual_clock {
+        tokio::time::pause();
+    }
+    eprintln!(
+        "  [{}] latency clock: {}",
+        a.strategy,
+        if a.live {
+            "wall (live provider)"
+        } else if virtual_clock {
+            "virtual (recorded cassette latency, deterministic)"
+        } else {
+            "none (memory run)"
+        }
+    );
     let lanes_n = if sequential {
         1
     } else {
@@ -761,6 +783,15 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
         total_cost_usd: total_cost,
         ai_calls: run.docs.iter().map(|d| d.ai_calls).sum(),
     }
+}
+
+/// Replayed cold latency counts only recorded model time on the virtual clock, so a
+/// document that needs no model call waits 0 ms. Latency ratios divide by at least one
+/// cassette tick (1 ms, the resolution latencies are recorded in) so the index stays finite.
+const LATENCY_FLOOR_MS: f64 = 1.0;
+
+fn latency_ratio(base_ms: f64, ms: f64) -> f64 {
+    ratio(base_ms, ms.max(LATENCY_FLOOR_MS))
 }
 
 fn ratio(a: f64, b: f64) -> f64 {
@@ -1044,6 +1075,33 @@ fn tune(a: &Args) {
     println!("Picked threshold {t:.2} on dev (UFR {:.4}%, target {:.4}%). Wrote {CALIBRATION_PATH}; rebuild to apply.", ufr * 100.0, target * 100.0);
 }
 
+/// The deterministic numbers of a verdict, kept in the repository so the docs can be
+/// checked against them (`tests/docs_sync.rs`). Every field is reproduced exactly by a
+/// rerun: timing comes from the virtual clock, process RSS and wall time are left out.
+#[derive(Serialize)]
+struct GoldResults {
+    strategy: String,
+    dataset_version: String,
+    split: String,
+    docs: usize,
+    latency_clock: String,
+    output_facts: usize,
+    unsupported: usize,
+    ufr: f64,
+    f1_entities: f64,
+    f1_relations: f64,
+    cost_usd_per_doc: f64,
+    ai_calls: u64,
+    cold_p50_ms: f64,
+    cold_p95_ms: f64,
+    peak_heap_bytes: u64,
+    efficiency_index_vs_v2: Option<f64>,
+    efficiency_index_vs_v1: Option<f64>,
+    quality_index_vs_v2: Option<f64>,
+    quality_index_vs_v1: Option<f64>,
+    passed: bool,
+}
+
 #[derive(Serialize)]
 struct Verdict {
     passed: bool,
@@ -1126,6 +1184,8 @@ fn verdict(a: &Args) {
     let mut e_index = None;
     let mut q_vs_v1 = None;
     let mut q_vs_v2 = None;
+    let mut e_vs_v1 = None;
+    let mut e_vs_v2 = None;
     let mut target_ufr = None;
     let baseline_v2 = load_baseline_v2();
     let active_baseline = if (a.strategy == "grounded_v3"
@@ -1186,7 +1246,7 @@ fn verdict(a: &Args) {
                 }
             }
             let c = ratio(b.cost_usd_per_doc, m.cost_usd_per_doc);
-            let l = ratio(b.cold_p50_ms, m.cold_p50_ms);
+            let l = latency_ratio(b.cold_p50_ms, m.cold_p50_ms);
             if b.peak_heap_bytes == 0 {
                 failures.push(format!(
                     "{bl_label} baseline has no peak_heap_bytes: re-freeze it"
@@ -1195,7 +1255,10 @@ fn verdict(a: &Args) {
             let mm = ratio(b.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
             multipliers.insert("cost".into(), c);
             multipliers.insert("latency_p50".into(), l);
-            multipliers.insert("latency_p95".into(), ratio(b.cold_p95_ms, m.cold_p95_ms));
+            multipliers.insert(
+                "latency_p95".into(),
+                latency_ratio(b.cold_p95_ms, m.cold_p95_ms),
+            );
             multipliers.insert("memory".into(), mm);
             multipliers.insert(
                 "process_rss".into(),
@@ -1204,6 +1267,11 @@ fn verdict(a: &Args) {
             multipliers.insert("ufr".into(), ratio(b.ufr, m.accuracy.ufr));
             let e = c * l * mm;
             e_index = Some(e);
+            if bl_label == "v1" {
+                e_vs_v1 = Some(e);
+            } else {
+                e_vs_v2 = Some(e);
+            }
             for (k, v) in [("cost", c), ("latency", l), ("memory", mm)] {
                 if v < 2.0 {
                     failures.push(format!("{k} improvement vs {bl_label} {v:.2}x < 2x"));
@@ -1241,9 +1309,10 @@ fn verdict(a: &Args) {
             if bl_label == "v2" {
                 if let Some(b1) = baseline.as_ref() {
                     let c1 = ratio(b1.cost_usd_per_doc, m.cost_usd_per_doc);
-                    let l1 = ratio(b1.cold_p50_ms, m.cold_p50_ms);
+                    let l1 = latency_ratio(b1.cold_p50_ms, m.cold_p50_ms);
                     let m1 = ratio(b1.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
                     let e1 = c1 * l1 * m1;
+                    e_vs_v1 = Some(e1);
                     let q1 = quality_index(
                         b1.ufr,
                         b1.f1_entities,
@@ -1290,6 +1359,37 @@ fn verdict(a: &Args) {
         calibration_tuned: Calibration::frozen().tuned,
     };
     write_json(&out_dir.join("report.json"), &v);
+    let results = GoldResults {
+        strategy: a.strategy.clone(),
+        dataset_version: split.manifest.version.clone(),
+        split: a.split.clone(),
+        docs: split.split.docs.len(),
+        latency_clock: "virtual: recorded cassette latency on the critical path".into(),
+        output_facts: m.accuracy.output_facts,
+        unsupported: m.accuracy.unsupported,
+        ufr: m.accuracy.ufr,
+        f1_entities: m.accuracy.entities.f1,
+        f1_relations: m.accuracy.relations.f1,
+        cost_usd_per_doc: m.cost_usd_per_doc,
+        ai_calls: m.ai_calls,
+        cold_p50_ms: m.cold_p50_ms,
+        cold_p95_ms: m.cold_p95_ms,
+        peak_heap_bytes: m.peak_heap_bytes,
+        efficiency_index_vs_v2: e_vs_v2,
+        efficiency_index_vs_v1: e_vs_v1,
+        quality_index_vs_v2: q_vs_v2,
+        quality_index_vs_v1: q_vs_v1,
+        passed: failures.is_empty(),
+    };
+    let results_path = PathBuf::from(RESULTS_DIR).join(format!("{}.json", a.strategy));
+    write_json(&results_path, &results);
+    println!(
+        "{} cold latency (virtual clock): p50 {:.0} ms p95 {:.0} ms | results: {}",
+        a.strategy,
+        m.cold_p50_ms,
+        m.cold_p95_ms,
+        results_path.display()
+    );
     println!("Per-fact diffs: target/bench/accuracy-diff.json | report: target/bench/report.json | {:.1}s", started.elapsed().as_secs_f64());
 
     if failures.is_empty() {

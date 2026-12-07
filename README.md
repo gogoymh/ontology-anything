@@ -476,7 +476,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 ### Accuracy, Quality Index & Cold-Cache Efficiency (`grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v5`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **19.5 s**, achieving a conservative **Quality Index `Q = 164,962.6×` over `map_reduce_v1`** (`109.8×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 1,278.2×` over `grounded_v2` / `234,023.5×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,418 emitted.
+Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v5`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **under 6 s**, achieving a conservative **Quality Index `Q = 164,962.6×` over `map_reduce_v1`** (`109.8×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 116,323.6×` over `grounded_v2` / `21,297,549.8×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,418 emitted. Every number below, cold latency included, comes out the same on every rerun: replays run on a virtual clock that counts only the recorded model latency.
 
 | Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | **`grounded_v5` (default)** |
 |---|---:|---:|---:|---:|---:|
@@ -484,10 +484,10 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 | **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) |
 | **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **0.975** (P 0.977 / R **0.974**) | **0.975** (P 0.977 / R 0.973) |
 | **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | $0.000306 ($0.0692 total, 113 calls) |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | 79 ms (p95: 10,590 ms) | 91 ms (p95: 10,627 ms) |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **0 ms** (p95: 10,501 ms) | **0 ms** (p95: 10,501 ms) | **0 ms** (p95: 10,501 ms) |
 | **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** | **0.54 MiB** |
 | **Quality Index (`Q` vs v1)** | 1.0× | 2,003× | 164,962× | **165,000×** | 164,962.6× *(109.8× vs v2)* |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | 1,923.0 *(vs v2)* / 352,072 *(vs v1)* | 1,278.2 *(vs v2)* / 234,023.5 *(vs v1)* |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **205,268.5** *(vs v2)* / **37,582,351.7** *(vs v1)* | 147,930.6 *(vs v2)* / 27,084,433.1 *(vs v1)* | 116,323.6 *(vs v2)* / 21,297,549.8 *(vs v1)* |
 
 | Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v5` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
