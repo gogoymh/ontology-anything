@@ -1,0 +1,13 @@
+{
+  "key": "23c23658932e6ef2c9163b763540611327036b141bb5896c7c71353501f041f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "22673bac4ffde6b60e362794c80fab3a4eb0bac47a39442e43d0dcfd42c649d2",
+  "content": "{\"entities\":[{\"id\":\"미국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"미국\"],\"evidence\":\"미국 사법 당국\"},{\"id\":\"김씨\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"김씨\"],\"evidence\":\"김씨에 대한 보석을 허락하지 않고 있으며\"},{\"id\":\"홍경민\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"홍경민\"],\"evidence\":\"홍경민 긴급조치 이후에\"},{\"id\":\"김성동\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"김성동\"],\"evidence\":\"김성동(54) 부평근린장애인자립생활센터 소장\"},{\"id\":\"부평근린장애인자립생활센터\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"부평근린장애인자립생활센터\"],\"evidence\":\"부평근린장애인자립생활센터 소장\"},{\"id\":\"인천\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"인천\"],\"evidence\":\"인천 부평역 광장\"},{\"id\":\"부평역 광장\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"부평역 광장\"],\"evidence\":\"인천 부평역 광장\"},{\"id\":\"민주당\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"민주당\"],\"evidence\":\"민주당 대변인 논평\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"김성동\",\"target_id\":\"부평근린장애인자립생활센터\",\"evidence\":\"김성동(54) 부평근린장애인자립생활센터 소장\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WITHIN\",\"source_id\":\"부평역 광장\",\"target_id\":\"인천\",\"evidence\":\"인천 부평역 광장\",\"id\":\"rel_2\",\"properties\":{\n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"부평근린장애인자립생활센터\",\"target_id\":\"인천\",\"evidence\":\"김성동(54) 부평근린장애인자립생활센터 소장은 인천 부평역 광장\",\"id\":\"rel_3\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1357,
+  "cached_tokens": 0,
+  "completion_tokens": 509,
+  "latency_ms": 3533,
+  "reported_cost_usd": 0.0022055,
+  "recorded_at": "2026-12-07T08:07:27.240775+00:00"
+}

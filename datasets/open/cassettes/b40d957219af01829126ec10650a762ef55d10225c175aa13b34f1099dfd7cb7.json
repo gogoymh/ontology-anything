@@ -1,0 +1,13 @@
+{
+  "key": "b40d957219af01829126ec10650a762ef55d10225c175aa13b34f1099dfd7cb7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f39f5a962979c07d15771a35754b15e57c58f48375b64be3e0641b64c2fa9a70",
+  "content": "{\"entities\":[{\"id\":\"Granskär\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Granskär\"],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"Kvarken\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"The Throat\"],\"evidence\":\"Kvarken (\\\"The Throat\\\")\"},{\"id\":\"Gulf of Bothnia\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Gulf of Bothnia\"],\"evidence\":\"Gulf of Bothnia\"},{\"id\":\"Baltic sea\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Baltic sea\"],\"evidence\":\"Baltic sea\"},{\"id\":\"Vaasa\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Vaasa\"],\"evidence\":\"municipality of Vaasa\"},{\"id\":\"Finland\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Finland\"],\"evidence\":\"Swedish dominion over Finland\"},{\"id\":\"Replot\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Replot\"],\"evidence\":\"islands around Replot\"},{\"id\":\"UNESCO\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"UNESCO\"],\"evidence\":\"UNESCO World Heritage Site\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"Granskär\",\"target_id\":\"Kvarken\",\"evidence\":\"Granskär (,) is an island in the Kvarken\",\"id\":\"rel_1\",\"properties\":{  }},{\"type\":\"WITHIN\",\"source_id\":\"Kvarken\",\"target_id\":\"Gulf of Bothnia\",\"evidence\":\"Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\",\"id\":\"rel_2\",\"properties\":{  }},{\"type\":\"WITHIN\",\"source_id\":\"Gulf of Bothnia\",\"target_id\":\"Baltic sea\",\"evidence\":\"Gulf of Bothnia in the northern part of the Baltic sea\",\"id\":\"rel_3\",\"properties\":{  }},{\"type\":\"WITHIN\",\"source_id\":\"Granskär\",\"target_id\":\"Vaasa\",\"evidence\":\"Granskär belongs to the municipality of Vaasa\",\"id\":\"rel_4\",\"properties\":{  }}]}",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 432,
+  "latency_ms": 3272,
+  "reported_cost_usd": 0.001956,
+  "recorded_at": "2026-12-07T08:05:34.341943+00:00"
+}

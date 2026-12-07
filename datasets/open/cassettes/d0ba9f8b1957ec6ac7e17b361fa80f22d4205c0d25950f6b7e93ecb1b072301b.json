@@ -1,0 +1,13 @@
+{
+  "key": "d0ba9f8b1957ec6ac7e17b361fa80f22d4205c0d25950f6b7e93ecb1b072301b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "571bc916088650095b05ab1d17f042109a0f9fb8902b0197f1014cff0c71ff7c",
+  "content": "E|e1|Person|Eminem|s1\nE|e2|Organization|Aftermath Entertainment|s1\nE|e3|Organization|Shady Records|s1\nE|e4|Organization|Interscope Records|s1\nE|e5|Location|Australia|s3\nE|e6|Location|Canada|s3\nE|e7|Location|United Kingdom|s3\nE|e8|Location|United States|s3\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e1|e4|s1\nR|WITHIN|e5|A1|s3\nR|WITHIN|e6|A2|s3\nR|WITHIN|e7|A3|s3\nR|WITHIN|e8|A4|s3",
+  "prompt_tokens": 799,
+  "cached_tokens": 0,
+  "completion_tokens": 205,
+  "latency_ms": 1673,
+  "reported_cost_usd": 0.0001619,
+  "recorded_at": "2026-12-07T08:18:43.443052+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b2680982309268c47e770c0723f2b304e45a7078824395194719ebef4d55e714",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "008a5cb32837cd7e293741a2cf9d02cb21e5ca277c63dd5f845cdaa6598f3bd8",
+  "content": "{\"entities\":[{\"id\":\"레이디스코드\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"레이디스코드\"],\"evidence\":\"레이디스코드 멤버\"},{\"id\":\"영동고속도로\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"영동고속도로\"],\"evidence\":\"영동고속도로\"},{\"id\":\"인천\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"인천\"],\"evidence\":\"인천 방면\"},{\"id\":\"신갈분기점\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"신갈분기점\"],\"evidence\":\"신갈분기점 부근\"},{\"id\":\"버거킹\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"버거킹\"],\"evidence\":\"버거킹 와퍼주니어\"},{\"id\":\"정재영\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"정재영\"],\"evidence\":\"정재영의 연기\"},{\"id\":\"서울북부지법\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"서울북부지법\"],\"evidence\":\"서울북부지법\"},{\"id\":\"정호건\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"정호건\"],\"evidence\":\"정호건 부장판사\"},{\"id\":\"강씨\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"강씨\"],\"evidence\":\"강씨에 대한\"},{\"id\":\"김경도\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"김경도\"],\"evidence\":\"김경도는\"},{\"id\":\"중국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"중국\"],\"evidence\":\"중국 축구계\"},{\"id\":\"길림신문\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"길림신문\"],\"evidence\":\"길림신문은 전했다\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"정호건\",\"target_id\":\"서울북부지법\",\"evidence\":\"서울북부지법 형사1부(정호건 부장판사)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"서울북부지법\",\"target_id\":\"인천\",\"evidence\":\"서울북부지법 (Note: Contextually inferred as a Korean court, but no direct containment relation in text beyond names)\"}]}",
+  "prompt_tokens": 1419,
+  "cached_tokens": 0,
+  "completion_tokens": 515,
+  "latency_ms": 4146,
+  "reported_cost_usd": 0.0022545,
+  "recorded_at": "2026-12-07T08:08:04.779904+00:00"
+}

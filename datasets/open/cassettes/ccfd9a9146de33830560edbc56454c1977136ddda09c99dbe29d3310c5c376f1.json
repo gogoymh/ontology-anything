@@ -1,0 +1,13 @@
+{
+  "key": "ccfd9a9146de33830560edbc56454c1977136ddda09c99dbe29d3310c5c376f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e3d90b9c6a62f296d26574d3bb25863624bfcf01f56f3eedaa952dba5cd8c62c",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Mercè Rodoreda\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Mercè Rodoreda\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1230,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"written by exiled Catalan writer Mercè Rodoreda\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Barcelona\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Barcelona\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1230,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"a square in Barcelona's Gràcia district\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Gràcia\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Gràcia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1230,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Barcelona's Gràcia district\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Catalonia\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Catalonia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1230,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"secondary school programs across Catalonia\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1021,
+  "cached_tokens": 0,
+  "completion_tokens": 564,
+  "latency_ms": 2912,
+  "reported_cost_usd": 0.0022025,
+  "recorded_at": "2026-12-07T08:02:47.384667+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3f7ef5ea7696d352bf802ffad8aa1fdf0436d22514a382ba3f3627784690f966",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "afd4100a39e21ba5ce8dfc0c6b03b7d4a52db0d6dfc40e1eb3926f3edfdfb2aa",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"미국\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"미국\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 228,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"미국 가격의 5.7배에 달했다.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"쿠엔틴\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"쿠엔틴\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 228,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"쿠엔틴이나 코엔류의 영화는\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"코엔\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"코엔\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 228,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"쿠엔틴이나 코엔류의 영화는\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"텟페이\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"텟페이\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 228,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"텟페이와 사라의 키스신에 한표!!!\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"사라\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"사라\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 228,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"텟페이와 사라의 키스신에 한표!!!\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1138,
+  "cached_tokens": 0,
+  "completion_tokens": 705,
+  "latency_ms": 3694,
+  "reported_cost_usd": 0.002684,
+  "recorded_at": "2026-12-07T08:07:45.963320+00:00"
+}

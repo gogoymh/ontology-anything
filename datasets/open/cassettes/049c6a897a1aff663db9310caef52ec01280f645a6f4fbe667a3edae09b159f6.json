@@ -1,0 +1,13 @@
+{
+  "key": "049c6a897a1aff663db9310caef52ec01280f645a6f4fbe667a3edae09b159f6",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ff8f8ae093bb1136eb53a584ca8b4e9c3d3ef0a8600542827f3ca5ed35a55976",
+  "content": "E|e1|Person|도지원|s1\nE|e2|Organization|중수부|s2\nE|e3|Organization|대검|s2\nE|e4|Organization|검찰 특별수사체계 개편추진 TF|s2\nE|e5|Organization|CGV|s3\nE|e6|Person|김씨|s4\nE|e7|Person|김현수|s5\nE|e8|Person|이대호|s5\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e6|e4|s4\nR|WORKS_FOR|e7|e8|s5",
+  "prompt_tokens": 761,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 1362,
+  "reported_cost_usd": 0.0001405,
+  "recorded_at": "2026-12-07T08:09:23.569453+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "04abf67fddbb2beba948f164738770943c3b2c73a4922e071dbe9525dc20d531",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "63d0841fd9a9a91ade0395b6207a9275a2f6a3f32fea4d0067cc9913f4090b30",
+  "content": "E|e1|Organization|Velislaus Bible|s1\nE|e2|Organization|Velislav's Bible|s1\nE|e3|Organization|Velislai biblia picta|s1\nE|e4|Organization|Czech National Library|s5\nE|e5|Organization|Národní knihovna Ceské republiky|s5\nE|e6|Person|Velislav the Canon|s6\nE|e7|Person|John I of Bohemia|s7\nE|e8|Person|Charles IV|s7\nE|e9|Location|Prague|s7\nE|e10|Location|Holy Roman Empire|s7\nR|LOCATED_IN|e4|e9|s5\nR|LOCATED_IN|e5|e9|s5\nR|WITHIN|e9|e10|s7\nR|FOUNDED_BY|e1|e6|s6\nR|FOUNDED_BY|e2|e6|s6\nR|FOUNDED_BY|e3|e6|s6\nR|WORKS_FOR|e6|e7|s7\nR|WORKS_FOR|e6|e8|s7\nR?|CITIZEN_OF|e7|e9|s7\nR?|CITIZEN_OF|e8|e9|s7",
+  "prompt_tokens": 792,
+  "cached_tokens": 0,
+  "completion_tokens": 313,
+  "latency_ms": 1949,
+  "reported_cost_usd": 0.0002044,
+  "recorded_at": "2026-12-07T08:18:29.043782+00:00"
+}

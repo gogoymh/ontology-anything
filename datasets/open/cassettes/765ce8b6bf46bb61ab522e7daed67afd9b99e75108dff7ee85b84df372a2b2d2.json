@@ -1,0 +1,13 @@
+{
+  "key": "765ce8b6bf46bb61ab522e7daed67afd9b99e75108dff7ee85b84df372a2b2d2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ad3207015835d5ccb0e863da2073500445ec217ac9e9d62a6f670ba6dc4f9e06",
+  "content": "E|e1|Person|David Lean|s1\nE|e2|Organization|London Films|s3\nE|e3|Person|Ann Todd|s3\nE|e4|Person|Alexander Korda|s3\nE|e5|Person|Ralph Richardson|s4\nE|e6|Person|Nigel Patrick|s4\nR|FOUNDED_BY|e2|e4|s3\nR|WORKS_FOR|e1|e2|s3\nR|EDUCATED_AT|e1|e2|s3\nR|WORKS_FOR|e3|e2|s3\nR|WORKS_FOR|e5|e2|s3\nR|WORKS_FOR|e6|e2|s3",
+  "prompt_tokens": 726,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 1381,
+  "reported_cost_usd": 0.000141,
+  "recorded_at": "2026-12-07T08:18:27.086896+00:00"
+}

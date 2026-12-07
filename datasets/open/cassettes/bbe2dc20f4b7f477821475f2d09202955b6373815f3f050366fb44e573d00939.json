@@ -1,0 +1,13 @@
+{
+  "key": "bbe2dc20f4b7f477821475f2d09202955b6373815f3f050366fb44e573d00939",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "886e58cee12c2bd0c7482925e59183b4d3db64a4d714bfc20e0bedb518258be5",
+  "content": "{\"entities\":[{\"id\":\"Vladimir Mitrofanovich Orlov\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Orlov\" ] , \"evidence\" : \"Vladimir Mitrofanovich Orlov () (July 15, 1895-July 28, 1938) was a Russian military leader\" } , { \"id\" : \"Soviet Naval Forces\" , \"type\" : \"Organization\" , \"properties\" : { } , \"aliases\" : [ \"Soviet Navy\" ] , \"evidence\" : \"Commander-in-Chief of the Soviet Naval Forces\" } , { \"id\" : \"Kherson\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"Orlov was born in Kherson\" } , { \"id\" : \"St Petersburg University\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"studied in the Legal faculty of St Petersburg University\" } , { \"id\" : \"Baltic Fleet\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"He joined the Baltic Fleet in 1916\" } , { \"id\" : \"Nikolai Yudenich\" , \"type\" : \"Person\" , \"properties\" : { } , \"evidence\" : \"white General Nikolai Yudenich\" } , { \"id\" : \"Petrograd\" , \"type\" : \"Location\" , \"properties\" : { } , \"evidence\" : \"defence of Petrograd\" } , { \"id\" : \"Black Sea Fleet\" , \"type\" : \"Organization\" , \"properties\" : { } , \"evidence\" : \"commanded the Black Sea Fleet\" } ] , \"relations\" : [ { \"type\" : \"BORN_IN\" , \"source_id\" : \"Vladimir Mitrofanovich Orlov\" , \"target_id\" : \"Kherson\" , \"evidence\" : \"Orlov was born in Kherson\" } , { \"type\" : \"EDUCATED_AT\" , \"source_id\" : \"Vladimir Mitrofanovich Orlov\" , \"target_id\" : \"St Petersburg University\" , \"evidence\" : \"studied in the Legal faculty of St Petersburg University\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Vladimir Mitrofanovich Orlov\" , \"target_id\" : \"Soviet Naval Forces\" , \"evidence\" : \"Commander-in-Chief of the Soviet Naval Forces\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Vladimir Mitrofanovich Orlov\" , \"target_id\" : \"Baltic Fleet\" , \"evidence\" : \"He joined the Baltic Fleet in 1916\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Vladimir Mitrofanovich Orlov\" , \"target_id\" : \"Black Sea Fleet\" , \"evidence\" : \"Between 1926 and 1930 he commanded the Black Sea Fleet\" } ] }",
+  "prompt_tokens": 1434,
+  "cached_tokens": 0,
+  "completion_tokens": 680,
+  "latency_ms": 4675,
+  "reported_cost_usd": 0.002757,
+  "recorded_at": "2026-12-07T08:01:09.027541+00:00"
+}

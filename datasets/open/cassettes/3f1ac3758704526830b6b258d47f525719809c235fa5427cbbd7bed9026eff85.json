@@ -1,0 +1,13 @@
+{
+  "key": "3f1ac3758704526830b6b258d47f525719809c235fa5427cbbd7bed9026eff85",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b073e385f3327e9f6b5a3b021ad1ba1f51fc2c0c2909e6a7d5c7d62e08dfed10",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"대한민국\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 275,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"대한민국\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"KBS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 275,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"KBS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"이상화\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 275,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"이상화\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"미국 연방 하원\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 275,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"미국 연방 하원\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"미국\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 275,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"미국\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1100,
+  "cached_tokens": 0,
+  "completion_tokens": 586,
+  "latency_ms": 3510,
+  "reported_cost_usd": 0.002308,
+  "recorded_at": "2026-12-07T08:07:23.706904+00:00"
+}

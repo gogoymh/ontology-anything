@@ -1,0 +1,13 @@
+{
+  "key": "bdb6fed6049419c88d70852d7eca0f893accea843e36859d2b39dffc4612bb93",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5ead1aefdecbacd4feecaf4dcc7e526ff11a02f9bee167252de88d70788560e9",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Vladimir Mitrofanovich Orlov\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Soviet Naval Forces\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Kherson\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"St Petersburg University\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Baltic Fleet\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Nikolai Yudenich\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Petrograd\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Black Sea Fleet\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1420,
+  "cached_tokens": 0,
+  "completion_tokens": 387,
+  "latency_ms": 2372,
+  "reported_cost_usd": 0.001871,
+  "recorded_at": "2026-12-07T08:01:11.400123+00:00"
+}

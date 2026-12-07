@@ -1,0 +1,13 @@
+{
+  "key": "e21c4ffe1b2c9a7dd1dcb3450337fa8d4c89b13338b5848a61aae451a9545aed",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "cb2dad970c2bf32492344a65975ef5090fa9895f55f4ba551faa9e9b5e1e2bf1",
+  "content": "E|e1|Organization|SpaceX|s1\nE|e2|Organization|ITS launch vehicle|s1\nE|e3|Organization|BFR|s2\nE|e4|Organization|Interplanetary Transport System|s3\nE|e5|Organization|Falcon 9|s7\nE|e6|Organization|Interplanetary spaceship|s10\nE|e7|Organization|ITS tanker|s10\nR|SUBSIDIARY_OF|e2|e1|s1\nR|SUBSIDIARY_OF|e5|e1|s7\nR|SUBSIDIARY_OF|e6|e1|s10\nR|SUBSIDIARY_OF|e7|e1|s10\nR|SUBSIDIARY_OF|e3|e1|s2\nR|SUBSIDIARY_OF|e4|e1|s3",
+  "prompt_tokens": 1129,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 1612,
+  "reported_cost_usd": 0.0001929,
+  "recorded_at": "2026-12-07T08:19:04.063788+00:00"
+}

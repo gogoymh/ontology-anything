@@ -1,0 +1,13 @@
+{
+  "key": "89e78fc078b96279ad1d95208e9ff816aef6447d55e3c7ba234285891bcc47e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e424b036b823dd568f8b95134496e838863343e7d44f5e2af3b2805265156544",
+  "content": "{\"entities\":[{\"id\":\"Lorde\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Lorde\"],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"New Zealand\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"New Zealand\"],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"Lava Records\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Lava Records\"],\"evidence\":\"Lava Records\"},{\"id\":\"Republic Records\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Republic Records\"],\"evidence\":\"Republic Records\"},{\"id\":\"Joel Little\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Joel Little\"],\"evidence\":\"its producer, Joel Little\"},{\"id\":\"United States\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"United States\"],\"evidence\":\"United States Billboard Hot 100\"},{\"id\":\"History\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"History\"],\"evidence\":\"History television series Vikings\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"Lorde\",\"target_id\":\"New Zealand\",\"evidence\":\"New Zealand singer Lorde\",\"id\":\"rel_1\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Lorde\",\"target_id\":\"Lava Records\",\"evidence\":\"single by Lava Records\",\"id\":\"rel_2\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Lorde\",\"target_id\":\"Republic Records\",\"evidence\":\"single by ... Republic Records\",\"id\":\"rel_3\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 341,
+  "latency_ms": 3164,
+  "reported_cost_usd": 0.0016825,
+  "recorded_at": "2026-12-07T08:03:07.624051+00:00"
+}

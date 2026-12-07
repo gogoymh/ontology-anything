@@ -1,0 +1,13 @@
+{
+  "key": "b0cbe7051d1cd2bc70be25e3f7f2c9e4edecc6d32b7d7ea60665489944370aef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eeda70b8bbe2888d3772c6d75af5107cc5fc12ff632ae47f840c5494cdf09da2",
+  "content": "{\"entities\":[{\"id\":\"Czech National Library\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"id\":\"Prague\",\"type\":\"Location\",\"properties\":{  \n  },\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"id\":\"Velislav the Canon\",\"type\":\"Person\",\"properties\":{  \n  },\"evidence\":\"The codex was created by several artists probably for Velislav the Canon (d. 1367)\"},{\"id\":\"John I of Bohemia\",\"type\":\"Person\",\"properties\":{  \n  },\"evidence\":\"the notary of John I of Bohemia\"},{\"id\":\"Charles IV\",\"type\":\"Person\",\"properties\":{  \n  },\"evidence\":\"his son Charles IV, Holy Roman Emperor\"},{\"id\":\"Bohemia\",\"type\":\"Location\",\"properties\":{  \n  },\"evidence\":\"John I of Bohemia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Czech National Library\",\"target_id\":\"Prague\",\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\",\"id\":\"rel_1\",\"properties\":{  \n  }},{\"type\":\"WITHIN\",\"source_id\":\"Prague\",\"target_id\":\"Bohemia\",\"evidence\":\"John I of Bohemia and his son Charles IV, Holy Roman Emperor, who were both based in Prague.\",\"id\":\"rel_2\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Velislav the Canon\",\"target_id\":\"John I of Bohemia\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of John I of Bohemia\",\"id\":\"rel_3\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Velislav the Canon\",\"target_id\":\"Charles IV\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of John I of Bohemia and his son Charles IV\",\"id\":\"rel_4\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1378,
+  "cached_tokens": 0,
+  "completion_tokens": 453,
+  "latency_ms": 3898,
+  "reported_cost_usd": 0.002048,
+  "recorded_at": "2026-12-07T08:01:42.402121+00:00"
+}

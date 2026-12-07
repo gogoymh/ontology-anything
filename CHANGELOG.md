@@ -6,6 +6,9 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `ontology_bench --compare` replays `map_reduce_v1`, `grounded_v2` and `grounded_v3` on one gold manifest and reports entity, relaxed-entity and relation P/R/F1 per dataset. `datasets/open` adds 100 human-annotated test documents from Re-DocRED (English) and KLUE-NER (Korean) with recorded model responses, so the comparison runs offline.
+
 ### Fixed
 - The `grounded_v3` symbolic fast path split prose it did not understand into garbled names ("Clara quietly") and kept them as verified facts. Each name now has to pass an entity-boundary check, and a sentence with a failed span goes to the model whole.
 - BOM-less UTF-16 was still rejected when its Korean was in NFD (conjoining jamo, as macOS writes it) or full of syllables like `대` and `가` that put a NUL in the high byte. Both byte orders are now decoded and the one that reads as text wins.

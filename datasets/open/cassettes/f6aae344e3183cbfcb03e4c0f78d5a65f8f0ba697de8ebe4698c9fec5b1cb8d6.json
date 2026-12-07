@@ -1,0 +1,13 @@
+{
+  "key": "f6aae344e3183cbfcb03e4c0f78d5a65f8f0ba697de8ebe4698c9fec5b1cb8d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "28cf6a61a68958dded226e6952325a5855d699da24c4b20c709e28dd324132de",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 786,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Unknown Location\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 786,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Unknown Location\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 786,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Unknown Location\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 786,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 786,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1037,
+  "cached_tokens": 0,
+  "completion_tokens": 538,
+  "latency_ms": 3115,
+  "reported_cost_usd": 0.0021325,
+  "recorded_at": "2026-12-07T08:01:18.458729+00:00"
+}

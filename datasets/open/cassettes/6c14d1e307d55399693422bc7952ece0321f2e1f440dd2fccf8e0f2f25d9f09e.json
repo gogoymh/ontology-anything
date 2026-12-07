@@ -1,0 +1,13 @@
+{
+  "key": "6c14d1e307d55399693422bc7952ece0321f2e1f440dd2fccf8e0f2f25d9f09e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "92431e5a2bf2691cd1550196dff73a74606fe823d57b7eeccaa4d4ef768ad32f",
+  "content": "E|e1|Person|Nick Kamen|s1,s3\nE|e2|Organization|Sire Records|s2,s3\nE|e3|Organization|Madonna|s4,s6\nE|e4|Organization|Billboard|s8\nE|e5|Location|France|s9,s10\nE|e6|Location|Germany|s9\nE|e7|Location|Ireland|s9\nE|e8|Location|Italy|s9\nE|e9|Location|Netherlands|s9\nE|e10|Location|Sweden|s9\nE|e11|Location|Switzerland|s9\nE|e12|Location|United Kingdom|s9,s10\nE|e13|Organization|Levi's|s3\nR|LOCATED_IN(e2|e12|s2)\nR|LOCATED_IN(e2|e5|s10)\nR|LOCATED_IN(e2|e6|s9)\nR|LOCATED_IN(e2|e7|s9)\nR|LOCATED_IN(e2|e8|s9)\nR|LOCATED_IN(e2|e9|s9)\nR|LOCATED_IN(e2|e10|s9)\nR|LOCATED_IN(e2|e11|s9)\nR|LOCATED_IN(e2|e12|s9)\nR|WORKS_FOR(e1|e2|s3)\nR|FOUNDED_BY(e2|e3|s3)\nR|WITHIN(e5|e12|s9)\nR|WITHIN(e6|e5|s9)\nR|WITHIN(e7|e5|s9)\nR|WITHIN(e8|e5|s9)\nR|WITHIN(e9|e5|s9)\nR|WITHIN(e10|e5|s9)\nR|WITHIN(e11|e5|s9)\nR|WITHIN(e12|e5|s9)\nR|CITIZEN_OF(e1|e12|s1)\nR?|EDUCATED_AT(e1|e2|s1)",
+  "prompt_tokens": 800,
+  "cached_tokens": 0,
+  "completion_tokens": 468,
+  "latency_ms": 545568,
+  "reported_cost_usd": 0.0004008,
+  "recorded_at": "2026-12-07T08:27:59.626253+00:00"
+}

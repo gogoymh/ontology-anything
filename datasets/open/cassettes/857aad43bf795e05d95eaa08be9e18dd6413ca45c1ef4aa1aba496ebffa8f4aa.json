@@ -1,0 +1,13 @@
+{
+  "key": "857aad43bf795e05d95eaa08be9e18dd6413ca45c1ef4aa1aba496ebffa8f4aa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3aef7dd14a66812388577ba08251f8b0144c3e6644729c2c9775d4598051893a",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Stephenie Meyer\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Stephenie Meyer\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 926,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Stephenie Meyer\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Bella Swan\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Bella Swan\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 926,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Bella Swan\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Edward Cullen\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Edward Cullen\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 926,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Edward Cullen\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Jacob Black\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Jacob Black\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 926,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Jacob Black\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Seattle\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Seattle\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 926,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Seattle\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1087,
+  "cached_tokens": 0,
+  "completion_tokens": 653,
+  "latency_ms": 3760,
+  "reported_cost_usd": 0.0025025,
+  "recorded_at": "2026-12-07T08:04:39.201455+00:00"
+}

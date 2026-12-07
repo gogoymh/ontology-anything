@@ -1,0 +1,13 @@
+{
+  "key": "e58e02228f97af0a2d7cc1e46986d1b2ee19fbdb18ad53bf2bf5dd2a4e8968d3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "52e2e27a6811dbedfa9fc761c3d18d5b2bf75f0de760d3724acb58c43d108959",
+  "content": "E|e1|Person|Ramey Idriss|s1\nE|e2|Organization|Los Angeles Community College|s1\nE|e3|Person|George Tibbles|s6\nE|e4|Organization|ASCAP|s4\nE|e5|Organization|Ritz Brothers|s3\nE|e6|Person|Eddie Cantor|s3\nE|e7|Person|Jimmy Durante|s3\nE|e8|Person|Marion Hutton|s3\nR|EDUCATED_AT|e1|e2|s1\nR|WORKS_FOR|e1|e4|s4\nR|WORKS_FOR|e3|e4|s6\nR|WORKS_FOR|e1|e5|s3\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e1|e7|s3\nR|WORKS_FOR|e1|e8|s3",
+  "prompt_tokens": 817,
+  "cached_tokens": 0,
+  "completion_tokens": 215,
+  "latency_ms": 1735,
+  "reported_cost_usd": 0.0001677,
+  "recorded_at": "2026-12-07T08:09:17.742410+00:00"
+}

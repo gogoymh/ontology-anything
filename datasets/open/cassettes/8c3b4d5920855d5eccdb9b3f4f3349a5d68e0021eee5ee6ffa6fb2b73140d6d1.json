@@ -1,0 +1,13 @@
+{
+  "key": "8c3b4d5920855d5eccdb9b3f4f3349a5d68e0021eee5ee6ffa6fb2b73140d6d1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "fda205db82939cf2a2cff881f41a12c7d4b801e0f0f26467ed9537e80b9aad7a",
+  "content": "E|e1|Person|한병태|s1\nE|e2|Person|송새벽|s2\nE|e3|Person|A씨|s4\nE|e4|Location|중국 베이징|s5\nE|e5|Organization|공산당|s5\nE|e6|Person|사재혁|s6\nE|e7|Organization|한국 남자 역도|s6\nE|e8|Location|인천 송도 23호 근린공원|s6\nR|LOCATED_IN|e7|e8|s6\nR|WITHIN|e8|e4|s6",
+  "prompt_tokens": 688,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1320,
+  "reported_cost_usd": 0.0001296,
+  "recorded_at": "2026-12-07T08:28:47.700231+00:00"
+}

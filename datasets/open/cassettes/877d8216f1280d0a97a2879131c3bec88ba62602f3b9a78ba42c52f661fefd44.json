@@ -1,0 +1,13 @@
+{
+  "key": "877d8216f1280d0a97a2879131c3bec88ba62602f3b9a78ba42c52f661fefd44",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "de6ac7455d0c6d1c7119c578b9b7dfd9f191657cedc30344416bc0d9831a095b",
+  "content": "E|e1|Organization|WHTV|s1\nE|e2|Location|Jackson|s1\nE|e3|Location|Michigan|s1\nE|e4|Location|Central Lower Peninsula of Michigan|s1\nE|e5|Location|Lansing|s1\nE|e6|Location|United States|s1\nE|e7|Location|Lyndon Township|s2\nE|e8|Location|Washtenaw County|s2\nE|e9|Location|Detroit market|s2\nE|e10|Organization|Venture Technologies Group|s3\nE|e11|Location|West Saint Joseph Street|s3\nE|e12|Location|downtown Lansing|s3\nE|e13|Organization|UPN|s4\nE|e14|Organization|MyNetworkTV|s4\nE|e15|Organization|Jewelry TV|s4\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e6|s1\nR|LOCATED_IN|e1|e4|s1\nR|WITHIN|e5|e4|s1\nR|WITHIN|e4|e3|s1\nR|WITHIN|e3|e6|s1\nR|LOCATED_IN|e1|e5|s1\nR|LOCATED_IN|e1|e7|s2\nR|WITHIN|e7|e8|s2\nR|WITHIN|e8|e3|s2\nR|WITHIN|e3|e6|s2\nR|LOCATED_IN|e1|e8|s2\nR|LOCATED_IN|e1|e9|s2\nR|SUBSIDIARY_OF|e1|e10|s3\nR|LOCATED_IN|e1|e11|s3\nR|WITHIN|e11|e12|s3\nR|LOCATED_IN|e1|e12|s3\nR|WORKS_FOR|e1|e10|s3\nR|WORKS_FOR|e1|e13|s4\nR|WORKS_FOR|e1|e14|s4\nR|WORKS_FOR|e1|e15|s4",
+  "prompt_tokens": 742,
+  "cached_tokens": 0,
+  "completion_tokens": 550,
+  "latency_ms": 2898,
+  "reported_cost_usd": 0.0002942,
+  "recorded_at": "2026-12-07T08:18:26.378194+00:00"
+}

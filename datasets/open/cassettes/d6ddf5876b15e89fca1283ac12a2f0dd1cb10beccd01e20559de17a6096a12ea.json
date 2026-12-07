@@ -1,0 +1,13 @@
+{
+  "key": "d6ddf5876b15e89fca1283ac12a2f0dd1cb10beccd01e20559de17a6096a12ea",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6fbf4ebef202adbde7c50b34900edbcffafc203e4087f6d7a4e2d4f17f8a8451",
+  "content": "E|e1|Person|Walter Newman|s1,s2,s3,s4,s5,s6\nE|e2|Location|New York City|s5\nE|e3|Location|Sherman Oaks|s6\nE|e4|Location|California|s6\nE|e5|Location|Los Angeles|s6\nR|BORN_IN|e1|e2|s5\nR|DIED_IN|e1|e3|s6\nR|WITHIN|e3|e5|s6\nR|WITHIN|e5|e4|s6",
+  "prompt_tokens": 765,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 1469,
+  "reported_cost_usd": 0.0001325,
+  "recorded_at": "2026-12-07T08:19:02.449101+00:00"
+}

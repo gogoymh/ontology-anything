@@ -1,0 +1,13 @@
+{
+  "key": "da63eed287ef630cd399926fbb5e8d73ee5a2e57ad36397857e640731fb34ca4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5e618c87341c5baa704bb66ef58cfd57dea2981f529f37bed6bc9f1136c76c2c",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"태진형\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"태진형\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"2NE1\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"2NE1\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"검경 합동수사본부\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"검경 합동수사본부\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"카카오톡\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"카카오톡\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 486,
+  "latency_ms": 3130,
+  "reported_cost_usd": 0.001947,
+  "recorded_at": "2026-12-07T08:08:00.633294+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "44a2b6a218c517bcfaeed331be8588810e7faf73571d69dd7f708ad791046250",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a9d5da3c9243df3c089dcade268c1c6d52b34787bd71f8a7d7268273f6c75e64",
+  "content": "{\"entities\":[{\"id\":\"한병태\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"한병태\"},{\"id\":\"송새벽\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"송새벽\"},{\"id\":\"A씨\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"A씨\"},{\"id\":\"수원지법 평택지원\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"수원지법 평택지원\"},{\"id\":\"중국\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"베이징\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"베이징\"},{\"id\":\"공산당\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"공산당\"},{\"id\":\"한국\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"사재혁\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"사재혁\"},{\"id\":\"인천\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"송도 23호 근린공원\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"송도 23호 근린공원\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"베이징\",\"target_id\":\"중국\",\"evidence\":\"중국 베이징(北京)\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"사재혁\",\"target_id\":\"한국\",\"evidence\":\"한국 남자 역도 사재혁\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"송도 23호 근린공원\",\"target_id\":\"인천\",\"evidence\":\"인천 송도 23호 근린공원\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1343,
+  "cached_tokens": 0,
+  "completion_tokens": 409,
+  "latency_ms": 2816,
+  "reported_cost_usd": 0.0018985,
+  "recorded_at": "2026-12-07T08:07:11.983451+00:00"
+}

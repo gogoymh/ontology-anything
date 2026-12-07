@@ -1,0 +1,13 @@
+{
+  "key": "e1351896f00fdfe09de27093fed0baac3779598dc64b12872299ef7bc45d3e35",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "189a674e154b270ccdc1492776ba97e9623a18ce581043c3a377c4bbbd73df2a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Walter Newman\",\n      \"type\": \"Person\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"American\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"New York City\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Sherman Oaks\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"California\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Los Angeles\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"John Sturges\",\n      \"type\": \"Person\",\n      \"properties\": {\n        }\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"CITIZEN_OF\",\n      \"source_id\": \"Walter Newman\",\n      \"target_id\": \"American\",\n      \"evidence\": \"Walter Newman... was an American radio writer\",\n      \"id\": \"rel_1\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"BORN_IN\",\n      \"source_id\": \"Walter Newman\",\n      \"target_id\": \"New York City\",\n      \"evidence\": \"Newman was born in New York City.\",\n      \"id\": \"rel_2\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"DIED_IN\",\n      \"source_id\": \"Walter Newman\",\n      \"target_id\": \"Sherman Oaks\",\n      \"evidence\": \"He died in Sherman Oaks, California\",\n      \"id\": \"rel_3\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WITHIN\",\n      \"source_id\": \"Sherman Oaks\",\n      \"target_id\": \"California\",\n      \"evidence\": \"Sherman Oaks, California\",\n      \"id\": \"rel_4\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WITHIN\",\n      \"source_id\": \"Sherman Oaks\",\n      \"target_id\": \"Los Angeles\",\n      \"evidence\": \"Sherman Oaks, California, a suburb of Los Angeles\",\n      \"id\": \"rel_5\",\n      \"properties\": {}\n    }\n  ]\n}",
+  "prompt_tokens": 1359,
+  "cached_tokens": 0,
+  "completion_tokens": 594,
+  "latency_ms": 3763,
+  "reported_cost_usd": 0.0024615,
+  "recorded_at": "2026-12-07T08:04:28.296133+00:00"
+}

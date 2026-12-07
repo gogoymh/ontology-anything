@@ -1,0 +1,13 @@
+{
+  "key": "b7eeea01da459fb1216086d52618f9c1a12a12b9c82b05a5d69aa0d850e1aeef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "473455ed3c4f80481e93fb85f633269ec7f81db18c114a88177b28d2e1afa1b2",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"정부\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"정부는\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"지역 의사회\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"지역 의사회가\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"베이징\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"베이징(北京)\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"상하이스트\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 241,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"상하이스트가\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 982,
+  "cached_tokens": 0,
+  "completion_tokens": 480,
+  "latency_ms": 3289,
+  "reported_cost_usd": 0.001931,
+  "recorded_at": "2026-12-07T08:06:24.548586+00:00"
+}

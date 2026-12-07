@@ -1,0 +1,13 @@
+{
+  "key": "2b02fee7e20946df252fbcf3c9edf18cbb00927fd7404b088d0e504d20720af4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "83375346a27d67fb82233126182cce25d79135d618f16411b10ef6d8b9e8f31a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"오지은\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"세월호가족대책위\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"리암 니슨\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"제프리 러쉬\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2482,
+  "reported_cost_usd": 0.001165,
+  "recorded_at": "2026-12-07T08:07:41.794227+00:00"
+}

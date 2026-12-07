@@ -1,0 +1,13 @@
+{
+  "key": "909723453462431c8431a62f766a92e49a7af6e613f01e02e7a0b012665526dd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "22c6cca108223703e80f769fdac4a6e9db6e4df7cc982b3d5a26577a892a24c2",
+  "content": "{\"entities\":[{\"id\":\"프랑크푸르터알게마이네차이퉁\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"FAZ\"],\"evidence\":\"일간 프랑크푸르터알게마이네차이퉁(FAZ)\"},{\"id\":\"북아프리카\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"북아프리카\"},{\"id\":\"바르셀로나\",\"type\":\"Organization\",\"properties\":{\n  },\"evidence\":\"바르셀로나는\"},{\"id\":\"스페인\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"스페인\"},{\"id\":\"마드리드\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"마드리드\"},{\"id\":\"산티아고 베르나베우\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"산티아고 베르나베우\"},{\"id\":\"레알 마드리드\",\"type\":\"Organization\",\"properties\":{\n  },\"evidence\":\"레알 마드리드\"},{\"id\":\"메시\",\"type\":\"Person\",\"properties\":{\n  },\"evidence\":\"메시를\"},{\"id\":\"제주도\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"제주도\"},{\"id\":\"울릉도\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"울릉도\"},{\"id\":\"서해5도\",\"type\":\"Location\",\"properties\":{\n  },\"evidence\":\"서해5도\"},{\"id\":\"서울중앙지법\",\"type\":\"Organization\",\"properties\":{\n  },\"evidence\":\"서울중앙지법\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"마드리드\",\"target_id\":\"스페인\",\"evidence\":\"스페인 마드리드\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"레알 마드리드\",\"target_id\":\"마드리드\",\"evidence\":\"마드리드 산티아고 베르나베우에서 열린 레알 마드리드\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"메시\",\"target_id\":\"바르셀로나\",\"evidence\":\"바르셀로나는 ... 메시를 앞세워 4-3 승리를 거뒀다\"}]}",
+  "prompt_tokens": 1469,
+  "cached_tokens": 0,
+  "completion_tokens": 453,
+  "latency_ms": 3579,
+  "reported_cost_usd": 0.0020935,
+  "recorded_at": "2026-12-07T08:07:36.258418+00:00"
+}

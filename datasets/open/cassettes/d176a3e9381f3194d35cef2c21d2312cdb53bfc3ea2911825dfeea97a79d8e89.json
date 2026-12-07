@@ -1,0 +1,13 @@
+{
+  "key": "d176a3e9381f3194d35cef2c21d2312cdb53bfc3ea2911825dfeea97a79d8e89",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "835e1094eab2a0fcc5526dad75287807e7d491813abd0336c8bf035c42f17d52",
+  "content": "E|e1|Location|Derby|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10\nE|e2|Location|New Haven County|s1\nE|e3|Location|Connecticut|s1,s2,s5\nE|e4|Location|United States|s1\nE|e5|Location|New Haven|s1\nE|e6|Location|Housatonic Rivers|s2\nE|e7|Location|Naugatuck Rivers|s2\nE|e8|Location|Ansonia|s3,s8\nE|e9|Location|Shelton|s3\nE|e10|Location|Orange|s3\nE|e11|Location|Seymour|s3,s8\nE|e12|Location|Woodbridge|s3\nE|e13|Location|Paugasset|s6\nE|e14|Location|Derby, England|s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1,s2\nR|WITHIN|e1|e4|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|LOCATED_IN|e1|e6|s2\nR|LOCATED_IN|e1|e7|s2\nR|WITHIN|e1|e8|s3\nR|WITHIN|e1|e9|s3\nR|WITHIN|e1|e10|s3\nR|WITHIN|e1|e11|s3\nR|WITHIN|e1|e12|s3\nR|WITHIN|e1|e13|s6\nR|WITHIN|e1|e14|s7\nR|WITHIN|e1|e8|s8\nR|WITHIN|e1|e11|s8",
+  "prompt_tokens": 819,
+  "cached_tokens": 0,
+  "completion_tokens": 470,
+  "latency_ms": 5061,
+  "reported_cost_usd": 0.0002699,
+  "recorded_at": "2026-12-07T08:18:51.959500+00:00"
+}

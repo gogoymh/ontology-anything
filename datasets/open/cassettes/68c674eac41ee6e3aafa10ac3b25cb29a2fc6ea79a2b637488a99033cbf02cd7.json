@@ -1,0 +1,13 @@
+{
+  "key": "68c674eac41ee6e3aafa10ac3b25cb29a2fc6ea79a2b637488a99033cbf02cd7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0ab857e0ce68ac18b091bc3d1e69be2f203e529877cc53b12563e3166ef9daf3",
+  "content": "{\"entities\":[{\"id\":\"내몽골\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"내몽골\"],\"evidence\":\"내몽골과 중국 북부지방\"},{\"id\":\"중국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"중국\"],\"evidence\":\"중국 북부지방\"},{\"id\":\"장가휘\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"장가휘님\"],\"evidence\":\"장가휘님의 팬이되었는데\"},{\"id\":\"루키야노바\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"루키야노바\"],\"evidence\":\"루키야노바는 2013년 영국 매체 더선과의 인터뷰에서\"},{\"id\":\"영국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"영국\"],\"evidence\":\"영국 매체 더선\"},{\"id\":\"더선\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"더선\"],\"evidence\":\"영국 매체 더선\"},{\"id\":\"농심\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"농심\"],\"evidence\":\"농심이 출시한 제품\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"내몽골\",\"target_id\":\"중국\",\"evidence\":\"내몽골과 중국 북부지방\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"더선\",\"target_id\":\"영국\",\"evidence\":\"영국 매체 더선\",\"id\":\"rel_2\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1429,
+  "cached_tokens": 0,
+  "completion_tokens": 349,
+  "latency_ms": 2387,
+  "reported_cost_usd": 0.0017615,
+  "recorded_at": "2026-12-07T07:58:13.768637+00:00"
+}

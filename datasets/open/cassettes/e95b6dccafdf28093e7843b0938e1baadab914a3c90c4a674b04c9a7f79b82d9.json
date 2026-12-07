@@ -1,0 +1,13 @@
+{
+  "key": "e95b6dccafdf28093e7843b0938e1baadab914a3c90c4a674b04c9a7f79b82d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3e6f72444956f910876cc9b210f03fbed953683547b381992382ffffab0d660",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"University of Chicago\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Christ Church\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Oxford University\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Chicago\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Hyde Park community\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Charles L. Hutchinson\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1171,
+  "cached_tokens": 0,
+  "completion_tokens": 294,
+  "latency_ms": 2150,
+  "reported_cost_usd": 0.0014675,
+  "recorded_at": "2026-12-07T08:05:02.582136+00:00"
+}

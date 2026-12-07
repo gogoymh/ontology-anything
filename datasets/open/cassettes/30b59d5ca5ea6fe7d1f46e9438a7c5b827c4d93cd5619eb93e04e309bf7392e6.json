@@ -1,0 +1,13 @@
+{
+  "key": "30b59d5ca5ea6fe7d1f46e9438a7c5b827c4d93cd5619eb93e04e309bf7392e6",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "75b3a3ec789ef8503f1e01ff27ec9da7096ac50055f8b93309d5762dbe9fc6be",
+  "content": "E|e1|Person|Vladimir Mitrofanovich Orlov|s1\nE|e2|Location|Kherson|s2\nE|e3|Organization|St Petersburg University|s2\nE|e4|Organization|Baltic Fleet|s3\nE|e5|Organization|Soviet Naval Forces|s1\nE|e6|Organization|Soviet Navy|s6\nE|e7|Organization|Black Sea Fleet|s5\nE|e8|Person|Nikolai Yudenich|s3\nE|e9|Location|Petrograd|s3\nE|e10|Location|Russia|s1\nR|BORN_IN|e1|e2|s2\nR|EDUCATED_AT|e1|e3|s2\nR|WORKS_FOR|e1|e5|s1\nR|WORKS_FOR|e1|e4|s3\nR|WORKS_FOR|e1|e7|s5\nR|WORKS_FOR|e1|e6|s6\nR|CITIZEN_OF|e1|e10|s1\nR|DIED_IN|e1|e9|s7",
+  "prompt_tokens": 834,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2013,
+  "reported_cost_usd": 0.0001902,
+  "recorded_at": "2026-12-07T08:37:09.098870+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3c58d34c71b7334bbab52e482b7ceb5ba148f44de43ccc24aac03b77a775d81b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "32afcdc957982ea288a74797ee3ed5e70090ee7c6daf38a54e62e620676cb2eb",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Reinhold Wittig\",\n      \"type\": \"Person\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Wittig\"\n      ],\n      \"evidence\": \"The Game is a dice game designed by Reinhold Wittig.\"\n    },\n    {\n      \"id\": \"Germany\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"evidence\": \"It was first published in Germany in 1979\"\n    },\n    {\n      \"id\": \"Diego Rodriguez\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        },\n      \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig), G\\u00F6ttingen, in 1979.\"\n    },\n    {\n      \"id\": \"G\\u00F6ttingen\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig), G\\u00F6ttingen, in 1979.\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"Diego Rodriguez\",\n      \"target_id\": \"G\\u00F6ttingen\",\n      \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig), G\\u00F6ttingen, in 1979.\",\n      \"id\": \"rel_1\",\n      \"properties\": {\n      }\n    },\n    {\n      \"type\": \"FOUNDED_BY\",\n      \"source_id\": \"Diego Rodriguez\",\n      \"target_id\": \"Reinhold Wittig\",\n      \"evidence\": \"The game has been originally published by Diego Rodriguez (Reinhold Wittig)\",\n      \"id\": \"rel_2\",\n      \"properties\": {\n      }\n    }\n  ]\n}",
+  "prompt_tokens": 1375,
+  "cached_tokens": 0,
+  "completion_tokens": 469,
+  "latency_ms": 3393,
+  "reported_cost_usd": 0.0020945,
+  "recorded_at": "2026-12-07T08:04:52.045837+00:00"
+}

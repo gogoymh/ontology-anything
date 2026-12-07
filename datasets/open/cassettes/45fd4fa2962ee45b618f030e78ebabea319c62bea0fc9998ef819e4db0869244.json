@@ -1,0 +1,13 @@
+{
+  "key": "45fd4fa2962ee45b618f030e78ebabea319c62bea0fc9998ef819e4db0869244",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "053e6683e96cca984b24793815665de07320309a29c5e3ff05d754f2b9960cd5",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"줄리앤 무어\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"머니투데이\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"tvN\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"조정석\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"이상민\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"이연복\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"샘킴\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"코레일\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1487,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 4043,
+  "reported_cost_usd": 0.0018865,
+  "recorded_at": "2026-12-07T08:06:59.363669+00:00"
+}

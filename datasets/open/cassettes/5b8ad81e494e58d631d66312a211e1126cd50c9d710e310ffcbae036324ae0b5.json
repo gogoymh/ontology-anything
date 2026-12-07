@@ -1,0 +1,13 @@
+{
+  "key": "5b8ad81e494e58d631d66312a211e1126cd50c9d710e310ffcbae036324ae0b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e92ee5e7f3bd235100588a81d20cb8d6e711932719d428e8912ec2f3a8ad4979",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Myra Clark Gaines\",\n      \"type\": \"Person\",\n      \"properties\": {\n        }\n      },\n      {\n        \"id\": \"United States\",\n        \"type\": \"Location\",\n        \"properties\": {\n          }\n        },\n        {\n          \"id\": \"New Orleans\",\n          \"type\": \"Location\",\n          \"properties\": {\n            }\n          },\n          {\n            \"id\": \"Louisiana\",\n            \"type\": \"Location\",\n            \"properties\": {\n              }\n            },\n            {\n              \"id\": \"Supreme Court\",\n              \"type\": \"Organization\",\n              \"properties\": {\n                }\n              }\n            ],\n            \"relations\": [\n              {\n                \"type\": \"CITIZEN_OF\",\n                \"source_id\": \"Myra Clark Gaines\",\n                \"target_id\": \"United States\",\n                \"evidence\": \"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\",\n                \"id\": \"rel_1\",\n                \"properties\": {\n                }\n              },\n              {\n                \"type\": \"WITHIN\",\n                \"source_id\": \"New Orleans\",\n                \"target_id\": \"Louisiana\",\n                \"evidence\": \"recover valuable land in New Orleans. During its 57-year history in the courtroom, the Gaines cases appeared before the Supreme Court seventeen times and Louisiana state and federal court\",\n                \"id\": \"rel_2\",\n                \"properties\": {\n                }\n              }\n            ]\n          }",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 380,
+  "latency_ms": 2916,
+  "reported_cost_usd": 0.0018,
+  "recorded_at": "2026-12-07T08:01:15.342812+00:00"
+}

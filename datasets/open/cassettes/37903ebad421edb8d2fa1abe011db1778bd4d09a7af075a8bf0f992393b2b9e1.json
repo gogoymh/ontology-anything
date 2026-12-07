@@ -1,0 +1,13 @@
+{
+  "key": "37903ebad421edb8d2fa1abe011db1778bd4d09a7af075a8bf0f992393b2b9e1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e6b14c480fd3099a8b189e80a5c5595cce5d65e91454295ed27f77f441e13d22",
+  "content": "E|e1|Person|줄리앤 무어|s1\nE|e2|Person|조정석 씨|s2\nE|e3|Organization|tvN|s2\nE|e4|Organization|모 방송사|s3\nE|e5|Person|K기자|s3\nE|e6|Person|이연복 셰프|s4\nE|e7|Person|샘킴 셰프|s4\nE|e8|Organization|코레일|s5\nR|WORKS_FOR|e5|e4|s3\nR?|WORKS_FOR|e2|e3|s2",
+  "prompt_tokens": 715,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 1397,
+  "reported_cost_usd": 0.0001311,
+  "recorded_at": "2026-12-07T08:28:42.124511+00:00"
+}

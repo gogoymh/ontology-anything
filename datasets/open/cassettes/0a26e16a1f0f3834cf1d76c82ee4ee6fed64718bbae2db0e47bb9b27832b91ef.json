@@ -1,0 +1,13 @@
+{
+  "key": "0a26e16a1f0f3834cf1d76c82ee4ee6fed64718bbae2db0e47bb9b27832b91ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1f4410089f03b1f595a20a525710e15388d4f3cd0664361ce9329745bebc8141",
+  "content": "{\"entities\":[{\"id\":\"Latourell Falls\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Latourell\"],\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"id\":\"Columbia River Gorge\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"along the Columbia River Gorge\"},{\"id\":\"Oregon\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"U.S. state of Oregon\"},{\"id\":\"Guy W. Talbot State Park\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"within Guy W. Talbot State Park\"},{\"id\":\"Multnomah Falls\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"famous Multnomah Falls\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"Latourell Falls\",\"target_id\":\"Columbia River Gorge\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\",\"id\":\"rel_1\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Columbia River Gorge\",\"target_id\":\"Oregon\",\"evidence\":\"Columbia River Gorge in the U.S. state of Oregon\",\"id\":\"rel_2\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Latourell Falls\",\"target_id\":\"Guy W. Talbot State Park\",\"evidence\":\"Latourell Falls ... within Guy W. Talbot State Park\",\"id\":\"rel_3\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Multnomah Falls\",\"target_id\":\"Columbia River Gorge\",\"evidence\":\"Columbia Gorge waterfalls ... Multnomah Falls\",\"id\":\"rel_4\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1279,
+  "cached_tokens": 0,
+  "completion_tokens": 368,
+  "latency_ms": 3479,
+  "reported_cost_usd": 0.0017435,
+  "recorded_at": "2026-12-07T08:01:57.449418+00:00"
+}

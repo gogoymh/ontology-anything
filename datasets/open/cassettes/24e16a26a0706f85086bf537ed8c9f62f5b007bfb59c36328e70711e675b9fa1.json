@@ -1,0 +1,13 @@
+{
+  "key": "24e16a26a0706f85086bf537ed8c9f62f5b007bfb59c36328e70711e675b9fa1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e0e916b6af32ab487361e0b17e3505c3169d0970bb09ac5b84c48a4201cd632f",
+  "content": "{\"entities\":[{\"id\":\"도지원\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"도지원씨\"],\"evidence\":\"도지원씨가 링 위에서 울부짖는 장면\"},{\"id\":\"검찰\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"검찰은 중수부 폐지에 따른\"},{\"id\":\"중수부\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"중수부 폐지에 따른\"},{\"id\":\"대검\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"대검에 '검찰 특별수사체계 개편추진 TF'를 출범시킨다\"},{\"id\":\"검찰 특별수사체계 개편추진 TF\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"'검찰 특별수사체계 개편추진 TF'를 출범시킨다\"},{\"id\":\"CGV\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"CGV 영화관 일부가\"},{\"id\":\"강남구\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"강남구 역삼동에\"},{\"id\":\"역삼동\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"강남구 역삼동에\"},{\"id\":\"김씨\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"영업이사 김씨\"],\"evidence\":\"영업이사 김씨와 범행을 공모한\"},{\"id\":\"김현수\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"김현수도 이대호의 좌전안타로\"},{\"id\":\"이대호\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"이대호의 좌전안타로\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"중수부\",\"target_id\":\"검찰\",\"evidence\":\"검찰은 중수부 폐지에 따른\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"검찰 특별수사체계 개편추진 TF\",\"target_id\":\"대검\",\"evidence\":\"대검에 '검찰 특별수사체계 개편추진 TF'를 출범시킨다\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"역삼동\",\"target_id\":\"강남구\",\"evidence\":\"강남구 역삼동에\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"김씨\",\"target_id\":\"강남구\",\"evidence\":\"강남구 역삼동에 기획사 사무실을 차려놓고 영업이사 김씨\",\"id\":\"rel_4\",\"properties\":{}}]}",
+  "prompt_tokens": 1413,
+  "cached_tokens": 0,
+  "completion_tokens": 572,
+  "latency_ms": 3619,
+  "reported_cost_usd": 0.0024225,
+  "recorded_at": "2026-12-07T07:58:11.302372+00:00"
+}

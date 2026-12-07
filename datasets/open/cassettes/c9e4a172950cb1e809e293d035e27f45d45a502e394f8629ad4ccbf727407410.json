@@ -1,0 +1,13 @@
+{
+  "key": "c9e4a172950cb1e809e293d035e27f45d45a502e394f8629ad4ccbf727407410",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ae371d67b570068410ea4aec677cfee0b9661cf5800d670be7baa1cf276e2520",
+  "content": "E|e1|Person|카시야스|s2\nE|e2|Person|반 페르시|s2\nE|e3|Location|춘천시|s3\nE|e4|Location|원주시|s3\nE|e5|Location|태백시|s3\nE|e6|Person|캐시|s4\nE|e7|Person|카게무샤|s5\nE|e8|Person|신겐|s5\nR|WORKS_FOR|e1||s2\nR|WORKS_FOR|e2||s2\nR|WITHIN|e3|A1|s3\nR|WITHIN|e4|A1|s3\nR|WITHIN|e5|A1|s3",
+  "prompt_tokens": 682,
+  "cached_tokens": 0,
+  "completion_tokens": 176,
+  "latency_ms": 1541,
+  "reported_cost_usd": 0.0001386,
+  "recorded_at": "2026-12-07T08:28:23.079185+00:00"
+}

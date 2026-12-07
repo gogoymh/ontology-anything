@@ -1,0 +1,13 @@
+{
+  "key": "0fd5d56cc48b0dd240a75619ac05ef6c1118e1f2e74a5689e77c972e027c80d5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc73d7133c36ef7a5a8012432f4653a2e5019b1fa4cc5a8a377fd7e7725f6de8",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Bell System\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1187,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Bell System\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"USA\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1187,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"USA\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Canada\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1187,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Canada\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"United Kingdom\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 1187,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"United Kingdom\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 470,
+  "latency_ms": 2954,
+  "reported_cost_usd": 0.001896,
+  "recorded_at": "2026-12-07T08:05:31.447575+00:00"
+}

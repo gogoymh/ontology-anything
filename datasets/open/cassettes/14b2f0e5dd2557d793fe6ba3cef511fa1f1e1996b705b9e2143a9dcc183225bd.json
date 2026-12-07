@@ -1,0 +1,13 @@
+{
+  "key": "14b2f0e5dd2557d793fe6ba3cef511fa1f1e1996b705b9e2143a9dcc183225bd",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1cd23f502c10a23efd99893dfcda38c1bc98cd3438e2b59bc8d77a83f9d02103",
+  "content": "E|e1|Person|Jirō Shiizaki|s1\nE|e2|Organization|Imperial Japanese Army|s1\nE|e3|Location|Japan|s1\nE|e4|Organization|Military Affairs Bureau|s2\nE|e5|Organization|War Affairs Section|s2\nE|e6|Person|Kenji Hatanaka|s4\nE|e7|Organization|First Imperial Guard Division|s4\nE|e8|Person|Emperor Hirohito|s4\nE|e9|Person|Shizuichi Tanaka|s6\nE|e10|Location|Imperial Palace|s4\nE|e11|Location|Imperial Palace|s7\nR|WORKS_FOR|e1|e2|s1\nR|CITIZEN_OF|e1|e3|s1\nR|WORKS_FOR|e1|e4|s2\nR|WORKS_FOR|e1|e5|s2\nR?|WORKS_FOR|e1|e7|s4\nR?|WORKS_FOR|e1|e8|s4\nR?|WORKS_FOR|e1|e9|s6\nR|LOCATED_IN|e10|e3|s4\nR|LOCATED_IN|e11|e3|s7\nR|WITHIN|e10|e3|s4\nR|WITHIN|e11|e3|s7",
+  "prompt_tokens": 883,
+  "cached_tokens": 0,
+  "completion_tokens": 333,
+  "latency_ms": 2190,
+  "reported_cost_usd": 0.0002215,
+  "recorded_at": "2026-12-07T08:18:28.570248+00:00"
+}

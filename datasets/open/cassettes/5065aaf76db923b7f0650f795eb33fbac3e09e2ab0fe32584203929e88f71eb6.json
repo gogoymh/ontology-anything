@@ -1,0 +1,13 @@
+{
+  "key": "5065aaf76db923b7f0650f795eb33fbac3e09e2ab0fe32584203929e88f71eb6",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e23bfc7b50880737a6ecd19562d96c08e2ae1a4ac29503fe6d9a57de83463766",
+  "content": "E|e1|Person|최운정|s1\nE|e2|Person|장하나|s1\nE|e3|Person|신동빈|s2\nE|e4|Person|신 총괄회장|s2\nE|e5|Organization|롯데그룹|s2\nE|e6|Person|저우쉰|s5\nE|e7|Person|탕웨이|s5\nR|WORKS_FOR|e1|A1|s1\nR|WORKS_FOR|e2|A1|s1\nR|WORKS_FOR|e3|A2|s2\nR|WORKS_FOR|e4|A2|s2\nR|WORKS_FOR|e3|e5|s2\nR|WORKS_FOR|e4|e5|s2\nR|WORKS_FOR|e6|A3|s5\nR|WORKS_FOR|e7|A3|s5",
+  "prompt_tokens": 747,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 1981,
+  "reported_cost_usd": 0.0001615,
+  "recorded_at": "2026-12-07T08:28:18.796023+00:00"
+}

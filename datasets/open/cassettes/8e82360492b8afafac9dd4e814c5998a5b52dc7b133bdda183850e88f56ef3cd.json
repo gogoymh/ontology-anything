@@ -1,0 +1,13 @@
+{
+  "key": "8e82360492b8afafac9dd4e814c5998a5b52dc7b133bdda183850e88f56ef3cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "67ab3eb629def1d4b66c487a5620858fd8d27da1e83bedd83e3d15a7fca327d4",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"신동주\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"신격호\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"하쓰코\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"신동빈\"\n      }\n    },\n    {\n      \"id\": \"ent_5\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"일본\"\n      }\n    },\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"류시시\"\n      }\n    },\n    {\n      \"id\": \"ent_7\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"하루마\"\n      }\n    },\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"장효전\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1452,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 2409,
+  "reported_cost_usd": 0.001863,
+  "recorded_at": "2026-12-07T08:07:48.507444+00:00"
+}

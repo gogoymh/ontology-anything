@@ -1,0 +1,13 @@
+{
+  "key": "b11d44e94800ee77dbac9aba185c0751f66a6ccfc7552e417082b6d76e1955b2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "cc34ff58f1e558d4f38071118609965126e396584134d78ffd85da01db923af8",
+  "content": "E|e1|Person|George Washington|s1,s3\nE|e2|Location|Mount Vernon|s1\nE|e3|Location|American Revolutionary War|s1\nE|e4|Location|New York City|s3,s4\nE|e5|Organization|Continental Army|s3,s4\nE|f1|Location|Annapolis|s3\nE|f2|Location|Maryland|s3\nE|f3|Location|Princeton|s4\nE|f4|Location|Rockingham|s4\nE|f5|Location|Fraunces Tavern|s4\nR|WITHIN|e2|f2|s1\nR|WITHIN|f1|f2|s3\nR|WORKS_FOR|e1|e5|s3\nR|LOCATED_IN|e5|f2|s3\nR|LOCATED_IN|e5|f1|s3\nR|LOCATED_IN|e5|f4|s4\nR|LOCATED_IN|e5|f5|s4\nR|LOCATED_IN|e5|f3|s4\nR|LOCATED_IN|e5|f4|s4",
+  "prompt_tokens": 735,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 1888,
+  "reported_cost_usd": 0.0001851,
+  "recorded_at": "2026-12-07T08:18:34.856355+00:00"
+}

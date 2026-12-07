@@ -1,0 +1,13 @@
+{
+  "key": "77b8fa246304e9a07b3f6b62029484cafdf5ea9969e86108654ecdc168b0ec66",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "fa80a6ea572bcacfabc16e297b59f8628d8966c47311b6ba00d5a8936c4f89ab",
+  "content": "E|e1|Location|Boljo-on|s1\nE|e2|Location|Alcoy|s4\nE|e3|Location|Malabuyoc|s4\nE|e4|Location|Cebu Strait|s4\nE|e5|Location|Oslob|s4\nE|e6|Organization|UNESCO|s5\nE|e7|Organization|Baroque Churches of the Philippines (Extension)|s5\nE|e8|Location|Boljoon|s1\nE|e9|Location|Philippines|s5\nE|e10|Location|Boljoon Church|s5\nE|e11|Location|Old Centre of Boljoon|s6\nR|WITHIN|e1|e8|s1\nR|WITHIN|e8|e9|s5\nR|LOCATED_IN|e10|e8|s5\nR|LOCATED_IN|e11|e8|s6\nR|WITHIN|e10|e8|s5\nR|WITHIN|e11|e8|s6\nR?|WITHIN|e8|e9|s5\nR?|WITHIN|e10|e8|s5\nR?|WITHIN|e11|e8|s6\nR|WITHIN|e2|e8|s4\nR|WITHIN|e3|e8|s4\nR|WITHIN|e5|e8|s4\nR|WITHIN|e4|e8|s4",
+  "prompt_tokens": 745,
+  "cached_tokens": 0,
+  "completion_tokens": 351,
+  "latency_ms": 2097,
+  "reported_cost_usd": 0.0002149,
+  "recorded_at": "2026-12-07T08:18:44.910996+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4b6b4d0fbf775f4d571db8f37ac674f3efab239446c16f285a8c7b65898ed5a4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8d237e551c9274b40a59e790016e354a5c50d5f12dee04dc76ac03aca9edc572",
+  "content": "{\"entities\":[{\"id\":\"Rihanna\",\"type\":\"Person\",\"properties\" : {  \n  } , \"aliases\" : [ \"Rihanna\" ] , \"evidence\" : \"Barbadian recording artist Rihanna\" } , { \"id\" : \"Barbadian\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"Barbadian\" ] , \"evidence\" : \"Barbadian recording artist\" } , { \"id\" : \"Americas\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"Americas\" ] , \"evidence\" : \"countries in the Americas\" } , { \"id\" : \"Europe\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"Europe\" ] , \"evidence\" : \"countries in ... Europe\" } , { \"id\" : \"United Kingdom\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"United Kingdom\" ] , \"evidence\" : \"shows in the United Kingdom\" } , { \"id\" : \"London\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"London\" ] , \"evidence\" : \"In London\" } , { \"id\" : \"The O2 Arena\" , \"type\" : \"Organization\" , \"properties\" : { } , \"aliases\" : [ \"The O2 Arena\" ] , \"evidence\" : \"at The O2 Arena\" } ] , \"relations\" : [ { \"type\" : \"CITIZEN_OF\" , \"source_id\" : \"Rihanna\" , \"target_id\" : \"Barbadian\" , \"evidence\" : \"Barbadian recording artist Rihanna\" } , { \"type\" : \"WITHIN\" , \"source_id\" : \"London\" , \"target_id\" : \"United Kingdom\" , \"evidence\" : \"In London, Rihanna played a record breaking 10 dates at The O2 Arena ... demand for an extension of shows in the United Kingdom\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"The O2 Arena\" , \"target_id\" : \"London\" , \"evidence\" : \"In London, Rihanna played a record breaking 10 dates at The O2 Arena\" } ] }",
+  "prompt_tokens": 1296,
+  "cached_tokens": 0,
+  "completion_tokens": 515,
+  "latency_ms": 3519,
+  "reported_cost_usd": 0.002193,
+  "recorded_at": "2026-12-07T08:01:07.870687+00:00"
+}

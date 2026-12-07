@@ -1,0 +1,13 @@
+{
+  "key": "59a17c4273571dbd7068964a540f51be987fa0afa3d7fb60edf81e78575c433d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "27d70a23e01c9aea8bf9571ace46cd9ba80344a51ca3ff058010f95aa516fe0d",
+  "content": "E|e1|Organization|National Railway Company of Belgium (NMBS / SNCB)|[s2]\nE|e2|Organization|Chemins de Fer Luxembourgeois (CFL)|[s2]\nE|e3|Organization|SNCF|[s2]\nE|e4|Organization|Swiss Federal Railways (SBB-CFF-FFS)|[s2]\nE|e5|Organization|Italian State Railways (FS)|[s2]\nE|e6|Person|Sébastien Le Prestre|[s3]\nE|e7|Person|Vauban|[s3]\nE|e8|Location|Brussels|[s1]\nE|e9|Location|Belgium|[s1]\nE|e10|Location|France|[s1]\nE|e11|Location|Switzerland|[s1]\nE|e12|Location|Italy|[s1]\nE|e13|Location|Basel|[s4]\nR|LOCATED_IN|e1|e9|[s2]\nR|LOCATED_IN|e2|e13|[s2]\nR|LOCATED_IN|e3|e10|[s2]\nR|LOCATED_IN|e4|e11|[s2]\nR|LOCATED_IN|e5|e12|[s2]\nR|WORKS_FOR|e6|e10|[s3]\nR|WORKS_FOR|e7|e10|[s3]\nR|WITHIN|e8|e9|[s1]\nR|WITHIN|e13|e11|[s4]",
+  "prompt_tokens": 717,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 2396,
+  "reported_cost_usd": 0.0002209,
+  "recorded_at": "2026-12-07T08:18:26.914694+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5aea6322ea80c0200a151f5dfb184d505ca8933b897924c704a1fe9b1142245e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d536220298cf30fb7227828abd222bbbef37f787b25677851cbdb25e80e323e1",
+  "content": "{\"entities\":[{\"id\":\"MBC\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"엠비씨\" ] , \"evidence\" : \"엠비씨에서\" } , { \"id\" : \"Al_Pacino\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"알파치노\" ] , \"evidence\" : \"알파치노가\" } , { \"id\" : \"Kim_Jae-won\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"김재원\" ] , \"evidence\" : \"김재원의\" } , { \"id\" : \"Lee_Ah-hyun\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"이아현\" ] , \"evidence\" : \"이아현\" } , { \"id\" : \"Kim_Won-jun\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"김원준\" ] , \"evidence\" : \"김원준\" } , { \"id\" : \"Park_So-hyun\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ \"박소현\" ] , \"evidence\" : \"박소현\" } , { \"id\" : \"KHNP\" , \"type\" : \"Organization\" , \"properties\" : {  \n  } , \"aliases\" : [ \"한수원\" ] , \"evidence\" : \"한수원은\" } , { \"id\" : \"CNNP\" , \"type\" : \"Organization\" , \"properties\" : {  \n  } , \"aliases\" : [ \"CNNP\" ] , \"evidence\" : \"CNNP\" } , { \"id\" : \"Seoul\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"서울\" ] , \"evidence\" : \"서울\" } , { \"id\" : \"Samseong-dong\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"삼성동\" ] , \"evidence\" : \"삼성동\" } ] , \"relations\" : [ { \"type\" : \"WITHIN\" , \"source_id\" : \"Samseong-dong\" , \"target_id\" : \"Seoul\" , \"evidence\" : \"서울 삼성동\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"KHNP\" , \"target_id\" : \"Seoul\" , \"evidence\" : \"한수원은 서울 삼성동\" } ] }",
+  "prompt_tokens": 1386,
+  "cached_tokens": 0,
+  "completion_tokens": 614,
+  "latency_ms": 4807,
+  "reported_cost_usd": 0.002535,
+  "recorded_at": "2026-12-07T08:05:52.387566+00:00"
+}

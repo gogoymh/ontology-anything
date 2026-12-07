@@ -1,0 +1,13 @@
+{
+  "key": "d5cadf0a6dbf6ff581c042d0bf5270641926e969486fc9f08af3db6f46e76cb4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4421033adde5786e241987250f56205128acb7defcaf29c64303d37078c0aad4",
+  "content": "{\"entities\":[{\"id\":\"한국\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"한국\"],\"evidence\":\"한국이 승점 4\"},{\"id\":\"우즈베키스탄\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"우즈베키스탄\"],\"evidence\":\"우즈베키스탄(승점 4·골득실 -1)\"},{\"id\":\"멕시코\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"멕시코\"],\"evidence\":\"멕시코(승점 3·골득실 1)\"},{\"id\":\"가나\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"가나\"],\"evidence\":\"가나(승점 3·골득실 0·5득점)\"},{\"id\":\"존 메이어\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"존 메이어\"],\"evidence\":\"존 메이어의 첫 번째 내한 공연\"},{\"id\":\"잠실 보조경기장\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"잠실 보조경기장\"],\"evidence\":\"잠실 보조경기장에서 열립니다\"},{\"id\":\"오릭스\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"오릭스\"],\"evidence\":\"오릭스는 이대호의 결승포\"},{\"id\":\"이대호\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"이대호\"],\"evidence\":\"이대호의 결승포\"},{\"id\":\"가네코 지히로\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"가네코 지히로\"],\"evidence\":\"가네코 지히로의 완투\"},{\"id\":\"마크 월버그\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"마크 월버그\"],\"evidence\":\"마크 월버그 주연의 영화\"},{\"id\":\"네이버\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"네이버\"],\"evidence\":\"네이버평점 때문이었다\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"이대호\",\"target_id\":\"오릭스\",\"evidence\":\"오릭스는 이대호의 결승포\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"가네코 지히로\",\"target_id\":\"오릭스\",\"evidence\":\"오릭스는 ... 가네코 지히로의 완투\",\"id\":\"rel_2\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1441,
+  "cached_tokens": 0,
+  "completion_tokens": 545,
+  "latency_ms": 3615,
+  "reported_cost_usd": 0.0023555,
+  "recorded_at": "2026-12-07T08:06:13.591767+00:00"
+}

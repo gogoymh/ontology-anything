@@ -1,0 +1,13 @@
+{
+  "key": "c7a64e59d9fe0ff93a43230c34e416fb25f8af4d9e09576bac5f6d9a62175a68",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6dfd8b2ee8aad3f18024f95b34b378906e0254359965180ff8b065a319086c51",
+  "content": "{\"entities\":[{\"id\":\"일본\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"일본\"],\"evidence\":\"일본 열도를 통과한 뒤\"},{\"id\":\"태평양\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"태평양\"],\"evidence\":\"태평양 상공에서 회항해\"},{\"id\":\"나리타공항\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"나리타공항\"],\"evidence\":\"일본 나리타공항에 비상 착륙했다.\"},{\"id\":\"용인서부경찰서\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"용인서부경찰서\"],\"evidence\":\"용인서부경찰서는 사건이 일어난\"},{\"id\":\"경기\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"경기\"],\"evidence\":\"경기 용인시 수지구\"},{\"id\":\"용인시\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"용인시\"],\"evidence\":\"경기 용인시 수지구\"},{\"id\":\"수지구\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\":[\"수지구\"],\"evidence\":\"경기 용인시 수지구\"},{\"id\":\"플린\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"플린\"],\"evidence\":\"플린의 외도에 깜짝놀랐지만\"},{\"id\":\"포티아\",\"type\":\"Person\",\"properties\":{\n  }, \"aliases\":[\"포티아\"],\"evidence\":\"포티아라는 매력적인 여배우\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"용인서부경찰서\",\"target_id\":\"용인시\",\"evidence\":\"용인서부경찰서는 사건이 일어난 경기 용인시\"},{\"type\":\"WITHIN\",\"source_id\":\"나리타공항\",\"target_id\":\"일본\",\"evidence\":\"일본 나리타공항\"},{\"type\":\"WITHIN\",\"source_id\":\"용인시\",\"target_id\":\"경기\",\"evidence\":\"경기 용인시\"},{\"type\":\"WITHIN\",\"source_id\":\"수지구\",\"target_id\":\"용인시\",\"evidence\":\"용인시 수지구\"}]}",
+  "prompt_tokens": 1387,
+  "cached_tokens": 0,
+  "completion_tokens": 458,
+  "latency_ms": 3489,
+  "reported_cost_usd": 0.0020675,
+  "recorded_at": "2026-12-07T08:07:51.997648+00:00"
+}

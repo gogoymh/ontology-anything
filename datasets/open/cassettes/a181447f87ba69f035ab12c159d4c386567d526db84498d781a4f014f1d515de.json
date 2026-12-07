@@ -1,0 +1,13 @@
+{
+  "key": "a181447f87ba69f035ab12c159d4c386567d526db84498d781a4f014f1d515de",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "66c6511c7e0ea3e590477288d7afd15170afe024b985a731f919272d45c87402",
+  "content": "{\"entities\":[{\"id\":\"Shneur Zalman of Liady\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Shneur Zalman Baruchovitch\",\"RaShaZ\",\"Alter Rebbe\",\"Admor HaZaken\",\"Rabbenu HaZaken\",\"Rabbenu HaGadol\",\"GRaZ\",\"Rav\",\"Baal HaTanya\"],\"evidence\":\"Shneur Zalman of Liady (, September 4, 1745 – December 15, 1812 O.S. / 18 Elul 5505 – 24 Tevet 5573), was an Orthodox rabbi and the founder and first Rebbe of Chabad\"},{\"id\":\"Chabad\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"branch of Hasidic Judaism\"],\"evidence\":\"Chabad, a branch of Hasidic Judaism\"},{\"id\":\"Liadi\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"based in Liadi in the Russian Empire\"},{\"id\":\"Russian Empire\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"based in Liadi in the Russian Empire\"},{\"id\":\"Baruch\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[],\"evidence\":\"Baruchovitch being the Russian patronymic from his father Baruch\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"Chabad\",\"target_id\":\"Shneur Zalman of Liady\",\"evidence\":\"founder and first Rebbe of Chabad\",\"id\":\"rel_1\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"Chabad\",\"target_id\":\"Liadi\",\"evidence\":\"Chabad... then based in Liadi\",\"id\":\"rel_2\",\"properties\":{\n  }\n},{\"type\":\"WITHIN\",\"source_id\":\"Liadi\",\"target_id\":\"Russian Empire\",\"evidence\":\"Liadi in the Russian Empire\",\"id\":\"rel_3\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 1444,
+  "cached_tokens": 0,
+  "completion_tokens": 427,
+  "latency_ms": 4006,
+  "reported_cost_usd": 0.002003,
+  "recorded_at": "2026-12-07T08:04:53.404309+00:00"
+}

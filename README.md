@@ -500,6 +500,22 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v3 --check
 ```
 
+### Public Benchmarks (Re-DocRED · KLUE-NER)
+
+The gold set above was written for this project. To check the numbers against data nobody here wrote, we also score every strategy on **100 human-annotated documents from two public benchmarks**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations) and 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities). Documents are taken in file order, never picked by score. All three strategies run on the same `google/gemini-2.5-flash-lite` responses, recorded once and replayed offline.
+
+| Strategy | Re-DocRED Entity F1 | Re-DocRED Relation F1 | KLUE-NER Entity F1 | Relaxed Entity F1 (EN / KO) | Unsupported facts | AI cost / doc |
+|---|---:|---:|---:|---:|---:|---:|
+| `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.756 / 0.814 | 10.73% | $0.005606 |
+| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.752 / 0.691 | 0.00% | $0.000177 |
+| **`grounded_v3` (default)** | 0.697 | 0.240 | 0.553 | 0.754 / 0.691 | 0.00% | $0.000177 |
+
+Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). On open data, v2 and v3 drop every unsupported fact and cost 32× less, but they do not beat v1 on recall, and on Korean sentences they miss more names. The near-perfect scores on the project gold set do not carry over to open data yet. Closing that gap is the next target.
+
+```bash
+cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
+```
+
 ### Runtime, Scale & Stress Microbenchmarks (10 Suites)
 
 `cargo run --release --bin ontology_bench -- --check` on Apple M5 Max (offline deterministic provider, `simulated_ai_ms=5ms`):

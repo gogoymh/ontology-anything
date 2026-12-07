@@ -1,0 +1,31 @@
+{
+ "dataset_name": "ontology-open",
+ "version": "1.0.0",
+ "schema": "schema.json",
+ "splits": {
+  "dev": "dev/gold.json",
+  "test": "test/gold.json"
+ },
+ "test_minimums": {
+  "redocred": 60,
+  "klue_ner": 40
+ },
+ "sources": [
+  {
+   "id": "re-docred",
+   "kind": "public benchmark (human-annotated)",
+   "license": "MIT (labels); text from English Wikipedia, CC BY-SA",
+   "commercial_use": true,
+   "tool": "https://github.com/tonytan48/Re-DocRED",
+   "notes": "First 60 documents of test_revised.json (test) and first 8 of dev_revised.json (dev). PER/ORG/LOC entities; Wikidata relations between them mapped to 9 schema relations by scripts/build_open_bench.py."
+  },
+  {
+   "id": "klue-ner",
+   "kind": "public benchmark (human-annotated)",
+   "license": "CC BY-SA 4.0",
+   "commercial_use": true,
+   "tool": "https://github.com/KLUE-benchmark/KLUE",
+   "notes": "klue-ner-v1.1_dev.tsv sentences in file order, 5 per document: documents 0-39 are test, the next 6 dev. PS/OG/LC tags mapped to Person/Organization/Location; entities only."
+  }
+ ]
+}

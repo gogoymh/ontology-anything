@@ -1,0 +1,13 @@
+{
+  "key": "e8a7e46f609f2659d7e8aa286a8bf4b2960cb861cd999809637db8c01201e84c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7159b673d12c3f9db433137334b6c6a76c5f80e37f66c89fac89d98870424507",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"스노우\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 289,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"스노우가 공개한 사진은\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"스트라움\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 289,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"스트라움형사가\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"직쏘\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 289,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"직쏘 공범으로\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"호프만\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 289,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"호프만을 의심하는\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"킵 손\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 289,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"킵 손의 수학공식을\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1082,
+  "cached_tokens": 0,
+  "completion_tokens": 601,
+  "latency_ms": 5043,
+  "reported_cost_usd": 0.002344,
+  "recorded_at": "2026-12-07T08:07:50.122043+00:00"
+}

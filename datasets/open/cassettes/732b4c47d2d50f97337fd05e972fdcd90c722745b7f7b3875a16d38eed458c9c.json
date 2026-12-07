@@ -1,0 +1,13 @@
+{
+  "key": "732b4c47d2d50f97337fd05e972fdcd90c722745b7f7b3875a16d38eed458c9c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ccaaa22cb805920e3747a6e447e24ad3522201e6e56cfc52a3cb21f3b4582873",
+  "content": "E|e1|Organization|Pangaea Ultima|s1\nE|e2|Organization|Pangaea Proxima|s1\nE|e3|Organization|Neopangaea|s1\nE|e4|Organization|Pangaea II|s1\nE|e5|Person|Christopher Scotese|s3\nE|e6|Organization|Pangaea|s3\nE|e7|Organization|Last Pangaea|s4\nE|e8|Organization|Next Pangaea|s4\nE|e9|Organization|Pangaea Ultima|s4\nE|e10|Organization|Pangaea Proxima|s4\nE|e11|Organization|Pangaea Ultima|s11\nE|e12|Organization|Pangaea Proxima|s11\nR|SUBSIDIARY_OF|e1|e6|s3\nR|SUBSIDIARY_OF|e2|e6|s3\nR|SUBSIDIARY_OF|e3|e6|s3\nR|SUBSIDIARY_OF|e4|e6|s3\nR|FOUNDED_BY|e1|e5|s3\nR|FOUNDED_BY|e2|e5|s4\nR|FOUNDED_BY|e7|e5|s4\nR|FOUNDED_BY|e8|e5|s4\nR|SUBSIDIARY_OF|e9|e7|s4\nR|SUBSIDIARY_OF|e10|e8|s4\nR|SUBSIDIARY_OF|e11|e7|s11\nR|SUBSIDIARY_OF|e12|e8|s11",
+  "prompt_tokens": 915,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 2339,
+  "reported_cost_usd": 0.0002479,
+  "recorded_at": "2026-12-07T08:18:39.738254+00:00"
+}
