@@ -1,0 +1,13 @@
+{
+  "key": "9118064776134673ec00610e87155f7c0e550b9eaf8caac82830189b2758f39b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3b3cbce6bdefd0da685b650b7813d153cdbdfb567ef46d722d05ca4e61034c20",
+  "content": "E|e1|Person|Lucas Moreau|s1\nE|e2|Person|Zara Ahmed|s1\nE|e3|Organization|Helio Studios|s1,s2\nE|e4|Location|Paris|s1\nE|e5|Project|Project Lantern|s2\nE|e6|Product|Spark Render|s2\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e2|e3|s1\nR|LOCATED_IN|e3|e4|s1\nR|PART_OF|e5|e3|s2\nR|USES|e5|e6|s2\nR|DEVELOPS|e3|e6|s2",
+  "prompt_tokens": 510,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 1541,
+  "reported_cost_usd": 0.0001186,
+  "recorded_at": "2026-12-07T07:28:48.009557+00:00"
+}

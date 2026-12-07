@@ -1,0 +1,13 @@
+{
+  "key": "7ecd048c8d647c6356e210d25bf116efba70c129c6f6f9cb3634e2ebaee7e6c5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "395e126abada9f17dbbf9cb522606fda243aaec0d9d2722de83bea0e77e16b95",
+  "content": "T|t1|0-1000|Weekly team update.\nT|t2|2000-4000|Simon Ward works for Amber Cloud.\nT|t3|5000-7000|Amber Cloud is based in Dublin.\nT|t4|8000-10000|Simon Ward leads project Harbor.\nE|e1|Person|Simon Ward|t2,t4\nE|e2|Organization|Amber Cloud|t2,t3\nE|e3|Location|Dublin|t3\nE|e4|Project|Harbor|t4\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4",
+  "prompt_tokens": 946,
+  "cached_tokens": 0,
+  "completion_tokens": 186,
+  "latency_ms": 6671,
+  "reported_cost_usd": 0.00024,
+  "recorded_at": "2026-12-07T07:28:46.452205+00:00"
+}
