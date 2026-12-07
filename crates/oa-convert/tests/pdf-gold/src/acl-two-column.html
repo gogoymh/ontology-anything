@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sparse Retrieval for Low-Resource Question Answering</title><style>
+@page{size:Letter;margin:0} html,body{margin:0} body{font-family:"Times New Roman",Times,serif;font-size:10pt;line-height:12pt;position:relative;width:8.5in;height:11in}
+.ln{position:absolute;top:1in;font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#1a5fb4;line-height:12pt} .ln.l{left:0.35in} .ln.r{right:0.35in;text-align:right}
+.page{position:absolute;left:0.85in;right:0.85in;top:1in}
+h1{font-size:14pt;line-height:18pt;text-align:center;margin:0 0 6pt} .auth{text-align:center;margin:0 0 18pt}
+.cols{display:grid;grid-template-columns:3.2in 3.2in;column-gap:0.4in} p{margin:0 0 6pt;text-align:justify} h2{font-size:11pt;line-height:12pt;margin:6pt 0}
+table{border-collapse:collapse;margin:6pt auto;font-size:9pt;line-height:12pt} td,th{padding:0 6pt} th{border-bottom:1px solid #000} tr.top th{border-top:1px solid #000} td.n{text-align:right}
+.cap{font-size:9pt;margin:0 0 9pt}
+</style></head><body>
+<div class="ln l"><div>000</div><div>001</div><div>002</div><div>003</div><div>004</div><div>005</div><div>006</div><div>007</div><div>008</div><div>009</div><div>010</div><div>011</div><div>012</div><div>013</div><div>014</div><div>015</div><div>016</div><div>017</div><div>018</div><div>019</div><div>020</div><div>021</div><div>022</div><div>023</div><div>024</div><div>025</div><div>026</div><div>027</div><div>028</div><div>029</div><div>030</div><div>031</div><div>032</div><div>033</div><div>034</div><div>035</div><div>036</div><div>037</div><div>038</div><div>039</div><div>040</div><div>041</div><div>042</div><div>043</div><div>044</div><div>045</div><div>046</div><div>047</div><div>048</div><div>049</div><div>050</div><div>051</div><div>052</div><div>053</div><div>054</div><div>055</div></div><div class="ln r"><div>056</div><div>057</div><div>058</div><div>059</div><div>060</div><div>061</div><div>062</div><div>063</div><div>064</div><div>065</div><div>066</div><div>067</div><div>068</div><div>069</div><div>070</div><div>071</div><div>072</div><div>073</div><div>074</div><div>075</div><div>076</div><div>077</div><div>078</div><div>079</div><div>080</div><div>081</div><div>082</div><div>083</div><div>084</div><div>085</div><div>086</div><div>087</div><div>088</div><div>089</div><div>090</div><div>091</div><div>092</div><div>093</div><div>094</div><div>095</div><div>096</div><div>097</div><div>098</div><div>099</div><div>100</div><div>101</div><div>102</div><div>103</div><div>104</div><div>105</div><div>106</div><div>107</div><div>108</div><div>109</div><div>110</div><div>111</div></div>
+<div class="page">
+<h1>Sparse Retrieval for Low-Resource Question Answering</h1>
+<div class="auth">Anonymous ACL submission</div>
+<div class="cols"><div>
+<h2>Abstract</h2>
+<p>We study sparse retrieval for question answering in languages with little labelled data. A lexical retriever with learned term weights matches dense retrievers on four benchmarks while using a fraction of the memory.</p>
+<h2>1 Introduction</h2>
+<p>Open-domain question answering systems first retrieve passages and then read them. Dense retrievers need large training sets, which most languages do not have.</p>
+<p>Sparse retrievers index words directly, so they transfer across domains and remain cheap to update when the collection changes.</p>
+<h2>2 Related Work</h2>
+<p>Earlier work expanded queries with translations or synonyms, and later work learned term weights from relevance labels collected in English.</p>
+<p>We follow the second line but train the weights on a small set of questions written by native speakers.</p>
+</div><div>
+<p>Table 1 compares retrieval accuracy on the four test sets that we use throughout the paper.</p>
+<table>
+<tr class="top"><th>Model</th><th>Swahili</th><th>Telugu</th><th>Memory</th></tr>
+<tr><td>BM25</td><td class="n">41.2</td><td class="n">38.7</td><td class="n">2 GB</td></tr>
+<tr><td>Dense</td><td class="n">47.9</td><td class="n">44.1</td><td class="n">31 GB</td></tr>
+<tr><td>Ours</td><td class="n">48.6</td><td class="n">45.3</td><td class="n">3 GB</td></tr>
+</table>
+<p class="cap">Table 1: Top-20 retrieval accuracy and index memory.</p>
+<h2>3 Method</h2>
+<p>Each passage is encoded as a bag of weighted terms, and the weights come from a small model trained on question and passage pairs.</p>
+<p>At query time the retriever scores passages with an inverted index, so latency stays close to plain keyword search.</p>
+</div></div></div>
+</body></html>

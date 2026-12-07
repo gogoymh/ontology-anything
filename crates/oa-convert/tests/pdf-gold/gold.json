@@ -104,6 +104,106 @@
         "The right column covers the evening shift and the late deliveries to the warehouse."
       ],
       "tables": []
+    },
+    {
+      "file": "chrome-acl-two-column.pdf",
+      "producer": "Chrome (Skia/PDF), ACL-style review copy: two columns, margin line numbers on both sides, a table inside the right column",
+      "features": ["columns", "table", "line-numbers"],
+      "order": [
+        "Sparse Retrieval for Low-Resource Question Answering",
+        "Anonymous ACL submission",
+        "Abstract",
+        "We study sparse retrieval for question answering in languages with little labelled data. A lexical retriever with learned term weights matches dense retrievers on four benchmarks while using a fraction of the memory.",
+        "1 Introduction",
+        "Open-domain question answering systems first retrieve passages and then read them. Dense retrievers need large training sets, which most languages do not have.",
+        "Sparse retrievers index words directly, so they transfer across domains and remain cheap to update when the collection changes.",
+        "2 Related Work",
+        "Earlier work expanded queries with translations or synonyms, and later work learned term weights from relevance labels collected in English.",
+        "We follow the second line but train the weights on a small set of questions written by native speakers.",
+        "Table 1 compares retrieval accuracy on the four test sets that we use throughout the paper.",
+        "Table 1: Top-20 retrieval accuracy and index memory.",
+        "3 Method",
+        "Each passage is encoded as a bag of weighted terms, and the weights come from a small model trained on question and passage pairs.",
+        "At query time the retriever scores passages with an inverted index, so latency stays close to plain keyword search."
+      ],
+      "tables": [[
+        ["Model", "Swahili", "Telugu", "Memory"],
+        ["BM25", "41.2", "38.7", "2 GB"],
+        ["Dense", "47.9", "44.1", "31 GB"],
+        ["Ours", "48.6", "45.3", "3 GB"]
+      ]]
+    },
+    {
+      "file": "chrome-figure-labels.pdf",
+      "producer": "Chrome (Skia/PDF), SVG diagram with a 3x3 grid of labelled boxes, a bar chart, then a real table",
+      "features": ["figure", "table"],
+      "order": [
+        "Pipeline Overview",
+        "The system reads a question, retrieves passages and ranks them before the reader writes an answer.",
+        "Figure 1: The question answering pipeline.",
+        "Figure 2: Top-20 accuracy by retriever.",
+        "Latency is measured per question on one CPU core."
+      ],
+      "figure_labels": [
+        "Question",
+        "Tokenizer",
+        "Embedder",
+        "Filter",
+        "Verifier",
+        "Swahili",
+        "Telugu",
+        "BM25",
+        "Dense",
+        "Ours"
+      ],
+      "tables": [[
+        ["Stage", "Latency", "Memory"],
+        ["Retriever", "12 ms", "3 GB"],
+        ["Ranker", "35 ms", "1 GB"],
+        ["Reader", "80 ms", "2 GB"]
+      ]]
+    },
+    {
+      "file": "quartz-cid-japan1.pdf",
+      "producer": "macOS Quartz PDFContext (CGPDFContext), Hiragino Sans CFF on Adobe-Japan1, Identity-H, no ToUnicode",
+      "features": ["cid", "japanese", "adobe-japan1"],
+      "order": ["研究報告の概要", "東京と大阪の売上を比べました。カタカナもひらがなも読めます。", "The total is 1,250 units."],
+      "tables": []
+    },
+    {
+      "file": "quartz-cid-gb1.pdf",
+      "producer": "macOS Quartz PDFContext (CGPDFContext), Hiragino Sans GB CFF on Adobe-GB1, Identity-H, no ToUnicode; font program emptied by src/strip-font-programs.py",
+      "features": ["cid", "chinese", "adobe-gb1"],
+      "order": ["季度报告摘要", "我们比较了北京和上海的销售数据。", "The total is 1,250 units."],
+      "tables": []
+    },
+    {
+      "file": "quartz-japanese-text.pdf",
+      "producer": "macOS Quartz PDFContext (cupsfilter), Japanese kana and kanji set in AppleSDGothicNeo CFF on Adobe-Korea1 without ToUnicode",
+      "features": ["cid", "japanese", "adobe-korea1"],
+      "order": ["報告書の概要", "日本語のテキストを抽出します。東京と大阪の売上を比べます。", "The total is 1,250 units."],
+      "tables": []
+    },
+    {
+      "file": "reportlab-cmap-ja.pdf",
+      "producer": "ReportLab, non-embedded HeiseiMin-W3 on Adobe-Japan1 with the predefined UniJIS-UCS2-H CMap",
+      "features": ["cid", "japanese", "predefined-cmap"],
+      "order": ["研究報告の概要", "東京と大阪の売上を比べました。カタカナもひらがなも読めます。", "The total is 1,250 units."],
+      "tables": []
+    },
+    {
+      "file": "reportlab-cmap-zh.pdf",
+      "producer": "ReportLab, non-embedded STSong-Light on Adobe-GB1 with the predefined UniGB-UCS2-H CMap",
+      "features": ["cid", "chinese", "predefined-cmap"],
+      "order": ["季度报告摘要", "我们比较了北京和上海的销售数据。", "The total is 1,250 units."],
+      "tables": []
+    },
+    {
+      "file": "reportlab-cmap-ko.pdf",
+      "producer": "ReportLab, non-embedded HYSMyeongJo-Medium on Adobe-Korea1 with the predefined UniKS-UCS2-H CMap",
+      "features": ["cid", "korean", "predefined-cmap"],
+      "order": ["분기 보고서 요약", "서울과 부산의 판매 실적을 비교했습니다.", "The total is 1,250 units."],
+      "tables": []
     }
   ]
 }

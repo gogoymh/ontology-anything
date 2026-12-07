@@ -8,7 +8,7 @@ repository = "https://github.com/gogoymh/ontology-anything"
 readme = "README.md"
 keywords = ["pdf", "docx", "hwp", "hwpx", "rag"]
 categories = ["parser-implementations", "text-processing"]
-exclude = ["tests/pdf-gold/"]
+exclude = ["tests/pdf-gold/", "tools/"]
 
 [lib]
 name = "oa_convert"

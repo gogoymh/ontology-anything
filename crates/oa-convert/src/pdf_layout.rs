@@ -9,8 +9,12 @@
 //! 1. glyphs → words, splitting on space glyphs and on gaps wider than a fraction of the
 //!    font size;
 //! 2. words → fragments: runs of words on one baseline closer than about one em;
-//! 3. rows of short fragments that line up → a table, rendered `cell | cell | cell`;
-//! 4. everything else is cut recursively (XY-cut): a vertical gutter that runs the full
+//! 3. columns first: margin line numbers (review copies) are dropped, and gutters that
+//!    long prose lines never cross split the page into bands, so a table inside one
+//!    column of a two-column paper never takes in the other column's lines;
+//! 4. inside each band, rows of short fragments that line up → a table, rendered
+//!    `cell | cell | cell`, unless a figure caption follows them (labels of a diagram);
+//! 5. everything else is cut recursively (XY-cut): a vertical gutter that runs the full
 //!    height of a region splits it into columns read left to right, otherwise the widest
 //!    horizontal gap splits it top to bottom.
 
@@ -29,6 +33,12 @@ const TABLE_WORDS_PER_CELL: f64 = 3.0;
 const TABLE_CELL_GAP: f64 = 0.5;
 /// A table has a header and at least two body rows.
 const MIN_TABLE_ROWS: usize = 3;
+/// A line of running text is at least this many font sizes wide.
+const PROSE_WIDTH: f64 = 8.0;
+/// A column runs on while its lines are no more than this many font sizes apart.
+const COLUMN_BREAK: f64 = 4.0;
+/// A stack of margin numbers needs this many lines to count as line numbering.
+const MIN_LINE_NUMBERS: usize = 5;
 
 #[derive(Debug, Clone)]
 struct Glyph {
@@ -165,9 +175,8 @@ impl Collector {
         if words.is_empty() {
             return rotated;
         }
-        let frags = fragments(words);
-        let rows = rows(frags);
-        let blocks = blocks(rows);
+        let frags = drop_line_numbers(fragments(words));
+        let blocks = column_blocks(frags);
         debug!(
             glyphs,
             blocks = blocks.len(),
@@ -320,6 +329,159 @@ fn rows(frags: Vec<Frag>) -> Vec<Vec<Frag>> {
     rows
 }
 
+/// A line of running text: wide, with enough characters (CJK lines have few spaces).
+fn is_prose(f: &Frag) -> bool {
+    f.x1 - f.x0 >= PROSE_WIDTH * f.size && f.text.chars().filter(|c| !c.is_whitespace()).count() >= 12
+}
+
+/// Removes the line numbering of review copies (ACL, NeurIPS): stacks of bare numbers in
+/// the margins, outside every line of running text, counting up the page.
+fn drop_line_numbers(frags: Vec<Frag>) -> Vec<Frag> {
+    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose(f)).collect();
+    if prose.is_empty() {
+        return frags;
+    }
+    let lo = prose.iter().map(|f| f.x0).fold(f64::INFINITY, f64::min);
+    let hi = prose.iter().map(|f| f.x1).fold(f64::NEG_INFINITY, f64::max);
+    let number = |f: &Frag| (1..=4).contains(&f.text.len()) && f.text.bytes().all(|b| b.is_ascii_digit());
+    let margin = |f: &Frag| number(f) && (f.x1 <= lo || f.x0 >= hi);
+    // Stacks: margin numbers sharing a left or a right edge.
+    let mut stacks: Vec<Vec<usize>> = Vec::new();
+    for (i, f) in frags.iter().enumerate().filter(|(_, f)| margin(f)) {
+        let near = |j: &usize| {
+            let g = &frags[*j];
+            (g.x0 - f.x0).abs() < 0.5 * f.size || (g.x1 - f.x1).abs() < 0.5 * f.size
+        };
+        match stacks.iter_mut().find(|s| near(&s[0])) {
+            Some(s) => s.push(i),
+            None => stacks.push(vec![i]),
+        }
+    }
+    let mut drop = vec![false; frags.len()];
+    for mut s in stacks {
+        if s.len() < MIN_LINE_NUMBERS {
+            continue;
+        }
+        s.sort_by(|a, b| frags[*a].y.total_cmp(&frags[*b].y));
+        let value = |i: usize| frags[i].text.parse::<u32>().unwrap_or(0);
+        let up = s.windows(2).filter(|w| value(w[1]) > value(w[0])).count();
+        if up * 5 >= (s.len() - 1) * 4 {
+            for i in s {
+                drop[i] = true;
+            }
+        }
+    }
+    let dropped = drop.iter().filter(|d| **d).count();
+    if dropped > 0 {
+        debug!(dropped, "dropped margin line numbers");
+    }
+    frags.into_iter().zip(drop).filter(|(_, d)| !d).map(|(f, _)| f).collect()
+}
+
+/// A column gutter: an x that running text does not cross, and the stretches of the page
+/// (top, bottom) where text runs on both sides of it.
+#[derive(Debug)]
+struct Gutter {
+    x: f64,
+    spans: Vec<(f64, f64)>,
+}
+
+impl Gutter {
+    fn active(&self, f: &Frag) -> bool {
+        let y = (f.top + f.bottom) / 2.0;
+        (f.x1 <= self.x || f.x0 >= self.x) && self.spans.iter().any(|(a, b)| *a <= y && y <= *b)
+    }
+}
+
+/// Finds column gutters from where lines of running text start and end: an interval
+/// inside the text area that only a few lines (title, authors, a wide footnote) cross,
+/// with running text on both sides.
+fn gutters(frags: &[Frag]) -> Vec<Gutter> {
+    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose(f)).collect();
+    if prose.len() < 4 {
+        return Vec::new();
+    }
+    let size = median(prose.iter().map(|f| f.size).collect());
+    let lo = prose.iter().map(|f| f.x0).fold(f64::INFINITY, f64::min);
+    let hi = prose.iter().map(|f| f.x1).fold(f64::NEG_INFINITY, f64::max);
+    let mut edges: Vec<(f64, i32)> = prose.iter().flat_map(|f| [(f.x0, 1), (f.x1, -1)]).collect();
+    edges.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    let crossing = (prose.len() / 8).max(3) as i32;
+    let mut out = Vec::new();
+    let (mut depth, mut open): (i32, Option<f64>) = (0, None);
+    for (x, d) in edges {
+        depth += d;
+        if depth <= crossing && open.is_none() && x > lo && x < hi {
+            open = Some(x);
+        } else if depth > crossing {
+            if let Some(a) = open.take() {
+                let g = (a + x) / 2.0;
+                let left = prose.iter().filter(|f| f.x1 <= g).count();
+                let right = prose.iter().filter(|f| f.x0 >= g).count();
+                if x - a >= GUTTER * size && left >= 3 && right >= 3 {
+                    out.push(Gutter { x: g, spans: Vec::new() });
+                }
+            }
+        }
+    }
+    // A gutter splits only the stretches where running text sits beside it: a table or
+    // figure across the full width above or below the columns stays whole.
+    for g in &mut out {
+        let mut ys: Vec<(f64, f64)> = prose.iter().filter(|f| f.x1 <= g.x || f.x0 >= g.x).map(|f| (f.top, f.bottom)).collect();
+        ys.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (top, bottom) in ys {
+            match g.spans.last_mut() {
+                Some(s) if top - s.1 <= COLUMN_BREAK * size => s.1 = s.1.max(bottom),
+                _ => g.spans.push((top, bottom)),
+            }
+        }
+    }
+    out
+}
+
+/// Splits the page into column bands at its gutters, then finds rows and tables inside
+/// each band on its own.
+fn column_blocks(frags: Vec<Frag>) -> Vec<Block> {
+    let gutters = gutters(&frags);
+    if gutters.is_empty() {
+        return blocks(rows(frags));
+    }
+    debug!(gutters = ?gutters.iter().map(|g| g.x).collect::<Vec<_>>(), "pdf page has columns");
+    // A band is the side of every gutter that is active where the fragment sits.
+    let mut bands: Vec<(Vec<u8>, Vec<Frag>)> = Vec::new();
+    for f in frags {
+        let key: Vec<u8> = gutters.iter().map(|g| if !g.active(&f) { 2 } else { u8::from(f.x0 >= g.x) }).collect();
+        match bands.iter_mut().find(|(k, _)| *k == key) {
+            Some((_, b)) => b.push(f),
+            None => bands.push((key, vec![f])),
+        }
+    }
+    bands.into_iter().flat_map(|(_, b)| blocks(rows(b))).collect()
+}
+
+/// A figure caption ("Figure 2:", "Fig. 3", "그림 1", "図 1", "图 1").
+fn is_figure_caption(r: &[Frag]) -> bool {
+    let t = r[0].text.trim_start().to_lowercase();
+    ["figure", "fig.", "fig", "그림", "図", "图"]
+        .iter()
+        .filter_map(|p| t.strip_prefix(p))
+        .any(|rest| rest.trim_start().starts_with(|c: char| c.is_ascii_digit()))
+}
+
+/// Rows after a run of aligned short rows: if the first caption or line of running text
+/// below is a figure caption, the run is the labels of that figure, not a table.
+fn labels_a_figure(rows: &[Vec<Frag>]) -> bool {
+    for r in rows {
+        if is_figure_caption(r) {
+            return true;
+        }
+        if r.iter().any(is_prose) {
+            return false;
+        }
+    }
+    false
+}
+
 fn is_table_row(r: &[Frag]) -> bool {
     // Cells hold words, not stray punctuation left between superscripts.
     // A label and its value ("Due | Seven days after the brief") also count, unless the
@@ -352,7 +514,9 @@ fn blocks(rows: Vec<Vec<Frag>>) -> Vec<Block> {
             }
             j += 1;
         }
-        if j - i >= MIN_TABLE_ROWS {
+        if j - i >= MIN_TABLE_ROWS && labels_a_figure(&rows[j..]) {
+            debug!(rows = j - i, "aligned rows above a figure caption read as figure labels");
+        } else if j - i >= MIN_TABLE_ROWS {
             if let Some(t) = table(&rows[i..j]) {
                 out.push(t);
                 i = j;
