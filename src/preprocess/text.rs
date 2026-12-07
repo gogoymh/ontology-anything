@@ -16,7 +16,7 @@ const LEGACY: [&encoding_rs::Encoding; 5] =
 
 /// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM is decoded, and
 /// other non-UTF-8 input is decoded with the `charset` of `claimed` (if any) or the
-/// first [`LEGACY`] encoding that reads it cleanly. `None` when nothing fits.
+/// first [`LEGACY`] encoding that reads it without an invalid sequence. `None` when nothing fits.
 pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, str>> {
     if let Some((enc, bom)) = encoding_rs::Encoding::for_bom(data) {
         let body = &data[bom..];
