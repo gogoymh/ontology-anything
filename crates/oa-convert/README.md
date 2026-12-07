@@ -12,7 +12,7 @@ Turn PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML files into **located segment
 | EPUB | `chapter` (spine order), with the chapter heading as `section` |
 | EML | `section`: `headers` (From, To, Cc, Date, Subject), `body` (plain text, else HTML stripped), `attachments` |
 
-Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`, `quick-xml`, `flate2`), so it needs no system libraries and builds wherever Rust does. The HWP and HWPX readers, including the compound-file (OLE2) reader under HWP, are written from Hancom's public format documents and carry no third-party HWP code. It is part of [ontology-anything](https://github.com/gogoymh/ontology-anything), which uses it to keep page, slide and cell locators on every extracted fact.
+Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`, `quick-xml`, `flate2`), so it needs no system libraries and builds wherever Rust does. We wrote the HWP and HWPX readers, and the compound-file (OLE2) reader that opens HWP files, from Hancom's public format documents, with no third-party HWP code. It is part of [ontology-anything](https://github.com/gogoymh/ontology-anything), which uses it to keep page, slide and cell locators on every extracted fact.
 
 ## CLI
 
@@ -50,4 +50,4 @@ for w in &doc.warnings {
 
 Apache-2.0
 
-The HWP reader was developed with reference to the HWP document file (.hwp) format published by Hancom Inc. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)
+We built the HWP reader using the HWP document file (.hwp) format that Hancom Inc. publishes as a reference. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)

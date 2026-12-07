@@ -164,6 +164,71 @@ examples hanging with no verb. Attach them to the sentence they explain.
 - Before: `text (or a page image) plus where it came from. A PDF page number, a DOCX paragraph, a PPTX slide, ...`
 - After: `text (or a page image) plus where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, ...`
 
+### 23. Translationese from a Korean (or other) source sentence
+An English line written next to a required Korean notice tends to copy its grammar:
+"참고하여 개발하였습니다" turns into "was developed with reference to". Keep the original-language
+notice word for word (it may be a license condition) and write the English the way a person would.
+- Before: `The HWP reader was developed with reference to the HWP document file (.hwp) format published by Hancom Inc.`
+- After: `We built the HWP reader using the HWP document file (.hwp) format that Hancom Inc. publishes as a reference.`
+
+### 24. A list after a colon whose items are different kinds of thing
+"Both readers ...: a small compound-file reader for HWP and the OWPML XML parts for HWPX."
+The first item is a reader, the second is a file part, so the list does not hold together.
+Give each item its own clause with a subject and a verb.
+- Before: `Both readers are written from Hancom's public format documents, with no third-party HWP code: a small compound-file reader for HWP and the OWPML XML parts for HWPX.`
+- After: `We wrote both readers from Hancom's public format documents and used no third-party HWP code. A small compound-file reader of our own opens HWP files, and the HWPX reader parses the OWPML XML parts directly.`
+
+### 25. "come out", "go in", "sit under" for what a program produces
+Phrasal verbs of motion describe output loosely ("tables come out row by row", "the reader
+under HWP"). Say what the reader gets, in the terms the surrounding text already uses.
+- Before: `| HWP, HWPX | Paragraph and the outline heading above it. Tables come out row by row. |`
+- After: `| HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |`
+- Before: `including the compound-file (OLE2) reader under HWP`
+- After: `and the compound-file (OLE2) reader that opens HWP files`
+
+### 26. Error templates that make the reason repeat the subject
+A template "cannot read this {format}: {reason}" filled with "it is password-protected" prints
+"cannot read this hwp: it is password-protected". The "it is" restates the subject the template
+already named. Put the noun in the template and keep the reason a bare phrase.
+- Before: `"cannot read this {format}: {reason}"` + `"it is password-protected; save a copy without the password"`
+- After: `"cannot read this {format} file: {reason}"` + `"password-protected; save a copy without the password"`
+
+### 27. Telegraphic warnings: "X unreadable, Y not detected"
+Log and warning text written like a status flag drops verbs and hides the consequence in a
+passive. Lead with "cannot ..." like the other errors, then say what the user loses.
+- Before: `DocInfo unreadable, headings are not detected: {e}`
+- After: `cannot read DocInfo, so no paragraph is marked as a heading: {e}`
+
+### 28. Fixing a passive by writing a new passive
+When you rewrite "are written from" you can slide into "are opened with" or "are left out" in
+the next clause. Re-read the whole rewritten sentence, not only the phrase you touched.
+- Before: `HWP files are opened with a small compound-file reader of our own, ... page headers and footers are left out`
+- After: `A small compound-file reader of our own opens HWP files, ... the readers skip page headers and footers`
+
+### 29. Copula avoidance: "serves as", "acts as", "features", "boasts"
+Fancy stand-ins for "is", "has" or "uses" (from Wikipedia's AI-writing list). Use the plain verb.
+- Before: `The CFB module serves as the container layer for HWP 5.0 files.`
+- After: `The CFB module reads the container that HWP 5.0 files are stored in.`
+
+### 30. Significance padding and trailing "-ing" commentary
+"..., ensuring reliable extraction", "marking a key step for Korean documents", "pivotal",
+"crucial", "underscores". A participle tacked onto a fact claims importance without evidence.
+Cut the tail. Replace it only with a fact the source text already states; never invent one.
+- Before: `HWPX support was added, ensuring seamless coverage of Korean public-sector documents.`
+- After: `HWPX support was added.`
+
+### 31. Correcting a claim nobody made: "not X, but Y" / "not just X"
+"It's not just a parser, it's a pipeline" argues with an imaginary reader. State Y.
+- Before: `oa-convert is not just a PDF reader; it's a full document layer.`
+- After: `oa-convert reads PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML.`
+
+### 32. Chatbot residue and notes about the text itself
+"Here is the updated README section", "I hope this helps", "Below is a summary of", "This
+section explains" leak the conversation or describe the document instead of its subject.
+Delete them; the heading already says what follows.
+- Before: `This section explains how HWP input works. HWP files are ...` (under a `## HWP` heading)
+- After: `HWP files are ...`
+
 When you change an error or log string, grep the tests for the old wording and update them
 in the same commit.
 
@@ -174,3 +239,20 @@ re-run its render script so the image matches the source.
 "stay tuned", "robust", "seamless", "cutting-edge", "leverage", "in order to",
 "it's worth noting that", "out of the box", "under the hood", three-item lists added for rhythm,
 and bullet lists of one idea.
+
+Word-level tells from the sources below: "delve", "tapestry", "testament", "landscape",
+"underscore", "pivotal", "crucial", "vibrant", "intricate", "showcase", "foster", "garner",
+"align with", "boasts", "nestled". Also: em dashes used as the default connector (prefer a
+comma, colon or period), Title Case In Headings (use sentence case), curly quotes in code-adjacent
+text (use straight quotes), bold on words that carry no information, hedges stacked until nothing
+is claimed ("may potentially help"), and "associated with" or "linked to" where the real
+relationship can be named. None of these is proof on its own; fix them when they add nothing.
+
+## Sources
+Patterns 29 to 32 and the word list above are adapted, in our own words, from:
+- [blader/humanizer](https://github.com/blader/humanizer) (MIT), a Claude Code skill built on the Wikipedia list.
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) by WikiProject AI Cleanup.
+
+Patterns 1 to 28 come from reviews of this repository. When you check the sources for updates,
+add only what applies to READMEs, docs, CLI text and commit messages, and give each new pattern a
+real before/after pair.

@@ -92,7 +92,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
 | | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
-| | HWP, HWPX | Paragraph and the outline heading above it. Tables come out row by row. |
+| | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
 | | EPUB | Chapter |
 | | EML | Header block, body, or attachment list |
 | Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
@@ -651,7 +651,7 @@ v1 does extraction and nothing else, statelessly and at high throughput. Graph s
 
 Released under the [Apache License 2.0](LICENSE). Commercial use is allowed. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
-The HWP reader was developed with reference to the HWP document file (.hwp) format published by Hancom Inc. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)
+We built the HWP reader using the HWP document file (.hwp) format that Hancom Inc. publishes as a reference. (본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.)
 
 <div align="center">
 <br>
