@@ -134,9 +134,9 @@ fn reference_partition(ents: &[Entity]) -> BTreeSet<BTreeSet<String>> {
         }
     }
     let mut groups: BTreeMap<usize, BTreeSet<String>> = BTreeMap::new();
-    for i in 0..n {
+    for (i, ent) in ents.iter().enumerate() {
         let r = uf.find(i);
-        groups.entry(r).or_default().insert(ents[i].id.clone());
+        groups.entry(r).or_default().insert(ent.id.clone());
     }
     groups.into_values().collect()
 }
@@ -149,7 +149,7 @@ fn adv_random_names_match_quadratic_reference() {
         let mut ents = Vec::new();
         let mut bases = Vec::new();
         for i in 0..150 {
-            let name = if !bases.is_empty() && lcg(&mut st) % 2 == 0 {
+            let name = if !bases.is_empty() && lcg(&mut st).is_multiple_of(2) {
                 // Mutate an earlier name: swap neighbours, drop or append a char.
                 let base: &String = &bases[(lcg(&mut st) % bases.len() as u64) as usize];
                 let mut c: Vec<char> = base.chars().collect();
@@ -169,7 +169,7 @@ fn adv_random_names_match_quadratic_reference() {
                 word(&mut st, len, alphabet)
             };
             bases.push(name.clone());
-            let alias = if lcg(&mut st) % 5 == 0 {
+            let alias = if lcg(&mut st).is_multiple_of(5) {
                 vec![bases[(lcg(&mut st) % bases.len() as u64) as usize].clone()]
             } else {
                 vec![]

@@ -137,8 +137,11 @@ impl Default for GroundedV2Config {
 // ---------------------------------------------------------------------------
 
 /// LRU of chunk-local compact answers keyed by BLAKE3(chunk bytes + schema + model + prompt).
+/// Cached answers plus their insertion order for LRU eviction.
+type ChunkCacheState = (HashMap<String, Arc<str>>, VecDeque<String>);
+
 pub struct ChunkCache {
-    inner: Mutex<(HashMap<String, Arc<str>>, VecDeque<String>)>,
+    inner: Mutex<ChunkCacheState>,
     capacity: usize,
 }
 
@@ -1841,9 +1844,9 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
         }
     }
     let mut merged: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
-    for g in 0..groups.len() {
+    for (g, members) in groups.iter().enumerate() {
         let r = root(&mut parent, g);
-        merged.entry(r).or_default().extend(groups[g].iter().copied());
+        merged.entry(r).or_default().extend(members.iter().copied());
     }
     // Order clusters by first appearance so ids are stable.
     let mut clusters: Vec<Vec<usize>> = merged.into_values().map(|mut v| { v.sort_unstable(); v }).collect();

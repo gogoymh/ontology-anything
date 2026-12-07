@@ -443,7 +443,7 @@ fn borrow_full_text(input: &PreprocessedInput) -> Cow<'_, str> {
 }
 
 /// Zero-copy UTF-8 sentence splitter: returns `(slice, doc_char_start)` without allocating `Vec<char>`.
-fn split_sentences_slices<'a>(text: &'a str, base_char: usize) -> Vec<(&'a str, usize)> {
+fn split_sentences_slices(text: &str, base_char: usize) -> Vec<(&str, usize)> {
     let mut out = Vec::new();
     let bytes = text.as_bytes();
     let mut start_b = 0usize;
@@ -1391,9 +1391,9 @@ impl GroundedV3Strategy {
                 let ocr_folded = verify::normalize(&ocr_text).replace(' ', "");
 
                 let mut t_only: Vec<usize> = Vec::new();
-                for ei in before_ents..arena.ents.len() {
-                    if arena.ents[ei].status == Status::Ok {
-                        let needle = verify::normalize(&arena.ents[ei].name).replace(' ', "");
+                for (ei, ent) in arena.ents.iter().enumerate().skip(before_ents) {
+                    if ent.status == Status::Ok {
+                        let needle = verify::normalize(&ent.name).replace(' ', "");
                         if !needle.is_empty() && !ocr_folded.contains(&needle) {
                             t_only.push(ei);
                         }
@@ -2357,9 +2357,9 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
             i = j;
         }
         let mut merged: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
-        for g in 0..groups.len() {
+        for (g, members) in groups.iter().enumerate() {
             let r = root(&mut parent, g);
-            merged.entry(r).or_default().extend(groups[g].iter().copied());
+            merged.entry(r).or_default().extend(members.iter().copied());
         }
         let mut clusters: Vec<Vec<usize>> = merged
             .into_values()
