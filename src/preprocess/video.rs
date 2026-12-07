@@ -22,7 +22,9 @@ fn mp3_has_frames(mp3: &[u8]) -> bool {
         let footer = if mp3[5] & 0x10 != 0 { 10 } else { 0 };
         start = 10 + size + footer;
     }
-    let head = mp3.get(start..mp3.len().min(start + 48)).unwrap_or_default();
+    let head = mp3
+        .get(start..mp3.len().min(start + 48))
+        .unwrap_or_default();
     let Some(at) = head
         .windows(4)
         .position(|w| w == b"Info" || w == b"Xing")
@@ -31,7 +33,9 @@ fn mp3_has_frames(mp3: &[u8]) -> bool {
         return true;
     };
     let field = |i: usize| -> Option<u32> {
-        Some(u32::from_be_bytes(mp3.get(at + i..at + i + 4)?.try_into().ok()?))
+        Some(u32::from_be_bytes(
+            mp3.get(at + i..at + i + 4)?.try_into().ok()?,
+        ))
     };
     match field(4) {
         Some(flags) if flags & 1 == 1 => field(8).is_none_or(|n| n > 0),
@@ -250,7 +254,14 @@ mod tests {
         if !matches!(sound, Sound::None) {
             a.extend(["-f", "lavfi", "-i", "sine=frequency=440:duration=20"]);
             a.extend(["-c:a", "aac", "-shortest"]);
-            a.extend(["-ac", if matches!(sound, Sound::Mono) { "1" } else { "2" }]);
+            a.extend([
+                "-ac",
+                if matches!(sound, Sound::Mono) {
+                    "1"
+                } else {
+                    "2"
+                },
+            ]);
         }
         if matches!(sound, Sound::NotDefault) {
             a.extend(["-disposition:a", "0"]);
@@ -331,7 +342,11 @@ mod tests {
             paths.sort();
             let want: Vec<Vec<u8>> = paths.iter().map(|p| std::fs::read(p).unwrap()).collect();
             assert_eq!(want.len(), 4);
-            assert_eq!(frames(&got), want, "{sound:?}: keyframes differ from a separate run");
+            assert_eq!(
+                frames(&got),
+                want,
+                "{sound:?}: keyframes differ from a separate run"
+            );
             assert_eq!(
                 audio(&got),
                 Some(std::fs::read(&mp3).unwrap()),
@@ -353,7 +368,11 @@ mod tests {
         let silent = read(Sound::None);
         let base = ffmpeg::work();
         let without = preprocess_video(&silent, "video/mp4".into(), &cfg).unwrap();
-        assert_eq!(ffmpeg::work().since(base).runs, 1, "a silent video runs once");
+        assert_eq!(
+            ffmpeg::work().since(base).runs,
+            1,
+            "a silent video runs once"
+        );
         assert_eq!(frames(&with).len(), 4);
         assert_eq!(frames(&without), frames(&with));
         assert!(audio(&with).is_some());

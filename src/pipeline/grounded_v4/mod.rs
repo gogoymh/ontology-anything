@@ -139,6 +139,7 @@ impl GroundedV4Strategy {
             enable_symbolic_fast_path: cfg.enable_symbolic_fast_path,
             enable_cross_modal_recovery: true,
             enable_chunk_cache: cfg.enable_chunk_cache,
+            source_ordered_headers: false,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),

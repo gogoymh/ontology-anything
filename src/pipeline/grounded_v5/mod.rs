@@ -95,6 +95,9 @@ pub struct GroundedV5Config {
     pub strict_relation_locality: bool,
     /// Enable chunk-level caching.
     pub enable_chunk_cache: bool,
+    /// Keep JSONL columns in source order (see `GroundedV3Config::source_ordered_headers`).
+    /// Off here so v5's recorded results stay reproducible; `grounded_v6` turns it on.
+    pub source_ordered_headers: bool,
 }
 
 impl Default for GroundedV5Config {
@@ -114,6 +117,7 @@ impl Default for GroundedV5Config {
             enable_graph_closure: true,
             strict_relation_locality: true,
             enable_chunk_cache: true,
+            source_ordered_headers: false,
         }
     }
 }
@@ -147,6 +151,7 @@ impl GroundedV5Strategy {
             enable_symbolic_fast_path: cfg.enable_symbolic_fast_path,
             enable_cross_modal_recovery: true,
             enable_chunk_cache: cfg.enable_chunk_cache,
+            source_ordered_headers: cfg.source_ordered_headers,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
@@ -197,8 +202,14 @@ impl GroundedV5Strategy {
         };
         let text = borrow_full_text(input);
         if structured_ext::try_stream_csv(&text, &input.detected_mime, schema, |_| {}).is_some()
-            || structured_ext::try_stream_jsonl(&text, &input.detected_mime, schema, |_| {})
-                .is_some()
+            || structured_ext::try_stream_jsonl_ordered(
+                &text,
+                &input.detected_mime,
+                schema,
+                self.cfg.source_ordered_headers,
+                |_| {},
+            )
+            .is_some()
             || structured_ext::try_stream_yaml(&text, &input.detected_mime, schema, |_| {})
                 .is_some()
         {
