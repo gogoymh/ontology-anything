@@ -1,4 +1,4 @@
-//! Documents (PDF, DOCX, PPTX, XLSX, EPUB, EML) through `oa-convert`: located segments
+//! Documents (PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB, EML) through `oa-convert`: located segments
 //! become text and image chunks, and a [`LocatorMap`] remembers where each came from.
 
 use tracing::{info, warn};

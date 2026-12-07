@@ -273,6 +273,8 @@ fn new_extensions_map_to_mime_types() {
         ("a.xlsx", format!("{ooxml}.spreadsheetml.sheet")),
         ("a.epub", "application/epub+zip".to_string()),
         ("a.eml", "message/rfc822".to_string()),
+        ("a.hwp", "application/x-hwp".to_string()),
+        ("a.HWPX", "application/hwp+zip".to_string()),
         ("a.gif", "image/gif".to_string()),
         ("a.bmp", "image/bmp".to_string()),
         ("a.tiff", "image/tiff".to_string()),

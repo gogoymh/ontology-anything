@@ -1405,6 +1405,7 @@ name = "oa-convert"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
+ "flate2",
  "pdf-extract",
  "png",
  "quick-xml",
@@ -1439,6 +1440,7 @@ dependencies = [
  "bytes",
  "chrono",
  "clap",
+ "flate2",
  "futures",
  "http-body-util",
  "image",
