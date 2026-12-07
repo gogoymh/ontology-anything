@@ -20,7 +20,7 @@ Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`
 
 CJK CID fonts that `pdf-extract` cannot read on its own are rewritten first. Fonts with no `ToUnicode` map on the Adobe-Japan1, GB1, CNS1 or Korea1 collections (macOS Quartz writes them for Hiragino and Apple SD Gothic Neo) decode through each collection's legacy CMap ranges, taken from Adobe's BSD-licensed [cmap-resources](https://github.com/adobe-type-tools/cmap-resources) by `tools/gen_cid_tables.py`. Fonts on a predefined CMap (`UniJIS-UCS2-H`, `UniGB-UCS2-H`, `UniKS-UCS2-H`, `90ms-RKSJ-H`, `GBK-EUC-H`, `KSCms-UHC-H`, `ETen-B5-H` and their variants) no longer make `pdf-extract` panic.
 
-The gold set in [`tests/pdf-gold`](tests/pdf-gold) has fifteen PDFs from real producers, Chrome's Skia/PDF, macOS Quartz and ReportLab: CSS and plain-text columns, columns painted line by line across the page, an ACL-style review copy with a table in one column, a page of diagram labels next to a real table, ruled and borderless tables, and Japanese, Chinese and Korean in CID, Type3 and non-embedded fonts. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
+The gold set in [`tests/pdf-gold`](tests/pdf-gold) has twenty PDFs from real producers, Chrome's Skia/PDF, macOS Quartz and ReportLab: CSS and plain-text columns, columns painted line by line across the page, an ACL-style review copy with a table in one column, a page of diagram labels next to a real table, ruled and borderless tables, Japanese, Chinese and Korean in CID, Type3 and non-embedded fonts, and vertical writing both on `-V` CMaps and as Chrome's `writing-mode: vertical-rl`. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
 
 | Document | Text | Reading order | Table rows |
 |---|---|---|---|
@@ -39,6 +39,11 @@ The gold set in [`tests/pdf-gold`](tests/pdf-gold) has fifteen PDFs from real pr
 | Japanese on `UniJIS-UCS2-H` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 | Chinese on `UniGB-UCS2-H` (ReportLab, not embedded) | 1.00 → 1.00 | 1.00 → 1.00 | – |
 | Korean on `UniKS-UCS2-H` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Vertical Japanese on `UniJIS-UCS2-V` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Vertical Chinese on `UniGB-UCS2-V` (ReportLab, not embedded) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Vertical Japanese, `writing-mode: vertical-rl` (Chrome, CID Identity-H) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Vertical Korean, `writing-mode: vertical-rl` (Chrome, CID Identity-H) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Chinese whose `ToUnicode` maps ideographs to radicals (Quartz, STHeiti) | 0.00 → **1.00** | 0.00 → **1.00** | – |
 
 ```bash
 cargo test -p oa-convert --test pdf_gold -- --nocapture   # prints this table
