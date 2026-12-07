@@ -733,33 +733,7 @@ impl GroundedV3Strategy {
             parsed.tables.iter().map(|t| structured::deterministic_mapping(&t.headers, schema)).collect();
 
         // Optional single LLM header-mapping call only if unresolved headers or ambiguous pairs exist
-        let mut ask = String::new();
-        for (ti, (t, m)) in parsed.tables.iter().zip(&mappings).enumerate() {
-            let unresolved = (0..t.headers.len()).any(|c| m.columns[c].is_none());
-            let ambiguous = structured::ambiguous_pairs(m, schema);
-            if !unresolved && ambiguous.is_empty() {
-                continue;
-            }
-            ask.push_str(&format!("TABLE {}\nCOLUMNS\n", ti + 1));
-            for (c, h) in t.headers.iter().enumerate() {
-                let state = match &m.columns[c] {
-                    None => "unresolved".to_string(),
-                    Some(ColumnRole::EntityName(ty)) => format!("= {ty}"),
-                    Some(ColumnRole::Property(ty, p)) => format!("= {ty}.{p}"),
-                    Some(ColumnRole::Ignore) => "= -".to_string(),
-                };
-                ask.push_str(&format!("{c}|{h}|{state}\n"));
-            }
-            for (a, b) in &ambiguous {
-                ask.push_str(&format!("AMBIGUOUS {a}|{b}\n"));
-            }
-            ask.push_str("SAMPLE ROWS\n");
-            for row in t.rows.iter().take(3) {
-                let cells: Vec<String> = row.iter().map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default()).collect();
-                ask.push_str(&cells.join(" | "));
-                ask.push('\n');
-            }
-        }
+        let ask = structured::mapping_question(&parsed.tables, &mappings, schema);
         if !ask.is_empty() {
             let model = self.small_model(options, ctx, Modality::Text);
             let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"map", model.as_bytes(), schema.canonical_hash().as_bytes(), ask.as_bytes()]);
@@ -798,22 +772,7 @@ impl GroundedV3Strategy {
                     }
                 }
             };
-            let mut current = 0usize;
-            let mut per_table: Vec<String> = vec![String::new(); parsed.tables.len()];
-            for line in answer.lines() {
-                let t = line.trim();
-                if let Some(n) = t.strip_prefix("TABLE ").and_then(|n| n.trim().parse::<usize>().ok()) {
-                    current = n.saturating_sub(1).min(parsed.tables.len().saturating_sub(1));
-                    continue;
-                }
-                if !per_table.is_empty() {
-                    per_table[current].push_str(t);
-                    per_table[current].push('\n');
-                }
-            }
-            for (m, a) in mappings.iter_mut().zip(per_table) {
-                structured::apply_model_mapping(m, schema, &a);
-            }
+            structured::apply_mapping_answer(&mut mappings, schema, &answer);
         }
 
         let mut slot: Vec<usize> = Vec::new();

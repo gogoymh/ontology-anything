@@ -866,6 +866,61 @@ pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
 /// Streams [`extract_rows`] one row at a time: `f` gets the row's entities and its
 /// relations (indices into that row's entities). The buffers are reused across rows,
 /// so memory does not grow with the table.
+/// Builds the single header-mapping question for every table whose columns are not
+/// fully resolved (or whose entity pairs are ambiguous). Empty when nothing needs a model.
+pub fn mapping_question(tables: &[Table], mappings: &[HeaderMapping], schema: &OntologySchema) -> String {
+    let mut ask = String::new();
+    for (ti, (t, m)) in tables.iter().zip(mappings).enumerate() {
+        let unresolved = (0..t.headers.len()).any(|c| m.columns[c].is_none());
+        let ambiguous = ambiguous_pairs(m, schema);
+        if !unresolved && ambiguous.is_empty() {
+            continue;
+        }
+        ask.push_str(&format!("TABLE {}\nCOLUMNS\n", ti + 1));
+        for (c, h) in t.headers.iter().enumerate() {
+            let state = match &m.columns[c] {
+                None => "unresolved".to_string(),
+                Some(ColumnRole::EntityName(ty)) => format!("= {ty}"),
+                Some(ColumnRole::Property(ty, p)) => format!("= {ty}.{p}"),
+                Some(ColumnRole::Ignore) => "= -".to_string(),
+            };
+            ask.push_str(&format!("{c}|{h}|{state}\n"));
+        }
+        for (a, b) in &ambiguous {
+            ask.push_str(&format!("AMBIGUOUS {a}|{b}\n"));
+        }
+        ask.push_str("SAMPLE ROWS\n");
+        for row in t.rows.iter().take(3) {
+            let cells: Vec<String> = row.iter().map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default()).collect();
+            ask.push_str(&cells.join(" | "));
+            ask.push('\n');
+        }
+    }
+    ask
+}
+
+/// Splits a multi-table header-mapping answer by its `TABLE n` markers and applies
+/// each part to the matching table's mapping.
+pub fn apply_mapping_answer(mappings: &mut [HeaderMapping], schema: &OntologySchema, answer: &str) {
+    let n = mappings.len();
+    let mut current = 0usize;
+    let mut per_table: Vec<String> = vec![String::new(); n];
+    for line in answer.lines() {
+        let t = line.trim();
+        if let Some(k) = t.strip_prefix("TABLE ").and_then(|k| k.trim().parse::<usize>().ok()) {
+            current = k.saturating_sub(1).min(n.saturating_sub(1));
+            continue;
+        }
+        if !per_table.is_empty() {
+            per_table[current].push_str(t);
+            per_table[current].push('\n');
+        }
+    }
+    for (m, a) in mappings.iter_mut().zip(per_table) {
+        apply_model_mapping(m, schema, &a);
+    }
+}
+
 pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema, mut f: impl FnMut(&[RowEntity], &[RowRelation])) {
     let links = row_links(mapping, schema);
     let mut ents: Vec<RowEntity> = Vec::new();
