@@ -45,6 +45,8 @@ const MIN_STACK: usize = 3;
 /// In a stacked column the usual step down is at most this many font sizes (a table of
 /// one-character cells has taller rows).
 const STACK_STEP: f64 = 1.35;
+/// Fewer vertical glyphs than this on a horizontal page are a stamp, read as rotated text.
+const MIN_VERTICAL_GLYPHS: usize = 4;
 
 #[derive(Debug, Clone)]
 struct Glyph {
@@ -224,9 +226,10 @@ impl Collector {
     /// Lays the page out in reading order. Paragraphs are separated by a blank line and
     /// table rows are written as `cell | cell`.
     ///
-    /// A page mostly in vertical writing is read column by column from the right; its
-    /// horizontal text goes before it when it stands above the columns (a title), after
-    /// it otherwise. A few vertical glyphs on a horizontal page join the rotated text.
+    /// Vertical writing is read column by column from the right, even when the page holds
+    /// more horizontal text; horizontal text goes before it when it stands above the
+    /// columns (a title), after it otherwise. A few vertical glyphs (a stamp) join the
+    /// rotated text.
     pub(crate) fn text(self) -> String {
         if tracing::enabled!(tracing::Level::TRACE) {
             for g in self.glyphs.iter().chain(&self.vertical) {
@@ -239,7 +242,12 @@ impl Collector {
         if !stacked.is_empty() {
             join_columns(&mut vertical, stacked);
         }
-        let parts = if vertical.len() > glyphs.len() {
+        let inked = vertical
+            .iter()
+            .filter(|g| !g.text.trim().is_empty())
+            .count();
+        let parts = if inked >= MIN_VERTICAL_GLYPHS || vertical.len() > glyphs.len() {
+            widen_to_pitch(&mut vertical);
             let top = vertical.iter().map(|g| g.x).fold(f64::INFINITY, f64::min);
             let (above, below): (Vec<Glyph>, Vec<Glyph>) =
                 glyphs.into_iter().partition(|g| g.y < top);
@@ -454,6 +462,27 @@ fn join_columns(vertical: &mut Vec<Glyph>, stacked: Vec<Glyph>) {
     }
     vertical.extend(stacked);
     vertical.sort_by(|a, b| a.y.total_cmp(&b.y).then(a.x.total_cmp(&b.x)));
+}
+
+/// Vertical glyphs are one em tall, but a font's `DW2` may advance them further (1.25 em
+/// is common); without the extra room every glyph would stand apart as its own word.
+/// The usual pitch between neighbours in a column becomes each glyph's box.
+fn widen_to_pitch(glyphs: &mut [Glyph]) {
+    let pitches: Vec<f64> = glyphs
+        .windows(2)
+        .filter_map(|p| {
+            let (a, b) = (&p[0], &p[1]);
+            let d = (b.x - a.x) / a.size;
+            ((a.y - b.y).abs() < 0.35 * a.size && (0.5..3.0).contains(&d)).then_some(d)
+        })
+        .collect();
+    let pitch = median(pitches);
+    if pitch > 1.0 {
+        debug!(pitch, "vertical glyphs advance more than an em");
+        for g in glyphs {
+            g.w = g.size * pitch;
+        }
+    }
 }
 
 /// Lays glyphs out in reading order: columns, tables, then XY-cut.

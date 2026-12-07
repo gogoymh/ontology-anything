@@ -9,10 +9,12 @@
 //! those glyphs out on the page turned back, where columns become lines read top to
 //! bottom, the rightmost column first.
 //!
+//! Form XObjects that show vertical text are rewritten the same way.
+//!
 //! Text positioning in a rewritten page is made absolute (`Td`, `TD`, `T*`, `'` and `"`
 //! become `Tm`), because the per-glyph `Tm`s move the line matrix `pdf-extract` keeps.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use pdf_extract::content::{Content, Operation};
 use pdf_extract::{Dictionary, Document as Pdf, Object, ObjectId, Stream, StringFormat};
@@ -205,22 +207,29 @@ pub(crate) fn vertical_fonts(pdf: &Pdf) -> HashMap<ObjectId, VerticalFont> {
 #[derive(Debug, Clone)]
 pub(crate) struct VerticalFont(Vertical);
 
-/// The page's font resource names that point at a vertical font, own resources first.
-fn page_vertical_fonts(
+/// The resource dictionaries in effect on a page, own resources first.
+fn page_resources(pdf: &Pdf, page: ObjectId) -> Vec<Dictionary> {
+    let Ok((own, inherited)) = pdf.get_page_resources(page) else {
+        return Vec::new();
+    };
+    own.into_iter()
+        .chain(
+            inherited
+                .iter()
+                .filter_map(|id| pdf.get_dictionary(*id).ok()),
+        )
+        .cloned()
+        .collect()
+}
+
+/// The font resource names in `resources` that point at a vertical font, first wins.
+fn vertical_names(
     pdf: &Pdf,
-    page: ObjectId,
+    resources: &[Dictionary],
     fonts: &HashMap<ObjectId, VerticalFont>,
 ) -> HashMap<Vec<u8>, Vertical> {
     let mut out = HashMap::new();
-    let Ok((own, inherited)) = pdf.get_page_resources(page) else {
-        return out;
-    };
-    let dicts = own.into_iter().chain(
-        inherited
-            .iter()
-            .filter_map(|id| pdf.get_dictionary(*id).ok()),
-    );
-    for res in dicts {
+    for res in resources {
         let Ok(font_dict) = res
             .get(b"Font")
             .map(|o| deref(pdf, o))
@@ -237,6 +246,94 @@ fn page_vertical_fonts(
         }
     }
     out
+}
+
+/// Form XObjects drawn through `resources`, with the resources their content uses
+/// (their own, else the ones they were drawn with).
+fn forms(pdf: &Pdf, resources: &[Dictionary]) -> Vec<(ObjectId, Vec<Dictionary>)> {
+    let mut out = Vec::new();
+    for res in resources {
+        let Ok(xobjects) = res
+            .get(b"XObject")
+            .map(|o| deref(pdf, o))
+            .and_then(Object::as_dict)
+        else {
+            continue;
+        };
+        for (_, value) in xobjects.iter() {
+            let Object::Reference(id) = value else {
+                continue;
+            };
+            let Ok(Object::Stream(s)) = pdf.get_object(*id) else {
+                continue;
+            };
+            if !s
+                .dict
+                .get(b"Subtype")
+                .and_then(Object::as_name)
+                .is_ok_and(|n| n == b"Form")
+            {
+                continue;
+            }
+            let own = s
+                .dict
+                .get(b"Resources")
+                .map(|o| deref(pdf, o))
+                .and_then(Object::as_dict)
+                .ok()
+                .cloned();
+            out.push((
+                *id,
+                own.map(|d| vec![d]).unwrap_or_else(|| resources.to_vec()),
+            ));
+        }
+    }
+    out
+}
+
+/// Rewrites the vertical text of the forms drawn through `resources`, nested forms too.
+fn rewrite_forms(
+    pdf: &mut Pdf,
+    resources: &[Dictionary],
+    fonts: &HashMap<ObjectId, VerticalFont>,
+    seen: &mut HashSet<ObjectId>,
+    depth: usize,
+) {
+    if depth > 8 {
+        return;
+    }
+    for (id, res) in forms(pdf, resources) {
+        if !seen.insert(id) {
+            continue;
+        }
+        let names = vertical_names(pdf, &res, fonts);
+        if !names.is_empty() {
+            let content = match pdf.get_object(id) {
+                Ok(Object::Stream(s)) => s
+                    .decompressed_content()
+                    .unwrap_or_else(|_| s.content.clone()),
+                _ => continue,
+            };
+            match Content::decode(&content) {
+                Ok(c) => {
+                    let (ops, glyphs) = rewrite(c.operations, &names);
+                    if glyphs > 0 {
+                        if let (Ok(bytes), Ok(Object::Stream(s))) = (
+                            (Content { operations: ops }).encode(),
+                            pdf.get_object_mut(id),
+                        ) {
+                            s.set_plain_content(bytes);
+                            info!(form = ?id, glyphs, "rewrote vertical text in a form glyph by glyph");
+                        }
+                    }
+                }
+                Err(e) => {
+                    debug!(form = ?id, error = %e, "content of a vertical form did not parse; left as is")
+                }
+            }
+        }
+        rewrite_forms(pdf, &res, fonts, seen, depth + 1);
+    }
 }
 
 /// Text state that lives in the graphics state (saved by `q`, restored by `Q`).
@@ -356,9 +453,10 @@ fn rewrite(ops: Vec<Operation>, fonts: &HashMap<Vec<u8>, Vertical>) -> (Vec<Oper
                                 glyphs += 1;
                             }
                         }
-                        // A positive number moves the next glyph back (up) by that many thousandths.
+                        // In vertical mode `ty = (w1 - n / 1000) * size`: a positive number
+                        // moves the next glyph further down the column.
                         other => {
-                            tm = translate(0.0, num(&other).unwrap_or(0.0) / 1000.0 * ts.size, &tm)
+                            tm = translate(0.0, -num(&other).unwrap_or(0.0) / 1000.0 * ts.size, &tm)
                         }
                     }
                 }
@@ -377,8 +475,11 @@ pub(crate) fn rewrite_vertical_pages(pdf: &mut Pdf, fonts: &HashMap<ObjectId, Ve
     if fonts.is_empty() {
         return;
     }
+    let mut seen = HashSet::new();
     for (n, page) in pdf.get_pages() {
-        let names = page_vertical_fonts(pdf, page, fonts);
+        let resources = page_resources(pdf, page);
+        rewrite_forms(pdf, &resources, fonts, &mut seen, 0);
+        let names = vertical_names(pdf, &resources, fonts);
         if names.is_empty() {
             continue;
         }
