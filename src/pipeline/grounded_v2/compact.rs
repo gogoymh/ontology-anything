@@ -43,13 +43,21 @@ pub struct Parsed {
 
 fn cites(raw: &str) -> Vec<String> {
     raw.split([',', ' ', ';'])
-        .map(|s| s.trim().trim_matches(|c| c == '[' || c == ']').to_ascii_lowercase())
+        .map(|s| {
+            s.trim()
+                .trim_matches(|c| c == '[' || c == ']')
+                .to_ascii_lowercase()
+        })
         .filter(|s| !s.is_empty())
         .collect()
 }
 
 fn parse_bbox(raw: &str) -> Option<[u32; 4]> {
-    let v: Vec<u32> = raw.split(',').filter_map(|p| p.trim().parse::<f64>().ok()).map(|f| f.max(0.0) as u32).collect();
+    let v: Vec<u32> = raw
+        .split(',')
+        .filter_map(|p| p.trim().parse::<f64>().ok())
+        .map(|f| f.max(0.0) as u32)
+        .collect();
     (v.len() == 4).then(|| [v[0], v[1], v[2], v[3]])
 }
 
@@ -77,7 +85,13 @@ pub fn parse(response: &str) -> Parsed {
             }),
             Some("T") if parts.len() >= 4 => {
                 let (s, e) = parse_span(parts[2]);
-                Some(Line::Unit { id: normalize_unit_id("t", parts[1]), bbox: None, start_ms: s, end_ms: e, text: parts[3..].join("|") })
+                Some(Line::Unit {
+                    id: normalize_unit_id("t", parts[1]),
+                    bbox: None,
+                    start_ms: s,
+                    end_ms: e,
+                    text: parts[3..].join("|"),
+                })
             }
             Some("E") if parts.len() >= 5 && !parts[3].is_empty() => Some(Line::Entity {
                 id: parts[1].to_string(),
@@ -111,7 +125,11 @@ pub fn parse(response: &str) -> Parsed {
 /// `3` -> `o3`, `O3` -> `o3`, `f2o1` stays.
 fn normalize_unit_id(prefix: &str, raw: &str) -> String {
     let r = raw.trim().to_ascii_lowercase();
-    if r.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if r.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         format!("{prefix}{r}")
     } else {
         r
@@ -123,22 +141,42 @@ pub fn render(lines: &[Line]) -> String {
     let mut s = String::new();
     for l in lines {
         match l {
-            Line::Unit { id, bbox, start_ms, end_ms, text } => {
+            Line::Unit {
+                id,
+                bbox,
+                start_ms,
+                end_ms,
+                text,
+            } => {
                 if let (Some(a), Some(b)) = (start_ms, end_ms) {
                     s.push_str(&format!("T|{id}|{a}-{b}|{text}\n"));
                 } else {
-                    let bb = bbox.map(|b| format!("{},{},{},{}", b[0], b[1], b[2], b[3])).unwrap_or_default();
+                    let bb = bbox
+                        .map(|b| format!("{},{},{},{}", b[0], b[1], b[2], b[3]))
+                        .unwrap_or_default();
                     s.push_str(&format!("O|{id}|{bb}|{text}\n"));
                 }
             }
-            Line::Entity { id, ty, name, cites, props } => {
+            Line::Entity {
+                id,
+                ty,
+                name,
+                cites,
+                props,
+            } => {
                 s.push_str(&format!("E|{id}|{ty}|{name}|{}", cites.join(",")));
                 for (k, v) in props {
                     s.push_str(&format!("|{k}={v}"));
                 }
                 s.push('\n');
             }
-            Line::Relation { ty, src, dst, cites, implied } => {
+            Line::Relation {
+                ty,
+                src,
+                dst,
+                cites,
+                implied,
+            } => {
                 let tag = if *implied { "R?" } else { "R" };
                 s.push_str(&format!("{tag}|{ty}|{src}|{dst}|{}\n", cites.join(",")));
             }
@@ -267,9 +305,20 @@ mod tests {
         let p = parse(resp);
         assert_eq!(p.lines.len(), 5);
         assert_eq!(p.malformed, 1);
-        assert!(matches!(&p.lines[0], Line::Unit { id, bbox: Some([10, 20, 300, 40]), .. } if id == "o1"));
-        assert!(matches!(&p.lines[1], Line::Unit { start_ms: Some(1200), end_ms: Some(2500), .. }));
-        assert!(matches!(&p.lines[2], Line::Entity { props, cites, .. } if props.len() == 1 && cites == &vec!["s1".to_string(), "s2".to_string()]));
+        assert!(
+            matches!(&p.lines[0], Line::Unit { id, bbox: Some([10, 20, 300, 40]), .. } if id == "o1")
+        );
+        assert!(matches!(
+            &p.lines[1],
+            Line::Unit {
+                start_ms: Some(1200),
+                end_ms: Some(2500),
+                ..
+            }
+        ));
+        assert!(
+            matches!(&p.lines[2], Line::Entity { props, cites, .. } if props.len() == 1 && cites == &vec!["s1".to_string(), "s2".to_string()])
+        );
         assert!(matches!(&p.lines[4], Line::Relation { implied: true, .. }));
         let again = parse(&render(&p.lines));
         assert_eq!(again.lines, p.lines);

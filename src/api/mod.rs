@@ -40,7 +40,8 @@ impl OntologyEngine {
         providers.register(Arc::new(openrouter));
 
         let cache = Arc::new(ContentCache::new(config.cache.max_entries));
-        let request_semaphore = Arc::new(Semaphore::new(config.limits.max_concurrent_requests.max(1)));
+        let request_semaphore =
+            Arc::new(Semaphore::new(config.limits.max_concurrent_requests.max(1)));
         let ai_semaphore = Arc::new(Semaphore::new(config.limits.max_concurrent_ai_calls.max(1)));
         let metrics = Arc::new(EngineMetrics::default());
         let jobs = Arc::new(JobManager::new(
@@ -84,8 +85,11 @@ impl OntologyEngine {
         content_type: Option<String>,
         options: ExtractionOptions,
     ) -> Result<Value> {
-        let bytes = self.extract_sync_json(data, filename, content_type, options).await?;
-        serde_json::from_slice(&bytes).map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
+        let bytes = self
+            .extract_sync_json(data, filename, content_type, options)
+            .await?;
+        serde_json::from_slice(&bytes)
+            .map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
     }
 
     /// Like [`Self::extract_sync`], but returns the serialized JSON document as shared
@@ -174,7 +178,9 @@ impl OntologyEngine {
 
         if let Some(cached) = self.cache.get(&cache_key) {
             self.metrics.record_cache_hit();
-            let mut v: Value = serde_json::from_slice(&cached).map_err(|e| EngineError::Internal(format!("cached result is not valid JSON: {e}")))?;
+            let mut v: Value = serde_json::from_slice(&cached).map_err(|e| {
+                EngineError::Internal(format!("cached result is not valid JSON: {e}"))
+            })?;
             if let Some(meta) = v.get_mut("meta").and_then(|m| m.as_object_mut()) {
                 meta.insert("cache_hit".to_string(), Value::Bool(true));
                 meta.insert("elapsed_ms".to_string(), Value::from(0u64));
@@ -219,7 +225,10 @@ impl OntologyEngine {
         let n_parts = parts.len();
         if n_parts == 1 && parts[0].locator.is_none() {
             let part = parts.into_iter().next().unwrap();
-            if let Some(direct_json) = strategy.extract_json_direct(&part.input, &options, &ctx).await? {
+            if let Some(direct_json) = strategy
+                .extract_json_direct(&part.input, &options, &ctx)
+                .await?
+            {
                 drop(part);
                 let serialized = Bytes::from(direct_json);
                 if self.cache.enabled() {
@@ -246,11 +255,18 @@ impl OntologyEngine {
                 options.ontology_schema = Some(ir.schema.clone());
             }
             if n_parts > 1 {
-                info!(part = i + 1, parts = n_parts, modality = part.input.modality.as_str(), entities = ir.entities.len(), "document part extracted");
+                info!(
+                    part = i + 1,
+                    parts = n_parts,
+                    modality = part.input.modality.as_str(),
+                    entities = ir.entities.len(),
+                    "document part extracted"
+                );
             }
             irs.push(ir);
         }
-        let ir = crate::ir::merge_parts(irs).ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
+        let ir = crate::ir::merge_parts(irs)
+            .ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
         let serialized = Bytes::from(serialize_ir_bytes_consuming(ir, options.output_format));
         if self.cache.enabled() {
             self.cache.insert(cache_key, serialized.clone());
@@ -272,7 +288,10 @@ impl OntologyEngine {
         }
 
         let job_id = Uuid::new_v4().to_string();
-        let (status, mut cancel_rx) = self.jobs.create_job(job_id.clone(), spool_path.clone()).await;
+        let (status, mut cancel_rx) = self
+            .jobs
+            .create_job(job_id.clone(), spool_path.clone())
+            .await;
         self.metrics
             .jobs_submitted
             .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -299,13 +318,21 @@ impl OntologyEngine {
 
             engine
                 .jobs
-                .update_progress(&jid, JobState::Preprocessing, 0.2, "reading spooled media and preprocessing")
+                .update_progress(
+                    &jid,
+                    JobState::Preprocessing,
+                    0.2,
+                    "reading spooled media and preprocessing",
+                )
                 .await;
 
             let data = match tokio::fs::read(&spool_path).await {
                 Ok(b) => b,
                 Err(e) => {
-                    engine.metrics.jobs_failed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine
+                        .metrics
+                        .jobs_failed
+                        .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                     engine
                         .jobs
                         .fail_job(&jid, format!("failed to read spool file: {e}"))
@@ -315,19 +342,30 @@ impl OntologyEngine {
             };
 
             if cancel_rx.try_recv().is_ok() {
-                engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                engine
+                    .metrics
+                    .jobs_cancelled
+                    .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 crate::jobs::remove_spool_file(Some(spool_path));
                 return;
             }
 
             engine
                 .jobs
-                .update_progress(&jid, JobState::Extracting, 0.55, "running ontology extraction pipeline")
+                .update_progress(
+                    &jid,
+                    JobState::Extracting,
+                    0.55,
+                    "running ontology extraction pipeline",
+                )
                 .await;
 
             let work = async {
-                let bytes = engine.extract_internal(&data, filename, content_type, options, false).await?;
-                serde_json::from_slice::<Value>(&bytes).map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
+                let bytes = engine
+                    .extract_internal(&data, filename, content_type, options, false)
+                    .await?;
+                serde_json::from_slice::<Value>(&bytes)
+                    .map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
             };
             let outcome = tokio::select! {
                 _ = &mut cancel_rx => {
@@ -342,13 +380,24 @@ impl OntologyEngine {
                 Ok(val) => {
                     engine
                         .jobs
-                        .update_progress(&jid, JobState::Merging, 0.9, "finalizing and serializing ontology")
+                        .update_progress(
+                            &jid,
+                            JobState::Merging,
+                            0.9,
+                            "finalizing and serializing ontology",
+                        )
                         .await;
-                    engine.metrics.jobs_completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine
+                        .metrics
+                        .jobs_completed
+                        .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                     engine.jobs.complete_job(&jid, val).await;
                 }
                 Err(e) => {
-                    engine.metrics.jobs_failed.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    engine
+                        .metrics
+                        .jobs_failed
+                        .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                     engine.jobs.fail_job(&jid, e.to_string()).await;
                 }
             }
@@ -360,7 +409,8 @@ impl OntologyEngine {
     pub fn spawn_ttl_reaper(self: &Arc<Self>, interval_secs: u64) -> tokio::task::JoinHandle<()> {
         let jobs = self.jobs.clone();
         tokio::spawn(async move {
-            let mut ticker = tokio::time::interval(std::time::Duration::from_secs(interval_secs.max(1)));
+            let mut ticker =
+                tokio::time::interval(std::time::Duration::from_secs(interval_secs.max(1)));
             loop {
                 ticker.tick().await;
                 jobs.cleanup_expired().await;

@@ -51,7 +51,11 @@ pub struct ParsedV5Delta {
 
 fn parse_cites(raw: &str) -> Vec<String> {
     raw.split([',', ' ', ';'])
-        .map(|s| s.trim().trim_matches(|c| c == '[' || c == ']').to_ascii_lowercase())
+        .map(|s| {
+            s.trim()
+                .trim_matches(|c| c == '[' || c == ']')
+                .to_ascii_lowercase()
+        })
         .filter(|s| !s.is_empty())
         .collect()
 }
@@ -133,12 +137,33 @@ pub fn parse_v5_delta(response: &str) -> ParsedV5Delta {
                 let p4 = parse_v4(line);
                 if let Some(first) = p4.lines.into_iter().next() {
                     match first {
-                        LineV4::Entity { id, ty, name, cites, aliases, props } => {
-                            Some(DeltaOp::AddEntity { id, ty, name, cites, aliases, props })
-                        }
-                        LineV4::Relation { ty, src, dst, cites, .. } => {
-                            Some(DeltaOp::AddRelation { ty, src, dst, cites })
-                        }
+                        LineV4::Entity {
+                            id,
+                            ty,
+                            name,
+                            cites,
+                            aliases,
+                            props,
+                        } => Some(DeltaOp::AddEntity {
+                            id,
+                            ty,
+                            name,
+                            cites,
+                            aliases,
+                            props,
+                        }),
+                        LineV4::Relation {
+                            ty,
+                            src,
+                            dst,
+                            cites,
+                            ..
+                        } => Some(DeltaOp::AddRelation {
+                            ty,
+                            src,
+                            dst,
+                            cites,
+                        }),
                     }
                 } else {
                     None
@@ -161,7 +186,14 @@ pub fn render_v5_delta(ops: &[DeltaOp]) -> String {
     let mut s = String::new();
     for op in ops {
         match op {
-            DeltaOp::AddEntity { id, ty, name, cites, aliases, props } => {
+            DeltaOp::AddEntity {
+                id,
+                ty,
+                name,
+                cites,
+                aliases,
+                props,
+            } => {
                 s.push_str(&format!("+E|{id}|{ty}|{name}|{}", cites.join(",")));
                 if !aliases.is_empty() {
                     s.push_str(&format!("|alias={}", aliases.join(";")));
@@ -171,7 +203,12 @@ pub fn render_v5_delta(ops: &[DeltaOp]) -> String {
                 }
                 s.push('\n');
             }
-            DeltaOp::AddRelation { ty, src, dst, cites } => {
+            DeltaOp::AddRelation {
+                ty,
+                src,
+                dst,
+                cites,
+            } => {
                 s.push_str(&format!("+R|{ty}|{src}|{dst}|{}\n", cites.join(",")));
             }
             DeltaOp::RemoveEntity { id } => {

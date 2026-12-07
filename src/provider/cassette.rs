@@ -73,11 +73,7 @@ pub struct CassetteProvider {
 }
 
 impl CassetteProvider {
-    pub fn new(
-        dir: impl Into<PathBuf>,
-        mode: CassetteMode,
-        inner: Arc<dyn ModelProvider>,
-    ) -> Self {
+    pub fn new(dir: impl Into<PathBuf>, mode: CassetteMode, inner: Arc<dyn ModelProvider>) -> Self {
         Self {
             name: inner.name().to_string(),
             dir: dir.into(),
@@ -158,9 +154,12 @@ impl CassetteProvider {
     }
 
     fn account(&self, model_used: &str, c: &Cassette) -> f64 {
-        let cost = self
-            .prices
-            .cost(model_used, c.prompt_tokens, c.cached_tokens, c.completion_tokens);
+        let cost = self.prices.cost(
+            model_used,
+            c.prompt_tokens,
+            c.cached_tokens,
+            c.completion_tokens,
+        );
         let mut u = self.usage.lock().unwrap();
         u.calls += 1;
         u.prompt_tokens += c.prompt_tokens;

@@ -48,7 +48,11 @@ impl TextPart {
     fn finish(self, cfg: &PreprocessingConfig) -> Result<LocatedInput> {
         let mut input = text::preprocess_text(self.text.as_bytes(), self.mime, cfg)?;
         let map = LocatorMap {
-            chunk_starts: input.chunks.iter().map(|c| c.provenance.char_start.unwrap_or(0)).collect(),
+            chunk_starts: input
+                .chunks
+                .iter()
+                .map(|c| c.provenance.char_start.unwrap_or(0))
+                .collect(),
             spans: self.spans,
             frames: Vec::new(),
         };
@@ -57,13 +61,22 @@ impl TextPart {
                 c.provenance.doc = l.clone();
             }
         }
-        Ok(LocatedInput { input, locator: Some(map), title: None })
+        Ok(LocatedInput {
+            input,
+            locator: Some(map),
+            title: None,
+        })
     }
 }
 
-pub fn preprocess_document(data: &[u8], format: oa_convert::Format, cfg: &PreprocessingConfig) -> Result<Vec<LocatedInput>> {
+pub fn preprocess_document(
+    data: &[u8],
+    format: oa_convert::Format,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
     let ext = format.extension();
-    let doc = oa_convert::convert_as(data, format).map_err(|e| EngineError::InvalidMedia(format!("cannot read {ext}: {e}")))?;
+    let doc = oa_convert::convert_as(data, format)
+        .map_err(|e| EngineError::InvalidMedia(format!("cannot read {ext}: {e}")))?;
     for w in &doc.warnings {
         warn!(format = ext, "{w}");
     }
@@ -75,12 +88,29 @@ pub fn preprocess_document(data: &[u8], format: oa_convert::Format, cfg: &Prepro
         let loc = to_doc(&seg.locator);
         match seg.content {
             oa_convert::Content::Text { text } => {
-                let key = if format == oa_convert::Format::Xlsx { seg.locator.sheet.clone() } else { None };
+                let key = if format == oa_convert::Format::Xlsx {
+                    seg.locator.sheet.clone()
+                } else {
+                    None
+                };
                 let idx = match texts.iter().position(|(k, _)| *k == key) {
                     Some(i) => i,
                     None => {
-                        let (mime, sep) = if key.is_some() { ("text/csv", "\n") } else { (format.mime(), "\n\n") };
-                        texts.push((key, TextPart { mime: mime.to_string(), sep, text: String::new(), chars: 0, spans: Vec::new() }));
+                        let (mime, sep) = if key.is_some() {
+                            ("text/csv", "\n")
+                        } else {
+                            (format.mime(), "\n\n")
+                        };
+                        texts.push((
+                            key,
+                            TextPart {
+                                mime: mime.to_string(),
+                                sep,
+                                text: String::new(),
+                                chars: 0,
+                                spans: Vec::new(),
+                            },
+                        ));
                         texts.len() - 1
                     }
                 };
@@ -116,21 +146,38 @@ pub fn preprocess_document(data: &[u8], format: oa_convert::Format, cfg: &Prepro
                     chunks.push(c);
                 }
                 Ok(_) => {}
-                Err(e) => warn!(format = ext, locator = %loc.describe(), error = %e, "embedded page image skipped"),
+                Err(e) => {
+                    warn!(format = ext, locator = %loc.describe(), error = %e, "embedded page image skipped")
+                }
             }
         }
         if !chunks.is_empty() {
-            info!(format = ext, images = chunks.len(), "scanned pages routed to the image path");
+            info!(
+                format = ext,
+                images = chunks.len(),
+                "scanned pages routed to the image path"
+            );
             parts.push(LocatedInput {
-                input: PreprocessedInput { modality: Modality::Image, detected_mime: format.mime().to_string(), duration_ms: None, chunks },
-                locator: Some(LocatorMap { spans: Vec::new(), frames, chunk_starts: Vec::new() }),
+                input: PreprocessedInput {
+                    modality: Modality::Image,
+                    detected_mime: format.mime().to_string(),
+                    duration_ms: None,
+                    chunks,
+                },
+                locator: Some(LocatorMap {
+                    spans: Vec::new(),
+                    frames,
+                    chunk_starts: Vec::new(),
+                }),
                 title: None,
             });
         }
     }
 
     if parts.is_empty() {
-        return Err(EngineError::InvalidMedia(format!("{ext} has no readable text or page images")));
+        return Err(EngineError::InvalidMedia(format!(
+            "{ext} has no readable text or page images"
+        )));
     }
     if let Some(first) = parts.first_mut() {
         first.title = doc.title.clone();

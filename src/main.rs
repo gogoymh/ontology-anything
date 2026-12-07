@@ -201,8 +201,11 @@ type AnyResult<T> = Result<T, Box<dyn std::error::Error>>;
 
 /// Logs go to stderr so stdout stays clean JSON for pipes.
 fn init_logs(default_level: &str, json: bool) {
-    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_level));
-    let builder = tracing_subscriber::fmt().with_env_filter(filter).with_writer(std::io::stderr);
+    let filter =
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_level));
+    let builder = tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_writer(std::io::stderr);
     if json {
         builder.json().init();
     } else {
@@ -258,7 +261,10 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             Format::AutoOntologyMcp => OutputFormat::AutoOntologyMcp,
         },
         extraction_strategy: args.strategy.clone(),
-        provider: args.model.clone().map(|m| ProviderOptions { name: None, model: Some(m) }),
+        provider: args.model.clone().map(|m| ProviderOptions {
+            name: None,
+            model: Some(m),
+        }),
         ontology_schema: schema,
         source_title: args.title.clone(),
         source_author: args.author.clone(),
@@ -266,7 +272,10 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
 
     // A local run has no reason to keep the server's request-size guards.
     let mut config = EngineConfig::from_env_or_file()?;
-    config.limits.sync_max_bytes = config.limits.sync_max_bytes.max(config.limits.async_max_bytes);
+    config.limits.sync_max_bytes = config
+        .limits
+        .sync_max_bytes
+        .max(config.limits.async_max_bytes);
     config.limits.sync_max_media_secs = u64::MAX / 1000;
     let max_download = config.limits.async_max_bytes;
     let engine = Arc::new(OntologyEngine::new(config)?);
@@ -278,7 +287,15 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     if cli::is_url(&input) {
         let dl = cli::download(&input, max_download).await?;
         let content_type = args.content_type.clone().or(dl.content_type);
-        let json = extract_one(&engine, &dl.bytes, dl.filename, content_type, options.clone(), &args).await?;
+        let json = extract_one(
+            &engine,
+            &dl.bytes,
+            dl.filename,
+            content_type,
+            options.clone(),
+            &args,
+        )
+        .await?;
         return write_json(&args, &json);
     }
     if args.file.is_dir() {
@@ -297,7 +314,10 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let filename = if stdin {
         "stdin".to_string()
     } else {
-        args.file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+        args.file
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default()
     };
     let content_type = args
         .content_type
@@ -323,15 +343,25 @@ async fn extract_one(
         offline = args.offline,
         "extract started"
     );
-    let json = engine.extract_sync(data, filename.clone(), content_type, options).await?;
-    let count = |k: &str| json.get(k).and_then(|v| v.as_array()).map_or(0, |a| a.len());
+    let json = engine
+        .extract_sync(data, filename.clone(), content_type, options)
+        .await?;
+    let count = |k: &str| {
+        json.get(k)
+            .and_then(|v| v.as_array())
+            .map_or(0, |a| a.len())
+    };
     info!(file = %filename, entities = count("entities"), relations = count("relations"), "extract finished");
     Ok(json)
 }
 
 fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCode> {
     let pretty = args.pretty || (args.output.is_none() && std::io::stdout().is_terminal());
-    let mut bytes = if pretty { serde_json::to_vec_pretty(json)? } else { serde_json::to_vec(json)? };
+    let mut bytes = if pretty {
+        serde_json::to_vec_pretty(json)?
+    } else {
+        serde_json::to_vec(json)?
+    };
     bytes.push(b'\n');
     match &args.output {
         Some(path) => std::fs::write(path, &bytes)
@@ -346,17 +376,26 @@ fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCod
 /// (`{"file": ..., "ontology": ...}` or `{"file": ..., "error": ...}`), in path order.
 /// Skips hidden files and unsupported types with a log line. Fails only when no file
 /// could be extracted.
-async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: ExtractionOptions) -> AnyResult<ExitCode> {
+async fn extract_dir(
+    engine: &Arc<OntologyEngine>,
+    args: &ExtractArgs,
+    options: ExtractionOptions,
+) -> AnyResult<ExitCode> {
     let files = cli::walk_inputs(&args.file)?;
     let mut out: Box<dyn Write> = match &args.output {
         Some(path) => Box::new(std::io::BufWriter::new(
-            std::fs::File::create(path).map_err(|e| format!("cannot write {}: {e}", path.display()))?,
+            std::fs::File::create(path)
+                .map_err(|e| format!("cannot write {}: {e}", path.display()))?,
         )),
         None => Box::new(std::io::stdout().lock()),
     };
     let (mut ok, mut failed, mut skipped) = (0usize, 0usize, 0usize);
     for (path, ct) in files {
-        let rel = path.strip_prefix(&args.file).unwrap_or(&path).to_string_lossy().replace('\\', "/");
+        let rel = path
+            .strip_prefix(&args.file)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
         let Some(ct) = ct else {
             warn!(file = %rel, "skipped: unsupported file type");
             skipped += 1;
@@ -366,8 +405,20 @@ async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: 
         let line = match std::fs::read(&path) {
             Err(e) => Err(format!("cannot read {rel}: {e}")),
             Ok(data) => {
-                let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                extract_one(engine, &data, name, Some(content_type), options.clone(), args).await.map_err(|e| e.to_string())
+                let name = path
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                extract_one(
+                    engine,
+                    &data,
+                    name,
+                    Some(content_type),
+                    options.clone(),
+                    args,
+                )
+                .await
+                .map_err(|e| e.to_string())
             }
         };
         let row = match line {
@@ -387,7 +438,11 @@ async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: 
     out.flush()?;
     info!(folder = %args.file.display(), ok, failed, skipped, "folder extract finished");
     if ok == 0 {
-        return Err(format!("could not extract any file in {} ({failed} failed, {skipped} skipped)", args.file.display()).into());
+        return Err(format!(
+            "could not extract any file in {} ({failed} failed, {skipped} skipped)",
+            args.file.display()
+        )
+        .into());
     }
     Ok(ExitCode::SUCCESS)
 }
@@ -398,36 +453,52 @@ fn doctor(json: bool) -> AnyResult<ExitCode> {
         println!("{}", serde_json::to_string_pretty(&checks)?);
     } else {
         for c in &checks {
-            let mark = if c.ok { "✓" } else if c.required { "✗" } else { "!" };
+            let mark = if c.ok {
+                "✓"
+            } else if c.required {
+                "✗"
+            } else {
+                "!"
+            };
             println!("{mark} {:<12} {}", c.name, c.detail);
         }
     }
     let healthy = checks.iter().all(|c| c.ok || !c.required);
-    Ok(if healthy { ExitCode::SUCCESS } else { ExitCode::FAILURE })
+    Ok(if healthy {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    })
 }
 
 fn skill(cmd: SkillCmd) -> AnyResult<ExitCode> {
     match cmd {
         SkillCmd::Show => print!("{}", cli::SKILL_MD),
-        SkillCmd::Install { agent, project, dir } => {
+        SkillCmd::Install {
+            agent,
+            project,
+            dir,
+        } => {
             let dirs = if let Some(dir) = dir {
                 vec![dir]
             } else if project {
                 let cwd = std::env::current_dir()?;
                 match agent {
                     None => vec![cli::SkillAgent::Agents.project_dir(&cwd)],
-                    Some(AgentTarget::All) => {
-                        cli::SkillAgent::ALL.iter().map(|a| a.project_dir(&cwd)).collect()
-                    }
+                    Some(AgentTarget::All) => cli::SkillAgent::ALL
+                        .iter()
+                        .map(|a| a.project_dir(&cwd))
+                        .collect(),
                     Some(target) => vec![target.to_skill_agent().unwrap().project_dir(&cwd)],
                 }
             } else {
                 let home = cli::home_dir().ok_or("cannot find a home folder; pass --dir")?;
                 match agent {
                     None => cli::auto_skill_dirs(&home),
-                    Some(AgentTarget::All) => {
-                        cli::SkillAgent::ALL.iter().map(|a| a.personal_dir(&home)).collect()
-                    }
+                    Some(AgentTarget::All) => cli::SkillAgent::ALL
+                        .iter()
+                        .map(|a| a.personal_dir(&home))
+                        .collect(),
                     Some(target) => vec![target.to_skill_agent().unwrap().personal_dir(&home)],
                 }
             };

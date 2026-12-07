@@ -16,6 +16,7 @@ Tests never touch the network: they use mock providers and recorded model respon
 ## Before you open a pull request
 
 ```bash
+cargo fmt --all                 # CI fails on any rustfmt difference
 cargo test --locked
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --check   # if you touched src/pipeline
 ```

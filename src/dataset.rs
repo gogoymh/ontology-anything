@@ -89,11 +89,17 @@ impl SampleItem {
                 tracing::debug!(path = %p.display(), sample = %self.id, yaml, "dataset schema read");
                 let schema: OntologySchema = if yaml {
                     serde_yaml::from_str(&raw).map_err(|e| {
-                        EngineError::InvalidSchema(format!("invalid schema YAML '{}': {e}", p.display()))
+                        EngineError::InvalidSchema(format!(
+                            "invalid schema YAML '{}': {e}",
+                            p.display()
+                        ))
                     })?
                 } else {
                     serde_json::from_str(&raw).map_err(|e| {
-                        EngineError::InvalidSchema(format!("invalid schema JSON '{}': {e}", p.display()))
+                        EngineError::InvalidSchema(format!(
+                            "invalid schema JSON '{}': {e}",
+                            p.display()
+                        ))
                     })?
                 };
                 schema.validate()?;
@@ -324,9 +330,15 @@ impl ModelProvider for DatasetBenchmarkProvider {
         } else {
             let evidence = match request.modality {
                 Modality::Text => "김철수 CTO가 Rust 기반 Ontology Engine을 설계합니다.",
-                Modality::Image => "Diagram block: 김철수 designs Ontology Engine in Core Platform Team.",
-                Modality::Audio => "Standup clip: 김철수 and 박민수 review Ontology Engine milestones.",
-                Modality::Video => "Demo walkthrough: 김철수 presents Ontology Engine multimodal pipeline.",
+                Modality::Image => {
+                    "Diagram block: 김철수 designs Ontology Engine in Core Platform Team."
+                }
+                Modality::Audio => {
+                    "Standup clip: 김철수 and 박민수 review Ontology Engine milestones."
+                }
+                Modality::Video => {
+                    "Demo walkthrough: 김철수 presents Ontology Engine multimodal pipeline."
+                }
             };
             let include_org = request.system_prompt.contains("Organization");
             if include_org {

@@ -11,8 +11,13 @@ use crate::preprocess::{MultimodalChunk, PreprocessedInput};
 /// input without a single invalid sequence, which multi-byte CJK encodings rarely do by
 /// accident. `windows-1252` (Western Excel exports) comes last since it accepts almost
 /// any byte; the caller still rejects results full of control characters.
-const LEGACY: [&encoding_rs::Encoding; 5] =
-    [encoding_rs::EUC_KR, encoding_rs::SHIFT_JIS, encoding_rs::GBK, encoding_rs::BIG5, encoding_rs::WINDOWS_1252];
+const LEGACY: [&encoding_rs::Encoding; 5] = [
+    encoding_rs::EUC_KR,
+    encoding_rs::SHIFT_JIS,
+    encoding_rs::GBK,
+    encoding_rs::BIG5,
+    encoding_rs::WINDOWS_1252,
+];
 
 /// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM, a declared UTF-16
 /// charset or a NUL pattern of BOM-less UTF-16 is decoded, and
@@ -25,22 +30,35 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
             return std::str::from_utf8(body).ok().map(Cow::Borrowed);
         }
         let text = enc.decode_without_bom_handling_and_without_replacement(body)?;
-        info!(encoding = enc.name(), bytes = data.len(), "text decoded from BOM encoding");
+        info!(
+            encoding = enc.name(),
+            bytes = data.len(),
+            "text decoded from BOM encoding"
+        );
         return Some(Cow::Owned(text.into_owned()));
     }
     let label = claimed.and_then(|c| {
         c.split(';').skip(1).find_map(|p| {
             let (k, v) = p.split_once('=')?;
-            k.trim().eq_ignore_ascii_case("charset").then(|| v.trim().trim_matches('"').to_string())
+            k.trim()
+                .eq_ignore_ascii_case("charset")
+                .then(|| v.trim().trim_matches('"').to_string())
         })
     });
     let named = label.and_then(|l| encoding_rs::Encoding::for_label(l.as_bytes()));
     if data.contains(&0) {
         // NUL bytes only occur in text as UTF-16 without a BOM: decode it with the
         // declared charset, or with the byte order its NUL pattern points to.
-        let enc = named.filter(|e| *e == encoding_rs::UTF_16LE || *e == encoding_rs::UTF_16BE).or_else(|| utf16_by_nuls(data))?;
+        let enc = named
+            .filter(|e| *e == encoding_rs::UTF_16LE || *e == encoding_rs::UTF_16BE)
+            .or_else(|| utf16_by_nuls(data))?;
         let text = enc.decode_without_bom_handling_and_without_replacement(data)?;
-        info!(encoding = enc.name(), bytes = data.len(), declared = named.is_some(), "text decoded as BOM-less UTF-16");
+        info!(
+            encoding = enc.name(),
+            bytes = data.len(),
+            declared = named.is_some(),
+            "text decoded as BOM-less UTF-16"
+        );
         return Some(Cow::Owned(text.into_owned()));
     }
     if let Ok(s) = std::str::from_utf8(data) {
@@ -48,7 +66,11 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
     }
     for enc in named.into_iter().chain(LEGACY) {
         if let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) {
-            info!(encoding = enc.name(), bytes = data.len(), "text decoded from legacy encoding");
+            info!(
+                encoding = enc.name(),
+                bytes = data.len(),
+                "text decoded from legacy encoding"
+            );
             return Some(Cow::Owned(text.into_owned()));
         }
     }
@@ -68,20 +90,39 @@ fn utf16_by_nuls(data: &[u8]) -> Option<&'static encoding_rs::Encoding> {
     let (mut even, mut odd) = (0usize, 0usize);
     for (i, b) in data.iter().enumerate() {
         if *b == 0 {
-            if i % 2 == 0 { even += 1 } else { odd += 1 }
+            if i % 2 == 0 {
+                even += 1
+            } else {
+                odd += 1
+            }
         }
     }
     let mut best: Option<(usize, bool, &'static encoding_rs::Encoding)> = None;
-    for (enc, parity) in [(encoding_rs::UTF_16LE, odd >= even), (encoding_rs::UTF_16BE, even > odd)] {
-        let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) else { continue };
+    for (enc, parity) in [
+        (encoding_rs::UTF_16LE, odd >= even),
+        (encoding_rs::UTF_16BE, even > odd),
+    ] {
+        let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) else {
+            continue;
+        };
         let (mut total, mut plausible, mut common) = (0usize, 0usize, 0usize);
         for c in text.chars() {
             total += 1;
             plausible += usize::from(is_texty(c));
-            common += usize::from(c.is_ascii() || matches!(c as u32, 0xac00..=0xd7a3 | 0x1100..=0x11ff | 0x3040..=0x30ff));
+            common += usize::from(
+                c.is_ascii()
+                    || matches!(c as u32, 0xac00..=0xd7a3 | 0x1100..=0x11ff | 0x3040..=0x30ff),
+            );
         }
         if plausible * 100 < total.max(1) * 97 {
-            tracing::debug!(encoding = enc.name(), plausible, total, even, odd, "NUL pattern looked like UTF-16 but text did not");
+            tracing::debug!(
+                encoding = enc.name(),
+                plausible,
+                total,
+                even,
+                odd,
+                "NUL pattern looked like UTF-16 but text did not"
+            );
             continue;
         }
         if best.is_none_or(|(c, p, _)| (common, parity) > (c, p)) {
@@ -106,7 +147,12 @@ fn is_texty(c: char) -> bool {
 
 /// True for an HTML MIME type (`text/html`, `application/xhtml+xml`).
 pub fn is_html(mime: &str) -> bool {
-    let base = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+    let base = mime
+        .split(';')
+        .next()
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
     base == "text/html" || base == "application/xhtml+xml"
 }
 

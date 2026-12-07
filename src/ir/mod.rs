@@ -117,7 +117,19 @@ impl DocLocator {
 impl Provenance {
     /// A provenance with only the modality set.
     pub fn empty(modality: Modality) -> Self {
-        Self { modality, chunk_id: None, char_start: None, char_end: None, frame_index: None, start_ms: None, end_ms: None, evidence: None, bbox: None, verified: None, doc: DocLocator::default() }
+        Self {
+            modality,
+            chunk_id: None,
+            char_start: None,
+            char_end: None,
+            frame_index: None,
+            start_ms: None,
+            end_ms: None,
+            evidence: None,
+            bbox: None,
+            verified: None,
+            doc: DocLocator::default(),
+        }
     }
 
     pub fn to_locator(&self) -> String {
@@ -364,10 +376,23 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
     let mut base = it.next()?;
     for (k, ir) in it.enumerate() {
         let part_no = k + 2;
-        let key_of = |e: &Entity| (e.entity_type.clone(), e.display_name().unwrap_or_else(|| e.id.clone()).trim().to_lowercase());
-        let mut index: std::collections::HashMap<(String, String), usize> =
-            base.entities.iter().enumerate().map(|(i, e)| (key_of(e), i)).collect();
-        let mut ids: std::collections::HashSet<String> = base.entities.iter().map(|e| e.id.clone()).collect();
+        let key_of = |e: &Entity| {
+            (
+                e.entity_type.clone(),
+                e.display_name()
+                    .unwrap_or_else(|| e.id.clone())
+                    .trim()
+                    .to_lowercase(),
+            )
+        };
+        let mut index: std::collections::HashMap<(String, String), usize> = base
+            .entities
+            .iter()
+            .enumerate()
+            .map(|(i, e)| (key_of(e), i))
+            .collect();
+        let mut ids: std::collections::HashSet<String> =
+            base.entities.iter().map(|e| e.id.clone()).collect();
         let mut remap: std::collections::HashMap<String, String> = std::collections::HashMap::new();
         for e in ir.entities {
             let key = key_of(&e);
@@ -399,15 +424,16 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
                 base.entities.push(e);
             }
         }
-        let mut rel_ids: std::collections::HashSet<String> = base.relations.iter().map(|r| r.id.clone()).collect();
+        let mut rel_ids: std::collections::HashSet<String> =
+            base.relations.iter().map(|r| r.id.clone()).collect();
         for mut r in ir.relations {
             r.source_id = remap.get(&r.source_id).cloned().unwrap_or(r.source_id);
             r.target_id = remap.get(&r.target_id).cloned().unwrap_or(r.target_id);
-            if let Some(t) = base
-                .relations
-                .iter_mut()
-                .find(|x| x.relation_type == r.relation_type && x.source_id == r.source_id && x.target_id == r.target_id)
-            {
+            if let Some(t) = base.relations.iter_mut().find(|x| {
+                x.relation_type == r.relation_type
+                    && x.source_id == r.source_id
+                    && x.target_id == r.target_id
+            }) {
                 t.provenance.extend(r.provenance);
                 continue;
             }
@@ -428,12 +454,22 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
             }
         }
         for et in ir.proposed_extensions.entity_types {
-            if !base.proposed_extensions.entity_types.iter().any(|x| x.name == et.name) {
+            if !base
+                .proposed_extensions
+                .entity_types
+                .iter()
+                .any(|x| x.name == et.name)
+            {
                 base.proposed_extensions.entity_types.push(et);
             }
         }
         for rt in ir.proposed_extensions.relation_types {
-            if !base.proposed_extensions.relation_types.iter().any(|x| x.name == rt.name) {
+            if !base
+                .proposed_extensions
+                .relation_types
+                .iter()
+                .any(|x| x.name == rt.name)
+            {
                 base.proposed_extensions.relation_types.push(rt);
             }
         }

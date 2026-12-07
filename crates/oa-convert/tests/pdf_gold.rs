@@ -29,7 +29,11 @@ impl Doc {
 }
 
 fn strings(v: &Value) -> Vec<String> {
-    v.as_array().into_iter().flatten().filter_map(|s| s.as_str().map(str::to_string)).collect()
+    v.as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|s| s.as_str().map(str::to_string))
+        .collect()
 }
 
 fn gold() -> Vec<Doc> {
@@ -83,7 +87,11 @@ impl Score {
 
 fn score(doc: &Doc, text: &str) -> Score {
     let flat = squeeze(text);
-    let positions: Vec<usize> = doc.order.iter().filter_map(|p| flat.find(&squeeze(p))).collect();
+    let positions: Vec<usize> = doc
+        .order
+        .iter()
+        .filter_map(|p| flat.find(&squeeze(p)))
+        .collect();
     // Longest increasing subsequence of the found positions.
     let mut tails: Vec<usize> = Vec::new();
     for &p in &positions {
@@ -101,18 +109,31 @@ fn score(doc: &Doc, text: &str) -> Score {
             .filter(|l| l.contains('|'))
             .map(|l| l.split('|').map(squeeze).collect())
             .collect();
-        rows.iter().filter(|r| lines.iter().any(|l| l == **r)).count() as f64 / rows.len() as f64
+        rows.iter()
+            .filter(|r| lines.iter().any(|l| l == **r))
+            .count() as f64
+            / rows.len() as f64
     });
-    Score { text: positions.len() as f64 / n, order: tails.len() as f64 / n, table }
+    Score {
+        text: positions.len() as f64 / n,
+        order: tails.len() as f64 / n,
+        table,
+    }
 }
 
 fn ours(doc: &Doc) -> String {
     let d = convert_as(&doc.bytes, Format::Pdf).unwrap_or_else(|e| panic!("{}: {e}", doc.file));
-    d.segments.iter().filter_map(|s| s.as_text()).collect::<Vec<_>>().join("\n\n")
+    d.segments
+        .iter()
+        .filter_map(|s| s.as_text())
+        .collect::<Vec<_>>()
+        .join("\n\n")
 }
 
 fn baseline(doc: &Doc) -> String {
-    oa_convert::pdf_baseline_pages(&doc.bytes).expect("baseline").join("\n\n")
+    oa_convert::pdf_baseline_pages(&doc.bytes)
+        .expect("baseline")
+        .join("\n\n")
 }
 
 fn fmt(t: Option<f64>) -> String {
@@ -124,10 +145,15 @@ fn searchable(pdf: &[u8]) -> Vec<u8> {
     use std::io::Read;
     let mut out = pdf.to_vec();
     let mut at = 0;
-    while let Some(i) = pdf[at..].windows(6).position(|w| w == b"stream").map(|i| at + i + 6) {
+    while let Some(i) = pdf[at..]
+        .windows(6)
+        .position(|w| w == b"stream")
+        .map(|i| at + i + 6)
+    {
         let start = i + if pdf.get(i) == Some(&b'\r') { 2 } else { 1 };
         let mut inflated = Vec::new();
-        let _ = flate2::read::ZlibDecoder::new(pdf.get(start..).unwrap_or_default()).read_to_end(&mut inflated);
+        let _ = flate2::read::ZlibDecoder::new(pdf.get(start..).unwrap_or_default())
+            .read_to_end(&mut inflated);
         out.extend(inflated);
         at = start;
     }
@@ -138,7 +164,11 @@ fn searchable(pdf: &[u8]) -> Vec<u8> {
 fn gold_set_covers_columns_tables_and_cid_fonts() {
     let docs = gold();
     assert!(docs.len() >= 6, "gold set has {} documents", docs.len());
-    let has = |f: &str| docs.iter().filter(|d| d.features.iter().any(|x| x == f)).count();
+    let has = |f: &str| {
+        docs.iter()
+            .filter(|d| d.features.iter().any(|x| x == f))
+            .count()
+    };
     for f in ["columns", "table", "cid"] {
         assert!(has(f) >= 2, "only {} documents with {f}", has(f));
     }
@@ -157,14 +187,31 @@ fn gold_set_covers_columns_tables_and_cid_fonts() {
             panic!("{} was not made by Chrome, Quartz or ReportLab", d.file);
         }
         if d.features.iter().any(|f| f == "cid") {
-            assert!(contains(&searchable(&d.bytes), b"/Type0"), "{} claims a CID font but has no Type0 font", d.file);
+            assert!(
+                contains(&searchable(&d.bytes), b"/Type0"),
+                "{} claims a CID font but has no Type0 font",
+                d.file
+            );
         }
         if d.features.iter().any(|f| f == "table") {
-            assert!(!d.tables.is_empty(), "{} claims a table but has no expected rows", d.file);
+            assert!(
+                !d.tables.is_empty(),
+                "{} claims a table but has no expected rows",
+                d.file
+            );
         }
     }
-    assert!(producers.0 >= 2 && producers.1 >= 2 && producers.2 >= 1, "producers (chrome, quartz, reportlab): {producers:?}");
-    for f in ["figure", "line-numbers", "adobe-japan1", "adobe-gb1", "predefined-cmap"] {
+    assert!(
+        producers.0 >= 2 && producers.1 >= 2 && producers.2 >= 1,
+        "producers (chrome, quartz, reportlab): {producers:?}"
+    );
+    for f in [
+        "figure",
+        "line-numbers",
+        "adobe-japan1",
+        "adobe-gb1",
+        "predefined-cmap",
+    ] {
         assert!(has(f) >= 1, "no document with {f}");
     }
 }
@@ -172,30 +219,54 @@ fn gold_set_covers_columns_tables_and_cid_fonts() {
 #[test]
 fn benchmark_beats_pdf_extract_baseline() {
     let docs = gold();
-    println!("\n{:<36} {:>17} {:>17} {:>17}", "document", "text old→new", "order old→new", "table old→new");
+    println!(
+        "\n{:<36} {:>17} {:>17} {:>17}",
+        "document", "text old→new", "order old→new", "table old→new"
+    );
     let (mut sum_old, mut sum_new) = (0.0, 0.0);
     let mut worse = Vec::new();
     for d in &docs {
         let (old, new) = (score(d, &baseline(d)), score(d, &ours(d)));
         println!(
             "{:<36} {:>8.2} → {:<6.2} {:>8.2} → {:<6.2} {:>8} → {:<6}",
-            d.file, old.text, new.text, old.order, new.order, fmt(old.table), fmt(new.table)
+            d.file,
+            old.text,
+            new.text,
+            old.order,
+            new.order,
+            fmt(old.table),
+            fmt(new.table)
         );
-        if new.text < old.text || new.order < old.order || new.table.unwrap_or(1.0) < old.table.unwrap_or(1.0) {
+        if new.text < old.text
+            || new.order < old.order
+            || new.table.unwrap_or(1.0) < old.table.unwrap_or(1.0)
+        {
             worse.push(d.file.clone());
         }
         sum_old += old.mean();
         sum_new += new.mean();
     }
     let n = docs.len() as f64;
-    println!("{:<36} {:>8.2} → {:<6.2}  (mean of all metrics)\n", "overall", sum_old / n, sum_new / n);
+    println!(
+        "{:<36} {:>8.2} → {:<6.2}  (mean of all metrics)\n",
+        "overall",
+        sum_old / n,
+        sum_new / n
+    );
     assert!(worse.is_empty(), "worse than pdf-extract on {worse:?}");
-    assert!(sum_new / n >= 0.95, "overall score {:.3} < 0.95", sum_new / n);
+    assert!(
+        sum_new / n >= 0.95,
+        "overall score {:.3} < 0.95",
+        sum_new / n
+    );
 }
 
 #[test]
 fn interleaved_columns_read_in_column_order() {
-    for d in gold().iter().filter(|d| d.features.iter().any(|f| f == "columns")) {
+    for d in gold()
+        .iter()
+        .filter(|d| d.features.iter().any(|f| f == "columns"))
+    {
         let text = ours(d);
         let s = score(d, &text);
         assert_eq!(s.order, 1.0, "{} read out of order:\n{text}", d.file);
@@ -206,7 +277,10 @@ fn interleaved_columns_read_in_column_order() {
 fn korean_cid_text_keeps_words_and_spaces() {
     // Korean pages: CID fonts (Chrome TrueType, Quartz CFF without ToUnicode) and Type3.
     let docs = gold();
-    let korean: Vec<&Doc> = docs.iter().filter(|d| d.features.iter().any(|f| f == "cid" || f == "korean")).collect();
+    let korean: Vec<&Doc> = docs
+        .iter()
+        .filter(|d| d.features.iter().any(|f| f == "cid" || f == "korean"))
+        .collect();
     assert!(korean.len() >= 3);
     for d in korean {
         let text = ours(d);
@@ -225,33 +299,61 @@ fn tables_come_out_as_pipe_rows() {
         all += rows;
         println!("{}:\n{text}\n", d.file);
     }
-    assert!(all > 0.0 && hit / all >= 0.9, "table rows matched {hit}/{all}");
+    assert!(
+        all > 0.0 && hit / all >= 0.9,
+        "table rows matched {hit}/{all}"
+    );
 }
 
 /// Lines written as table rows, split into trimmed cells.
 fn pipe_rows(text: &str) -> Vec<Vec<String>> {
-    text.lines().filter(|l| l.contains(" | ")).map(|l| l.split('|').map(squeeze).collect()).collect()
+    text.lines()
+        .filter(|l| l.contains(" | "))
+        .map(|l| l.split('|').map(squeeze).collect())
+        .collect()
 }
 
 #[test]
 fn two_column_paper_tables_stay_in_their_column() {
     let docs = gold();
-    let papers: Vec<&Doc> = docs.iter().filter(|d| d.has("columns") && d.has("table")).collect();
+    let papers: Vec<&Doc> = docs
+        .iter()
+        .filter(|d| d.has("columns") && d.has("table"))
+        .collect();
     assert!(!papers.is_empty());
     for d in papers {
         let text = ours(d);
         let s = score(d, &text);
-        assert_eq!(s.table, Some(1.0), "{}: table rows missing:\n{text}", d.file);
+        assert_eq!(
+            s.table,
+            Some(1.0),
+            "{}: table rows missing:\n{text}",
+            d.file
+        );
         assert_eq!(s.order, 1.0, "{}: read out of order:\n{text}", d.file);
         // Only the expected rows are rows: no heading, prose or line number of the
         // other column joined a table.
         let expected: Vec<&Vec<String>> = d.tables.iter().flatten().collect();
         for row in pipe_rows(&text) {
-            assert!(expected.contains(&&row), "{}: unexpected table row {row:?}:\n{text}", d.file);
+            assert!(
+                expected.contains(&&row),
+                "{}: unexpected table row {row:?}:\n{text}",
+                d.file
+            );
         }
         if d.has("line-numbers") {
-            let numbered = text.lines().filter(|l| l.split_whitespace().any(|w| w.len() == 3 && w.bytes().all(|b| b.is_ascii_digit()))).count();
-            assert_eq!(numbered, 0, "{}: margin line numbers left in:\n{text}", d.file);
+            let numbered = text
+                .lines()
+                .filter(|l| {
+                    l.split_whitespace()
+                        .any(|w| w.len() == 3 && w.bytes().all(|b| b.is_ascii_digit()))
+                })
+                .count();
+            assert_eq!(
+                numbered, 0,
+                "{}: margin line numbers left in:\n{text}",
+                d.file
+            );
         }
     }
 }
@@ -259,31 +361,70 @@ fn two_column_paper_tables_stay_in_their_column() {
 #[test]
 fn figure_labels_are_not_tables() {
     let docs = gold();
-    let figures: Vec<&Doc> = docs.iter().filter(|d| !d.figure_labels.is_empty()).collect();
+    let figures: Vec<&Doc> = docs
+        .iter()
+        .filter(|d| !d.figure_labels.is_empty())
+        .collect();
     assert!(!figures.is_empty());
     for d in figures {
         let text = ours(d);
         for row in pipe_rows(&text) {
             let label = row.iter().find(|c| d.figure_labels.contains(c));
-            assert!(label.is_none(), "{}: figure label {label:?} read as a table cell in {row:?}:\n{text}", d.file);
+            assert!(
+                label.is_none(),
+                "{}: figure label {label:?} read as a table cell in {row:?}:\n{text}",
+                d.file
+            );
         }
-        assert_eq!(score(d, &text).table, Some(1.0), "{}: the real table was lost:\n{text}", d.file);
+        assert_eq!(
+            score(d, &text).table,
+            Some(1.0),
+            "{}: the real table was lost:\n{text}",
+            d.file
+        );
     }
 }
 
 #[test]
 fn cjk_cid_fonts_and_predefined_cmaps_decode() {
     let docs = gold();
-    let cjk: Vec<&Doc> = docs.iter().filter(|d| d.has("adobe-japan1") || d.has("adobe-gb1") || d.has("adobe-korea1") || d.has("predefined-cmap")).collect();
-    let all = cjk.iter().map(|d| searchable(&d.bytes)).collect::<Vec<_>>().concat();
+    let cjk: Vec<&Doc> = docs
+        .iter()
+        .filter(|d| {
+            d.has("adobe-japan1")
+                || d.has("adobe-gb1")
+                || d.has("adobe-korea1")
+                || d.has("predefined-cmap")
+        })
+        .collect();
+    let all = cjk
+        .iter()
+        .map(|d| searchable(&d.bytes))
+        .collect::<Vec<_>>()
+        .concat();
     let contains = |n: &[u8]| all.windows(n.len()).any(|w| w == n);
-    for needle in [&b"(Japan1)"[..], b"(GB1)", b"(Korea1)", b"/UniKS-UCS2-H", b"/UniJIS-UCS2-H", b"/UniGB-UCS2-H"] {
-        assert!(contains(needle), "gold set has no font with {}", String::from_utf8_lossy(needle));
+    for needle in [
+        &b"(Japan1)"[..],
+        b"(GB1)",
+        b"(Korea1)",
+        b"/UniKS-UCS2-H",
+        b"/UniJIS-UCS2-H",
+        b"/UniGB-UCS2-H",
+    ] {
+        assert!(
+            contains(needle),
+            "gold set has no font with {}",
+            String::from_utf8_lossy(needle)
+        );
     }
     for d in cjk {
         let text = ours(d);
         let s = score(d, &text);
-        assert!(s.text == 1.0 && s.order == 1.0, "{} decoded wrong:\n{text}", d.file);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} decoded wrong:\n{text}",
+            d.file
+        );
     }
 }
 
@@ -296,18 +437,40 @@ fn unfolded(text: &str) -> Vec<char> {
 fn vertical_cmaps_read_columns_right_to_left() {
     let docs = gold();
     let vertical: Vec<&Doc> = docs.iter().filter(|d| d.has("vertical")).collect();
-    assert!(vertical.len() >= 2, "only {} vertical documents", vertical.len());
-    let all = vertical.iter().map(|d| searchable(&d.bytes)).collect::<Vec<_>>().concat();
+    assert!(
+        vertical.len() >= 2,
+        "only {} vertical documents",
+        vertical.len()
+    );
+    let all = vertical
+        .iter()
+        .map(|d| searchable(&d.bytes))
+        .collect::<Vec<_>>()
+        .concat();
     for needle in [&b"/UniJIS-UCS2-V"[..], b"/UniGB-UCS2-V"] {
-        assert!(all.windows(needle.len()).any(|w| w == needle), "gold set has no font with {}", String::from_utf8_lossy(needle));
+        assert!(
+            all.windows(needle.len()).any(|w| w == needle),
+            "gold set has no font with {}",
+            String::from_utf8_lossy(needle)
+        );
     }
     for d in vertical {
         let text = ours(d);
         let s = score(d, &text);
-        assert!(s.text == 1.0 && s.order == 1.0, "{} read out of column order (text {:.2}, order {:.2}):\n{text}", d.file, s.text, s.order);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} read out of column order (text {:.2}, order {:.2}):\n{text}",
+            d.file,
+            s.text,
+            s.order
+        );
         // Each column is its own line: no column runs into the next one.
         for p in &d.order {
-            assert!(text.lines().any(|l| squeeze(l) == squeeze(p)), "{}: {p:?} is not a line of its own:\n{text}", d.file);
+            assert!(
+                text.lines().any(|l| squeeze(l) == squeeze(p)),
+                "{}: {p:?} is not a line of its own:\n{text}",
+                d.file
+            );
         }
     }
 }
@@ -320,13 +483,26 @@ fn radicals_fold_to_unified_ideographs() {
     for d in &radicals {
         // The font really maps glyphs to radicals: its ToUnicode holds U+2F50 (⽐).
         let raw = searchable(&d.bytes);
-        assert!(raw.windows(6).any(|w| w == b"<2F50>" || w == b"<2f50>"), "{}: no radical in the ToUnicode", d.file);
+        assert!(
+            raw.windows(6).any(|w| w == b"<2F50>" || w == b"<2f50>"),
+            "{}: no radical in the ToUnicode",
+            d.file
+        );
         let text = ours(d);
-        assert!(text.contains('比') && text.contains('长'), "{}: '比' or '长' not found:\n{text}", d.file);
+        assert!(
+            text.contains('比') && text.contains('长'),
+            "{}: '比' or '长' not found:\n{text}",
+            d.file
+        );
         assert_eq!(score(d, &text).text, 1.0, "{}: text lost:\n{text}", d.file);
     }
     for d in &docs {
         let text = ours(d);
-        assert!(unfolded(&text).is_empty(), "{}: radicals left in: {:?}", d.file, unfolded(&text));
+        assert!(
+            unfolded(&text).is_empty(),
+            "{}: radicals left in: {:?}",
+            d.file,
+            unfolded(&text)
+        );
     }
 }

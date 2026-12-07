@@ -489,26 +489,44 @@ mod tests {
         chars.sort_unstable();
         chars.dedup();
         let code = |c: char| chars.iter().position(|&x| x == c).expect("known") as u16 + 1;
-        let hex = |s: &str| s.chars().map(|c| format!("{:04X}", code(c))).collect::<std::string::String>();
+        let hex = |s: &str| {
+            s.chars()
+                .map(|c| format!("{:04X}", code(c)))
+                .collect::<std::string::String>()
+        };
         let mut cmap = format!("/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n1 begincodespacerange <0000> <FFFF> endcodespacerange\n{} beginbfchar\n", chars.len());
         for &c in &chars {
             cmap.push_str(&format!("<{:04X}> <{:04X}>\n", code(c), c as u32));
         }
         cmap.push_str("endbfchar\nendcmap CMapName currentdict /CMap defineresource pop end end\n");
         let mut doc = Pdf::with_version("1.5");
-        let to_unicode = doc.add_object(pdf_extract::Stream::new(pdf_extract::Dictionary::new(), cmap.into_bytes()));
+        let to_unicode = doc.add_object(pdf_extract::Stream::new(
+            pdf_extract::Dictionary::new(),
+            cmap.into_bytes(),
+        ));
         let info = doc.add_object(dictionary! { "Registry" => String(b"Adobe".to_vec(), StringFormat::Literal), "Ordering" => String(b"Identity".to_vec(), StringFormat::Literal), "Supplement" => 0 });
         let desc_font = doc.add_object(dictionary! { "Type" => "FontDescriptor", "FontName" => "Test", "Flags" => 4, "FontBBox" => vec![0.into(), 0.into(), 1000.into(), 1000.into()], "ItalicAngle" => 0, "Ascent" => 880, "Descent" => -120, "CapHeight" => 700, "StemV" => 80 });
         let cid = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "CIDFontType2", "BaseFont" => "Test", "CIDSystemInfo" => Reference(info), "FontDescriptor" => Reference(desc_font), "DW" => 1000 });
         let font = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "Type0", "BaseFont" => "Test", "Encoding" => "Identity-V", "DescendantFonts" => vec![Reference(cid)], "ToUnicode" => Reference(to_unicode) });
-        let latin = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "Type1", "BaseFont" => "Helvetica" });
+        let latin = doc.add_object(
+            dictionary! { "Type" => "Font", "Subtype" => "Type1", "BaseFont" => "Helvetica" },
+        );
         let (r1, r2) = right.split_at(right.char_indices().nth(2).expect("long enough").0);
         let content = format!("BT /F2 16 Tf 60 790 Td (Report) Tj ET\nBT /F1 12 Tf 300 740 Td <{}> Tj 30 0 Td [<{}> -40 <{}>] TJ ET", hex(left), hex(r1), hex(r2));
-        let contents = doc.add_object(pdf_extract::Stream::new(pdf_extract::Dictionary::new(), content.into_bytes()));
+        let contents = doc.add_object(pdf_extract::Stream::new(
+            pdf_extract::Dictionary::new(),
+            content.into_bytes(),
+        ));
         let pages = doc.new_object_id();
         let page = doc.add_object(dictionary! { "Type" => "Page", "Parent" => Reference(pages), "MediaBox" => vec![0.into(), 0.into(), 595.into(), 842.into()], "Contents" => Reference(contents), "Resources" => dictionary! { "Font" => dictionary! { "F1" => Reference(font), "F2" => Reference(latin) } } });
-        doc.objects.insert(pages, Dictionary(dictionary! { "Type" => "Pages", "Kids" => vec![Reference(page)], "Count" => 1 }));
-        let catalog = doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => Reference(pages) });
+        doc.objects.insert(
+            pages,
+            Dictionary(
+                dictionary! { "Type" => "Pages", "Kids" => vec![Reference(page)], "Count" => 1 },
+            ),
+        );
+        let catalog =
+            doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => Reference(pages) });
         doc.trailer.set("Root", Reference(catalog));
         let mut out = Vec::new();
         doc.save_to(&mut out).expect("save");

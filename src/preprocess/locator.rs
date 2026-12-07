@@ -26,7 +26,9 @@ impl LocatorMap {
         if !self.frames.is_empty() {
             return self.frames.get(p.frame_index.or(p.chunk_id)?);
         }
-        let pos = p.char_start.or_else(|| p.chunk_id.and_then(|c| self.chunk_starts.get(c).copied()))?;
+        let pos = p
+            .char_start
+            .or_else(|| p.chunk_id.and_then(|c| self.chunk_starts.get(c).copied()))?;
         self.at_char(pos)
     }
 
@@ -68,11 +70,17 @@ impl LocatorMap {
         }
         for ps in &mut ir.passages {
             let loc = if let Some(rest) = ps.locator.strip_prefix("chars ") {
-                rest.split('-').next().and_then(|a| a.parse::<usize>().ok()).and_then(|a| self.at_char(a))
+                rest.split('-')
+                    .next()
+                    .and_then(|a| a.parse::<usize>().ok())
+                    .and_then(|a| self.at_char(a))
             } else if let Some(rest) = ps.locator.strip_prefix("frame ") {
                 rest.parse::<usize>().ok().and_then(|f| self.frames.get(f))
             } else if let Some(rest) = ps.locator.strip_prefix("chunk ") {
-                rest.parse::<usize>().ok().and_then(|c| self.chunk_starts.get(c)).and_then(|&a| self.at_char(a))
+                rest.parse::<usize>()
+                    .ok()
+                    .and_then(|c| self.chunk_starts.get(c))
+                    .and_then(|&a| self.at_char(a))
             } else {
                 None
             };
@@ -91,8 +99,15 @@ mod tests {
 
     #[test]
     fn finds_spans_and_frames() {
-        let page = |n| DocLocator { page: Some(n), ..DocLocator::default() };
-        let map = LocatorMap { spans: vec![(0, 10, page(1)), (10, 30, page(2))], frames: vec![], chunk_starts: vec![0, 12] };
+        let page = |n| DocLocator {
+            page: Some(n),
+            ..DocLocator::default()
+        };
+        let map = LocatorMap {
+            spans: vec![(0, 10, page(1)), (10, 30, page(2))],
+            frames: vec![],
+            chunk_starts: vec![0, 12],
+        };
         assert_eq!(map.at_char(0), Some(&page(1)));
         assert_eq!(map.at_char(10), Some(&page(2)));
         assert_eq!(map.at_char(99), Some(&page(2)));
@@ -100,7 +115,11 @@ mod tests {
         p.chunk_id = Some(1);
         assert_eq!(map.lookup(&p), Some(&page(2)));
 
-        let frames = LocatorMap { spans: vec![], frames: vec![page(4)], chunk_starts: vec![] };
+        let frames = LocatorMap {
+            spans: vec![],
+            frames: vec![page(4)],
+            chunk_starts: vec![],
+        };
         let mut p = Provenance::empty(Modality::Image);
         p.frame_index = Some(0);
         assert!(frames.fill(&mut p));

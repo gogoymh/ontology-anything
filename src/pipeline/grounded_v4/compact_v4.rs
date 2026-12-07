@@ -43,7 +43,11 @@ pub struct ParsedV4 {
 
 fn parse_cites(raw: &str) -> Vec<String> {
     raw.split([',', ' ', ';'])
-        .map(|s| s.trim().trim_matches(|c| c == '[' || c == ']').to_ascii_lowercase())
+        .map(|s| {
+            s.trim()
+                .trim_matches(|c| c == '[' || c == ']')
+                .to_ascii_lowercase()
+        })
         .filter(|s| !s.is_empty())
         .collect()
 }
@@ -103,7 +107,9 @@ pub fn parse_v4(response: &str) -> ParsedV4 {
                 })
             }
             // Resilient fallback: model wrote `E1|Type|Name|s1` instead of `E|e1|Type|Name|s1`.
-            Some(tag) if parts.len() >= 4 && !parts[2].is_empty() && merged_entity_id(tag).is_some() => {
+            Some(tag)
+                if parts.len() >= 4 && !parts[2].is_empty() && merged_entity_id(tag).is_some() =>
+            {
                 let id = merged_entity_id(tag).unwrap();
                 let (aliases, props) = parse_kv_tail(&parts[4..]);
                 Some(LineV4::Entity {
@@ -137,7 +143,14 @@ pub fn render_v4(lines: &[LineV4]) -> String {
     let mut s = String::new();
     for l in lines {
         match l {
-            LineV4::Entity { id, ty, name, cites, aliases, props } => {
+            LineV4::Entity {
+                id,
+                ty,
+                name,
+                cites,
+                aliases,
+                props,
+            } => {
                 s.push_str(&format!("E|{id}|{ty}|{name}|{}", cites.join(",")));
                 if !aliases.is_empty() {
                     s.push_str(&format!("|alias={}", aliases.join(";")));
@@ -147,7 +160,13 @@ pub fn render_v4(lines: &[LineV4]) -> String {
                 }
                 s.push('\n');
             }
-            LineV4::Relation { ty, src, dst, cites, implied } => {
+            LineV4::Relation {
+                ty,
+                src,
+                dst,
+                cites,
+                implied,
+            } => {
                 let tag = if *implied { "R?" } else { "R" };
                 s.push_str(&format!("{tag}|{ty}|{src}|{dst}|{}\n", cites.join(",")));
             }

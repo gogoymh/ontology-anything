@@ -66,7 +66,11 @@ fn gray32_png_streaming(encoded: &[u8]) -> Option<Vec<f64>> {
         let by = (y * 32 / h).min(31);
         for x in 0..w {
             let p = &data[x * ch..x * ch + ch];
-            let luma = if ch >= 3 { 0.2126 * p[0] as f64 + 0.7152 * p[1] as f64 + 0.0722 * p[2] as f64 } else { p[0] as f64 };
+            let luma = if ch >= 3 {
+                0.2126 * p[0] as f64 + 0.7152 * p[1] as f64 + 0.0722 * p[2] as f64
+            } else {
+                p[0] as f64
+            };
             let cell = by * 32 + (x * 32 / w).min(31);
             sums[cell] += luma;
             counts[cell] += 1;
@@ -76,7 +80,12 @@ fn gray32_png_streaming(encoded: &[u8]) -> Option<Vec<f64>> {
     if y != h {
         return None;
     }
-    Some(sums.iter().zip(&counts).map(|(s, &c)| s / c.max(1) as f64).collect())
+    Some(
+        sums.iter()
+            .zip(&counts)
+            .map(|(s, &c)| s / c.max(1) as f64)
+            .collect(),
+    )
 }
 
 /// 64-bit DCT perceptual hash of an encoded image. `None` if it cannot be decoded.
@@ -85,14 +94,20 @@ pub fn phash(encoded: &[u8]) -> Option<u64> {
         Some(px) => px,
         None => {
             let img = image::load_from_memory(encoded).ok()?;
-            let gray = img.resize_exact(32, 32, image::imageops::FilterType::Triangle).to_luma8();
+            let gray = img
+                .resize_exact(32, 32, image::imageops::FilterType::Triangle)
+                .to_luma8();
             gray.pixels().map(|p| p.0[0] as f64).collect()
         }
     };
     // 2-D DCT-II, keeping the 8x8 lowest frequencies.
     let n = 32usize;
     let cos: Vec<f64> = (0..8)
-        .flat_map(|u| (0..n).map(move |x| ((2 * x + 1) as f64 * u as f64 * std::f64::consts::PI / (2 * n) as f64).cos()))
+        .flat_map(|u| {
+            (0..n).map(move |x| {
+                ((2 * x + 1) as f64 * u as f64 * std::f64::consts::PI / (2 * n) as f64).cos()
+            })
+        })
         .collect();
     let mut coeffs = [0f64; 64];
     for u in 0..8 {
@@ -126,7 +141,8 @@ mod tests {
     fn simhash_groups_near_duplicates() {
         let a = simhash("Confidential. Lumen Labs internal memo, page footer. Do not distribute outside the company.");
         let b = simhash("Confidential. Lumen Labs internal memo, page footer.  Do not distribute outside the company");
-        let c = simhash("Mina Park leads Project Aurora from the Busan office starting next quarter.");
+        let c =
+            simhash("Mina Park leads Project Aurora from the Busan office starting next quarter.");
         assert!(hamming(a, b) <= SIMHASH_NEAR_DUP);
         assert!(hamming(a, c) > SIMHASH_NEAR_DUP);
     }

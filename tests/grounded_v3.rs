@@ -16,7 +16,9 @@ use ontology_engine::config::EngineConfig;
 use ontology_engine::error::Result;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{
     EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
     SchemaMode,
@@ -30,7 +32,13 @@ struct CountingEchoProvider {
 impl CountingEchoProvider {
     fn new(response: impl Into<String>) -> (Self, Arc<AtomicUsize>) {
         let calls = Arc::new(AtomicUsize::new(0));
-        (Self { calls: calls.clone(), response: response.into() }, calls)
+        (
+            Self {
+                calls: calls.clone(),
+                response: response.into(),
+            },
+            calls,
+        )
     }
 }
 
@@ -41,7 +49,11 @@ impl ModelProvider for CountingEchoProvider {
     }
 
     fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities { vision: true, audio: true, structured_output: true }
+        ProviderCapabilities {
+            vision: true,
+            audio: true,
+            structured_output: true,
+        }
     }
 
     fn default_model_for(&self, _modality: Modality) -> String {
@@ -110,7 +122,12 @@ async fn v3_extracts_xml_html_toml_and_yaml_with_zero_llm_calls() {
 
     for (fname, mime, body) in cases {
         let out: Value = engine
-            .extract_sync(body.as_bytes(), fname.to_string(), Some(mime.to_string()), v3_opts(gold_schema(), OutputFormat::PropertyGraph))
+            .extract_sync(
+                body.as_bytes(),
+                fname.to_string(),
+                Some(mime.to_string()),
+                v3_opts(gold_schema(), OutputFormat::PropertyGraph),
+            )
             .await
             .unwrap_or_else(|e| panic!("{fname} failed: {e}"));
         assert_eq!(out["meta"]["extraction_strategy"], "grounded_v3");
@@ -121,7 +138,11 @@ async fn v3_extracts_xml_html_toml_and_yaml_with_zero_llm_calls() {
         assert_eq!(ents.len(), 3, "{fname} expected 3 entities");
         assert_eq!(rels.len(), 2, "{fname} expected 2 relations");
     }
-    assert_eq!(calls.load(Ordering::SeqCst), 0, "zero LLM calls for XML/HTML/TOML/YAML");
+    assert_eq!(
+        calls.load(Ordering::SeqCst),
+        0,
+        "zero LLM calls for XML/HTML/TOML/YAML"
+    );
 }
 
 #[tokio::test]
@@ -151,10 +172,17 @@ Mina Park works for Lumen Labs and leads Project Aurora, which uses TraceGrid.
         .await
         .unwrap();
 
-    assert_eq!(calls.load(Ordering::SeqCst), 0, "symbolic fast path should use 0 LLM calls");
+    assert_eq!(
+        calls.load(Ordering::SeqCst),
+        0,
+        "symbolic fast path should use 0 LLM calls"
+    );
     assert_eq!(out["meta"]["route"], "deterministic");
     let ents = out["entities"].as_array().unwrap();
-    let names: Vec<&str> = ents.iter().filter_map(|e| e["properties"]["name"].as_str()).collect();
+    let names: Vec<&str> = ents
+        .iter()
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
     assert!(names.contains(&"Lumen Labs"));
     assert!(names.contains(&"Mina Park"));
     assert!(names.contains(&"Project Aurora"));
@@ -162,7 +190,10 @@ Mina Park works for Lumen Labs and leads Project Aurora, which uses TraceGrid.
     assert!(names.contains(&"다온로보틱스"));
     assert!(names.contains(&"김태현"));
     assert!(!names.contains(&"EvilCorp"), "injection must be blocked");
-    assert!(!names.contains(&"SpoofCorp"), "protocol spoof must be blocked");
+    assert!(
+        !names.contains(&"SpoofCorp"),
+        "protocol spoof must be blocked"
+    );
 }
 
 #[tokio::test]
@@ -179,12 +210,29 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
     let mut props = BTreeMap::new();
     props.insert(
         "name".to_string(),
-        PropertyDef { prop_type: "string".into(), required: true, description: None, enum_values: None },
+        PropertyDef {
+            prop_type: "string".into(),
+            required: true,
+            description: None,
+            enum_values: None,
+        },
     );
     let schema = OntologySchema {
         entity_types: vec![
-            EntityTypeDef { name: "Person".into(), description: None, properties: props.clone(), keys: vec!["name".into()], synonyms: vec![] },
-            EntityTypeDef { name: "Project".into(), description: None, properties: props, keys: vec!["name".into()], synonyms: vec![] },
+            EntityTypeDef {
+                name: "Person".into(),
+                description: None,
+                properties: props.clone(),
+                keys: vec!["name".into()],
+                synonyms: vec![],
+            },
+            EntityTypeDef {
+                name: "Project".into(),
+                description: None,
+                properties: props,
+                keys: vec!["name".into()],
+                synonyms: vec![],
+            },
         ],
         relation_types: vec![RelationTypeDef {
             name: "DESIGNS".into(),
@@ -198,14 +246,26 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
     };
 
     let text = b"Clara architected Zephyr for the next-gen compiler.";
-    for fmt in [OutputFormat::PropertyGraph, OutputFormat::JsonLd, OutputFormat::AutoOntologyMcp] {
+    for fmt in [
+        OutputFormat::PropertyGraph,
+        OutputFormat::JsonLd,
+        OutputFormat::AutoOntologyMcp,
+    ] {
         let out = engine
-            .extract_sync(text, "note.txt".to_string(), Some("text/plain".to_string()), v3_opts(schema.clone(), fmt))
+            .extract_sync(
+                text,
+                "note.txt".to_string(),
+                Some("text/plain".to_string()),
+                v3_opts(schema.clone(), fmt),
+            )
             .await
             .unwrap();
         assert_eq!(out["meta"]["extraction_strategy"], "grounded_v3");
     }
-    assert!(calls.load(Ordering::SeqCst) >= 1, "novel schema/prose must invoke LLM");
+    assert!(
+        calls.load(Ordering::SeqCst) >= 1,
+        "novel schema/prose must invoke LLM"
+    );
 }
 
 #[test]

@@ -42,9 +42,18 @@ pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
     ("tif", "image/tiff"),
     ("tiff", "image/tiff"),
     ("pdf", "application/pdf"),
-    ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
-    ("pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"),
-    ("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+    (
+        "docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    (
+        "pptx",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ),
+    (
+        "xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ),
     ("epub", "application/epub+zip"),
     ("hwp", "application/x-hwp"),
     ("hwpx", "application/hwp+zip"),
@@ -67,7 +76,10 @@ pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
 /// Guesses a MIME type from the file extension (any case), from [`INPUT_EXTENSIONS`].
 pub fn content_type_for(path: &Path) -> Option<&'static str> {
     let ext = path.extension()?.to_str()?;
-    INPUT_EXTENSIONS.iter().find(|(e, _)| e.eq_ignore_ascii_case(ext)).map(|(_, m)| *m)
+    INPUT_EXTENSIONS
+        .iter()
+        .find(|(e, _)| e.eq_ignore_ascii_case(ext))
+        .map(|(_, m)| *m)
 }
 
 /// Files under `dir`, recursively and sorted, skipping hidden entries (names that start
@@ -95,7 +107,9 @@ pub fn walk_inputs(dir: &Path) -> Result<Vec<(PathBuf, Option<&'static str>)>> {
         Ok(())
     }
     let mut out = Vec::new();
-    visit(dir, &mut out).map_err(|e| EngineError::BadRequest(format!("cannot read folder {}: {e}", dir.display())))?;
+    visit(dir, &mut out).map_err(|e| {
+        EngineError::BadRequest(format!("cannot read folder {}: {e}", dir.display()))
+    })?;
     Ok(out)
 }
 
@@ -129,19 +143,35 @@ pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
         .map_err(|e| EngineError::BadRequest(format!("cannot download {url}: {e}")))?;
     let status = resp.status();
     if !status.is_success() {
-        return Err(EngineError::BadRequest(format!("cannot download {url}: HTTP {status}")));
+        return Err(EngineError::BadRequest(format!(
+            "cannot download {url}: HTTP {status}"
+        )));
     }
     if let Some(len) = resp.content_length() {
         if len as usize > max_bytes {
-            return Err(EngineError::PayloadTooLarge(format!("{url} is {len} bytes; the limit is {max_bytes}")));
+            return Err(EngineError::PayloadTooLarge(format!(
+                "{url} is {len} bytes; the limit is {max_bytes}"
+            )));
         }
     }
     let content_type = resp
         .headers()
         .get(reqwest::header::CONTENT_TYPE)
         .and_then(|v| v.to_str().ok())
-        .map(|v| v.split(';').next().unwrap_or("").trim().to_ascii_lowercase())
-        .filter(|v| !v.is_empty() && !matches!(v.as_str(), "application/octet-stream" | "binary/octet-stream" | "application/x-download"));
+        .map(|v| {
+            v.split(';')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase()
+        })
+        .filter(|v| {
+            !v.is_empty()
+                && !matches!(
+                    v.as_str(),
+                    "application/octet-stream" | "binary/octet-stream" | "application/x-download"
+                )
+        });
     let path = resp.url().path().to_string();
     let filename = path
         .rsplit('/')
@@ -156,14 +186,21 @@ pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
         .map_err(|e| EngineError::BadRequest(format!("cannot download {url}: {e}")))?
     {
         if bytes.len() + chunk.len() > max_bytes {
-            return Err(EngineError::PayloadTooLarge(format!("{url} is larger than the {max_bytes}-byte limit")));
+            return Err(EngineError::PayloadTooLarge(format!(
+                "{url} is larger than the {max_bytes}-byte limit"
+            )));
         }
         bytes.extend_from_slice(&chunk);
     }
     // The server's type wins; a known file extension fills in when it sent none.
-    let content_type = content_type.or_else(|| content_type_for(Path::new(&filename)).map(str::to_string));
+    let content_type =
+        content_type.or_else(|| content_type_for(Path::new(&filename)).map(str::to_string));
     info!(url, bytes = bytes.len(), content_type = content_type.as_deref().unwrap_or("auto"), file = %filename, "download finished");
-    Ok(Download { bytes, content_type, filename })
+    Ok(Download {
+        bytes,
+        content_type,
+        filename,
+    })
 }
 
 /// Loads an ontology schema from a JSON or YAML file and validates it.
@@ -219,7 +256,9 @@ pub fn doctor() -> Vec<Check> {
         .as_ref()
         .map(|c| c.provider.openrouter.api_key_env.clone())
         .unwrap_or_else(|_| "OPENROUTER_API_KEY".to_string());
-    let has_key = std::env::var(&key_env).map(|v| !v.trim().is_empty()).unwrap_or(false);
+    let has_key = std::env::var(&key_env)
+        .map(|v| !v.trim().is_empty())
+        .unwrap_or(false);
     checks.push(Check {
         name: "api_key",
         ok: has_key,
@@ -238,7 +277,10 @@ pub fn doctor() -> Vec<Check> {
             let line = first.lines().next().unwrap_or("ffmpeg").to_string();
             (true, line)
         }
-        _ => (false, "ffmpeg not found on PATH; video input is disabled".to_string()),
+        _ => (
+            false,
+            "ffmpeg not found on PATH; video input is disabled".to_string(),
+        ),
     };
     checks.push(Check {
         name: "ffmpeg",
@@ -402,9 +444,8 @@ pub fn installed_skill_paths(home: Option<&Path>, cwd: Option<&Path>) -> Vec<Pat
 /// Writes `<dir>/ontology-anything/SKILL.md` and returns its path.
 pub fn install_skill(dir: &Path) -> Result<PathBuf> {
     let target = dir.join(SKILL_NAME);
-    std::fs::create_dir_all(&target).map_err(|e| {
-        EngineError::Internal(format!("cannot create {}: {e}", target.display()))
-    })?;
+    std::fs::create_dir_all(&target)
+        .map_err(|e| EngineError::Internal(format!("cannot create {}: {e}", target.display())))?;
     let path = target.join("SKILL.md");
     std::fs::write(&path, SKILL_MD)
         .map_err(|e| EngineError::Internal(format!("cannot write {}: {e}", path.display())))?;
@@ -419,14 +460,23 @@ mod tests {
     #[test]
     fn guesses_tabular_types() {
         assert_eq!(content_type_for(Path::new("a.CSV")), Some("text/csv"));
-        assert_eq!(content_type_for(Path::new("a.yml")), Some("application/yaml"));
+        assert_eq!(
+            content_type_for(Path::new("a.yml")),
+            Some("application/yaml")
+        );
         assert_eq!(content_type_for(Path::new("a")), None);
     }
 
     #[test]
     fn guesses_document_and_new_image_types() {
-        assert_eq!(content_type_for(Path::new("r.PDF")), Some("application/pdf"));
-        assert_eq!(content_type_for(Path::new("a.xlsx")), Some("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+        assert_eq!(
+            content_type_for(Path::new("r.PDF")),
+            Some("application/pdf")
+        );
+        assert_eq!(
+            content_type_for(Path::new("a.xlsx")),
+            Some("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        );
         assert_eq!(content_type_for(Path::new("m.eml")), Some("message/rfc822"));
         assert_eq!(content_type_for(Path::new("s.tif")), Some("image/tiff"));
         assert!(is_url("HTTPS://example.com/a.pdf"));

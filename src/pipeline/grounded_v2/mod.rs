@@ -72,7 +72,14 @@ pub struct Levers {
 
 impl Default for Levers {
     fn default() -> Self {
-        Self { verifier: true, structured: true, batching: true, dedupe: true, routing: true, chunk_cache: true }
+        Self {
+            verifier: true,
+            structured: true,
+            batching: true,
+            dedupe: true,
+            routing: true,
+            chunk_cache: true,
+        }
     }
 }
 
@@ -147,7 +154,10 @@ pub struct ChunkCache {
 
 impl ChunkCache {
     pub fn new(capacity: usize) -> Self {
-        Self { inner: Mutex::new((HashMap::new(), VecDeque::new())), capacity: capacity.max(1) }
+        Self {
+            inner: Mutex::new((HashMap::new(), VecDeque::new())),
+            capacity: capacity.max(1),
+        }
     }
 
     pub fn get(&self, key: &str) -> Option<Arc<str>> {
@@ -229,7 +239,12 @@ impl Default for GroundedV2Strategy {
 
 impl GroundedV2Strategy {
     pub fn new(cfg: GroundedV2Config) -> Self {
-        Self { cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)), prices: PriceTable::frozen(), stats: Mutex::new(Vec::new()), cfg }
+        Self {
+            cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
+            prices: PriceTable::frozen(),
+            stats: Mutex::new(Vec::new()),
+            cfg,
+        }
     }
 
     /// Drains the per-document counters recorded since the last call.
@@ -343,7 +358,12 @@ struct Ledger {
 }
 
 impl GroundedV2Strategy {
-    fn small_model(&self, options: &ExtractionOptions, ctx: &PipelineContext, m: Modality) -> String {
+    fn small_model(
+        &self,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+        m: Modality,
+    ) -> String {
         if !self.cfg.levers.routing {
             return self.escalation_model(ctx, m);
         }
@@ -353,7 +373,10 @@ impl GroundedV2Strategy {
             .and_then(|p| p.model.clone())
             .or_else(|| {
                 if m == Modality::Audio {
-                    self.cfg.audio_model.clone().or_else(|| self.cfg.small_model.clone())
+                    self.cfg
+                        .audio_model
+                        .clone()
+                        .or_else(|| self.cfg.small_model.clone())
                 } else {
                     self.cfg.small_model.clone()
                 }
@@ -362,7 +385,10 @@ impl GroundedV2Strategy {
     }
 
     fn escalation_model(&self, ctx: &PipelineContext, m: Modality) -> String {
-        self.cfg.escalation_model.clone().unwrap_or_else(|| ctx.provider.default_model_for(m))
+        self.cfg
+            .escalation_model
+            .clone()
+            .unwrap_or_else(|| ctx.provider.default_model_for(m))
     }
 
     async fn call(
@@ -380,10 +406,16 @@ impl GroundedV2Strategy {
         let res = ctx.provider.complete(req).await;
         match res {
             Ok(r) => {
-                ctx.metrics.record_ai_call(r.prompt_tokens, r.completion_tokens, true);
+                ctx.metrics
+                    .record_ai_call(r.prompt_tokens, r.completion_tokens, true);
                 let cost = self
                     .prices
-                    .cost(&r.model_used, r.prompt_tokens, r.cached_tokens, r.completion_tokens)
+                    .cost(
+                        &r.model_used,
+                        r.prompt_tokens,
+                        r.cached_tokens,
+                        r.completion_tokens,
+                    )
                     .or(r.reported_cost_usd)
                     .unwrap_or(0.0);
                 ctx.metrics.record_route(route.as_str());
@@ -419,7 +451,11 @@ fn full_text(input: &PreprocessedInput) -> String {
         let start = c.provenance.char_start.unwrap_or(covered);
         let skip = covered.saturating_sub(start);
         out.extend(t.chars().skip(skip));
-        covered = c.provenance.char_end.unwrap_or(start + t.chars().count()).max(covered);
+        covered = c
+            .provenance
+            .char_end
+            .unwrap_or(start + t.chars().count())
+            .max(covered);
     }
     out
 }
@@ -460,11 +496,20 @@ fn text_chunks(doc: &[char], ranges: &[(usize, usize)], chunk_chars: usize) -> V
         for (a, b) in paras {
             let ptxt: String = rc[a..b].iter().collect();
             let sents = verify::split_sentences(&ptxt);
-            let mut cur = TextChunk { sentences: Vec::new(), chars: 0 };
+            let mut cur = TextChunk {
+                sentences: Vec::new(),
+                chars: 0,
+            };
             for (s, e) in sents {
                 let len = e - s;
                 if cur.chars > 0 && cur.chars + len > chunk_chars {
-                    chunks.push(std::mem::replace(&mut cur, TextChunk { sentences: Vec::new(), chars: 0 }));
+                    chunks.push(std::mem::replace(
+                        &mut cur,
+                        TextChunk {
+                            sentences: Vec::new(),
+                            chars: 0,
+                        },
+                    ));
                 }
                 cur.sentences.push((rs + a + s, rs + a + e));
                 cur.chars += len;
@@ -497,7 +542,15 @@ struct DocState {
 }
 
 impl DocState {
-    fn hold(&mut self, kind: &str, ty: &str, name: &str, reason: HeldReason, prov: Option<Provenance>, ctx: &PipelineContext) {
+    fn hold(
+        &mut self,
+        kind: &str,
+        ty: &str,
+        name: &str,
+        reason: HeldReason,
+        prov: Option<Provenance>,
+        ctx: &PipelineContext,
+    ) {
         ctx.metrics.record_held(reason);
         debug!(kind, reason = reason.as_str(), name_hash = %short_hash(name), "fact held");
         self.held.push(HeldFact {
@@ -516,7 +569,10 @@ fn map_type(schema: &OntologySchema, raw: &str) -> Option<String> {
     schema
         .entity_types
         .iter()
-        .find(|et| verify::normalize(&et.name) == n || et.synonyms.iter().any(|s| verify::normalize(s) == n))
+        .find(|et| {
+            verify::normalize(&et.name) == n
+                || et.synonyms.iter().any(|s| verify::normalize(s) == n)
+        })
         .map(|et| et.name.clone())
 }
 
@@ -529,7 +585,13 @@ fn map_rel_type(schema: &OntologySchema, raw: &str) -> Option<String> {
         .map(|rt| rt.name.clone())
 }
 
-fn provenance_for(modality: Modality, chunk: usize, cu: &ChunkUnits, unit: usize, span: Option<(usize, usize)>) -> Provenance {
+fn provenance_for(
+    modality: Modality,
+    chunk: usize,
+    cu: &ChunkUnits,
+    unit: usize,
+    span: Option<(usize, usize)>,
+) -> Provenance {
     let loc = &cu.loc[unit];
     let (cs, ce) = match (loc.char_start, span) {
         (Some(base), Some((a, b))) => (Some(base + a), Some(base + b)),
@@ -566,10 +628,18 @@ impl GroundedV2Strategy {
         mode: SchemaMode,
         ctx: &PipelineContext,
     ) {
-        let id_index: HashMap<&str, usize> = cu.ids.iter().enumerate().map(|(i, s)| (s.as_str(), i)).collect();
+        let id_index: HashMap<&str, usize> = cu
+            .ids
+            .iter()
+            .enumerate()
+            .map(|(i, s)| (s.as_str(), i))
+            .collect();
         let resolve = |cites: &[String]| -> (Vec<usize>, bool) {
             let visual = cites.iter().any(|c| c == "v");
-            let mut v: Vec<usize> = cites.iter().filter_map(|c| id_index.get(c.as_str()).copied()).collect();
+            let mut v: Vec<usize> = cites
+                .iter()
+                .filter_map(|c| id_index.get(c.as_str()).copied())
+                .collect();
             v.sort_unstable();
             v.dedup();
             (v, visual)
@@ -587,7 +657,16 @@ impl GroundedV2Strategy {
 
         let mut local: HashMap<String, usize> = HashMap::new();
         for line in lines {
-            let Line::Entity { id, ty, name, cites, props } = line else { continue };
+            let Line::Entity {
+                id,
+                ty,
+                name,
+                cites,
+                props,
+            } = line
+            else {
+                continue;
+            };
             st.llm_candidates += 1;
             let (cited, visual) = resolve(cites);
             let mapped = map_type(schema, ty);
@@ -597,7 +676,11 @@ impl GroundedV2Strategy {
                 p
             });
             if cited.is_empty() {
-                let reason = if visual { HeldReason::InferredOnly } else { HeldReason::EvidenceNotFound };
+                let reason = if visual {
+                    HeldReason::InferredOnly
+                } else {
+                    HeldReason::EvidenceNotFound
+                };
                 st.hold("entity", ty, name, reason, None, ctx);
                 continue;
             }
@@ -605,14 +688,31 @@ impl GroundedV2Strategy {
                 verify::match_name(&cu.units, &cited, &neighbors(&cited), name)
             } else {
                 // Ablation: trust the citation without checking it.
-                Some(verify::NameMatch { kind: MatchKind::Neighbor, unit: cited[0], char_start: 0, char_end: 0, surface: name.clone() })
+                Some(verify::NameMatch {
+                    kind: MatchKind::Neighbor,
+                    unit: cited[0],
+                    char_start: 0,
+                    char_end: 0,
+                    surface: name.clone(),
+                })
             };
             let Some(m) = matched else {
-                st.hold("entity", ty, name, HeldReason::EvidenceNotFound, fallback_prov, ctx);
+                st.hold(
+                    "entity",
+                    ty,
+                    name,
+                    HeldReason::EvidenceNotFound,
+                    fallback_prov,
+                    ctx,
+                );
                 continue;
             };
             ctx.metrics.record_evidence_verified();
-            let span = self.cfg.levers.verifier.then_some((m.char_start, m.char_end));
+            let span = self
+                .cfg
+                .levers
+                .verifier
+                .then_some((m.char_start, m.char_end));
             let prov = provenance_for(modality, chunk, &cu, m.unit, span);
             let status = match &mapped {
                 Some(_) => Status::Ok,
@@ -622,10 +722,13 @@ impl GroundedV2Strategy {
                 }
                 None => Status::Pending(HeldReason::TypeConflict),
             };
-            let et = mapped.as_ref().and_then(|t| schema.entity_types.iter().find(|e| &e.name == t));
+            let et = mapped
+                .as_ref()
+                .and_then(|t| schema.entity_types.iter().find(|e| &e.name == t));
             let mut pmap: Vec<(String, String)> = Vec::new();
             for (k, v) in props {
-                let allowed = et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
+                let allowed =
+                    et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
                 let scope: Vec<usize> = cited.iter().copied().chain(neighbors(&cited)).collect();
                 let grounded = !self.cfg.levers.verifier
                     || verify::match_name(&cu.units, &scope, &[], v).is_some();
@@ -650,14 +753,34 @@ impl GroundedV2Strategy {
         }
 
         for line in lines {
-            let Line::Relation { ty, src, dst, cites, implied } = line else { continue };
+            let Line::Relation {
+                ty,
+                src,
+                dst,
+                cites,
+                implied,
+            } = line
+            else {
+                continue;
+            };
             st.llm_candidates += 1;
             if *implied {
-                st.hold("relation", ty, &format!("{src} -> {dst}"), HeldReason::InferredOnly, None, ctx);
+                st.hold(
+                    "relation",
+                    ty,
+                    &format!("{src} -> {dst}"),
+                    HeldReason::InferredOnly,
+                    None,
+                    ctx,
+                );
                 continue;
             }
             let endpoint = |id: &str| -> Option<usize> {
-                if let Some(n) = id.strip_prefix('A').or_else(|| id.strip_prefix('a')).and_then(|n| n.parse::<usize>().ok()) {
+                if let Some(n) = id
+                    .strip_prefix('A')
+                    .or_else(|| id.strip_prefix('a'))
+                    .and_then(|n| n.parse::<usize>().ok())
+                {
                     return anchors.get(n.wrapping_sub(1)).map(|a| a.cand);
                 }
                 local.get(id).copied()
@@ -673,7 +796,14 @@ impl GroundedV2Strategy {
             };
             let label = format!("{} -> {}", name_of(src), name_of(dst));
             let (Some(s), Some(d)) = (endpoint(src), endpoint(dst)) else {
-                st.hold("relation", ty, &label, HeldReason::EvidenceNotFound, None, ctx);
+                st.hold(
+                    "relation",
+                    ty,
+                    &label,
+                    HeldReason::EvidenceNotFound,
+                    None,
+                    ctx,
+                );
                 continue;
             };
             let (units, _visual) = resolve(cites);
@@ -682,18 +812,38 @@ impl GroundedV2Strategy {
                 st.hold("relation", ty, &label, HeldReason::TypeConflict, None, ctx);
                 continue;
             };
-            st.rels.push(CandRel { ty: rel_ty, src: s, dst: d, chunk, units, implied: *implied, route: Route::Small, held: None, prov: None, more_prov: Vec::new() });
+            st.rels.push(CandRel {
+                ty: rel_ty,
+                src: s,
+                dst: d,
+                chunk,
+                units,
+                implied: *implied,
+                route: Route::Small,
+                held: None,
+                prov: None,
+                more_prov: Vec::new(),
+            });
         }
         st.chunk_units.push(cu);
     }
 
     /// Relation evidence check, run after entity statuses are final.
-    fn check_relation(&self, st: &DocState, r: &CandRel, schema: &OntologySchema) -> std::result::Result<f32, HeldReason> {
+    fn check_relation(
+        &self,
+        st: &DocState,
+        r: &CandRel,
+        schema: &OntologySchema,
+    ) -> std::result::Result<f32, HeldReason> {
         let (s, d) = (&st.ents[r.src], &st.ents[r.dst]);
         if s.status != Status::Ok || d.status != Status::Ok {
             return Err(HeldReason::EvidenceNotFound);
         }
-        let rt = schema.relation_types.iter().find(|rt| rt.name == r.ty).ok_or(HeldReason::TypeConflict)?;
+        let rt = schema
+            .relation_types
+            .iter()
+            .find(|rt| rt.name == r.ty)
+            .ok_or(HeldReason::TypeConflict)?;
         let fits = |want: &str, got: &str| want == "*" || want == got;
         if !fits(&rt.source, &s.ty) || !fits(&rt.target, &d.ty) {
             return Err(HeldReason::TypeConflict);
@@ -752,15 +902,26 @@ impl ExtractionStrategy for GroundedV2Strategy {
         "grounded_v2"
     }
 
-    async fn extract(&self, input: &PreprocessedInput, options: &ExtractionOptions, ctx: &PipelineContext) -> Result<OntologyIR> {
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR> {
         let started = Instant::now();
-        let caps = ctx.provider.capabilities(Some(&self.small_model(options, ctx, input.modality)));
+        let caps = ctx
+            .provider
+            .capabilities(Some(&self.small_model(options, ctx, input.modality)));
         match input.modality {
             Modality::Image | Modality::Video if !caps.vision => {
-                return Err(EngineError::UnprocessableEntity("selected model does not support vision input".to_string()))
+                return Err(EngineError::UnprocessableEntity(
+                    "selected model does not support vision input".to_string(),
+                ))
             }
             Modality::Audio if !caps.audio => {
-                return Err(EngineError::UnprocessableEntity("selected model does not support direct audio input".to_string()))
+                return Err(EngineError::UnprocessableEntity(
+                    "selected model does not support direct audio input".to_string(),
+                ))
             }
             _ => {}
         }
@@ -769,12 +930,23 @@ impl ExtractionStrategy for GroundedV2Strategy {
             (_, Some(s)) => s.clone(),
             (SchemaMode::Auto, None) => self.induce_schema(input, options, ctx, &ledger).await?,
             (mode, None) => {
-                return Err(EngineError::InvalidSchema(format!("ontology_schema is required for '{}' mode", mode.as_str())))
+                return Err(EngineError::InvalidSchema(format!(
+                    "ontology_schema is required for '{}' mode",
+                    mode.as_str()
+                )))
             }
         };
         let mode = options.schema_mode;
         let doc_hash = short_hash(&format!("{}{}", ctx.filename, input.chunks.len()));
-        let mut st = DocState { ents: Vec::new(), rels: Vec::new(), held: Vec::new(), chunk_units: Vec::new(), llm_candidates: 0, escalated: 0, proposed: Vec::new() };
+        let mut st = DocState {
+            ents: Vec::new(),
+            rels: Vec::new(),
+            held: Vec::new(),
+            chunk_units: Vec::new(),
+            llm_candidates: 0,
+            escalated: 0,
+            proposed: Vec::new(),
+        };
         let mut anchors: Vec<Anchor> = Vec::new();
         let mut passages: Vec<Passage> = Vec::new();
 
@@ -783,9 +955,24 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 let text = full_text(input);
                 let mut prose: Option<Vec<(usize, usize)>> = None;
                 if self.cfg.levers.structured {
-                    if let Some(parsed) = structured::detect_and_parse(&text, &input.detected_mime) {
-                        prose = Some(if parsed.kind == StructuredKind::Markdown { parsed.prose.clone() } else { vec![] });
-                        self.extract_tables(&parsed, &schema, &mut st, &mut anchors, options, ctx, &ledger, &doc_hash).await?;
+                    if let Some(parsed) = structured::detect_and_parse(&text, &input.detected_mime)
+                    {
+                        prose = Some(if parsed.kind == StructuredKind::Markdown {
+                            parsed.prose.clone()
+                        } else {
+                            vec![]
+                        });
+                        self.extract_tables(
+                            &parsed,
+                            &schema,
+                            &mut st,
+                            &mut anchors,
+                            options,
+                            ctx,
+                            &ledger,
+                            &doc_hash,
+                        )
+                        .await?;
                     }
                 }
                 let mut has_prose = prose.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
@@ -812,15 +999,43 @@ impl ExtractionStrategy for GroundedV2Strategy {
                         }
                         let chunk_texts: Vec<Vec<String>> = chunks
                             .iter()
-                            .map(|c| c.sentences.iter().map(|&(a, b)| doc[a..b].iter().collect()).collect())
+                            .map(|c| {
+                                c.sentences
+                                    .iter()
+                                    .map(|&(a, b)| doc[a..b].iter().collect())
+                                    .collect()
+                            })
                             .collect();
                         (chunks, chunk_texts)
                     };
-                    self.extract_text(chunks, chunk_texts, &schema, mode, &mut st, &anchors, options, ctx, &ledger, &doc_hash).await?;
+                    self.extract_text(
+                        chunks,
+                        chunk_texts,
+                        &schema,
+                        mode,
+                        &mut st,
+                        &anchors,
+                        options,
+                        ctx,
+                        &ledger,
+                        &doc_hash,
+                    )
+                    .await?;
                 }
             }
             Modality::Image | Modality::Audio | Modality::Video => {
-                self.extract_media(input, &schema, mode, &mut st, options, ctx, &ledger, &doc_hash, &mut passages).await?;
+                self.extract_media(
+                    input,
+                    &schema,
+                    mode,
+                    &mut st,
+                    options,
+                    ctx,
+                    &ledger,
+                    &doc_hash,
+                    &mut passages,
+                )
+                .await?;
             }
         }
 
@@ -828,7 +1043,12 @@ impl ExtractionStrategy for GroundedV2Strategy {
         let mut by_name: BTreeMap<String, BTreeMap<String, Vec<usize>>> = BTreeMap::new();
         for (i, e) in st.ents.iter().enumerate() {
             if e.status == Status::Ok && e.route != Route::Deterministic {
-                by_name.entry(verify::normalize(&e.name)).or_default().entry(e.ty.clone()).or_default().push(i);
+                by_name
+                    .entry(verify::normalize(&e.name))
+                    .or_default()
+                    .entry(e.ty.clone())
+                    .or_default()
+                    .push(i);
             }
         }
         for (_, types) in by_name {
@@ -846,10 +1066,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
             }
         }
 
-        self.escalate(&mut st, &schema, input.modality, ctx, &ledger, &doc_hash).await;
+        self.escalate(&mut st, &schema, input.modality, ctx, &ledger, &doc_hash)
+            .await;
 
         // Entities that are still pending or held leave the output.
-        let pending: Vec<usize> = (0..st.ents.len()).filter(|&i| st.ents[i].status != Status::Ok).collect();
+        let pending: Vec<usize> = (0..st.ents.len())
+            .filter(|&i| st.ents[i].status != Status::Ok)
+            .collect();
         for i in pending {
             let e = st.ents[i].clone();
             let reason = match e.status {
@@ -865,7 +1088,9 @@ impl ExtractionStrategy for GroundedV2Strategy {
         let doc_units: Vec<&Unit> = st.chunk_units.iter().flat_map(|c| c.units.iter()).collect();
         let mut support: HashMap<(String, String), usize> = HashMap::new();
         for e in st.ents.iter().filter(|e| e.status == Status::Ok) {
-            *support.entry((e.ty.clone(), verify::normalize(&e.name))).or_default() += 1;
+            *support
+                .entry((e.ty.clone(), verify::normalize(&e.name)))
+                .or_default() += 1;
         }
         let mut conf = vec![0f32; st.ents.len()];
         for (i, e) in st.ents.iter().enumerate() {
@@ -876,13 +1101,23 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 1.0
             } else {
                 let needle: Vec<char> = verify::normalize(&e.name).chars().collect();
-                let mentions = doc_units.iter().filter(|u| verify::find_exact(&u.norm.chars, &needle).is_some()).count();
-                let rep = support.get(&(e.ty.clone(), verify::normalize(&e.name))).copied().unwrap_or(1);
+                let mentions = doc_units
+                    .iter()
+                    .filter(|u| verify::find_exact(&u.norm.chars, &needle).is_some())
+                    .count();
+                let rep = support
+                    .get(&(e.ty.clone(), verify::normalize(&e.name)))
+                    .copied()
+                    .unwrap_or(1);
                 let base = match input.modality {
                     Modality::Text => 0.85,
                     Modality::Image | Modality::Video | Modality::Audio => 0.80,
                 };
-                let mut c = (e.quality * (base + if mentions >= 2 { 0.08 } else { 0.0 } + if rep >= 2 { 0.07 } else { 0.0 })).min(1.0);
+                let mut c = (e.quality
+                    * (base
+                        + if mentions >= 2 { 0.08 } else { 0.0 }
+                        + if rep >= 2 { 0.07 } else { 0.0 }))
+                .min(1.0);
                 if e.route == Route::Escalated {
                     c *= 0.9;
                 }
@@ -894,7 +1129,14 @@ impl ExtractionStrategy for GroundedV2Strategy {
             if st.ents[i].status == Status::Ok && conf[i] < threshold {
                 st.ents[i].status = Status::Held(HeldReason::LowAgreement);
                 let e = st.ents[i].clone();
-                st.hold("entity", &e.ty, &e.name, HeldReason::LowAgreement, Some(e.prov.clone()), ctx);
+                st.hold(
+                    "entity",
+                    &e.ty,
+                    &e.name,
+                    HeldReason::LowAgreement,
+                    Some(e.prov.clone()),
+                    ctx,
+                );
                 if let Some(h) = st.held.last_mut() {
                     h.confidence = Some(conf[i]);
                 }
@@ -911,7 +1153,14 @@ impl ExtractionStrategy for GroundedV2Strategy {
                     let c = conf[r.src].min(conf[r.dst]) * q;
                     if c < threshold {
                         st.rels[ri].held = Some(HeldReason::LowAgreement);
-                        st.hold("relation", &r.ty, &label, HeldReason::LowAgreement, None, ctx);
+                        st.hold(
+                            "relation",
+                            &r.ty,
+                            &label,
+                            HeldReason::LowAgreement,
+                            None,
+                            ctx,
+                        );
                     } else {
                         if r.route != Route::Deterministic {
                             ctx.metrics.record_evidence_verified();
@@ -921,11 +1170,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 }
                 Err(reason) => {
                     st.rels[ri].held = Some(reason);
-                    let prov = st.chunk_units.get(r.chunk).and_then(|cu| r.units.first().map(|&u| {
-                        let mut p = provenance_for(input.modality, r.chunk, cu, u, None);
-                        p.verified = Some(false);
-                        p
-                    }));
+                    let prov = st.chunk_units.get(r.chunk).and_then(|cu| {
+                        r.units.first().map(|&u| {
+                            let mut p = provenance_for(input.modality, r.chunk, cu, u, None);
+                            p.verified = Some(false);
+                            p
+                        })
+                    });
                     st.hold("relation", &r.ty, &label, reason, prov, ctx);
                 }
             }
@@ -936,7 +1187,9 @@ impl ExtractionStrategy for GroundedV2Strategy {
         let led = ledger.into_inner().unwrap();
         let mut held_counts: BTreeMap<String, usize> = BTreeMap::new();
         for h in &st.held {
-            *held_counts.entry(h.reason.as_str().to_string()).or_default() += 1;
+            *held_counts
+                .entry(h.reason.as_str().to_string())
+                .or_default() += 1;
         }
         self.stats.lock().unwrap().push(DocStats {
             candidates: st.llm_candidates,
@@ -955,10 +1208,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
         } else {
             Route::Deterministic
         };
-        let model_used = led
-            .model_used
-            .clone()
-            .unwrap_or_else(|| if route == Route::Deterministic { "deterministic".to_string() } else { self.small_model(options, ctx, input.modality) });
+        let model_used = led.model_used.clone().unwrap_or_else(|| {
+            if route == Route::Deterministic {
+                "deterministic".to_string()
+            } else {
+                self.small_model(options, ctx, input.modality)
+            }
+        });
         info!(
             doc = %doc_hash,
             entities = entities.len(),
@@ -976,7 +1232,14 @@ impl ExtractionStrategy for GroundedV2Strategy {
         for p in passages.iter_mut() {
             p.terms = entities
                 .iter()
-                .filter(|e| e.provenance.iter().any(|pr| pr.evidence.as_deref().map(|ev| p.text.contains(ev) || ev.contains(&p.text)).unwrap_or(false)))
+                .filter(|e| {
+                    e.provenance.iter().any(|pr| {
+                        pr.evidence
+                            .as_deref()
+                            .map(|ev| p.text.contains(ev) || ev.contains(&p.text))
+                            .unwrap_or(false)
+                    })
+                })
                 .filter_map(|e| e.display_name())
                 .take(20)
                 .collect();
@@ -997,7 +1260,12 @@ impl ExtractionStrategy for GroundedV2Strategy {
         let glossary = schema
             .entity_types
             .iter()
-            .filter_map(|et| et.description.as_ref().map(|d| GlossaryItem { name: et.name.clone(), definition: d.clone() }))
+            .filter_map(|et| {
+                et.description.as_ref().map(|d| GlossaryItem {
+                    name: et.name.clone(),
+                    definition: d.clone(),
+                })
+            })
             .collect();
         let source = SourceMetadata {
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
@@ -1041,7 +1309,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
 }
 
 impl GroundedV2Strategy {
-    async fn induce_schema(&self, input: &PreprocessedInput, options: &ExtractionOptions, ctx: &PipelineContext, ledger: &Mutex<Ledger>) -> Result<OntologySchema> {
+    async fn induce_schema(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+        ledger: &Mutex<Ledger>,
+    ) -> Result<OntologySchema> {
         let sample = &input.chunks[0];
         let req = CompletionRequest {
             modality: input.modality,
@@ -1061,8 +1335,16 @@ impl GroundedV2Strategy {
             temperature: Some(0.0),
         };
         let resp = self.call(ctx, ledger, req, Route::Small).await?;
-        let raw = resp.content.trim().trim_start_matches("```json").trim_start_matches("```").trim_end_matches("```").trim();
-        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| EngineError::Provider(format!("schema induction returned invalid JSON: {e}")))?;
+        let raw = resp
+            .content
+            .trim()
+            .trim_start_matches("```json")
+            .trim_start_matches("```")
+            .trim_end_matches("```")
+            .trim();
+        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| {
+            EngineError::Provider(format!("schema induction returned invalid JSON: {e}"))
+        })?;
         schema.validate()?;
         Ok(schema)
     }
@@ -1079,12 +1361,17 @@ impl GroundedV2Strategy {
         ledger: &Mutex<Ledger>,
         doc_hash: &str,
     ) -> Result<()> {
-        let mut mappings: Vec<structured::HeaderMapping> =
-            parsed.tables.iter().map(|t| structured::deterministic_mapping(&t.headers, schema)).collect();
+        let mut mappings: Vec<structured::HeaderMapping> = parsed
+            .tables
+            .iter()
+            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .collect();
         // One mapping call for every unresolved column / ambiguous pair in the document.
         let mut ask = String::new();
         for (ti, (t, m)) in parsed.tables.iter().zip(&mappings).enumerate() {
-            let unresolved: Vec<usize> = (0..t.headers.len()).filter(|&c| m.columns[c].is_none()).collect();
+            let unresolved: Vec<usize> = (0..t.headers.len())
+                .filter(|&c| m.columns[c].is_none())
+                .collect();
             let ambiguous = structured::ambiguous_pairs(m, schema);
             if unresolved.is_empty() && ambiguous.is_empty() {
                 continue;
@@ -1104,7 +1391,10 @@ impl GroundedV2Strategy {
             }
             ask.push_str("SAMPLE ROWS\n");
             for row in t.rows.iter().take(3) {
-                let cells: Vec<String> = row.iter().map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default()).collect();
+                let cells: Vec<String> = row
+                    .iter()
+                    .map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default())
+                    .collect();
                 ask.push_str(&cells.join(" | "));
                 ask.push('\n');
             }
@@ -1112,8 +1402,19 @@ impl GroundedV2Strategy {
         }
         if !ask.is_empty() {
             let model = self.small_model(options, ctx, Modality::Text);
-            let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"map", model.as_bytes(), schema.canonical_hash().as_bytes(), ask.as_bytes()]);
-            let cached = self.cfg.levers.chunk_cache.then(|| self.cache.get(&key)).flatten();
+            let key = chunk_key(&[
+                compact::PROMPT_VERSION.as_bytes(),
+                b"map",
+                model.as_bytes(),
+                schema.canonical_hash().as_bytes(),
+                ask.as_bytes(),
+            ]);
+            let cached = self
+                .cfg
+                .levers
+                .chunk_cache
+                .then(|| self.cache.get(&key))
+                .flatten();
             let answer: Option<Arc<str>> = match cached {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
@@ -1156,8 +1457,13 @@ impl GroundedV2Strategy {
             let mut per_table: Vec<String> = vec![String::new(); parsed.tables.len()];
             for line in answer.lines() {
                 let t = line.trim();
-                if let Some(n) = t.strip_prefix("TABLE ").and_then(|n| n.trim().parse::<usize>().ok()) {
-                    current = n.saturating_sub(1).min(parsed.tables.len().saturating_sub(1));
+                if let Some(n) = t
+                    .strip_prefix("TABLE ")
+                    .and_then(|n| n.trim().parse::<usize>().ok())
+                {
+                    current = n
+                        .saturating_sub(1)
+                        .min(parsed.tables.len().saturating_sub(1));
                     continue;
                 }
                 if !per_table.is_empty() {
@@ -1257,7 +1563,10 @@ impl GroundedV2Strategy {
                     if let Some(&ri) = rel_at.get(&(rr.relation_type.clone(), src, dst)) {
                         let r = &mut st.rels[ri];
                         let first = r.prov.as_ref();
-                        if r.more_prov.len() < 7 && first != Some(&prov) && !r.more_prov.contains(&prov) {
+                        if r.more_prov.len() < 7
+                            && first != Some(&prov)
+                            && !r.more_prov.contains(&prov)
+                        {
                             r.more_prov.push(prov);
                         }
                         continue;
@@ -1285,8 +1594,15 @@ impl GroundedV2Strategy {
         // Anchors: distinct table entities the prose may refer to.
         let mut seen = HashSet::new();
         for (i, e) in st.ents.iter().enumerate() {
-            if e.route == Route::Deterministic && anchors.len() < 60 && seen.insert((e.ty.clone(), verify::normalize(&e.name))) {
-                anchors.push(Anchor { ty: e.ty.clone(), name: e.name.clone(), cand: i });
+            if e.route == Route::Deterministic
+                && anchors.len() < 60
+                && seen.insert((e.ty.clone(), verify::normalize(&e.name)))
+            {
+                anchors.push(Anchor {
+                    ty: e.ty.clone(),
+                    name: e.name.clone(),
+                    cand: i,
+                });
             }
         }
         Ok(())
@@ -1311,7 +1627,11 @@ impl GroundedV2Strategy {
         }
         let model = self.small_model(options, ctx, Modality::Text);
         let schema_hash = schema.canonical_hash();
-        let anchor_block: String = anchors.iter().enumerate().map(|(i, a)| format!("A{}|{}|{}\n", i + 1, a.ty, a.name)).collect();
+        let anchor_block: String = anchors
+            .iter()
+            .enumerate()
+            .map(|(i, a)| format!("A{}|{}|{}\n", i + 1, a.ty, a.name))
+            .collect();
 
         // Near-duplicate chunks (boilerplate, repeated footers) are extracted once.
         let mut skip = vec![false; chunks.len()];
@@ -1323,7 +1643,10 @@ impl GroundedV2Strategy {
                     continue;
                 }
                 let h = dedupe::simhash(&joined);
-                if seen.iter().any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP) {
+                if seen
+                    .iter()
+                    .any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP)
+                {
                     skip[i] = true;
                     info!(doc = %doc_hash, chunk = i, "near-duplicate chunk skipped (simhash)");
                 } else {
@@ -1335,7 +1658,16 @@ impl GroundedV2Strategy {
         // Chunk cache: answers stored in chunk-local form (`s<local>` cites, local ids).
         let keys: Vec<String> = chunk_texts
             .iter()
-            .map(|s| chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"text", model.as_bytes(), schema_hash.as_bytes(), anchor_block.as_bytes(), s.join("\n").as_bytes()]))
+            .map(|s| {
+                chunk_key(&[
+                    compact::PROMPT_VERSION.as_bytes(),
+                    b"text",
+                    model.as_bytes(),
+                    schema_hash.as_bytes(),
+                    anchor_block.as_bytes(),
+                    s.join("\n").as_bytes(),
+                ])
+            })
             .collect();
         let mut local_answers: Vec<Option<Vec<Line>>> = vec![None; chunks.len()];
         let mut misses: Vec<usize> = Vec::new();
@@ -1344,7 +1676,13 @@ impl GroundedV2Strategy {
                 local_answers[i] = Some(Vec::new());
                 continue;
             }
-            match self.cfg.levers.chunk_cache.then(|| self.cache.get(&keys[i])).flatten() {
+            match self
+                .cfg
+                .levers
+                .chunk_cache
+                .then(|| self.cache.get(&keys[i]))
+                .flatten()
+            {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
@@ -1366,7 +1704,9 @@ impl GroundedV2Strategy {
         let mut cur_chars = 0usize;
         for &i in &misses {
             let n = chunks[i].chars;
-            if !cur.is_empty() && (!self.cfg.levers.batching || cur_chars + n > self.cfg.batch_chars) {
+            if !cur.is_empty()
+                && (!self.cfg.levers.batching || cur_chars + n > self.cfg.batch_chars)
+            {
                 batches.push(std::mem::take(&mut cur));
                 cur_chars = 0;
             }
@@ -1378,39 +1718,44 @@ impl GroundedV2Strategy {
         }
 
         let system = compact::system_text(schema);
-        let reqs: Vec<(usize, CompletionRequest)> = batches.iter().enumerate().map(|(bi, batch)| {
-            // Global sentence ids across the batch: s1..sN.
-            let mut user = String::new();
-            if !anchor_block.is_empty() {
-                user.push_str("ANCHORS\n");
-                user.push_str(&anchor_block);
-            }
-            user.push_str("UNITS\n");
-            let mut n = 0usize;
-            for &ci in batch {
-                for s in &chunk_texts[ci] {
-                    n += 1;
-                    user.push_str(&format!("[s{n}] {}\n", s.replace('\n', " ")));
+        let reqs: Vec<(usize, CompletionRequest)> = batches
+            .iter()
+            .enumerate()
+            .map(|(bi, batch)| {
+                // Global sentence ids across the batch: s1..sN.
+                let mut user = String::new();
+                if !anchor_block.is_empty() {
+                    user.push_str("ANCHORS\n");
+                    user.push_str(&anchor_block);
                 }
-            }
-            let req = CompletionRequest {
-                modality: Modality::Text,
-                system_prompt: system.clone(),
-                user_prompt: user,
-                images: vec![],
-                audio: None,
-                json_schema: None,
-                model_override: Some(model.clone()),
-                temperature: Some(0.0),
-            };
-            (bi, req)
-        }).collect();
-        let results: Vec<(usize, Result<CompletionResponse>)> = stream::iter(reqs.into_iter().map(|(bi, req)| async move {
-            (bi, self.call(ctx, ledger, req, Route::Small).await)
-        }))
-        .buffer_unordered(self.cfg.max_parallel_calls.max(1))
-        .collect()
-        .await;
+                user.push_str("UNITS\n");
+                let mut n = 0usize;
+                for &ci in batch {
+                    for s in &chunk_texts[ci] {
+                        n += 1;
+                        user.push_str(&format!("[s{n}] {}\n", s.replace('\n', " ")));
+                    }
+                }
+                let req = CompletionRequest {
+                    modality: Modality::Text,
+                    system_prompt: system.clone(),
+                    user_prompt: user,
+                    images: vec![],
+                    audio: None,
+                    json_schema: None,
+                    model_override: Some(model.clone()),
+                    temperature: Some(0.0),
+                };
+                (bi, req)
+            })
+            .collect();
+        let results: Vec<(usize, Result<CompletionResponse>)> =
+            stream::iter(reqs.into_iter().map(|(bi, req)| async move {
+                (bi, self.call(ctx, ledger, req, Route::Small).await)
+            }))
+            .buffer_unordered(self.cfg.max_parallel_calls.max(1))
+            .collect()
+            .await;
         let mut results = results;
         results.sort_by_key(|(bi, _)| *bi);
 
@@ -1423,7 +1768,8 @@ impl GroundedV2Strategy {
             let split = split_batch_answer(&batches[bi], &chunk_texts, parsed.lines);
             for (ci, lines) in batches[bi].iter().zip(split) {
                 if self.cfg.levers.chunk_cache {
-                    self.cache.insert(keys[*ci].clone(), Arc::from(compact::render(&lines)));
+                    self.cache
+                        .insert(keys[*ci].clone(), Arc::from(compact::render(&lines)));
                 }
                 local_answers[*ci] = Some(lines);
             }
@@ -1434,12 +1780,29 @@ impl GroundedV2Strategy {
             let units: Vec<Unit> = sents.into_iter().map(Unit::new).collect();
             let cu = ChunkUnits {
                 ids: (1..=units.len()).map(|n| format!("s{n}")).collect(),
-                loc: chunk.sentences.into_iter().map(|(a, _)| UnitLoc { char_start: Some(a), ..Default::default() }).collect(),
+                loc: chunk
+                    .sentences
+                    .into_iter()
+                    .map(|(a, _)| UnitLoc {
+                        char_start: Some(a),
+                        ..Default::default()
+                    })
+                    .collect(),
                 units,
             };
             let lines = local_answers[ci].take().unwrap_or_default();
             let chunk_no = st.chunk_units.len();
-            self.verify_chunk(st, chunk_no, cu, &lines, Modality::Text, anchors, schema, mode, ctx);
+            self.verify_chunk(
+                st,
+                chunk_no,
+                cu,
+                &lines,
+                Modality::Text,
+                anchors,
+                schema,
+                mode,
+                ctx,
+            );
         }
         Ok(())
     }
@@ -1475,7 +1838,16 @@ impl GroundedV2Strategy {
         match modality {
             Modality::Image => {
                 for c in &input.chunks {
-                    let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"image", model.as_bytes(), schema_hash.as_bytes(), &c.images.first().map(|i| i.bytes.clone()).unwrap_or_default()]);
+                    let key = chunk_key(&[
+                        compact::PROMPT_VERSION.as_bytes(),
+                        b"image",
+                        model.as_bytes(),
+                        schema_hash.as_bytes(),
+                        &c.images
+                            .first()
+                            .map(|i| i.bytes.clone())
+                            .unwrap_or_default(),
+                    ]);
                     work.push(Work {
                         system: compact::system_image(schema),
                         user: "Read the attached image.".to_string(),
@@ -1490,10 +1862,19 @@ impl GroundedV2Strategy {
             Modality::Audio => {
                 for c in &input.chunks {
                     let Some(ref a) = c.audio else { continue };
-                    let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"audio", model.as_bytes(), schema_hash.as_bytes(), &a.bytes]);
+                    let key = chunk_key(&[
+                        compact::PROMPT_VERSION.as_bytes(),
+                        b"audio",
+                        model.as_bytes(),
+                        schema_hash.as_bytes(),
+                        &a.bytes,
+                    ]);
                     work.push(Work {
                         system: compact::system_audio(schema),
-                        user: format!("Transcribe and extract from the attached audio clip ({} ms).", a.duration_ms),
+                        user: format!(
+                            "Transcribe and extract from the attached audio clip ({} ms).",
+                            a.duration_ms
+                        ),
                         images: vec![],
                         audio: Some(a.clone()),
                         frames: vec![],
@@ -1507,9 +1888,16 @@ impl GroundedV2Strategy {
                 let mut kept: Vec<(usize, &ImagePayload, u64)> = Vec::new();
                 for c in &input.chunks {
                     for img in &c.images {
-                        let h = if self.cfg.levers.dedupe { dedupe::phash(&img.bytes) } else { None };
+                        let h = if self.cfg.levers.dedupe {
+                            dedupe::phash(&img.bytes)
+                        } else {
+                            None
+                        };
                         if let Some(h) = h {
-                            if kept.iter().any(|(_, _, p)| dedupe::hamming(*p, h) <= dedupe::PHASH_NEAR_DUP) {
+                            if kept
+                                .iter()
+                                .any(|(_, _, p)| dedupe::hamming(*p, h) <= dedupe::PHASH_NEAR_DUP)
+                            {
                                 info!(doc = %doc_hash, frame = c.chunk_id, "duplicate keyframe skipped (phash)");
                                 continue;
                             }
@@ -1520,11 +1908,29 @@ impl GroundedV2Strategy {
                 let audio = input.chunks.iter().find_map(|c| c.audio.clone());
                 let mut user = String::from("Keyframes in order:\n");
                 for (k, (fi, _, _)) in kept.iter().enumerate() {
-                    let ms = input.chunks.get(*fi).and_then(|c| c.provenance.start_ms).unwrap_or(0);
-                    user.push_str(&format!("f{} = keyframe {} at {}\n", k + 1, fi, crate::ir::format_timestamp(ms)));
+                    let ms = input
+                        .chunks
+                        .get(*fi)
+                        .and_then(|c| c.provenance.start_ms)
+                        .unwrap_or(0);
+                    user.push_str(&format!(
+                        "f{} = keyframe {} at {}\n",
+                        k + 1,
+                        fi,
+                        crate::ir::format_timestamp(ms)
+                    ));
                 }
-                user.push_str(if audio.is_some() { "The audio track is attached.\n" } else { "The video has no audio track.\n" });
-                let mut kb: Vec<&[u8]> = vec![compact::PROMPT_VERSION.as_bytes(), b"video", model.as_bytes(), schema_hash.as_bytes()];
+                user.push_str(if audio.is_some() {
+                    "The audio track is attached.\n"
+                } else {
+                    "The video has no audio track.\n"
+                });
+                let mut kb: Vec<&[u8]> = vec![
+                    compact::PROMPT_VERSION.as_bytes(),
+                    b"video",
+                    model.as_bytes(),
+                    schema_hash.as_bytes(),
+                ];
                 for (_, img, _) in &kept {
                     kb.push(&img.bytes);
                 }
@@ -1548,7 +1954,13 @@ impl GroundedV2Strategy {
         let mut answers: Vec<Option<Arc<str>>> = vec![None; work.len()];
         let mut todo = Vec::new();
         for (i, w) in work.iter().enumerate() {
-            match self.cfg.levers.chunk_cache.then(|| self.cache.get(&w.key)).flatten() {
+            match self
+                .cfg
+                .levers
+                .chunk_cache
+                .then(|| self.cache.get(&w.key))
+                .flatten()
+            {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
@@ -1562,26 +1974,30 @@ impl GroundedV2Strategy {
                 }
             }
         }
-        let reqs: Vec<(usize, CompletionRequest)> = todo.into_iter().map(|i| {
-            let w = &work[i];
-            let req = CompletionRequest {
-                modality,
-                system_prompt: w.system.clone(),
-                user_prompt: w.user.clone(),
-                images: w.images.clone(),
-                audio: w.audio.clone(),
-                json_schema: None,
-                model_override: Some(model.clone()),
-                temperature: Some(0.0),
-            };
-            (i, req)
-        }).collect();
-        let results: Vec<(usize, Result<CompletionResponse>)> = stream::iter(reqs.into_iter().map(|(i, req)| async move {
-            (i, self.call(ctx, ledger, req, Route::Small).await)
-        }))
-        .buffer_unordered(self.cfg.max_parallel_calls.max(1))
-        .collect()
-        .await;
+        let reqs: Vec<(usize, CompletionRequest)> = todo
+            .into_iter()
+            .map(|i| {
+                let w = &work[i];
+                let req = CompletionRequest {
+                    modality,
+                    system_prompt: w.system.clone(),
+                    user_prompt: w.user.clone(),
+                    images: w.images.clone(),
+                    audio: w.audio.clone(),
+                    json_schema: None,
+                    model_override: Some(model.clone()),
+                    temperature: Some(0.0),
+                };
+                (i, req)
+            })
+            .collect();
+        let results: Vec<(usize, Result<CompletionResponse>)> =
+            stream::iter(reqs.into_iter().map(|(i, req)| async move {
+                (i, self.call(ctx, ledger, req, Route::Small).await)
+            }))
+            .buffer_unordered(self.cfg.max_parallel_calls.max(1))
+            .collect()
+            .await;
         for (i, r) in results {
             let a: Arc<str> = Arc::from(r?.content);
             if self.cfg.levers.chunk_cache {
@@ -1595,9 +2011,20 @@ impl GroundedV2Strategy {
             if parsed.malformed > 0 {
                 warn!(doc = %doc_hash, chunk = i, malformed = parsed.malformed, "malformed compact lines ignored");
             }
-            let mut cu = ChunkUnits { units: Vec::new(), ids: Vec::new(), loc: Vec::new() };
+            let mut cu = ChunkUnits {
+                units: Vec::new(),
+                ids: Vec::new(),
+                loc: Vec::new(),
+            };
             for l in &parsed.lines {
-                if let Line::Unit { id, bbox, start_ms, end_ms, text } = l {
+                if let Line::Unit {
+                    id,
+                    bbox,
+                    start_ms,
+                    end_ms,
+                    text,
+                } = l
+                {
                     let frame_index = if modality == Modality::Video {
                         id.strip_prefix('f')
                             .and_then(|r| r.split('o').next())
@@ -1609,39 +2036,85 @@ impl GroundedV2Strategy {
                     let (s, e) = match (start_ms, end_ms) {
                         (Some(s), Some(e)) => (Some(w.ms_offset + s), Some(w.ms_offset + e)),
                         _ => {
-                            let fs = frame_index.and_then(|f| input.chunks.get(f)).and_then(|c| c.provenance.start_ms);
-                            (fs, frame_index.and_then(|f| input.chunks.get(f)).and_then(|c| c.provenance.end_ms))
+                            let fs = frame_index
+                                .and_then(|f| input.chunks.get(f))
+                                .and_then(|c| c.provenance.start_ms);
+                            (
+                                fs,
+                                frame_index
+                                    .and_then(|f| input.chunks.get(f))
+                                    .and_then(|c| c.provenance.end_ms),
+                            )
                         }
                     };
                     cu.ids.push(id.clone());
                     cu.units.push(Unit::new(text.clone()));
-                    cu.loc.push(UnitLoc { char_start: None, bbox: *bbox, start_ms: s, end_ms: e, frame_index });
+                    cu.loc.push(UnitLoc {
+                        char_start: None,
+                        bbox: *bbox,
+                        start_ms: s,
+                        end_ms: e,
+                        frame_index,
+                    });
                 }
             }
             if passages.len() < 5 && !cu.units.is_empty() {
-                let text: String = cu.units.iter().map(|u| u.text.as_str()).collect::<Vec<_>>().join(" ");
+                let text: String = cu
+                    .units
+                    .iter()
+                    .map(|u| u.text.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ");
                 passages.push(Passage {
                     text: text.chars().take(300).collect(),
-                    kind: if modality == Modality::Image { "ocr".to_string() } else { "transcript".to_string() },
+                    kind: if modality == Modality::Image {
+                        "ocr".to_string()
+                    } else {
+                        "transcript".to_string()
+                    },
                     heading: None,
-                    locator: cu.loc.first().map(|l| match (l.start_ms, l.frame_index) {
-                        (Some(ms), _) => crate::ir::format_timestamp(ms),
-                        (None, Some(f)) => format!("frame {f}"),
-                        _ => modality.as_str().to_string(),
-                    }).unwrap_or_default(),
+                    locator: cu
+                        .loc
+                        .first()
+                        .map(|l| match (l.start_ms, l.frame_index) {
+                            (Some(ms), _) => crate::ir::format_timestamp(ms),
+                            (None, Some(f)) => format!("frame {f}"),
+                            _ => modality.as_str().to_string(),
+                        })
+                        .unwrap_or_default(),
                     terms: Vec::new(),
                 });
             }
             let chunk_no = st.chunk_units.len();
-            self.verify_chunk(st, chunk_no, cu, &parsed.lines, modality, &[], schema, mode, ctx);
+            self.verify_chunk(
+                st,
+                chunk_no,
+                cu,
+                &parsed.lines,
+                modality,
+                &[],
+                schema,
+                mode,
+                ctx,
+            );
         }
         Ok(())
     }
 
     /// Sends type-disputed candidates to the larger model, at most `max_escalation_ratio`
     /// of the document's candidates. The overflow is held with `escalation_cap`.
-    async fn escalate(&self, st: &mut DocState, schema: &OntologySchema, modality: Modality, ctx: &PipelineContext, ledger: &Mutex<Ledger>, doc_hash: &str) {
-        let pending: Vec<usize> = (0..st.ents.len()).filter(|&i| matches!(st.ents[i].status, Status::Pending(_))).collect();
+    async fn escalate(
+        &self,
+        st: &mut DocState,
+        schema: &OntologySchema,
+        modality: Modality,
+        ctx: &PipelineContext,
+        ledger: &Mutex<Ledger>,
+        doc_hash: &str,
+    ) {
+        let pending: Vec<usize> = (0..st.ents.len())
+            .filter(|&i| matches!(st.ents[i].status, Status::Pending(_)))
+            .collect();
         if pending.is_empty() {
             return;
         }
@@ -1659,7 +2132,12 @@ impl GroundedV2Strategy {
         let mut user = String::from("CANDIDATES\n");
         for (n, &i) in send.iter().enumerate() {
             let e = &st.ents[i];
-            let ev = e.prov.evidence.clone().unwrap_or_default().replace('\n', " ");
+            let ev = e
+                .prov
+                .evidence
+                .clone()
+                .unwrap_or_default()
+                .replace('\n', " ");
             user.push_str(&format!("{}|{}|{}|{}\n", n + 1, e.ty, e.name, ev));
         }
         let req = CompletionRequest {
@@ -1715,7 +2193,11 @@ impl GroundedV2Strategy {
 /// answers. An entity belongs to the chunk of its first citation; a relation citing a
 /// chunk that lacks one endpoint gets a local copy of that endpoint when its name is in
 /// that chunk, otherwise it is kept and will fail verification.
-fn split_batch_answer(batch: &[usize], chunk_texts: &[Vec<String>], lines: Vec<Line>) -> Vec<Vec<Line>> {
+fn split_batch_answer(
+    batch: &[usize],
+    chunk_texts: &[Vec<String>],
+    lines: Vec<Line>,
+) -> Vec<Vec<Line>> {
     // global sentence n (1-based) -> (position in batch, local index 1-based)
     let mut owner: Vec<(usize, usize)> = Vec::new();
     for (bpos, &ci) in batch.iter().enumerate() {
@@ -1730,20 +2212,48 @@ fn split_batch_answer(batch: &[usize], chunk_texts: &[Vec<String>], lines: Vec<L
     let mut out: Vec<Vec<Line>> = vec![Vec::new(); batch.len()];
     let mut ent_home: HashMap<String, (usize, Line)> = HashMap::new();
     for l in &lines {
-        if let Line::Entity { id, ty, name, cites, props } = l {
-            let home = cites.iter().find_map(|c| locate(c)).map(|(b, _)| b).unwrap_or(0);
+        if let Line::Entity {
+            id,
+            ty,
+            name,
+            cites,
+            props,
+        } = l
+        {
+            let home = cites
+                .iter()
+                .find_map(|c| locate(c))
+                .map(|(b, _)| b)
+                .unwrap_or(0);
             let local_cites: Vec<String> = cites
                 .iter()
-                .filter_map(|c| locate(c).filter(|(b, _)| *b == home).map(|(_, li)| format!("s{li}")))
+                .filter_map(|c| {
+                    locate(c)
+                        .filter(|(b, _)| *b == home)
+                        .map(|(_, li)| format!("s{li}"))
+                })
                 .chain(cites.iter().filter(|c| *c == "v").cloned())
                 .collect();
-            let local = Line::Entity { id: id.clone(), ty: ty.clone(), name: name.clone(), cites: local_cites, props: props.clone() };
+            let local = Line::Entity {
+                id: id.clone(),
+                ty: ty.clone(),
+                name: name.clone(),
+                cites: local_cites,
+                props: props.clone(),
+            };
             ent_home.insert(id.clone(), (home, local.clone()));
             out[home].push(local);
         }
     }
     for l in lines {
-        if let Line::Relation { ty, src, dst, cites, implied } = l {
+        if let Line::Relation {
+            ty,
+            src,
+            dst,
+            cites,
+            implied,
+        } = l
+        {
             let home = cites
                 .iter()
                 .find_map(|c| locate(c))
@@ -1752,26 +2262,56 @@ fn split_batch_answer(batch: &[usize], chunk_texts: &[Vec<String>], lines: Vec<L
                 .unwrap_or(0);
             let local_cites: Vec<String> = cites
                 .iter()
-                .filter_map(|c| locate(c).filter(|(b, _)| *b == home).map(|(_, li)| format!("s{li}")))
+                .filter_map(|c| {
+                    locate(c)
+                        .filter(|(b, _)| *b == home)
+                        .map(|(_, li)| format!("s{li}"))
+                })
                 .collect();
             for ep in [&src, &dst] {
-                if let Some((h, Line::Entity { id, ty, name, props, .. })) = ent_home.get(ep.as_str()) {
+                if let Some((
+                    h,
+                    Line::Entity {
+                        id,
+                        ty,
+                        name,
+                        props,
+                        ..
+                    },
+                )) = ent_home.get(ep.as_str())
+                {
                     if *h != home {
                         let ci = batch[home];
                         let hits: Vec<String> = chunk_texts[ci]
                             .iter()
                             .enumerate()
-                            .filter(|(_, s)| verify::appears_anywhere(&[Unit::new((*s).clone())], name))
+                            .filter(|(_, s)| {
+                                verify::appears_anywhere(&[Unit::new((*s).clone())], name)
+                            })
                             .map(|(i, _)| format!("s{}", i + 1))
                             .collect();
-                        let exists = out[home].iter().any(|x| matches!(x, Line::Entity { id: xid, .. } if xid == id));
+                        let exists = out[home]
+                            .iter()
+                            .any(|x| matches!(x, Line::Entity { id: xid, .. } if xid == id));
                         if !hits.is_empty() && !exists {
-                            out[home].push(Line::Entity { id: id.clone(), ty: ty.clone(), name: name.clone(), cites: hits, props: props.clone() });
+                            out[home].push(Line::Entity {
+                                id: id.clone(),
+                                ty: ty.clone(),
+                                name: name.clone(),
+                                cites: hits,
+                                props: props.clone(),
+                            });
                         }
                     }
                 }
             }
-            out[home].push(Line::Relation { ty, src, dst, cites: local_cites, implied });
+            out[home].push(Line::Relation {
+                ty,
+                src,
+                dst,
+                cites: local_cites,
+                implied,
+            });
         }
     }
     out
@@ -1781,77 +2321,96 @@ fn split_batch_answer(batch: &[usize], chunk_texts: &[Vec<String>], lines: Vec<L
 /// Builds the output graph. Consumes the candidates' strings and provenance (they are
 /// moved, not cloned) and frees candidate state as soon as it is no longer needed, so
 /// the candidates and the output are never both fully in memory.
-fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: Modality) -> (Vec<Entity>, Vec<Relation>) {
+fn resolve(
+    st: &mut DocState,
+    conf: &[f32],
+    rel_conf: &[Option<f32>],
+    modality: Modality,
+) -> (Vec<Entity>, Vec<Relation>) {
     // Clustering scratch (interner, groups, union-find) is dropped before output is built.
     let clusters: Vec<Vec<usize>> = {
-    // Interned keys: (type, normalized name) -> group.
-    let mut interner: HashMap<(String, String), usize> = HashMap::new();
-    let mut groups: Vec<Vec<usize>> = Vec::new();
-    let mut group_of: Vec<Option<usize>> = vec![None; st.ents.len()];
-    for (i, e) in st.ents.iter().enumerate() {
-        if e.status != Status::Ok {
-            continue;
-        }
-        let key = (e.ty.clone(), verify::normalize(&e.name));
-        let g = *interner.entry(key).or_insert_with(|| {
-            groups.push(Vec::new());
-            groups.len() - 1
-        });
-        groups[g].push(i);
-        group_of[i] = Some(g);
-    }
-    // Co-reference: a short name that is a whole-token suffix/prefix of a longer name of
-    // the same type in the same chunk joins the longer one (`Park` -> `Mina Park`).
-    let keys: Vec<((String, String), usize)> = {
-        let mut v: Vec<_> = interner.iter().map(|(k, g)| (k.clone(), *g)).collect();
-        v.sort();
-        v
-    };
-    let mut parent: Vec<usize> = (0..groups.len()).collect();
-    fn root(p: &mut [usize], x: usize) -> usize {
-        let mut r = x;
-        while p[r] != r {
-            r = p[r];
-        }
-        let mut c = x;
-        while p[c] != r {
-            let n = p[c];
-            p[c] = r;
-            c = n;
-        }
-        r
-    }
-    for (ka, ga) in &keys {
-        for (kb, gb) in &keys {
-            if ga == gb || ka.0 != kb.0 || ka.1.chars().count() >= kb.1.chars().count() || ka.1.chars().count() < 2 {
+        // Interned keys: (type, normalized name) -> group.
+        let mut interner: HashMap<(String, String), usize> = HashMap::new();
+        let mut groups: Vec<Vec<usize>> = Vec::new();
+        let mut group_of: Vec<Option<usize>> = vec![None; st.ents.len()];
+        for (i, e) in st.ents.iter().enumerate() {
+            if e.status != Status::Ok {
                 continue;
             }
-            let short = &ka.1;
-            let long = &kb.1;
-            let token = long.starts_with(&format!("{short} ")) || long.ends_with(&format!(" {short}"));
-            if !token {
-                continue;
+            let key = (e.ty.clone(), verify::normalize(&e.name));
+            let g = *interner.entry(key).or_insert_with(|| {
+                groups.push(Vec::new());
+                groups.len() - 1
+            });
+            groups[g].push(i);
+            group_of[i] = Some(g);
+        }
+        // Co-reference: a short name that is a whole-token suffix/prefix of a longer name of
+        // the same type in the same chunk joins the longer one (`Park` -> `Mina Park`).
+        let keys: Vec<((String, String), usize)> = {
+            let mut v: Vec<_> = interner.iter().map(|(k, g)| (k.clone(), *g)).collect();
+            v.sort();
+            v
+        };
+        let mut parent: Vec<usize> = (0..groups.len()).collect();
+        fn root(p: &mut [usize], x: usize) -> usize {
+            let mut r = x;
+            while p[r] != r {
+                r = p[r];
             }
-            let chunks_a: HashSet<usize> = groups[*ga].iter().map(|&i| st.ents[i].chunk).collect();
-            let shared = groups[*gb].iter().any(|&i| chunks_a.contains(&st.ents[i].chunk));
-            if shared {
-                let (ra, rb) = (root(&mut parent, *ga), root(&mut parent, *gb));
-                if ra != rb {
-                    parent[ra] = rb;
-                    debug!(reason = "token_coreference", short = %short_hash(short), long = %short_hash(long), "entities merged");
+            let mut c = x;
+            while p[c] != r {
+                let n = p[c];
+                p[c] = r;
+                c = n;
+            }
+            r
+        }
+        for (ka, ga) in &keys {
+            for (kb, gb) in &keys {
+                if ga == gb
+                    || ka.0 != kb.0
+                    || ka.1.chars().count() >= kb.1.chars().count()
+                    || ka.1.chars().count() < 2
+                {
+                    continue;
+                }
+                let short = &ka.1;
+                let long = &kb.1;
+                let token =
+                    long.starts_with(&format!("{short} ")) || long.ends_with(&format!(" {short}"));
+                if !token {
+                    continue;
+                }
+                let chunks_a: HashSet<usize> =
+                    groups[*ga].iter().map(|&i| st.ents[i].chunk).collect();
+                let shared = groups[*gb]
+                    .iter()
+                    .any(|&i| chunks_a.contains(&st.ents[i].chunk));
+                if shared {
+                    let (ra, rb) = (root(&mut parent, *ga), root(&mut parent, *gb));
+                    if ra != rb {
+                        parent[ra] = rb;
+                        debug!(reason = "token_coreference", short = %short_hash(short), long = %short_hash(long), "entities merged");
+                    }
                 }
             }
         }
-    }
-    let mut merged: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
-    for (g, members) in groups.iter().enumerate() {
-        let r = root(&mut parent, g);
-        merged.entry(r).or_default().extend(members.iter().copied());
-    }
-    // Order clusters by first appearance so ids are stable.
-    let mut clusters: Vec<Vec<usize>> = merged.into_values().map(|mut v| { v.sort_unstable(); v }).collect();
-    clusters.sort_by_key(|c| c[0]);
-    clusters
+        let mut merged: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+        for (g, members) in groups.iter().enumerate() {
+            let r = root(&mut parent, g);
+            merged.entry(r).or_default().extend(members.iter().copied());
+        }
+        // Order clusters by first appearance so ids are stable.
+        let mut clusters: Vec<Vec<usize>> = merged
+            .into_values()
+            .map(|mut v| {
+                v.sort_unstable();
+                v
+            })
+            .collect();
+        clusters.sort_by_key(|c| c[0]);
+        clusters
     };
 
     // Cluster of each candidate; output ids are `ent_<cluster + 1>`.
@@ -1870,16 +2429,26 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
         // Key: (relation type id, source cluster, target cluster); few distinct types.
         let mut index: HashMap<(usize, usize, usize), usize> = HashMap::with_capacity(live_rels);
         let mut rel_types: Vec<String> = Vec::new();
-        let DocState { ents, rels, chunk_units, .. } = &mut *st;
+        let DocState {
+            ents,
+            rels,
+            chunk_units,
+            ..
+        } = &mut *st;
         for (ri, r) in rels.iter_mut().enumerate() {
             let Some(c) = rel_conf[ri] else { continue };
-            let (Some(s), Some(d)) = (cluster_of[r.src], cluster_of[r.dst]) else { continue };
+            let (Some(s), Some(d)) = (cluster_of[r.src], cluster_of[r.dst]) else {
+                continue;
+            };
             let prov = if let Some(p) = r.prov.take() {
                 p
             } else if r.route == Route::Deterministic {
                 let a = &ents[r.src].prov;
                 let b = &ents[r.dst].prov;
-                let (ea, eb) = (a.evidence.as_deref().unwrap_or_default(), b.evidence.as_deref().unwrap_or_default());
+                let (ea, eb) = (
+                    a.evidence.as_deref().unwrap_or_default(),
+                    b.evidence.as_deref().unwrap_or_default(),
+                );
                 let mut ev = String::with_capacity(ea.len() + eb.len() + 3);
                 ev.push_str(ea);
                 ev.push_str(" | ");
@@ -1906,7 +2475,13 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
                     let end = provenance_for(modality, r.chunk, cu, last, None);
                     p.char_end = end.char_end.or(p.char_end);
                     p.end_ms = end.end_ms.or(p.end_ms);
-                    p.evidence = Some(r.units.iter().map(|&u| cu.units[u].text.as_str()).collect::<Vec<_>>().join(" "));
+                    p.evidence = Some(
+                        r.units
+                            .iter()
+                            .map(|&u| cu.units[u].text.as_str())
+                            .collect::<Vec<_>>()
+                            .join(" "),
+                    );
                 }
                 p
             };
@@ -1926,7 +2501,11 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
                             rel.provenance.push(p);
                         }
                     }
-                    rel.confidence = Some(rel.confidence.unwrap_or(0.0).max((c * 1000.0).round() / 1000.0));
+                    rel.confidence = Some(
+                        rel.confidence
+                            .unwrap_or(0.0)
+                            .max((c * 1000.0).round() / 1000.0),
+                    );
                 }
                 None => {
                     index.insert((tid, s, d), relations.len());
@@ -1995,7 +2574,11 @@ fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: 
         props.insert("name".to_string(), Value::String(canonical));
         prov.shrink_to_fit();
         if members.len() > 1 {
-            debug!(reason = "natural_key", members = members.len(), "entities merged");
+            debug!(
+                reason = "natural_key",
+                members = members.len(),
+                "entities merged"
+            );
         }
         entities.push(Entity {
             id: ent_id(ci),

@@ -11,8 +11,30 @@ pub struct Block {
 }
 
 const BLOCK_TAGS: &[&str] = &[
-    "p", "div", "br", "li", "tr", "table", "section", "article", "header", "footer", "blockquote", "pre", "ul", "ol",
-    "dt", "dd", "hr", "figure", "figcaption", "aside", "nav", "main", "body", "title",
+    "p",
+    "div",
+    "br",
+    "li",
+    "tr",
+    "table",
+    "section",
+    "article",
+    "header",
+    "footer",
+    "blockquote",
+    "pre",
+    "ul",
+    "ol",
+    "dt",
+    "dd",
+    "hr",
+    "figure",
+    "figcaption",
+    "aside",
+    "nav",
+    "main",
+    "body",
+    "title",
 ];
 const SKIP_TAGS: &[&str] = &["script", "style", "head", "noscript", "template", "svg"];
 /// Elements whose body is raw text: a `<` inside them never opens a tag.
@@ -34,7 +56,11 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
     let flush = |cur: &mut String, heading: Option<u8>, row: &mut bool, blocks: &mut Vec<Block>| {
         let text = collapse(&decode_entities(cur));
         if !text.is_empty() {
-            blocks.push(Block { heading, text, row: *row });
+            blocks.push(Block {
+                heading,
+                text,
+                row: *row,
+            });
         }
         cur.clear();
         *row = false;
@@ -44,11 +70,15 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
         if bytes[i] == b'<' {
             // Comments and doctype.
             if html[i..].starts_with("<!--") {
-                i = html[i..].find("-->").map(|e| i + e + 3).unwrap_or(bytes.len());
+                i = html[i..]
+                    .find("-->")
+                    .map(|e| i + e + 3)
+                    .unwrap_or(bytes.len());
                 continue;
             }
             // A `<` not followed by a tag name, `/`, `!` or `?` is plain text (`a < b`).
-            if !matches!(bytes.get(i + 1), Some(c) if c.is_ascii_alphabetic() || matches!(c, b'/' | b'!' | b'?')) {
+            if !matches!(bytes.get(i + 1), Some(c) if c.is_ascii_alphabetic() || matches!(c, b'/' | b'!' | b'?'))
+            {
                 if skip_depth == 0 {
                     cur.push('<');
                 }
@@ -87,7 +117,12 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
                         // Jump to the matching close tag; the body is not markup.
                         let close = format!("</{name}");
                         match find_ascii_ci(&html[i..], &close) {
-                            Some(e) => i = html[i + e..].find('>').map(|g| i + e + g + 1).unwrap_or(bytes.len()),
+                            Some(e) => {
+                                i = html[i + e..]
+                                    .find('>')
+                                    .map(|g| i + e + g + 1)
+                                    .unwrap_or(bytes.len())
+                            }
                             None => i = bytes.len(),
                         }
                         continue;
@@ -201,7 +236,9 @@ fn tag_end(s: &str) -> Option<usize> {
     while j < b.len() && (b[j].is_ascii_alphanumeric() || matches!(b[j], b':' | b'-' | b'_')) {
         j += 1;
     }
-    if j == start || !matches!(b.get(j), Some(c) if c.is_ascii_whitespace() || matches!(c, b'/' | b'>')) {
+    if j == start
+        || !matches!(b.get(j), Some(c) if c.is_ascii_whitespace() || matches!(c, b'/' | b'>'))
+    {
         return None;
     }
     let name = s[start..j].to_ascii_lowercase();
@@ -226,15 +263,130 @@ fn tag_end(s: &str) -> Option<usize> {
 /// HTML element names. A bare name outside this list (`x<y and y>z`) is text; custom
 /// elements need a `-` and namespaced XML a `:`, so neither is affected.
 const KNOWN_TAGS: &[&str] = &[
-    "a", "abbr", "address", "area", "article", "aside", "audio", "b", "base", "bdi", "bdo", "big", "blockquote", "body",
-    "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "data", "datalist", "dd", "del",
-    "details", "dfn", "dialog", "dir", "div", "dl", "dt", "em", "embed", "fieldset", "figcaption", "figure", "font",
-    "footer", "form", "frame", "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html",
-    "i", "iframe", "img", "input", "ins", "kbd", "label", "legend", "li", "link", "main", "map", "mark", "math", "menu",
-    "meta", "meter", "nav", "nobr", "noscript", "object", "ol", "optgroup", "option", "output", "p", "param", "picture",
-    "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "script", "search", "section", "select", "slot", "small",
-    "source", "span", "strike", "strong", "style", "sub", "summary", "sup", "svg", "table", "tbody", "td", "template",
-    "textarea", "tfoot", "th", "thead", "time", "title", "tr", "track", "tt", "u", "ul", "var", "video", "wbr",
+    "a",
+    "abbr",
+    "address",
+    "area",
+    "article",
+    "aside",
+    "audio",
+    "b",
+    "base",
+    "bdi",
+    "bdo",
+    "big",
+    "blockquote",
+    "body",
+    "br",
+    "button",
+    "canvas",
+    "caption",
+    "center",
+    "cite",
+    "code",
+    "col",
+    "colgroup",
+    "data",
+    "datalist",
+    "dd",
+    "del",
+    "details",
+    "dfn",
+    "dialog",
+    "dir",
+    "div",
+    "dl",
+    "dt",
+    "em",
+    "embed",
+    "fieldset",
+    "figcaption",
+    "figure",
+    "font",
+    "footer",
+    "form",
+    "frame",
+    "frameset",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "head",
+    "header",
+    "hgroup",
+    "hr",
+    "html",
+    "i",
+    "iframe",
+    "img",
+    "input",
+    "ins",
+    "kbd",
+    "label",
+    "legend",
+    "li",
+    "link",
+    "main",
+    "map",
+    "mark",
+    "math",
+    "menu",
+    "meta",
+    "meter",
+    "nav",
+    "nobr",
+    "noscript",
+    "object",
+    "ol",
+    "optgroup",
+    "option",
+    "output",
+    "p",
+    "param",
+    "picture",
+    "pre",
+    "progress",
+    "q",
+    "rp",
+    "rt",
+    "ruby",
+    "s",
+    "samp",
+    "script",
+    "search",
+    "section",
+    "select",
+    "slot",
+    "small",
+    "source",
+    "span",
+    "strike",
+    "strong",
+    "style",
+    "sub",
+    "summary",
+    "sup",
+    "svg",
+    "table",
+    "tbody",
+    "td",
+    "template",
+    "textarea",
+    "tfoot",
+    "th",
+    "thead",
+    "time",
+    "title",
+    "tr",
+    "track",
+    "tt",
+    "u",
+    "ul",
+    "var",
+    "video",
+    "wbr",
 ];
 
 /// Byte offset of `needle` (ASCII) in `hay`, ignoring ASCII case.
@@ -264,7 +416,9 @@ pub(crate) fn decode_entities(s: &str) -> String {
     while let Some(pos) = rest.find('&') {
         out.push_str(&rest[..pos]);
         rest = &rest[pos..];
-        let end = rest[1..].find(|c: char| c == ';' || c == '&' || c.is_whitespace()).map(|e| e + 1);
+        let end = rest[1..]
+            .find(|c: char| c == ';' || c == '&' || c.is_whitespace())
+            .map(|e| e + 1);
         match end {
             Some(e) if rest.as_bytes()[e] == b';' && e <= 12 => {
                 let name = &rest[1..e];
@@ -338,7 +492,14 @@ mod tests {
     fn keeps_headings_and_drops_scripts() {
         let html = "<html><head><title>x</title><style>p{}</style></head><body><h2>Intro</h2><p>Hello &amp; <b>welcome</b></p><script>bad()</script><p>Bye&nbsp;now</p></body></html>";
         let b = html_to_blocks(html);
-        assert_eq!(b[0], Block { heading: Some(2), text: "Intro".into(), row: false });
+        assert_eq!(
+            b[0],
+            Block {
+                heading: Some(2),
+                text: "Intro".into(),
+                row: false
+            }
+        );
         assert_eq!(b[1].text, "Hello & welcome");
         assert_eq!(b[2].text, "Bye now");
         assert_eq!(b.len(), 3);
@@ -346,7 +507,9 @@ mod tests {
 
     #[test]
     fn unspaced_less_than_is_text() {
-        let b = html_to_blocks("<p>Compare a<b.</p><p>x<y and y>z</p><noscript>a<b</noscript><p>End</p>");
+        let b = html_to_blocks(
+            "<p>Compare a<b.</p><p>x<y and y>z</p><noscript>a<b</noscript><p>End</p>",
+        );
         let t: Vec<&str> = b.iter().map(|b| b.text.as_str()).collect();
         assert_eq!(t, ["Compare a<b.", "x<y and y>z", "End"]);
     }
@@ -354,18 +517,27 @@ mod tests {
     #[test]
     fn quoted_attribute_with_angle_brackets_stays_in_tag() {
         let html = "<table><caption>Staff</caption><tr><th title='a<b'><h4 class=\"n\">name</h4></th><th data-x=\"a>b\">role</th></tr><tr><td><h3 title=\"x<y\">Alice</h3></td><td>Lead</td></tr></table>";
-        assert_eq!(html_to_markdown(html), "### Staff\n\n| name | role |\n|---|---|\n| Alice | Lead |");
+        assert_eq!(
+            html_to_markdown(html),
+            "### Staff\n\n| name | role |\n|---|---|\n| Alice | Lead |"
+        );
     }
 
     #[test]
     fn heading_in_cell_keeps_row() {
         let html = "<table><tr><th><h4>name</h4></th><th><h4>role</h4></th></tr><tr><td><h1>Alice</h1></td><td>Lead</td></tr></table>";
-        assert_eq!(html_to_markdown(html), "| name | role |\n|---|---|\n| Alice | Lead |");
+        assert_eq!(
+            html_to_markdown(html),
+            "| name | role |\n|---|---|\n| Alice | Lead |"
+        );
     }
 
     #[test]
     fn markdown_keeps_headings_and_tables() {
         let html = "<h1>Team</h1><p>Our people.</p><table><tr><th>name</th><th>role</th></tr><tr><td>Alice</td><td>Lead</td></tr></table><p>End.</p>";
-        assert_eq!(html_to_markdown(html), "# Team\n\nOur people.\n\n| name | role |\n|---|---|\n| Alice | Lead |\n\nEnd.");
+        assert_eq!(
+            html_to_markdown(html),
+            "# Team\n\nOur people.\n\n| name | role |\n|---|---|\n| Alice | Lead |\n\nEnd."
+        );
     }
 }

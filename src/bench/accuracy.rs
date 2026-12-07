@@ -54,10 +54,29 @@ pub struct Prf {
 
 impl Prf {
     fn finish(tp: usize, fp: usize, fn_: usize) -> Self {
-        let precision = if tp + fp == 0 { 0.0 } else { tp as f64 / (tp + fp) as f64 };
-        let recall = if tp + fn_ == 0 { 0.0 } else { tp as f64 / (tp + fn_) as f64 };
-        let f1 = if precision + recall == 0.0 { 0.0 } else { 2.0 * precision * recall / (precision + recall) };
-        Self { tp, fp, fn_, precision, recall, f1 }
+        let precision = if tp + fp == 0 {
+            0.0
+        } else {
+            tp as f64 / (tp + fp) as f64
+        };
+        let recall = if tp + fn_ == 0 {
+            0.0
+        } else {
+            tp as f64 / (tp + fn_) as f64
+        };
+        let f1 = if precision + recall == 0.0 {
+            0.0
+        } else {
+            2.0 * precision * recall / (precision + recall)
+        };
+        Self {
+            tp,
+            fp,
+            fn_,
+            precision,
+            recall,
+            f1,
+        }
     }
 }
 
@@ -120,7 +139,10 @@ impl Reference {
                 n.chars().collect()
             })
             .collect();
-        Self { sentences, fold_spaces }
+        Self {
+            sentences,
+            fold_spaces,
+        }
     }
 
     fn mentions(&self, names: &HashSet<String>) -> Vec<usize> {
@@ -147,7 +169,10 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
     let (mut etp, mut efp, mut efn, mut rtp, mut rfp, mut rfn) = (0, 0, 0, 0, 0, 0);
 
     for (gi, g) in gold.iter().enumerate() {
-        let empty = DocOutput { doc_id: g.id.clone(), ..Default::default() };
+        let empty = DocOutput {
+            doc_id: g.id.clone(),
+            ..Default::default()
+        };
         let out = outputs.iter().find(|o| o.doc_id == g.id).unwrap_or(&empty);
         // Spoken audio has no acoustic difference between CamelCase and spaced compounds
         // (e.g. "CropWatch" vs "Crop Watch"), so fold spaces on audio comparisons.
@@ -155,7 +180,11 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
         let reference = Reference::new(&references[gi], fold_spaces);
         let cat = report.by_category.entry(g.category.clone()).or_default();
         cat.docs += 1;
-        let gold_names: Vec<HashSet<String>> = g.entities.iter().map(|e| names_of(&e.name, &e.aliases, fold_spaces)).collect();
+        let gold_names: Vec<HashSet<String>> = g
+            .entities
+            .iter()
+            .map(|e| names_of(&e.name, &e.aliases, fold_spaces))
+            .collect();
         let mut matched = vec![false; g.entities.len()];
         let (mut ctp, mut cfp) = (0, 0);
 
@@ -163,7 +192,9 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
             g.entities
                 .iter()
                 .enumerate()
-                .filter(|(i, e)| ty.map(|t| t == e.ty).unwrap_or(true) && !gold_names[*i].is_disjoint(names))
+                .filter(|(i, e)| {
+                    ty.map(|t| t == e.ty).unwrap_or(true) && !gold_names[*i].is_disjoint(names)
+                })
                 .map(|(i, _)| i)
                 .collect()
         };
@@ -187,12 +218,26 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
             if unsupported {
                 cat.unsupported += 1;
             }
-            report.diffs.push(FactDiff { doc: g.id.clone(), kind: "entity".into(), status: status.into(), unsupported, fact_type: e.ty.clone(), name: e.name.clone() });
+            report.diffs.push(FactDiff {
+                doc: g.id.clone(),
+                kind: "entity".into(),
+                status: status.into(),
+                unsupported,
+                fact_type: e.ty.clone(),
+                name: e.name.clone(),
+            });
         }
         let cfn = matched.iter().filter(|m| !**m).count();
         for (i, m) in matched.iter().enumerate() {
             if !m {
-                report.diffs.push(FactDiff { doc: g.id.clone(), kind: "entity".into(), status: "fn".into(), unsupported: false, fact_type: g.entities[i].ty.clone(), name: g.entities[i].name.clone() });
+                report.diffs.push(FactDiff {
+                    doc: g.id.clone(),
+                    kind: "entity".into(),
+                    status: "fn".into(),
+                    unsupported: false,
+                    fact_type: g.entities[i].ty.clone(),
+                    name: g.entities[i].name.clone(),
+                });
             }
         }
 
@@ -216,7 +261,11 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
             let hits: Vec<usize> = gold_rel_keys
                 .iter()
                 .enumerate()
-                .filter(|(_, (ty, gs, gt))| *ty == r.ty && gs.iter().any(|x| s.contains(x)) && gt.iter().any(|x| t.contains(x)))
+                .filter(|(_, (ty, gs, gt))| {
+                    *ty == r.ty
+                        && gs.iter().any(|x| s.contains(x))
+                        && gt.iter().any(|x| t.contains(x))
+                })
                 .map(|(i, _)| i)
                 .collect();
             let fresh = hits.iter().copied().find(|&i| !rmatched[i]);
@@ -239,13 +288,27 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
             if unsupported {
                 cat.unsupported += 1;
             }
-            report.diffs.push(FactDiff { doc: g.id.clone(), kind: "relation".into(), status: status.into(), unsupported, fact_type: r.ty.clone(), name: label });
+            report.diffs.push(FactDiff {
+                doc: g.id.clone(),
+                kind: "relation".into(),
+                status: status.into(),
+                unsupported,
+                fact_type: r.ty.clone(),
+                name: label,
+            });
         }
         let crfn = rmatched.iter().filter(|m| !**m).count();
         for (i, m) in rmatched.iter().enumerate() {
             if !m {
                 let gr = &g.relations[i];
-                report.diffs.push(FactDiff { doc: g.id.clone(), kind: "relation".into(), status: "fn".into(), unsupported: false, fact_type: gr.ty.clone(), name: format!("{} -> {}", gr.source, gr.target) });
+                report.diffs.push(FactDiff {
+                    doc: g.id.clone(),
+                    kind: "relation".into(),
+                    status: "fn".into(),
+                    unsupported: false,
+                    fact_type: gr.ty.clone(),
+                    name: format!("{} -> {}", gr.source, gr.target),
+                });
             }
         }
 
@@ -261,13 +324,21 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
         rfn += crfn;
     }
     for c in report.by_category.values_mut() {
-        c.ufr = if c.output_facts == 0 { 0.0 } else { c.unsupported as f64 / c.output_facts as f64 };
+        c.ufr = if c.output_facts == 0 {
+            0.0
+        } else {
+            c.unsupported as f64 / c.output_facts as f64
+        };
     }
     report.entities = Prf::finish(etp, efp, efn);
     report.relations = Prf::finish(rtp, rfp, rfn);
     report.output_facts = report.by_category.values().map(|c| c.output_facts).sum();
     report.unsupported = report.by_category.values().map(|c| c.unsupported).sum();
-    report.ufr = if report.output_facts == 0 { 0.0 } else { report.unsupported as f64 / report.output_facts as f64 };
+    report.ufr = if report.output_facts == 0 {
+        0.0
+    } else {
+        report.unsupported as f64 / report.output_facts as f64
+    };
     report
 }
 
@@ -277,11 +348,22 @@ mod tests {
     use crate::bench::gold::{EvidenceLoc, GoldEntity, GoldRelation};
 
     fn ent(ty: &str, name: &str) -> GoldEntity {
-        GoldEntity { ty: ty.into(), name: name.into(), key: normalize(name), aliases: vec![], evidence: EvidenceLoc::default() }
+        GoldEntity {
+            ty: ty.into(),
+            name: name.into(),
+            key: normalize(name),
+            aliases: vec![],
+            evidence: EvidenceLoc::default(),
+        }
     }
 
     fn out(ty: &str, name: &str) -> OutEntity {
-        OutEntity { ty: ty.into(), name: name.into(), aliases: vec![], confidence: None }
+        OutEntity {
+            ty: ty.into(),
+            name: name.into(),
+            aliases: vec![],
+            confidence: None,
+        }
     }
 
     #[test]
@@ -293,16 +375,38 @@ mod tests {
             content_type: "text/plain".into(),
             source: "s".into(),
             reference_text: None,
-            entities: vec![ent("Person", "Mina Park"), ent("Organization", "Lumen Labs")],
-            relations: vec![GoldRelation { ty: "WORKS_FOR".into(), source: "Mina Park".into(), target: "Lumen Labs".into(), evidence: EvidenceLoc::default() }],
+            entities: vec![
+                ent("Person", "Mina Park"),
+                ent("Organization", "Lumen Labs"),
+            ],
+            relations: vec![GoldRelation {
+                ty: "WORKS_FOR".into(),
+                source: "Mina Park".into(),
+                target: "Lumen Labs".into(),
+                evidence: EvidenceLoc::default(),
+            }],
         }];
         let reference = vec!["Mina Park works at Lumen Labs. Seoul is big.".to_string()];
         let outputs = vec![DocOutput {
             doc_id: "d1".into(),
-            entities: vec![out("Person", "mina  park"), out("Location", "Seoul"), out("Person", "Ghost Person")],
+            entities: vec![
+                out("Person", "mina  park"),
+                out("Location", "Seoul"),
+                out("Person", "Ghost Person"),
+            ],
             relations: vec![
-                OutRelation { ty: "WORKS_FOR".into(), source: out("Person", "Mina Park"), target: out("Organization", "Lumen Labs"), confidence: None },
-                OutRelation { ty: "WORKS_FOR".into(), source: out("Person", "Ghost Person"), target: out("Organization", "Lumen Labs"), confidence: None },
+                OutRelation {
+                    ty: "WORKS_FOR".into(),
+                    source: out("Person", "Mina Park"),
+                    target: out("Organization", "Lumen Labs"),
+                    confidence: None,
+                },
+                OutRelation {
+                    ty: "WORKS_FOR".into(),
+                    source: out("Person", "Ghost Person"),
+                    target: out("Organization", "Lumen Labs"),
+                    confidence: None,
+                },
             ],
         }];
         let r = score(&gold, &reference, &outputs);

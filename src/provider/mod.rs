@@ -82,8 +82,7 @@ impl ProviderRegistry {
     }
 
     pub fn register(&mut self, provider: Arc<dyn ModelProvider>) {
-        self.providers
-            .insert(provider.name().to_string(), provider);
+        self.providers.insert(provider.name().to_string(), provider);
     }
 
     pub fn set_default(&mut self, name: impl Into<String>) {
