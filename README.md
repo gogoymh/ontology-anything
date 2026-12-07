@@ -45,9 +45,9 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 |   |   |
 |---|---|
 | **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
-| **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces a schema for you in two passes. |
+| **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you from the first chunk. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
-| **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
+| **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v3` default, `grounded_v2` and `map_reduce_v1` included). |
@@ -59,7 +59,7 @@ cargo install --git https://github.com/gogoymh/ontology-anything   # or download
 ontology-anything doctor                                           # shows anything your machine is missing
 ```
 
-You can try it without an API key. From a clone, run it offline and Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
+You can try it without an API key. From a clone, run it offline and Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, and HTML or Markdown tables with zero model calls:
 
 ```bash
 ontology-anything extract examples/team.csv --schema examples/team.schema.yaml --offline
@@ -103,8 +103,8 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
   -F 'options={
     "schema_mode": "hybrid",
     "output_format": "property_graph",
-    "extraction_strategy": "map_reduce_v1",
-    "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash" }
+    "extraction_strategy": "grounded_v3",
+    "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash-lite" }
   }'
 ```
 
@@ -193,25 +193,27 @@ for seg in &doc.segments {
 
 ## How It Works
 
-A BLAKE3 cache answers repeat requests with zero AI calls. On a miss, the default `grounded_v2` strategy hands each part of the input to the cheapest path that can do it, and keeps a fact only when Rust finds its evidence in the source.
+A BLAKE3 cache answers repeat requests with zero AI calls. On a miss, the default `grounded_v3` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and plain sentences on its own. A small model sees only what is left, and its answers count only when Rust finds the evidence in the source.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
-  <img src="docs/assets/how-it-works-light.png" alt="grounded_v2 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of deterministic table parsing and a small citing model, an evidence verifier, agreement and confidence checks with capped escalation to a larger model, held facts with reasons, and Union-Find resolution into the output format" width="100%">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v3 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers, a symbolic fast path and a small model that only sees residual sentences, OCR and speech; facts proven by Rust go straight to resolution, model facts pass an evidence verifier with media consensus, agreement and confidence checks with capped escalation, held facts with reasons, and Union-Find resolution into the output format" width="100%">
 </picture>
 
 <details>
 <summary><strong>Stage details</strong></summary>
 
-0. **Preprocess.** Sentence-aware text chunking, aspect-preserving image downscaling, audio windowing, and `ffmpeg` keyframe plus audio-track extraction for video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
-1. **Deterministic rung.** Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables. A model is asked at most once to map headers Rust can't place; everything else costs zero AI calls.
-2. **Small-model rung.** Prose, OCR, and speech go to `google/gemini-2.5-flash-lite` (audio uses `google/gemini-3-flash-preview`). Chunks are batched, and the model answers in a compact line format that cites evidence units by id. SimHash skips near-duplicate chunks, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
-3. **Evidence verifier.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then a bounded edit distance, then the neighboring unit. Relations must match the schema's `source` and `target` types.
-4. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
-5. **Held facts.** Anything that fails goes to `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently.
-6. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases, then the merged `OntologyIR` is written out in the output format you asked for.
+0. **Preprocess.** Documents become located segments, text is split into sentences, images are downscaled, audio is windowed, and `ffmpeg` pulls keyframes and the audio track from video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
+1. **Structured parsers.** Rust streams CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML tables and Markdown tables row by row, without loading the whole table. A model is asked at most once to map headers Rust can't place. Everything else costs zero AI calls.
+2. **Symbolic fast path.** In `strict` mode, the schema compiles into English and Korean rules that pull declarative facts ("Alex Chen leads Core Platform") straight from each sentence. The same pass drops prompt injections, protocol spoofs and metric filler. If a rule matches but a name fails the entity-boundary check, the whole sentence is marked residual instead of half-extracted.
+3. **Small model.** Only residual sentences, OCR and speech go to `google/gemini-2.5-flash-lite` (audio uses `google/gemini-3-flash-preview`). Entities Rust already found are sent along as anchors. The model answers in a compact line format that cites evidence units by id. SimHash skips near-duplicate paragraphs, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
+4. **Evidence verifier.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then a bounded edit distance, then the neighboring unit. Audio rejects fuzzy-only matches, since speech recognition can drift on names. Relations must match the schema's `source` and `target` types. Facts from steps 1 and 2 are already proven by Rust and skip this step with confidence 1.0.
+5. **Media consensus.** For audio, a second model must also hear each name. For video, a name heard only in the soundtrack must be confirmed by the audio model or spelled the same on screen. Then the symbolic rules run again over verified OCR and transcript lines to recover relations without another call.
+6. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
+7. **Held facts.** Anything that fails goes to `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently.
+8. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases. When every fact was proven by Rust, `property_graph` JSON is written straight from the arena with no intermediate copy. Otherwise the merged `OntologyIR` is written in the format you asked for.
 
-The previous `map_reduce_v1` strategy (extract every chunk with one large model, then resolve and repair) is still registered as a baseline. Select it with `"extraction_strategy": "map_reduce_v1"`.
+Earlier strategies stay registered as baselines: `grounded_v2` (the same evidence checks without the symbolic pass or media consensus) and `map_reduce_v1` (one large model per chunk, then resolve and repair). Pick one with `"extraction_strategy"`.
 
 Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`.
 
@@ -242,11 +244,13 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "map_reduce_v1",
+    "extraction_strategy": "grounded_v3",
     "cache_hit": false,
     "provider": "openrouter",
-    "model_used": "google/gemini-2.5-flash",
-    "elapsed_ms": 380
+    "model_used": "google/gemini-2.5-flash-lite",
+    "elapsed_ms": 380,
+    "ai_calls": 1,
+    "route": "small"
   },
   "entities": [
     {
@@ -330,11 +334,13 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "map_reduce_v1",
+    "extraction_strategy": "grounded_v3",
     "cache_hit": false,
     "provider": "openrouter",
-    "model_used": "google/gemini-2.5-flash",
-    "elapsed_ms": 380
+    "model_used": "google/gemini-2.5-flash-lite",
+    "elapsed_ms": 380,
+    "ai_calls": 1,
+    "route": "small"
   },
   "@graph": [
     {
@@ -372,11 +378,13 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "map_reduce_v1",
+    "extraction_strategy": "grounded_v3",
     "cache_hit": false,
     "provider": "openrouter",
-    "model_used": "google/gemini-2.5-flash",
-    "elapsed_ms": 380
+    "model_used": "google/gemini-2.5-flash-lite",
+    "elapsed_ms": 380,
+    "ai_calls": 1,
+    "route": "small"
   },
   "source": {
     "title": "Architecture Review Note",
@@ -467,23 +475,23 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 ### Accuracy & Cold-Cache Efficiency (`grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v3`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **17.2 s**, delivering **>4,000×** composite efficiency over `grounded_v2` and **>737,000×** over `map_reduce_v1` with **0 unsupported facts** out of 46,402 emitted.
+Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v3`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **20.4 s**, delivering **3,959×** composite efficiency over `grounded_v2` and **724,854×** over `map_reduce_v1` with **0 unsupported facts** out of 46,420 emitted.
 
 | Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
 |---|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,402) | **∞× lower** | **∞× lower** |
-| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.991 / R 0.992) | **+0.053** | **+0.259** |
-| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.972) | **+0.096** | **+0.307** |
-| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000172** ($0.0388 total, 94 calls) | **9.4× cheaper** | **207.9× cheaper** |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **51 ms** (p95: 10,574 ms) | **194.3× faster** | **709.1× faster** |
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **∞× lower** | **∞× lower** |
+| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **+0.054** | **+0.260** |
+| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **+0.097** | **+0.307** |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | **9.3× cheaper** | **206.0× cheaper** |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | **192.7× faster** | **703.2× faster** |
 | **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **4,028.9** *(vs v2)* / **737,651** *(vs v1)* | **4,028.9×** | **737,651×** |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | **3,959.0×** | **724,854×** |
 
 | Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v3` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
 | **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (0.000%) | **0.991 / 0.984 (0.000%)** |
 | **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (0.000%) | **0.997 / 0.959 (0.000%)** |
-| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (0.000%) | **0.988 / 0.986 (0.000%)** |
+| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (0.000%) | **0.990 / 0.987 (0.000%)** |
 | **`image`** *(rendered slides & boards)* | 15 | 1.000 / 1.000 (0.000%) | **1.000 / 1.000 (0.000%)** |
 | **`audio`** *(synthesized speech clips, dual-model acoustic consensus)* | 15 | 0.968 / 0.932 (4.348%) | **0.950 / 0.905 (0.000%)** |
 | **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | 0.967 / 0.809 (2.041%) | **0.957 / 0.915 (0.000%)** |
@@ -492,19 +500,22 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v3 --check
 ```
 
-### Runtime, Scale & Stress Microbenchmarks (7 Suites)
+### Runtime, Scale & Stress Microbenchmarks (10 Suites)
 
 `cargo run --release --bin ontology_bench -- --check` on Apple M5 Max (offline deterministic provider, `simulated_ai_ms=5ms`):
 
 | Suite | Result |
 |---|---|
-| **1 · Multimodal E2E & BLAKE3 Cache** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **1,975×** faster (`103.08 ms` → `0.052 ms` on video) |
-| **2 · Preprocessing (CPU-only)** | text `0.009 ms` (563 MB/s) · 1080p PNG `34.13 ms` · 3 s WAV `0.002 ms` · 3 s MP4 `69.05 ms` |
-| **3 · Entity Resolution & Validation (50 → 5,000)** | 500 entities in **`3.16 ms`** (**36.4×** faster than $O(N^2)$) · **5,000 entities** in **`17.02 ms`** (**96.9%** dedup, `0.032 ms` validate, **0** violations) |
-| **4 · Concurrency & Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **1,009.1 req/s** · p95 `23.68 ms` |
-| **5 · Deterministic Parsers & Verifier** | CSV **2.11M rows/s** · Markdown **1.65M rows/s** · JSONL **537K rows/s** · YAML **235K rows/s** · Evidence Verifier **1.95M checks/s** |
-| **6 · Incremental Chunk Cache & SimHash** | 10-chunk doc (1 chunk edited): 10 → **1** AI call (**10.0×** faster) · SimHash **205K ops/s** |
-| **7 · Multi-Format Serialization (500 ents)** | `property_graph` `0.329 ms` (3,039 ops/s) · `json_ld` `0.492 ms` (2,032 ops/s) · `auto_ontology_mcp` `0.580 ms` (1,725 ops/s) |
+| **1 · Multimodal E2E & BLAKE3 Cache** | **100%** warm hit rate (70/70), **0** warm AI calls, up to **1,109×** faster (`89.45 ms` → `0.081 ms` on video) |
+| **2 · Preprocessing (CPU-only)** | text `0.013 ms` (409 MB/s) · 1080p PNG `40.69 ms` · 3 s WAV `0.003 ms` · 3 s MP4 `65.77 ms` |
+| **3 · Entity Resolution & Validation (50 → 5,000)** | 500 entities in **`9.51 ms`** · **5,000 entities** in **`22.61 ms`** (**99.0%** dedup, `0.011 ms` validate, **0** violations) |
+| **4 · Concurrency & Backpressure** | 24 concurrent vs. limit 8: **8** OK, **16** `429`, **0** errors · **977.9 req/s** · p95 `24.42 ms` |
+| **5 · Deterministic Parsers & Verifier** | CSV **2.14M rows/s** · Markdown **1.68M rows/s** · JSONL **560K rows/s** · YAML **303K rows/s** · Evidence Verifier **1.87M checks/s** |
+| **6 · Incremental Chunk Cache & SimHash** | 10-chunk doc (1 chunk edited): 10 → **1** AI call (**10.1×** faster) · SimHash **287K ops/s** |
+| **7 · Multi-Format Serialization (500 ents)** | `property_graph` `0.214 ms` (4,664 ops/s) · `json_ld` `0.272 ms` (3,676 ops/s) · `auto_ontology_mcp` `0.234 ms` (4,281 ops/s) |
+| **8 · Symbolic Fast Path & Injection Filter** | 2,000 EN/KO sentences in `20.02 ms` (**99.9K sents/s**) · **100%** covered · **400** injections blocked |
+| **9 · Extended Structured Parsers** | XML **2.03M rows/s** · HTML tables **2.92M rows/s** · TOML **2.65M rows/s** · streaming CSV **4.68M rows/s** |
+| **10 · 10,000-Entity Graph & Streaming Heap** | 10,000 entities → 52 merged in `34.17 ms` · 1,000-row CSV peak heap `2,853 KiB` (v2) → **`1,757 KiB`** (v3, **1.62×** smaller) |
 
 Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-results.md](docs/benchmark-results.md) · Sample guide: [docs/benchmark.md](docs/benchmark.md)
 
@@ -620,7 +631,7 @@ Every test and benchmark runs offline with deterministic mock providers. No API 
 cargo test --workspace                                   # unit, integration, CLI and oa-convert
 cargo test --test cli                                    # the ontology-anything binary, end to end
 cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
-cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & scale benchmark with thresholds
+cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & scale benchmark with thresholds
 ```
 
 <details>
@@ -644,7 +655,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 │   ├── cache/               # BLAKE3-keyed LRU cache
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
-│   ├── pipeline/            # grounded_v2 (default), map_reduce_v1 baseline, resolver, validator
+│   ├── pipeline/            # grounded_v3 (default), grounded_v2 and map_reduce_v1 baselines, resolver, validator
 │   ├── preprocess/          # Modality detection, media and document preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser

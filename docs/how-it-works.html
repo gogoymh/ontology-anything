@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Source of the README "How It Works" figure (default strategy: grounded_v2).
+  Source of the README "How It Works" figure (default strategy: grounded_v3).
   Render with scripts/render_how_it_works.sh, which screenshots this page in light and
   dark themes into docs/assets/how-it-works-{light,dark}.png.
   Open it with #dark to preview the dark theme.
@@ -127,7 +127,7 @@
 
 <header>
   <div class="eyebrow">How it works</div>
-  <h1>grounded_v2 <span>· every fact needs evidence Rust can find</span></h1>
+  <h1>grounded_v3 <span>· each fact takes the cheapest path that can prove it</span></h1>
 </header>
 
 <!-- ───────── Request path (top row) ───────── -->
@@ -135,7 +135,7 @@
 
 <div class="card" style="left:48px; top:146px; width:230px; height:104px">
   <h3>Upload</h3>
-  <p>Text, image, audio or video over HTTP or gRPC</p>
+  <p>Any file over HTTP, gRPC or the CLI</p>
 </div>
 
 <div class="card" style="left:338px; top:146px; width:230px; height:104px">
@@ -162,28 +162,35 @@
 
 <div class="card" style="left:48px; top:450px; width:230px; height:166px">
   <h3><span class="num" style="background:var(--ink-3)">0</span>Preprocess</h3>
-  <p>Sentence-aware chunks, downscaled images, audio windows, video keyframes.</p>
-  <p>Schema compiled, or induced once in <span class="mono">auto</span> mode.</p>
+  <p>Located document segments, sentences, images, audio windows, keyframes.</p>
+  <p>Schema compiled, or induced in <span class="mono">auto</span> mode.</p>
 </div>
 
 <!-- routing ladder -->
 <div class="lane-label" style="left:338px; top:338px">Routing ladder</div>
 
-<div class="card tinted green" style="left:338px; top:368px; width:330px; height:142px">
-  <h3><span class="num">1</span>Deterministic <span class="tag">0 AI calls</span></h3>
-  <p>Rust parses CSV, TSV, JSON, JSONL, YAML and Markdown tables. A model maps unknown headers at most once.</p>
+<div class="card tinted green" style="left:338px; top:368px; width:330px; height:120px">
+  <h3><span class="num">1</span>Structured parsers <span class="tag">0 AI calls</span></h3>
+  <p>Rust streams CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables row by row.</p>
 </div>
 
-<div class="card tinted blue" style="left:338px; top:540px; width:330px; height:176px">
-  <h3><span class="num">2</span>Small model</h3>
-  <p>Prose, OCR and speech go to <span class="mono">gemini-2.5-flash-lite</span>, which answers in compact lines that cite evidence units <span class="mono">[s3]</span>.</p>
-  <p>SimHash, pHash and a chunk cache skip repeated work.</p>
+<div class="card tinted green" style="left:338px; top:506px; width:330px; height:134px">
+  <h3><span class="num">2</span>Symbolic fast path <span class="tag">0 AI calls</span></h3>
+  <p>Schema-compiled English and Korean rules pull declarative facts and drop prompt injections. Unclear sentences move on.</p>
 </div>
 
-<div class="card tinted violet" style="left:728px; top:450px; width:250px; height:166px">
+<div class="card tinted blue" style="left:338px; top:676px; width:330px; height:178px">
+  <h3><span class="num">3</span>Small model</h3>
+  <p>Only residual sentences, OCR and speech reach <span class="mono">gemini-2.5-flash-lite</span>, with known entities as anchors. It cites evidence units <span class="mono">[s3]</span>.</p>
+  <p>SimHash, pHash and a chunk cache skip repeats.</p>
+</div>
+
+<div class="edge blue" style="left:516px; top:647px; color:var(--blue)">residual</div>
+
+<div class="card tinted violet" style="left:728px; top:406px; width:250px; height:240px">
   <h3>Evidence verifier</h3>
-  <p>Every name must appear in its cited unit: exact, then fuzzy, then the next unit.</p>
-  <p>Relations must fit the schema.</p>
+  <p>Every model-named fact must appear in its cited unit: exact, then fuzzy, then the next unit. Relations must fit the schema.</p>
+  <p>Audio names must be heard by a second model. Video relations are recovered from verified OCR and speech.</p>
 </div>
 
 <div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
@@ -192,23 +199,24 @@
 </div>
 
 <div class="card tinted amber" style="left:1038px; top:690px; width:236px; height:164px">
-  <h3><span class="num">3</span>Escalation</h3>
+  <h3><span class="num">4</span>Escalation</h3>
   <p>Only disputed candidates go to the larger model, capped at <b style="color:var(--amber)">10%</b> of the document's candidates.</p>
 </div>
 
 <div class="card" style="left:1334px; top:450px; width:218px; height:166px">
   <h3>Resolve &amp; serialize</h3>
-  <p>Union-Find merges names and aliases, then writes the IR in the format you asked for.</p>
+  <p>Union-Find merges names and aliases. A property graph streams straight from the arena.</p>
 </div>
 
 <div class="card dashed" style="left:728px; top:690px; width:250px; height:164px">
   <h3 style="color:var(--rose)">Held with a reason</h3>
-  <p class="mono" style="line-height:1.6">evidence_not_found<br>type_conflict<br>low_agreement<br>escalation_cap</p>
+  <p class="mono" style="line-height:1.6">evidence_not_found<br>type_conflict<br>low_agreement<br>inferred_only<br>escalation_cap</p>
 </div>
 
+<div class="edge green" style="left:868px; top:364px">proven by Rust · confidence 1.0</div>
 <div class="edge amber" style="left:1064px; top:640px">disputed</div>
 <div class="edge amber" style="left:1194px; top:640px">decided</div>
-<div class="edge rose" style="left:864px; top:640px">no evidence</div>
+<div class="edge rose" style="left:864px; top:656px">no evidence</div>
 <div class="edge rose" style="left:986px; top:796px">over cap</div>
 
 <!-- ───────── wires ───────── -->
@@ -216,6 +224,7 @@
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--arrow)"/></marker>
     <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--green)"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker>
     <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--rose)"/></marker>
     <marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--amber)"/></marker>
   </defs>
@@ -229,12 +238,19 @@
   <path d="M753 252 V292 Q753 300 745 300 H171 Q163 300 163 308 V446" marker-end="url(#a)"/>
 
   <!-- preprocess to rungs -->
-  <path d="M280 533 H302 Q310 533 310 525 V447 Q310 439 318 439 H334" marker-end="url(#a)"/>
-  <path d="M280 533 H302 Q310 533 310 541 V620 Q310 628 318 628 H334" marker-end="url(#a)"/>
+  <path d="M280 533 H302 Q310 533 310 525 V436 Q310 428 318 428 H334" marker-end="url(#a)"/>
+  <path d="M280 533 H302 Q310 533 310 541 V565 Q310 573 318 573 H334" marker-end="url(#a)"/>
+  <path d="M310 573 V757 Q310 765 318 765 H334" marker-end="url(#a)"/>
 
-  <!-- rungs to verifier -->
-  <path d="M670 439 H692 Q700 439 700 447 V525 Q700 533 708 533 H724" marker-end="url(#a)"/>
-  <path d="M670 628 H692 Q700 628 700 620 V541 Q700 533 708 533 H724" />
+  <!-- symbolic residual down to small model -->
+  <path class="blue" style="stroke:var(--blue)" d="M503 642 V671" marker-end="url(#b)"/>
+
+  <!-- rungs 1 and 2: proven in Rust, straight to resolve -->
+  <path class="hit" d="M670 428 H692 Q700 428 700 420 V396 Q700 388 708 388 H1296 Q1304 388 1304 396 V507 Q1304 515 1312 515 H1330" marker-end="url(#g)"/>
+  <path class="hit" d="M670 573 H692 Q700 573 700 565 V420"/>
+
+  <!-- small model to verifier -->
+  <path d="M670 765 H692 Q700 765 700 757 V614 Q700 606 708 606 H724" marker-end="url(#a)"/>
 
   <!-- verifier to agreement -->
   <path d="M980 533 H1034" marker-end="url(#a)"/>
@@ -244,13 +260,13 @@
   <path class="esc" d="M1182 686 V622" marker-end="url(#y)"/>
 
   <!-- agreement to resolve -->
-  <path d="M1276 533 H1330" marker-end="url(#a)"/>
+  <path d="M1276 555 H1330" marker-end="url(#a)"/>
 
   <!-- resolve up to output -->
   <path d="M1443 448 V254" marker-end="url(#a)"/>
 
   <!-- held edges -->
-  <path class="held" d="M853 618 V686" marker-end="url(#r)"/>
+  <path class="held" d="M853 648 V686" marker-end="url(#r)"/>
   <path class="held" d="M1036 768 H982" marker-end="url(#r)"/>
 </svg>
 </body>

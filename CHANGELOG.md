@@ -7,6 +7,7 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- The `grounded_v3` symbolic fast path split prose it did not understand into garbled names ("Clara quietly") and kept them as verified facts. Each name now has to pass an entity-boundary check, and a sentence with a failed span goes to the model whole.
 - BOM-less UTF-16 was still rejected when its Korean was in NFD (conjoining jamo, as macOS writes it) or full of syllables like `대` and `가` that put a NUL in the high byte. Both byte orders are now decoded and the one that reads as text wins.
 - In HTML, a `<` or `>` inside a quoted attribute (`title='a<b'`) ended the tag early, so a team table lost its rows or needed a model offline. A table `<caption>` now reads as the table's title, not prose.
 - Korean or other CJK text in UTF-16 without a byte-order mark or charset was rejected as binary, because few of its bytes are NUL. The byte order now comes from where most NULs fall, and the file is accepted only if it decodes to readable text.
@@ -21,6 +22,8 @@ All notable changes to this project are listed here. The format follows
 - HTML tables whose cells hold `<p>` or `<div>` were split into one line per cell, so they went to the model. A `<` inside a `<script>` or `<style>` hid the rest of the page.
 
 ### Added
+- `grounded_v3` is the new default strategy. Rust streams XML, HTML tables and TOML alongside the earlier table formats, a schema-compiled English and Korean symbolic pass extracts declarative sentences and drops prompt injections in `strict` mode, and the small model only sees the sentences left over. Audio names need a second model's agreement, and video relations are recovered from verified OCR and speech. On the v3.0.0 gold set it reaches entity F1 0.992 and relation F1 0.975 with 0 unsupported facts. `grounded_v2` and `map_reduce_v1` stay as baselines.
+- `ontology_bench` has 10 runtime suites, adding the symbolic fast path, the new structured parsers and a 10,000-entity heap profile.
 - HWP 5.0 and HWPX input. We wrote both readers from Hancom's public format documents and used no third-party HWP code. A small compound-file reader of our own opens HWP files, and the HWPX reader parses the OWPML XML parts directly. Each paragraph keeps its index and outline heading, each table row becomes one segment, the readers skip page headers and footers, and a password-protected or distribution-only file fails with a message that says so.
 - Document input: PDF, DOCX, PPTX, XLSX, EPUB and EML, through the new `oa-convert` workspace crate (pure Rust, usable on its own as a library or the `oa-convert` CLI). It is behind the default-on `documents` cargo feature.
 - Provenance can carry `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` and `section`. Unset fields stay out of the JSON, so earlier outputs are byte-identical. auto-ontology-mcp `_locator` uses them too.
