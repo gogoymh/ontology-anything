@@ -606,3 +606,33 @@ fn chrome_vertical_rl_keeps_tate_chu_yoko_digits_and_drops_ruby() {
         }
     }
 }
+
+#[test]
+fn chrome_horizontal_ruby_is_left_out() {
+    let docs = gold();
+    let docs: Vec<&Doc> = docs.iter().filter(|d| d.has("horizontal-ruby")).collect();
+    assert!(!docs.is_empty(), "no horizontal ruby document");
+    for d in docs {
+        assert!(!d.ruby.is_empty(), "{} lists no ruby", d.file);
+        let text = ours(d);
+        let s = score(d, &text);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} lost text or order (text {:.2}, order {:.2}):\n{text}",
+            d.file,
+            s.text,
+            s.order
+        );
+        // Every body line comes out whole, base glyphs under long ruby included, and
+        // nothing else is a line: ruby never stands as a line before the body.
+        let lines: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+        assert_eq!(lines, d.order, "{}:\n{text}", d.file);
+        for r in &d.ruby {
+            assert!(
+                !text.contains(r.as_str()),
+                "{}: ruby {r:?} read into the text:\n{text}",
+                d.file
+            );
+        }
+    }
+}

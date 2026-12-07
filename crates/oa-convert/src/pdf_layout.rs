@@ -47,6 +47,12 @@ const MIN_STACK: usize = 3;
 const STACK_STEP: f64 = 1.35;
 /// Ruby (furigana) is set at most this fraction of the size of the text it reads.
 const RUBY_SIZE: f64 = 0.6;
+/// Ruby over horizontal text stands on a baseline this many body font sizes above the
+/// body's (the body glyphs' ascent, give or take the font). A line of small print set
+/// above body text with ordinary leading sits further up, a superscript lower.
+const RUBY_RISE: std::ops::RangeInclusive<f64> = 0.6..=1.1;
+/// A CJK glyph wider than this many font sizes has a misread width.
+const CJK_MAX_WIDTH: f64 = 1.5;
 /// Ruby longer than its base overhangs a column's first or last glyph by up to this many
 /// of the column's font sizes.
 const EDGE: f64 = 2.0;
@@ -104,7 +110,11 @@ impl OutputDev for Collector {
         }
         // Some producers leave widths out of the font (Chrome subsets, Quartz `W` ranges
         // that `pdf-extract` skips); half an em is closer than zero for those glyphs.
-        let w = if width > 0.0 {
+        // Chrome's synthetic-bold and ruby subsets of 2048-unit fonts come out about two
+        // ems wide; one CJK character never is, so it gets its one em back.
+        let w = if width > CJK_MAX_WIDTH && is_cjk(ch) {
+            size
+        } else if width > 0.0 {
             width * size
         } else {
             0.5 * size
@@ -247,6 +257,7 @@ impl Collector {
         if !stacked.is_empty() {
             join_columns(&mut vertical, stacked);
         }
+        drop_horizontal_ruby(&mut glyphs);
         let inked = vertical
             .iter()
             .filter(|g| !g.text.trim().is_empty())
@@ -645,6 +656,122 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> V
         );
     }
     out
+}
+
+/// Baselines of horizontal text: glyph indices sorted by x, with their baseline and the
+/// median font size. Blank glyphs are left out.
+struct Baseline {
+    y: f64,
+    size: f64,
+    members: Vec<usize>,
+}
+
+fn baselines(glyphs: &[Glyph]) -> Vec<Baseline> {
+    let mut order: Vec<usize> = (0..glyphs.len())
+        .filter(|&k| !glyphs[k].text.trim().is_empty())
+        .collect();
+    order.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
+    let mut out: Vec<Baseline> = Vec::new();
+    for k in order {
+        let g = &glyphs[k];
+        match out.last_mut() {
+            Some(b) if (g.y - b.y).abs() < 0.2 * g.size => b.members.push(k),
+            _ => out.push(Baseline {
+                y: g.y,
+                size: 0.0,
+                members: vec![k],
+            }),
+        }
+    }
+    for b in &mut out {
+        b.members
+            .sort_by(|&p, &q| glyphs[p].x.total_cmp(&glyphs[q].x));
+        b.size = median(b.members.iter().map(|&k| glyphs[k].size).collect());
+    }
+    out
+}
+
+/// Leaves out ruby (furigana) set over horizontal text: runs of CJK glyphs at most
+/// [`RUBY_SIZE`] of the size of a body line whose baseline is [`RUBY_RISE`] body sizes
+/// below theirs, lying over that line. Chrome puts each ruby on a baseline of its own just
+/// above the body's ascent, so without this it reads as a line before the body. Ruby
+/// longer than its base spreads the base glyphs apart; their gap under the ruby closes so
+/// the base stays one word.
+fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
+    if glyphs.len() < 2 || !glyphs.iter().any(|g| is_cjk(&g.text)) {
+        return;
+    }
+    let lines = baselines(glyphs);
+    let largest = lines.iter().map(|l| l.size).fold(0.0, f64::max);
+    let mut drop = vec![false; glyphs.len()];
+    // Ruby runs (x0, x1) over each body line, by line index.
+    let mut over: Vec<Vec<(f64, f64)>> = vec![Vec::new(); lines.len()];
+    for line in &lines {
+        // Runs: neighbours of one size, under one of their ems apart.
+        let runs = line.members.chunk_by(|&a, &b| {
+            let (a, b) = (&glyphs[a], &glyphs[b]);
+            (a.size - b.size).abs() < 0.2 * a.size && b.x - (a.x + a.w) < a.size
+        });
+        for run in runs {
+            if !run.iter().all(|&k| is_cjk(&glyphs[k].text)) {
+                continue;
+            }
+            let first = &glyphs[run[0]];
+            let last = &glyphs[run[run.len() - 1]];
+            let (x0, x1, size) = (first.x, last.x + last.w, first.size);
+            if size > RUBY_SIZE * largest {
+                continue;
+            }
+            // The body line below: baselines are sorted, so look only a little past this one.
+            let lo = lines.partition_point(|l| l.y <= line.y);
+            let body = lines[lo..]
+                .iter()
+                .enumerate()
+                .take_while(|(_, l)| l.y - line.y <= RUBY_RISE.end() * largest)
+                .find(|(_, l)| {
+                    let (b0, b1) = line_extent(glyphs, l);
+                    size <= RUBY_SIZE * l.size
+                        && RUBY_RISE.contains(&((l.y - line.y) / l.size))
+                        && x0 >= b0 - 0.5 * l.size
+                        && x1 <= b1 + 0.5 * l.size
+                });
+            if let Some((i, _)) = body {
+                for &k in run {
+                    drop[k] = true;
+                }
+                over[lo + i].push((x0, x1));
+            }
+        }
+    }
+    let ruby = drop.iter().filter(|&&d| d).count();
+    if ruby == 0 {
+        return;
+    }
+    for (line, runs) in lines.iter().zip(&over) {
+        for pair in line.members.windows(2) {
+            let (a, b) = (&glyphs[pair[0]], &glyphs[pair[1]]);
+            let (end, next) = (a.x + a.w, b.x);
+            if end < next
+                && next - end < a.size
+                && runs.iter().any(|&(r0, r1)| r0 <= end && next <= r1)
+            {
+                glyphs[pair[0]].w = next - glyphs[pair[0]].x;
+            }
+        }
+    }
+    let mut k = 0;
+    glyphs.retain(|_| {
+        k += 1;
+        !drop[k - 1]
+    });
+    debug!(ruby, left = glyphs.len(), "pdf horizontal ruby left out");
+}
+
+/// The left and right edge of a baseline's glyphs.
+fn line_extent(glyphs: &[Glyph], line: &Baseline) -> (f64, f64) {
+    let first = &glyphs[line.members[0]];
+    let last = &glyphs[line.members[line.members.len() - 1]];
+    (first.x, last.x + last.w)
 }
 
 /// Em cells of combined digits (tate-chu-yoko) between baselines `y0` and `y1` of a
@@ -1469,6 +1596,71 @@ mod tests {
             glyphs.push(g);
         }
         assert_eq!(page(glyphs).text(), "水温は12月に");
+    }
+
+    /// A line of glyphs of one size from `x`, each `pitch` apart.
+    fn line(x: f64, y: f64, size: f64, pitch: f64, text: &str) -> Vec<Glyph> {
+        text.chars()
+            .enumerate()
+            .map(|(i, c)| Glyph {
+                x: x + pitch * i as f64,
+                y,
+                w: size,
+                size,
+                text: c.to_string(),
+            })
+            .collect()
+    }
+
+    #[test]
+    fn horizontal_ruby_over_body_is_left_out() {
+        // Chrome: 調査団は[帳面]に, ruby ちょうめん at half size 0.94 em above the
+        // baseline, longer than its base, which is spread 3 pt apart.
+        let mut glyphs = line(100.0, 143.25, 12.0, 12.0, "調査団は");
+        glyphs.extend(line(148.0, 143.25, 12.0, 15.0, "帳面"));
+        glyphs.extend(line(175.0, 143.25, 12.0, 12.0, "に"));
+        glyphs.extend(line(146.5, 132.0, 6.0, 6.0, "ちょうめん"));
+        // The next line has ruby too, over its first glyph.
+        glyphs.extend(line(100.0, 170.0, 12.0, 12.0, "柳の木"));
+        glyphs.extend(line(97.0, 158.75, 6.0, 6.0, "やなぎ"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["調査団は帳面に", "柳の木"], "{text}");
+    }
+
+    #[test]
+    fn small_text_near_body_is_not_horizontal_ruby() {
+        let body =
+            |glyphs: &mut Vec<Glyph>| glyphs.extend(line(100.0, 200.0, 12.0, 12.0, "本文の行です"));
+        // Small print set right above with ordinary leading (1.25 em up).
+        let mut glyphs = line(100.0, 185.0, 7.0, 7.0, "出典の注記");
+        body(&mut glyphs);
+        assert!(page(glyphs).text().contains("出典の注記"));
+        // A superscript, raised a third of an em.
+        let mut glyphs = Vec::new();
+        body(&mut glyphs);
+        glyphs.extend(line(172.0, 196.0, 6.0, 6.0, "注"));
+        assert!(page(glyphs).text().contains('注'));
+        // A note below the line.
+        let mut glyphs = Vec::new();
+        body(&mut glyphs);
+        glyphs.extend(line(100.0, 211.0, 6.0, 6.0, "小さな注"));
+        assert!(page(glyphs).text().contains("小さな注"));
+        // Small Latin at the height of ruby: not furigana.
+        let mut glyphs = Vec::new();
+        body(&mut glyphs);
+        glyphs.extend(line(110.0, 189.0, 6.0, 4.0, "ab"));
+        assert!(page(glyphs).text().contains("ab"));
+        // Small CJK running far past the body line is a line of its own.
+        let mut glyphs = line(
+            100.0,
+            189.0,
+            6.0,
+            6.0,
+            "とても長い小さな文字の行がここに続きます",
+        );
+        body(&mut glyphs);
+        assert!(page(glyphs).text().contains("とても長い小さな文字の行"));
     }
 
     #[test]

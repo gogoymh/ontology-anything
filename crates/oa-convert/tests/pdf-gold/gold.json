@@ -258,6 +258,14 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby>, Arial Unicode MS as CID Identity-H: furigana at half the body size on a baseline of its own just above the body line, centred over base glyphs Chrome spreads apart; a small source note at the end is real text",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby"],
+      "order": ["河川の調査報告", "柳の木は川岸に二十五本ありました。", "調査団は金曜日に濁りを測り、帳面に書きました。", "水温は十二月に三度下がりました。", "夏には岸辺の木が切られ、日陰がなくなりました。", "出典：上流監視グループの記録より。"],
+      "ruby": ["かせん", "ちょうさ", "やなぎ", "にご", "ちょうめん", "きしべ", "ひかげ"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],
