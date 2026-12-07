@@ -556,6 +556,13 @@ fn split_md_row(line: &str, line_start: usize) -> Vec<Cell> {
     cells
 }
 
+/// An ATX heading line: `#` to `######` then a space or the line end.
+fn is_heading_line(l: &str) -> bool {
+    let t = l.trim();
+    let hashes = t.bytes().take_while(|b| *b == b'#').count();
+    (1..=6).contains(&hashes) && t[hashes..].chars().next().is_none_or(char::is_whitespace)
+}
+
 pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
     let mut lines: Vec<(usize, &str)> = Vec::new();
     let mut offset = 0usize;
@@ -566,6 +573,9 @@ pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
     let mut tables = Vec::new();
     let mut prose = Vec::new();
     let mut prose_start: Option<usize> = None;
+    // A run of lines that are only `#` headings (a table's title) holds no facts, so it
+    // is not prose: an offline run with a titled table then needs no model.
+    let mut prose_has_text = false;
     let mut i = 0usize;
     while i < lines.len() {
         let (off, l) = lines[i];
@@ -573,9 +583,10 @@ pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
             && i + 1 < lines.len()
             && is_separator_row(lines[i + 1].1);
         if is_table {
-            if let Some(ps) = prose_start.take() {
+            if let Some(ps) = prose_start.take().filter(|_| prose_has_text) {
                 prose.push((ps, off));
             }
+            prose_has_text = false;
             let lead = l.chars().take_while(|c| c.is_whitespace()).count();
             let headers: Vec<String> = split_md_row(l.trim_start(), off + lead).into_iter().map(|c| c.value).collect();
             let mut rows = Vec::new();
@@ -597,12 +608,13 @@ pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
             i = j;
             continue;
         }
-        if prose_start.is_none() && !l.trim().is_empty() {
-            prose_start = Some(off);
+        if !l.trim().is_empty() {
+            prose_start.get_or_insert(off);
+            prose_has_text |= !is_heading_line(l);
         }
         i += 1;
     }
-    if let Some(ps) = prose_start {
+    if let Some(ps) = prose_start.filter(|_| prose_has_text) {
         prose.push((ps, text.chars().count()));
     }
     (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Markdown, tables, prose })
@@ -935,6 +947,9 @@ mod tests {
         let c = p.tables[0].rows[0][1].as_ref().unwrap();
         assert_eq!(slice(text, c), "Lumen Labs");
         assert_eq!(p.prose.len(), 2);
+        // A heading-only title is not prose.
+        let p = parse_markdown("## Team\n\n| Person | Company |\n|---|---|\n| Mina Park | Lumen Labs |\n\n### Notes\n").unwrap();
+        assert!(p.prose.is_empty(), "{:?}", p.prose);
     }
 
     #[test]

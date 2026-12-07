@@ -16,7 +16,7 @@ const BLOCK_TAGS: &[&str] = &[
 ];
 const SKIP_TAGS: &[&str] = &["script", "style", "head", "noscript", "template", "svg"];
 /// Elements whose body is raw text: a `<` inside them never opens a tag.
-const RAW_TEXT_TAGS: &[&str] = &["script", "style"];
+const RAW_TEXT_TAGS: &[&str] = &["script", "style", "noscript"];
 
 /// Splits HTML into text blocks with heading levels. Whitespace is collapsed.
 pub fn html_to_blocks(html: &str) -> Vec<Block> {
@@ -55,7 +55,16 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
                 i += 1;
                 continue;
             }
-            let Some(end) = html[i..].find('>').map(|e| i + e) else { break };
+            // A tag ends at the first `>` before any other `<`, and its name is followed by
+            // whitespace, `/` or `>`. Anything else (`a<b.`, `x<y and y>z` with a `<` in
+            // between) is text, so an unspaced `<` cannot swallow the rest of the page.
+            let Some(end) = tag_end(&html[i..]).map(|e| i + e) else {
+                if skip_depth == 0 {
+                    cur.push('<');
+                }
+                i += 1;
+                continue;
+            };
             let tag = &html[i + 1..end];
             i = end + 1;
             let closing = tag.starts_with('/');
@@ -94,7 +103,10 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
                 [b'h', d @ b'1'..=b'6'] => Some(d - b'0'),
                 _ => None,
             };
-            if let Some(level) = heading {
+            if heading.is_some() && cell_depth > 0 {
+                // A heading inside a table cell only separates words; the row stays one row.
+                cur.push(' ');
+            } else if let Some(level) = heading {
                 flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
                 cur_heading = if closing { None } else { Some(level) };
             } else if matches!(name.as_str(), "tr" | "table") {
@@ -173,6 +185,43 @@ pub fn html_to_markdown(html: &str) -> String {
     }
     out
 }
+
+/// Offset of the `>` closing the tag that starts at `s[0] == '<'`, or `None` when it
+/// is not a tag: a `<` comes before the `>`, or the name runs into other characters.
+fn tag_end(s: &str) -> Option<usize> {
+    let b = s.as_bytes();
+    if s.starts_with("<!") || s.starts_with("<?") {
+        return s.find('>');
+    }
+    let mut j = 1 + usize::from(b.get(1) == Some(&b'/'));
+    let start = j;
+    while j < b.len() && (b[j].is_ascii_alphanumeric() || matches!(b[j], b':' | b'-' | b'_')) {
+        j += 1;
+    }
+    if j == start || !matches!(b.get(j), Some(c) if c.is_ascii_whitespace() || matches!(c, b'/' | b'>')) {
+        return None;
+    }
+    let name = s[start..j].to_ascii_lowercase();
+    if !name.contains([':', '-']) && !KNOWN_TAGS.contains(&name.as_str()) {
+        return None;
+    }
+    let end = j + s[j..].find('>')?;
+    (!s[j..end].contains('<')).then_some(end)
+}
+
+/// HTML element names. A bare name outside this list (`x<y and y>z`) is text; custom
+/// elements need a `-` and namespaced XML a `:`, so neither is affected.
+const KNOWN_TAGS: &[&str] = &[
+    "a", "abbr", "address", "area", "article", "aside", "audio", "b", "base", "bdi", "bdo", "big", "blockquote", "body",
+    "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "data", "datalist", "dd", "del",
+    "details", "dfn", "dialog", "dir", "div", "dl", "dt", "em", "embed", "fieldset", "figcaption", "figure", "font",
+    "footer", "form", "frame", "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html",
+    "i", "iframe", "img", "input", "ins", "kbd", "label", "legend", "li", "link", "main", "map", "mark", "math", "menu",
+    "meta", "meter", "nav", "nobr", "noscript", "object", "ol", "optgroup", "option", "output", "p", "param", "picture",
+    "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "script", "search", "section", "select", "slot", "small",
+    "source", "span", "strike", "strong", "style", "sub", "summary", "sup", "svg", "table", "tbody", "td", "template",
+    "textarea", "tfoot", "th", "thead", "time", "title", "tr", "track", "tt", "u", "ul", "var", "video", "wbr",
+];
 
 /// Byte offset of `needle` (ASCII) in `hay`, ignoring ASCII case.
 fn find_ascii_ci(hay: &str, needle: &str) -> Option<usize> {
@@ -279,6 +328,19 @@ mod tests {
         assert_eq!(b[1].text, "Hello & welcome");
         assert_eq!(b[2].text, "Bye now");
         assert_eq!(b.len(), 3);
+    }
+
+    #[test]
+    fn unspaced_less_than_is_text() {
+        let b = html_to_blocks("<p>Compare a<b.</p><p>x<y and y>z</p><noscript>a<b</noscript><p>End</p>");
+        let t: Vec<&str> = b.iter().map(|b| b.text.as_str()).collect();
+        assert_eq!(t, ["Compare a<b.", "x<y and y>z", "End"]);
+    }
+
+    #[test]
+    fn heading_in_cell_keeps_row() {
+        let html = "<table><tr><th><h4>name</h4></th><th><h4>role</h4></th></tr><tr><td><h1>Alice</h1></td><td>Lead</td></tr></table>";
+        assert_eq!(html_to_markdown(html), "| name | role |\n|---|---|\n| Alice | Lead |");
     }
 
     #[test]
