@@ -251,6 +251,10 @@ struct WorkerDoc {
     /// Heap high-water mark of this extraction above the heap live before it started.
     #[serde(default)]
     peak_heap_bytes: u64,
+    /// Allocation calls this extraction made; recorded by the sequential memory run,
+    /// where one document at a time owns the allocator.
+    #[serde(default)]
+    allocs: u64,
     output: DocOutput,
 }
 
@@ -405,6 +409,7 @@ async fn run_doc(
     };
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
+    let allocs_base = heap::allocs();
     // Cold path: a fresh strategy (empty chunk cache) for every document.
     let mut gcfg = GroundedV2Config {
         levers,
@@ -441,10 +446,13 @@ async fn run_doc(
         .extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts)
         .await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
-    let peak_heap_bytes = if measure_heap {
-        heap::peak().saturating_sub(heap_base) as u64
+    let (peak_heap_bytes, allocs) = if measure_heap {
+        (
+            heap::peak().saturating_sub(heap_base) as u64,
+            heap::allocs().saturating_sub(allocs_base) as u64,
+        )
     } else {
-        0
+        (0, 0)
     };
     // Scoring happens outside the memory window.
     let res = res.and_then(|b| {
@@ -473,6 +481,7 @@ async fn run_doc(
         unpriced_models: usage.unpriced_models.into_iter().collect(),
         stats,
         peak_heap_bytes,
+        allocs,
         ..Default::default()
     };
     match res {
@@ -496,7 +505,10 @@ async fn run_doc(
         wd.ai_calls,
         wd.cost_usd,
         if measure_heap {
-            format!("  heap {:>7.1} KiB", peak_heap_bytes as f64 / 1024.0)
+            format!(
+                "  heap {:>7.1} KiB  allocs {allocs}",
+                peak_heap_bytes as f64 / 1024.0
+            )
         } else {
             String::new()
         },
@@ -785,9 +797,45 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
     }
 }
 
-/// Replayed cold latency counts only recorded model time on the virtual clock, so a
-/// document that needs no model call waits 0 ms. Latency ratios divide by at least one
-/// cassette tick (1 ms, the resolution latencies are recorded in) so the index stays finite.
+/// Local compute charged per allocation call. The virtual clock stands still while the
+/// engine computes, so it counts only recorded model latency; local work is added from
+/// the allocation count of the sequential memory run, which is the same on every run and
+/// every machine. 100 ns is the slow end of what text and structured documents measured
+/// on an Apple M-series release build (50-100 ns per allocation, 2-3 ms for a median
+/// document), so the charge rounds latency up, never down. ffmpeg runs for audio and video
+/// happen outside the allocator and are not charged; those documents wait about 10 s on
+/// model calls, so the gap stays under 1%.
+pub const LOCAL_NS_PER_ALLOC: f64 = 100.0;
+
+/// Adds each document's local compute (its allocation count in the memory run times
+/// `LOCAL_NS_PER_ALLOC`) to its virtual-clock latency in the timed run.
+fn charge_local_compute(run: &mut WorkerResult, memory_run: &WorkerResult) {
+    let allocs: std::collections::HashMap<&str, u64> = memory_run
+        .docs
+        .iter()
+        .map(|d| (d.id.as_str(), d.allocs))
+        .collect();
+    let (mut charged_ms, mut total_allocs) = (0.0, 0u64);
+    for d in &mut run.docs {
+        let n = allocs.get(d.id.as_str()).copied().unwrap_or(0);
+        let ms = local_compute_ms(n);
+        d.allocs = n;
+        d.latency_ms += ms;
+        charged_ms += ms;
+        total_allocs += n;
+    }
+    let wall_ms: f64 = memory_run.docs.iter().map(|d| d.latency_ms).sum();
+    eprintln!(
+        "  local compute: {total_allocs} allocations x {LOCAL_NS_PER_ALLOC} ns = {charged_ms:.1} ms charged on the virtual clock (memory run wall: {wall_ms:.1} ms, ffmpeg included)"
+    );
+}
+
+fn local_compute_ms(allocs: u64) -> f64 {
+    allocs as f64 * LOCAL_NS_PER_ALLOC / 1e6
+}
+
+/// Safety net for a run without a memory run (no allocation counts): latency ratios divide
+/// by at least one cassette tick (1 ms, the resolution latencies are recorded in).
 const LATENCY_FLOOR_MS: f64 = 1.0;
 
 fn latency_ratio(base_ms: f64, ms: f64) -> f64 {
@@ -1136,12 +1184,13 @@ fn verdict(a: &Args) {
         split.split.docs.len()
     );
 
-    let run = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, false);
-    let mut m = metrics(&split, &run, None);
+    let mut run = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, false);
 
     // Determinism: a second, sequential replay must reproduce every non-timing number.
     // It is also the memory run: one document at a time owns the heap counter.
     let rerun = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, true);
+    charge_local_compute(&mut run, &rerun);
+    let mut m = metrics(&split, &run, None);
     let m2 = metrics(&split, &rerun, None);
     m.peak_heap_bytes = m2.peak_heap_bytes;
     m.peak_rss_bytes = m2.peak_rss_bytes;
@@ -1364,7 +1413,9 @@ fn verdict(a: &Args) {
         dataset_version: split.manifest.version.clone(),
         split: a.split.clone(),
         docs: split.split.docs.len(),
-        latency_clock: "virtual: recorded cassette latency on the critical path".into(),
+        latency_clock: format!(
+            "virtual: recorded cassette latency on the critical path + {LOCAL_NS_PER_ALLOC} ns of local compute per allocation"
+        ),
         output_facts: m.accuracy.output_facts,
         unsupported: m.accuracy.unsupported,
         ufr: m.accuracy.ufr,
