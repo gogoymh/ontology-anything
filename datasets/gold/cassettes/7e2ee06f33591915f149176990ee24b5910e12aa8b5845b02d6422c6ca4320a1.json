@@ -1,0 +1,13 @@
+{
+  "key": "7e2ee06f33591915f149176990ee24b5910e12aa8b5845b02d6422c6ca4320a1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "880164288342b7f4420b42440ccf9b6b978cc2e0902536e58337b1630ec39f5b",
+  "content": "{\"entities\":[{\"id\":\"가온시스템즈\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"가온시스템즈는 대구에 본사를 두고\"},{\"id\":\"대구\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"대구에 본사를 두고\"},{\"id\":\"코어플로우\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"코어플로우를 개발한다\"},{\"id\":\"윤지민\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤지민과 강현우는 모두 가온시스템즈에서 일한다\"},{\"id\":\"강현우\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤지민과 강현우는 모두 가온시스템즈에서 일한다\"},{\"id\":\"프로젝트 여명\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"가온시스템즈의 프로젝트 여명를 이끌고 있으며\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"가온시스템즈\",\"target_id\":\"대구\",\"evidence\":\"가온시스템즈는 대구에 본사를 두고\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"가온시스템즈\",\"target_id\":\"코어플로우\",\"evidence\":\"가온시스템즈는 ... 코어플로우를 개발한다\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"윤지민\",\"target_id\":\"가온시스템즈\",\"evidence\":\"윤지민과 강현우는 모두 가온시스템즈에서 일한다\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"강현우\",\"target_id\":\"가온시스템즈\",\"evidence\":\"윤지민과 강현우는 모두 가온시스템즈에서 일한다\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"윤지민\",\"target_id\":\"프로젝트 여명\",\"evidence\":\"윤지민은 가온시스템즈의 프로젝트 여명를 이끌고 있으며\",\"id\":\"rel_5\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"프로젝트 여명\",\"target_id\":\"가온시스템즈\",\"evidence\":\"가온시스템즈의 프로젝트 여명\",\"id\":\"rel_6\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"프로젝트 여명\",\"target_id\":\"코어플로우\",\"evidence\":\"프로젝트 여명는 코어플로우를 활용한다\",\"id\":\"rel_7\",\"properties\":{}}]}",
+  "prompt_tokens": 1222,
+  "cached_tokens": 0,
+  "completion_tokens": 549,
+  "latency_ms": 3371,
+  "reported_cost_usd": 0.002258,
+  "recorded_at": "2026-12-07T02:05:56.396771+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "161dedfe82812d734d6ab7619ce1f70c05f326f7cdfbb1cc54780126e2a07bd8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "50d126c523406d57132ec33415ac7be01aa643eda6a053732ce85df53462bab8",
+  "content": "{\"entities\":[{\"id\":\"Opal Analytics\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Opal Analytics\"},{\"id\":\"Munich\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Munich\"},{\"id\":\"BeaconOS\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"BeaconOS\"},{\"id\":\"Felix Bauer\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Felix Bauer\"},{\"id\":\"Project Flint\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Flint\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Opal Analytics\",\"target_id\":\"Munich\",\"evidence\":\"Opal Analytics is based in Munich\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"Opal Analytics\",\"target_id\":\"BeaconOS\",\"evidence\":\"Opal Analytics ... develops BeaconOS\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Felix Bauer\",\"target_id\":\"Opal Analytics\",\"evidence\":\"Felix Bauer works for Opal Analytics\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Felix Bauer\",\"target_id\":\"Project Flint\",\"evidence\":\"Felix Bauer ... leads Project Flint\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Flint\",\"target_id\":\"BeaconOS\",\"evidence\":\"Project Flint, which uses BeaconOS\",\"id\":\"rel_5\",\"properties\":{}}]}",
+  "prompt_tokens": 1156,
+  "cached_tokens": 0,
+  "completion_tokens": 317,
+  "latency_ms": 2390,
+  "reported_cost_usd": 0.001529,
+  "recorded_at": "2026-12-07T02:05:50.219988+00:00"
+}

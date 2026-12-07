@@ -1,0 +1,13 @@
+{
+  "key": "8f7acfc0b7c287231dfcb677f3be8e287e6fcf42bb6a11fa70bf848c22f0f629",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d827213c9e98543e64671f7787b2a5584cd25c8c40ce04b2ec5c1367ddb87cbf",
+  "content": "{\"entities\":[{\"id\":\"다온로보틱스\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"다온로보틱스는 성남에 본사를 두고 있으며\"},{\"id\":\"성남\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"다온로보틱스는 성남에 본사를 두고 있으며\"},{\"id\":\"바로엔진\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"바로엔진을 개발한다\"},{\"id\":\"김태현\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"김태현은 다온로보틱스에서 일하며\"},{\"id\":\"프로젝트 별자리\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"프로젝트 별자리를 총괄한다\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"다온로보틱스\",\"target_id\":\"성남\",\"evidence\":\"다온로보틱스는 성남에 본사를 두고 있으며\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"DEVELOPS\",\"source_id\":\"다온로보틱스\",\"target_id\":\"바로엔진\",\"evidence\":\"다온로보틱스는 ... 바로엔진을 개발한다\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"김태현\",\"target_id\":\"다온로보틱스\",\"evidence\":\"김태현은 다온로보틱스에서 일하며\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"김태현\",\"target_id\":\"프로젝트 별자리\",\"evidence\":\"김태현은 ... 프로젝트 별자리를 총괄한다\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"프로젝트 별자리\",\"target_id\":\"바로엔진\",\"evidence\":\"프로젝트 별자리는 바로엔진을 사용한다\",\"id\":\"rel_5\",\"properties\":{}}]}",
+  "prompt_tokens": 1215,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 3061,
+  "reported_cost_usd": 0.0018435,
+  "recorded_at": "2026-12-07T02:05:50.891010+00:00"
+}

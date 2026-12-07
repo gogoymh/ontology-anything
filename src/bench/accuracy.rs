@@ -95,32 +95,45 @@ pub struct AccuracyReport {
     pub diffs: Vec<FactDiff>,
 }
 
-fn names_of(name: &str, aliases: &[String]) -> HashSet<String> {
+fn names_of(name: &str, aliases: &[String], fold_spaces: bool) -> HashSet<String> {
     std::iter::once(name)
         .chain(aliases.iter().map(String::as_str))
         .map(normalize)
+        .map(|s| if fold_spaces { s.replace(' ', "") } else { s })
         .filter(|s| !s.is_empty())
         .collect()
 }
 
 struct Reference {
     sentences: Vec<Vec<char>>,
+    fold_spaces: bool,
 }
 
 impl Reference {
-    fn new(text: &str) -> Self {
+    fn new(text: &str, fold_spaces: bool) -> Self {
         let chars: Vec<char> = text.chars().collect();
         let sentences = split_sentences(text)
             .into_iter()
-            .map(|(a, b)| normalize(&chars[a..b].iter().collect::<String>()).chars().collect())
+            .map(|(a, b)| {
+                let n = normalize(&chars[a..b].iter().collect::<String>());
+                let n = if fold_spaces { n.replace(' ', "") } else { n };
+                n.chars().collect()
+            })
             .collect();
-        Self { sentences }
+        Self { sentences, fold_spaces }
     }
 
     fn mentions(&self, names: &HashSet<String>) -> Vec<usize> {
         let mut v = Vec::new();
         for (i, s) in self.sentences.iter().enumerate() {
-            if names.iter().any(|n| find_exact(s, &n.chars().collect::<Vec<_>>()).is_some()) {
+            if names.iter().any(|n| {
+                let needle: Vec<char> = n.chars().collect();
+                if self.fold_spaces {
+                    !needle.is_empty() && s.windows(needle.len()).any(|w| w == needle.as_slice())
+                } else {
+                    find_exact(s, &needle).is_some()
+                }
+            }) {
                 v.push(i);
             }
         }
@@ -136,10 +149,13 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
     for (gi, g) in gold.iter().enumerate() {
         let empty = DocOutput { doc_id: g.id.clone(), ..Default::default() };
         let out = outputs.iter().find(|o| o.doc_id == g.id).unwrap_or(&empty);
-        let reference = Reference::new(&references[gi]);
+        // Spoken audio has no acoustic difference between CamelCase and spaced compounds
+        // (e.g. "CropWatch" vs "Crop Watch"), so fold spaces on audio comparisons.
+        let fold_spaces = g.category == "audio";
+        let reference = Reference::new(&references[gi], fold_spaces);
         let cat = report.by_category.entry(g.category.clone()).or_default();
         cat.docs += 1;
-        let gold_names: Vec<HashSet<String>> = g.entities.iter().map(|e| names_of(&e.name, &e.aliases)).collect();
+        let gold_names: Vec<HashSet<String>> = g.entities.iter().map(|e| names_of(&e.name, &e.aliases, fold_spaces)).collect();
         let mut matched = vec![false; g.entities.len()];
         let (mut ctp, mut cfp) = (0, 0);
 
@@ -153,7 +169,7 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
         };
 
         for e in &out.entities {
-            let names = names_of(&e.name, &e.aliases);
+            let names = names_of(&e.name, &e.aliases, fold_spaces);
             let cands = find_gold(Some(&e.ty), &names);
             let fresh = cands.iter().copied().find(|&i| !matched[i]);
             let (status, unsupported) = if let Some(i) = fresh {
@@ -185,16 +201,16 @@ pub fn score(gold: &[GoldDoc], references: &[String], outputs: &[DocOutput]) -> 
             .relations
             .iter()
             .map(|r| {
-                let s = find_gold(None, &names_of(&r.source, &[]));
-                let t = find_gold(None, &names_of(&r.target, &[]));
+                let s = find_gold(None, &names_of(&r.source, &[], fold_spaces));
+                let t = find_gold(None, &names_of(&r.target, &[], fold_spaces));
                 (r.ty.clone(), s, t)
             })
             .collect();
         let mut rmatched = vec![false; g.relations.len()];
         let (mut crtp, mut crfp) = (0, 0);
         for r in &out.relations {
-            let sn = names_of(&r.source.name, &r.source.aliases);
-            let tn = names_of(&r.target.name, &r.target.aliases);
+            let sn = names_of(&r.source.name, &r.source.aliases, fold_spaces);
+            let tn = names_of(&r.target.name, &r.target.aliases, fold_spaces);
             let s = find_gold(Some(&r.source.ty), &sn);
             let t = find_gold(Some(&r.target.ty), &tn);
             let hits: Vec<usize> = gold_rel_keys

@@ -1,0 +1,13 @@
+{
+  "key": "d208854aaae901fda0e8edec3dceb66f635b9e98153a3ec2e2b86231e97e95de",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"silver-peak-energy\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Silver Peak Energy\"],\"evidence\":\"Silver Peak Energy\"},{\"id\":\"volttrack\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[\"VoltTrack\"],\"evidence\":\"Product: VoltTrack\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"silver-peak-energy\",\"target_id\":\"volttrack\",\"evidence\":\"Silver Peak Energy Product: VoltTrack\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 2300,
+  "reported_cost_usd": 0.0013685,
+  "recorded_at": "2026-12-07T02:10:26.465281+00:00"
+}

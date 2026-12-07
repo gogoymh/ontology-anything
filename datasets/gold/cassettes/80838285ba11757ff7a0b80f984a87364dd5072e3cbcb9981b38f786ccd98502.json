@@ -1,0 +1,13 @@
+{
+  "key": "80838285ba11757ff7a0b80f984a87364dd5072e3cbcb9981b38f786ccd98502",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"iron-bridge-tech\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          },\n      \"aliases\": [\n        \"Iron Bridge Tech\"\n      ],\n      \"evidence\": \"Iron Bridge Tech is based in Boston\"\n    },\n    {\n      \"id\": \"boston\",\n      \"type\": \"Location\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Boston\"\n      ],\n      \"evidence\": \"Iron Bridge Tech is based in Boston\"\n    },\n    {\n      \"id\": \"bryce-adams\",\n      \"type\": \"Person\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Bryce Adams\"\n      ],\n      \"evidence\": \"Bryce Adams works for Iron Bridge Tech\"\n    },\n    {\n      \"id\": \"product-harbor\",\n      \"type\": \"Project\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Product Harbor\"\n      ],\n      \"evidence\": \"Bryce Adams leads Product Harbor\"\n    },\n    {\n      \"id\": \"data-mesh\",\n      \"type\": \"Product\",\n      \"properties\": {\n        },\n      \"aliases\": [\n        \"Data Mesh\"\n      ],\n      \"evidence\": \"Product Harbor uses Data Mesh\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"iron-bridge-tech\",\n      \"target_id\": \"boston\",\n      \"evidence\": \"Iron Bridge Tech is based in Boston\",\n      \"id\": \"rel-1\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"bryce-adams\",\n      \"target_id\": \"iron-bridge-tech\",\n      \"evidence\": \"Bryce Adams works for Iron Bridge Tech\",\n      \"id\": \"rel-2\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"LEADS\",\n      \"source_id\": \"bryce-adams\",\n      \"target_id\": \"product-harbor\",\n      \"evidence\": \"Bryce Adams leads Product Harbor\",\n      \"id\": \"rel-3\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"USES\",\n      \"source_id\": \"product-harbor\",\n      \"target_id\": \"data-mesh\",\n      \"evidence\": \"Product Harbor uses Data Mesh\",\n      \"id\": \"rel-4\",\n      \"properties\": {}\n    }\n  ]\n}",
+  "prompt_tokens": 2447,
+  "cached_tokens": 0,
+  "completion_tokens": 618,
+  "latency_ms": 64424,
+  "reported_cost_usd": 0.0032355,
+  "recorded_at": "2026-12-07T02:11:00.891334+00:00"
+}

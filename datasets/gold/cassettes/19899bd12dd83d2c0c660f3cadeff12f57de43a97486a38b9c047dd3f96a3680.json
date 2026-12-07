@@ -1,0 +1,13 @@
+{
+  "key": "19899bd12dd83d2c0c660f3cadeff12f57de43a97486a38b9c047dd3f96a3680",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bdc41c1c7c9951da72963ebbc60217d2c32439e90316e2190d09dc479f04c64d",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Wave Audio\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Wave Audio develops SoundBox.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"SoundBox\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Wave Audio develops SoundBox.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Project Echo\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Echo uses SoundBox.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Julia Ross\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Julia Ross leads Project Echo.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 907,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 3057,
+  "reported_cost_usd": 0.0017705,
+  "recorded_at": "2026-12-07T02:09:38.548260+00:00"
+}

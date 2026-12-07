@@ -1,0 +1,13 @@
+{
+  "key": "d6fa64f1a20a95d26cf241f6a401b1bb530ad647832e9a78c7fe072e8b454710",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"golden-gate-foods\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\": [], \"evidence\": \"Golden Gate Foods\"}, {\"id\":\"portland\",\"type\":\"Location\",\"properties\":{\n  }, \"aliases\": [], \"evidence\": \"Portland\"}], \"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"golden-gate-foods\",\"target_id\":\"portland\",\"evidence\":\"Golden Gate Foods Based in Portland\",\"id\":\"rel-1\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 2838,
+  "reported_cost_usd": 0.0013925,
+  "recorded_at": "2026-12-07T02:10:18.527954+00:00"
+}

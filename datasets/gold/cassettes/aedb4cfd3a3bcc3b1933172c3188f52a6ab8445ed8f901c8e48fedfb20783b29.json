@@ -1,0 +1,13 @@
+{
+  "key": "aedb4cfd3a3bcc3b1933172c3188f52a6ab8445ed8f901c8e48fedfb20783b29",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1d2ac68278f3d666c590b2a949ee871777d22409b2caffe3bf4509c23b3fddac",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Okafor\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Amara Okafor\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 217,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Amara Okafor joined Quartz Energy in 2020.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Quartz Energy\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 217,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Amara Okafor joined Quartz Energy in 2020.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Project Pioneer\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 217,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Okafor now leads Project Pioneer.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Houston\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 217,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Quartz Energy is based in Houston\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"GridHub\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 217,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"develops GridHub.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1058,
+  "cached_tokens": 0,
+  "completion_tokens": 633,
+  "latency_ms": 3716,
+  "reported_cost_usd": 0.002428,
+  "recorded_at": "2026-12-07T02:05:54.424591+00:00"
+}

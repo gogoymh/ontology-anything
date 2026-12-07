@@ -1,0 +1,13 @@
+{
+  "key": "308af6e4335024ffcaa351d77684a2631a5c6db536c6cf8b72ad70bc5b36663a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0854c858ac52064db9f0180a6219782827ca6887d2998be3f8f0d6b160d81074",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Northstar Foods\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 560,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Northstar Foods is located in Chicago\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Chicago\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 560,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Northstar Foods is located in Chicago\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"HarvestFlow\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 560,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"develops HarvestFlow\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Liam Brooks\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 560,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Liam Brooks works for Northstar Foods\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Meadow\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 560,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"leads Project Meadow\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1033,
+  "cached_tokens": 0,
+  "completion_tokens": 596,
+  "latency_ms": 3261,
+  "reported_cost_usd": 0.0023045,
+  "recorded_at": "2026-12-07T02:05:53.540595+00:00"
+}

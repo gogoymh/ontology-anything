@@ -1,0 +1,13 @@
+{
+  "key": "398c0b4c9bb8f9547dcec41a388fd9680ba8d2f6a8cfee6279acd7d3ae123dcf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5048aafc1e2f83f2ea406df4004710d2027f865b76b6c73a5b598c7740f2e2a",
+  "content": "T|t1|0-1500|Monday engineering briefing.\nT|t2|1500-4500|Alice Brooks works for Green Harbor Energy.\nT|t3|4500-7500|Green Harbor Energy is based in Portland.\nT|t4|7500-10500|Alice Brooks leads Project Tide.\nT|t5|10500-13500|Project Tide uses Grid Pulse.\nE|e1|Person|Alice Brooks|t2,t4\nE|e2|Organization|Green Harbor Energy|t2,t3\nE|e3|Location|Portland|t3\nE|e4|Project|Project Tide|t4,t5\nE|e5|Product|Grid Pulse|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 963,
+  "cached_tokens": 0,
+  "completion_tokens": 262,
+  "latency_ms": 2804,
+  "reported_cost_usd": 0.0014545,
+  "recorded_at": "2026-12-07T03:26:58.443014+00:00"
+}

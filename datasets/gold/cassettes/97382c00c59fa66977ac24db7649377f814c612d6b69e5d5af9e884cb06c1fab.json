@@ -1,0 +1,13 @@
+{
+  "key": "97382c00c59fa66977ac24db7649377f814c612d6b69e5d5af9e884cb06c1fab",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "32c5182e9e5f8cefaee286cbe6915f77227cf7745cca8f1f78f1daf1e4a210f9",
+  "content": "E|e1|Organization|나래모빌리티|s2,s3,s4\nE|e2|Location|울산|s2\nE|e3|Product|하이엔진|s2,s4\nE|e4|Person|임승민|s3\nE|e5|Project|프로젝트 도약|s3,s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e5|e1|s4\nR|USES|e5|e3|s4",
+  "prompt_tokens": 550,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 1338,
+  "reported_cost_usd": 0.0001234,
+  "recorded_at": "2026-12-07T02:26:47.523072+00:00"
+}

@@ -1,17 +1,18 @@
 {
  "dataset_name": "ontology-gold",
- "version": "1.0.0",
+ "version": "2.0.0",
  "schema": "schema.json",
  "splits": {
   "dev": "dev/gold.json",
   "test": "test/gold.json"
  },
  "test_minimums": {
-  "text": 15,
-  "structured": 10,
-  "image": 5,
-  "audio": 5,
-  "video": 5
+  "text": 70,
+  "structured": 18,
+  "adversarial": 15,
+  "image": 10,
+  "audio": 10,
+  "video": 10
  },
  "sources": [
   {
@@ -68,6 +69,38 @@
    "commercial_use": true,
    "tool": "scripts/build_gold_ko.py",
    "notes": "Long fictional Korean company reports written from our own sentence templates over fictional Korean name pools with fixed seeds."
+  },
+  {
+   "id": "self-authored-extended-adversarial",
+   "kind": "self-authored",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_extended.py",
+   "notes": "Adversarial prose testing prompt-injection resistance, repeated boilerplate dedupe, alias coreference, bilingual code-switching, and formatting noise."
+  },
+  {
+   "id": "self-authored-extended-structured",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_extended.py",
+   "notes": "JSONL/NDJSON, YAML (sequence & grouped), and Markdown tables built from fictional name pools with fixed seeds."
+  },
+  {
+   "id": "self-authored-extended-prose",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_extended.py",
+   "notes": "Additional English and Korean multi-section reports for broader text coverage."
+  },
+  {
+   "id": "self-authored-extended-media",
+   "kind": "self-authored (rendered/synthesized)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "Pillow + eSpeak NG + ffmpeg",
+   "notes": "Additional rendered slides, synthesized speech clips, and slide videos."
   }
  ]
 }

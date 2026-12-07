@@ -1,0 +1,13 @@
+{
+  "key": "60e03cd245621174b12f0c06b23c10dbeb5ce2672626bf5478374993a69e2c99",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7ee81126227907aabbda7d29707aed587f5dde942dddbdd075dd46cccbbd37ac",
+  "content": "T|t1|0-2000|Here is a short product note.\nT|t2|2000-5000|Red Fox Games develops Battle Deck.\nT|t3|5000-8000|Red Fox Games is located in Austin.\nT|t4|8000-12785|Paul Young works for Red Fox Games.\nE|e1|Organization|Red Fox Games|t2,t3,t4\nE|e2|Product|Battle Deck|t2\nE|e3|Location|Austin|t3\nE|e4|Person|Paul Young|t4\nR|DEVELOPS|e1|e2|t2\nR|LOCATED_IN|e1|e3|t3\nR|WORKS_FOR|e4|e1|t4",
+  "prompt_tokens": 909,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2775,
+  "reported_cost_usd": 0.0011995,
+  "recorded_at": "2026-12-07T03:26:51.845080+00:00"
+}

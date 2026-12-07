@@ -1,0 +1,13 @@
+{
+  "key": "351b6def3fb53d692a40ab6234077bfa5ba9e1a822e7c989bb884f99fc8474b3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e49b17bdb4dda56b8d578519922cf8c9d7bcf04a6f67603d303d88488e7e14bd",
+  "content": "E|e1|Organization|Vireo Payments|s2\nE|e2|Location|Lagos|s2\nE|e3|Product|WalletCloud|s2\nE|e4|Person|Sami Ibrahim|s3\nE|e5|Project|Project Monsoon|s3\nE|e6|Organization|Vireo Payments|s3\nE|e7|Project|Project Monsoon|s4\nE|e8|Organization|Vireo Payments|s4\nE|e9|Product|WalletCloud|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e6|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e7|e8|s4\nR|USES|e7|e9|s4",
+  "prompt_tokens": 508,
+  "cached_tokens": 0,
+  "completion_tokens": 211,
+  "latency_ms": 1648,
+  "reported_cost_usd": 0.0001352,
+  "recorded_at": "2026-12-07T02:26:47.760880+00:00"
+}

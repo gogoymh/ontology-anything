@@ -30,7 +30,7 @@ impl MatchKind {
 pub struct NormText {
     pub chars: Vec<char>,
     /// `origin[i]` = char index in the source string of normalized char `i`.
-    pub origin: Vec<usize>,
+    pub origin: Vec<u32>,
 }
 
 impl NormText {
@@ -47,11 +47,11 @@ fn fold_char(c: char, out: &mut Vec<char>) {
 
 /// NFC + lowercase + punctuation removal + whitespace collapse, with an origin map.
 pub fn normalize_with_map(s: &str) -> NormText {
-    let mut chars = Vec::with_capacity(s.len());
-    let mut origin = Vec::with_capacity(s.len());
+    let src: Vec<char> = s.nfc().collect();
+    let mut chars = Vec::with_capacity(src.len());
+    let mut origin = Vec::with_capacity(src.len());
     let mut pending_space = false;
     let mut buf = Vec::with_capacity(4);
-    let src: Vec<char> = s.nfc().collect();
     for (idx, &c) in src.iter().enumerate() {
         let between_digits = idx > 0
             && src[idx - 1].is_ascii_digit()
@@ -59,14 +59,14 @@ pub fn normalize_with_map(s: &str) -> NormText {
         if c.is_alphanumeric() {
             if pending_space && !chars.is_empty() {
                 chars.push(' ');
-                origin.push(idx);
+                origin.push(idx as u32);
             }
             pending_space = false;
             buf.clear();
             fold_char(c, &mut buf);
             for &lc in &buf {
                 chars.push(lc);
-                origin.push(idx);
+                origin.push(idx as u32);
             }
         } else if (c == ',' || c == '.') && between_digits {
             // `1,000` == `1000`, `2.5` == `25`: digit grouping never splits a number.
@@ -75,6 +75,8 @@ pub fn normalize_with_map(s: &str) -> NormText {
         }
         // Remaining punctuation (`.` after a word, `!`, `?`) is dropped without a gap.
     }
+    chars.shrink_to_fit();
+    origin.shrink_to_fit();
     NormText { chars, origin }
 }
 
@@ -203,8 +205,8 @@ impl Unit {
 }
 
 fn source_span(unit: &Unit, ns: usize, ne: usize) -> (usize, usize, String) {
-    let cs = unit.norm.origin[ns];
-    let ce = unit.norm.origin[ne - 1] + 1;
+    let cs = unit.norm.origin[ns] as usize;
+    let ce = unit.norm.origin[ne - 1] as usize + 1;
     let surface: String = unit.text.chars().skip(cs).take(ce - cs).collect();
     (cs, ce, surface)
 }

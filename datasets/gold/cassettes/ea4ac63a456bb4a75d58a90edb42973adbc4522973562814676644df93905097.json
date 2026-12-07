@@ -1,0 +1,13 @@
+{
+  "key": "ea4ac63a456bb4a75d58a90edb42973adbc4522973562814676644df93905097",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ec793d9c61ef3a3fa4bdb0938f79c863dd66162a0962ebcbcdcf17f48d98fe6a",
+  "content": "{\"entities\":[{\"id\":\"Vireo Payments\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vireo Payments\"},{\"id\":\"Lagos\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lagos\"},{\"id\":\"WalletCloud\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"WalletCloud\"},{\"id\":\"Sami Ibrahim\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sami Ibrahim\"},{\"id\":\"Project Monsoon\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Monsoon\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Vireo Payments\",\"target_id\":\"Lagos\",\"evidence\":\"Vireo Payments — headquartered in Lagos\"},{\"type\":\"DEVELOPS\",\"source_id\":\"Vireo Payments\",\"target_id\":\"WalletCloud\",\"evidence\":\"Vireo Payments ... develops WalletCloud\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"Sami Ibrahim\",\"target_id\":\"Vireo Payments\",\"evidence\":\"Sami Ibrahim (works for Vireo Payments)\"},{\"type\":\"LEADS\",\"source_id\":\"Sami Ibrahim\",\"target_id\":\"Project Monsoon\",\"evidence\":\"Sami Ibrahim ... leads Project Monsoon\"},{\"type\":\"PART_OF\",\"source_id\":\"Project Monsoon\",\"target_id\":\"Vireo Payments\",\"evidence\":\"Project Monsoon is part of Vireo Payments\"},{\"type\":\"USES\",\"source_id\":\"Project Monsoon\",\"target_id\":\"WalletCloud\",\"evidence\":\"Project Monsoon ... uses WalletCloud\"}]}",
+  "prompt_tokens": 1104,
+  "cached_tokens": 0,
+  "completion_tokens": 311,
+  "latency_ms": 2564,
+  "reported_cost_usd": 0.001485,
+  "recorded_at": "2026-12-07T02:05:56.989699+00:00"
+}

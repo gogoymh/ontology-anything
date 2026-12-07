@@ -1,0 +1,13 @@
+{
+  "key": "ad882960e72cc2dbca6ed5a5796f36b999c4193285fd5f395e32454986de4eb3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5fe74d4403028cf728e54e8f544bc6352009009cf6aed3a65ad4bae6e277af6b",
+  "content": "T|t1|0-1500|Program review call.\nT|t2|1500-4500|Project Summit is part of Clear Sky Media.\nT|t3|4500-7000|Laura Bell leads Project Summit.\nT|t4|7000-10000|Project Summit uses Clip Studio.\nT|t5|10000-13500|Clear Sky Media develops Clip Studio.\nE|e1|Project|Project Summit|t2,t3,t4\nE|e2|Organization|Clear Sky Media|t2,t5\nE|e3|Person|Laura Bell|t3\nE|e4|Product|Clip Studio|t4,t5\nR|PART_OF|e1|e2|t2\nR|LEADS|e3|e1|t3\nR|USES|e1|e4|t4\nR|DEVELOPS|e2|e4|t5\nR?|WORKS_FOR|e3|e2|t2,t3",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 252,
+  "latency_ms": 2829,
+  "reported_cost_usd": 0.0014395,
+  "recorded_at": "2026-12-07T03:27:00.119863+00:00"
+}

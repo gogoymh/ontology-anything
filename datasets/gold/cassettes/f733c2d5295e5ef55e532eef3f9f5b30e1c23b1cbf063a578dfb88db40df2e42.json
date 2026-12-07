@@ -1,0 +1,13 @@
+{
+  "key": "f733c2d5295e5ef55e532eef3f9f5b30e1c23b1cbf063a578dfb88db40df2e42",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "914a3bb560c787549c2b6b0d39cb41a281d109915c0375c505dd227b3c390cf9",
+  "content": "{\"entities\":[{\"id\":\"Project Harbor\",\"type\":\"Project\",\"properties\":{\n  },\n  \"evidence\":\"Project Harbor\"\n},\n{\n  \"id\":\"DataMesh\",\n  \"type\":\"Product\",\n  \"properties\":{\n  },\n  \"evidence\":\"Uses DataMesh\"\n}],\"relations\":[{\"type\":\"USES\",\"source_id\":\"Project Harbor\",\"target_id\":\"DataMesh\",\"evidence\":\"Project Harbor Uses DataMesh\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 3116,
+  "reported_cost_usd": 0.0013475,
+  "recorded_at": "2026-12-07T02:09:59.583796+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a498b1e2277c554aee3e18195303955c9813387aac18a730139fc171cce6247e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"bright-star-health\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Bright Star Health\"],\"evidence\":\"Bright Star Health develops MedFlow. Bright Star Health is located in Chicago.\"},{\"id\":\"medflow\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[\"MedFlow\"],\"evidence\":\"Bright Star Health develops MedFlow.\"},{\"id\":\"chicago\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Chicago\"],\"evidence\":\"Bright Star Health is located in Chicago.\"},{\"id\":\"peter-young\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Peter Young\"],\"evidence\":\"Peter Young works for Bright Star Health.\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"bright-star-health\",\"target_id\":\"medflow\",\"evidence\":\"Bright Star Health develops MedFlow.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"bright-star-health\",\"target_id\":\"chicago\",\"evidence\":\"Bright Star Health is located in Chicago.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"peter-young\",\"target_id\":\"bright-star-health\",\"evidence\":\"Peter Young works for Bright Star Health.\"}]}",
+  "prompt_tokens": 2381,
+  "cached_tokens": 0,
+  "completion_tokens": 250,
+  "latency_ms": 3388,
+  "reported_cost_usd": 0.0020655,
+  "recorded_at": "2026-12-07T02:10:01.288228+00:00"
+}

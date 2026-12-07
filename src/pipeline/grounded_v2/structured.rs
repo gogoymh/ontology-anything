@@ -29,6 +29,8 @@ pub struct Table {
 pub enum StructuredKind {
     Csv,
     Json,
+    Jsonl,
+    Yaml,
     Markdown,
 }
 
@@ -44,8 +46,23 @@ pub struct ParsedStructured {
 pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
     let mime = mime.to_lowercase();
     let trimmed = text.trim_start();
+    if mime.contains("ndjson") || mime.contains("jsonl") {
+        if let Some(p) = parse_jsonl(text) {
+            return Some(p);
+        }
+    }
     if mime.contains("json") || trimmed.starts_with('[') || trimmed.starts_with('{') {
         if let Some(p) = parse_json(text) {
+            return Some(p);
+        }
+        if trimmed.starts_with('{') {
+            if let Some(p) = parse_jsonl(text) {
+                return Some(p);
+            }
+        }
+    }
+    if mime.contains("yaml") || mime.contains("yml") || trimmed.starts_with("---\n") || trimmed.starts_with("---\r\n") {
+        if let Some(p) = parse_yaml(text) {
             return Some(p);
         }
     }
@@ -331,6 +348,166 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
         _ => {}
     }
     (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Json, tables, prose: vec![] })
+}
+
+/// Parses newline-delimited JSON (JSONL / NDJSON): one JSON object per non-empty line.
+pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
+    let mut items = Vec::new();
+    for line in text.lines() {
+        let t = line.trim();
+        if t.is_empty() {
+            continue;
+        }
+        let v: Value = serde_json::from_str(t).ok()?;
+        if !v.is_object() {
+            return None;
+        }
+        items.push(v);
+    }
+    if items.len() < 2 {
+        return None;
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let mut headers: Vec<String> = Vec::new();
+    for it in &items {
+        let mut f = Vec::new();
+        flatten("", it, &mut f);
+        for (k, _) in &f {
+            if !headers.contains(k) {
+                headers.push(k.clone());
+            }
+        }
+    }
+    let first_at = |k: &str| -> usize {
+        let leaf = k.rsplit('.').next().unwrap_or(k);
+        text.find(&format!("\"{leaf}\"")).unwrap_or(usize::MAX)
+    };
+    headers.sort_by_key(|k| first_at(k));
+    if headers.len() < 2 {
+        return None;
+    }
+    let mut cursor = 0usize;
+    let mut rows = Vec::with_capacity(items.len());
+    for it in &items {
+        let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+        let mut row_end = cursor;
+        let mut leaves = Vec::new();
+        flatten_values("", it, &mut leaves);
+        for (k, s, is_str) in leaves {
+            let Some(col) = headers.iter().position(|h| *h == k) else { continue };
+            if let Some((a, b)) = locate(&chars, &s, is_str, cursor) {
+                row_end = row_end.max(b);
+                row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+            }
+        }
+        cursor = row_end;
+        rows.push(row);
+    }
+    Some(ParsedStructured {
+        kind: StructuredKind::Jsonl,
+        tables: vec![Table { headers, rows }],
+        prose: vec![],
+    })
+}
+
+fn locate_raw(chars: &[char], needle: &str, from: usize) -> Option<(usize, usize)> {
+    let target: Vec<char> = needle.chars().collect();
+    if target.is_empty() || from >= chars.len() {
+        return None;
+    }
+    let mut i = from;
+    while i + target.len() <= chars.len() {
+        if chars[i..i + target.len()] == target[..] {
+            return Some((i, i + target.len()));
+        }
+        i += 1;
+    }
+    None
+}
+
+/// Parses structured YAML (sequence of mappings, or mapping with context scalars + sequence of mappings).
+pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
+    let root: Value = serde_yaml::from_str(text).ok()?;
+    let chars: Vec<char> = text.chars().collect();
+    let mut tables = Vec::new();
+
+    let build = |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
+        if items.len() < 2 || !items.iter().all(|v| v.is_object()) {
+            return None;
+        }
+        let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
+        for it in items {
+            let mut f = Vec::new();
+            flatten("", it, &mut f);
+            for (k, _) in &f {
+                if !headers.contains(k) {
+                    headers.push(k.clone());
+                }
+            }
+        }
+        let first_at = |k: &str| -> usize {
+            let leaf = k.rsplit('.').next().unwrap_or(k);
+            text.find(&format!("{leaf}:")).unwrap_or(usize::MAX)
+        };
+        let ctx_n = context.len();
+        headers[ctx_n..].sort_by_key(|k| first_at(k));
+        if headers.len() < 2 {
+            return None;
+        }
+        let ctx_cells: Vec<Option<Cell>> = context
+            .iter()
+            .map(|(_, v)| {
+                let s = scalar_text(v)?;
+                let (a, b) = locate_raw(&chars, &s, 0)?;
+                Some(Cell { value: s, char_start: a, char_end: b })
+            })
+            .collect();
+        let mut rows = Vec::with_capacity(items.len());
+        for it in items {
+            let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+            for (i, c) in ctx_cells.iter().enumerate() {
+                row[i] = c.clone();
+            }
+            let mut row_end = *cursor;
+            let mut leaves = Vec::new();
+            flatten_values("", it, &mut leaves);
+            for (k, s, _) in leaves {
+                let Some(col) = headers.iter().position(|h| *h == k) else { continue };
+                if let Some((a, b)) = locate_raw(&chars, &s, *cursor) {
+                    row_end = row_end.max(b);
+                    row[col] = (!s.trim().is_empty()).then(|| Cell { value: s, char_start: a, char_end: b });
+                }
+            }
+            *cursor = row_end;
+            rows.push(row);
+        }
+        Some(Table { headers, rows })
+    };
+
+    let mut cursor = 0usize;
+    match &root {
+        Value::Array(items) => {
+            if let Some(t) = build(&[], items, &mut cursor) {
+                tables.push(t);
+            }
+        }
+        Value::Object(map) => {
+            let context: Vec<(String, Value)> = map
+                .iter()
+                .filter(|(_, v)| scalar_text(v).is_some())
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect();
+            for (_, v) in map.iter() {
+                if let Value::Array(items) = v {
+                    if let Some(t) = build(&context, items, &mut cursor) {
+                        tables.push(t);
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Yaml, tables, prose: vec![] })
 }
 
 fn flatten_values(prefix: &str, v: &Value, out: &mut Vec<(String, String, bool)>) {
@@ -774,5 +951,23 @@ mod tests {
             .collect();
         got.sort();
         assert_eq!(got, vec!["LEADS:Elif Demir>Project Nova", "PART_OF:Project Nova>Kepler Robotics", "USES:Project Nova>ArmSuite"]);
+    }
+
+    #[test]
+    fn jsonl_and_yaml_parse_with_exact_offsets() {
+        let jsonl = "{\"employee\": \"Mina Park\", \"company\": \"Lumen Labs\", \"city\": \"Busan\"}\n{\"employee\": \"Jo Kim\", \"company\": \"Lumen Labs\", \"city\": \"Busan\"}\n";
+        let pj = detect_and_parse(jsonl, "application/x-ndjson").unwrap();
+        assert_eq!(pj.kind, StructuredKind::Jsonl);
+        assert_eq!(pj.tables[0].rows.len(), 2);
+        let c = pj.tables[0].rows[1][0].as_ref().unwrap();
+        assert_eq!(slice(jsonl, c), "Jo Kim");
+
+        let yaml = "---\ncompany: Lumen Labs\ncity: Busan\nemployees:\n  - name: Mina Park\n    role: CTO\n  - name: Jo Kim\n    role: PM\n";
+        let py = detect_and_parse(yaml, "application/yaml").unwrap();
+        assert_eq!(py.kind, StructuredKind::Yaml);
+        assert_eq!(py.tables[0].rows.len(), 2);
+        let name_col = py.tables[0].headers.iter().position(|h| h == "name").unwrap();
+        let yc = py.tables[0].rows[1][name_col].as_ref().unwrap();
+        assert_eq!(slice(yaml, yc), "Jo Kim");
     }
 }

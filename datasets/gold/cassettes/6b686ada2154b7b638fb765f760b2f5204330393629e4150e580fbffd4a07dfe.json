@@ -1,0 +1,13 @@
+{
+  "key": "6b686ada2154b7b638fb765f760b2f5204330393629e4150e580fbffd4a07dfe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ae430246be8ef27b168f971f0f25b750ab8019b23e80da2878e984bc2b4657a7",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Solar Grid\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Solar Grid develops SunFlow.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"SunFlow\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Solar Grid develops SunFlow.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Phoenix\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Solar Grid is located in Phoenix.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Diane Park\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Diane Park works for Solar Grid.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Eric Chen\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Eric Chen works for Solar Grid.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 535,
+  "latency_ms": 3663,
+  "reported_cost_usd": 0.002104,
+  "recorded_at": "2026-12-07T02:09:29.424097+00:00"
+}

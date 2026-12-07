@@ -1,0 +1,13 @@
+{
+  "key": "04de818120d954536a718d9c10b144fc5f3efaabb45e7e70d0e9dfa4abd08d74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "72ebf0d5f3b501c90fa80d4b9f9ba5930e85d62d2b73a44c0bba115355f1896b",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"sable_robotics\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          }\n      },\n      {\n        \"id\": \"osaka\",\n        \"type\": \"Location\",\n        \"properties\": {\n          }\n        },\n        {\n          \"id\": \"armengine\",\n          \"type\": \"Product\",\n          \"properties\": {\n            }\n          },\n          {\n            \"id\": \"kenji_sato\",\n            \"type\": \"Person\",\n            \"properties\": {\n              }\n            },\n            {\n              \"id\": \"project_grove\",\n              \"type\": \"Project\",\n              \"properties\": {\n                }\n              }\n            ],\n            \"relations\": [\n              {\n                \"type\": \"LOCATED_IN\",\n                \"source_id\": \"sable_robotics\",\n                \"target_id\": \"osaka\",\n                \"evidence\": \"Sable Robotics is headquartered in Osaka\"\n              },\n              {\n                \"type\": \"DEVELOPS\",\n                \"source_id\": \"sable_robotics\",\n                \"target_id\": \"armengine\",\n                \"evidence\": \"Sable Robotics ... builds ArmEngine\"\n              },\n              {\n                \"type\": \"WORKS_FOR\",\n                \"source_id\": \"kenji_sato\",\n                \"target_id\": \"sable_robotics\",\n                \"evidence\": \"Kenji Sato works for Sable Robotics\"\n              },\n              {\n                \"type\": \"LEADS\",\n                \"source_id\": \"kenji_sato\",\n                \"target_id\": \"project_grove\",\n                \"evidence\": \"Kenji Sato ... leads Project Grove\"\n              },\n              {\n                \"type\": \"USES\",\n                \"source_id\": \"project_grove\",\n                \"target_id\": \"armengine\",\n                \"evidence\": \"Project Grove, which uses ArmEngine\"\n              }\n            ]\n          }",
+  "prompt_tokens": 1157,
+  "cached_tokens": 0,
+  "completion_tokens": 465,
+  "latency_ms": 3874,
+  "reported_cost_usd": 0.0019735,
+  "recorded_at": "2026-12-07T02:05:57.333284+00:00"
+}

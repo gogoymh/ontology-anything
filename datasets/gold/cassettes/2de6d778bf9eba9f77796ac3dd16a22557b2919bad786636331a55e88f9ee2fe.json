@@ -1,0 +1,13 @@
+{
+  "key": "2de6d778bf9eba9f77796ac3dd16a22557b2919bad786636331a55e88f9ee2fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1cde9e5993867330c8283e7b1a740a43b5a7f551bf2d6b3ca7d09c168e9b179b",
+  "content": "T|t1|0-1500|Final announcement for today.\nT|t2|1500-4500|Gold Coast Media is based in Miami.\nT|t3|4500-7500|Brian Ross works for Gold Coast Media.\nT|t4|7500-12009|Brian Ross leads Project Wave.\nE|e1|Organization|Gold Coast Media|t2,t3\nE|e2|Location|Miami|t2\nE|e3|Person|Brian Ross|t3,t4|role=leads Project Wave\nE|e4|Project|Project Wave|t4\nR|LOCATED_IN|e1|e2|t2\nR|WORKS_FOR|e3|e1|t3\nR|LEADS|e3|e4|t4\nR?|PART_OF|e4|e1|t3,t4",
+  "prompt_tokens": 890,
+  "cached_tokens": 0,
+  "completion_tokens": 216,
+  "latency_ms": 2451,
+  "reported_cost_usd": 0.0012435,
+  "recorded_at": "2026-12-07T03:26:57.259934+00:00"
+}

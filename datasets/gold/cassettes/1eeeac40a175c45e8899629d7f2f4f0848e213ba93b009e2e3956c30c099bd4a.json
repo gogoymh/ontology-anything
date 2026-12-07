@@ -1,0 +1,13 @@
+{
+  "key": "1eeeac40a175c45e8899629d7f2f4f0848e213ba93b009e2e3956c30c099bd4a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fc1863b364d81af121fe61bdc72401a2b977391e2fd21375d86026d19782dcdd",
+  "content": "T|t1|0-1600|Here is the hiring update.\nT|t2|1600-5000|Robert Hill works for Iron Gate Security.\nT|t3|5000-8500|Linda Scott also works for Iron Gate Security.\nT|t4|8500-13740|Iron Gate Security is based in Phoenix.\nE|e1|Person|Robert Hill|t2\nE|e2|Organization|Iron Gate Security|t2,t3,t4\nE|e3|Person|Linda Scott|t3\nE|e4|Location|Phoenix|t4\nR|WORKS_FOR|e1|e2|t2\nR|WORKS_FOR|e3|e2|t3\nR|LOCATED_IN|e2|e4|t4",
+  "prompt_tokens": 933,
+  "cached_tokens": 0,
+  "completion_tokens": 196,
+  "latency_ms": 2486,
+  "reported_cost_usd": 0.0012265,
+  "recorded_at": "2026-12-07T03:26:54.894678+00:00"
+}

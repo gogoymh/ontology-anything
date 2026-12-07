@@ -1,0 +1,13 @@
+{
+  "key": "de139dcf29c7f5d3a7a20419ed0819d881fc9a4fec0c99c24134ad0dbc585413",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61b973f3f3abcbc40e074871410bba9c27734be5069e67b2071be469905e09d9",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_8\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Harbor\"\n      }\n    },\n    {\n      \"id\": \"ent_9\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"DataMesh\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_6\",\n      \"type\": \"USES\",\n      \"source_id\": \"ent_8\",\n      \"target_id\": \"ent_9\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"chunk_id\": 3,\n          \"end_ms\": 20000,\n          \"evidence\": \"Project Harbor Uses DataMesh\",\n          \"frame_index\": 3,\n          \"modality\": \"video\",\n          \"start_ms\": 15000\n        }\n      ]\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 681,
+  "cached_tokens": 0,
+  "completion_tokens": 263,
+  "latency_ms": 2258,
+  "reported_cost_usd": 0.0011295,
+  "recorded_at": "2026-12-07T02:11:11.785105+00:00"
+}

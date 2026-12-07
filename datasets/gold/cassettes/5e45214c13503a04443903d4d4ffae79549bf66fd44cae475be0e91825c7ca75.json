@@ -1,0 +1,13 @@
+{
+  "key": "5e45214c13503a04443903d4d4ffae79549bf66fd44cae475be0e91825c7ca75",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e7217dca995cc8aed9ec54f471834150aeeb1bde98750d5f0fbe4a8c347f1a5a",
+  "content": "T|t1|0-1000|closing announcement\nT|t2|2000-4000|Red River Freight is based in Houston.\nT|t3|5000-7000|Henry Ward works for Red River Freight.\nT|t4|8000-11000|Henry Ward leads project Bridge.\nE|e1|Organization|Red River Freight|t2\nE|e2|Location|Houston|t2\nR|LOCATED_IN|e1|e2|t2\nE|e3|Person|Henry Ward|t3, t4\nE|e4|Organization|Red River Freight|t3\nR|WORKS_FOR|e3|e4|t3\nE|e5|Project|Bridge|t4\nR|LEADS|e3|e5|t4",
+  "prompt_tokens": 955,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 6272,
+  "reported_cost_usd": 0.0002475,
+  "recorded_at": "2026-12-07T02:27:26.103186+00:00"
+}

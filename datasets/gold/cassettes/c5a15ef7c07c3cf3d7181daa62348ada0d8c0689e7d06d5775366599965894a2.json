@@ -1,0 +1,13 @@
+{
+  "key": "c5a15ef7c07c3cf3d7181daa62348ada0d8c0689e7d06d5775366599965894a2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c5048aafc1e2f83f2ea406df4004710d2027f865b76b6c73a5b598c7740f2e2a",
+  "content": "T|t1|0-2000|Good morning engineering briefing.\nT|t2|2700-5500|Alice Brooks works for Green Harbor Energy.\nT|t3|6000-8700|Green Harbor Energy is based in Portland.\nT|t4|9300-11700|Alice Brooks leads project Tide.\nT|t5|12000-14944|Project Tide uses Bridge Pulse.\nE|e1|Person|Alice Brooks|t2, t4\nE|e2|Organization|Green Harbor Energy|t2, t3\nE|e3|Location|Portland|t3\nE|e4|Project|project Tide|t4, t5\nE|e5|Product|Bridge Pulse|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5",
+  "prompt_tokens": 1070,
+  "cached_tokens": 0,
+  "completion_tokens": 244,
+  "latency_ms": 8046,
+  "reported_cost_usd": 0.0003004,
+  "recorded_at": "2026-12-07T02:27:19.800221+00:00"
+}

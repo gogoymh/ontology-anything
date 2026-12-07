@@ -1,0 +1,13 @@
+{
+  "key": "1f2281223f76412251f3dc5f023ea083b25791a3ada0860ce5e56f9c155b10be",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Wave Audio\",\"type\":\"Organization\",\"properties\":{},\"evidence\":\"Wave Audio develops SoundBox.\"},{\"id\":\"SoundBox\",\"type\":\"Product\",\"properties\":{},\"evidence\":\"Wave Audio develops SoundBox.\"},{\"id\":\"Project Echo\",\"type\":\"Project\",\"properties\":{},\"evidence\":\"Project Echo uses SoundBox.\"},{\"id\":\"Julia Ross\",\"type\":\"Person\",\"properties\":{},\"evidence\":\"Julia Ross leads Project Echo.\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"Wave Audio\",\"target_id\":\"SoundBox\",\"evidence\":\"Wave Audio develops SoundBox.\",\"id\":\"rel_1\"},{\"type\":\"USES\",\"source_id\":\"Project Echo\",\"target_id\":\"SoundBox\",\"evidence\":\"Project Echo uses SoundBox.\",\"id\":\"rel_2\"},{\"type\":\"PART_OF\",\"source_id\":\"Project Echo\",\"target_id\":\"Wave Audio\",\"evidence\":\"Project Echo is part of Wave Audio.\",\"id\":\"rel_3\"},{\"type\":\"LEADS\",\"source_id\":\"Julia Ross\",\"target_id\":\"Project Echo\",\"evidence\":\"Julia Ross leads Project Echo.\",\"id\":\"rel_4\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 234,
+  "latency_ms": 4119,
+  "reported_cost_usd": 0.0017675,
+  "recorded_at": "2026-12-07T02:09:35.490693+00:00"
+}

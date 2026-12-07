@@ -1,0 +1,13 @@
+{
+  "key": "e8d26b33644b2689e4e5892328e1b2f34d03c1968061143977a2fd769a78c235",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c37bf04bfd50b026be5aceffe3fbf18bf66e0b63e2f2284cf983d93cb8a69dcd",
+  "content": "E|e1|Organization|Silver Crest Labs|s3\nE|e2|Product|VaultLens|s3,s4\nE|e3|Location|Vancouver|s3\nE|e4|Person|Hannah Park|s4\nE|e5|Organization|Silver Crest Labs|s4\nE|e6|Project|Project Glacier|s4\nE|e7|Product|VaultLens|s4\nR|LOCATED_IN|e1|e3|s3\nR|DEVELOPS|e1|e2|s3\nR|WORKS_FOR|e4|e5|s4\nR|LEADS|e4|e6|s4\nR|USES|e6|e7|s4",
+  "prompt_tokens": 520,
+  "cached_tokens": 0,
+  "completion_tokens": 167,
+  "latency_ms": 1601,
+  "reported_cost_usd": 0.0001188,
+  "recorded_at": "2026-12-07T02:26:45.988783+00:00"
+}

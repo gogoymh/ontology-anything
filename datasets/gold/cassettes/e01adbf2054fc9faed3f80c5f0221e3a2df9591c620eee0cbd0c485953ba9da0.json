@@ -1,0 +1,13 @@
+{
+  "key": "e01adbf2054fc9faed3f80c5f0221e3a2df9591c620eee0cbd0c485953ba9da0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "eda9e0322ddfdcce3c3a26df7368c043a6e9f998c5f02de083dbc1ccf001bdb7",
+  "content": "E|e1|Organization|푸른솔테크|s1\nE|e2|Location|수원|s1\nE|e3|Person|박준호|s2\nE|e4|Project|프로젝트 나침반|s2,s4\nE|e5|Product|스마트허브|s4\nR|LOCATED_IN|e1|e2|s1\nR|WORKS_FOR|e3|e1|s2\nR|LEADS|e3|e4|s2\nR|USES|e4|e5|s4\nR|DEVELOPS|e1|e5|s4",
+  "prompt_tokens": 545,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 1459,
+  "reported_cost_usd": 0.0001141,
+  "recorded_at": "2026-12-07T02:05:39.505953+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "9f0cb7220cd4613d6af98dcf51636ad8a86718d6b73da4b84622237b9537d88c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "60e5ae439311a6ab5eb099f27e688d5aa35d96dd2eadc7dc027caeccc38e2b6e",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Cobalt Harbor\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 295,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Cobalt Harbor in Seattle.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Seattle\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 295,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Cobalt Harbor in Seattle.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Elena Cruz\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 295,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Elena Cruz works for Cobalt Harbor\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Beacon\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 295,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"leads Project Beacon\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"PulseHub\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 295,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"uses PulseHub\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1029,
+  "cached_tokens": 0,
+  "completion_tokens": 590,
+  "latency_ms": 3464,
+  "reported_cost_usd": 0.0022845,
+  "recorded_at": "2026-12-07T02:05:23.898356+00:00"
+}

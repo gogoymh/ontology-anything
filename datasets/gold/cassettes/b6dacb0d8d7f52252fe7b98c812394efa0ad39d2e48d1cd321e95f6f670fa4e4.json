@@ -1,0 +1,13 @@
+{
+  "key": "b6dacb0d8d7f52252fe7b98c812394efa0ad39d2e48d1cd321e95f6f670fa4e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c14c4877d27b8d9febe2427aacc35f25aa359baa094b31fa06e040eba9f3a36",
+  "content": "{\"entities\":[{\"id\":\"Amara Okafor\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Okafor\"],\"evidence\":\"Amara Okafor joined Quartz Energy in 2020.\"},{\"id\":\"Quartz Energy\",\"type\":\"Organization\",\"properties\":{  }, \"evidence\":\"Amara Okafor joined Quartz Energy in 2020.\"},{\"id\":\"Project Pioneer\",\"type\":\"Project\",\"properties\":{  }, \"evidence\":\"Okafor now leads Project Pioneer.\"},{\"id\":\"Houston\",\"type\":\"Location\",\"properties\":{  }, \"evidence\":\"Quartz Energy is based in Houston\"},{\"id\":\"GridHub\",\"type\":\"Product\",\"properties\":{  }, \"evidence\":\"develops GridHub.\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Amara Okafor\",\"target_id\":\"Quartz Energy\",\"evidence\":\"Amara Okafor joined Quartz Energy in 2020.\"},{\"type\":\"LEADS\",\"source_id\":\"Amara Okafor\",\"target_id\":\"Project Pioneer\",\"evidence\":\"Okafor now leads Project Pioneer.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"Quartz Energy\",\"target_id\":\"Houston\",\"evidence\":\"Quartz Energy is based in Houston\"},{\"type\":\"DEVELOPS\",\"source_id\":\"Quartz Energy\",\"target_id\":\"GridHub\",\"evidence\":\"Quartz Energy... develops GridHub.\"},{\"type\":\"USES\",\"source_id\":\"Project Pioneer\",\"target_id\":\"GridHub\",\"evidence\":\"Project Pioneer uses GridHub\"},{\"type\":\"PART_OF\",\"source_id\":\"Project Pioneer\",\"target_id\":\"Quartz Energy\",\"evidence\":\"Project Pioneer... is part of Quartz Energy.\"}]}",
+  "prompt_tokens": 1114,
+  "cached_tokens": 0,
+  "completion_tokens": 338,
+  "latency_ms": 2878,
+  "reported_cost_usd": 0.001571,
+  "recorded_at": "2026-12-07T02:05:50.708161+00:00"
+}

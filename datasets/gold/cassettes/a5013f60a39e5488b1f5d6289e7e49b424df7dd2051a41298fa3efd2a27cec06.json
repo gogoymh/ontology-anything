@@ -1,0 +1,13 @@
+{
+  "key": "a5013f60a39e5488b1f5d6289e7e49b424df7dd2051a41298fa3efd2a27cec06",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddae46b86d2f454b6be7750f8bb29bafd5f8759681aad172baab75c5572affe4",
+  "content": "{\"entities\":[{\"id\":\"Sarah Miller\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Sarah Miller\"],\"evidence\":\"Sarah Miller works for Stone Creek Robotics\"},{\"id\":\"Stone Creek Robotics\",\"type\":\"Organization\",\"properties\":{  \n  }, \"aliases\":[\"Stone Creek Robotics\"],\"evidence\":\"Stone Creek Robotics is based in Austin\"},{\"id\":\"Frank Turner\",\"type\":\"Person\",\"properties\":{  \n  }, \"aliases\":[\"Frank Turner\"],\"evidence\":\"Frank Turner also works for Stone Creek Robotics\"},{\"id\":\"Austin\",\"type\":\"Location\",\"properties\":{  \n  }, \"aliases\":[\"Austin\"],\"evidence\":\"Stone Creek Robotics is based in Austin\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Sarah Miller\",\"target_id\":\"Stone Creek Robotics\",\"evidence\":\"Sarah Miller works for Stone Creek Robotics\",\"id\":\"Sarah Miller_WORKS_FOR_Stone Creek Robotics\",\"properties\":{  \n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Frank Turner\",\"target_id\":\"Stone Creek Robotics\",\"evidence\":\"Frank Turner also works for Stone Creek Robotics\",\"id\":\"Frank Turner_WORKS_FOR_Stone Creek Robotics\",\"properties\":{  \n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"Stone Creek Robotics\",\"target_id\":\"Austin\",\"evidence\":\"Stone Creek Robotics is based in Austin\",\"id\":\"Stone Creek Robotics_LOCATED_IN_Austin\",\"properties\":{  \n  }}]}",
+  "prompt_tokens": 1370,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 63276,
+  "reported_cost_usd": 0.0017305,
+  "recorded_at": "2026-12-07T02:10:47.351462+00:00"
+}

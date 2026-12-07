@@ -1,0 +1,13 @@
+{
+  "key": "bc7f8e628f0ab34f713e40ac638b3c0d0e34ac6fd113d2fa2d201928e97ae81a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"iron-bridge-tech\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Iron Bridge Tech\" ] , \"evidence\" : \"Iron Bridge Tech\" } , { \"id\" : \"boston\" , \"type\" : \"Location\" , \"properties\" : { } , \"aliases\" : [ \"Boston\" ] , \"evidence\" : \"Boston\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"iron-bridge-tech\" , \"target_id\" : \"boston\" , \"evidence\" : \"Iron Bridge Tech Based In Boston\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 147,
+  "latency_ms": 3390,
+  "reported_cost_usd": 0.0015065,
+  "recorded_at": "2026-12-07T02:09:59.858003+00:00"
+}

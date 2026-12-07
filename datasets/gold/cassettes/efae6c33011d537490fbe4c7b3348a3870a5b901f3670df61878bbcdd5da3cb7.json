@@ -1,0 +1,13 @@
+{
+  "key": "efae6c33011d537490fbe4c7b3348a3870a5b901f3670df61878bbcdd5da3cb7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Solar Grid\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"evidence\" : \"Solar Grid develops SunFlow.\" } , { \"id\" : \"SunFlow\" , \"type\" : \"Product\" , \"properties\" : {  \n  } , \"evidence\" : \"Solar Grid develops SunFlow.\" } , { \"id\" : \"Phoenix\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"evidence\" : \"Solar Grid is located in Phoenix.\" } , { \"id\" : \"Diane Park\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Diane Park works for Solar Grid.\" } , { \"id\" : \"Eric Chen\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"evidence\" : \"Eric Chen works for Solar Grid.\" } ] , \"relations\" : [ { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Solar Grid\" , \"target_id\" : \"SunFlow\" , \"evidence\" : \"Solar Grid develops SunFlow.\" } , { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"Solar Grid\" , \"target_id\" : \"Phoenix\" , \"evidence\" : \"Solar Grid is located in Phoenix.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Diane Park\" , \"target_id\" : \"Solar Grid\" , \"evidence\" : \"Diane Park works for Solar Grid.\" } , { \"type\" : \"WORKS_FOR\" , \"source_id\" : \"Eric Chen\" , \"target_id\" : \"Solar Grid\" , \"evidence\" : \"Eric Chen works for Solar Grid.\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 394,
+  "latency_ms": 3306,
+  "reported_cost_usd": 0.0022475,
+  "recorded_at": "2026-12-07T02:09:25.760089+00:00"
+}

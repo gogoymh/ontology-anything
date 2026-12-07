@@ -1,0 +1,13 @@
+{
+  "key": "3964a605344ff517e18a8429e7cf291707a8f0b0318a7665acf00740aa50b38d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1d4570cefc6ce967d6e30a328a74bbb86dbed50e18794ae110cc77ec4b2147fa",
+  "content": "{\"entities\":[{\"id\":\"푸른솔테크\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"푸른솔테크는 수원에 본사를 둔 기업이다.\"},{\"id\":\"수원\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"푸른솔테크는 수원에 본사를 둔 기업이다.\"},{\"id\":\"박준호\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"박준호는 푸른솔테크 소속이며\"},{\"id\":\"프로젝트 나침반\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"프로젝트 나침반를 이끈다.\"},{\"id\":\"스마트허브\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"푸른솔테크가 개발한 스마트허브\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"푸른솔테크\",\"target_id\":\"수원\",\"evidence\":\"푸른솔테크는 수원에 본사를 둔 기업이다.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"박준호\",\"target_id\":\"푸른솔테크\",\"evidence\":\"박준호는 푸른솔테크 소속이며\"},{\"type\":\"LEADS\",\"source_id\":\"박준호\",\"target_id\":\"프로젝트 나침반\",\"evidence\":\"박준호는 ... 프로젝트 나침반를 이끈다.\"},{\"type\":\"PART_OF\",\"source_id\":\"프로젝트 나침반\",\"target_id\":\"푸른솔테크\",\"evidence\":\"박준호는 푸른솔테크 소속이며 프로젝트 나침반를 이끈다.\"},{\"type\":\"DEVELOPS\",\"source_id\":\"푸른솔테크\",\"target_id\":\"스마트허브\",\"evidence\":\"푸른솔테크가 개발한 스마트허브\"},{\"type\":\"USES\",\"source_id\":\"프로젝트 나침반\",\"target_id\":\"스마트허브\",\"evidence\":\"프로젝트 나침반는 ... 스마트허브를 사용한다.\"}]}",
+  "prompt_tokens": 1190,
+  "cached_tokens": 0,
+  "completion_tokens": 423,
+  "latency_ms": 3262,
+  "reported_cost_usd": 0.001864,
+  "recorded_at": "2026-12-07T02:05:19.994162+00:00"
+}

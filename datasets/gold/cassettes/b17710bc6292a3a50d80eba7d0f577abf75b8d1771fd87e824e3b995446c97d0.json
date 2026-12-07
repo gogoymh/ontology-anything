@@ -1,0 +1,13 @@
+{
+  "key": "b17710bc6292a3a50d80eba7d0f577abf75b8d1771fd87e824e3b995446c97d0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c628e0de87112c15dd0acb0d00ac0ed13f0c0f8746f09b2c561210d8e28622b2",
+  "content": "{\"entities\":[{\"id\":\"Project River\",\"type\":\"Project\",\"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Project River\" } , { \"id\" : \"Owen Clark\" , \"type\" : \"Person\" , \"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Owen Clark\" } ] , \"relations\" : [ { \"type\" : \"LEADS\" , \"source_id\" : \"Owen Clark\" , \"target_id\" : \"Project River\" , \"evidence\" : \"Project River Led by Owen Clark\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 136,
+  "latency_ms": 2842,
+  "reported_cost_usd": 0.0014735,
+  "recorded_at": "2026-12-07T02:05:25.915745+00:00"
+}

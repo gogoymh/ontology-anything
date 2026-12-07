@@ -1,0 +1,13 @@
+{
+  "key": "30d08e2a27e605755c83aea552ab0c30764d6d15ffa572bcc440193f2453dd59",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "42e75c70dca71db2a3aa79cc22a8c495e38aaa4a79181a4ae74d1678b4d13ac3",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Cloud Harbor\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Cloud Harbor\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Cloud Harbor is based in Seattle.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Seattle\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Seattle\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Cloud Harbor is based in Seattle.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Victor Shaw\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Victor Shaw\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Victor Shaw works for Cloud Harbor.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Project Drift\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Project Drift\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Victor Shaw leads Project Drift.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Project\"\n    },\n    {\n      \"aliases\": [\n        \"HarborDB\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"HarborDB\"\n      },\n      \"provenance\": [\n        {\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Drift uses HarborDB.\",\n          \"frame_index\": 0,\n          \"modality\": \"image\"\n        }\n      ],\n      \"type\": \"Product\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1023,
+  "cached_tokens": 0,
+  "completion_tokens": 611,
+  "latency_ms": 3374,
+  "reported_cost_usd": 0.0023445,
+  "recorded_at": "2026-12-07T02:09:22.452099+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5b906dfdbbbf3cdb6270ec8723a87c366de5676de1d5679ece38f74d8a0e9007",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "10ed3b4792ff530f42dba5417404cfe245860574823c3da695907e42c0367563",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Sarah Miller\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Stone Creek Robotics\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Frank Turner\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Austin\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 2155,
+  "reported_cost_usd": 0.001104,
+  "recorded_at": "2026-12-07T02:10:49.507262+00:00"
+}

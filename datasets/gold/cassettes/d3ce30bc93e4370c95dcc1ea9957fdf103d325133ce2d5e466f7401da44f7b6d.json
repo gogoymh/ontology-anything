@@ -1,0 +1,13 @@
+{
+  "key": "d3ce30bc93e4370c95dcc1ea9957fdf103d325133ce2d5e466f7401da44f7b6d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3d298eef559500e98eb37a5c60d3ddb0016c3ad90a29404001bdb46de2f828",
+  "content": "{\"entities\":[{\"id\":\"golden-gate-foods\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Golden Gate Foods\"],\"evidence\":\"Golden Gate Foods Based in Portland\"},{\"id\":\"portland\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Portland\"],\"evidence\":\"Based in Portland\"},{\"id\":\"mark-hill\",\"type\":\"Person\",\"properties\":{\n    }\n,\"aliases\":[\"Mark Hill\"],\"evidence\":\"Mark Hill works for Golden Gate Foods\"},{\"id\":\"emily-cole\",\"type\":\"Person\",\"properties\":{\n    }\n,\"aliases\":[\"Emily Cole\"],\"evidence\":\"Emily Cole works for Golden Gate Foods\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"golden-gate-foods\",\"target_id\":\"portland\",\"evidence\":\"Golden Gate Foods Based in Portland\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"mark-hill\",\"target_id\":\"golden-gate-foods\",\"evidence\":\"Mark Hill works for Golden Gate Foods\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"emily-cole\",\"target_id\":\"golden-gate-foods\",\"evidence\":\"Emily Cole works for Golden Gate Foods\"}]}",
+  "prompt_tokens": 2388,
+  "cached_tokens": 0,
+  "completion_tokens": 238,
+  "latency_ms": 2841,
+  "reported_cost_usd": 0.0020365,
+  "recorded_at": "2026-12-07T02:10:18.531205+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "83f4406b67fabccdebc19f6e5bd398d084e010c9b38b46d3182d1e3bf36d645b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "02ef732c2f843149f588a9006cc9b7dc06e8a81097b8a6ab20f3f84795c6a102",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"나래모빌리티\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"나래모빌리티는 울산에 본사를 두고\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"울산\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"울산에 본사를 두고\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"하이엔진\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"하이엔진을 개발한다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"임승민\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"임승민은 나래모빌리티 소속이며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"도약\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 도약을 이끈다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1048,
+  "cached_tokens": 0,
+  "completion_tokens": 621,
+  "latency_ms": 3846,
+  "reported_cost_usd": 0.002387,
+  "recorded_at": "2026-12-07T02:06:05.372233+00:00"
+}

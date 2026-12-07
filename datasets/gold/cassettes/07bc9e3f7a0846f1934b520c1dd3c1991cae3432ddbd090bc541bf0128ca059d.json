@@ -1,0 +1,13 @@
+{
+  "key": "07bc9e3f7a0846f1934b520c1dd3c1991cae3432ddbd090bc541bf0128ca059d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97cf986eb9422a54a7bc5260601eac9a8b4468470e0c7ae5a706b0bcb8e5f8ba",
+  "content": "{\"entities\":[{\"id\":\"clear-water-labs\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ \"Clear Water Labs\" ] , \"evidence\" : \"Clear Water Labs\" } , { \"id\" : \"seattle\" , \"type\" : \"Location\" , \"properties\" : {  \n  } , \"aliases\" : [ \"Seattle\" ] , \"evidence\" : \"Seattle\" } ] , \"relations\" : [ { \"type\" : \"LOCATED_IN\" , \"source_id\" : \"clear-water-labs\" , \"target_id\" : \"seattle\" , \"evidence\" : \"Clear Water Labs Based in Seattle\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 2791,
+  "reported_cost_usd": 0.0015215,
+  "recorded_at": "2026-12-07T02:05:25.864831+00:00"
+}

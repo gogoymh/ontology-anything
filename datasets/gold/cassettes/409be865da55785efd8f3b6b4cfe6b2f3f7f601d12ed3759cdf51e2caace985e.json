@@ -1,0 +1,13 @@
+{
+  "key": "409be865da55785efd8f3b6b4cfe6b2f3f7f601d12ed3759cdf51e2caace985e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45187fd363aa390b0e8b8d102a94b059837e7da8f577d455ea6f4166d3a3fe9c",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"다온로보틱스\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 168,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"다온로보틱스는 성남에 본사를 두고 있으며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"성남\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 168,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"다온로보틱스는 성남에 본사를 두고 있으며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"바로엔진\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 168,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"바로엔진을 개발한다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"김태현\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 168,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"김태현은 다온로보틱스에서 일하며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"프로젝트 별자리\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 168,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"프로젝트 별자리를 총괄한다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1058,
+  "cached_tokens": 0,
+  "completion_tokens": 629,
+  "latency_ms": 3081,
+  "reported_cost_usd": 0.002416,
+  "recorded_at": "2026-12-07T02:05:53.972806+00:00"
+}

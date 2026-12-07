@@ -1,0 +1,13 @@
+{
+  "key": "b21d8f7c0e1f874a23f28d9819d2d5ce15154bd3372b5aef7789d0d1e8074e47",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,50,198,37|Solar Grid\nO|o2|50,110,400,27|Solar Grid develops SunFlow.\nO|o3|50,160,350,27|Solar Grid Is located in Phoenix.\nO|o4|50,210,320,27|Diane Park works for Solar Grid.\nO|o5|50,260,330,27|Eric Chen works for Solar Grid.\nE|e1|Organization|Solar Grid|o1,o2,o3,o4,o5\nE|e2|Product|SunFlow|o2\nE|e3|Location|Phoenix|o3\nE|e4|Person|Diane Park|o4\nE|e5|Person|Eric Chen|o5\nR|DEVELOPS|e1|e2|o2\nR|LOCATED_IN|e1|e3|o3\nR|WORKS_FOR|e4|e1|o4\nR|WORKS_FOR|e5|e1|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 263,
+  "latency_ms": 7149,
+  "reported_cost_usd": 0.0001898,
+  "recorded_at": "2026-12-07T02:27:09.602306+00:00"
+}

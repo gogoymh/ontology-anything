@@ -1,0 +1,13 @@
+{
+  "key": "f29c4a42d142e1a93d3bb0c5b7110b4fd33d23f717d196b0a93fbcd2fc2cba37",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b480cc508e6b099b6d635f582bfe27aaf9f7ca607254bb4da2aee997152450ca",
+  "content": "E|e1|Organization|Kite Foods|s1\nE|e2|Location|Osaka|s1\nE|e3|Product|CanvasEngine|s2\nE|e4|Person|Anya Tanaka|s3\nE|e5|Person|Nia Lopez|s6\nE|e6|Project|Project Cinder|s6\nE|e7|Product|CanvasStudio|s7\nE|e8|Project|Project Basalt|s8\nE|e9|Product|CareCloud|s9\nE|e10|Organization|Clayton Robotics|s12\nE|e11|Location|Krakow|s12\nE|e12|Product|PathOS|s13\nE|e13|Product|SparkOS|s15\nE|e14|Person|Freya Santos|s16\nE|e15|Person|Hana Becker|s17\nE|e16|Person|Oskar Larsen|s18\nE|e17|Person|Rhea Patel|s18\nE|e18|Person|Ella Rossi|s20\nE|e19|Project|Project Alder|s20\nE|e20|Product|SparkFlow|s21\nE|e21|Organization|Helio Metals|s24\nE|e22|Product|InsightCloud|s25\nE|e23|Product|GeneBox|s27\nE|e24|Person|Owen Park|s29\nE|e25|Person|Milo Holm|s29\nE|e26|Person|Kai Raman|s30\nE|e27|Person|Dara Costa|s31\nE|e28|Project|Project Nectar|s32\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s6\nR|PART_OF|e6|e1|s6\nR|LEADS|e5|e6|s6\nR|USES|e6|e7|s7\nR|LEADS|e5|e8|s8\nR|PART_OF|e8|e1|s8\nR|USES|e8|e9|s9\nR|DEVELOPS|e10|e12|s13\nR|LOCATED_IN|e10|e11|s12\nR|DEVELOPS|e10|e13|s15\nR|WORKS_FOR|e14|e10|s16\nR|WORKS_FOR|e15|e10|s17\nR|WORKS_FOR|e16|e10|s18\nR|WORKS_FOR|e17|e10|s18\nR|WORKS_FOR|e18|e10|s20\nR|PART_OF|e19|e10|s20\nR|LEADS|e18|e19|s20\nR|USES|e19|e20|s21\nR|LOCATED_IN|e21|e2|s24\nR|DEVELOPS|e21|e22|s25\nR|DEVELOPS|e21|e23|s27\nR|WORKS_FOR|e24|e21|s29\nR|WORKS_FOR|e25|e21|s29\nR|WORKS_FOR|e26|e21|s30\nR|WORKS_FOR|e27|e21|s31\nR|LEADS|e24|e28|s32\nR|PART_OF|e28|e21|s32\nR|USES|e28|e3|s33",
+  "prompt_tokens": 1012,
+  "cached_tokens": 0,
+  "completion_tokens": 930,
+  "latency_ms": 4504,
+  "reported_cost_usd": 0.0004732,
+  "recorded_at": "2026-12-07T02:26:52.268174+00:00"
+}

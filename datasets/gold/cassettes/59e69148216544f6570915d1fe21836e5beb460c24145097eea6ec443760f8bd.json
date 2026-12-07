@@ -1,0 +1,13 @@
+{
+  "key": "59e69148216544f6570915d1fe21836e5beb460c24145097eea6ec443760f8bd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2aac40ed5ab651f05f373c37f41c1538c62b227704966f7ad8a5fe90c439d74c",
+  "content": "{\"entities\":[{\"id\":\"Nora Lindqvist\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nora Lindqvist works for Granite Systems\"},{\"id\":\"Granite Systems\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granite Systems in Zurich\"},{\"id\":\"Zurich\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Zurich\"},{\"id\":\"Project Cedar\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Cedar\"},{\"id\":\"VectorEngine\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"VectorEngine\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Nora Lindqvist\",\"target_id\":\"Granite Systems\",\"evidence\":\"Nora Lindqvist works for Granite Systems\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Granite Systems\",\"target_id\":\"Zurich\",\"evidence\":\"Granite Systems in Zurich, where Granite Systems is based\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Nora Lindqvist\",\"target_id\":\"Project Cedar\",\"evidence\":\"Lindqvist leads Project Cedar\",\"id\":\"rel_3\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"Project Cedar\",\"target_id\":\"Granite Systems\",\"evidence\":\"Project Cedar, a Granite Systems initiative\",\"id\":\"rel_4\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Cedar\",\"target_id\":\"VectorEngine\",\"evidence\":\"Project Cedar, a Granite Systems initiative using VectorEngine\",\"id\":\"rel_5\",\"properties\":{}}]}",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 339,
+  "latency_ms": 2761,
+  "reported_cost_usd": 0.0015745,
+  "recorded_at": "2026-12-07T02:05:19.493315+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "aaad0a430e03ac95d60c339b532320f2d5309c24dfa14ed41ec9e52a1f0f497c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2c1d10f2fcbc7927fe8ce3a23288e2e4b18448a358d113cf4c11ba153073cb9c",
+  "content": "T|t1|0-1400|Quarterly staffing note.\nT|t2|1400-4500|Sarah Miller works for Stone Creek Robotics.\nT|t3|4500-7800|Frank Turner also works for Stone Creek Robotics.\nT|t4|7800-11000|Stone Creek Robotics is based in Austin.\nE|e1|Person|Sarah Miller|t2\nE|e2|Organization|Stone Creek Robotics|t2,t3,t4\nE|e3|Person|Frank Turner|t3\nE|e4|Location|Austin|t4\nR|WORKS_FOR|e1|e2|t2\nR|WORKS_FOR|e3|e2|t3\nR|LOCATED_IN|e2|e4|t4",
+  "prompt_tokens": 928,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2448,
+  "reported_cost_usd": 0.0012185,
+  "recorded_at": "2026-12-07T03:26:58.086295+00:00"
+}

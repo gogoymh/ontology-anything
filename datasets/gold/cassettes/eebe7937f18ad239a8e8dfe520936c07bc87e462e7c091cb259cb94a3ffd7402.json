@@ -1,0 +1,13 @@
+{
+  "key": "eebe7937f18ad239a8e8dfe520936c07bc87e462e7c091cb259cb94a3ffd7402",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "82834401b2a247304b32e643c3ec5ab010ef2012a91700e4ebf2c5ad1d1236df",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Harbor Cloud\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 221,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Harbor Cloud is headquartered in Seoul\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Seoul\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 221,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Harbor Cloud is headquartered in Seoul\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"SignalDesk\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 221,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"develops SignalDesk\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Product\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"최수빈\",\n        \"role\": \"엔지니어\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 221,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"최수빈 엔지니어는 Harbor Cloud에서 일하며\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Project Horizon\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 221,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Project Horizon를 이끈다\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Project\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1041,
+  "cached_tokens": 0,
+  "completion_tokens": 615,
+  "latency_ms": 2959,
+  "reported_cost_usd": 0.0023655,
+  "recorded_at": "2026-12-07T02:05:53.839543+00:00"
+}

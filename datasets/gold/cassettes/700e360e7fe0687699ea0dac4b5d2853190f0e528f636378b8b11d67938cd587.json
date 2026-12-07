@@ -1,0 +1,13 @@
+{
+  "key": "700e360e7fe0687699ea0dac4b5d2853190f0e528f636378b8b11d67938cd587",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ac5680c52b38748207dd480351b54b6bdc40889552972a18f84b5f48fbc0546b",
+  "content": "E|e1|Organization|Northstar Foods|s2\nE|e2|Location|Chicago|s2\nE|e3|Product|HarvestFlow|s2\nE|e4|Person|Liam Brooks|s3\nE|e5|Project|Project Meadow|s3\nE|e6|Organization|Northstar Foods|s3\nE|e7|Project|Project Meadow|s4\nE|e8|Organization|Northstar Foods|s4\nE|e9|Product|HarvestFlow|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e7|e8|s4\nR|USES|e7|e9|s4",
+  "prompt_tokens": 518,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 1917,
+  "reported_cost_usd": 0.0001342,
+  "recorded_at": "2026-12-07T02:26:46.307758+00:00"
+}
