@@ -78,17 +78,18 @@ pub fn detect_modality(
             )))
         }
         (None, _) => {
-            // Validate UTF-8 text without NUL bytes or excessive binary control chars.
-            if data.contains(&0) {
-                return Err(EngineError::InvalidMedia(
-                    "unsupported binary format (unknown magic bytes)".to_string(),
-                ));
-            }
-            let s = std::str::from_utf8(data).map_err(|_| {
-                EngineError::InvalidMedia(
-                    "input is neither a supported media format nor valid UTF-8 text".to_string(),
-                )
+            // Text in UTF-8, UTF-16 (with BOM) or a legacy encoding, without NUL bytes
+            // or excessive binary control chars.
+            let s = text::decode_text(data, claimed_content_type).ok_or_else(|| {
+                EngineError::InvalidMedia(if data.contains(&0) {
+                    "unsupported binary format (unknown magic bytes)".to_string()
+                } else {
+                    "input is neither a supported media format nor readable text".to_string()
+                })
             })?;
+            if s.contains('\0') {
+                return Err(EngineError::InvalidMedia("unsupported binary format (unknown magic bytes)".to_string()));
+            }
             let control_count = s
                 .chars()
                 .filter(|c| c.is_control() && !matches!(c, '\n' | '\r' | '\t'))
@@ -101,10 +102,10 @@ pub fn detect_modality(
             let mime = claimed_content_type
                 .filter(|ct| {
                     let ct = ct.to_ascii_lowercase();
-                    ct.starts_with("text/") || ct.contains("json") || ct.contains("csv") || ct.contains("yaml")
+                    ct.starts_with("text/") || ct.contains("json") || ct.contains("csv") || ct.contains("yaml") || ct.contains("xhtml")
                 })
-                .unwrap_or("text/plain")
-                .to_string();
+                .map(|ct| ct.split(';').next().unwrap_or("").trim().to_ascii_lowercase())
+                .unwrap_or_else(|| "text/plain".to_string());
             Ok((Modality::Text, mime))
         }
     }
@@ -214,9 +215,18 @@ fn detect_media(data: &[u8]) -> Option<(Modality, String)> {
         }
         return Some((Modality::Video, "video/mp4".to_string()));
     }
-    // WebM / Matroska: 1A 45 DF A3
+    // WebM / Matroska: 1A 45 DF A3, told apart by the DocType in the EBML header.
     if data.len() >= 4 && data.starts_with(&[0x1A, 0x45, 0xDF, 0xA3]) {
-        return Some((Modality::Video, "video/webm".to_string()));
+        let head = &data[..data.len().min(64)];
+        let mime = if head.windows(8).any(|w| w == b"matroska") { "video/x-matroska" } else { "video/webm" };
+        return Some((Modality::Video, mime.to_string()));
+    }
+    // Ogg: the first page's codec header says Theora or VP8 (video) or else audio
+    // (Vorbis, Opus, FLAC, Speex).
+    if data.len() >= 4 && &data[0..4] == b"OggS" {
+        let head = &data[..data.len().min(128)];
+        let video = head.windows(7).any(|w| w == b"\x80theora") || head.windows(5).any(|w| w == b"OVP80");
+        return Some(if video { (Modality::Video, "video/ogg".to_string()) } else { (Modality::Audio, "audio/ogg".to_string()) });
     }
 
     None
@@ -243,6 +253,19 @@ pub fn preprocess_parts(
     #[cfg(feature = "documents")]
     if let Some(format) = oa_convert::Format::from_mime(&detected_mime) {
         return document::preprocess_document(data, format, cfg);
+    }
+    if modality == Modality::Text {
+        let decoded = text::decode_text(data, claimed_content_type)
+            .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
+        #[cfg(feature = "documents")]
+        if text::is_html(&detected_mime) {
+            let md = oa_convert::html_to_markdown(&decoded);
+            tracing::info!(html_bytes = decoded.len(), text_bytes = md.len(), "html converted to text");
+            let input = text::preprocess_text(md.as_bytes(), detected_mime, cfg)?;
+            return Ok(vec![LocatedInput { input, locator: None, title: None }]);
+        }
+        let input = text::preprocess_text(decoded.as_bytes(), detected_mime, cfg)?;
+        return Ok(vec![LocatedInput { input, locator: None, title: None }]);
     }
     let input = preprocess_media(data, modality, detected_mime, cfg)?;
     Ok(vec![LocatedInput { input, locator: None, title: None }])
