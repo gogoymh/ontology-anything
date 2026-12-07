@@ -42,7 +42,8 @@ fn u16_at(b: &[u8], o: usize) -> Option<u16> {
 }
 
 fn u32_at(b: &[u8], o: usize) -> Option<u32> {
-    b.get(o..o + 4).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
+    b.get(o..o + 4)
+        .map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
 }
 
 fn err(detail: impl std::fmt::Display) -> crate::Error {
@@ -75,24 +76,40 @@ impl<'a> Cfb<'a> {
         let max_sectors = data.len() / sector + 1;
 
         // DIFAT: 109 entries in the header, then a chain of DIFAT sectors.
-        let mut fat_sectors: Vec<u32> = (0..109).filter_map(|i| u32_at(data, 0x4C + i * 4)).filter(|&s| s < END).collect();
+        let mut fat_sectors: Vec<u32> = (0..109)
+            .filter_map(|i| u32_at(data, 0x4C + i * 4))
+            .filter(|&s| s < END)
+            .collect();
         let mut difat = u32_at(data, 0x44).unwrap_or(END);
         let per = sector / 4;
         let mut hops = 0;
         while difat < END && hops < max_sectors {
-            let s = cfb.sector_bytes(difat).ok_or_else(|| err("DIFAT sector out of range"))?;
-            fat_sectors.extend((0..per - 1).filter_map(|i| u32_at(s, i * 4)).filter(|&v| v < END));
+            let s = cfb
+                .sector_bytes(difat)
+                .ok_or_else(|| err("DIFAT sector out of range"))?;
+            fat_sectors.extend(
+                (0..per - 1)
+                    .filter_map(|i| u32_at(s, i * 4))
+                    .filter(|&v| v < END),
+            );
             difat = u32_at(s, (per - 1) * 4).unwrap_or(END);
             hops += 1;
         }
         for sid in fat_sectors {
-            let s = cfb.sector_bytes(sid).ok_or_else(|| err("FAT sector out of range"))?;
+            let s = cfb
+                .sector_bytes(sid)
+                .ok_or_else(|| err("FAT sector out of range"))?;
             cfb.fat.extend((0..per).filter_map(|i| u32_at(s, i * 4)));
         }
 
         let dir = cfb.read_chain(u32_at(data, 0x30).unwrap_or(END), None)?;
         for e in dir.as_chunks::<128>().0 {
-            let size = u32_at(e, 120).unwrap_or(0) as u64 | if major >= 4 { (u32_at(e, 124).unwrap_or(0) as u64) << 32 } else { 0 };
+            let size = u32_at(e, 120).unwrap_or(0) as u64
+                | if major >= 4 {
+                    (u32_at(e, 124).unwrap_or(0) as u64) << 32
+                } else {
+                    0
+                };
             cfb.entries.push(Entry {
                 kind: e[66],
                 left: u32_at(e, 68).unwrap_or(NOSTREAM),
@@ -102,11 +119,20 @@ impl<'a> Cfb<'a> {
                 size,
             });
         }
-        let root = cfb.entries.first().filter(|r| r.kind == 5).ok_or_else(|| err("no root entry"))?;
+        let root = cfb
+            .entries
+            .first()
+            .filter(|r| r.kind == 5)
+            .ok_or_else(|| err("no root entry"))?;
         let (root_start, root_size, root_child) = (root.start, root.size, root.child);
 
         let minifat = cfb.read_chain(u32_at(data, 0x3C).unwrap_or(END), None)?;
-        cfb.minifat = minifat.as_chunks::<4>().0.iter().map(|c| u32::from_le_bytes(*c)).collect();
+        cfb.minifat = minifat
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|c| u32::from_le_bytes(*c))
+            .collect();
         cfb.mini_stream = cfb.read_chain(root_start, Some(root_size))?;
 
         // Collect stream paths: every storage keeps its children as a binary tree.
@@ -116,20 +142,29 @@ impl<'a> Cfb<'a> {
             .iter()
             .map(|e| {
                 let len = (u16_at(e, 64).unwrap_or(0) as usize).min(64) / 2;
-                let units: Vec<u16> = (0..len).filter_map(|i| u16_at(e, i * 2)).take_while(|&u| u != 0).collect();
+                let units: Vec<u16> = (0..len)
+                    .filter_map(|i| u16_at(e, i * 2))
+                    .take_while(|&u| u != 0)
+                    .collect();
                 String::from_utf16_lossy(&units)
             })
             .collect();
         let mut stack: Vec<(u32, String)> = vec![(root_child, String::new())];
         let mut seen = vec![false; cfb.entries.len()];
         while let Some((id, prefix)) = stack.pop() {
-            let Some(e) = cfb.entries.get(id as usize) else { continue };
+            let Some(e) = cfb.entries.get(id as usize) else {
+                continue;
+            };
             if std::mem::replace(&mut seen[id as usize], true) {
                 continue;
             }
             stack.push((e.left, prefix.clone()));
             stack.push((e.right, prefix.clone()));
-            let path = if prefix.is_empty() { names[id as usize].clone() } else { format!("{prefix}/{}", names[id as usize]) };
+            let path = if prefix.is_empty() {
+                names[id as usize].clone()
+            } else {
+                format!("{prefix}/{}", names[id as usize])
+            };
             match e.kind {
                 1 => stack.push((e.child, path)),
                 2 => {
@@ -144,7 +179,9 @@ impl<'a> Cfb<'a> {
     fn sector_bytes(&self, sid: u32) -> Option<&'a [u8]> {
         let start = (sid as usize).checked_add(1)?.checked_mul(self.sector)?;
         let data: &'a [u8] = self.data;
-        data.get(start..start + self.sector).or_else(|| data.get(start..)).filter(|s| !s.is_empty())
+        data.get(start..start + self.sector)
+            .or_else(|| data.get(start..))
+            .filter(|s| !s.is_empty())
     }
 
     /// Reads a FAT chain; `size` trims the result when known.
@@ -153,11 +190,18 @@ impl<'a> Cfb<'a> {
         let limit = size.unwrap_or(MAX_ENTRY_BYTES);
         let mut hops = 0usize;
         while sid != END && sid != FREE {
-            if hops > self.fat.len() || out.len() as u64 > limit.saturating_add(self.sector as u64) {
+            if hops > self.fat.len() || out.len() as u64 > limit.saturating_add(self.sector as u64)
+            {
                 return Err(err("sector chain loops or is too long"));
             }
-            out.extend_from_slice(self.sector_bytes(sid).ok_or_else(|| err(format!("sector {sid} out of range")))?);
-            sid = *self.fat.get(sid as usize).ok_or_else(|| err(format!("sector {sid} not in FAT")))?;
+            out.extend_from_slice(
+                self.sector_bytes(sid)
+                    .ok_or_else(|| err(format!("sector {sid} out of range")))?,
+            );
+            sid = *self
+                .fat
+                .get(sid as usize)
+                .ok_or_else(|| err(format!("sector {sid} not in FAT")))?;
             hops += 1;
         }
         if let Some(s) = size {
@@ -177,9 +221,15 @@ impl<'a> Cfb<'a> {
                 return Err(err("mini chain loops"));
             }
             let start = sid as usize * self.mini_sector;
-            let chunk = self.mini_stream.get(start..start + self.mini_sector).ok_or_else(|| err(format!("mini sector {sid} out of range")))?;
+            let chunk = self
+                .mini_stream
+                .get(start..start + self.mini_sector)
+                .ok_or_else(|| err(format!("mini sector {sid} out of range")))?;
             out.extend_from_slice(chunk);
-            sid = *self.minifat.get(sid as usize).ok_or_else(|| err(format!("mini sector {sid} not in mini FAT")))?;
+            sid = *self
+                .minifat
+                .get(sid as usize)
+                .ok_or_else(|| err(format!("mini sector {sid} not in mini FAT")))?;
             hops += 1;
         }
         if (out.len() as u64) < size {
@@ -195,9 +245,15 @@ impl<'a> Cfb<'a> {
 
     /// Reads a stream by its `/`-joined path, such as `BodyText/Section0`.
     pub(crate) fn read(&self, path: &str) -> crate::Result<Vec<u8>> {
-        let e = self.paths.get(path).map(|&i| &self.entries[i]).ok_or_else(|| err(format!("missing stream {path}")))?;
+        let e = self
+            .paths
+            .get(path)
+            .map(|&i| &self.entries[i])
+            .ok_or_else(|| err(format!("missing stream {path}")))?;
         if e.size > MAX_ENTRY_BYTES {
-            return Err(err(format!("stream {path} is larger than {MAX_ENTRY_BYTES} bytes")));
+            return Err(err(format!(
+                "stream {path} is larger than {MAX_ENTRY_BYTES} bytes"
+            )));
         }
         if e.size < self.cutoff {
             self.read_mini(e.start, e.size)

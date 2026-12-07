@@ -38,7 +38,8 @@ struct Graph<'a> {
 }
 
 pub fn to_vec(ir: &OntologyIR) -> Vec<u8> {
-    let show_proposed = ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
+    let show_proposed =
+        ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
     let g = Graph {
         entities: &ir.entities,
         held: &ir.held,
@@ -72,7 +73,8 @@ pub fn to_vec_consuming(mut ir: OntologyIR) -> Vec<u8> {
     out.extend_from_slice(b",\"meta\":");
     let _ = serde_json::to_writer(&mut out, &ir.meta);
 
-    let show_proposed = ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
+    let show_proposed =
+        ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
     if show_proposed {
         out.extend_from_slice(b",\"proposed_extensions\":");
         let _ = serde_json::to_writer(&mut out, &ir.proposed_extensions);

@@ -163,7 +163,9 @@ async fn test_multimodal_four_types_e2e() {
     let cases: Vec<(&str, Vec<u8>, Option<String>, &str)> = vec![
         (
             "meeting.txt",
-            "김철수 CTO가 Rust 기반 Ontology Engine을 설계합니다.".as_bytes().to_vec(),
+            "김철수 CTO가 Rust 기반 Ontology Engine을 설계합니다."
+                .as_bytes()
+                .to_vec(),
             Some("text/plain".to_string()),
             "text",
         ),
@@ -210,7 +212,10 @@ async fn test_multimodal_four_types_e2e() {
 
         for ent in entities {
             let provs = ent["provenance"].as_array().expect("entity provenance");
-            assert!(!provs.is_empty(), "missing provenance on entity in {filename}");
+            assert!(
+                !provs.is_empty(),
+                "missing provenance on entity in {filename}"
+            );
             assert_eq!(provs[0]["modality"], expected_modality);
             match expected_modality {
                 "text" => {
@@ -234,7 +239,10 @@ async fn test_multimodal_four_types_e2e() {
         }
         for rel in relations {
             let provs = rel["provenance"].as_array().expect("relation provenance");
-            assert!(!provs.is_empty(), "missing provenance on relation in {filename}");
+            assert!(
+                !provs.is_empty(),
+                "missing provenance on relation in {filename}"
+            );
             assert_eq!(provs[0]["modality"], expected_modality);
         }
     }
@@ -313,7 +321,8 @@ async fn test_schema_modes_and_output_formats() {
     });
     engine.register_provider(Arc::new(mock), true);
 
-    let text = "김철수 CTO가 Rust 기반 Ontology Engine을 설계하며 OpenRouter를 사용합니다.".as_bytes();
+    let text =
+        "김철수 CTO가 Rust 기반 Ontology Engine을 설계하며 OpenRouter를 사용합니다.".as_bytes();
 
     // 1. Strict mode + property_graph: ExternalService & USES_SERVICE must be discarded, no proposed_extensions
     let strict_res = engine
@@ -363,7 +372,9 @@ async fn test_schema_modes_and_output_formats() {
     let ext_entities = hybrid_pg["proposed_extensions"]["entity_types"]
         .as_array()
         .expect("proposed_extensions.entity_types");
-    assert!(ext_entities.iter().any(|et| et["name"] == "ExternalService"));
+    assert!(ext_entities
+        .iter()
+        .any(|et| et["name"] == "ExternalService"));
 
     let jsonld_res = engine
         .extract_sync(
@@ -438,7 +449,10 @@ async fn test_schema_modes_and_output_formats() {
             .map(|rs| rs.iter().any(|r| r["relation"] == "designs"))
             .unwrap_or(false)
     });
-    assert!(has_snake_case_rel, "expected snake_case relation 'designs' in concepts");
+    assert!(
+        has_snake_case_rel,
+        "expected snake_case relation 'designs' in concepts"
+    );
 
     assert!(mcp_res["passages"].is_array());
     assert!(mcp_res["glossary"].is_array());

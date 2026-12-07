@@ -22,9 +22,8 @@ pub struct EngineConfig {
 
 impl EngineConfig {
     pub fn from_file(path: impl AsRef<Path>) -> Result<Self> {
-        let content = std::fs::read_to_string(path.as_ref()).map_err(|e| {
-            EngineError::Config(format!("failed to read config file: {e}"))
-        })?;
+        let content = std::fs::read_to_string(path.as_ref())
+            .map_err(|e| EngineError::Config(format!("failed to read config file: {e}")))?;
         let yaml = is_yaml_path(path.as_ref());
         tracing::debug!(path = %path.as_ref().display(), format = if yaml { "yaml" } else { "toml" }, "config file read");
         if yaml {

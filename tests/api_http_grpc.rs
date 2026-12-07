@@ -59,20 +59,35 @@ async fn test_http_healthz_readyz_metrics() {
 
     let resp = app
         .clone()
-        .oneshot(Request::builder().uri("/healthz").body(Body::empty()).unwrap())
+        .oneshot(
+            Request::builder()
+                .uri("/healthz")
+                .body(Body::empty())
+                .unwrap(),
+        )
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
 
     let resp = app
         .clone()
-        .oneshot(Request::builder().uri("/readyz").body(Body::empty()).unwrap())
+        .oneshot(
+            Request::builder()
+                .uri("/readyz")
+                .body(Body::empty())
+                .unwrap(),
+        )
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
 
     let resp = app
-        .oneshot(Request::builder().uri("/metrics").body(Body::empty()).unwrap())
+        .oneshot(
+            Request::builder()
+                .uri("/metrics")
+                .body(Body::empty())
+                .unwrap(),
+        )
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
@@ -106,7 +121,10 @@ async fn test_http_sync_and_async_jobs_with_spool_cleanup() {
     let req = Request::builder()
         .method("POST")
         .uri("/v1/ontology/extract")
-        .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+        .header(
+            "content-type",
+            format!("multipart/form-data; boundary={boundary}"),
+        )
         .body(Body::from(mp))
         .unwrap();
 
@@ -122,13 +140,17 @@ async fn test_http_sync_and_async_jobs_with_spool_cleanup() {
         boundary,
         "big.txt",
         "text/plain",
-        "대용량 문서 비동기 처리 테스트입니다. 김철수 CTO가 Ontology Engine을 설계합니다.".as_bytes(),
+        "대용량 문서 비동기 처리 테스트입니다. 김철수 CTO가 Ontology Engine을 설계합니다."
+            .as_bytes(),
         Some(&opts),
     );
     let req = Request::builder()
         .method("POST")
         .uri("/v1/ontology/jobs")
-        .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+        .header(
+            "content-type",
+            format!("multipart/form-data; boundary={boundary}"),
+        )
         .body(Body::from(mp_job))
         .unwrap();
 
@@ -191,7 +213,10 @@ async fn test_http_sync_and_async_jobs_with_spool_cleanup() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/jobs")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_bad))
                 .unwrap(),
         )
@@ -296,12 +321,16 @@ async fn test_grpc_sync_and_streaming_watch_job() {
         },
         SubmitJobChunk {
             payload: Some(Payload::ChunkData(
-                "스트리밍 업로드로 전달된 텍스트 문서입니다. ".as_bytes().to_vec(),
+                "스트리밍 업로드로 전달된 텍스트 문서입니다. "
+                    .as_bytes()
+                    .to_vec(),
             )),
         },
         SubmitJobChunk {
             payload: Some(Payload::ChunkData(
-                "김철수 CTO가 Ontology Engine을 설계합니다.".as_bytes().to_vec(),
+                "김철수 CTO가 Ontology Engine을 설계합니다."
+                    .as_bytes()
+                    .to_vec(),
             )),
         },
     ];
@@ -351,13 +380,13 @@ async fn test_error_codes_and_backpressure_429() {
     cfg.limits.max_concurrent_requests = 1;
 
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
-    let no_audio_mock = Arc::new(
-        MockModelProvider::new("no_audio_mock").with_capabilities(ProviderCapabilities {
+    let no_audio_mock = Arc::new(MockModelProvider::new("no_audio_mock").with_capabilities(
+        ProviderCapabilities {
             vision: true,
             audio: false,
             structured_output: true,
-        }),
-    );
+        },
+    ));
     let ai_calls = no_audio_mock.call_counter();
     engine.register_provider(no_audio_mock, true);
 
@@ -372,7 +401,10 @@ async fn test_error_codes_and_backpressure_429() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_spoof))
                 .unwrap(),
         )
@@ -394,7 +426,10 @@ async fn test_error_codes_and_backpressure_429() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_bad_schema))
                 .unwrap(),
         )
@@ -411,7 +446,10 @@ async fn test_error_codes_and_backpressure_429() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_big))
                 .unwrap(),
         )
@@ -442,7 +480,10 @@ async fn test_error_codes_and_backpressure_429() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_wav))
                 .unwrap(),
         )
@@ -461,7 +502,10 @@ async fn test_error_codes_and_backpressure_429() {
             Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(Body::from(mp_ok))
                 .unwrap(),
         )

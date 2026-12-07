@@ -105,9 +105,7 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     let mut entity_name_by_id: HashMap<&str, String> = HashMap::new();
 
     for ent in &ir.entities {
-        let display = ent
-            .display_name()
-            .unwrap_or_else(|| ent.id.clone());
+        let display = ent.display_name().unwrap_or_else(|| ent.id.clone());
         entity_name_by_id.insert(ent.id.as_str(), display);
 
         let mut row = Map::new();
@@ -115,7 +113,10 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             row.insert(to_snake_case(k), v.clone());
         }
         if let Some(first_prov) = ent.provenance.first() {
-            row.insert("_locator".to_string(), Value::String(first_prov.to_locator()));
+            row.insert(
+                "_locator".to_string(),
+                Value::String(first_prov.to_locator()),
+            );
             if let Some(ev) = verified_evidence(first_prov) {
                 row.insert("_evidence".to_string(), Value::String(ev.to_string()));
             }
@@ -186,9 +187,7 @@ pub fn serialize(ir: &OntologyIR) -> Value {
                 ent.entity_type,
                 serde_json::to_string(&ent.properties).unwrap_or_default()
             );
-            let relations = rels_by_source
-                .remove(ent.id.as_str())
-                .unwrap_or_default();
+            let relations = rels_by_source.remove(ent.id.as_str()).unwrap_or_default();
 
             json!({
                 "name": name,

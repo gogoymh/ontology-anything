@@ -41,7 +41,9 @@ pub fn canonicalize_person_name(ty: &str, surface: &str) -> (String, usize) {
 
 /// One-syllable surnames, plus the common two-syllable compound surnames.
 fn is_bare_surname(stem: &str) -> bool {
-    const COMPOUND: [&str; 8] = ["남궁", "선우", "제갈", "황보", "독고", "사공", "서문", "동방"];
+    const COMPOUND: [&str; 8] = [
+        "남궁", "선우", "제갈", "황보", "독고", "사공", "서문", "동방",
+    ];
     stem.chars().count() == 1 || COMPOUND.contains(&stem)
 }
 
@@ -84,13 +86,43 @@ pub fn entity_mentioned_in(
 }
 
 const PRONOUN_STOPWORDS: [&str; 22] = [
-    "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its", "itself",
-    "they", "them", "their", "theirs", "themselves", "who", "whom", "whose", "which", "that",
+    "he",
+    "him",
+    "his",
+    "himself",
+    "she",
+    "her",
+    "hers",
+    "herself",
+    "it",
+    "its",
+    "itself",
+    "they",
+    "them",
+    "their",
+    "theirs",
+    "themselves",
+    "who",
+    "whom",
+    "whose",
+    "which",
+    "that",
     "this",
 ];
 
 const KO_PRONOUN_STOPWORDS: [&str; 12] = [
-    "그", "그녀", "그들", "이들", "그는", "그가", "그의", "그녀는", "그녀가", "그녀의", "그들은", "해당",
+    "그",
+    "그녀",
+    "그들",
+    "이들",
+    "그는",
+    "그가",
+    "그의",
+    "그녀는",
+    "그녀가",
+    "그녀의",
+    "그들은",
+    "해당",
 ];
 
 /// True when an alias is a bare pronoun (`He`, `she`, `그녀`), which can never ground
@@ -123,7 +155,10 @@ pub fn infer_grounded_aliases(
     }
     // Leading-article grounded alias (`United States` <-> `the United States`).
     let lower = name.to_ascii_lowercase();
-    if let Some(stripped) = name.strip_prefix("The ").or_else(|| name.strip_prefix("the ")) {
+    if let Some(stripped) = name
+        .strip_prefix("The ")
+        .or_else(|| name.strip_prefix("the "))
+    {
         let ns = verify::normalize(stripped);
         if !ns.is_empty() && seen.insert(ns) && verify::appears_anywhere(units, stripped) {
             out.push(stripped.to_string());
@@ -138,7 +173,11 @@ pub fn infer_grounded_aliases(
     if ty.eq_ignore_ascii_case("Person") {
         let words: Vec<&str> = name.split_whitespace().collect();
         if words.len() >= 2 {
-            let last = words.last().copied().unwrap_or("").trim_matches(|c: char| !c.is_alphanumeric());
+            let last = words
+                .last()
+                .copied()
+                .unwrap_or("")
+                .trim_matches(|c: char| !c.is_alphanumeric());
             // Only infer surname aliases of length >= 4 to avoid ambiguous short tokens.
             if last.chars().count() >= 4 {
                 let nl = verify::normalize(last);
@@ -343,41 +382,118 @@ mod tests {
 
     #[test]
     fn canonicalizes_korean_person_honorifics_safely() {
-        assert_eq!(canonicalize_person_name("Person", "박씨"), ("박".to_string(), 1));
-        assert_eq!(canonicalize_person_name("Person", "김모"), ("김".to_string(), 1));
-        assert_eq!(canonicalize_person_name("Person", "김모씨"), ("김".to_string(), 2));
-        assert_eq!(canonicalize_person_name("Person", "장가휘님"), ("장가휘".to_string(), 1));
-        assert_eq!(canonicalize_person_name("Person", "김철수"), ("김철수".to_string(), 0));
+        assert_eq!(
+            canonicalize_person_name("Person", "박씨"),
+            ("박".to_string(), 1)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "김모"),
+            ("김".to_string(), 1)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "김모씨"),
+            ("김".to_string(), 2)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "장가휘님"),
+            ("장가휘".to_string(), 1)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "김철수"),
+            ("김철수".to_string(), 0)
+        );
         // A given name ending in `모` is not the anonymizing suffix
-        assert_eq!(canonicalize_person_name("Person", "이정모"), ("이정모".to_string(), 0));
-        assert_eq!(canonicalize_person_name("Person", "이정모씨"), ("이정모".to_string(), 1));
-        assert_eq!(canonicalize_person_name("Person", "남궁모씨"), ("남궁".to_string(), 2));
+        assert_eq!(
+            canonicalize_person_name("Person", "이정모"),
+            ("이정모".to_string(), 0)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "이정모씨"),
+            ("이정모".to_string(), 1)
+        );
+        assert_eq!(
+            canonicalize_person_name("Person", "남궁모씨"),
+            ("남궁".to_string(), 2)
+        );
         // Non-Person entities are untouched
-        assert_eq!(canonicalize_person_name("Location", "수원시"), ("수원시".to_string(), 0));
+        assert_eq!(
+            canonicalize_person_name("Location", "수원시"),
+            ("수원시".to_string(), 0)
+        );
     }
 
     #[test]
     fn computes_transitive_and_compositional_closure() {
         let schema = OntologySchema {
             entity_types: vec![
-                EntityTypeDef { name: "Organization".into(), description: None, properties: Default::default(), keys: vec![], synonyms: vec![] },
-                EntityTypeDef { name: "Location".into(), description: None, properties: Default::default(), keys: vec![], synonyms: vec![] },
+                EntityTypeDef {
+                    name: "Organization".into(),
+                    description: None,
+                    properties: Default::default(),
+                    keys: vec![],
+                    synonyms: vec![],
+                },
+                EntityTypeDef {
+                    name: "Location".into(),
+                    description: None,
+                    properties: Default::default(),
+                    keys: vec![],
+                    synonyms: vec![],
+                },
             ],
             relation_types: vec![
-                RelationTypeDef { name: "WITHIN".into(), description: None, source: "Location".into(), target: "Location".into(), properties: Default::default(), cardinality: None },
-                RelationTypeDef { name: "LOCATED_IN".into(), description: None, source: "Organization".into(), target: "Location".into(), properties: Default::default(), cardinality: None },
+                RelationTypeDef {
+                    name: "WITHIN".into(),
+                    description: None,
+                    source: "Location".into(),
+                    target: "Location".into(),
+                    properties: Default::default(),
+                    cardinality: None,
+                },
+                RelationTypeDef {
+                    name: "LOCATED_IN".into(),
+                    description: None,
+                    source: "Organization".into(),
+                    target: "Location".into(),
+                    properties: Default::default(),
+                    cardinality: None,
+                },
             ],
             constraints: vec![],
         };
         let existing = vec![
-            ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 2 },
-            ClosureTriple { rel_ty: "WITHIN".into(), src: 2, dst: 3 },
-            ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 1 },
+            ClosureTriple {
+                rel_ty: "WITHIN".into(),
+                src: 1,
+                dst: 2,
+            },
+            ClosureTriple {
+                rel_ty: "WITHIN".into(),
+                src: 2,
+                dst: 3,
+            },
+            ClosureTriple {
+                rel_ty: "LOCATED_IN".into(),
+                src: 0,
+                dst: 1,
+            },
         ];
         let derived = compute_closure(&schema, &existing);
         let triples: Vec<ClosureTriple> = derived.into_iter().map(|(t, _)| t).collect();
-        assert!(triples.contains(&ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 3 }));
-        assert!(triples.contains(&ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 2 }));
-        assert!(triples.contains(&ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 3 }));
+        assert!(triples.contains(&ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 1,
+            dst: 3
+        }));
+        assert!(triples.contains(&ClosureTriple {
+            rel_ty: "LOCATED_IN".into(),
+            src: 0,
+            dst: 2
+        }));
+        assert!(triples.contains(&ClosureTriple {
+            rel_ty: "LOCATED_IN".into(),
+            src: 0,
+            dst: 3
+        }));
     }
 }

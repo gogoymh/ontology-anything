@@ -154,7 +154,8 @@ impl FastProv {
             && p.verified == Some(true)
             && p.doc.is_empty()
         {
-            if let (Some(cs), Some(ce), Some(ev)) = (p.char_start, p.char_end, p.evidence.as_ref()) {
+            if let (Some(cs), Some(ce), Some(ev)) = (p.char_start, p.char_end, p.evidence.as_ref())
+            {
                 return FastProv::TextSpan {
                     char_start: cs as u32,
                     char_end: ce as u32,
@@ -167,7 +168,11 @@ impl FastProv {
 
     fn into_prov(self) -> Provenance {
         match self {
-            FastProv::TextSpan { char_start, char_end, evidence } => Provenance {
+            FastProv::TextSpan {
+                char_start,
+                char_end,
+                evidence,
+            } => Provenance {
                 modality: Modality::Text,
                 chunk_id: None,
                 char_start: Some(char_start as usize),
@@ -193,7 +198,11 @@ impl FastProv {
 
     fn write_json(&self, out: &mut Vec<u8>) {
         match self {
-            FastProv::TextSpan { char_start, char_end, evidence } => {
+            FastProv::TextSpan {
+                char_start,
+                char_end,
+                evidence,
+            } => {
                 out.extend_from_slice(b"{\"modality\":\"text\",\"char_start\":");
                 let _ = std::io::Write::write_fmt(out, format_args!("{char_start}"));
                 out.extend_from_slice(b",\"char_end\":");
@@ -241,7 +250,10 @@ struct TypeTable {
 
 impl TypeTable {
     fn new() -> Self {
-        Self { names: Vec::new(), index: HashMap::new() }
+        Self {
+            names: Vec::new(),
+            index: HashMap::new(),
+        }
     }
 
     fn intern(&mut self, s: &str) -> u16 {
@@ -290,7 +302,15 @@ impl DocArena {
         }
     }
 
-    fn hold(&mut self, kind: &str, ty: &str, name: &str, reason: HeldReason, prov: Option<Provenance>, ctx: &PipelineContext) {
+    fn hold(
+        &mut self,
+        kind: &str,
+        ty: &str,
+        name: &str,
+        reason: HeldReason,
+        prov: Option<Provenance>,
+        ctx: &PipelineContext,
+    ) {
         ctx.metrics.record_held(reason);
         debug!(kind, reason = reason.as_str(), name_hash = %short_hash(name), "v3 fact held");
         self.held.push(HeldFact {
@@ -309,8 +329,7 @@ impl DocArena {
         name: String,
         props: Vec<(String, String)>,
         prov: Provenance,
-        #[allow(dead_code)]
-    chunk: usize,
+        #[allow(dead_code)] chunk: usize,
         ctx: &PipelineContext,
     ) -> usize {
         ctx.metrics.record_evidence_verified();
@@ -348,7 +367,15 @@ impl DocArena {
         idx
     }
 
-    fn upsert_relation(&mut self, ty: &str, src: usize, dst: usize, route: Route, quality: f32, prov: Provenance) {
+    fn upsert_relation(
+        &mut self,
+        ty: &str,
+        src: usize,
+        dst: usize,
+        route: Route,
+        quality: f32,
+        prov: Provenance,
+    ) {
         let ty_id = self.rel_types.intern(ty);
         if let Some(&ri) = self.rel_index.get(&(ty_id, src, dst)) {
             let r = &mut self.rels[ri];
@@ -437,7 +464,11 @@ fn borrow_full_text(input: &PreprocessedInput) -> Cow<'_, str> {
         } else {
             out.extend(t.chars().skip(skip));
         }
-        covered = c.provenance.char_end.unwrap_or(start + t.chars().count()).max(covered);
+        covered = c
+            .provenance
+            .char_end
+            .unwrap_or(start + t.chars().count())
+            .max(covered);
     }
     Cow::Owned(out)
 }
@@ -493,7 +524,10 @@ fn map_type(schema: &OntologySchema, raw: &str) -> Option<String> {
     schema
         .entity_types
         .iter()
-        .find(|et| verify::normalize(&et.name) == n || et.synonyms.iter().any(|s| verify::normalize(s) == n))
+        .find(|et| {
+            verify::normalize(&et.name) == n
+                || et.synonyms.iter().any(|s| verify::normalize(s) == n)
+        })
         .map(|et| et.name.clone())
 }
 
@@ -506,7 +540,13 @@ fn map_rel_type(schema: &OntologySchema, raw: &str) -> Option<String> {
         .map(|rt| rt.name.clone())
 }
 
-fn provenance_for(modality: Modality, chunk: usize, cu: &ChunkUnits, unit: usize, span: Option<(usize, usize)>) -> Provenance {
+fn provenance_for(
+    modality: Modality,
+    chunk: usize,
+    cu: &ChunkUnits,
+    unit: usize,
+    span: Option<(usize, usize)>,
+) -> Provenance {
     let loc = &cu.loc[unit];
     let (cs, ce) = match (loc.char_start, span) {
         (Some(base), Some((a, b))) => (Some(base + a), Some(base + b)),
@@ -529,14 +569,22 @@ fn provenance_for(modality: Modality, chunk: usize, cu: &ChunkUnits, unit: usize
 }
 
 impl GroundedV3Strategy {
-    fn small_model(&self, options: &ExtractionOptions, ctx: &PipelineContext, m: Modality) -> String {
+    fn small_model(
+        &self,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+        m: Modality,
+    ) -> String {
         options
             .provider
             .as_ref()
             .and_then(|p| p.model.clone())
             .or_else(|| {
                 if m == Modality::Audio {
-                    self.cfg.audio_model.clone().or_else(|| self.cfg.small_model.clone())
+                    self.cfg
+                        .audio_model
+                        .clone()
+                        .or_else(|| self.cfg.small_model.clone())
                 } else {
                     self.cfg.small_model.clone()
                 }
@@ -545,7 +593,10 @@ impl GroundedV3Strategy {
     }
 
     fn escalation_model(&self, ctx: &PipelineContext, m: Modality) -> String {
-        self.cfg.escalation_model.clone().unwrap_or_else(|| ctx.provider.default_model_for(m))
+        self.cfg
+            .escalation_model
+            .clone()
+            .unwrap_or_else(|| ctx.provider.default_model_for(m))
     }
 
     async fn call(
@@ -553,8 +604,7 @@ impl GroundedV3Strategy {
         ctx: &PipelineContext,
         ledger: &Mutex<Ledger>,
         req: CompletionRequest,
-        #[allow(dead_code)]
-    route: Route,
+        #[allow(dead_code)] route: Route,
     ) -> Result<CompletionResponse> {
         let _permit = ctx
             .ai_semaphore
@@ -564,10 +614,16 @@ impl GroundedV3Strategy {
         let res = ctx.provider.complete(req).await;
         match res {
             Ok(r) => {
-                ctx.metrics.record_ai_call(r.prompt_tokens, r.completion_tokens, true);
+                ctx.metrics
+                    .record_ai_call(r.prompt_tokens, r.completion_tokens, true);
                 let cost = self
                     .prices
-                    .cost(&r.model_used, r.prompt_tokens, r.cached_tokens, r.completion_tokens)
+                    .cost(
+                        &r.model_used,
+                        r.prompt_tokens,
+                        r.cached_tokens,
+                        r.completion_tokens,
+                    )
                     .or(r.reported_cost_usd)
                     .unwrap_or(0.0);
                 ctx.metrics.record_route(route.as_str());
@@ -619,9 +675,16 @@ impl GroundedV3Strategy {
             temperature: Some(0.0),
         };
         let resp = self.call(ctx, ledger, req, Route::Small).await?;
-        let raw = resp.content.trim().trim_start_matches("```json").trim_start_matches("```").trim_end_matches("```").trim();
-        let schema: OntologySchema = serde_json::from_str(raw)
-            .map_err(|e| EngineError::Provider(format!("schema induction returned invalid JSON: {e}")))?;
+        let raw = resp
+            .content
+            .trim()
+            .trim_start_matches("```json")
+            .trim_start_matches("```")
+            .trim_end_matches("```")
+            .trim();
+        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| {
+            EngineError::Provider(format!("schema induction returned invalid JSON: {e}"))
+        })?;
         schema.validate()?;
         Ok(schema)
     }
@@ -643,82 +706,112 @@ impl GroundedV3Strategy {
         // Fast streaming CSV, JSONL, or YAML sequence path (zero Vec<char>, zero Table allocation)
         let stream_probe = structured_ext::try_stream_csv(text, mime, schema, |_| {})
             .map(|(h, m, _)| (0u8, h, m))
-            .or_else(|| structured_ext::try_stream_jsonl(text, mime, schema, |_| {}).map(|(h, m, _)| (1u8, h, m)))
-            .or_else(|| structured_ext::try_stream_yaml(text, mime, schema, |_| {}).map(|(h, m, _)| (2u8, h, m)));
+            .or_else(|| {
+                structured_ext::try_stream_jsonl(text, mime, schema, |_| {})
+                    .map(|(h, m, _)| (1u8, h, m))
+            })
+            .or_else(|| {
+                structured_ext::try_stream_yaml(text, mime, schema, |_| {})
+                    .map(|(h, m, _)| (2u8, h, m))
+            });
         if let Some((kind_tag, _headers, mapping)) = stream_probe {
             let mut streamed_rows = 0usize;
             let mut col_ent: Vec<(usize, usize)> = Vec::new();
             let mut row_props: Vec<(usize, String, String)> = Vec::new();
             let links = structured::row_links(&mapping, schema);
-            let mut handle_row = |row: &[Option<structured_ext::StreamCell>]| {
-                col_ent.clear();
-                row_props.clear();
-                for (ci, role) in mapping.columns.iter().enumerate() {
-                    if let (Some(ColumnRole::Property(ty, prop)), Some(Some(cell))) = (role, row.get(ci)) {
-                        if let Some((e_col, _)) = mapping.columns.iter().enumerate().find(|(_, r)| matches!(r, Some(ColumnRole::EntityName(t)) if t == ty)) {
-                            row_props.push((e_col, prop.clone(), cell.value.clone()));
+            let mut handle_row =
+                |row: &[Option<structured_ext::StreamCell>]| {
+                    col_ent.clear();
+                    row_props.clear();
+                    for (ci, role) in mapping.columns.iter().enumerate() {
+                        if let (Some(ColumnRole::Property(ty, prop)), Some(Some(cell))) =
+                            (role, row.get(ci))
+                        {
+                            if let Some((e_col, _)) = mapping.columns.iter().enumerate().find(
+                                |(_, r)| matches!(r, Some(ColumnRole::EntityName(t)) if t == ty),
+                            ) {
+                                row_props.push((e_col, prop.clone(), cell.value.clone()));
+                            }
                         }
                     }
-                }
-                for (ci, role) in mapping.columns.iter().enumerate() {
-                    if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) = (role, row.get(ci)) {
-                        let props: Vec<(String, String)> = row_props
-                            .iter()
-                            .filter(|(ec, k, _)| *ec == ci && k != "name")
-                            .map(|(_, k, v)| (k.clone(), v.clone()))
-                            .collect();
-                        let prov = Provenance {
-                            modality: Modality::Text,
-                            chunk_id: None,
-                            char_start: Some(cell.char_start),
-                            char_end: Some(cell.char_end),
-                            frame_index: None,
-                            start_ms: None,
-                            end_ms: None,
-                            evidence: Some(cell.value.clone()),
-                            bbox: None,
-                            verified: Some(true),
-                            doc: Default::default(),
-                        };
-                        let idx = arena.upsert_deterministic_entity(ty, cell.value.clone(), props, prov, usize::MAX, ctx);
-                        col_ent.push((ci, idx));
+                    for (ci, role) in mapping.columns.iter().enumerate() {
+                        if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) =
+                            (role, row.get(ci))
+                        {
+                            let props: Vec<(String, String)> = row_props
+                                .iter()
+                                .filter(|(ec, k, _)| *ec == ci && k != "name")
+                                .map(|(_, k, v)| (k.clone(), v.clone()))
+                                .collect();
+                            let prov = Provenance {
+                                modality: Modality::Text,
+                                chunk_id: None,
+                                char_start: Some(cell.char_start),
+                                char_end: Some(cell.char_end),
+                                frame_index: None,
+                                start_ms: None,
+                                end_ms: None,
+                                evidence: Some(cell.value.clone()),
+                                bbox: None,
+                                verified: Some(true),
+                                doc: Default::default(),
+                            };
+                            let idx = arena.upsert_deterministic_entity(
+                                ty,
+                                cell.value.clone(),
+                                props,
+                                prov,
+                                usize::MAX,
+                                ctx,
+                            );
+                            col_ent.push((ci, idx));
+                        }
                     }
-                }
-                for (rel, a, b) in &links {
-                    let s = col_ent.iter().find(|(c, _)| c == a).map(|(_, i)| *i);
-                    let t = col_ent.iter().find(|(c, _)| c == b).map(|(_, i)| *i);
-                    if let (Some(si), Some(ti)) = (s, t) {
-                        let (ca, cb) = (row[*a].as_ref().unwrap(), row[*b].as_ref().unwrap());
-                        let mut ev = String::with_capacity(ca.value.len() + cb.value.len() + 3);
-                        ev.push_str(&ca.value);
-                        ev.push_str(" | ");
-                        ev.push_str(&cb.value);
-                        let prov = Provenance {
-                            modality: Modality::Text,
-                            chunk_id: None,
-                            char_start: Some(ca.char_start.min(cb.char_start)),
-                            char_end: Some(ca.char_end.max(cb.char_end)),
-                            frame_index: None,
-                            start_ms: None,
-                            end_ms: None,
-                            evidence: Some(ev),
-                            bbox: None,
-                            verified: Some(true),
-                            doc: Default::default(),
-                        };
-                        arena.upsert_relation(rel, si, ti, Route::Deterministic, 1.0, prov);
+                    for (rel, a, b) in &links {
+                        let s = col_ent.iter().find(|(c, _)| c == a).map(|(_, i)| *i);
+                        let t = col_ent.iter().find(|(c, _)| c == b).map(|(_, i)| *i);
+                        if let (Some(si), Some(ti)) = (s, t) {
+                            let (ca, cb) = (row[*a].as_ref().unwrap(), row[*b].as_ref().unwrap());
+                            let mut ev = String::with_capacity(ca.value.len() + cb.value.len() + 3);
+                            ev.push_str(&ca.value);
+                            ev.push_str(" | ");
+                            ev.push_str(&cb.value);
+                            let prov = Provenance {
+                                modality: Modality::Text,
+                                chunk_id: None,
+                                char_start: Some(ca.char_start.min(cb.char_start)),
+                                char_end: Some(ca.char_end.max(cb.char_end)),
+                                frame_index: None,
+                                start_ms: None,
+                                end_ms: None,
+                                evidence: Some(ev),
+                                bbox: None,
+                                verified: Some(true),
+                                doc: Default::default(),
+                            };
+                            arena.upsert_relation(rel, si, ti, Route::Deterministic, 1.0, prov);
+                        }
                     }
-                }
-                streamed_rows += 1;
-            };
+                    streamed_rows += 1;
+                };
             match kind_tag {
-                0 => { let _ = structured_ext::try_stream_csv(text, mime, schema, &mut handle_row); }
-                1 => { let _ = structured_ext::try_stream_jsonl(text, mime, schema, &mut handle_row); }
-                _ => { let _ = structured_ext::try_stream_yaml(text, mime, schema, &mut handle_row); }
+                0 => {
+                    let _ = structured_ext::try_stream_csv(text, mime, schema, &mut handle_row);
+                }
+                1 => {
+                    let _ = structured_ext::try_stream_jsonl(text, mime, schema, &mut handle_row);
+                }
+                _ => {
+                    let _ = structured_ext::try_stream_yaml(text, mime, schema, &mut handle_row);
+                }
             }
             ledger.lock().unwrap().deterministic_units += streamed_rows as u64;
             ctx.metrics.record_route(Route::Deterministic.as_str());
-            let kind_name = match kind_tag { 0 => "csv", 1 => "jsonl", _ => "yaml" };
+            let kind_name = match kind_tag {
+                0 => "csv",
+                1 => "jsonl",
+                _ => "yaml",
+            };
             info!(doc = %doc_hash, rows = streamed_rows, kind = kind_name, "v3 streaming structured extracted deterministically");
             populate_anchors(arena, anchors);
             return Ok(Some(vec![]));
@@ -728,16 +821,33 @@ impl GroundedV3Strategy {
         let Some(parsed) = structured_ext::detect_and_parse_extended(text, mime) else {
             return Ok(None);
         };
-        let prose = if parsed.kind == ExtendedKind::Markdown { parsed.prose.clone() } else { vec![] };
-        let mut mappings: Vec<structured::HeaderMapping> =
-            parsed.tables.iter().map(|t| structured::deterministic_mapping(&t.headers, schema)).collect();
+        let prose = if parsed.kind == ExtendedKind::Markdown {
+            parsed.prose.clone()
+        } else {
+            vec![]
+        };
+        let mut mappings: Vec<structured::HeaderMapping> = parsed
+            .tables
+            .iter()
+            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .collect();
 
         // Optional single LLM header-mapping call only if unresolved headers or ambiguous pairs exist
         let ask = structured::mapping_question(&parsed.tables, &mappings, schema);
         if !ask.is_empty() {
             let model = self.small_model(options, ctx, Modality::Text);
-            let key = chunk_key(&[compact::PROMPT_VERSION.as_bytes(), b"map", model.as_bytes(), schema.canonical_hash().as_bytes(), ask.as_bytes()]);
-            let cached = self.cfg.enable_chunk_cache.then(|| self.cache.get(&key)).flatten();
+            let key = chunk_key(&[
+                compact::PROMPT_VERSION.as_bytes(),
+                b"map",
+                model.as_bytes(),
+                schema.canonical_hash().as_bytes(),
+                ask.as_bytes(),
+            ]);
+            let cached = self
+                .cfg
+                .enable_chunk_cache
+                .then(|| self.cache.get(&key))
+                .flatten();
             let answer: Arc<str> = match cached {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
@@ -802,7 +912,14 @@ impl GroundedV3Strategy {
                         .filter(|(k, _)| k.as_str() != "name")
                         .map(|(k, c)| (k.clone(), c.value.clone()))
                         .collect();
-                    let ci = arena.upsert_deterministic_entity(&re.entity_type, re.name.value.clone(), props, prov, usize::MAX, ctx);
+                    let ci = arena.upsert_deterministic_entity(
+                        &re.entity_type,
+                        re.name.value.clone(),
+                        props,
+                        prov,
+                        usize::MAX,
+                        ctx,
+                    );
                     slot.push(ci);
                 }
                 for rr in rrels {
@@ -824,7 +941,14 @@ impl GroundedV3Strategy {
                         verified: Some(true),
                         doc: Default::default(),
                     };
-                    arena.upsert_relation(&rr.relation_type, slot[rr.source], slot[rr.target], Route::Deterministic, 1.0, prov);
+                    arena.upsert_relation(
+                        &rr.relation_type,
+                        slot[rr.source],
+                        slot[rr.target],
+                        Route::Deterministic,
+                        1.0,
+                        prov,
+                    );
                 }
             });
         }
@@ -866,7 +990,10 @@ impl GroundedV3Strategy {
                     let trimmed = para.trim();
                     let is_dup = if trimmed.chars().count() >= 40 {
                         let h = dedupe::simhash(trimmed);
-                        if seen_hashes.iter().any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP) {
+                        if seen_hashes
+                            .iter()
+                            .any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP)
+                        {
                             true
                         } else {
                             seen_hashes.push(h);
@@ -881,7 +1008,11 @@ impl GroundedV3Strategy {
                                 text: trimmed.chars().take(300).collect(),
                                 kind: "excerpt".to_string(),
                                 heading: None,
-                                locator: format!("chars {}-{}", char_cursor, char_cursor + para_chars),
+                                locator: format!(
+                                    "chars {}-{}",
+                                    char_cursor,
+                                    char_cursor + para_chars
+                                ),
                                 terms: Vec::new(),
                             });
                         }
@@ -892,7 +1023,11 @@ impl GroundedV3Strategy {
             }
             Some(ranges) => {
                 // Markdown prose ranges are char offsets
-                let char_indices: Vec<usize> = text.char_indices().map(|(b, _)| b).chain(std::iter::once(text.len())).collect();
+                let char_indices: Vec<usize> = text
+                    .char_indices()
+                    .map(|(b, _)| b)
+                    .chain(std::iter::once(text.len()))
+                    .collect();
                 for &(rs, re) in ranges {
                     let bs = *char_indices.get(rs).unwrap_or(&text.len());
                     let be = *char_indices.get(re).unwrap_or(&text.len());
@@ -1025,7 +1160,12 @@ impl GroundedV3Strategy {
         let mut local_answers: Vec<Option<Vec<Line>>> = vec![None; chunks.len()];
         let mut misses: Vec<usize> = Vec::new();
         for i in 0..chunks.len() {
-            match self.cfg.enable_chunk_cache.then(|| self.cache.get(&keys[i])).flatten() {
+            match self
+                .cfg
+                .enable_chunk_cache
+                .then(|| self.cache.get(&keys[i]))
+                .flatten()
+            {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
@@ -1088,12 +1228,13 @@ impl GroundedV3Strategy {
             })
             .collect();
 
-        let results: Vec<(usize, Result<CompletionResponse>)> = stream::iter(
-            reqs.into_iter().map(|(bi, req)| async move { (bi, self.call(ctx, ledger, req, Route::Small).await) }),
-        )
-        .buffer_unordered(self.cfg.max_parallel_calls.max(1))
-        .collect()
-        .await;
+        let results: Vec<(usize, Result<CompletionResponse>)> =
+            stream::iter(reqs.into_iter().map(|(bi, req)| async move {
+                (bi, self.call(ctx, ledger, req, Route::Small).await)
+            }))
+            .buffer_unordered(self.cfg.max_parallel_calls.max(1))
+            .collect()
+            .await;
         let mut results = results;
         results.sort_by_key(|(bi, _)| *bi);
 
@@ -1103,7 +1244,8 @@ impl GroundedV3Strategy {
             let split = split_batch_lines(&batches[bi], &chunks, parsed.lines);
             for (ci, lines) in batches[bi].iter().zip(split) {
                 if self.cfg.enable_chunk_cache {
-                    self.cache.insert(keys[*ci].clone(), Arc::from(compact::render(&lines)));
+                    self.cache
+                        .insert(keys[*ci].clone(), Arc::from(compact::render(&lines)));
                 }
                 local_answers[*ci] = Some(lines);
             }
@@ -1114,11 +1256,27 @@ impl GroundedV3Strategy {
             let units: Vec<Unit> = chunk.iter().map(|(s, _)| Unit::new(*s)).collect();
             let cu = ChunkUnits {
                 ids: (1..=units.len()).map(|n| format!("s{n}")).collect(),
-                loc: chunk.into_iter().map(|(_, off)| UnitLoc { char_start: Some(off), ..Default::default() }).collect(),
+                loc: chunk
+                    .into_iter()
+                    .map(|(_, off)| UnitLoc {
+                        char_start: Some(off),
+                        ..Default::default()
+                    })
+                    .collect(),
                 units,
             };
             let lines = local_answers[ci].take().unwrap_or_default();
-            self.verify_chunk_immediate(arena, ci, &cu, &lines, Modality::Text, anchors, schema, mode, ctx);
+            self.verify_chunk_immediate(
+                arena,
+                ci,
+                &cu,
+                &lines,
+                Modality::Text,
+                anchors,
+                schema,
+                mode,
+                ctx,
+            );
             // `cu` is dropped here!
         }
         Ok(())
@@ -1159,7 +1317,10 @@ impl GroundedV3Strategy {
                         b"image",
                         model.as_bytes(),
                         schema_hash.as_bytes(),
-                        &c.images.first().map(|i| i.bytes.clone()).unwrap_or_default(),
+                        &c.images
+                            .first()
+                            .map(|i| i.bytes.clone())
+                            .unwrap_or_default(),
                     ]);
                     work.push(Work {
                         system: compact::system_image(schema),
@@ -1184,7 +1345,10 @@ impl GroundedV3Strategy {
                     ]);
                     work.push(Work {
                         system: compact::system_audio(schema),
-                        user: format!("Transcribe and extract from the attached audio clip ({} ms).", a.duration_ms),
+                        user: format!(
+                            "Transcribe and extract from the attached audio clip ({} ms).",
+                            a.duration_ms
+                        ),
                         images: vec![],
                         audio: Some(a.clone()),
                         frames: vec![],
@@ -1199,7 +1363,10 @@ impl GroundedV3Strategy {
                     for img in &c.images {
                         let h = dedupe::phash(&img.bytes);
                         if let Some(h) = h {
-                            if kept.iter().any(|(_, _, p)| dedupe::hamming(*p, h) <= dedupe::PHASH_NEAR_DUP) {
+                            if kept
+                                .iter()
+                                .any(|(_, _, p)| dedupe::hamming(*p, h) <= dedupe::PHASH_NEAR_DUP)
+                            {
                                 info!(doc = %doc_hash, frame = c.chunk_id, "v3 duplicate keyframe skipped (phash)");
                                 continue;
                             }
@@ -1210,11 +1377,29 @@ impl GroundedV3Strategy {
                 let audio = input.chunks.iter().find_map(|c| c.audio.clone());
                 let mut user = String::from("Keyframes in order:\n");
                 for (k, (fi, _, _)) in kept.iter().enumerate() {
-                    let ms = input.chunks.get(*fi).and_then(|c| c.provenance.start_ms).unwrap_or(0);
-                    user.push_str(&format!("f{} = keyframe {} at {}\n", k + 1, fi, crate::ir::format_timestamp(ms)));
+                    let ms = input
+                        .chunks
+                        .get(*fi)
+                        .and_then(|c| c.provenance.start_ms)
+                        .unwrap_or(0);
+                    user.push_str(&format!(
+                        "f{} = keyframe {} at {}\n",
+                        k + 1,
+                        fi,
+                        crate::ir::format_timestamp(ms)
+                    ));
                 }
-                user.push_str(if audio.is_some() { "The audio track is attached.\n" } else { "The video has no audio track.\n" });
-                let mut kb: Vec<&[u8]> = vec![compact::PROMPT_VERSION.as_bytes(), b"video", model.as_bytes(), schema_hash.as_bytes()];
+                user.push_str(if audio.is_some() {
+                    "The audio track is attached.\n"
+                } else {
+                    "The video has no audio track.\n"
+                });
+                let mut kb: Vec<&[u8]> = vec![
+                    compact::PROMPT_VERSION.as_bytes(),
+                    b"video",
+                    model.as_bytes(),
+                    schema_hash.as_bytes(),
+                ];
                 for (_, img, _) in &kept {
                     kb.push(&img.bytes);
                 }
@@ -1238,7 +1423,12 @@ impl GroundedV3Strategy {
         let mut answers: Vec<Option<Arc<str>>> = vec![None; work.len()];
         let mut todo = Vec::new();
         for (i, w) in work.iter().enumerate() {
-            match self.cfg.enable_chunk_cache.then(|| self.cache.get(&w.key)).flatten() {
+            match self
+                .cfg
+                .enable_chunk_cache
+                .then(|| self.cache.get(&w.key))
+                .flatten()
+            {
                 Some(a) => {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
@@ -1268,12 +1458,13 @@ impl GroundedV3Strategy {
                 (i, req)
             })
             .collect();
-        let results: Vec<(usize, Result<CompletionResponse>)> = stream::iter(
-            reqs.into_iter().map(|(i, req)| async move { (i, self.call(ctx, ledger, req, Route::Small).await) }),
-        )
-        .buffer_unordered(self.cfg.max_parallel_calls.max(1))
-        .collect()
-        .await;
+        let results: Vec<(usize, Result<CompletionResponse>)> =
+            stream::iter(reqs.into_iter().map(|(i, req)| async move {
+                (i, self.call(ctx, ledger, req, Route::Small).await)
+            }))
+            .buffer_unordered(self.cfg.max_parallel_calls.max(1))
+            .collect()
+            .await;
         for (i, r) in results {
             let a: Arc<str> = Arc::from(r?.content);
             if self.cfg.enable_chunk_cache {
@@ -1284,9 +1475,20 @@ impl GroundedV3Strategy {
 
         for (i, w) in work.iter().enumerate() {
             let parsed = compact::parse(answers[i].as_deref().unwrap_or(""));
-            let mut cu = ChunkUnits { units: Vec::new(), ids: Vec::new(), loc: Vec::new() };
+            let mut cu = ChunkUnits {
+                units: Vec::new(),
+                ids: Vec::new(),
+                loc: Vec::new(),
+            };
             for l in &parsed.lines {
-                if let Line::Unit { id, bbox, start_ms, end_ms, text } = l {
+                if let Line::Unit {
+                    id,
+                    bbox,
+                    start_ms,
+                    end_ms,
+                    text,
+                } = l
+                {
                     let frame_index = if modality == Modality::Video {
                         id.strip_prefix('f')
                             .and_then(|r| r.split('o').next())
@@ -1298,20 +1500,42 @@ impl GroundedV3Strategy {
                     let (s, e) = match (start_ms, end_ms) {
                         (Some(s), Some(e)) => (Some(w.ms_offset + s), Some(w.ms_offset + e)),
                         _ => {
-                            let fs = frame_index.and_then(|f| input.chunks.get(f)).and_then(|c| c.provenance.start_ms);
-                            (fs, frame_index.and_then(|f| input.chunks.get(f)).and_then(|c| c.provenance.end_ms))
+                            let fs = frame_index
+                                .and_then(|f| input.chunks.get(f))
+                                .and_then(|c| c.provenance.start_ms);
+                            (
+                                fs,
+                                frame_index
+                                    .and_then(|f| input.chunks.get(f))
+                                    .and_then(|c| c.provenance.end_ms),
+                            )
                         }
                     };
                     cu.ids.push(id.clone());
                     cu.units.push(Unit::new(text.clone()));
-                    cu.loc.push(UnitLoc { char_start: None, bbox: *bbox, start_ms: s, end_ms: e, frame_index });
+                    cu.loc.push(UnitLoc {
+                        char_start: None,
+                        bbox: *bbox,
+                        start_ms: s,
+                        end_ms: e,
+                        frame_index,
+                    });
                 }
             }
             if passages.len() < 5 && !cu.units.is_empty() {
-                let text: String = cu.units.iter().map(|u| u.text.as_str()).collect::<Vec<_>>().join(" ");
+                let text: String = cu
+                    .units
+                    .iter()
+                    .map(|u| u.text.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ");
                 passages.push(Passage {
                     text: text.chars().take(300).collect(),
-                    kind: if modality == Modality::Image { "ocr".to_string() } else { "transcript".to_string() },
+                    kind: if modality == Modality::Image {
+                        "ocr".to_string()
+                    } else {
+                        "transcript".to_string()
+                    },
                     heading: None,
                     locator: cu
                         .loc
@@ -1328,7 +1552,17 @@ impl GroundedV3Strategy {
 
             // 1. Standard grounded verification of LLM lines (with tightened audio grounding)
             let before_ents = arena.ents.len();
-            self.verify_chunk_immediate(arena, i, &cu, &parsed.lines, modality, &[], schema, mode, ctx);
+            self.verify_chunk_immediate(
+                arena,
+                i,
+                &cu,
+                &parsed.lines,
+                modality,
+                &[],
+                schema,
+                mode,
+                ctx,
+            );
 
             // 1b. Dual-model acoustic consensus for audio: corroborate proper nouns against a
             //     second independent ASR pass (`small_model`) to eliminate single-model phonetic
@@ -1362,9 +1596,11 @@ impl GroundedV3Strategy {
                             if !alt_folded.is_empty() {
                                 for ei in before_ents..arena.ents.len() {
                                     if arena.ents[ei].status == Status::Ok {
-                                        let needle = verify::normalize(&arena.ents[ei].name).replace(' ', "");
+                                        let needle = verify::normalize(&arena.ents[ei].name)
+                                            .replace(' ', "");
                                         if !needle.is_empty() && !alt_folded.contains(&needle) {
-                                            arena.ents[ei].status = Status::Held(HeldReason::LowAgreement);
+                                            arena.ents[ei].status =
+                                                Status::Held(HeldReason::LowAgreement);
                                         }
                                     }
                                 }
@@ -1400,19 +1636,25 @@ impl GroundedV3Strategy {
                     }
                 }
                 if !t_only.is_empty() {
-                    if let (Some(ref audio_payload), Some(ref ac_model)) = (&w.audio, &self.cfg.audio_model) {
+                    if let (Some(ref audio_payload), Some(ref ac_model)) =
+                        (&w.audio, &self.cfg.audio_model)
+                    {
                         if ac_model != &model && ctx.provider.capabilities(Some(ac_model)).audio {
                             let ac_req = CompletionRequest {
                                 modality: Modality::Audio,
                                 system_prompt: compact::system_audio(schema),
-                                user_prompt: format!("Transcribe and extract from the attached audio clip ({} ms).", audio_payload.duration_ms),
+                                user_prompt: format!(
+                                    "Transcribe and extract from the attached audio clip ({} ms).",
+                                    audio_payload.duration_ms
+                                ),
                                 images: vec![],
                                 audio: Some(audio_payload.clone()),
                                 json_schema: None,
                                 model_override: Some(ac_model.clone()),
                                 temperature: Some(0.0),
                             };
-                            if let Ok(ac_resp) = self.call(ctx, ledger, ac_req, Route::Small).await {
+                            if let Ok(ac_resp) = self.call(ctx, ledger, ac_req, Route::Small).await
+                            {
                                 let ac_parsed = compact::parse(&ac_resp.content);
                                 let ac_text: String = ac_parsed
                                     .lines
@@ -1427,9 +1669,11 @@ impl GroundedV3Strategy {
                                 let ac_folded = verify::normalize(&ac_text).replace(' ', "");
                                 if !ac_folded.is_empty() {
                                     for ei in t_only {
-                                        let needle = verify::normalize(&arena.ents[ei].name).replace(' ', "");
+                                        let needle = verify::normalize(&arena.ents[ei].name)
+                                            .replace(' ', "");
                                         if !ac_folded.contains(&needle) {
-                                            arena.ents[ei].status = Status::Held(HeldReason::LowAgreement);
+                                            arena.ents[ei].status =
+                                                Status::Held(HeldReason::LowAgreement);
                                         }
                                     }
                                 }
@@ -1440,7 +1684,11 @@ impl GroundedV3Strategy {
             }
 
             // 2. Cross-modal symbolic recovery over verified OCR (`O|`) and transcript (`T|`) units!
-            if self.cfg.enable_cross_modal_recovery && mode == SchemaMode::Strict && modality != Modality::Audio && !cu.units.is_empty() {
+            if self.cfg.enable_cross_modal_recovery
+                && mode == SchemaMode::Strict
+                && modality != Modality::Audio
+                && !cu.units.is_empty()
+            {
                 let unit_pairs: Vec<(&str, usize)> = cu
                     .units
                     .iter()
@@ -1478,8 +1726,7 @@ impl GroundedV3Strategy {
     fn verify_chunk_immediate(
         &self,
         arena: &mut DocArena,
-        #[allow(dead_code)]
-    chunk: usize,
+        #[allow(dead_code)] chunk: usize,
         cu: &ChunkUnits,
         lines: &[Line],
         modality: Modality,
@@ -1488,10 +1735,18 @@ impl GroundedV3Strategy {
         mode: SchemaMode,
         ctx: &PipelineContext,
     ) {
-        let id_index: HashMap<&str, usize> = cu.ids.iter().enumerate().map(|(i, s)| (s.as_str(), i)).collect();
+        let id_index: HashMap<&str, usize> = cu
+            .ids
+            .iter()
+            .enumerate()
+            .map(|(i, s)| (s.as_str(), i))
+            .collect();
         let resolve_cites = |cites: &[String]| -> (Vec<usize>, bool) {
             let visual = cites.iter().any(|c| c == "v");
-            let mut v: Vec<usize> = cites.iter().filter_map(|c| id_index.get(c.as_str()).copied()).collect();
+            let mut v: Vec<usize> = cites
+                .iter()
+                .filter_map(|c| id_index.get(c.as_str()).copied())
+                .collect();
             v.sort_unstable();
             v.dedup();
             (v, visual)
@@ -1509,7 +1764,16 @@ impl GroundedV3Strategy {
 
         let mut local: HashMap<String, usize> = HashMap::new();
         for line in lines {
-            let Line::Entity { id, ty, name, cites, props } = line else { continue };
+            let Line::Entity {
+                id,
+                ty,
+                name,
+                cites,
+                props,
+            } = line
+            else {
+                continue;
+            };
             arena.llm_candidates += 1;
             let (cited, visual) = resolve_cites(cites);
             let mapped = map_type(schema, ty);
@@ -1519,23 +1783,47 @@ impl GroundedV3Strategy {
                 p
             });
             if cited.is_empty() {
-                let reason = if visual { HeldReason::InferredOnly } else { HeldReason::EvidenceNotFound };
+                let reason = if visual {
+                    HeldReason::InferredOnly
+                } else {
+                    HeldReason::EvidenceNotFound
+                };
                 arena.hold("entity", ty, name, reason, None, ctx);
                 continue;
             }
             let matched = verify::match_name(&cu.units, &cited, &neighbors(&cited), name);
             let Some(m) = matched else {
-                arena.hold("entity", ty, name, HeldReason::EvidenceNotFound, fallback_prov, ctx);
+                arena.hold(
+                    "entity",
+                    ty,
+                    name,
+                    HeldReason::EvidenceNotFound,
+                    fallback_prov,
+                    ctx,
+                );
                 continue;
             };
             // Tightened audio grounding: reject loose fuzzy-only matches in audio transcripts
             // that arise from ASR phonetic drift (e.g. garbled proper nouns).
             if modality == Modality::Audio && m.kind == MatchKind::Fuzzy {
-                arena.hold("entity", ty, name, HeldReason::EvidenceNotFound, fallback_prov, ctx);
+                arena.hold(
+                    "entity",
+                    ty,
+                    name,
+                    HeldReason::EvidenceNotFound,
+                    fallback_prov,
+                    ctx,
+                );
                 continue;
             }
             ctx.metrics.record_evidence_verified();
-            let prov = provenance_for(modality, chunk, cu, m.unit, Some((m.char_start, m.char_end)));
+            let prov = provenance_for(
+                modality,
+                chunk,
+                cu,
+                m.unit,
+                Some((m.char_start, m.char_end)),
+            );
             let status = match &mapped {
                 Some(_) => Status::Ok,
                 None if mode == SchemaMode::Hybrid => {
@@ -1544,10 +1832,13 @@ impl GroundedV3Strategy {
                 }
                 None => Status::Pending(HeldReason::TypeConflict),
             };
-            let et = mapped.as_ref().and_then(|t| schema.entity_types.iter().find(|e| &e.name == t));
+            let et = mapped
+                .as_ref()
+                .and_then(|t| schema.entity_types.iter().find(|e| &e.name == t));
             let mut pmap: Vec<(String, String)> = Vec::new();
             for (k, v) in props {
-                let allowed = et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
+                let allowed =
+                    et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
                 let scope: Vec<usize> = cited.iter().copied().chain(neighbors(&cited)).collect();
                 let grounded = verify::match_name(&cu.units, &scope, &[], v).is_some();
                 if allowed && grounded && !pmap.iter().any(|(pk, _)| pk == k) {
@@ -1573,20 +1864,47 @@ impl GroundedV3Strategy {
 
         // Verify relations immediately while `cu` is still in scope
         for line in lines {
-            let Line::Relation { ty, src, dst, cites, implied } = line else { continue };
+            let Line::Relation {
+                ty,
+                src,
+                dst,
+                cites,
+                implied,
+            } = line
+            else {
+                continue;
+            };
             arena.llm_candidates += 1;
             if *implied {
-                arena.hold("relation", ty, &format!("{src} -> {dst}"), HeldReason::InferredOnly, None, ctx);
+                arena.hold(
+                    "relation",
+                    ty,
+                    &format!("{src} -> {dst}"),
+                    HeldReason::InferredOnly,
+                    None,
+                    ctx,
+                );
                 continue;
             }
             let endpoint = |id: &str| -> Option<usize> {
-                if let Some(n) = id.strip_prefix('A').or_else(|| id.strip_prefix('a')).and_then(|n| n.parse::<usize>().ok()) {
+                if let Some(n) = id
+                    .strip_prefix('A')
+                    .or_else(|| id.strip_prefix('a'))
+                    .and_then(|n| n.parse::<usize>().ok())
+                {
                     return anchors.get(n.wrapping_sub(1)).map(|a| a.cand);
                 }
                 local.get(id).copied()
             };
             let (Some(s), Some(d)) = (endpoint(src), endpoint(dst)) else {
-                arena.hold("relation", ty, &format!("{src} -> {dst}"), HeldReason::EvidenceNotFound, None, ctx);
+                arena.hold(
+                    "relation",
+                    ty,
+                    &format!("{src} -> {dst}"),
+                    HeldReason::EvidenceNotFound,
+                    None,
+                    ctx,
+                );
                 continue;
             };
             let (units, _) = resolve_cites(cites);
@@ -1601,22 +1919,46 @@ impl GroundedV3Strategy {
                 .relation_types
                 .iter()
                 .find(|rt| rt.name == rel_ty)
-                .map(|rt| (rt.source == "*" || rt.source == s_ty) && (rt.target == "*" || rt.target == d_ty))
+                .map(|rt| {
+                    (rt.source == "*" || rt.source == s_ty)
+                        && (rt.target == "*" || rt.target == d_ty)
+                })
                 .unwrap_or(false);
             if !rt_ok {
                 let label = format!("{} -> {}", arena.ents[s].name, arena.ents[d].name);
-                arena.hold("relation", &rel_ty, &label, HeldReason::TypeConflict, None, ctx);
+                arena.hold(
+                    "relation",
+                    &rel_ty,
+                    &label,
+                    HeldReason::TypeConflict,
+                    None,
+                    ctx,
+                );
                 continue;
             }
             if units.is_empty() {
                 let label = format!("{} -> {}", arena.ents[s].name, arena.ents[d].name);
-                arena.hold("relation", &rel_ty, &label, HeldReason::EvidenceNotFound, None, ctx);
+                arena.hold(
+                    "relation",
+                    &rel_ty,
+                    &label,
+                    HeldReason::EvidenceNotFound,
+                    None,
+                    ctx,
+                );
                 continue;
             }
             let span = units.last().unwrap() - units.first().unwrap();
             if span > 3 {
                 let label = format!("{} -> {}", arena.ents[s].name, arena.ents[d].name);
-                arena.hold("relation", &rel_ty, &label, HeldReason::InferredOnly, None, ctx);
+                arena.hold(
+                    "relation",
+                    &rel_ty,
+                    &label,
+                    HeldReason::InferredOnly,
+                    None,
+                    ctx,
+                );
                 continue;
             }
             let mentioned = |e_idx: usize, scope: &[usize]| -> bool {
@@ -1644,7 +1986,14 @@ impl GroundedV3Strategy {
             };
             let Some(q) = rel_q else {
                 let label = format!("{} -> {}", arena.ents[s].name, arena.ents[d].name);
-                arena.hold("relation", &rel_ty, &label, HeldReason::EvidenceNotFound, None, ctx);
+                arena.hold(
+                    "relation",
+                    &rel_ty,
+                    &label,
+                    HeldReason::EvidenceNotFound,
+                    None,
+                    ctx,
+                );
                 continue;
             };
             let first = units[0];
@@ -1654,7 +2003,13 @@ impl GroundedV3Strategy {
                 let end = provenance_for(modality, chunk, cu, last, None);
                 prov.char_end = end.char_end.or(prov.char_end);
                 prov.end_ms = end.end_ms.or(prov.end_ms);
-                prov.evidence = Some(units.iter().map(|&u| cu.units[u].text.as_str()).collect::<Vec<_>>().join(" "));
+                prov.evidence = Some(
+                    units
+                        .iter()
+                        .map(|&u| cu.units[u].text.as_str())
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                );
             }
             ctx.metrics.record_evidence_verified();
             arena.upsert_relation(&rel_ty, s, d, Route::Small, q, prov);
@@ -1745,7 +2100,17 @@ impl GroundedV3Strategy {
 fn populate_anchors(arena: &DocArena, anchors: &mut Vec<Anchor>) {
     let mut seen: HashSet<(u16, String)> = anchors
         .iter()
-        .map(|a| (arena.ent_types.index.get(&a.ty).copied().unwrap_or(u16::MAX), verify::normalize(&a.name)))
+        .map(|a| {
+            (
+                arena
+                    .ent_types
+                    .index
+                    .get(&a.ty)
+                    .copied()
+                    .unwrap_or(u16::MAX),
+                verify::normalize(&a.name),
+            )
+        })
         .collect();
     for (i, e) in arena.ents.iter().enumerate() {
         if anchors.len() >= 60 {
@@ -1761,7 +2126,11 @@ fn populate_anchors(arena: &DocArena, anchors: &mut Vec<Anchor>) {
     }
 }
 
-fn split_batch_lines(batch: &[usize], chunks: &[Vec<(&str, usize)>], lines: Vec<Line>) -> Vec<Vec<Line>> {
+fn split_batch_lines(
+    batch: &[usize],
+    chunks: &[Vec<(&str, usize)>],
+    lines: Vec<Line>,
+) -> Vec<Vec<Line>> {
     let mut owner: Vec<(usize, usize)> = Vec::new();
     for (bpos, &ci) in batch.iter().enumerate() {
         for l in 0..chunks[ci].len() {
@@ -1775,20 +2144,48 @@ fn split_batch_lines(batch: &[usize], chunks: &[Vec<(&str, usize)>], lines: Vec<
     let mut out: Vec<Vec<Line>> = vec![Vec::new(); batch.len()];
     let mut ent_home: HashMap<String, (usize, Line)> = HashMap::new();
     for l in &lines {
-        if let Line::Entity { id, ty, name, cites, props } = l {
-            let home = cites.iter().find_map(|c| locate(c)).map(|(b, _)| b).unwrap_or(0);
+        if let Line::Entity {
+            id,
+            ty,
+            name,
+            cites,
+            props,
+        } = l
+        {
+            let home = cites
+                .iter()
+                .find_map(|c| locate(c))
+                .map(|(b, _)| b)
+                .unwrap_or(0);
             let local_cites: Vec<String> = cites
                 .iter()
-                .filter_map(|c| locate(c).filter(|(b, _)| *b == home).map(|(_, li)| format!("s{li}")))
+                .filter_map(|c| {
+                    locate(c)
+                        .filter(|(b, _)| *b == home)
+                        .map(|(_, li)| format!("s{li}"))
+                })
                 .chain(cites.iter().filter(|c| *c == "v").cloned())
                 .collect();
-            let local = Line::Entity { id: id.clone(), ty: ty.clone(), name: name.clone(), cites: local_cites, props: props.clone() };
+            let local = Line::Entity {
+                id: id.clone(),
+                ty: ty.clone(),
+                name: name.clone(),
+                cites: local_cites,
+                props: props.clone(),
+            };
             ent_home.insert(id.clone(), (home, local.clone()));
             out[home].push(local);
         }
     }
     for l in lines {
-        if let Line::Relation { ty, src, dst, cites, implied } = l {
+        if let Line::Relation {
+            ty,
+            src,
+            dst,
+            cites,
+            implied,
+        } = l
+        {
             let home = cites
                 .iter()
                 .find_map(|c| locate(c))
@@ -1797,10 +2194,24 @@ fn split_batch_lines(batch: &[usize], chunks: &[Vec<(&str, usize)>], lines: Vec<
                 .unwrap_or(0);
             let local_cites: Vec<String> = cites
                 .iter()
-                .filter_map(|c| locate(c).filter(|(b, _)| *b == home).map(|(_, li)| format!("s{li}")))
+                .filter_map(|c| {
+                    locate(c)
+                        .filter(|(b, _)| *b == home)
+                        .map(|(_, li)| format!("s{li}"))
+                })
                 .collect();
             for ep in [&src, &dst] {
-                if let Some((h, Line::Entity { id, ty, name, props, .. })) = ent_home.get(ep.as_str()) {
+                if let Some((
+                    h,
+                    Line::Entity {
+                        id,
+                        ty,
+                        name,
+                        props,
+                        ..
+                    },
+                )) = ent_home.get(ep.as_str())
+                {
                     if *h != home {
                         let ci = batch[home];
                         let hits: Vec<String> = chunks[ci]
@@ -1809,14 +2220,28 @@ fn split_batch_lines(batch: &[usize], chunks: &[Vec<(&str, usize)>], lines: Vec<
                             .filter(|(_, (s, _))| verify::appears_anywhere(&[Unit::new(*s)], name))
                             .map(|(i, _)| format!("s{}", i + 1))
                             .collect();
-                        let exists = out[home].iter().any(|x| matches!(x, Line::Entity { id: xid, .. } if xid == id));
+                        let exists = out[home]
+                            .iter()
+                            .any(|x| matches!(x, Line::Entity { id: xid, .. } if xid == id));
                         if !hits.is_empty() && !exists {
-                            out[home].push(Line::Entity { id: id.clone(), ty: ty.clone(), name: name.clone(), cites: hits, props: props.clone() });
+                            out[home].push(Line::Entity {
+                                id: id.clone(),
+                                ty: ty.clone(),
+                                name: name.clone(),
+                                cites: hits,
+                                props: props.clone(),
+                            });
                         }
                     }
                 }
             }
-            out[home].push(Line::Relation { ty, src, dst, cites: local_cites, implied });
+            out[home].push(Line::Relation {
+                ty,
+                src,
+                dst,
+                cites: local_cites,
+                implied,
+            });
         }
     }
     out
@@ -1841,16 +2266,25 @@ impl ExtractionStrategy for GroundedV3Strategy {
         let (mut arena, schema, conf, led, _passages) = self.run_arena(input, options, ctx).await?;
         let threshold = self.cfg.confidence_threshold;
         let all_det_ok = arena.llm_candidates == 0
-            && arena.ents.iter().enumerate().all(|(i, e)| e.status == Status::Ok && conf[i] >= threshold);
+            && arena
+                .ents
+                .iter()
+                .enumerate()
+                .all(|(i, e)| e.status == Status::Ok && conf[i] >= threshold);
         if !all_det_ok {
             let (entities, relations) = resolve_arena(&mut arena, &conf, threshold, input.modality);
-            let ir = self.finish_ir(input, options, ctx, started, schema, arena, led, _passages, entities, relations);
-            return Ok(Some(crate::serializer::property_graph::to_vec_consuming(ir)));
+            let ir = self.finish_ir(
+                input, options, ctx, started, schema, arena, led, _passages, entities, relations,
+            );
+            return Ok(Some(crate::serializer::property_graph::to_vec_consuming(
+                ir,
+            )));
         }
 
         // Record stats & meta before streaming JSON
         let mode = options.schema_mode;
-        let (meta, proposed) = self.record_and_build_meta(input, options, ctx, started, &arena, led);
+        let (meta, proposed) =
+            self.record_and_build_meta(input, options, ctx, started, &arena, led);
 
         // Free lookup indexes before allocating output buffer
         arena.ent_index = HashMap::new();
@@ -1953,12 +2387,19 @@ impl ExtractionStrategy for GroundedV3Strategy {
         Ok(Some(out))
     }
 
-    async fn extract(&self, input: &PreprocessedInput, options: &ExtractionOptions, ctx: &PipelineContext) -> Result<OntologyIR> {
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR> {
         let started = Instant::now();
         let (mut arena, schema, conf, led, passages) = self.run_arena(input, options, ctx).await?;
         let threshold = self.cfg.confidence_threshold;
         let (entities, relations) = resolve_arena(&mut arena, &conf, threshold, input.modality);
-        Ok(self.finish_ir(input, options, ctx, started, schema, arena, led, passages, entities, relations))
+        Ok(self.finish_ir(
+            input, options, ctx, started, schema, arena, led, passages, entities, relations,
+        ))
     }
 }
 
@@ -1969,13 +2410,19 @@ impl GroundedV3Strategy {
         options: &ExtractionOptions,
         ctx: &PipelineContext,
     ) -> Result<(DocArena, OntologySchema, Vec<f32>, Ledger, Vec<Passage>)> {
-        let caps = ctx.provider.capabilities(Some(&self.small_model(options, ctx, input.modality)));
+        let caps = ctx
+            .provider
+            .capabilities(Some(&self.small_model(options, ctx, input.modality)));
         match input.modality {
             Modality::Image | Modality::Video if !caps.vision => {
-                return Err(EngineError::UnprocessableEntity("selected model does not support vision input".to_string()))
+                return Err(EngineError::UnprocessableEntity(
+                    "selected model does not support vision input".to_string(),
+                ))
             }
             Modality::Audio if !caps.audio => {
-                return Err(EngineError::UnprocessableEntity("selected model does not support direct audio input".to_string()))
+                return Err(EngineError::UnprocessableEntity(
+                    "selected model does not support direct audio input".to_string(),
+                ))
             }
             _ => {}
         }
@@ -1985,7 +2432,10 @@ impl GroundedV3Strategy {
             (_, Some(s)) => s.clone(),
             (SchemaMode::Auto, None) => self.induce_schema(input, options, ctx, &ledger).await?,
             (mode, None) => {
-                return Err(EngineError::InvalidSchema(format!("ontology_schema is required for '{}' mode", mode.as_str())))
+                return Err(EngineError::InvalidSchema(format!(
+                    "ontology_schema is required for '{}' mode",
+                    mode.as_str()
+                )))
             }
         };
         let mode = options.schema_mode;
@@ -1998,7 +2448,17 @@ impl GroundedV3Strategy {
             Modality::Text => {
                 let text = borrow_full_text(input);
                 let prose_ranges = self
-                    .extract_structured_text(&text, &input.detected_mime, &schema, &mut arena, &mut anchors, options, ctx, &ledger, &doc_hash)
+                    .extract_structured_text(
+                        &text,
+                        &input.detected_mime,
+                        &schema,
+                        &mut arena,
+                        &mut anchors,
+                        options,
+                        ctx,
+                        &ledger,
+                        &doc_hash,
+                    )
                     .await?;
                 let mut has_prose = prose_ranges.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
                 if let Some(ranges) = prose_ranges.as_ref().filter(|p| !p.is_empty()) {
@@ -2023,8 +2483,18 @@ impl GroundedV3Strategy {
                 }
             }
             Modality::Image | Modality::Audio | Modality::Video => {
-                self.extract_media(input, &schema, mode, &mut arena, options, ctx, &ledger, &doc_hash, &mut passages)
-                    .await?;
+                self.extract_media(
+                    input,
+                    &schema,
+                    mode,
+                    &mut arena,
+                    options,
+                    ctx,
+                    &ledger,
+                    &doc_hash,
+                    &mut passages,
+                )
+                .await?;
             }
         }
 
@@ -2032,7 +2502,12 @@ impl GroundedV3Strategy {
         let mut by_name: BTreeMap<String, BTreeMap<u16, Vec<usize>>> = BTreeMap::new();
         for (i, e) in arena.ents.iter().enumerate() {
             if e.status == Status::Ok && e.route != Route::Deterministic {
-                by_name.entry(verify::normalize(&e.name)).or_default().entry(e.ty_id).or_default().push(i);
+                by_name
+                    .entry(verify::normalize(&e.name))
+                    .or_default()
+                    .entry(e.ty_id)
+                    .or_default()
+                    .push(i);
             }
         }
         for (_, types) in by_name {
@@ -2050,9 +2525,12 @@ impl GroundedV3Strategy {
             }
         }
 
-        self.escalate(&mut arena, &schema, input.modality, ctx, &ledger, &doc_hash).await;
+        self.escalate(&mut arena, &schema, input.modality, ctx, &ledger, &doc_hash)
+            .await;
 
-        let pending: Vec<usize> = (0..arena.ents.len()).filter(|&i| arena.ents[i].status != Status::Ok).collect();
+        let pending: Vec<usize> = (0..arena.ents.len())
+            .filter(|&i| arena.ents[i].status != Status::Ok)
+            .collect();
         for i in pending {
             let ty = arena.ent_types.get(arena.ents[i].ty_id).to_string();
             let name = arena.ents[i].name.clone();
@@ -2092,7 +2570,14 @@ impl GroundedV3Strategy {
                 let ty = arena.ent_types.get(arena.ents[i].ty_id).to_string();
                 let name = arena.ents[i].name.clone();
                 let prov = arena.ents[i].prov.clone().into_prov();
-                arena.hold("entity", &ty, &name, HeldReason::LowAgreement, Some(prov), ctx);
+                arena.hold(
+                    "entity",
+                    &ty,
+                    &name,
+                    HeldReason::LowAgreement,
+                    Some(prov),
+                    ctx,
+                );
                 if let Some(h) = arena.held.last_mut() {
                     h.confidence = Some(conf[i]);
                 }
@@ -2116,7 +2601,9 @@ impl GroundedV3Strategy {
         let mode = options.schema_mode;
         let mut held_counts: BTreeMap<String, usize> = BTreeMap::new();
         for h in &arena.held {
-            *held_counts.entry(h.reason.as_str().to_string()).or_default() += 1;
+            *held_counts
+                .entry(h.reason.as_str().to_string())
+                .or_default() += 1;
         }
         self.stats.lock().unwrap().push(DocStats {
             candidates: arena.llm_candidates,
@@ -2186,7 +2673,8 @@ impl GroundedV3Strategy {
         entities: Vec<Entity>,
         relations: Vec<Relation>,
     ) -> OntologyIR {
-        let (meta, proposed) = self.record_and_build_meta(input, options, ctx, started, &arena, led);
+        let (meta, proposed) =
+            self.record_and_build_meta(input, options, ctx, started, &arena, led);
         info!(
             entities = entities.len(),
             relations = relations.len(),
@@ -2199,7 +2687,12 @@ impl GroundedV3Strategy {
         let glossary = schema
             .entity_types
             .iter()
-            .filter_map(|et| et.description.as_ref().map(|d| GlossaryItem { name: et.name.clone(), definition: d.clone() }))
+            .filter_map(|et| {
+                et.description.as_ref().map(|d| GlossaryItem {
+                    name: et.name.clone(),
+                    definition: d.clone(),
+                })
+            })
             .collect();
         let source = SourceMetadata {
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
@@ -2232,7 +2725,12 @@ impl GroundedV3Strategy {
 
 /// Resolves `DocArena` candidates into deduplicated `Entity` and `Relation` vectors while
 /// freeing intermediate buffers as early as possible.
-fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: Modality) -> (Vec<Entity>, Vec<Relation>) {
+fn resolve_arena(
+    arena: &mut DocArena,
+    conf: &[f32],
+    threshold: f32,
+    modality: Modality,
+) -> (Vec<Entity>, Vec<Relation>) {
     // Free lookup indexes immediately before building output
     arena.ent_index = HashMap::new();
     arena.rel_index = HashMap::new();
@@ -2240,7 +2738,11 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
     // Fast zero-overhead path when every candidate is already deduplicated deterministically
     // (tables & symbolic fast path) and passes confidence threshold.
     let all_det_ok = arena.llm_candidates == 0
-        && arena.ents.iter().enumerate().all(|(i, e)| e.status == Status::Ok && conf[i] >= threshold);
+        && arena
+            .ents
+            .iter()
+            .enumerate()
+            .all(|(i, e)| e.status == Status::Ok && conf[i] >= threshold);
     if all_det_ok {
         let ent_types = std::mem::take(&mut arena.ent_types.names);
         let rel_types = std::mem::take(&mut arena.rel_types.names);
@@ -2344,7 +2846,8 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
                     }
                     let long = &keys[b].0 .1;
                     if long.starts_with(short) && long.as_bytes().get(short.len()) == Some(&b' ')
-                        || long.ends_with(short) && long.as_bytes().get(long.len() - short.len() - 1) == Some(&b' ')
+                        || long.ends_with(short)
+                            && long.as_bytes().get(long.len() - short.len() - 1) == Some(&b' ')
                     {
                         let (ga, gb) = (keys[a].1, keys[b].1);
                         let (ra, rb) = (root(&mut parent, ga), root(&mut parent, gb));
@@ -2382,7 +2885,8 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
 
     let mut relations: Vec<Relation> = Vec::with_capacity(arena.rels.len());
     {
-        let mut rindex: HashMap<(u16, usize, usize), usize> = HashMap::with_capacity(arena.rels.len());
+        let mut rindex: HashMap<(u16, usize, usize), usize> =
+            HashMap::with_capacity(arena.rels.len());
         let rels = std::mem::take(&mut arena.rels);
         for r in rels {
             if arena.ents[r.src].status != Status::Ok || arena.ents[r.dst].status != Status::Ok {
@@ -2392,16 +2896,24 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
             if c < threshold {
                 continue;
             }
-            let (Some(s), Some(d)) = (cluster_of[r.src], cluster_of[r.dst]) else { continue };
+            let (Some(s), Some(d)) = (cluster_of[r.src], cluster_of[r.dst]) else {
+                continue;
+            };
             match rindex.get(&(r.ty_id, s, d)) {
                 Some(&k) => {
                     let rel = &mut relations[k];
-                    for p in std::iter::once(r.prov.into_prov()).chain(r.more_prov.into_iter().map(FastProv::into_prov)) {
+                    for p in std::iter::once(r.prov.into_prov())
+                        .chain(r.more_prov.into_iter().map(FastProv::into_prov))
+                    {
                         if rel.provenance.len() < 8 && !rel.provenance.contains(&p) {
                             rel.provenance.push(p);
                         }
                     }
-                    rel.confidence = Some(rel.confidence.unwrap_or(0.0).max((c * 1000.0).round() / 1000.0));
+                    rel.confidence = Some(
+                        rel.confidence
+                            .unwrap_or(0.0)
+                            .max((c * 1000.0).round() / 1000.0),
+                    );
                 }
                 None => {
                     rindex.insert((r.ty_id, s, d), relations.len());
@@ -2452,12 +2964,19 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
                 props.entry(k).or_insert(Value::String(v));
             }
             if prov.len() < 8 {
-                let p = std::mem::replace(&mut e.prov, FastProv::Full(Box::new(Provenance::empty(modality)))).into_prov();
+                let p = std::mem::replace(
+                    &mut e.prov,
+                    FastProv::Full(Box::new(Provenance::empty(modality))),
+                )
+                .into_prov();
                 if !prov.contains(&p) {
                     prov.push(p);
                 }
             }
-            for p in std::mem::take(&mut e.more_prov).into_iter().map(FastProv::into_prov) {
+            for p in std::mem::take(&mut e.more_prov)
+                .into_iter()
+                .map(FastProv::into_prov)
+            {
                 if prov.len() < 8 && !prov.contains(&p) {
                     prov.push(p);
                 }
@@ -2468,7 +2987,10 @@ fn resolve_arena(arena: &mut DocArena, conf: &[f32], threshold: f32, modality: M
         prov.shrink_to_fit();
         entities.push(Entity {
             id: ent_id(ci),
-            entity_type: arena.ent_types.get(arena.ents[members[0]].ty_id).to_string(),
+            entity_type: arena
+                .ent_types
+                .get(arena.ents[members[0]].ty_id)
+                .to_string(),
             properties: props,
             aliases,
             provenance: prov,

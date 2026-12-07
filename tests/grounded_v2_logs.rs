@@ -15,18 +15,27 @@ use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::mock::MockModelProvider;
 use ontology_engine::provider::{CompletionRequest, ModelProvider};
 use ontology_engine::schema::{
-    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef, SchemaMode,
+    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
+    SchemaMode,
 };
 
 fn prop(t: &str) -> PropertyDef {
-    PropertyDef { prop_type: t.into(), required: false, description: None, enum_values: None }
+    PropertyDef {
+        prop_type: t.into(),
+        required: false,
+        description: None,
+        enum_values: None,
+    }
 }
 
 fn schema() -> OntologySchema {
     let ent = |name: &str, props: &[&str], syn: &[&str]| EntityTypeDef {
         name: name.into(),
         description: None,
-        properties: props.iter().map(|p| (p.to_string(), prop("string"))).collect::<BTreeMap<_, _>>(),
+        properties: props
+            .iter()
+            .map(|p| (p.to_string(), prop("string")))
+            .collect::<BTreeMap<_, _>>(),
         keys: vec!["name".into()],
         synonyms: syn.iter().map(|s| s.to_string()).collect(),
     };
@@ -80,7 +89,9 @@ fn engine_with(provider: MockModelProvider) -> (Arc<OntologyEngine>, Arc<AtomicU
     let engine = Arc::new(OntologyEngine::new(EngineConfig::default()).unwrap());
     let counter = provider.call_counter();
     engine.register_provider(Arc::new(provider), true);
-    engine.register_strategy(Arc::new(GroundedV2Strategy::new(GroundedV2Config::default())));
+    engine.register_strategy(Arc::new(GroundedV2Strategy::new(
+        GroundedV2Config::default(),
+    )));
     (engine, counter)
 }
 
@@ -129,14 +140,27 @@ async fn logs_never_contain_source_text() {
     let _guard = tracing::subscriber::set_default(subscriber);
     let (engine, _) = engine_with(MockModelProvider::new("mock").with_handler(text_handler));
     engine
-        .extract_sync(TEXT.as_bytes(), "doc.txt".into(), Some("text/plain".into()), opts(OutputFormat::PropertyGraph))
+        .extract_sync(
+            TEXT.as_bytes(),
+            "doc.txt".into(),
+            Some("text/plain".into()),
+            opts(OutputFormat::PropertyGraph),
+        )
         .await
         .unwrap();
     let logs = String::from_utf8(buf.0.lock().unwrap().clone()).unwrap();
-    assert!(logs.contains("grounded_v2 extraction finished"), "logs captured");
+    assert!(
+        logs.contains("grounded_v2 extraction finished"),
+        "logs captured"
+    );
     assert!(logs.contains("fact held"));
-    for secret in ["Mina Park", "Lumen Labs", "Ghost Corp", "Busan", "Project Aurora"] {
+    for secret in [
+        "Mina Park",
+        "Lumen Labs",
+        "Ghost Corp",
+        "Busan",
+        "Project Aurora",
+    ] {
         assert!(!logs.contains(secret), "log leaked source text '{secret}'");
     }
 }
-

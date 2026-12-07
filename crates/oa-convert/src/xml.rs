@@ -6,8 +6,13 @@ use quick_xml::Reader;
 
 pub(crate) enum Ev {
     /// `attrs` keep their qualified names (`r:id`); [`Ev::attr`] also matches by local name.
-    Start { name: String, attrs: Vec<(String, String)> },
-    End { name: String },
+    Start {
+        name: String,
+        attrs: Vec<(String, String)>,
+    },
+    End {
+        name: String,
+    },
     Text(String),
 }
 
@@ -17,7 +22,11 @@ impl Ev {
             Ev::Start { attrs, .. } => attrs
                 .iter()
                 .find(|(k, _)| k == key)
-                .or_else(|| attrs.iter().find(|(k, _)| k.rsplit(':').next() == Some(key) && !key.contains(':')))
+                .or_else(|| {
+                    attrs
+                        .iter()
+                        .find(|(k, _)| k.rsplit(':').next() == Some(key) && !key.contains(':'))
+                })
                 .map(|(_, v)| v.as_str()),
             _ => None,
         }
@@ -49,13 +58,21 @@ pub(crate) fn walk(xml: &str, mut f: impl FnMut(Ev)) -> Result<(), String> {
                     .attributes()
                     .flatten()
                     .map(|a| {
-                        let v = a.unescape_value().map(|v| v.into_owned()).unwrap_or_else(|_| String::from_utf8_lossy(&a.value).into_owned());
+                        let v = a
+                            .unescape_value()
+                            .map(|v| v.into_owned())
+                            .unwrap_or_else(|_| String::from_utf8_lossy(&a.value).into_owned());
                         (String::from_utf8_lossy(a.key.as_ref()).into_owned(), v)
                     })
                     .collect();
-                f(Ev::Start { name: local(e.name().as_ref()), attrs });
+                f(Ev::Start {
+                    name: local(e.name().as_ref()),
+                    attrs,
+                });
             }
-            Ok(Event::End(e)) => f(Ev::End { name: local(e.name().as_ref()) }),
+            Ok(Event::End(e)) => f(Ev::End {
+                name: local(e.name().as_ref()),
+            }),
             Ok(Event::Text(t)) => {
                 let s = t.decode().map(|c| c.into_owned()).unwrap_or_default();
                 if !s.is_empty() {
@@ -79,7 +96,12 @@ pub(crate) fn walk(xml: &str, mut f: impl FnMut(Ev)) -> Result<(), String> {
             }
             Ok(Event::Eof) => return Ok(()),
             Ok(_) => {}
-            Err(e) => return Err(format!("XML error at byte {}: {e}", reader.error_position())),
+            Err(e) => {
+                return Err(format!(
+                    "XML error at byte {}: {e}",
+                    reader.error_position()
+                ))
+            }
         }
     }
 }

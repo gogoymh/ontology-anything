@@ -55,7 +55,13 @@ fn uppercase_yaml_schema_extension_loads() {
         let schema = dir.path().join(name);
         std::fs::copy("examples/team.schema.yaml", &schema).unwrap();
         let doc = json(&run(&[
-            "extract", "examples/team.csv", "--offline", "--schema", schema.to_str().unwrap(), "-m", "strict",
+            "extract",
+            "examples/team.csv",
+            "--offline",
+            "--schema",
+            schema.to_str().unwrap(),
+            "-m",
+            "strict",
         ]));
         assert_eq!(doc["entities"].as_array().unwrap().len(), 11, "{name}");
     }
@@ -69,15 +75,29 @@ fn offline_yaml_file_extracts_without_frontmatter() {
         std::fs::write(&file, TEAM_YAML).unwrap();
         assert!(!TEAM_YAML.starts_with("---"));
         for mode in [None, Some("strict")] {
-            let mut args = vec!["extract", file.to_str().unwrap(), "--offline", "--schema", "examples/team.schema.yaml"];
+            let mut args = vec![
+                "extract",
+                file.to_str().unwrap(),
+                "--offline",
+                "--schema",
+                "examples/team.schema.yaml",
+            ];
             if let Some(m) = mode {
                 args.extend(["-m", m]);
             }
             let doc = json(&run(&args));
             assert_eq!(doc["meta"]["ai_calls"], 0);
             let got = names(&doc);
-            for want in ["Alex Chen", "Hana Kim", "Ontology Engine", "Developer Experience"] {
-                assert!(got.iter().any(|n| n == want), "{name} {mode:?}: missing {want} in {got:?}");
+            for want in [
+                "Alex Chen",
+                "Hana Kim",
+                "Ontology Engine",
+                "Developer Experience",
+            ] {
+                assert!(
+                    got.iter().any(|n| n == want),
+                    "{name} {mode:?}: missing {want} in {got:?}"
+                );
             }
         }
     }
@@ -111,7 +131,10 @@ fn dataset_yaml_schema_file_loads() {
             "expected_min_entities": 1, "expected_min_relations": 0
         }))
         .unwrap();
-        let schema = item.load_schema(dir.path()).unwrap_or_else(|e| panic!("{name}: {e}")).expect("schema");
+        let schema = item
+            .load_schema(dir.path())
+            .unwrap_or_else(|e| panic!("{name}: {e}"))
+            .expect("schema");
         assert!(!schema.entity_types.is_empty(), "{name}");
     }
 }

@@ -49,7 +49,10 @@ fn adv_alias_chain_still_merges() {
 
 #[test]
 fn adv_same_name_different_type_stays_apart() {
-    assert_eq!(merged_count(&[("Person", "Jordan"), ("Country", "Jordan")]), 2);
+    assert_eq!(
+        merged_count(&[("Person", "Jordan"), ("Country", "Jordan")]),
+        2
+    );
 }
 
 #[test]
@@ -96,15 +99,34 @@ fn adv_more_suffixed_company_pairs_merge() {
 #[test]
 fn adv_upper_bound_never_below_real_score() {
     let words = [
-        "google", "google inc.", "goog", "microsoft", "microsoft corp.", "kim minsu", "minsu k.",
-        "김민수", "김민수 대표", "samsung electronics", "samsung", "a", "", "abcd", "dcba",
-        "ontology engine", "ontology", "jordan", "jordan river",
+        "google",
+        "google inc.",
+        "goog",
+        "microsoft",
+        "microsoft corp.",
+        "kim minsu",
+        "minsu k.",
+        "김민수",
+        "김민수 대표",
+        "samsung electronics",
+        "samsung",
+        "a",
+        "",
+        "abcd",
+        "dcba",
+        "ontology engine",
+        "ontology",
+        "jordan",
+        "jordan river",
     ];
     for a in words {
         for b in words {
             let real = strsim::jaro_winkler(a, b);
             let ub = jaro_winkler_upper_bound(a, b, a.chars().count(), b.chars().count());
-            assert!(ub + 1e-12 >= real, "{a:?} vs {b:?}: bound {ub} < real {real}");
+            assert!(
+                ub + 1e-12 >= real,
+                "{a:?} vs {b:?}: bound {ub} < real {real}"
+            );
         }
     }
 }
@@ -143,11 +165,34 @@ fn reference_partition(names: &[String]) -> BTreeSet<BTreeSet<usize>> {
 #[test]
 fn adv_indexed_resolver_matches_quadratic_reference() {
     let bases = [
-        "Google", "Microsoft", "Samsung", "Naver", "Kakao", "Toss", "Anthropic", "OpenAI",
-        "Ontology Engine", "Preconquer", "Hyundai Motor", "LG Energy", "SK Hynix", "Coupang",
-        "Line", "Daangn", "Krafton", "Nexon",
+        "Google",
+        "Microsoft",
+        "Samsung",
+        "Naver",
+        "Kakao",
+        "Toss",
+        "Anthropic",
+        "OpenAI",
+        "Ontology Engine",
+        "Preconquer",
+        "Hyundai Motor",
+        "LG Energy",
+        "SK Hynix",
+        "Coupang",
+        "Line",
+        "Daangn",
+        "Krafton",
+        "Nexon",
     ];
-    let suffixes = ["", " Inc.", " Corp.", " Co., Ltd.", " Holdings", " Korea", " Group"];
+    let suffixes = [
+        "",
+        " Inc.",
+        " Corp.",
+        " Co., Ltd.",
+        " Holdings",
+        " Korea",
+        " Group",
+    ];
     let mut names = Vec::new();
     for b in bases {
         for s in suffixes {
@@ -181,6 +226,10 @@ fn adv_indexed_resolver_matches_quadratic_reference() {
         seen += members.len();
         got.insert(members);
     }
-    assert_eq!(seen, names.len(), "every input must land in exactly one entity");
+    assert_eq!(
+        seen,
+        names.len(),
+        "every input must land in exactly one entity"
+    );
     assert_eq!(got, reference_partition(&names));
 }

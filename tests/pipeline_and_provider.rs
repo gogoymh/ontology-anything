@@ -177,7 +177,10 @@ async fn test_strategy_pipeline_and_cache() {
         )
         .await
         .expect("custom strategy + alt provider");
-    assert_eq!(custom_res["meta"]["extraction_strategy"], "custom_single_pass");
+    assert_eq!(
+        custom_res["meta"]["extraction_strategy"],
+        "custom_single_pass"
+    );
     assert_eq!(custom_res["meta"]["provider"], "alt_provider");
     assert_eq!(custom_res["entities"][0]["id"], "custom_1");
 
@@ -218,8 +221,10 @@ async fn test_strategy_pipeline_and_cache() {
     // Construct multi-chunk text (> 220 chars)
     let long_text = format!(
         "{}\n{}",
-        "Alice Kim leads the Ontology Engine project in Rust for multimodal data processing. ".repeat(4),
-        "In the second phase, A. Kim expanded Ontology Engine to support streaming gRPC jobs. ".repeat(4)
+        "Alice Kim leads the Ontology Engine project in Rust for multimodal data processing. "
+            .repeat(4),
+        "In the second phase, A. Kim expanded Ontology Engine to support streaming gRPC jobs. "
+            .repeat(4)
     );
 
     let auto_opts = ExtractionOptions {
@@ -315,7 +320,10 @@ async fn test_strategy_pipeline_and_cache() {
         .expect("self-repair should succeed");
 
     assert_eq!(repair_called.load(Ordering::SeqCst), 1);
-    assert_eq!(repair_res["entities"][0]["properties"]["role"], "Staff Engineer");
+    assert_eq!(
+        repair_res["entities"][0]["properties"]["role"],
+        "Staff Engineer"
+    );
 }
 
 #[tokio::test]
@@ -335,9 +343,15 @@ async fn test_openrouter_retry_and_fallback() {
                 if model == "primary/flaky-model" {
                     let n = p_cnt.fetch_add(1, Ordering::SeqCst);
                     if n == 0 {
-                        (StatusCode::TOO_MANY_REQUESTS, Json(json!({ "error": "rate limited" })))
+                        (
+                            StatusCode::TOO_MANY_REQUESTS,
+                            Json(json!({ "error": "rate limited" })),
+                        )
                     } else {
-                        (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "error": "upstream 503" })))
+                        (
+                            StatusCode::SERVICE_UNAVAILABLE,
+                            Json(json!({ "error": "upstream 503" })),
+                        )
                     }
                 } else {
                     f_cnt.fetch_add(1, Ordering::SeqCst);

@@ -59,14 +59,26 @@ pub(crate) struct Collector {
 }
 
 impl OutputDev for Collector {
-    fn begin_page(&mut self, _n: u32, media_box: &MediaBox, _art: Option<(f64, f64, f64, f64)>) -> Result<(), OutputError> {
+    fn begin_page(
+        &mut self,
+        _n: u32,
+        media_box: &MediaBox,
+        _art: Option<(f64, f64, f64, f64)>,
+    ) -> Result<(), OutputError> {
         self.flip_y = media_box.ury;
         Ok(())
     }
     fn end_page(&mut self) -> Result<(), OutputError> {
         Ok(())
     }
-    fn output_character(&mut self, trm: &Transform, width: f64, _spacing: f64, font_size: f64, ch: &str) -> Result<(), OutputError> {
+    fn output_character(
+        &mut self,
+        trm: &Transform,
+        width: f64,
+        _spacing: f64,
+        font_size: f64,
+        ch: &str,
+    ) -> Result<(), OutputError> {
         let scale = (trm.m11 * trm.m22 - trm.m12 * trm.m21).abs().sqrt();
         let size = (font_size * scale).abs();
         if !size.is_finite() || size <= 0.0 || ch.is_empty() {
@@ -74,8 +86,15 @@ impl OutputDev for Collector {
         }
         // Some producers leave widths out of the font (Chrome subsets, Quartz `W` ranges
         // that `pdf-extract` skips); half an em is closer than zero for those glyphs.
-        let w = if width > 0.0 { width * size } else { 0.5 * size };
-        let upright = trm.m11 > 0.0 && trm.m22 > 0.0 && trm.m12.abs() < 0.1 * trm.m11 && trm.m21.abs() < 0.1 * trm.m22;
+        let w = if width > 0.0 {
+            width * size
+        } else {
+            0.5 * size
+        };
+        let upright = trm.m11 > 0.0
+            && trm.m22 > 0.0
+            && trm.m12.abs() < 0.1 * trm.m11
+            && trm.m21.abs() < 0.1 * trm.m22;
         if !upright {
             let t = normalize(ch);
             if t.trim().is_empty() {
@@ -87,7 +106,13 @@ impl OutputDev for Collector {
             }
             return Ok(());
         }
-        self.glyphs.push(Glyph { x: trm.m31, y: self.flip_y - trm.m32, w, size, text: normalize(ch) });
+        self.glyphs.push(Glyph {
+            x: trm.m31,
+            y: self.flip_y - trm.m32,
+            w,
+            size,
+            text: normalize(ch),
+        });
         Ok(())
     }
     fn begin_word(&mut self) -> Result<(), OutputError> {
@@ -170,7 +195,11 @@ impl Collector {
             }
         }
         let glyphs = self.glyphs.len();
-        let rotated = self.rotated.split_whitespace().collect::<Vec<_>>().join(" ");
+        let rotated = self
+            .rotated
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ");
         let words = words(self.glyphs);
         if words.is_empty() {
             return rotated;
@@ -191,7 +220,10 @@ impl Collector {
         for b in &order {
             if let Some(p) = prev {
                 // A block that starts higher than the last one began a new column.
-                let para = p.table || b.table || b.top < p.top || b.top - p.bottom > 0.6 * p.size.max(b.size);
+                let para = p.table
+                    || b.table
+                    || b.top < p.top
+                    || b.top - p.bottom > 0.6 * p.size.max(b.size);
                 out.push_str(if para { "\n\n" } else { "\n" });
             }
             let mut last_y: Option<f64> = None;
@@ -200,7 +232,11 @@ impl Collector {
                 if i > 0 {
                     // A taller gap than the usual leading inside a block marks a paragraph.
                     let gap = last_y.map(|ly| y - ly).unwrap_or(0.0);
-                    out.push_str(if !b.table && gap > 1.75 * last_size { "\n\n" } else { "\n" });
+                    out.push_str(if !b.table && gap > 1.75 * last_size {
+                        "\n\n"
+                    } else {
+                        "\n"
+                    });
                 }
                 out.push_str(line);
                 last_y = Some(*y);
@@ -232,7 +268,11 @@ fn words(glyphs: Vec<Glyph>) -> Vec<Word> {
     for g in glyphs {
         let blank = g.text.trim().is_empty();
         if let Some(l) = &last {
-            if !blank && l.text == g.text && (l.x - g.x).abs() < 0.05 * g.size && (l.y - g.y).abs() < 0.05 * g.size {
+            if !blank
+                && l.text == g.text
+                && (l.x - g.x).abs() < 0.05 * g.size
+                && (l.y - g.y).abs() < 0.05 * g.size
+            {
                 continue;
             }
         }
@@ -257,7 +297,13 @@ fn words(glyphs: Vec<Glyph>) -> Vec<Word> {
             if let Some(w) = cur.take() {
                 out.push(w);
             }
-            cur = Some(Word { x0: g.x, x1: g.x + g.w, y: g.y, size: g.size, text: g.text.clone() });
+            cur = Some(Word {
+                x0: g.x,
+                x1: g.x + g.w,
+                y: g.y,
+                size: g.size,
+                text: g.text.clone(),
+            });
         }
         last = Some(g);
     }
@@ -331,7 +377,8 @@ fn rows(frags: Vec<Frag>) -> Vec<Vec<Frag>> {
 
 /// A line of running text: wide, with enough characters (CJK lines have few spaces).
 fn is_prose_line(f: &Frag) -> bool {
-    f.x1 - f.x0 >= PROSE_WIDTH * f.size && f.text.chars().filter(|c| !c.is_whitespace()).count() >= 12
+    f.x1 - f.x0 >= PROSE_WIDTH * f.size
+        && f.text.chars().filter(|c| !c.is_whitespace()).count() >= 12
 }
 
 /// Removes the line numbering of review copies (ACL, NeurIPS): stacks of bare numbers in
@@ -343,7 +390,8 @@ fn drop_line_numbers(frags: Vec<Frag>) -> Vec<Frag> {
     }
     let lo = prose.iter().map(|f| f.x0).fold(f64::INFINITY, f64::min);
     let hi = prose.iter().map(|f| f.x1).fold(f64::NEG_INFINITY, f64::max);
-    let number = |f: &Frag| (1..=4).contains(&f.text.len()) && f.text.bytes().all(|b| b.is_ascii_digit());
+    let number =
+        |f: &Frag| (1..=4).contains(&f.text.len()) && f.text.bytes().all(|b| b.is_ascii_digit());
     let margin = |f: &Frag| number(f) && (f.x1 <= lo || f.x0 >= hi);
     // Stacks: margin numbers sharing a left or a right edge.
     let mut stacks: Vec<Vec<usize>> = Vec::new();
@@ -375,7 +423,12 @@ fn drop_line_numbers(frags: Vec<Frag>) -> Vec<Frag> {
     if dropped > 0 {
         debug!(dropped, "dropped margin line numbers");
     }
-    frags.into_iter().zip(drop).filter(|(_, d)| !d).map(|(f, _)| f).collect()
+    frags
+        .into_iter()
+        .zip(drop)
+        .filter(|(_, d)| !d)
+        .map(|(f, _)| f)
+        .collect()
 }
 
 /// A column gutter: an x that running text does not cross, and the stretches of the page
@@ -419,7 +472,10 @@ fn gutters(frags: &[Frag]) -> Vec<Gutter> {
                 let left = prose.iter().filter(|f| f.x1 <= g).count();
                 let right = prose.iter().filter(|f| f.x0 >= g).count();
                 if x - a >= GUTTER * size && left >= 3 && right >= 3 {
-                    out.push(Gutter { x: g, spans: Vec::new() });
+                    out.push(Gutter {
+                        x: g,
+                        spans: Vec::new(),
+                    });
                 }
             }
         }
@@ -427,7 +483,11 @@ fn gutters(frags: &[Frag]) -> Vec<Gutter> {
     // A gutter splits only the stretches where running text sits beside it: a table or
     // figure across the full width above or below the columns stays whole.
     for g in &mut out {
-        let mut ys: Vec<(f64, f64)> = prose.iter().filter(|f| f.x1 <= g.x || f.x0 >= g.x).map(|f| (f.top, f.bottom)).collect();
+        let mut ys: Vec<(f64, f64)> = prose
+            .iter()
+            .filter(|f| f.x1 <= g.x || f.x0 >= g.x)
+            .map(|f| (f.top, f.bottom))
+            .collect();
         ys.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (top, bottom) in ys {
             match g.spans.last_mut() {
@@ -450,13 +510,25 @@ fn column_blocks(frags: Vec<Frag>) -> Vec<Block> {
     // A band is the side of every gutter that is active where the fragment sits.
     let mut bands: Vec<(Vec<u8>, Vec<Frag>)> = Vec::new();
     for f in frags {
-        let key: Vec<u8> = gutters.iter().map(|g| if !g.active(&f) { 2 } else { u8::from(f.x0 >= g.x) }).collect();
+        let key: Vec<u8> = gutters
+            .iter()
+            .map(|g| {
+                if !g.active(&f) {
+                    2
+                } else {
+                    u8::from(f.x0 >= g.x)
+                }
+            })
+            .collect();
         match bands.iter_mut().find(|(k, _)| *k == key) {
             Some((_, b)) => b.push(f),
             None => bands.push((key, vec![f])),
         }
     }
-    bands.into_iter().flat_map(|(_, b)| blocks(rows(b))).collect()
+    bands
+        .into_iter()
+        .flat_map(|(_, b)| blocks(rows(b)))
+        .collect()
 }
 
 /// A figure caption ("Figure 2:", "Fig. 3", "그림 1", "図 1", "图 1").
@@ -486,8 +558,10 @@ fn is_table_row(r: &[Frag]) -> bool {
     // Cells hold words, not stray punctuation left between superscripts.
     // A label and its value ("Due | Seven days after the brief") also count, unless the
     // label is a bare number (line numbers in a review copy).
-    let short = (r.iter().map(|f| f.words).sum::<usize>() as f64) / (r.len() as f64) <= TABLE_WORDS_PER_CELL;
-    let labelled = r.len() == 2 && r[0].words <= 2 && !r[0].text.chars().all(|c| c.is_ascii_digit());
+    let short = (r.iter().map(|f| f.words).sum::<usize>() as f64) / (r.len() as f64)
+        <= TABLE_WORDS_PER_CELL;
+    let labelled =
+        r.len() == 2 && r[0].words <= 2 && !r[0].text.chars().all(|c| c.is_ascii_digit());
     // A lone dash is an empty-cell placeholder, not stray punctuation.
     let cell = |f: &Frag| f.text.chars().any(char::is_alphanumeric) || is_placeholder(&f.text);
     r.len() >= 2
@@ -498,7 +572,10 @@ fn is_table_row(r: &[Frag]) -> bool {
 
 fn is_placeholder(t: &str) -> bool {
     let t = t.trim();
-    !t.is_empty() && t.chars().count() <= 2 && t.chars().all(|c| matches!(c, '-' | '\u{2010}'..='\u{2015}' | '\u{2212}'))
+    !t.is_empty()
+        && t.chars().count() <= 2
+        && t.chars()
+            .all(|c| matches!(c, '-' | '\u{2010}'..='\u{2015}' | '\u{2212}'))
 }
 
 /// Rows of short fragments that are really narrow columns of running prose: most body
@@ -536,9 +613,15 @@ fn blocks(rows: Vec<Vec<Frag>>) -> Vec<Block> {
             j += 1;
         }
         if j - i >= MIN_TABLE_ROWS && is_prose(&rows[i..j]) {
-            debug!(rows = j - i, "aligned rows read as prose columns, not a table");
+            debug!(
+                rows = j - i,
+                "aligned rows read as prose columns, not a table"
+            );
         } else if j - i >= MIN_TABLE_ROWS && labels_a_figure(&rows[j..]) {
-            debug!(rows = j - i, "aligned rows above a figure caption read as figure labels");
+            debug!(
+                rows = j - i,
+                "aligned rows above a figure caption read as figure labels"
+            );
         } else if j - i >= MIN_TABLE_ROWS {
             if let Some(t) = table(&rows[i..j]) {
                 out.push(t);
@@ -566,12 +649,20 @@ fn blocks(rows: Vec<Vec<Frag>>) -> Vec<Block> {
 fn table(rows: &[Vec<Frag>]) -> Option<Block> {
     // Inside a table, numeric columns often sit closer than the fragment gap: split cells
     // again on any gap wider than half an em.
-    let rows: Vec<Vec<Frag>> = rows.iter().map(|r| r.iter().flat_map(split_cell).collect()).collect();
+    let rows: Vec<Vec<Frag>> = rows
+        .iter()
+        .map(|r| r.iter().flat_map(split_cell).collect())
+        .collect();
     let rows = &rows[..];
     // Column edges come from the rows split into the most cells, so a wide header cell
     // ("Skin Cancer Avg. Score") cannot merge the columns under it.
     let most = rows.iter().map(Vec::len).max().unwrap_or(0);
-    let mut spans: Vec<(f64, f64)> = rows.iter().filter(|r| r.len() == most).flatten().map(|f| (f.x0, f.x1)).collect();
+    let mut spans: Vec<(f64, f64)> = rows
+        .iter()
+        .filter(|r| r.len() == most)
+        .flatten()
+        .map(|f| (f.x0, f.x1))
+        .collect();
     spans.sort_by(|a, b| a.0.total_cmp(&b.0));
     let mut slots: Vec<(f64, f64)> = Vec::new();
     for (a, b) in spans {
@@ -623,7 +714,13 @@ fn nearest_slot(slots: &[(f64, f64)], x0: f64, x1: f64) -> usize {
     let c = (x0 + x1) / 2.0;
     let key = |s: &(f64, f64)| {
         let overlap = (x1.min(s.1) - x0.max(s.0)).max(0.0);
-        let dist = if c < s.0 { s.0 - c } else if c > s.1 { c - s.1 } else { 0.0 };
+        let dist = if c < s.0 {
+            s.0 - c
+        } else if c > s.1 {
+            c - s.1
+        } else {
+            0.0
+        };
         (overlap, -dist)
     };
     (0..slots.len())
@@ -637,7 +734,11 @@ fn nearest_slot(slots: &[(f64, f64)], x0: f64, x1: f64) -> usize {
 fn split_cell(f: &Frag) -> Vec<Frag> {
     let mut out: Vec<Frag> = Vec::new();
     for (i, (x0, x1, t)) in f.spans.iter().enumerate() {
-        let gap = if i == 0 { f64::INFINITY } else { x0 - f.spans[i - 1].1 };
+        let gap = if i == 0 {
+            f64::INFINITY
+        } else {
+            x0 - f.spans[i - 1].1
+        };
         match out.last_mut() {
             Some(c) if gap <= TABLE_CELL_GAP * f.size => {
                 c.text.push(' ');
@@ -646,7 +747,14 @@ fn split_cell(f: &Frag) -> Vec<Frag> {
                 c.words += 1;
                 c.spans.push((*x0, *x1, t.clone()));
             }
-            _ => out.push(Frag { x0: *x0, x1: *x1, words: 1, text: t.clone(), spans: vec![(*x0, *x1, t.clone())], ..f.clone() }),
+            _ => out.push(Frag {
+                x0: *x0,
+                x1: *x1,
+                words: 1,
+                text: t.clone(),
+                spans: vec![(*x0, *x1, t.clone())],
+                ..f.clone()
+            }),
         }
     }
     out
@@ -658,7 +766,10 @@ fn gutter(blocks: &mut [Block], size: f64) -> Option<(f64, f64)> {
     let mut best: Option<(f64, f64)> = None;
     let mut reach = blocks.first()?.x1;
     for b in &blocks[1..] {
-        if b.x0 > reach && b.x0 - reach >= GUTTER * size && best.is_none_or(|(lo, hi)| b.x0 - reach > hi - lo) {
+        if b.x0 > reach
+            && b.x0 - reach >= GUTTER * size
+            && best.is_none_or(|(lo, hi)| b.x0 - reach > hi - lo)
+        {
             best = Some((reach, b.x0));
         }
         reach = reach.max(b.x1);
@@ -691,7 +802,10 @@ fn cut(mut blocks: Vec<Block>, out: &mut Vec<Block>) {
     // One line of text split by a wide gap (a section number and its heading, a label and
     // its value) stays one line.
     let y0 = blocks[0].lines[0].0;
-    if blocks.iter().all(|b| !b.table && b.lines.len() == 1 && (b.lines[0].0 - y0).abs() < 0.35 * size) {
+    if blocks
+        .iter()
+        .all(|b| !b.table && b.lines.len() == 1 && (b.lines[0].0 - y0).abs() < 0.35 * size)
+    {
         blocks.sort_by(|a, b| a.x0.total_cmp(&b.x0));
         let mut merged = blocks[0].clone();
         for b in &blocks[1..] {
@@ -744,17 +858,25 @@ fn cut(mut blocks: Vec<Block>, out: &mut Vec<Block>) {
         debug!("horizontal cut moved off a gap between column lines");
     }
     if let Some((_, y)) = best {
-        let (upper, lower): (Vec<Block>, Vec<Block>) = blocks.into_iter().partition(|b| b.bottom <= y);
+        let (upper, lower): (Vec<Block>, Vec<Block>) =
+            blocks.into_iter().partition(|b| b.bottom <= y);
         cut(upper, out);
         cut(lower, out);
         return;
     }
     // Overlapping blocks with no clean cut: merge them line by line in reading order.
-    blocks.sort_by(|a, b| a.lines[0].0.total_cmp(&b.lines[0].0).then(a.x0.total_cmp(&b.x0)));
+    blocks.sort_by(|a, b| {
+        a.lines[0]
+            .0
+            .total_cmp(&b.lines[0].0)
+            .then(a.x0.total_cmp(&b.x0))
+    });
     let mut merged = blocks[0].clone();
     for b in &blocks[1..] {
         match merged.lines.last_mut() {
-            Some((y, line)) if (b.lines[0].0 - *y).abs() < 0.35 * size && !b.table && !merged.table => {
+            Some((y, line))
+                if (b.lines[0].0 - *y).abs() < 0.35 * size && !b.table && !merged.table =>
+            {
                 line.push(' ');
                 line.push_str(&b.lines[0].1);
                 merged.lines.extend(b.lines[1..].iter().cloned());

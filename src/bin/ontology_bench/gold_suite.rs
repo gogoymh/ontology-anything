@@ -22,13 +22,17 @@ use ontology_engine::bench::prices::PriceTable;
 use ontology_engine::config::{EngineConfig, OpenRouterConfig};
 use ontology_engine::error::EngineError;
 use ontology_engine::ir::Modality;
-use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
+use ontology_engine::pipeline::grounded_v2::{
+    Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers,
+};
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
 use ontology_engine::pipeline::grounded_v5::{GroundedV5Config, GroundedV5Strategy};
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{ExtractionOptions, OutputFormat, SchemaMode};
 
 /// Lightweight metadata-only provider used in offline Replay mode so the worker
@@ -60,8 +64,13 @@ impl ModelProvider for ReplayMetaProvider {
         }
     }
 
-    async fn complete(&self, _request: CompletionRequest) -> ontology_engine::error::Result<CompletionResponse> {
-        Err(EngineError::Provider("ReplayMetaProvider cannot make live network calls".into()))
+    async fn complete(
+        &self,
+        _request: CompletionRequest,
+    ) -> ontology_engine::error::Result<CompletionResponse> {
+        Err(EngineError::Provider(
+            "ReplayMetaProvider cannot make live network calls".into(),
+        ))
     }
 }
 
@@ -69,13 +78,27 @@ const BASELINE_PATH: &str = "docs/baseline-v1.json";
 const BASELINE_V2_PATH: &str = "docs/baseline-v2.json";
 const CALIBRATION_PATH: &str = "bench/calibration.toml";
 const OUT_DIR: &str = "target/bench";
-const ABLATIONS: [&str; 5] = ["no_verifier", "no_structured", "no_batching", "no_dedupe", "no_routing"];
+const ABLATIONS: [&str; 5] = [
+    "no_verifier",
+    "no_structured",
+    "no_batching",
+    "no_dedupe",
+    "no_routing",
+];
 
 pub fn is_gold_invocation(args: &[String]) -> bool {
     args.iter().any(|a| {
         matches!(
             a.as_str(),
-            "--accuracy" | "--efficiency" | "--compare" | "--live" | "--freeze-baseline" | "--freeze-baseline-v2" | "--tune" | "--worker" | "--ablations"
+            "--accuracy"
+                | "--efficiency"
+                | "--compare"
+                | "--live"
+                | "--freeze-baseline"
+                | "--freeze-baseline-v2"
+                | "--tune"
+                | "--worker"
+                | "--ablations"
         )
     })
 }
@@ -135,13 +158,21 @@ fn parse(args: &[String]) -> Args {
     };
     let mut it = args.iter();
     while let Some(f) = it.next() {
-        let mut val = || it.next().cloned().unwrap_or_else(|| die(&format!("{f} needs a value")));
+        let mut val = || {
+            it.next()
+                .cloned()
+                .unwrap_or_else(|| die(&format!("{f} needs a value")))
+        };
         match f.as_str() {
             "--accuracy" => a.accuracy = true,
             "--efficiency" => a.efficiency = true,
             "--check" => a.check = true,
             "--live" => a.live = true,
-            "--budget-usd" => a.budget_usd = val().parse().unwrap_or_else(|_| die("--budget-usd needs a number")),
+            "--budget-usd" => {
+                a.budget_usd = val()
+                    .parse()
+                    .unwrap_or_else(|_| die("--budget-usd needs a number"))
+            }
             "--freeze-baseline" => a.freeze_baseline = true,
             "--freeze-baseline-v2" => a.freeze_baseline_v2 = true,
             "--include-v1" => a.include_v1 = true,
@@ -155,11 +186,23 @@ fn parse(args: &[String]) -> Args {
             "--split" => a.split = val(),
             "--strategy" => a.strategy = val(),
             "--lever" => a.lever = val(),
-            "--threshold" => a.threshold = Some(val().parse().unwrap_or_else(|_| die("--threshold needs a number"))),
+            "--threshold" => {
+                a.threshold = Some(
+                    val()
+                        .parse()
+                        .unwrap_or_else(|_| die("--threshold needs a number")),
+                )
+            }
             "--out" => a.out = Some(PathBuf::from(val())),
             "--no-latency" => a.no_latency = true,
             "--tuning" => a.tuning = true,
-            "--lanes" => a.lanes = Some(val().parse().unwrap_or_else(|_| die("--lanes needs a number"))),
+            "--lanes" => {
+                a.lanes = Some(
+                    val()
+                        .parse()
+                        .unwrap_or_else(|_| die("--lanes needs a number")),
+                )
+            }
             "-h" | "--help" => {
                 println!(
                     "Gold suite:\n\
@@ -252,8 +295,16 @@ fn to_output(id: &str, v: &Value) -> DocOutput {
     for e in v["entities"].as_array().into_iter().flatten() {
         let oe = OutEntity {
             ty: e["type"].as_str().unwrap_or_default().to_string(),
-            name: e["properties"]["name"].as_str().map(str::to_string).unwrap_or_else(|| e["id"].as_str().unwrap_or_default().to_string()),
-            aliases: e["aliases"].as_array().into_iter().flatten().filter_map(|a| a.as_str().map(str::to_string)).collect(),
+            name: e["properties"]["name"]
+                .as_str()
+                .map(str::to_string)
+                .unwrap_or_else(|| e["id"].as_str().unwrap_or_default().to_string()),
+            aliases: e["aliases"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|a| a.as_str().map(str::to_string))
+                .collect(),
             confidence: e["confidence"].as_f64().map(|c| c as f32),
         };
         if let Some(i) = e["id"].as_str() {
@@ -268,10 +319,19 @@ fn to_output(id: &str, v: &Value) -> DocOutput {
         .filter_map(|r| {
             let s = by_id.get(r["source_id"].as_str()?)?.clone();
             let t = by_id.get(r["target_id"].as_str()?)?.clone();
-            Some(OutRelation { ty: r["type"].as_str().unwrap_or_default().to_string(), source: s, target: t, confidence: r["confidence"].as_f64().map(|c| c as f32) })
+            Some(OutRelation {
+                ty: r["type"].as_str().unwrap_or_default().to_string(),
+                source: s,
+                target: t,
+                confidence: r["confidence"].as_f64().map(|c| c as f32),
+            })
         })
         .collect();
-    DocOutput { doc_id: id.to_string(), entities, relations }
+    DocOutput {
+        doc_id: id.to_string(),
+        entities,
+        relations,
+    }
 }
 
 /// Documents run in parallel lanes when timing replays or recording live: each lane has
@@ -289,26 +349,50 @@ struct Lane {
 }
 
 fn make_lane(a: &Args, budget_usd: f64) -> Lane {
-    let mode = if a.live { CassetteMode::Record { budget_usd } } else { CassetteMode::Replay };
+    let mode = if a.live {
+        CassetteMode::Record { budget_usd }
+    } else {
+        CassetteMode::Replay
+    };
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
     if a.live {
         cfg.provider.openrouter.timeout_secs = 180;
     }
     let inner: Arc<dyn ModelProvider> = if a.live {
-        Arc::new(OpenRouterProvider::new(cfg.provider.openrouter.clone()).unwrap_or_else(|e| die(&e.to_string())))
+        Arc::new(
+            OpenRouterProvider::new(cfg.provider.openrouter.clone())
+                .unwrap_or_else(|e| die(&e.to_string())),
+        )
     } else {
-        Arc::new(ReplayMetaProvider { cfg: cfg.provider.openrouter.clone() })
+        Arc::new(ReplayMetaProvider {
+            cfg: cfg.provider.openrouter.clone(),
+        })
     };
-    let provider = Arc::new(CassetteProvider::new(&a.cassettes, mode, inner).with_simulated_latency(!a.live && !a.no_latency));
+    let provider = Arc::new(
+        CassetteProvider::new(&a.cassettes, mode, inner)
+            .with_simulated_latency(!a.live && !a.no_latency),
+    );
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap_or_else(|e| die(&e.to_string())));
     engine.register_provider(provider.clone(), true);
     Lane { provider, engine }
 }
 
-async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers: Levers, measure_heap: bool) -> WorkerDoc {
-    let bytes = std::fs::read(split.doc_path(d)).unwrap_or_else(|e| die(&format!("read {}: {e}", d.id)));
-    let name = Path::new(&d.file).file_name().and_then(|s| s.to_str()).unwrap_or("doc").to_string();
+async fn run_doc(
+    a: &Args,
+    lane: &Lane,
+    split: &LoadedSplit,
+    d: &GoldDoc,
+    levers: Levers,
+    measure_heap: bool,
+) -> WorkerDoc {
+    let bytes =
+        std::fs::read(split.doc_path(d)).unwrap_or_else(|e| die(&format!("read {}: {e}", d.id)));
+    let name = Path::new(&d.file)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("doc")
+        .to_string();
     let opts = ExtractionOptions {
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
@@ -321,7 +405,10 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     // Cold path: a fresh strategy (empty chunk cache) for every document.
-    let mut gcfg = GroundedV2Config { levers, ..GroundedV2Config::default() };
+    let mut gcfg = GroundedV2Config {
+        levers,
+        ..GroundedV2Config::default()
+    };
     if let Some(t) = a.threshold {
         gcfg.confidence_threshold = t;
     }
@@ -346,11 +433,20 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     let v5 = Arc::new(GroundedV5Strategy::new(g5cfg));
     lane.engine.register_strategy(v5.clone());
     let t0 = Instant::now();
-    let res = lane.engine.extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts).await;
+    let res = lane
+        .engine
+        .extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts)
+        .await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
-    let peak_heap_bytes = if measure_heap { heap::peak().saturating_sub(heap_base) as u64 } else { 0 };
+    let peak_heap_bytes = if measure_heap {
+        heap::peak().saturating_sub(heap_base) as u64
+    } else {
+        0
+    };
     // Scoring happens outside the memory window.
-    let res = res.and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string())));
+    let res = res.and_then(|b| {
+        serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string()))
+    });
     let usage = lane.provider.take_usage();
     let stats = if a.strategy == "grounded_v5" {
         v5.take_stats().pop()
@@ -383,7 +479,10 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
         }
         Err(e) => {
             wd.error = Some(e.to_string());
-            wd.output = DocOutput { doc_id: d.id.clone(), ..Default::default() };
+            wd.output = DocOutput {
+                doc_id: d.id.clone(),
+                ..Default::default()
+            };
         }
     }
     eprintln!(
@@ -393,20 +492,42 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
         latency_ms,
         wd.ai_calls,
         wd.cost_usd,
-        if measure_heap { format!("  heap {:>7.1} KiB", peak_heap_bytes as f64 / 1024.0) } else { String::new() },
-        wd.error.as_deref().map(|e| format!("  ERROR: {}", first_line(e))).unwrap_or_default()
+        if measure_heap {
+            format!("  heap {:>7.1} KiB", peak_heap_bytes as f64 / 1024.0)
+        } else {
+            String::new()
+        },
+        wd.error
+            .as_deref()
+            .map(|e| format!("  ERROR: {}", first_line(e)))
+            .unwrap_or_default()
     );
     wd
 }
 
 async fn worker(a: &Args) {
-    let purpose = if a.tuning { SplitPurpose::Tuning } else { SplitPurpose::Verdict };
-    let split = LoadedSplit::load_inputs(&a.gold, &a.split, purpose).unwrap_or_else(|e| die(&e.to_string()));
-    let levers = Levers::ablate(&a.lever).unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
+    let purpose = if a.tuning {
+        SplitPurpose::Tuning
+    } else {
+        SplitPurpose::Verdict
+    };
+    let split = LoadedSplit::load_inputs(&a.gold, &a.split, purpose)
+        .unwrap_or_else(|e| die(&e.to_string()));
+    let levers = Levers::ablate(&a.lever)
+        .unwrap_or_else(|| die(&format!("unknown lever ablation '{}'", a.lever)));
     let n = split.split.docs.len();
     let sequential = a.no_latency && !a.live;
-    let lanes_n = if sequential { 1 } else { a.lanes.unwrap_or(if a.live { LIVE_LANES } else { REPLAY_LANES }).min(n).max(1) };
-    let lanes: Vec<Lane> = (0..lanes_n).map(|_| make_lane(a, a.budget_usd / lanes_n as f64)).collect();
+    let lanes_n = if sequential {
+        1
+    } else {
+        a.lanes
+            .unwrap_or(if a.live { LIVE_LANES } else { REPLAY_LANES })
+            .min(n)
+            .max(1)
+    };
+    let lanes: Vec<Lane> = (0..lanes_n)
+        .map(|_| make_lane(a, a.budget_usd / lanes_n as f64))
+        .collect();
 
     let wall = Instant::now();
     let split_ref = &split;
@@ -419,7 +540,18 @@ async fn worker(a: &Args) {
             if i >= n {
                 break;
             }
-            out.push((i, run_doc(a, lane, split_ref, &split_ref.split.docs[i], levers, sequential).await));
+            out.push((
+                i,
+                run_doc(
+                    a,
+                    lane,
+                    split_ref,
+                    &split_ref.split.docs[i],
+                    levers,
+                    sequential,
+                )
+                .await,
+            ));
         }
         out
     }))
@@ -438,11 +570,15 @@ async fn worker(a: &Args) {
         wall_ms: wall.elapsed().as_secs_f64() * 1000.0,
         live_spent_usd: lanes.iter().map(|l| l.provider.live_spent_usd()).sum(),
     };
-    let out = a.out.clone().unwrap_or_else(|| PathBuf::from(OUT_DIR).join("worker.json"));
+    let out = a
+        .out
+        .clone()
+        .unwrap_or_else(|| PathBuf::from(OUT_DIR).join("worker.json"));
     if let Some(p) = out.parent() {
         let _ = std::fs::create_dir_all(p);
     }
-    std::fs::write(&out, serde_json::to_vec(&result).unwrap()).unwrap_or_else(|e| die(&format!("write worker result: {e}")));
+    std::fs::write(&out, serde_json::to_vec(&result).unwrap())
+        .unwrap_or_else(|e| die(&format!("write worker result: {e}")));
 }
 
 fn first_line(s: &str) -> String {
@@ -450,18 +586,35 @@ fn first_line(s: &str) -> String {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn spawn_worker(a: &Args, strategy: &str, split: &str, lever: &str, live_budget: Option<f64>, threshold: Option<f32>, tuning: bool, no_latency: bool) -> WorkerResult {
+fn spawn_worker(
+    a: &Args,
+    strategy: &str,
+    split: &str,
+    lever: &str,
+    live_budget: Option<f64>,
+    threshold: Option<f32>,
+    tuning: bool,
+    no_latency: bool,
+) -> WorkerResult {
     let out = PathBuf::from(OUT_DIR).join(format!("run-{strategy}-{lever}-{split}.json"));
     let _ = std::fs::remove_file(&out);
     let exe = std::env::current_exe().unwrap_or_else(|e| die(&e.to_string()));
     let mut cmd = Command::new(exe);
-    cmd.args(["--worker", "--strategy", strategy, "--split", split, "--lever", lever])
-        .arg("--gold")
-        .arg(&a.gold)
-        .arg("--cassettes")
-        .arg(&a.cassettes)
-        .arg("--out")
-        .arg(&out);
+    cmd.args([
+        "--worker",
+        "--strategy",
+        strategy,
+        "--split",
+        split,
+        "--lever",
+        lever,
+    ])
+    .arg("--gold")
+    .arg(&a.gold)
+    .arg("--cassettes")
+    .arg(&a.cassettes)
+    .arg("--out")
+    .arg(&out);
     if let Some(b) = live_budget {
         cmd.args(["--live", "--budget-usd", &format!("{b}")]);
     }
@@ -477,11 +630,18 @@ fn spawn_worker(a: &Args, strategy: &str, split: &str, lever: &str, live_budget:
     if let Some(l) = a.lanes {
         cmd.args(["--lanes", &l.to_string()]);
     }
-    let status = cmd.status().unwrap_or_else(|e| die(&format!("spawn worker: {e}")));
+    let status = cmd
+        .status()
+        .unwrap_or_else(|e| die(&format!("spawn worker: {e}")));
     if !status.success() {
-        die(&format!("worker for {strategy}/{lever}/{split} failed with {status}"));
+        die(&format!(
+            "worker for {strategy}/{lever}/{split} failed with {status}"
+        ));
     }
-    serde_json::from_slice(&std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}")))).unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
+    serde_json::from_slice(
+        &std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}"))),
+    )
+    .unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
 }
 
 // ---------------------------------------------------------------------------
@@ -538,7 +698,12 @@ fn percentile(v: &[f64], p: usize) -> f64 {
 }
 
 fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutput>>) -> RunMetrics {
-    let refs: Vec<String> = split.split.docs.iter().map(|d| split.reference_text(d).unwrap_or_default()).collect();
+    let refs: Vec<String> = split
+        .split
+        .docs
+        .iter()
+        .map(|d| split.reference_text(d).unwrap_or_default())
+        .collect();
     let outs = outputs.unwrap_or_else(|| run.docs.iter().map(|d| d.output.clone()).collect());
     let acc = score(&split.split.docs, &refs, &outs);
     let tp = acc.entities.tp + acc.relations.tp;
@@ -546,12 +711,24 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
     let fn_ = acc.entities.fn_ + acc.relations.fn_;
     let lat: Vec<f64> = run.docs.iter().map(|d| d.latency_ms).collect();
     let total_cost: f64 = run.docs.iter().map(|d| d.cost_usd).sum();
-    let mut unpriced: Vec<String> = run.docs.iter().flat_map(|d| d.unpriced_models.clone()).collect();
+    let mut unpriced: Vec<String> = run
+        .docs
+        .iter()
+        .flat_map(|d| d.unpriced_models.clone())
+        .collect();
     unpriced.sort();
     unpriced.dedup();
     RunMetrics {
-        precision: if tp + fp == 0 { 0.0 } else { tp as f64 / (tp + fp) as f64 },
-        recall: if tp + fn_ == 0 { 0.0 } else { tp as f64 / (tp + fn_) as f64 },
+        precision: if tp + fp == 0 {
+            0.0
+        } else {
+            tp as f64 / (tp + fp) as f64
+        },
+        recall: if tp + fn_ == 0 {
+            0.0
+        } else {
+            tp as f64 / (tp + fn_) as f64
+        },
         accuracy: acc,
         cost_usd_per_doc: total_cost / run.docs.len().max(1) as f64,
         cold_p50_ms: percentile(&lat, 50),
@@ -562,9 +739,23 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
             .docs
             .iter()
             .filter_map(|d| d.stats.as_ref())
-            .map(|s| if s.candidates == 0 { 0.0 } else { s.escalated as f64 / s.candidates as f64 })
+            .map(|s| {
+                if s.candidates == 0 {
+                    0.0
+                } else {
+                    s.escalated as f64 / s.candidates as f64
+                }
+            })
             .fold(0.0, f64::max),
-        errors: run.docs.iter().filter_map(|d| d.error.as_ref().map(|e| format!("{}: {}", d.id, first_line(e)))).collect(),
+        errors: run
+            .docs
+            .iter()
+            .filter_map(|d| {
+                d.error
+                    .as_ref()
+                    .map(|e| format!("{}: {}", d.id, first_line(e)))
+            })
+            .collect(),
         unpriced_models: unpriced,
         cassette_misses: run.docs.iter().map(|d| d.cassette_misses).sum(),
         total_cost_usd: total_cost,
@@ -605,7 +796,11 @@ fn quality_index(
         1.0
     };
     let ufr_ub = cur_ufr.max(rule_of_three_ub);
-    let ufr_gain = if base_ufr > 0.0 { base_ufr / ufr_ub } else { 1.0 };
+    let ufr_gain = if base_ufr > 0.0 {
+        base_ufr / ufr_ub
+    } else {
+        1.0
+    };
     let ent_gain = (1.0 - base_f1_ent).max(1e-4) / (1.0 - cur_f1_ent).max(1e-4);
     let rel_gain = (1.0 - base_f1_rel).max(1e-4) / (1.0 - cur_f1_rel).max(1e-4);
     ufr_gain * ent_gain * rel_gain
@@ -623,7 +818,8 @@ fn write_json(path: &Path, v: &impl Serialize) {
     if let Some(p) = path.parent() {
         let _ = std::fs::create_dir_all(p);
     }
-    std::fs::write(path, serde_json::to_vec_pretty(v).unwrap()).unwrap_or_else(|e| die(&format!("write {}: {e}", path.display())));
+    std::fs::write(path, serde_json::to_vec_pretty(v).unwrap())
+        .unwrap_or_else(|e| die(&format!("write {}: {e}", path.display())));
 }
 
 fn print_run(label: &str, m: &RunMetrics) {
@@ -652,9 +848,19 @@ fn print_run(label: &str, m: &RunMetrics) {
         m.peak_rss_bytes as f64 / (1024.0 * 1024.0),
         m.max_escalation_ratio * 100.0
     );
-    println!("  {:<11} {:>5} {:>8} {:>8} {:>8}", "category", "docs", "F1 ent", "F1 rel", "UFR");
+    println!(
+        "  {:<11} {:>5} {:>8} {:>8} {:>8}",
+        "category", "docs", "F1 ent", "F1 rel", "UFR"
+    );
     for (cat, c) in &a.by_category {
-        println!("  {:<11} {:>5} {:>8.3} {:>8.3} {:>7.3}%", cat, c.docs, c.entities.f1, c.relations.f1, c.ufr * 100.0);
+        println!(
+            "  {:<11} {:>5} {:>8.3} {:>8.3} {:>7.3}%",
+            cat,
+            c.docs,
+            c.entities.f1,
+            c.relations.f1,
+            c.ufr * 100.0
+        );
     }
 }
 
@@ -663,7 +869,10 @@ fn print_run(label: &str, m: &RunMetrics) {
 // ---------------------------------------------------------------------------
 
 fn record(a: &Args) {
-    if std::env::var("OPENROUTER_API_KEY").map(|k| k.trim().is_empty()).unwrap_or(true) {
+    if std::env::var("OPENROUTER_API_KEY")
+        .map(|k| k.trim().is_empty())
+        .unwrap_or(true)
+    {
         die("OPENROUTER_API_KEY is not set: live cassette recording needs the real OpenRouter provider");
     }
     let mut remaining = a.budget_usd;
@@ -685,13 +894,25 @@ fn record(a: &Args) {
             runs.push(("grounded_v2", "test", l));
         }
     }
-    println!("Recording cassettes with the live provider (budget ${:.2})", a.budget_usd);
+    println!(
+        "Recording cassettes with the live provider (budget ${:.2})",
+        a.budget_usd
+    );
     for (strategy, split, lever) in runs {
         if remaining <= 0.0 {
             println!("  budget exhausted; stopping before {strategy}/{lever}/{split}");
             break;
         }
-        let r = spawn_worker(a, strategy, split, lever, Some(remaining), None, split == "dev", true);
+        let r = spawn_worker(
+            a,
+            strategy,
+            split,
+            lever,
+            Some(remaining),
+            None,
+            split == "dev",
+            true,
+        );
         remaining -= r.live_spent_usd;
         let errors = r.docs.iter().filter(|d| d.error.is_some()).count();
         println!("  {strategy}/{lever}/{split}: spent ${:.4}, {} docs, {errors} errors, ${remaining:.4} left", r.live_spent_usd, r.docs.len());
@@ -699,7 +920,8 @@ fn record(a: &Args) {
 }
 
 fn freeze_baseline_for(a: &Args, strategy: &str, path: &str) {
-    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict)
+        .unwrap_or_else(|e| die(&e.to_string()));
     let run = spawn_worker(a, strategy, "test", "full", None, None, false, false);
     let mut m = metrics(&split, &run, None);
     // Memory comes from a sequential run, where one document at a time owns the heap counter.
@@ -758,11 +980,18 @@ fn filter_by_threshold(outs: &[DocOutput], t: f32) -> Vec<DocOutput> {
             let keep = |c: Option<f32>| c.unwrap_or(1.0) >= t;
             DocOutput {
                 doc_id: o.doc_id.clone(),
-                entities: o.entities.iter().filter(|e| keep(e.confidence)).cloned().collect(),
+                entities: o
+                    .entities
+                    .iter()
+                    .filter(|e| keep(e.confidence))
+                    .cloned()
+                    .collect(),
                 relations: o
                     .relations
                     .iter()
-                    .filter(|r| keep(r.confidence) && keep(r.source.confidence) && keep(r.target.confidence))
+                    .filter(|r| {
+                        keep(r.confidence) && keep(r.source.confidence) && keep(r.target.confidence)
+                    })
                     .cloned()
                     .collect(),
             }
@@ -772,8 +1001,11 @@ fn filter_by_threshold(outs: &[DocOutput], t: f32) -> Vec<DocOutput> {
 
 fn tune(a: &Args) {
     // Dev split only: LoadedSplit refuses anything else for SplitPurpose::Tuning.
-    let split = LoadedSplit::load(&a.gold, "dev", SplitPurpose::Tuning).unwrap_or_else(|e| die(&e.to_string()));
-    let baseline = load_baseline().unwrap_or_else(|| die("docs/baseline-v1.json is missing: freeze the baseline before tuning"));
+    let split = LoadedSplit::load(&a.gold, "dev", SplitPurpose::Tuning)
+        .unwrap_or_else(|e| die(&e.to_string()));
+    let baseline = load_baseline().unwrap_or_else(|| {
+        die("docs/baseline-v1.json is missing: freeze the baseline before tuning")
+    });
     let target = baseline.ufr / 100.0;
     let run = spawn_worker(a, "grounded_v2", "dev", "full", None, Some(0.0), true, true);
     let outs: Vec<DocOutput> = run.docs.iter().map(|d| d.output.clone()).collect();
@@ -784,7 +1016,12 @@ fn tune(a: &Args) {
         let t = step as f32 * 0.05;
         let m = metrics(&split, &run, Some(filter_by_threshold(&outs, t)));
         let f1 = m.accuracy.entities.f1.min(m.accuracy.relations.f1);
-        println!("  {t:.2}     {:.4}%  {:.3}   {:.3}", m.accuracy.ufr * 100.0, m.accuracy.entities.f1, m.accuracy.relations.f1);
+        println!(
+            "  {t:.2}     {:.4}%  {:.3}   {:.3}",
+            m.accuracy.ufr * 100.0,
+            m.accuracy.entities.f1,
+            m.accuracy.relations.f1
+        );
         if best.is_none() && m.accuracy.ufr <= target {
             best = Some((t, m.accuracy.ufr, f1));
         }
@@ -802,7 +1039,8 @@ fn tune(a: &Args) {
          target_ufr = {target}\n\
          dev_ufr = {ufr}\n"
     );
-    std::fs::write(CALIBRATION_PATH, body).unwrap_or_else(|e| die(&format!("write calibration: {e}")));
+    std::fs::write(CALIBRATION_PATH, body)
+        .unwrap_or_else(|e| die(&format!("write calibration: {e}")));
     println!("Picked threshold {t:.2} on dev (UFR {:.4}%, target {:.4}%). Wrote {CALIBRATION_PATH}; rebuild to apply.", ufr * 100.0, target * 100.0);
 }
 
@@ -822,13 +1060,23 @@ struct Verdict {
 
 fn verdict(a: &Args) {
     let started = Instant::now();
-    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict)
+        .unwrap_or_else(|e| die(&e.to_string()));
     let mut failures: Vec<String> = split.check_dataset();
     if a.split != "test" {
-        failures.push(format!("the verdict runs on the test split, not '{}'", a.split));
+        failures.push(format!(
+            "the verdict runs on the test split, not '{}'",
+            a.split
+        ));
     }
     let baseline = load_baseline();
-    println!("=== Gold benchmark: {} v{} / {} split ({} docs) ===", split.manifest.dataset_name, split.manifest.version, a.split, split.split.docs.len());
+    println!(
+        "=== Gold benchmark: {} v{} / {} split ({} docs) ===",
+        split.manifest.dataset_name,
+        split.manifest.version,
+        a.split,
+        split.split.docs.len()
+    );
 
     let run = spawn_worker(a, &a.strategy, &a.split, "full", None, None, false, false);
     let mut m = metrics(&split, &run, None);
@@ -846,7 +1094,10 @@ fn verdict(a: &Args) {
         && (m.total_cost_usd - m2.total_cost_usd).abs() < 1e-12
         && m.ai_calls == m2.ai_calls;
     if !same {
-        failures.push("replay is not deterministic: a second run produced different accuracy or cost numbers".into());
+        failures.push(
+            "replay is not deterministic: a second run produced different accuracy or cost numbers"
+                .into(),
+        );
     }
 
     if m.cassette_misses > 0 {
@@ -859,10 +1110,16 @@ fn verdict(a: &Args) {
         failures.push(format!("extraction error: {e}"));
     }
     if !m.unpriced_models.is_empty() {
-        failures.push(format!("models missing from bench/prices.toml: {:?}", m.unpriced_models));
+        failures.push(format!(
+            "models missing from bench/prices.toml: {:?}",
+            m.unpriced_models
+        ));
     }
     if m.max_escalation_ratio > 0.10 + 1e-9 {
-        failures.push(format!("escalation ratio {:.1}% exceeds 10% of candidates in a document", m.max_escalation_ratio * 100.0));
+        failures.push(format!(
+            "escalation ratio {:.1}% exceeds 10% of candidates in a document",
+            m.max_escalation_ratio * 100.0
+        ));
     }
 
     let mut multipliers = BTreeMap::new();
@@ -871,29 +1128,50 @@ fn verdict(a: &Args) {
     let mut q_vs_v2 = None;
     let mut target_ufr = None;
     let baseline_v2 = load_baseline_v2();
-    let active_baseline = if (a.strategy == "grounded_v3" || a.strategy == "grounded_v4" || a.strategy == "grounded_v5") && baseline_v2.is_some() {
+    let active_baseline = if (a.strategy == "grounded_v3"
+        || a.strategy == "grounded_v4"
+        || a.strategy == "grounded_v5")
+        && baseline_v2.is_some()
+    {
         ("v2", baseline_v2.as_ref())
     } else {
         ("v1", baseline.as_ref())
     };
     match active_baseline {
-        (_, None) => failures.push(format!("{BASELINE_PATH} is missing: freeze the baseline first")),
+        (_, None) => failures.push(format!(
+            "{BASELINE_PATH} is missing: freeze the baseline first"
+        )),
         (bl_label, Some(b)) => {
             let target = b.ufr / 100.0;
             target_ufr = Some(target);
             if m.accuracy.ufr > target {
-                failures.push(format!("UFR {:.4}% > target {:.4}% ({bl_label} baseline {:.4}% / 100)", m.accuracy.ufr * 100.0, target * 100.0, b.ufr * 100.0));
+                failures.push(format!(
+                    "UFR {:.4}% > target {:.4}% ({bl_label} baseline {:.4}% / 100)",
+                    m.accuracy.ufr * 100.0,
+                    target * 100.0,
+                    b.ufr * 100.0
+                ));
             }
             if bl_label == "v2" {
-                for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
+                for (label, f1, base) in [
+                    ("entity", m.accuracy.entities.f1, b.f1_entities),
+                    ("relation", m.accuracy.relations.f1, b.f1_relations),
+                ] {
                     if f1 < base || f1 < 0.90 {
-                        failures.push(format!("{label} F1 {f1:.3} must be >= max(v2 baseline {base:.3}, 0.90)"));
+                        failures.push(format!(
+                            "{label} F1 {f1:.3} must be >= max(v2 baseline {base:.3}, 0.90)"
+                        ));
                     }
                 }
             } else {
-                for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
+                for (label, f1, base) in [
+                    ("entity", m.accuracy.entities.f1, b.f1_entities),
+                    ("relation", m.accuracy.relations.f1, b.f1_relations),
+                ] {
                     if f1 < base + 0.10 || f1 < 0.85 {
-                        failures.push(format!("{label} F1 {f1:.3} must be >= max(baseline {base:.3} + 0.10, 0.85)"));
+                        failures.push(format!(
+                            "{label} F1 {f1:.3} must be >= max(baseline {base:.3} + 0.10, 0.85)"
+                        ));
                     }
                 }
             }
@@ -910,14 +1188,19 @@ fn verdict(a: &Args) {
             let c = ratio(b.cost_usd_per_doc, m.cost_usd_per_doc);
             let l = ratio(b.cold_p50_ms, m.cold_p50_ms);
             if b.peak_heap_bytes == 0 {
-                failures.push(format!("{bl_label} baseline has no peak_heap_bytes: re-freeze it"));
+                failures.push(format!(
+                    "{bl_label} baseline has no peak_heap_bytes: re-freeze it"
+                ));
             }
             let mm = ratio(b.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
             multipliers.insert("cost".into(), c);
             multipliers.insert("latency_p50".into(), l);
             multipliers.insert("latency_p95".into(), ratio(b.cold_p95_ms, m.cold_p95_ms));
             multipliers.insert("memory".into(), mm);
-            multipliers.insert("process_rss".into(), ratio(b.peak_rss_bytes as f64, m.peak_rss_bytes as f64));
+            multipliers.insert(
+                "process_rss".into(),
+                ratio(b.peak_rss_bytes as f64, m.peak_rss_bytes as f64),
+            );
             multipliers.insert("ufr".into(), ratio(b.ufr, m.accuracy.ufr));
             let e = c * l * mm;
             e_index = Some(e);
@@ -1023,10 +1306,20 @@ fn verdict(a: &Args) {
 }
 
 fn ablations(a: &Args) {
-    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict)
+        .unwrap_or_else(|e| die(&e.to_string()));
     let mut rows = Vec::new();
     for lever in std::iter::once("full").chain(ABLATIONS) {
-        let run = spawn_worker(a, "grounded_v2", "test", lever, None, None, false, a.no_latency);
+        let run = spawn_worker(
+            a,
+            "grounded_v2",
+            "test",
+            lever,
+            None,
+            None,
+            false,
+            a.no_latency,
+        );
         let m = metrics(&split, &run, None);
         println!(
             "{lever:<14} UFR {:.4}%  F1 ent {:.3}  F1 rel {:.3}  ${:.6}/doc  p50 {:.0} ms  heap {:.2} MiB  misses {}",
@@ -1045,7 +1338,13 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 5] = ["map_reduce_v1", "grounded_v2", "grounded_v3", "grounded_v4", "grounded_v5"];
+const COMPARE_STRATEGIES: [&str; 5] = [
+    "map_reduce_v1",
+    "grounded_v2",
+    "grounded_v3",
+    "grounded_v4",
+    "grounded_v5",
+];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1082,15 +1381,37 @@ struct CompareReport {
 }
 
 fn prf(tp: usize, fp: usize, fn_: usize) -> ontology_engine::bench::accuracy::Prf {
-    let precision = if tp + fp == 0 { 0.0 } else { tp as f64 / (tp + fp) as f64 };
-    let recall = if tp + fn_ == 0 { 0.0 } else { tp as f64 / (tp + fn_) as f64 };
-    let f1 = if precision + recall == 0.0 { 0.0 } else { 2.0 * precision * recall / (precision + recall) };
-    ontology_engine::bench::accuracy::Prf { tp, fp, fn_, precision, recall, f1 }
+    let precision = if tp + fp == 0 {
+        0.0
+    } else {
+        tp as f64 / (tp + fp) as f64
+    };
+    let recall = if tp + fn_ == 0 {
+        0.0
+    } else {
+        tp as f64 / (tp + fn_) as f64
+    };
+    let f1 = if precision + recall == 0.0 {
+        0.0
+    } else {
+        2.0 * precision * recall / (precision + recall)
+    };
+    ontology_engine::bench::accuracy::Prf {
+        tp,
+        fp,
+        fn_,
+        precision,
+        recall,
+        f1,
+    }
 }
 
 /// Entity P/R/F1 per category where a prediction matches an unmatched gold entity of the
 /// same type when either normalized name contains the other (spaces ignored).
-fn relaxed_entities(gold: &[GoldDoc], outputs: &[DocOutput]) -> BTreeMap<String, ontology_engine::bench::accuracy::Prf> {
+fn relaxed_entities(
+    gold: &[GoldDoc],
+    outputs: &[DocOutput],
+) -> BTreeMap<String, ontology_engine::bench::accuracy::Prf> {
     use ontology_engine::pipeline::grounded_v2::verify::normalize;
     let key = |s: &str| normalize(s).replace(' ', "");
     let mut counts: BTreeMap<String, (usize, usize, usize)> = BTreeMap::new();
@@ -1100,12 +1421,32 @@ fn relaxed_entities(gold: &[GoldDoc], outputs: &[DocOutput]) -> BTreeMap<String,
             c.2 += g.entities.len();
             continue;
         };
-        let gold_names: Vec<Vec<String>> = g.entities.iter().map(|e| std::iter::once(&e.name).chain(&e.aliases).map(|n| key(n)).filter(|n| !n.is_empty()).collect()).collect();
+        let gold_names: Vec<Vec<String>> = g
+            .entities
+            .iter()
+            .map(|e| {
+                std::iter::once(&e.name)
+                    .chain(&e.aliases)
+                    .map(|n| key(n))
+                    .filter(|n| !n.is_empty())
+                    .collect()
+            })
+            .collect();
         let mut matched = vec![false; g.entities.len()];
         for e in &out.entities {
-            let names: Vec<String> = std::iter::once(&e.name).chain(&e.aliases).map(|n| key(n)).filter(|n| !n.is_empty()).collect();
+            let names: Vec<String> = std::iter::once(&e.name)
+                .chain(&e.aliases)
+                .map(|n| key(n))
+                .filter(|n| !n.is_empty())
+                .collect();
             let hit = (0..g.entities.len()).find(|&i| {
-                !matched[i] && g.entities[i].ty == e.ty && gold_names[i].iter().any(|gn| names.iter().any(|n| n.contains(gn.as_str()) || gn.contains(n.as_str())))
+                !matched[i]
+                    && g.entities[i].ty == e.ty
+                    && gold_names[i].iter().any(|gn| {
+                        names
+                            .iter()
+                            .any(|n| n.contains(gn.as_str()) || gn.contains(n.as_str()))
+                    })
             });
             match hit {
                 Some(i) => {
@@ -1117,7 +1458,10 @@ fn relaxed_entities(gold: &[GoldDoc], outputs: &[DocOutput]) -> BTreeMap<String,
         }
         c.2 += matched.iter().filter(|m| !**m).count();
     }
-    counts.into_iter().map(|(k, (tp, fp, fn_))| (k, prf(tp, fp, fn_))).collect()
+    counts
+        .into_iter()
+        .map(|(k, (tp, fp, fn_))| (k, prf(tp, fp, fn_)))
+        .collect()
 }
 
 fn round6(v: f64) -> f64 {
@@ -1129,9 +1473,16 @@ fn round6(v: f64) -> f64 {
 /// cassettes, extraction errors, or numbers that drift from the stored result.
 fn compare(a: &Args) {
     let started = Instant::now();
-    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
+    let split = LoadedSplit::load(&a.gold, &a.split, SplitPurpose::Verdict)
+        .unwrap_or_else(|e| die(&e.to_string()));
     let mut failures = split.check_dataset();
-    println!("=== Strategy comparison: {} v{} / {} split ({} docs) ===", split.manifest.dataset_name, split.manifest.version, a.split, split.split.docs.len());
+    println!(
+        "=== Strategy comparison: {} v{} / {} split ({} docs) ===",
+        split.manifest.dataset_name,
+        split.manifest.version,
+        a.split,
+        split.split.docs.len()
+    );
     let mut gold_counts: BTreeMap<String, (usize, usize)> = BTreeMap::new();
     for d in &split.split.docs {
         let c = gold_counts.entry(d.category.clone()).or_default();
@@ -1145,7 +1496,11 @@ fn compare(a: &Args) {
         let outs: Vec<DocOutput> = run.docs.iter().map(|d| d.output.clone()).collect();
         let relaxed = relaxed_entities(&split.split.docs, &outs);
         if m.cassette_misses > 0 {
-            failures.push(format!("{strategy}: {} cassette misses (record with --live --include-v1 --gold {})", m.cassette_misses, a.gold.display()));
+            failures.push(format!(
+                "{strategy}: {} cassette misses (record with --live --include-v1 --gold {})",
+                m.cassette_misses,
+                a.gold.display()
+            ));
         }
         for e in m.errors.iter().take(3) {
             failures.push(format!("{strategy}: extraction error: {e}"));
@@ -1156,7 +1511,14 @@ fn compare(a: &Args) {
             .iter()
             .map(|(cat, c)| {
                 let (ge, gr) = gold_counts.get(cat).copied().unwrap_or_default();
-                let round = |p: ontology_engine::bench::accuracy::Prf| ontology_engine::bench::accuracy::Prf { precision: round6(p.precision), recall: round6(p.recall), f1: round6(p.f1), ..p };
+                let round = |p: ontology_engine::bench::accuracy::Prf| {
+                    ontology_engine::bench::accuracy::Prf {
+                        precision: round6(p.precision),
+                        recall: round6(p.recall),
+                        f1: round6(p.f1),
+                        ..p
+                    }
+                };
                 let cell = CompareCell {
                     docs: c.docs,
                     gold_entities: ge,
@@ -1171,7 +1533,12 @@ fn compare(a: &Args) {
                 (cat.clone(), cell)
             })
             .collect();
-        rows.push(CompareRow { strategy: strategy.to_string(), ai_calls: m.ai_calls, cost_usd_per_doc: round6(m.cost_usd_per_doc), by_category });
+        rows.push(CompareRow {
+            strategy: strategy.to_string(),
+            ai_calls: m.ai_calls,
+            cost_usd_per_doc: round6(m.cost_usd_per_doc),
+            by_category,
+        });
     }
     let report = CompareReport {
         dataset_name: split.manifest.dataset_name.clone(),
@@ -1183,17 +1550,44 @@ fn compare(a: &Args) {
     let cats: Vec<String> = gold_counts.keys().cloned().collect();
     for cat in &cats {
         let (ge, gr) = gold_counts[cat];
-        println!("\n[{cat}] {} docs, {ge} gold entities, {gr} gold relations", report.rows[0].by_category.get(cat).map(|c| c.docs).unwrap_or(0));
-        println!("  {:<14} {:>7} {:>7} {:>7} {:>9}   {:>7} {:>7} {:>7}   {:>8}", "strategy", "ent P", "ent R", "ent F1", "relaxed", "rel P", "rel R", "rel F1", "UFR");
+        println!(
+            "\n[{cat}] {} docs, {ge} gold entities, {gr} gold relations",
+            report.rows[0]
+                .by_category
+                .get(cat)
+                .map(|c| c.docs)
+                .unwrap_or(0)
+        );
+        println!(
+            "  {:<14} {:>7} {:>7} {:>7} {:>9}   {:>7} {:>7} {:>7}   {:>8}",
+            "strategy", "ent P", "ent R", "ent F1", "relaxed", "rel P", "rel R", "rel F1", "UFR"
+        );
         for r in &report.rows {
-            let Some(c) = r.by_category.get(cat) else { continue };
-            let rel = c.relations.map(|p| format!("{:>7.3} {:>7.3} {:>7.3}", p.precision, p.recall, p.f1)).unwrap_or_else(|| format!("{:>7} {:>7} {:>7}", "-", "-", "-"));
-            println!("  {:<14} {:>7.3} {:>7.3} {:>7.3} {:>9.3}   {}   {:>7.3}%", r.strategy, c.entities.precision, c.entities.recall, c.entities.f1, c.entities_relaxed.f1, rel, c.ufr * 100.0);
+            let Some(c) = r.by_category.get(cat) else {
+                continue;
+            };
+            let rel = c
+                .relations
+                .map(|p| format!("{:>7.3} {:>7.3} {:>7.3}", p.precision, p.recall, p.f1))
+                .unwrap_or_else(|| format!("{:>7} {:>7} {:>7}", "-", "-", "-"));
+            println!(
+                "  {:<14} {:>7.3} {:>7.3} {:>7.3} {:>9.3}   {}   {:>7.3}%",
+                r.strategy,
+                c.entities.precision,
+                c.entities.recall,
+                c.entities.f1,
+                c.entities_relaxed.f1,
+                rel,
+                c.ufr * 100.0
+            );
         }
     }
     println!();
     for r in &report.rows {
-        println!("  {:<14} {:>5} AI calls  ${:.6}/doc", r.strategy, r.ai_calls, r.cost_usd_per_doc);
+        println!(
+            "  {:<14} {:>5} AI calls  ${:.6}/doc",
+            r.strategy, r.ai_calls, r.cost_usd_per_doc
+        );
     }
     if a.write_results {
         if failures.is_empty() {
@@ -1213,7 +1607,10 @@ fn compare(a: &Args) {
         }
     }
     write_json(&PathBuf::from(OUT_DIR).join("compare.json"), &report);
-    println!("Report: target/bench/compare.json | {:.1}s", started.elapsed().as_secs_f64());
+    println!(
+        "Report: target/bench/compare.json | {:.1}s",
+        started.elapsed().as_secs_f64()
+    );
     if failures.is_empty() {
         println!("Comparison checks: PASS");
     } else {

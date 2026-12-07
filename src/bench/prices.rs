@@ -51,12 +51,20 @@ impl PriceTable {
     }
 
     /// Cost of one call. `None` when the model is not in the frozen table.
-    pub fn cost(&self, model: &str, prompt_tokens: u64, cached_tokens: u64, completion_tokens: u64) -> Option<f64> {
+    pub fn cost(
+        &self,
+        model: &str,
+        prompt_tokens: u64,
+        cached_tokens: u64,
+        completion_tokens: u64,
+    ) -> Option<f64> {
         let p = self.price_for(model)?;
         let cached = cached_tokens.min(prompt_tokens);
         let fresh = prompt_tokens - cached;
         Some(
-            (fresh as f64 * p.input + cached as f64 * p.cached_input + completion_tokens as f64 * p.output)
+            (fresh as f64 * p.input
+                + cached as f64 * p.cached_input
+                + completion_tokens as f64 * p.output)
                 / 1_000_000.0,
         )
     }
@@ -81,7 +89,9 @@ mod tests {
         assert!(t.price_for("unknown/model").is_none());
         let c = t.cost("google/gemini-2.5-flash", 1_000_000, 0, 0).unwrap();
         assert!((c - 0.30).abs() < 1e-9);
-        let cached = t.cost("google/gemini-2.5-flash", 1_000_000, 1_000_000, 0).unwrap();
+        let cached = t
+            .cost("google/gemini-2.5-flash", 1_000_000, 1_000_000, 0)
+            .unwrap();
         assert!(cached < c);
     }
 }

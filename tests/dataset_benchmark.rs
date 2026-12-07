@@ -42,7 +42,10 @@ async fn test_sample_dataset_manifest_and_e2e() {
     cfg.preprocessing.text_chunk_chars = 1200;
     cfg.preprocessing.text_overlap_ratio = 0.15;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
-    engine.register_provider(Arc::new(DatasetBenchmarkProvider::new("dataset_mock", 0)), true);
+    engine.register_provider(
+        Arc::new(DatasetBenchmarkProvider::new("dataset_mock", 0)),
+        true,
+    );
 
     for sample in &manifest.samples {
         let path = sample.file_path(&base_dir);
@@ -123,9 +126,17 @@ async fn test_sample_dataset_manifest_and_e2e() {
                 let entities = result["entities"].as_array().expect("mcp entities");
                 let records = result["records"].as_array().expect("mcp records");
                 let concepts = result["concepts"].as_array().expect("mcp concepts");
-                assert!(!entities.is_empty(), "mcp entities empty on '{}'", sample.id);
+                assert!(
+                    !entities.is_empty(),
+                    "mcp entities empty on '{}'",
+                    sample.id
+                );
                 assert!(!records.is_empty(), "mcp records empty on '{}'", sample.id);
-                assert!(!concepts.is_empty(), "mcp concepts empty on '{}'", sample.id);
+                assert!(
+                    !concepts.is_empty(),
+                    "mcp concepts empty on '{}'",
+                    sample.id
+                );
             }
         }
     }
@@ -178,12 +189,7 @@ async fn test_dataset_cache_hit_performance() {
 
         let t_warm = Instant::now();
         let r_warm = engine
-            .extract_sync(
-                &bytes,
-                filename,
-                Some(sample.content_type.clone()),
-                opts,
-            )
+            .extract_sync(&bytes, filename, Some(sample.content_type.clone()), opts)
             .await
             .expect("warm run");
         warm_total_ms += t_warm.elapsed().as_secs_f64() * 1000.0;
@@ -250,16 +256,56 @@ fn test_preprocessing_and_entity_resolution_scale() {
 
     // Verify Union-Find entity resolution deduplicates 200 entities (50 distinct x 4 variants) cleanly & quickly
     let distinct_services = [
-        "AuthGateway", "BillingLedger", "CacheProxy", "DataCatalog", "EdgeRouter",
-        "FeatureStore", "GraphIndexer", "HealthMonitor", "IngestWorker", "JobScheduler",
-        "KeyVault", "LogCollector", "MetricsAgent", "NotifyBroker", "OrderService",
-        "PolicyEngine", "QueryPlanner", "RateLimiter", "SearchCluster", "TraceSink",
-        "UserDirectory", "VideoEncoder", "WebhookRelay", "XmlParser", "YieldTracker",
-        "ZoneManager", "AlertBridge", "BackupDaemon", "ConfigServer", "DeployRunner",
-        "EventBus", "FileSpooler", "GeoResolver", "HookDispatcher", "ImageResizer",
-        "JwtVerifier", "KafkaConsumer", "LoadBalancer", "MailSender", "NodeRegistry",
-        "OauthProvider", "PdfExtractor", "QueueManager", "ReportBuilder", "SchemaRegistry",
-        "TokenIssuer", "UploadHandler", "VaultUnsealer", "WorkflowHost", "ZipArchiver",
+        "AuthGateway",
+        "BillingLedger",
+        "CacheProxy",
+        "DataCatalog",
+        "EdgeRouter",
+        "FeatureStore",
+        "GraphIndexer",
+        "HealthMonitor",
+        "IngestWorker",
+        "JobScheduler",
+        "KeyVault",
+        "LogCollector",
+        "MetricsAgent",
+        "NotifyBroker",
+        "OrderService",
+        "PolicyEngine",
+        "QueryPlanner",
+        "RateLimiter",
+        "SearchCluster",
+        "TraceSink",
+        "UserDirectory",
+        "VideoEncoder",
+        "WebhookRelay",
+        "XmlParser",
+        "YieldTracker",
+        "ZoneManager",
+        "AlertBridge",
+        "BackupDaemon",
+        "ConfigServer",
+        "DeployRunner",
+        "EventBus",
+        "FileSpooler",
+        "GeoResolver",
+        "HookDispatcher",
+        "ImageResizer",
+        "JwtVerifier",
+        "KafkaConsumer",
+        "LoadBalancer",
+        "MailSender",
+        "NodeRegistry",
+        "OauthProvider",
+        "PdfExtractor",
+        "QueueManager",
+        "ReportBuilder",
+        "SchemaRegistry",
+        "TokenIssuer",
+        "UploadHandler",
+        "VaultUnsealer",
+        "WorkflowHost",
+        "ZipArchiver",
     ];
     let mut entities = Vec::with_capacity(200);
     let mut relations = Vec::with_capacity(100);
@@ -329,13 +375,17 @@ async fn test_concurrent_load_backpressure_stability() {
     cfg.limits.max_concurrent_requests = 4;
     cfg.limits.max_concurrent_ai_calls = 4;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
-    engine.register_provider(Arc::new(DatasetBenchmarkProvider::new("load_mock", 20)), true);
+    engine.register_provider(
+        Arc::new(DatasetBenchmarkProvider::new("load_mock", 20)),
+        true,
+    );
 
     let mut handles = Vec::new();
     for i in 0..16 {
         let eng = engine.clone();
         handles.push(tokio::spawn(async move {
-            let payload = format!("Concurrent doc #{i}: 김철수 CTO가 Ontology Engine을 설계합니다.");
+            let payload =
+                format!("Concurrent doc #{i}: 김철수 CTO가 Ontology Engine을 설계합니다.");
             eng.extract_sync(
                 payload.as_bytes(),
                 format!("doc_{i}.txt"),
@@ -360,7 +410,10 @@ async fn test_concurrent_load_backpressure_stability() {
         }
     }
 
-    assert!(ok_count >= 4, "expected at least 4 succeeded requests, got {ok_count}");
+    assert!(
+        ok_count >= 4,
+        "expected at least 4 succeeded requests, got {ok_count}"
+    );
     assert!(
         backpressure_count > 0,
         "expected backpressure 429 when firing 16 concurrent requests against limit 4"

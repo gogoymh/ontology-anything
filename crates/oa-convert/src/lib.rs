@@ -15,12 +15,12 @@
 //! ```
 
 mod cfb;
+mod cid_tables;
 mod eml;
 mod epub;
 mod html;
 mod hwp;
 mod ooxml;
-mod cid_tables;
 mod pdf;
 mod pdf_cjk;
 mod pdf_layout;
@@ -51,13 +51,26 @@ pub enum Format {
 }
 
 impl Format {
-    pub const ALL: [Format; 8] = [Format::Pdf, Format::Docx, Format::Pptx, Format::Xlsx, Format::Epub, Format::Eml, Format::Hwp, Format::Hwpx];
+    pub const ALL: [Format; 8] = [
+        Format::Pdf,
+        Format::Docx,
+        Format::Pptx,
+        Format::Xlsx,
+        Format::Epub,
+        Format::Eml,
+        Format::Hwp,
+        Format::Hwpx,
+    ];
 
     pub fn mime(&self) -> &'static str {
         match self {
             Format::Pdf => "application/pdf",
-            Format::Docx => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            Format::Pptx => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            Format::Docx => {
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            }
+            Format::Pptx => {
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            }
             Format::Xlsx => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             Format::Epub => "application/epub+zip",
             Format::Eml => "message/rfc822",
@@ -80,9 +93,16 @@ impl Format {
     }
 
     pub fn from_mime(mime: &str) -> Option<Format> {
-        let base = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+        let base = mime
+            .split(';')
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
         match base.as_str() {
-            "application/haansofthwp" | "application/vnd.hancom.hwp" | "application/hwp" => Some(Format::Hwp),
+            "application/haansofthwp" | "application/vnd.hancom.hwp" | "application/hwp" => {
+                Some(Format::Hwp)
+            }
             "application/haansofthwpx" | "application/vnd.hancom.hwpx" => Some(Format::Hwpx),
             _ => Format::ALL.into_iter().find(|f| f.mime() == base),
         }
@@ -176,7 +196,9 @@ pub enum Role {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Content {
-    Text { text: String },
+    Text {
+        text: String,
+    },
     Image {
         mime: String,
         #[serde(serialize_with = "ser_b64")]
@@ -202,11 +224,24 @@ pub struct Segment {
 
 impl Segment {
     pub fn text(role: Role, locator: Locator, text: impl Into<String>) -> Self {
-        Segment { role, level: None, locator, content: Content::Text { text: text.into() } }
+        Segment {
+            role,
+            level: None,
+            locator,
+            content: Content::Text { text: text.into() },
+        }
     }
 
     pub fn image(locator: Locator, mime: impl Into<String>, data: Vec<u8>) -> Self {
-        Segment { role: Role::Image, level: None, locator, content: Content::Image { mime: mime.into(), data } }
+        Segment {
+            role: Role::Image,
+            level: None,
+            locator,
+            content: Content::Image {
+                mime: mime.into(),
+                data,
+            },
+        }
     }
 
     /// The text, or `None` for an image segment.
@@ -231,7 +266,12 @@ pub struct Document {
 
 impl Document {
     pub(crate) fn new(format: Format) -> Self {
-        Document { format, title: None, segments: Vec::new(), warnings: Vec::new() }
+        Document {
+            format,
+            title: None,
+            segments: Vec::new(),
+            warnings: Vec::new(),
+        }
     }
 
     pub(crate) fn warn(&mut self, msg: String) {
@@ -245,9 +285,15 @@ pub enum Error {
     #[error("not a PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB or EML file")]
     Unsupported,
     #[error("cannot read this {format} file: {reason}")]
-    Protected { format: &'static str, reason: &'static str },
+    Protected {
+        format: &'static str,
+        reason: &'static str,
+    },
     #[error("malformed {format}: {detail}")]
-    Malformed { format: &'static str, detail: String },
+    Malformed {
+        format: &'static str,
+        detail: String,
+    },
     #[error("{0} has no readable content")]
     Empty(&'static str),
 }
@@ -255,7 +301,10 @@ pub enum Error {
 pub type Result<T> = std::result::Result<T, Error>;
 
 pub(crate) fn malformed(format: &'static str, detail: impl std::fmt::Display) -> Error {
-    Error::Malformed { format, detail: detail.to_string() }
+    Error::Malformed {
+        format,
+        detail: detail.to_string(),
+    }
 }
 
 /// Detects a document format from its bytes: `%PDF-`, a ZIP holding OOXML parts, an
@@ -306,7 +355,11 @@ pub fn convert_as(data: &[u8], format: Format) -> Result<Document> {
         format = format.extension(),
         bytes = data.len(),
         segments = doc.segments.len(),
-        images = doc.segments.iter().filter(|s| s.role == Role::Image).count(),
+        images = doc
+            .segments
+            .iter()
+            .filter(|s| s.role == Role::Image)
+            .count(),
         warnings = doc.warnings.len(),
         elapsed_ms = started.elapsed().as_millis() as u64,
         "document converted"

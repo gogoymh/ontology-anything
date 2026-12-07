@@ -32,10 +32,33 @@ pub struct ClosureEntity<'a> {
 /// Used ONLY when both members are already grounded `Location` entities in the same
 /// document and the schema's `Location` type covers nationalities/demonyms.
 const COUNTRY_DEMONYM_GROUPS: &[&[&str]] = &[
-    &["united states", "united states of america", "usa", "u s", "u s a", "america", "american", "americans"],
-    &["united kingdom", "uk", "u k", "great britain", "britain", "british", "briton"],
+    &[
+        "united states",
+        "united states of america",
+        "usa",
+        "u s",
+        "u s a",
+        "america",
+        "american",
+        "americans",
+    ],
+    &[
+        "united kingdom",
+        "uk",
+        "u k",
+        "great britain",
+        "britain",
+        "british",
+        "briton",
+    ],
     &["canada", "canadian", "canadians"],
-    &["germany", "german", "germans", "west germany", "east germany"],
+    &[
+        "germany",
+        "german",
+        "germans",
+        "west germany",
+        "east germany",
+    ],
     &["france", "french"],
     &["italy", "italian", "italians"],
     &["spain", "spanish", "spaniard"],
@@ -382,26 +405,73 @@ mod tests {
     fn propagates_born_in_and_projects_demonym_country_equivalence() {
         let schema = open_like_schema();
         let ents = vec![
-            ClosureEntity { ty: "Person", name: "Ross Alger" },
-            ClosureEntity { ty: "Location", name: "Prelate" },
-            ClosureEntity { ty: "Location", name: "Saskatchewan" },
-            ClosureEntity { ty: "Location", name: "Canada" },
-            ClosureEntity { ty: "Location", name: "Canadian" },
+            ClosureEntity {
+                ty: "Person",
+                name: "Ross Alger",
+            },
+            ClosureEntity {
+                ty: "Location",
+                name: "Prelate",
+            },
+            ClosureEntity {
+                ty: "Location",
+                name: "Saskatchewan",
+            },
+            ClosureEntity {
+                ty: "Location",
+                name: "Canada",
+            },
+            ClosureEntity {
+                ty: "Location",
+                name: "Canadian",
+            },
         ];
         let existing = vec![
-            ClosureTriple { rel_ty: "BORN_IN".into(), src: 0, dst: 1 },
-            ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 2 },
-            ClosureTriple { rel_ty: "WITHIN".into(), src: 2, dst: 3 },
-            ClosureTriple { rel_ty: "CITIZEN_OF".into(), src: 0, dst: 3 },
+            ClosureTriple {
+                rel_ty: "BORN_IN".into(),
+                src: 0,
+                dst: 1,
+            },
+            ClosureTriple {
+                rel_ty: "WITHIN".into(),
+                src: 1,
+                dst: 2,
+            },
+            ClosureTriple {
+                rel_ty: "WITHIN".into(),
+                src: 2,
+                dst: 3,
+            },
+            ClosureTriple {
+                rel_ty: "CITIZEN_OF".into(),
+                src: 0,
+                dst: 3,
+            },
         ];
         let derived = compute_closure_v5(&schema, &ents, &existing);
         let triples: Vec<&ClosureTriple> = derived.iter().map(|(t, _)| t).collect();
 
         // Transitive WITHIN: Prelate -> Canada
-        assert!(triples.contains(&&ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 3 }));
+        assert!(triples.contains(&&ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 1,
+            dst: 3
+        }));
         // Demonym equivalence: CITIZEN_OF(Ross, Canadian) & WITHIN(Saskatchewan, Canadian) & BORN_IN stays at Prelate
-        assert!(!triples.contains(&&ClosureTriple { rel_ty: "BORN_IN".into(), src: 0, dst: 2 }));
-        assert!(triples.contains(&&ClosureTriple { rel_ty: "CITIZEN_OF".into(), src: 0, dst: 4 }));
-        assert!(triples.contains(&&ClosureTriple { rel_ty: "WITHIN".into(), src: 2, dst: 4 }));
+        assert!(!triples.contains(&&ClosureTriple {
+            rel_ty: "BORN_IN".into(),
+            src: 0,
+            dst: 2
+        }));
+        assert!(triples.contains(&&ClosureTriple {
+            rel_ty: "CITIZEN_OF".into(),
+            src: 0,
+            dst: 4
+        }));
+        assert!(triples.contains(&&ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 2,
+            dst: 4
+        }));
     }
 }

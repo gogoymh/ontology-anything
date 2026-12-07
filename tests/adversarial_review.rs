@@ -14,20 +14,47 @@ const TEAM: &str = "examples/team.csv";
 const WANT: [&str; 3] = ["Alex Chen", "Hana Kim", "Developer Experience"];
 
 fn offline_team(file: &Path, extra: &[&str]) {
-    let mut args = vec!["extract", file.to_str().unwrap(), "--offline", "-s", "examples/team.schema.yaml", "-m", "strict"];
+    let mut args = vec![
+        "extract",
+        file.to_str().unwrap(),
+        "--offline",
+        "-s",
+        "examples/team.schema.yaml",
+        "-m",
+        "strict",
+    ];
     args.extend_from_slice(extra);
-    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything")).args(&args).env("NO_COLOR", "1").output().unwrap();
-    assert!(out.status.success(), "{args:?} failed: {}", String::from_utf8_lossy(&out.stderr));
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .args(&args)
+        .env("NO_COLOR", "1")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args:?} failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     let doc: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0, "{}", file.display());
-    let got: Vec<&str> = doc["entities"].as_array().unwrap().iter().filter_map(|e| e["properties"]["name"].as_str()).collect();
+    let got: Vec<&str> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
     for w in WANT {
-        assert!(got.contains(&w), "{}: {w} missing from {got:?}", file.display());
+        assert!(
+            got.contains(&w),
+            "{}: {w} missing from {got:?}",
+            file.display()
+        );
     }
 }
 
 fn utf16(s: &str, le: bool) -> Vec<u8> {
-    s.encode_utf16().flat_map(|u| if le { u.to_le_bytes() } else { u.to_be_bytes() }).collect()
+    s.encode_utf16()
+        .flat_map(|u| if le { u.to_le_bytes() } else { u.to_be_bytes() })
+        .collect()
 }
 
 /// The team table as HTML, each cell's value wrapped by `cell`.
@@ -73,7 +100,9 @@ fn utf16_without_bom_or_charset_is_detected_offline() {
 #[test]
 fn random_binary_with_nuls_is_still_rejected() {
     let cfg = PreprocessingConfig::default();
-    let data: Vec<u8> = (0..512u32).flat_map(|i| [(i * 37 % 251) as u8, 0, 0, (i % 7) as u8]).collect();
+    let data: Vec<u8> = (0..512u32)
+        .flat_map(|i| [(i * 37 % 251) as u8, 0, 0, (i % 7) as u8])
+        .collect();
     assert!(preprocess_parts(&data, None, &cfg).is_err());
 }
 
@@ -84,14 +113,19 @@ fn html_table_with_paragraphs_in_cells_extracts_offline() {
     std::fs::write(&path, team_html("", |c| format!("<p>{c}</p>"))).unwrap();
     offline_team(&path, &[]);
     let path = dir.path().join("team_div.html");
-    std::fs::write(&path, team_html("", |c| format!("<div><span>{c}</span><br></div>"))).unwrap();
+    std::fs::write(
+        &path,
+        team_html("", |c| format!("<div><span>{c}</span><br></div>")),
+    )
+    .unwrap();
     offline_team(&path, &[]);
 }
 
 #[test]
 fn html_script_with_less_than_does_not_drop_body() {
     let cfg = PreprocessingConfig::default();
-    let page = b"<html><head><script>if (a<b && c <d) { x('</p>') }</script><style>p>b{}</style></head>\
+    let page =
+        b"<html><head><script>if (a<b && c <d) { x('</p>') }</script><style>p>b{}</style></head>\
         <body><p>Alice Park leads Project Atlas.</p><p>3 < 5 and 7 > 2.</p></body></html>";
     let parts = preprocess_parts(page, Some("text/html"), &cfg).unwrap();
     let text = parts[0].input.chunks[0].text.as_deref().unwrap();
@@ -99,6 +133,10 @@ fn html_script_with_less_than_does_not_drop_body() {
 
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("team_script.html");
-    std::fs::write(&path, team_html("<SCRIPT>for (i=0;i<n;i++) {}</SCRIPT>", str::to_string)).unwrap();
+    std::fs::write(
+        &path,
+        team_html("<SCRIPT>for (i=0;i<n;i++) {}</SCRIPT>", str::to_string),
+    )
+    .unwrap();
     offline_team(&path, &[]);
 }

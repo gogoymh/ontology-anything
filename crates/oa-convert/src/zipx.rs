@@ -15,12 +15,17 @@ pub(crate) struct Archive<'a> {
 
 impl<'a> Archive<'a> {
     pub(crate) fn open(data: &'a [u8], format: &'static str) -> crate::Result<Self> {
-        let zip = ZipArchive::new(Cursor::new(data)).map_err(|e| crate::malformed(format, format!("not a ZIP archive: {e}")))?;
+        let zip = ZipArchive::new(Cursor::new(data))
+            .map_err(|e| crate::malformed(format, format!("not a ZIP archive: {e}")))?;
         Ok(Archive { zip, format })
     }
 
     pub(crate) fn names(&self) -> Vec<String> {
-        self.zip.file_names().filter_map(|n| n.ok()).map(|n| n.into_owned()).collect()
+        self.zip
+            .file_names()
+            .filter_map(|n| n.ok())
+            .map(|n| n.into_owned())
+            .collect()
     }
 
     pub(crate) fn has(&self, name: &str) -> bool {
@@ -29,9 +34,15 @@ impl<'a> Archive<'a> {
 
     pub(crate) fn bytes(&mut self, name: &str) -> crate::Result<Vec<u8>> {
         let format = self.format;
-        let mut f = self.zip.by_name(name).map_err(|e| crate::malformed(format, format!("missing part {name}: {e}")))?;
+        let mut f = self
+            .zip
+            .by_name(name)
+            .map_err(|e| crate::malformed(format, format!("missing part {name}: {e}")))?;
         if f.size() > MAX_ENTRY_BYTES {
-            return Err(crate::malformed(format, format!("part {name} is larger than {MAX_ENTRY_BYTES} bytes")));
+            return Err(crate::malformed(
+                format,
+                format!("part {name} is larger than {MAX_ENTRY_BYTES} bytes"),
+            ));
         }
         let mut out = Vec::with_capacity(f.size() as usize);
         f.by_ref()
@@ -64,7 +75,9 @@ pub(crate) fn sniff(data: &[u8]) -> Option<Format> {
             }
         }
     }
-    if zip.index_for_name("Contents/content.hpf").is_some() || zip.index_for_name("Contents/section0.xml").is_some() {
+    if zip.index_for_name("Contents/content.hpf").is_some()
+        || zip.index_for_name("Contents/section0.xml").is_some()
+    {
         return Some(Format::Hwpx);
     }
     zip.index_for_name("[Content_Types].xml")?;
@@ -72,7 +85,11 @@ pub(crate) fn sniff(data: &[u8]) -> Option<Format> {
     if let Ok(f) = zip.by_name("[Content_Types].xml") {
         let _ = f.take(1 << 20).read_to_string(&mut ct);
     }
-    let has_prefix = |p: &str| zip.file_names().filter_map(|n| n.ok()).any(|n| n.starts_with(p));
+    let has_prefix = |p: &str| {
+        zip.file_names()
+            .filter_map(|n| n.ok())
+            .any(|n| n.starts_with(p))
+    };
     if ct.contains("wordprocessingml.document.main") || has_prefix("word/") {
         Some(Format::Docx)
     } else if ct.contains("presentationml.presentation.main") || has_prefix("ppt/") {
@@ -109,7 +126,11 @@ pub(crate) fn rels(xml: &str) -> Vec<(String, String, String)> {
         if let crate::xml::Ev::Start { ref name, .. } = ev {
             if name == "Relationship" {
                 if let (Some(id), Some(t)) = (ev.attr("Id"), ev.attr("Target")) {
-                    out.push((id.to_string(), t.to_string(), ev.attr("Type").unwrap_or("").to_string()));
+                    out.push((
+                        id.to_string(),
+                        t.to_string(),
+                        ev.attr("Type").unwrap_or("").to_string(),
+                    ));
                 }
             }
         }

@@ -43,13 +43,25 @@ fn audio(ext: &str, codec: &[&str]) -> Vec<u8> {
 }
 
 fn video(ext: &str, codec: &str) -> Vec<u8> {
-    ffmpeg(ext, &["-f", "lavfi", "-i", "testsrc=duration=1:size=96x64:rate=4", "-c:v", codec])
+    ffmpeg(
+        ext,
+        &[
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc=duration=1:size=96x64:rate=4",
+            "-c:v",
+            codec,
+        ],
+    )
 }
 
 fn image(format: image::ImageFormat) -> Vec<u8> {
     let img = image::RgbImage::from_fn(48, 32, |x, y| image::Rgb([x as u8 * 5, y as u8 * 7, 90]));
     let mut out = Vec::new();
-    image::DynamicImage::ImageRgb8(img).write_to(&mut Cursor::new(&mut out), format).unwrap();
+    image::DynamicImage::ImageRgb8(img)
+        .write_to(&mut Cursor::new(&mut out), format)
+        .unwrap();
     out
 }
 
@@ -110,12 +122,18 @@ fn engine() -> Arc<OntologyEngine> {
         }
         let mut out = String::new();
         for line in req.user_prompt.lines() {
-            let Some((n, text)) = line.strip_prefix("[s").and_then(|r| r.split_once("] ")) else { continue };
+            let Some((n, text)) = line.strip_prefix("[s").and_then(|r| r.split_once("] ")) else {
+                continue;
+            };
             if text.contains(NAME) {
                 out.push_str(&format!("E|e{n}|Person|{NAME}|s{n}\n"));
             }
         }
-        Ok(if out.is_empty() { "NONE".to_string() } else { out })
+        Ok(if out.is_empty() {
+            "NONE".to_string()
+        } else {
+            out
+        })
     });
     engine.register_provider(Arc::new(mock), true);
     engine
@@ -126,7 +144,12 @@ fn person_schema() -> OntologySchema {
 }
 
 fn names(doc: &Value) -> Vec<String> {
-    doc["entities"].as_array().unwrap().iter().filter_map(|e| e["properties"]["name"].as_str().map(str::to_string)).collect()
+    doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|e| e["properties"]["name"].as_str().map(str::to_string))
+        .collect()
 }
 
 #[tokio::test]
@@ -146,8 +169,15 @@ async fn every_supported_extension_extracts() {
                 continue;
             }
         };
-        let opts = ExtractionOptions { schema_mode: SchemaMode::Strict, ontology_schema: Some(person_schema()), ..Default::default() };
-        match engine.extract_sync(&data, file.clone(), ct.map(str::to_string), opts).await {
+        let opts = ExtractionOptions {
+            schema_mode: SchemaMode::Strict,
+            ontology_schema: Some(person_schema()),
+            ..Default::default()
+        };
+        match engine
+            .extract_sync(&data, file.clone(), ct.map(str::to_string), opts)
+            .await
+        {
             Ok(doc) => {
                 let want = matches!(modality, Modality::Text | Modality::Image);
                 if want && !names(&doc).iter().any(|n| n == NAME) {
@@ -157,47 +187,94 @@ async fn every_supported_extension_extracts() {
             Err(e) => failures.push(format!(".{ext}: extract: {e}")),
         }
     }
-    assert!(failures.is_empty(), "{} of {} extensions failed:\n{}", failures.len(), INPUT_EXTENSIONS.len(), failures.join("\n"));
+    assert!(
+        failures.is_empty(),
+        "{} of {} extensions failed:\n{}",
+        failures.len(),
+        INPUT_EXTENSIONS.len(),
+        failures.join("\n")
+    );
 }
 
 #[test]
 fn ogg_audio_is_accepted() {
     let cfg = PreprocessingConfig::default();
-    for (ext, data) in [("ogg", sample("ogg")), ("ogg", audio("ogg", &["-c:a", "vorbis", "-strict", "-2", "-ac", "2"])), ("opus", sample("opus")), ("oga", sample("oga"))] {
+    for (ext, data) in [
+        ("ogg", sample("ogg")),
+        (
+            "ogg",
+            audio("ogg", &["-c:a", "vorbis", "-strict", "-2", "-ac", "2"]),
+        ),
+        ("opus", sample("opus")),
+        ("oga", sample("oga")),
+    ] {
         let ct = content_type_for(Path::new(&format!("a.{ext}")));
         let parts = preprocess_parts(&data, ct, &cfg).unwrap_or_else(|e| panic!(".{ext}: {e}"));
         assert_eq!(parts[0].input.modality, Modality::Audio, ".{ext}");
         assert_eq!(parts[0].input.detected_mime, "audio/ogg", ".{ext}");
-        assert!(parts[0].input.duration_ms.unwrap_or(0) > 500, ".{ext} decoded to real audio");
+        assert!(
+            parts[0].input.duration_ms.unwrap_or(0) > 500,
+            ".{ext} decoded to real audio"
+        );
     }
     // Ogg with a video stream is video, even with no type claimed.
     let parts = preprocess_parts(&sample("ogv"), None, &cfg).unwrap();
-    assert_eq!((parts[0].input.modality, parts[0].input.detected_mime.as_str()), (Modality::Video, "video/ogg"));
+    assert_eq!(
+        (
+            parts[0].input.modality,
+            parts[0].input.detected_mime.as_str()
+        ),
+        (Modality::Video, "video/ogg")
+    );
     // Matroska and WebM are told apart.
     let parts = preprocess_parts(&sample("mkv"), None, &cfg).unwrap();
     assert_eq!(parts[0].input.detected_mime, "video/x-matroska");
 }
 
 fn bin(args: &[&str]) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything")).args(args).env("NO_COLOR", "1").output().unwrap();
-    assert!(out.status.success(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .args(args)
+        .env("NO_COLOR", "1")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     serde_json::from_slice(&out.stdout).unwrap()
 }
 
 /// Offline table extraction on `file`: zero model calls and every team member found.
 fn offline_team(file: &Path, extra: &[&str], want: &[&str]) {
-    let mut args = vec!["extract", file.to_str().unwrap(), "--offline", "-s", "examples/team.schema.yaml", "-m", "strict"];
+    let mut args = vec![
+        "extract",
+        file.to_str().unwrap(),
+        "--offline",
+        "-s",
+        "examples/team.schema.yaml",
+        "-m",
+        "strict",
+    ];
     args.extend_from_slice(extra);
     let doc = bin(&args);
     assert_eq!(doc["meta"]["ai_calls"], 0, "{}", file.display());
     let got = names(&doc);
     for w in want {
-        assert!(got.iter().any(|n| n == w), "{}: {w} missing from {got:?}", file.display());
+        assert!(
+            got.iter().any(|n| n == w),
+            "{}: {w} missing from {got:?}",
+            file.display()
+        );
     }
 }
 
 fn encode_utf16(s: &str, le: bool) -> Vec<u8> {
-    let mut out = if le { vec![0xFF, 0xFE] } else { vec![0xFE, 0xFF] };
+    let mut out = if le {
+        vec![0xFF, 0xFE]
+    } else {
+        vec![0xFE, 0xFF]
+    };
     for u in s.encode_utf16() {
         out.extend_from_slice(&if le { u.to_le_bytes() } else { u.to_be_bytes() });
     }
@@ -214,7 +291,15 @@ fn legacy_encodings_and_bom_parse_offline() {
     let rows: Vec<Value> = {
         let mut lines = team.lines();
         let head: Vec<&str> = lines.next().unwrap().split(',').collect();
-        lines.map(|l| head.iter().zip(l.split(',')).map(|(k, v)| (k.to_string(), Value::from(v))).collect::<serde_json::Map<_, _>>().into()).collect()
+        lines
+            .map(|l| {
+                head.iter()
+                    .zip(l.split(','))
+                    .map(|(k, v)| (k.to_string(), Value::from(v)))
+                    .collect::<serde_json::Map<_, _>>()
+                    .into()
+            })
+            .collect()
     };
     let json = serde_json::to_string(&rows).unwrap();
     let english = ["Alex Chen", "Hana Kim", "Core Platform Team"];
@@ -223,9 +308,24 @@ fn legacy_encodings_and_bom_parse_offline() {
         ("cp949.csv", cp949.into_owned(), &hangul),
         ("utf16le.csv", encode_utf16(korean, true), &hangul),
         ("utf16be.txt", encode_utf16(&team, false), &english),
-        ("bom.csv", [&[0xEF, 0xBB, 0xBF][..], team.as_bytes()].concat(), &english),
-        ("bom.json", [&[0xEF, 0xBB, 0xBF][..], json.as_bytes()].concat(), &english),
-        ("latin1.tsv", encoding_rs::WINDOWS_1252.encode(&team.replace(',', "\t").replace("Hana Kim", "Renée Café")).0.into_owned(), &["Renée Café", "Alex Chen"]),
+        (
+            "bom.csv",
+            [&[0xEF, 0xBB, 0xBF][..], team.as_bytes()].concat(),
+            &english,
+        ),
+        (
+            "bom.json",
+            [&[0xEF, 0xBB, 0xBF][..], json.as_bytes()].concat(),
+            &english,
+        ),
+        (
+            "latin1.tsv",
+            encoding_rs::WINDOWS_1252
+                .encode(&team.replace(',', "\t").replace("Hana Kim", "Renée Café"))
+                .0
+                .into_owned(),
+            &["Renée Café", "Alex Chen"],
+        ),
     ];
     for (name, data, want) in cases {
         let path = dir.path().join(name);
@@ -235,7 +335,11 @@ fn legacy_encodings_and_bom_parse_offline() {
     // A charset in the content type wins over guessing.
     let path = dir.path().join("labelled");
     std::fs::write(&path, encoding_rs::EUC_KR.encode(korean).0).unwrap();
-    offline_team(&path, &["--content-type", "text/csv; charset=euc-kr"], &hangul);
+    offline_team(
+        &path,
+        &["--content-type", "text/csv; charset=euc-kr"],
+        &hangul,
+    );
 }
 
 #[test]
@@ -246,12 +350,16 @@ fn html_reads_as_text_and_tables_run_offline() {
     for ct in ["text/html", "application/xhtml+xml"] {
         let parts = preprocess_parts(page, Some(ct), &cfg).unwrap();
         let text = parts[0].input.chunks[0].text.as_deref().unwrap();
-        assert_eq!(text, "# Atlas\n\nAlice Park leads Project Atlas & more.", "{ct}");
+        assert_eq!(
+            text, "# Atlas\n\nAlice Park leads Project Atlas & more.",
+            "{ct}"
+        );
         assert_eq!(parts[0].input.detected_mime, ct);
     }
 
     let team = std::fs::read_to_string(TEAM).unwrap();
-    let mut html = String::from("<html><head><title>Team</title><style>td{}</style></head><body><table>");
+    let mut html =
+        String::from("<html><head><title>Team</title><style>td{}</style></head><body><table>");
     for (i, line) in team.lines().enumerate() {
         let tag = if i == 0 { "th" } else { "td" };
         html.push_str("<tr>");
@@ -265,6 +373,10 @@ fn html_reads_as_text_and_tables_run_offline() {
     for name in ["team.html", "team.HTM", "team.xhtml"] {
         let path = dir.path().join(name);
         std::fs::write(&path, &html).unwrap();
-        offline_team(&path, &[], &["Alex Chen", "Hana Kim", "Developer Experience"]);
+        offline_team(
+            &path,
+            &[],
+            &["Alex Chen", "Hana Kim", "Developer Experience"],
+        );
     }
 }

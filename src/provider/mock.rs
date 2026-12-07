@@ -73,14 +73,24 @@ impl ModelProvider for MockModelProvider {
 
         let content = if let Some(ref handler) = self.handler {
             handler(&request, idx)?
-        } else if request.modality == Modality::Text && request.system_prompt.contains("E|<id>|<Type>|") {
+        } else if request.modality == Modality::Text
+            && request.system_prompt.contains("E|<id>|<Type>|")
+        {
             // grounded_v2 compact format: cite every `[sN]` unit that names the person.
             let mut out = String::new();
             for line in request.user_prompt.lines() {
-                let Some(rest) = line.strip_prefix("[s") else { continue };
-                let Some((n, text)) = rest.split_once("] ") else { continue };
+                let Some(rest) = line.strip_prefix("[s") else {
+                    continue;
+                };
+                let Some((n, text)) = rest.split_once("] ") else {
+                    continue;
+                };
                 if text.contains("김철수") {
-                    let role = if text.contains("CTO") { "|role=CTO" } else { "" };
+                    let role = if text.contains("CTO") {
+                        "|role=CTO"
+                    } else {
+                        ""
+                    };
                     out.push_str(&format!("E|e{n}|Person|김철수|s{n}{role}\n"));
                 }
             }
@@ -120,7 +130,9 @@ impl ModelProvider for MockModelProvider {
         } else {
             let evidence = match request.modality {
                 Modality::Text => "김철수 CTO가 Rust 기반 Ontology Engine을 설계합니다.",
-                Modality::Image => "Architecture diagram showing Person 김철수 and Project Ontology Engine.",
+                Modality::Image => {
+                    "Architecture diagram showing Person 김철수 and Project Ontology Engine."
+                }
                 Modality::Audio => "Audio transcript: 김철수 is designing the Ontology Engine.",
                 Modality::Video => "Video frame & audio: 김철수 presents the Ontology Engine.",
             };

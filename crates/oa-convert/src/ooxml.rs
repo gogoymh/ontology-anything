@@ -39,7 +39,10 @@ pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
     let main = if zip.has("word/document.xml") {
         "word/document.xml".to_string()
     } else {
-        zip.names().into_iter().find(|n| n.starts_with("word/document")).ok_or_else(|| crate::malformed("docx", "no word/document.xml"))?
+        zip.names()
+            .into_iter()
+            .find(|n| n.starts_with("word/document"))
+            .ok_or_else(|| crate::malformed("docx", "no word/document.xml"))?
     };
     let xml = zip.text(&main)?;
 
@@ -67,7 +70,11 @@ pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
                 }
             }
             "outlineLvl" => {
-                if let Some(l) = ev.attr("val").and_then(|v| v.parse::<u8>().ok()).filter(|l| *l < 9) {
+                if let Some(l) = ev
+                    .attr("val")
+                    .and_then(|v| v.parse::<u8>().ok())
+                    .filter(|l| *l < 9)
+                {
                     level = Some(l + 1);
                 }
             }
@@ -99,8 +106,16 @@ pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
                 }
                 index += 1;
                 let mut seg = Segment::text(
-                    if level.is_some() { Role::Heading } else { Role::Body },
-                    Locator { paragraph: Some(index), section: section.clone(), ..Locator::default() },
+                    if level.is_some() {
+                        Role::Heading
+                    } else {
+                        Role::Body
+                    },
+                    Locator {
+                        paragraph: Some(index),
+                        section: section.clone(),
+                        ..Locator::default()
+                    },
                     text.clone(),
                 );
                 if let Some(l) = level {
@@ -116,7 +131,11 @@ pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
                     index += 1;
                     segments.push(Segment::text(
                         Role::Table,
-                        Locator { paragraph: Some(index), section: section.clone(), ..Locator::default() },
+                        Locator {
+                            paragraph: Some(index),
+                            section: section.clone(),
+                            ..Locator::default()
+                        },
                         row.join(" | "),
                     ));
                 }
@@ -130,9 +149,16 @@ pub(crate) fn docx(data: &[u8]) -> crate::Result<Document> {
         if segments.is_empty() {
             return Err(crate::malformed("docx", e));
         }
-        doc.warn(format!("document.xml is damaged; kept the {} blocks read before the error: {e}", segments.len()));
+        doc.warn(format!(
+            "document.xml is damaged; kept the {} blocks read before the error: {e}",
+            segments.len()
+        ));
     }
-    info!(blocks = segments.len(), headings = segments.iter().filter(|s| s.role == Role::Heading).count(), "docx read");
+    info!(
+        blocks = segments.len(),
+        headings = segments.iter().filter(|s| s.role == Role::Heading).count(),
+        "docx read"
+    );
     doc.segments = segments;
     Ok(doc)
 }
@@ -171,8 +197,19 @@ fn drawing_paragraphs(xml: &str) -> Result<Vec<String>, String> {
 }
 
 fn trailing_number(path: &str) -> u32 {
-    let stem = path.rsplit('/').next().unwrap_or(path).trim_end_matches(".xml");
-    let digits: String = stem.chars().rev().take_while(|c| c.is_ascii_digit()).collect::<Vec<_>>().into_iter().rev().collect();
+    let stem = path
+        .rsplit('/')
+        .next()
+        .unwrap_or(path)
+        .trim_end_matches(".xml");
+    let digits: String = stem
+        .chars()
+        .rev()
+        .take_while(|c| c.is_ascii_digit())
+        .collect::<Vec<_>>()
+        .into_iter()
+        .rev()
+        .collect();
     digits.parse().unwrap_or(u32::MAX)
 }
 
@@ -183,8 +220,14 @@ pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
 
     // Slide order comes from presentation.xml; fall back to slideN numbering.
     let mut slides: Vec<String> = Vec::new();
-    if let (Ok(pres), Ok(prels)) = (zip.text("ppt/presentation.xml"), zip.text("ppt/_rels/presentation.xml.rels")) {
-        let map: BTreeMap<String, String> = rels(&prels).into_iter().map(|(id, t, _)| (id, resolve("ppt", &t))).collect();
+    if let (Ok(pres), Ok(prels)) = (
+        zip.text("ppt/presentation.xml"),
+        zip.text("ppt/_rels/presentation.xml.rels"),
+    ) {
+        let map: BTreeMap<String, String> = rels(&prels)
+            .into_iter()
+            .map(|(id, t, _)| (id, resolve("ppt", &t)))
+            .collect();
         let _ = walk(&pres, |ev| {
             if let Ev::Start { ref name, .. } = ev {
                 if name == "sldId" {
@@ -196,9 +239,16 @@ pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
         });
     }
     if slides.is_empty() {
-        slides = zip.names().into_iter().filter(|n| n.starts_with("ppt/slides/slide") && n.ends_with(".xml")).collect();
+        slides = zip
+            .names()
+            .into_iter()
+            .filter(|n| n.starts_with("ppt/slides/slide") && n.ends_with(".xml"))
+            .collect();
         slides.sort_by_key(|n| trailing_number(n));
-        debug!(slides = slides.len(), "pptx slide order taken from file names");
+        debug!(
+            slides = slides.len(),
+            "pptx slide order taken from file names"
+        );
     }
 
     for (i, path) in slides.iter().enumerate() {
@@ -212,7 +262,14 @@ pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
         };
         match drawing_paragraphs(&xml) {
             Ok(paras) if !paras.is_empty() => {
-                doc.segments.push(Segment::text(Role::Body, Locator { slide: Some(n), ..Locator::default() }, paras.join("\n")));
+                doc.segments.push(Segment::text(
+                    Role::Body,
+                    Locator {
+                        slide: Some(n),
+                        ..Locator::default()
+                    },
+                    paras.join("\n"),
+                ));
             }
             Ok(_) => debug!(slide = n, "slide has no text"),
             Err(e) => doc.warn(format!("slide {n} is damaged: {e}")),
@@ -220,17 +277,23 @@ pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
         // Speaker notes live in a notesSlide part linked from the slide's rels.
         let (dir, file) = path.rsplit_once('/').unwrap_or(("", path.as_str()));
         let rels_path = format!("{dir}/_rels/{file}.rels");
-        let notes = zip
-            .text(&rels_path)
-            .ok()
-            .and_then(|r| rels(&r).into_iter().find(|(_, _, ty)| ty.ends_with("/notesSlide")).map(|(_, t, _)| resolve(dir, &t)));
+        let notes = zip.text(&rels_path).ok().and_then(|r| {
+            rels(&r)
+                .into_iter()
+                .find(|(_, _, ty)| ty.ends_with("/notesSlide"))
+                .map(|(_, t, _)| resolve(dir, &t))
+        });
         if let Some(np) = notes {
             if let Ok(nx) = zip.text(&np) {
                 if let Ok(paras) = drawing_paragraphs(&nx) {
                     if !paras.is_empty() {
                         doc.segments.push(Segment::text(
                             Role::Notes,
-                            Locator { slide: Some(n), section: Some("notes".to_string()), ..Locator::default() },
+                            Locator {
+                                slide: Some(n),
+                                section: Some("notes".to_string()),
+                                ..Locator::default()
+                            },
                             paras.join("\n"),
                         ));
                     }
@@ -238,7 +301,11 @@ pub(crate) fn pptx(data: &[u8]) -> crate::Result<Document> {
             }
         }
     }
-    info!(slides = slides.len(), segments = doc.segments.len(), "pptx read");
+    info!(
+        slides = slides.len(),
+        segments = doc.segments.len(),
+        "pptx read"
+    );
     Ok(doc)
 }
 
@@ -311,7 +378,10 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
 
     let wb = zip.text("xl/workbook.xml")?;
     let wrels = zip.text("xl/_rels/workbook.xml.rels").unwrap_or_default();
-    let map: BTreeMap<String, String> = rels(&wrels).into_iter().map(|(id, t, _)| (id, resolve("xl", &t))).collect();
+    let map: BTreeMap<String, String> = rels(&wrels)
+        .into_iter()
+        .map(|(id, t, _)| (id, resolve("xl", &t)))
+        .collect();
     let mut sheets: Vec<(String, String)> = Vec::new();
     let _ = walk(&wb, |ev| {
         if let Ev::Start { ref name, .. } = ev {
@@ -324,9 +394,17 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
         }
     });
     if sheets.is_empty() {
-        let mut names: Vec<String> = zip.names().into_iter().filter(|n| n.starts_with("xl/worksheets/sheet") && n.ends_with(".xml")).collect();
+        let mut names: Vec<String> = zip
+            .names()
+            .into_iter()
+            .filter(|n| n.starts_with("xl/worksheets/sheet") && n.ends_with(".xml"))
+            .collect();
         names.sort_by_key(|n| trailing_number(n));
-        sheets = names.into_iter().enumerate().map(|(i, p)| (format!("Sheet{}", i + 1), p)).collect();
+        sheets = names
+            .into_iter()
+            .enumerate()
+            .map(|(i, p)| (format!("Sheet{}", i + 1), p))
+            .collect();
     }
 
     for (sname, path) in &sheets {
@@ -347,7 +425,10 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
         let res = walk(&xml, |ev| match ev {
             Ev::Start { ref name, .. } => match name.as_str() {
                 "row" => {
-                    row_no = ev.attr("r").and_then(|r| r.parse().ok()).unwrap_or(row_no + 1);
+                    row_no = ev
+                        .attr("r")
+                        .and_then(|r| r.parse().ok())
+                        .unwrap_or(row_no + 1);
                     col_no = 0;
                 }
                 "c" => {
@@ -374,8 +455,20 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
                 "is" => in_inline = false,
                 "c" => {
                     let v = match ctype.as_str() {
-                        "s" => value.trim().parse::<usize>().ok().and_then(|i| shared.get(i)).cloned().unwrap_or_default(),
-                        "b" => if value.trim() == "1" { "TRUE".to_string() } else { "FALSE".to_string() },
+                        "s" => value
+                            .trim()
+                            .parse::<usize>()
+                            .ok()
+                            .and_then(|i| shared.get(i))
+                            .cloned()
+                            .unwrap_or_default(),
+                        "b" => {
+                            if value.trim() == "1" {
+                                "TRUE".to_string()
+                            } else {
+                                "FALSE".to_string()
+                            }
+                        }
                         _ => value.clone(),
                     };
                     if !v.trim().is_empty() {
@@ -386,14 +479,27 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
             },
         });
         if let Err(e) = res {
-            doc.warn(format!("sheet {sname} is damaged; kept {} rows: {e}", rows.len()));
+            doc.warn(format!(
+                "sheet {sname} is damaged; kept {} rows: {e}",
+                rows.len()
+            ));
         }
         if rows.is_empty() {
             debug!(sheet = %sname, "empty sheet");
             continue;
         }
-        let min_col = rows.values().flat_map(|r| r.keys()).copied().min().unwrap_or(1);
-        let max_col = rows.values().flat_map(|r| r.keys()).copied().max().unwrap_or(1);
+        let min_col = rows
+            .values()
+            .flat_map(|r| r.keys())
+            .copied()
+            .min()
+            .unwrap_or(1);
+        let max_col = rows
+            .values()
+            .flat_map(|r| r.keys())
+            .copied()
+            .max()
+            .unwrap_or(1);
 
         let mut block: Vec<String> = Vec::new();
         let mut block_chars = 0usize;
@@ -403,10 +509,20 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
             if block.is_empty() {
                 return;
             }
-            let range = format!("{}{}:{}{}", col_name(min_col), first, col_name(max_col), last);
+            let range = format!(
+                "{}{}:{}{}",
+                col_name(min_col),
+                first,
+                col_name(max_col),
+                last
+            );
             doc.segments.push(Segment::text(
                 Role::Table,
-                Locator { sheet: Some(sname.clone()), cell_range: Some(range), ..Locator::default() },
+                Locator {
+                    sheet: Some(sname.clone()),
+                    cell_range: Some(range),
+                    ..Locator::default()
+                },
                 block.join("\n"),
             ));
             block.clear();
@@ -416,7 +532,10 @@ pub(crate) fn xlsx(data: &[u8]) -> crate::Result<Document> {
                 first_row = *r;
                 block_chars = 0;
             }
-            let line = (min_col..=max_col).map(|c| cells.get(&c).map(|v| csv_field(v)).unwrap_or_default()).collect::<Vec<_>>().join(",");
+            let line = (min_col..=max_col)
+                .map(|c| cells.get(&c).map(|v| csv_field(v)).unwrap_or_default())
+                .collect::<Vec<_>>()
+                .join(",");
             block_chars += line.len() + 1;
             block.push(line);
             last_row = *r;

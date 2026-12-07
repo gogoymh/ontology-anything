@@ -40,8 +40,12 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
             }
         }
     });
-    let opf_path = opf_path.ok_or_else(|| crate::malformed("epub", "container.xml names no rootfile"))?;
-    let opf_dir = opf_path.rsplit_once('/').map(|(d, _)| d.to_string()).unwrap_or_default();
+    let opf_path =
+        opf_path.ok_or_else(|| crate::malformed("epub", "container.xml names no rootfile"))?;
+    let opf_dir = opf_path
+        .rsplit_once('/')
+        .map(|(d, _)| d.to_string())
+        .unwrap_or_default();
     let opf = zip.text(&opf_path)?;
 
     let mut manifest: HashMap<String, (String, String)> = HashMap::new();
@@ -52,7 +56,13 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         Ev::Start { ref name, .. } => match name.as_str() {
             "item" => {
                 if let (Some(id), Some(href)) = (ev.attr("id"), ev.attr("href")) {
-                    manifest.insert(id.to_string(), (href.to_string(), ev.attr("media-type").unwrap_or("").to_string()));
+                    manifest.insert(
+                        id.to_string(),
+                        (
+                            href.to_string(),
+                            ev.attr("media-type").unwrap_or("").to_string(),
+                        ),
+                    );
                 }
             }
             "itemref" => {
@@ -99,15 +109,30 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
             debug!(chapter, href = %href, "chapter has no text");
             continue;
         }
-        let heading = blocks.iter().find(|b| b.heading.is_some()).map(|b| b.text.clone());
+        let heading = blocks
+            .iter()
+            .find(|b| b.heading.is_some())
+            .map(|b| b.text.clone());
         let file = href.rsplit('/').next().unwrap_or(href).to_string();
-        let text = blocks.iter().map(|b| b.text.as_str()).collect::<Vec<_>>().join("\n");
+        let text = blocks
+            .iter()
+            .map(|b| b.text.as_str())
+            .collect::<Vec<_>>()
+            .join("\n");
         doc.segments.push(Segment::text(
             Role::Body,
-            Locator { chapter: Some(chapter), section: Some(heading.unwrap_or(file)), ..Locator::default() },
+            Locator {
+                chapter: Some(chapter),
+                section: Some(heading.unwrap_or(file)),
+                ..Locator::default()
+            },
             text,
         ));
     }
-    info!(chapters = chapter, segments = doc.segments.len(), "epub read");
+    info!(
+        chapters = chapter,
+        segments = doc.segments.len(),
+        "epub read"
+    );
     Ok(doc)
 }

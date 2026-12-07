@@ -28,8 +28,16 @@ impl Blocks {
         }
         self.index += 1;
         let mut seg = Segment::text(
-            if level.is_some() { Role::Heading } else { Role::Body },
-            Locator { paragraph: Some(self.index), section: self.section.clone(), ..Locator::default() },
+            if level.is_some() {
+                Role::Heading
+            } else {
+                Role::Body
+            },
+            Locator {
+                paragraph: Some(self.index),
+                section: self.section.clone(),
+                ..Locator::default()
+            },
             text,
         );
         if let Some(l) = level {
@@ -50,7 +58,11 @@ impl Blocks {
             let text = cells.into_values().collect::<Vec<_>>().join(" | ");
             self.segments.push(Segment::text(
                 Role::Table,
-                Locator { paragraph: Some(self.index), section: self.section.clone(), ..Locator::default() },
+                Locator {
+                    paragraph: Some(self.index),
+                    section: self.section.clone(),
+                    ..Locator::default()
+                },
                 text,
             ));
         }
@@ -59,7 +71,10 @@ impl Blocks {
 
 /// Heading level of a paragraph style: Hancom's built-in `개요 N` / `Outline N` styles.
 fn style_level(name: &str, eng: &str) -> Option<u8> {
-    let n = eng.trim().strip_prefix("Outline").or_else(|| name.trim().strip_prefix("개요"))?;
+    let n = eng
+        .trim()
+        .strip_prefix("Outline")
+        .or_else(|| name.trim().strip_prefix("개요"))?;
     n.trim().parse::<u8>().ok().filter(|l| (1..=10).contains(l))
 }
 
@@ -93,7 +108,10 @@ const CTRL_FOOTER: u32 = ctrl_id(b"foot");
 
 /// True when the compound file holds an HWP 5.0 `FileHeader` stream.
 pub(crate) fn is_hwp5(data: &[u8]) -> bool {
-    Cfb::open(data).ok().and_then(|c| c.read("FileHeader").ok()).is_some_and(|h| h.starts_with(SIGNATURE))
+    Cfb::open(data)
+        .ok()
+        .and_then(|c| c.read("FileHeader").ok())
+        .is_some_and(|h| h.starts_with(SIGNATURE))
 }
 
 struct Record<'a> {
@@ -112,12 +130,20 @@ fn records(data: &[u8]) -> (Vec<Record<'_>>, bool) {
         i += 4;
         let mut size = (h >> 20) as usize;
         if size == 0xFFF {
-            let Some(s) = data.get(i..i + 4) else { return (out, false) };
+            let Some(s) = data.get(i..i + 4) else {
+                return (out, false);
+            };
             size = u32::from_le_bytes([s[0], s[1], s[2], s[3]]) as usize;
             i += 4;
         }
-        let Some(body) = data.get(i..i.saturating_add(size)) else { return (out, false) };
-        out.push(Record { tag: (h & 0x3FF) as u16, level: ((h >> 10) & 0x3FF) as u16, body });
+        let Some(body) = data.get(i..i.saturating_add(size)) else {
+            return (out, false);
+        };
+        out.push(Record {
+            tag: (h & 0x3FF) as u16,
+            level: ((h >> 10) & 0x3FF) as u16,
+            body,
+        });
         i += size;
     }
     (out, i == data.len())
@@ -131,7 +157,10 @@ fn inflate(data: &[u8], name: &str) -> crate::Result<Vec<u8>> {
         .read_to_end(&mut out)
         .map_err(|e| crate::malformed("hwp", format!("cannot inflate {name}: {e}")))?;
     if out.len() as u64 > MAX_ENTRY_BYTES {
-        return Err(crate::malformed("hwp", format!("{name} inflates past {MAX_ENTRY_BYTES} bytes")));
+        return Err(crate::malformed(
+            "hwp",
+            format!("{name} inflates past {MAX_ENTRY_BYTES} bytes"),
+        ));
     }
     Ok(out)
 }
@@ -139,7 +168,12 @@ fn inflate(data: &[u8], name: &str) -> crate::Result<Vec<u8>> {
 /// Decodes `PARA_TEXT`: UTF-16LE where codes below 32 are controls. Codes 0, 10, 13
 /// and 24-31 take one unit; the others are inline or extended controls of 8 units.
 fn para_text(body: &[u8]) -> String {
-    let units: Vec<u16> = body.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect();
+    let units: Vec<u16> = body
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|c| u16::from_le_bytes(*c))
+        .collect();
     let mut text: Vec<u16> = Vec::with_capacity(units.len());
     let mut i = 0;
     while i < units.len() {
@@ -158,13 +192,18 @@ fn para_text(body: &[u8]) -> String {
             _ => i += 7,
         }
     }
-    char::decode_utf16(text).map(|c| c.unwrap_or('\u{fffd}')).collect()
+    char::decode_utf16(text)
+        .map(|c| c.unwrap_or('\u{fffd}'))
+        .collect()
 }
 
 /// `PID_TITLE` from the `\u{5}HwpSummaryInformation` property set, when set.
 fn summary_title(cfb: &Cfb) -> Option<String> {
     let b = cfb.read("\u{5}HwpSummaryInformation").ok()?;
-    let rd = |o: usize| b.get(o..o + 4).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]) as usize);
+    let rd = |o: usize| {
+        b.get(o..o + 4)
+            .map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]) as usize)
+    };
     let sec = rd(44)?;
     let count = rd(sec + 4)?.min(256);
     for p in 0..count {
@@ -176,7 +215,14 @@ fn summary_title(cfb: &Cfb) -> Option<String> {
             return None; // not VT_LPWSTR
         }
         let n = rd(at + 4)?.min(4096);
-        let units: Vec<u16> = b.get(at + 8..at + 8 + n * 2)?.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).take_while(|&u| u != 0).collect();
+        let units: Vec<u16> = b
+            .get(at + 8..at + 8 + n * 2)?
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|c| u16::from_le_bytes(*c))
+            .take_while(|&u| u != 0)
+            .collect();
         let t = String::from_utf16_lossy(&units).trim().to_string();
         return (!t.is_empty()).then_some(t);
     }
@@ -192,7 +238,14 @@ fn doc_info_levels(records: &[Record]) -> (Vec<Option<u8>>, Vec<Option<u8>>) {
             TAG_STYLE => {
                 let read = |o: usize| -> Option<(String, usize)> {
                     let n = u16::from_le_bytes(r.body.get(o..o + 2)?.try_into().ok()?) as usize;
-                    let units: Vec<u16> = r.body.get(o + 2..o + 2 + n * 2)?.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect();
+                    let units: Vec<u16> = r
+                        .body
+                        .get(o + 2..o + 2 + n * 2)?
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
+                        .map(|c| u16::from_le_bytes(*c))
+                        .collect();
                     Some((String::from_utf16_lossy(&units), o + 2 + n * 2))
                 };
                 let level = read(0).and_then(|(name, next)| {
@@ -203,7 +256,11 @@ fn doc_info_levels(records: &[Record]) -> (Vec<Option<u8>>, Vec<Option<u8>>) {
             }
             TAG_PARA_SHAPE => {
                 // Property bits 23-24: heading kind (1 = outline); bits 25-27: level (0-based).
-                let p = r.body.get(..4).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]])).unwrap_or(0);
+                let p = r
+                    .body
+                    .get(..4)
+                    .map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
+                    .unwrap_or(0);
                 shapes.push((((p >> 23) & 3) == 1).then(|| ((p >> 25) & 7) as u8 + 1));
             }
             _ => {}
@@ -228,12 +285,27 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
     let version = u32::from_le_bytes([header[32], header[33], header[34], header[35]]);
     let flags = u32::from_le_bytes([header[36], header[37], header[38], header[39]]);
     let compressed = flags & 1 != 0;
-    debug!(version = format!("{}.{}.{}.{}", version >> 24, (version >> 16) & 0xFF, (version >> 8) & 0xFF, version & 0xFF), compressed, flags, "hwp header");
+    debug!(
+        version = format!(
+            "{}.{}.{}.{}",
+            version >> 24,
+            (version >> 16) & 0xFF,
+            (version >> 8) & 0xFF,
+            version & 0xFF
+        ),
+        compressed, flags, "hwp header"
+    );
     if flags & 2 != 0 {
-        return Err(Error::Protected { format: "hwp", reason: "password-protected; save a copy without the password" });
+        return Err(Error::Protected {
+            format: "hwp",
+            reason: "password-protected; save a copy without the password",
+        });
     }
     if flags & 4 != 0 || !cfb.has("BodyText/Section0") {
-        return Err(Error::Protected { format: "hwp", reason: "distribution (copy-protected) document; save it as a normal document" });
+        return Err(Error::Protected {
+            format: "hwp",
+            reason: "distribution (copy-protected) document; save it as a normal document",
+        });
     }
     let stream = |name: &str| -> crate::Result<Vec<u8>> {
         let raw = cfb.read(name)?;
@@ -249,7 +321,9 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
     let (styles, shapes) = match stream("DocInfo") {
         Ok(b) => doc_info_levels(&records(&b).0),
         Err(e) => {
-            doc.warn(format!("cannot read DocInfo, so no paragraph is marked as a heading: {e}"));
+            doc.warn(format!(
+                "cannot read DocInfo, so no paragraph is marked as a heading: {e}"
+            ));
             (Vec::new(), Vec::new())
         }
     };
@@ -268,7 +342,9 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
         };
         let (recs, complete) = records(&body);
         if !complete {
-            doc.warn(format!("{name} is truncated; kept the records read before the damage"));
+            doc.warn(format!(
+                "{name} is truncated; kept the records read before the damage"
+            ));
         }
         let mut level: Option<u8> = None;
         let mut table: Option<Table> = None;
@@ -283,15 +359,23 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
             match r.tag {
                 TAG_PARA_HEADER => {
                     let style = r.body.get(10).map(|&s| s as usize);
-                    let shape = r.body.get(8..10).map(|s| u16::from_le_bytes([s[0], s[1]]) as usize);
-                    level = style.and_then(|s| styles.get(s).copied().flatten()).or_else(|| shape.and_then(|s| shapes.get(s).copied().flatten()));
+                    let shape = r
+                        .body
+                        .get(8..10)
+                        .map(|s| u16::from_le_bytes([s[0], s[1]]) as usize);
+                    level = style
+                        .and_then(|s| styles.get(s).copied().flatten())
+                        .or_else(|| shape.and_then(|s| shapes.get(s).copied().flatten()));
                 }
                 TAG_PARA_TEXT if skip.is_none() => {
                     let text = para_text(r.body);
                     match table.as_mut() {
                         Some(t) => {
                             if let Some((row, col)) = t.cell {
-                                push_cell_text(t.rows.entry(row).or_default().entry(col).or_default(), &text);
+                                push_cell_text(
+                                    t.rows.entry(row).or_default().entry(col).or_default(),
+                                    &text,
+                                );
                             }
                         }
                         None if r.level == 1 => blocks.para(&text, level),
@@ -300,17 +384,32 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
                     }
                 }
                 TAG_CTRL_HEADER if skip.is_none() => {
-                    let id = r.body.get(..4).map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]])).unwrap_or(0);
+                    let id = r
+                        .body
+                        .get(..4)
+                        .map(|s| u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
+                        .unwrap_or(0);
                     match id {
                         CTRL_HEADER | CTRL_FOOTER => skip = Some(r.level),
-                        CTRL_TABLE if table.is_none() => table = Some(Table { level: r.level, rows: BTreeMap::new(), cell: None, next_row: 0 }),
+                        CTRL_TABLE if table.is_none() => {
+                            table = Some(Table {
+                                level: r.level,
+                                rows: BTreeMap::new(),
+                                cell: None,
+                                next_row: 0,
+                            })
+                        }
                         _ => {}
                     }
                 }
                 TAG_LIST_HEADER => {
                     if let Some(t) = table.as_mut().filter(|t| r.level == t.level + 1) {
                         // Cell properties follow the 8-byte list header: column, then row.
-                        let rd = |o: usize| r.body.get(o..o + 2).map(|s| u16::from_le_bytes([s[0], s[1]]) as u32);
+                        let rd = |o: usize| {
+                            r.body
+                                .get(o..o + 2)
+                                .map(|s| u16::from_le_bytes([s[0], s[1]]) as u32)
+                        };
                         let (col, row) = match (rd(8), rd(10)) {
                             (Some(c), Some(rw)) => (c, rw),
                             _ => (0, t.next_row),
@@ -327,7 +426,17 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
             blocks.table(t.rows);
         }
     }
-    info!(sections = n, blocks = blocks.segments.len(), headings = blocks.segments.iter().filter(|s| s.role == Role::Heading).count(), compressed, "hwp read");
+    info!(
+        sections = n,
+        blocks = blocks.segments.len(),
+        headings = blocks
+            .segments
+            .iter()
+            .filter(|s| s.role == Role::Heading)
+            .count(),
+        compressed,
+        "hwp read"
+    );
     doc.segments = blocks.segments;
     Ok(doc)
 }
@@ -343,13 +452,26 @@ fn hwpx_levels(xml: &str) -> (HashMap<String, u8>, HashMap<String, u8>) {
     let mut para_pr: Option<String> = None;
     let _ = walk(xml, |ev| match ev {
         Ev::Start { ref name, .. } if name == "style" => {
-            if let (Some(id), Some(l)) = (ev.attr("id"), style_level(ev.attr("name").unwrap_or(""), ev.attr("engName").unwrap_or(""))) {
+            if let (Some(id), Some(l)) = (
+                ev.attr("id"),
+                style_level(
+                    ev.attr("name").unwrap_or(""),
+                    ev.attr("engName").unwrap_or(""),
+                ),
+            ) {
                 styles.insert(id.to_string(), l);
             }
         }
-        Ev::Start { ref name, .. } if name == "paraPr" => para_pr = ev.attr("id").map(str::to_string),
+        Ev::Start { ref name, .. } if name == "paraPr" => {
+            para_pr = ev.attr("id").map(str::to_string)
+        }
         Ev::Start { ref name, .. } if name == "heading" && ev.attr("type") == Some("OUTLINE") => {
-            if let (Some(id), Some(l)) = (para_pr.clone(), ev.attr("level").and_then(|l| l.parse::<u8>().ok()).filter(|l| *l < 10)) {
+            if let (Some(id), Some(l)) = (
+                para_pr.clone(),
+                ev.attr("level")
+                    .and_then(|l| l.parse::<u8>().ok())
+                    .filter(|l| *l < 10),
+            ) {
                 shapes.insert(id, l + 1);
             }
         }
@@ -390,14 +512,24 @@ fn hwpx_sections(zip: &mut Archive, doc: &mut Document) -> Vec<String> {
             .iter()
             .filter_map(|id| manifest.get(id))
             .map(|h| crate::zipx::resolve("", h.trim_start_matches('/')))
-            .filter(|h| h.rsplit('/').next().is_some_and(|f| f.starts_with("section")) && zip.has(h))
+            .filter(|h| {
+                h.rsplit('/')
+                    .next()
+                    .is_some_and(|f| f.starts_with("section"))
+                    && zip.has(h)
+            })
             .collect();
     }
     if sections.is_empty() {
         let mut found: Vec<(u32, String)> = zip
             .names()
             .into_iter()
-            .filter_map(|n| n.strip_prefix("Contents/section").and_then(|r| r.strip_suffix(".xml")).and_then(|d| d.parse().ok()).map(|i| (i, n.clone())))
+            .filter_map(|n| {
+                n.strip_prefix("Contents/section")
+                    .and_then(|r| r.strip_suffix(".xml"))
+                    .and_then(|d| d.parse().ok())
+                    .map(|i| (i, n.clone()))
+            })
             .collect();
         found.sort();
         sections = found.into_iter().map(|(_, n)| n).collect();
@@ -412,10 +544,20 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
     if sections.is_empty() {
         return Err(crate::malformed("hwpx", "no Contents/section*.xml part"));
     }
-    if zip.has("META-INF/manifest.xml") && zip.text("META-INF/manifest.xml").is_ok_and(|m| m.contains("encryption-data")) {
-        return Err(Error::Protected { format: "hwpx", reason: "password-protected; save a copy without the password" });
+    if zip.has("META-INF/manifest.xml")
+        && zip
+            .text("META-INF/manifest.xml")
+            .is_ok_and(|m| m.contains("encryption-data"))
+    {
+        return Err(Error::Protected {
+            format: "hwpx",
+            reason: "password-protected; save a copy without the password",
+        });
     }
-    let (styles, shapes) = zip.text("Contents/header.xml").map(|h| hwpx_levels(&h)).unwrap_or_default();
+    let (styles, shapes) = zip
+        .text("Contents/header.xml")
+        .map(|h| hwpx_levels(&h))
+        .unwrap_or_default();
 
     let mut blocks = Blocks::default();
     for name in &sections {
@@ -433,13 +575,21 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
         let res = walk(&xml, |ev| match ev {
             Ev::Start { ref name, .. } => match name.as_str() {
                 "p" => {
-                    let level = ev.attr("styleIDRef").and_then(|s| styles.get(s)).or_else(|| ev.attr("paraPrIDRef").and_then(|s| shapes.get(s))).copied();
+                    let level = ev
+                        .attr("styleIDRef")
+                        .and_then(|s| styles.get(s))
+                        .or_else(|| ev.attr("paraPrIDRef").and_then(|s| shapes.get(s)))
+                        .copied();
                     paras.push((String::new(), level));
                 }
                 "t" => in_t += 1,
                 "tab" if in_t > 0 => paras.last_mut().into_iter().for_each(|p| p.0.push('\t')),
-                "lineBreak" if in_t > 0 => paras.last_mut().into_iter().for_each(|p| p.0.push('\n')),
-                "nbSpace" | "fwSpace" if in_t > 0 => paras.last_mut().into_iter().for_each(|p| p.0.push(' ')),
+                "lineBreak" if in_t > 0 => {
+                    paras.last_mut().into_iter().for_each(|p| p.0.push('\n'))
+                }
+                "nbSpace" | "fwSpace" if in_t > 0 => {
+                    paras.last_mut().into_iter().for_each(|p| p.0.push(' '))
+                }
                 "hyphen" if in_t > 0 => paras.last_mut().into_iter().for_each(|p| p.0.push('-')),
                 "header" | "footer" => skip += 1,
                 "tbl" => {
@@ -455,7 +605,10 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
                 }
                 "cellAddr" if tbl == 1 => {
                     // Merged cells keep their real address; the tr/tc order is the fallback.
-                    if let (Some(c), Some(r)) = (ev.attr("colAddr").and_then(|v| v.parse().ok()), ev.attr("rowAddr").and_then(|v| v.parse().ok())) {
+                    if let (Some(c), Some(r)) = (
+                        ev.attr("colAddr").and_then(|v| v.parse().ok()),
+                        ev.attr("rowAddr").and_then(|v| v.parse().ok()),
+                    ) {
                         (col, row) = (c, r);
                     }
                 }
@@ -467,7 +620,9 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
                 "t" => in_t = in_t.saturating_sub(1),
                 "header" | "footer" => skip = skip.saturating_sub(1),
                 "p" => {
-                    let Some((text, level)) = paras.pop() else { return };
+                    let Some((text, level)) = paras.pop() else {
+                        return;
+                    };
                     if skip > 0 {
                     } else if tbl > 0 {
                         push_cell_text(&mut cell, &text);
@@ -478,7 +633,9 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
                     }
                 }
                 "tc" if tbl == 1 => {
-                    rows.entry(row).or_default().insert(col, std::mem::take(&mut cell));
+                    rows.entry(row)
+                        .or_default()
+                        .insert(col, std::mem::take(&mut cell));
                 }
                 "tr" if tbl == 1 => row = rows.keys().next_back().map_or(0, |r| r + 1),
                 "tbl" => {
@@ -494,11 +651,23 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
             if blocks.segments.len() == before {
                 doc.warn(format!("{name} skipped: {e}"));
             } else {
-                doc.warn(format!("{name} is damaged; kept the {} blocks read before the error: {e}", blocks.segments.len() - before));
+                doc.warn(format!(
+                    "{name} is damaged; kept the {} blocks read before the error: {e}",
+                    blocks.segments.len() - before
+                ));
             }
         }
     }
-    info!(sections = sections.len(), blocks = blocks.segments.len(), headings = blocks.segments.iter().filter(|s| s.role == Role::Heading).count(), "hwpx read");
+    info!(
+        sections = sections.len(),
+        blocks = blocks.segments.len(),
+        headings = blocks
+            .segments
+            .iter()
+            .filter(|s| s.role == Role::Heading)
+            .count(),
+        "hwpx read"
+    );
     doc.segments = blocks.segments;
     Ok(doc)
 }

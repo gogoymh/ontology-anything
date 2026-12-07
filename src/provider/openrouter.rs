@@ -95,8 +95,16 @@ impl OpenRouterProvider {
         body
     }
 
-    async fn call_once(&self, model: &str, api_key: &str, req: &CompletionRequest) -> std::result::Result<CompletionResponse, CallFailure> {
-        let url = format!("{}/chat/completions", self.config.base_url.trim_end_matches('/'));
+    async fn call_once(
+        &self,
+        model: &str,
+        api_key: &str,
+        req: &CompletionRequest,
+    ) -> std::result::Result<CompletionResponse, CallFailure> {
+        let url = format!(
+            "{}/chat/completions",
+            self.config.base_url.trim_end_matches('/')
+        );
         let payload = self.build_payload(model, req);
 
         let resp = self
@@ -158,10 +166,7 @@ impl OpenRouterProvider {
             .as_u64()
             .unwrap_or(0);
         let reported_cost_usd = parsed["usage"]["cost"].as_f64();
-        let model_used = parsed["model"]
-            .as_str()
-            .unwrap_or(model)
-            .to_string();
+        let model_used = parsed["model"].as_str().unwrap_or(model).to_string();
 
         Ok(CompletionResponse {
             content,

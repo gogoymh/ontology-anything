@@ -68,7 +68,9 @@ enum Charset {
 
 /// The charset behind a predefined CMap name, for the ones whose codes we can decode.
 fn predefined(name: &str) -> Option<Charset> {
-    let n = name.strip_suffix("-H").or_else(|| name.strip_suffix("-V"))?;
+    let n = name
+        .strip_suffix("-H")
+        .or_else(|| name.strip_suffix("-V"))?;
     if n.starts_with("Uni") && (n.contains("UCS2") || n.contains("UTF16")) {
         return Some(Charset::Utf16);
     }
@@ -93,7 +95,11 @@ impl Charset {
     fn name(self) -> String {
         match self {
             Charset::Utf16 => "UTF16".into(),
-            Charset::Legacy(e) => e.name().chars().filter(char::is_ascii_alphanumeric).collect(),
+            Charset::Legacy(e) => e
+                .name()
+                .chars()
+                .filter(char::is_ascii_alphanumeric)
+                .collect(),
         }
     }
 
@@ -101,8 +107,16 @@ impl Charset {
     fn codespace(self) -> &'static [(u8, u16, u16)] {
         match self {
             Charset::Utf16 => &[(2, 0x0000, 0xFFFF)],
-            Charset::Legacy(e) if e == SHIFT_JIS => &[(1, 0x00, 0x80), (1, 0xA0, 0xDF), (1, 0xFD, 0xFF), (2, 0x8140, 0x9FFC), (2, 0xE040, 0xFCFC)],
-            Charset::Legacy(e) if e == EUC_JP => &[(1, 0x00, 0x80), (2, 0x8EA0, 0x8EDF), (2, 0xA1A1, 0xFEFE)],
+            Charset::Legacy(e) if e == SHIFT_JIS => &[
+                (1, 0x00, 0x80),
+                (1, 0xA0, 0xDF),
+                (1, 0xFD, 0xFF),
+                (2, 0x8140, 0x9FFC),
+                (2, 0xE040, 0xFCFC),
+            ],
+            Charset::Legacy(e) if e == EUC_JP => {
+                &[(1, 0x00, 0x80), (2, 0x8EA0, 0x8EDF), (2, 0xA1A1, 0xFEFE)]
+            }
             Charset::Legacy(_) => &[(1, 0x00, 0x80), (2, 0x8140, 0xFEFE)],
         }
     }
@@ -146,7 +160,9 @@ fn decode(enc: &'static Encoding, code: u16) -> Option<char> {
 /// CID → character for an Adobe collection: its proportional ASCII (CIDs 1-95), then
 /// every code of its legacy CMap decoded by the legacy charset. The first mapping wins.
 fn collection_chars(c: Collection) -> Vec<(u16, char)> {
-    let mut map: HashMap<u16, char> = (1..=95u16).map(|cid| (cid, char::from(0x1F + cid as u8))).collect();
+    let mut map: HashMap<u16, char> = (1..=95u16)
+        .map(|cid| (cid, char::from(0x1F + cid as u8)))
+        .collect();
     for &(lo, hi, cid) in c.ranges() {
         for code in lo..=hi {
             if let Some(ch) = decode(c.charset(), code) {
@@ -180,7 +196,14 @@ fn to_unicode_cmap(name: &str, chars: &[(u16, char)], one_byte: impl Fn(u16) -> 
         }
         match runs.last_mut() {
             // A bfrange may only vary the last byte of its codes.
-            Some(r) if code == r.1 + 1 && u == r.2 + u32::from(r.1 - r.0) + 1 && code >> 8 == r.0 >> 8 && one_byte(code) == one_byte(r.0) => r.1 = code,
+            Some(r)
+                if code == r.1 + 1
+                    && u == r.2 + u32::from(r.1 - r.0) + 1
+                    && code >> 8 == r.0 >> 8
+                    && one_byte(code) == one_byte(r.0) =>
+            {
+                r.1 = code
+            }
             _ => runs.push((code, code, u)),
         }
     }
@@ -204,7 +227,11 @@ fn to_unicode_cmap(name: &str, chars: &[(u16, char)], one_byte: impl Fn(u16) -> 
 /// two-byte range with four (`<0000FFFF>`); the values stay the same.
 fn encoding_cmap(charset: Charset) -> String {
     let space = charset.codespace();
-    let mut out = format!("{CMAP_HEAD}/CMapName /OA-{} def /CMapType 1 def\n{} begincodespacerange\n", charset.name(), space.len());
+    let mut out = format!(
+        "{CMAP_HEAD}/CMapName /OA-{} def /CMapType 1 def\n{} begincodespacerange\n",
+        charset.name(),
+        space.len()
+    );
     for &(len, lo, hi) in space {
         if len == 1 {
             out.push_str(&format!("<{lo:04X}> <{hi:04X}>\n"));
@@ -229,7 +256,11 @@ fn num(o: &Object) -> Option<f64> {
 fn widths(pdf: &Pdf, desc: &Dictionary) -> HashMap<u32, f64> {
     let w = match desc.get(b"W") {
         Ok(Object::Array(a)) => a.clone(),
-        Ok(Object::Reference(r)) => pdf.get_object(*r).and_then(Object::as_array).cloned().unwrap_or_default(),
+        Ok(Object::Reference(r)) => pdf
+            .get_object(*r)
+            .and_then(Object::as_array)
+            .cloned()
+            .unwrap_or_default(),
         _ => return HashMap::new(),
     };
     let mut out = HashMap::new();
@@ -244,7 +275,9 @@ fn widths(pdf: &Pdf, desc: &Dictionary) -> HashMap<u32, f64> {
                 i += 2;
             }
             (a, b, Some(c)) => {
-                let (Some(first), Some(last), Some(width)) = (num(a), num(b), num(c)) else { break };
+                let (Some(first), Some(last), Some(width)) = (num(a), num(b), num(c)) else {
+                    break;
+                };
                 for cid in first as u32..=(last as u32).min(first as u32 + 65535) {
                     out.insert(cid, width);
                 }
@@ -295,10 +328,16 @@ pub(crate) fn fix_cjk_fonts(pdf: &mut Pdf) {
     let mut work: Vec<(ObjectId, Fix)> = Vec::new();
     for (id, o) in &pdf.objects {
         let Ok(font) = o.as_dict() else { continue };
-        if !font.get(b"Subtype").and_then(Object::as_name).is_ok_and(|n| n == b"Type0") {
+        if !font
+            .get(b"Subtype")
+            .and_then(Object::as_name)
+            .is_ok_and(|n| n == b"Type0")
+        {
             continue;
         }
-        let Ok(enc) = font.get(b"Encoding").and_then(Object::as_name) else { continue };
+        let Ok(enc) = font.get(b"Encoding").and_then(Object::as_name) else {
+            continue;
+        };
         let enc = String::from_utf8_lossy(enc).into_owned();
         if enc == "Identity-H" || enc == "Identity-V" {
             if font.get(b"ToUnicode").is_ok() {
@@ -316,7 +355,9 @@ pub(crate) fn fix_cjk_fonts(pdf: &mut Pdf) {
     // One ToUnicode and one encoding stream per collection or charset, shared by fonts.
     let mut unicode: HashMap<String, ObjectId> = HashMap::new();
     let mut encodings: HashMap<Charset, ObjectId> = HashMap::new();
-    let stream = |pdf: &mut Pdf, body: String| pdf.add_object(Stream::new(Dictionary::new(), body.into_bytes()));
+    let stream = |pdf: &mut Pdf, body: String| {
+        pdf.add_object(Stream::new(Dictionary::new(), body.into_bytes()))
+    };
     for (id, fix) in work {
         match fix {
             Fix::Collection(c) => {
@@ -324,7 +365,14 @@ pub(crate) fn fix_cjk_fonts(pdf: &mut Pdf) {
                 let cmap = match unicode.get(&key) {
                     Some(s) => *s,
                     None => {
-                        let s = stream(pdf, to_unicode_cmap(&format!("Adobe-{key}-UCS2"), &collection_chars(c), |_| false));
+                        let s = stream(
+                            pdf,
+                            to_unicode_cmap(
+                                &format!("Adobe-{key}-UCS2"),
+                                &collection_chars(c),
+                                |_| false,
+                            ),
+                        );
                         *unicode.entry(key).or_insert(s)
                     }
                 };
@@ -334,23 +382,42 @@ pub(crate) fn fix_cjk_fonts(pdf: &mut Pdf) {
                 info!(font = ?id, collection = ?c, "added ToUnicode to a CID font without one");
             }
             Fix::Predefined(cs, name) => {
-                let Ok(font) = pdf.get_dictionary(id) else { continue };
+                let Ok(font) = pdf.get_dictionary(id) else {
+                    continue;
+                };
                 let has_unicode = font.get(b"ToUnicode").is_ok();
-                let Some((desc_id, desc)) = descendant(pdf, font) else { continue };
+                let Some((desc_id, desc)) = descendant(pdf, font) else {
+                    continue;
+                };
                 let collection = ordering(pdf, &desc);
                 let old = widths(pdf, &desc);
                 // Codes are now CIDs: move the widths of the one-byte (Latin) glyphs over.
                 let mut by_code: Vec<(u16, f64)> = Vec::new();
                 match (cs, collection) {
-                    (Charset::Utf16, _) => by_code.extend((1..=95u16).filter_map(|cid| old.get(&u32::from(cid)).map(|w| (cid + 0x1F, *w)))),
+                    (Charset::Utf16, _) => by_code.extend(
+                        (1..=95u16)
+                            .filter_map(|cid| old.get(&u32::from(cid)).map(|w| (cid + 0x1F, *w))),
+                    ),
                     (Charset::Legacy(_), Some(c)) => {
                         for &(lo, hi, cid) in c.ranges().iter().filter(|r| r.1 < 0x100) {
-                            by_code.extend((lo..=hi).filter_map(|code| old.get(&u32::from(cid + code - lo)).map(|w| (code, *w))));
+                            by_code.extend((lo..=hi).filter_map(|code| {
+                                old.get(&u32::from(cid + code - lo)).map(|w| (code, *w))
+                            }));
                         }
                     }
                     _ => {}
                 }
-                let w = Object::Array(by_code.iter().flat_map(|&(code, w)| [Object::Integer(code.into()), Object::Array(vec![Object::Real(w as f32)])]).collect());
+                let w = Object::Array(
+                    by_code
+                        .iter()
+                        .flat_map(|&(code, w)| {
+                            [
+                                Object::Integer(code.into()),
+                                Object::Array(vec![Object::Real(w as f32)]),
+                            ]
+                        })
+                        .collect(),
+                );
                 match desc_id {
                     Some(d) => {
                         if let Ok(Object::Dictionary(desc)) = pdf.get_object_mut(d) {
@@ -381,7 +448,12 @@ pub(crate) fn fix_cjk_fonts(pdf: &mut Pdf) {
                     Some(match unicode.get(&key) {
                         Some(s) => *s,
                         None => {
-                            let s = stream(pdf, to_unicode_cmap(&format!("OA-{key}-UCS2"), &cs.chars(), |c| cs != Charset::Utf16 && c < 0x100));
+                            let s = stream(
+                                pdf,
+                                to_unicode_cmap(&format!("OA-{key}-UCS2"), &cs.chars(), |c| {
+                                    cs != Charset::Utf16 && c < 0x100
+                                }),
+                            );
                             *unicode.entry(key).or_insert(s)
                         }
                     })
@@ -403,7 +475,10 @@ mod tests {
     use super::*;
 
     fn lookup(c: Collection, cid: u16) -> Option<char> {
-        collection_chars(c).into_iter().find(|(k, _)| *k == cid).map(|(_, ch)| ch)
+        collection_chars(c)
+            .into_iter()
+            .find(|(k, _)| *k == cid)
+            .map(|(_, ch)| ch)
     }
 
     #[test]
@@ -439,13 +514,28 @@ mod tests {
         let cid = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "CIDFontType0", "BaseFont" => "Test", "CIDSystemInfo" => Reference(info), "FontDescriptor" => Reference(desc_font), "DW" => 1000 });
         let font = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "Type0", "BaseFont" => "Test", "Encoding" => Name(encoding.as_bytes().to_vec()), "DescendantFonts" => vec![Reference(cid)] });
         let mut content = b"BT /F1 12 Tf 60 700 Td <".to_vec();
-        content.extend(codes.iter().map(|b| format!("{b:02X}")).collect::<std::string::String>().bytes());
+        content.extend(
+            codes
+                .iter()
+                .map(|b| format!("{b:02X}"))
+                .collect::<std::string::String>()
+                .bytes(),
+        );
         content.extend(b"> Tj ET");
-        let contents = doc.add_object(pdf_extract::Stream::new(pdf_extract::Dictionary::new(), content));
+        let contents = doc.add_object(pdf_extract::Stream::new(
+            pdf_extract::Dictionary::new(),
+            content,
+        ));
         let pages = doc.new_object_id();
         let page = doc.add_object(dictionary! { "Type" => "Page", "Parent" => Reference(pages), "MediaBox" => vec![0.into(), 0.into(), 595.into(), 842.into()], "Contents" => Reference(contents), "Resources" => dictionary! { "Font" => dictionary! { "F1" => Reference(font) } } });
-        doc.objects.insert(pages, Dictionary(dictionary! { "Type" => "Pages", "Kids" => vec![Reference(page)], "Count" => 1 }));
-        let catalog = doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => Reference(pages) });
+        doc.objects.insert(
+            pages,
+            Dictionary(
+                dictionary! { "Type" => "Pages", "Kids" => vec![Reference(page)], "Count" => 1 },
+            ),
+        );
+        let catalog =
+            doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => Reference(pages) });
         doc.trailer.set("Root", Reference(catalog));
         let mut out = Vec::new();
         doc.save_to(&mut out).expect("save");
@@ -460,9 +550,15 @@ mod tests {
     #[test]
     fn legacy_predefined_cmaps_decode() {
         let (sjis, _, _) = SHIFT_JIS.encode("東京の売上 total");
-        assert_eq!(text_of(&pdf_with("90ms-RKSJ-H", "Japan1", &sjis)), "東京の売上 total");
+        assert_eq!(
+            text_of(&pdf_with("90ms-RKSJ-H", "Japan1", &sjis)),
+            "東京の売上 total"
+        );
         let (uhc, _, _) = EUC_KR.encode("서울 판매 실적");
-        assert_eq!(text_of(&pdf_with("KSCms-UHC-H", "Korea1", &uhc)), "서울 판매 실적");
+        assert_eq!(
+            text_of(&pdf_with("KSCms-UHC-H", "Korea1", &uhc)),
+            "서울 판매 실적"
+        );
         let (gbk, _, _) = GBK.encode("北京销售");
         assert_eq!(text_of(&pdf_with("GBK-EUC-H", "GB1", &gbk)), "北京销售");
         let (big5, _, _) = BIG5.encode("台北銷售");
@@ -471,13 +567,23 @@ mod tests {
 
     #[test]
     fn unicode_predefined_cmap_decodes() {
-        let utf16: Vec<u8> = "분기 보고서".encode_utf16().flat_map(u16::to_be_bytes).collect();
-        assert_eq!(text_of(&pdf_with("UniKS-UCS2-H", "Korea1", &utf16)), "분기 보고서");
+        let utf16: Vec<u8> = "분기 보고서"
+            .encode_utf16()
+            .flat_map(u16::to_be_bytes)
+            .collect();
+        assert_eq!(
+            text_of(&pdf_with("UniKS-UCS2-H", "Korea1", &utf16)),
+            "분기 보고서"
+        );
     }
 
     #[test]
     fn to_unicode_compresses_runs() {
-        let cmap = to_unicode_cmap("t", &[(0x20, ' '), (0x21, '!'), (0x8140, '\u{3000}')], |c| c < 0x100);
+        let cmap = to_unicode_cmap(
+            "t",
+            &[(0x20, ' '), (0x21, '!'), (0x8140, '\u{3000}')],
+            |c| c < 0x100,
+        );
         assert!(cmap.contains("<20> <21> <0020>"), "{cmap}");
         assert!(cmap.contains("<8140> <8140> <3000>"), "{cmap}");
     }
