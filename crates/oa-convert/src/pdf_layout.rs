@@ -731,8 +731,13 @@ fn ruby_script(glyphs: &[Glyph], run: &[usize], pinyin_line: bool) -> Option<Rub
             RubyScript::Cjk
         });
     }
-    (pinyin_line && chars().all(|c| c.is_alphabetic() && !c.is_ascii_uppercase() || c == '\''))
-        .then_some(RubyScript::Pinyin)
+    // Pinyin capitalises proper nouns and a sentence's first word (`Běijīng`, `Àomén`),
+    // one capital a word; two capitals in a row spell an acronym, not a reading.
+    let letters = chars().all(|c| c.is_alphabetic() || c == '\'');
+    let acronym = chars()
+        .zip(chars().skip(1))
+        .any(|(a, b)| a.is_uppercase() && b.is_uppercase());
+    (pinyin_line && letters && !acronym).then_some(RubyScript::Pinyin)
 }
 
 /// Bopomofo (zhuyin) and its tone marks, set as ruby over Chinese in Taiwan.
@@ -752,18 +757,27 @@ fn is_cjk_punctuation(c: char) -> bool {
 
 /// A vowel with a pinyin tone mark.
 fn is_pinyin_tone(c: char) -> bool {
-    "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ".contains(c)
+    "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛŃŇǸḾ".contains(c)
 }
 
 /// How far a run's middle sits from the middle of the body glyphs it covers, in body
 /// sizes, and whether an ideograph is among them. `None` when it covers none.
+///
+/// A body glyph is covered when the run lies over its middle. Short pinyin such as `āyí`,
+/// centred over two ideographs, reaches neither one's middle: then the glyphs it lies
+/// over by a quarter or more are covered.
 fn ruby_fit(glyphs: &[Glyph], body: &Baseline, (x0, x1): (f64, f64)) -> Option<(f64, bool)> {
-    let base: Vec<&Glyph> = body
-        .members
-        .iter()
-        .map(|&k| &glyphs[k])
-        .filter(|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)))
-        .collect();
+    let pick = |covers: &dyn Fn(&Glyph) -> bool| -> Vec<&Glyph> {
+        body.members
+            .iter()
+            .map(|&k| &glyphs[k])
+            .filter(|g| covers(g))
+            .collect()
+    };
+    let mut base = pick(&|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)));
+    if base.is_empty() {
+        base = pick(&|g| x1.min(g.x + g.w) - x0.max(g.x) >= 0.25 * g.w.max(f64::EPSILON));
+    }
     let (first, last) = (base.first()?, base.last()?);
     let off = ((x0 + x1) - (first.x + last.x + last.w)).abs() / 2.0 / body.size;
     let han = base.iter().any(|g| {
@@ -1888,6 +1902,17 @@ mod tests {
         let text = page(glyphs).text();
         let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
         assert_eq!(lines, ["志を持って進む。", "これは志"], "{text}");
+    }
+
+    #[test]
+    fn capitalised_pinyin_is_ruby_but_an_acronym_is_not() {
+        // Běijīng over 北京, then a small acronym over 大 on the same pinyin baseline.
+        let mut glyphs = line(42.75, 111.0, 12.0, 12.0, "北京很大。");
+        glyphs.extend(line(45.75, 99.75, 6.0, 3.0, "Běijīng"));
+        glyphs.extend(line(80.25, 99.75, 6.0, 3.0, "USA"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["USA", "北京很大。"], "{text}");
     }
 
     #[test]

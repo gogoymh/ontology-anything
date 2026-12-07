@@ -290,6 +290,14 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-pinyin-edges-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby>, Arial Unicode MS as CID Identity-H: short pinyin narrower than its two ideographs, and capitalised pinyin for proper nouns and a line's first word (Běijīng, Èr, Àomén)",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "pinyin"],
+      "order": ["阿姨调查报告", "这是阿姨和意义的说明。", "北京和上海的天气很好。", "二月的澳门很暖和。"],
+      "ruby": ["āyí", "yìyì", "Běijīng", "Shànghǎi", "Èr", "Àomén"],
+      "tables": []
+    },
+    {
       "file": "chrome-horizontal-ruby-edges-ja.pdf",
       "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby>, Arial Unicode MS as CID Identity-H: a 10 pt kanji chapter label right above a 24 pt heading, and five-kana ruby over one ideograph at a line's start and end, overhanging the line by three quarters of an em",
       "features": ["cid", "japanese", "ruby", "horizontal-ruby"],
