@@ -25,10 +25,16 @@ fn lines() -> (String, Vec<String>) {
 fn narrow_pinyin_over_two_hanzi_is_left_out() {
     let (text, lines) = lines();
     for ruby in ["āyí", "yìyì"] {
-        assert!(!text.contains(ruby), "short pinyin ruby {ruby:?} leaked:\n{text}");
+        assert!(
+            !text.contains(ruby),
+            "short pinyin ruby {ruby:?} leaked:\n{text}"
+        );
     }
     for body in ["阿姨调查报告", "这是阿姨和意义的说明。"] {
-        assert!(lines.iter().any(|l| l == body), "body line {body:?} broken:\n{text}");
+        assert!(
+            lines.iter().any(|l| l == body),
+            "body line {body:?} broken:\n{text}"
+        );
     }
 }
 
@@ -36,9 +42,15 @@ fn narrow_pinyin_over_two_hanzi_is_left_out() {
 fn capitalized_pinyin_proper_noun_is_left_out() {
     let (text, lines) = lines();
     for ruby in ["Běijīng", "Shànghǎi", "Èr", "Àomén"] {
-        assert!(!text.contains(ruby), "capitalised pinyin ruby {ruby:?} leaked:\n{text}");
+        assert!(
+            !text.contains(ruby),
+            "capitalised pinyin ruby {ruby:?} leaked:\n{text}"
+        );
     }
     for body in ["北京和上海的天气很好。", "二月的澳门很暖和。"] {
-        assert!(lines.iter().any(|l| l == body), "body line {body:?} broken:\n{text}");
+        assert!(
+            lines.iter().any(|l| l == body),
+            "body line {body:?} broken:\n{text}"
+        );
     }
 }

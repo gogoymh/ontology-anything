@@ -611,9 +611,18 @@ fn chrome_vertical_rl_keeps_tate_chu_yoko_digits_and_drops_ruby() {
 fn chrome_horizontal_ruby_is_left_out() {
     let docs = gold();
     let docs: Vec<&Doc> = docs.iter().filter(|d| d.has("horizontal-ruby")).collect();
-    // Over and under the line, and in Japanese, Korean (hangul over hanja) and Chinese
-    // (pinyin in Latin letters).
-    for f in ["japanese", "korean", "chinese", "ruby-under", "pinyin"] {
+    // Over and under the line, and in Japanese, Korean (hangul over and under hanja) and
+    // Chinese (pinyin in Latin letters, neutral-tone pinyin with no tone marks, and
+    // Taiwanese bopomofo).
+    for f in [
+        "japanese",
+        "korean",
+        "chinese",
+        "ruby-under",
+        "pinyin",
+        "neutral-tone",
+        "bopomofo",
+    ] {
         assert!(
             docs.iter().any(|d| d.has(f)),
             "no horizontal ruby document with {f}"

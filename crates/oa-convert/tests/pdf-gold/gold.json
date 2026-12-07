@@ -306,6 +306,30 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-zh-tw.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Traditional Chinese with Taiwanese bopomofo (zhuyin) <ruby>, one reading per ideograph, tone marks after the syllable and the neutral-tone dot before it, Arial Unicode MS as CID Identity-H: bopomofo at half the body size centred over each ideograph, which Chrome spreads under long readings; a small source note at the end is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "bopomofo"],
+      "order": ["河川調查報告", "岸邊有二十五棵柳樹。", "調查組在週五測量了濁度，寫進了帳簿。", "十二月的水溫下降了三度。", "他們看見了石頭。", "來源：上游監測小組的紀錄。"],
+      "ruby": ["ㄏㄜˊ", "ㄔㄨㄢ", "ㄌㄧㄡˇ", "ㄕㄨˋ", "ㄓㄨㄛˊ", "ㄉㄨˋ", "ㄓㄤˋ", "ㄅㄨˋ", "˙ㄇㄣ", "ㄕˊ", "˙ㄊㄡ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-under-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby> and ruby-position: under, Arial Unicode MS as CID Identity-H: pinyin with tone marks under a heading and a line, a line whose pinyin is all neutral tone (no tone marks) under it and another over it; a small source note mixing Latin words into Chinese is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "ruby-under", "pinyin", "neutral-tone"],
+      "order": ["湖泊水质记录", "工作人员在芦苇旁边取了水。", "他们说了好几遍。", "秋天的水温比去年低了两度。", "我的朋友们来了。", "来源：湖泊 monitoring group 的 field notes。"],
+      "ruby": ["húpō", "lúwěi", "men", "le", "de"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-under-ko.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Korean with hangul <ruby> under hanja (ruby-position: under), Arial Unicode MS as CID Identity-H: readings at half the body size hung just below the body's descent; a 7pt hangul note set close under a paragraph is real text",
+      "features": ["cid", "korean", "ruby", "horizontal-ruby", "ruby-under"],
+      "order": ["湖沼 水質 기록", "조사단은 葦 숲에서 물을 떠 왔습니다.", "오전에는 透明度를 재고 臺帳에 적었습니다.", "가을 수온은 지난해보다 이 도 낮았습니다.", "주 일: 측정은 오전 아홉 시에 했습니다.", "물가에는 菖蒲가 피고 새가 돌아왔습니다."],
+      "ruby": ["호소", "수질", "갈대", "투명도", "대장", "창포"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],

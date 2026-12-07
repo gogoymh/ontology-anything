@@ -705,8 +705,10 @@ enum RubyScript {
     Reading,
     /// CJK with ideographs among them (ruby that spells a reading in kanji, or small print).
     Cjk,
-    /// Latin letters on a baseline that carries pinyin tone marks.
-    Pinyin,
+    /// Pinyin: Latin letters on a baseline that carries tone marks (`None`), or, on a
+    /// baseline with none, letters that split into this many pinyin syllables, all neutral
+    /// tone (`de`, `men`, `le`), which must stand over as many ideographs.
+    Pinyin(Option<usize>),
 }
 
 /// The script of a run of glyphs if ruby can be spelled that way: CJK punctuation never
@@ -737,7 +739,67 @@ fn ruby_script(glyphs: &[Glyph], run: &[usize], pinyin_line: bool) -> Option<Rub
     let acronym = chars()
         .zip(chars().skip(1))
         .any(|(a, b)| a.is_uppercase() && b.is_uppercase());
-    (pinyin_line && letters && !acronym).then_some(RubyScript::Pinyin)
+    if !letters || acronym {
+        return None;
+    }
+    if pinyin_line {
+        return Some(RubyScript::Pinyin(None));
+    }
+    let word: String = chars().flat_map(char::to_lowercase).collect();
+    pinyin_syllables(&word).map(|n| RubyScript::Pinyin(Some(n)))
+}
+
+/// How many pinyin syllables a toneless word splits into (`pengyou` is 2), or `None`
+/// when it is not pinyin. Loose on which initials go with which finals: it only has to
+/// tell pinyin from English words set small near Chinese.
+fn pinyin_syllables(word: &str) -> Option<usize> {
+    const INITIALS: [&str; 24] = [
+        "zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x",
+        "r", "z", "c", "s", "y", "w", "",
+    ];
+    const FINALS: [&str; 36] = [
+        "iang", "iong", "uang", "ueng", "ang", "eng", "ing", "ong", "iao", "ian", "uai", "uan",
+        "van", "ai", "ei", "ao", "ou", "an", "en", "er", "ia", "ie", "iu", "in", "ua", "uo", "ui",
+        "un", "ue", "ve", "vn", "a", "o", "e", "i", "u",
+    ];
+    let w: Vec<u8> = word
+        .chars()
+        .map(|c| match c {
+            'ü' => 'v',
+            c => c,
+        })
+        .map(|c| c as u32)
+        .map(|c| u8::try_from(c).unwrap_or(0))
+        .collect();
+    if w.is_empty() || w.contains(&0) {
+        return None;
+    }
+    // Fewest syllables that spell the word, split at apostrophes as written.
+    let mut best: Vec<Option<usize>> = vec![None; w.len() + 1];
+    best[0] = Some(0);
+    for at in 0..w.len() {
+        let Some(n) = best[at] else { continue };
+        if w[at] == b'\'' {
+            best[at + 1] = Some(best[at + 1].map_or(n, |m| m.min(n)));
+            continue;
+        }
+        for i in INITIALS {
+            if !w[at..].starts_with(i.as_bytes()) {
+                continue;
+            }
+            for f in FINALS {
+                // A syllable with no initial starts with a, o or e.
+                if i.is_empty() && !matches!(f.as_bytes()[0], b'a' | b'o' | b'e') {
+                    continue;
+                }
+                let end = at + i.len() + f.len();
+                if w[at + i.len()..].starts_with(f.as_bytes()) {
+                    best[end] = Some(best[end].map_or(n + 1, |m| m.min(n + 1)));
+                }
+            }
+        }
+    }
+    best[w.len()].filter(|&n| n > 0)
 }
 
 /// Bopomofo (zhuyin) and its tone marks, set as ruby over Chinese in Taiwan.
@@ -761,31 +823,43 @@ fn is_pinyin_tone(c: char) -> bool {
 }
 
 /// How far a run's middle sits from the middle of the body glyphs it covers, in body
-/// sizes, and whether an ideograph is among them. `None` when it covers none.
+/// sizes, how many ideographs are among them and how many glyphs. `None` when it covers
+/// none.
 ///
-/// A body glyph is covered when the run lies over its middle. Short pinyin such as `āyí`,
-/// centred over two ideographs, reaches neither one's middle: then the glyphs it lies
-/// over by a quarter or more are covered.
-fn ruby_fit(glyphs: &[Glyph], body: &Baseline, (x0, x1): (f64, f64)) -> Option<(f64, bool)> {
-    let pick = |covers: &dyn Fn(&Glyph) -> bool| -> Vec<&Glyph> {
-        body.members
+/// Ruby at least as long as its base covers the base glyphs' middles. Ruby shorter than
+/// its base, such as two-syllable pinyin or two hangul under two 18 pt ideographs of a
+/// heading, or short pinyin such as `āyí` over two ideographs, lies inside the base and
+/// may cover no middle at all: then the base is every glyph it lies over by a quarter or
+/// more. The better centred of the two is the base.
+fn ruby_fit(
+    glyphs: &[Glyph],
+    body: &Baseline,
+    (x0, x1): (f64, f64),
+) -> Option<(f64, usize, usize)> {
+    let fit = |inside: &dyn Fn(&Glyph) -> bool| -> Option<(f64, usize, usize)> {
+        let base: Vec<&Glyph> = body
+            .members
             .iter()
             .map(|&k| &glyphs[k])
-            .filter(|g| covers(g))
-            .collect()
+            .filter(|g| inside(g))
+            .collect();
+        let (first, last) = (base.first()?, base.last()?);
+        let off = ((x0 + x1) - (first.x + last.x + last.w)).abs() / 2.0 / body.size;
+        let han = base
+            .iter()
+            .filter(|g| {
+                g.text.chars().any(|c| matches!(c, '\u{3400}'..='\u{4DBF}' | '\u{4E00}'..='\u{9FFF}' | '\u{F900}'..='\u{FAFF}' | '\u{20000}'..='\u{3FFFF}'))
+            })
+            .count();
+        Some((off, han, base.len()))
     };
-    let mut base = pick(&|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)));
-    if base.is_empty() {
-        base = pick(&|g| x1.min(g.x + g.w) - x0.max(g.x) >= 0.25 * g.w.max(f64::EPSILON));
+    let middles = fit(&|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)));
+    let overlaps = fit(&|g| x1.min(g.x + g.w) - x0.max(g.x) >= 0.25 * g.w.max(f64::EPSILON));
+    match (middles, overlaps) {
+        (Some(a), Some(b)) if b.0 < a.0 => Some(b),
+        (None, b) => b,
+        (a, _) => a,
     }
-    let (first, last) = (base.first()?, base.last()?);
-    let off = ((x0 + x1) - (first.x + last.x + last.w)).abs() / 2.0 / body.size;
-    let han = base.iter().any(|g| {
-        g.text
-            .chars()
-            .any(|c| matches!(c, '\u{3400}'..='\u{4DBF}' | '\u{4E00}'..='\u{9FFF}' | '\u{F900}'..='\u{FAFF}' | '\u{20000}'..='\u{3FFFF}'))
-    });
-    Some((off, han))
 }
 
 /// Leaves out ruby set over or under horizontal text: runs at most [`RUBY_SIZE`] of the
@@ -849,7 +923,7 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
                 let fit = ruby_fit(glyphs, l, (x0, x1));
                 let (b0, b1) = line_extent(glyphs, l);
                 if (x0 < b0 - 0.5 * l.size || x1 > b1 + 0.5 * l.size)
-                    && fit.is_none_or(|(off, _)| off > RUBY_CENTRED)
+                    && fit.is_none_or(|(off, ..)| off > RUBY_CENTRED)
                 {
                     continue;
                 }
@@ -861,8 +935,13 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
                         // Small ideographs over a line are a label, such as a chapter
                         // number set solid over a heading; ruby spells a reading.
                         (RubyScript::Cjk, _) => continue,
-                        (RubyScript::Pinyin, Some((off, true))) => off,
-                        (RubyScript::Pinyin, _) => continue,
+                        (RubyScript::Pinyin(None), Some((off, han, _))) if han > 0 => off,
+                        (RubyScript::Pinyin(Some(n)), Some((off, han, all)))
+                            if han == n && all == n && off <= RUBY_CENTRED =>
+                        {
+                            off
+                        }
+                        (RubyScript::Pinyin(_), _) => continue,
                         (_, fit) => fit.map_or(f64::MAX, |f| f.0),
                     }
                 } else {
@@ -871,7 +950,12 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
                     }
                     match (script, fit) {
                         (RubyScript::Cjk, _) => continue,
-                        (_, Some((off, true))) if off <= RUBY_CENTRED => off,
+                        (RubyScript::Pinyin(Some(n)), Some((_, han, all)))
+                            if han != n || all != n =>
+                        {
+                            continue
+                        }
+                        (_, Some((off, han, _))) if han > 0 && off <= RUBY_CENTRED => off,
                         _ => continue,
                     }
                 };
@@ -1796,6 +1880,71 @@ mod tests {
         let text = page(glyphs).text();
         let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
         assert_eq!(lines, ["岸边有柳树。"], "{text}");
+    }
+
+    #[test]
+    fn ruby_shorter_than_its_heading_base_is_left_out() {
+        // Chrome, ruby-position: under: an 18 pt heading 湖泊水质记录 with húpō, and 湖沼
+        // 水質 기록 with 호소 and 수질, hung 0.54 em below; each reading is narrower than
+        // its two ideographs and covers neither one's middle.
+        let mut glyphs = line(42.75, 67.5, 18.0, 18.0, "湖泊水质记录");
+        glyphs.extend(line(54.1, 77.25, 6.0, 3.36, "húpō"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["湖泊水质记录"], "{text}");
+        let mut glyphs = line(42.75, 67.5, 18.0, 18.0, "湖沼");
+        glyphs.extend(line(83.75, 67.5, 18.0, 18.0, "水質"));
+        glyphs.extend(line(124.75, 67.5, 18.0, 18.0, "기록"));
+        glyphs.extend(line(54.75, 77.25, 6.0, 6.0, "호소"));
+        glyphs.extend(line(95.75, 77.25, 6.0, 6.0, "수질"));
+        let text = page(glyphs).text();
+        assert!(!text.contains("호소") && !text.contains("수질"), "{text}");
+    }
+
+    #[test]
+    fn neutral_tone_pinyin_is_left_out() {
+        // A line whose pinyin is all neutral tone carries no tone mark: 他[们]说[了]好
+        // with men and le under it, and 我[的]朋友 with de over it.
+        let mut glyphs = line(42.75, 107.25, 12.0, 12.0, "他们说了好");
+        glyphs.extend(line(54.75 + 1.5, 115.5, 6.0, 3.0, "men"));
+        glyphs.extend(line(78.75 + 3.0, 115.5, 6.0, 3.0, "le"));
+        glyphs.extend(line(42.75, 152.25, 12.0, 12.0, "我的朋友"));
+        glyphs.extend(line(54.75 + 3.0, 141.0, 6.0, 3.0, "de"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["他们说了好", "我的朋友"], "{text}");
+    }
+
+    #[test]
+    fn small_latin_words_near_chinese_are_not_neutral_pinyin() {
+        let kept = |small: Vec<Glyph>, want: &str| {
+            let mut glyphs = line(100.0, 200.0, 12.0, 12.0, "调查小组记录");
+            glyphs.extend(small);
+            let text = page(glyphs).text();
+            assert!(
+                text.contains(want),
+                "{want:?} left out:
+{text}"
+            );
+        };
+        // Not pinyin at all, under and over.
+        kept(line(112.0, 208.0, 6.0, 3.0, "field"), "field");
+        kept(line(112.0, 189.0, 6.0, 3.0, "notes"), "notes");
+        // Pinyin-shaped, but not centred over as many ideographs as it has syllables.
+        kept(line(115.0, 208.0, 6.0, 3.0, "pengyou"), "pengyou");
+    }
+
+    #[test]
+    fn pinyin_syllables_count_and_reject() {
+        assert_eq!(pinyin_syllables("de"), Some(1));
+        assert_eq!(pinyin_syllables("men"), Some(1));
+        assert_eq!(pinyin_syllables("pengyou"), Some(2));
+        assert_eq!(pinyin_syllables("xi'an"), Some(2));
+        assert_eq!(pinyin_syllables("zhuang"), Some(1));
+        assert_eq!(pinyin_syllables("lüe"), Some(1));
+        for w in ["field", "notes", "group", "in", "", "'"] {
+            assert_eq!(pinyin_syllables(w), None, "{w}");
+        }
     }
 
     #[test]
