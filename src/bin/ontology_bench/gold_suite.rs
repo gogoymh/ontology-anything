@@ -28,6 +28,7 @@ use ontology_engine::pipeline::grounded_v2::{
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
 use ontology_engine::pipeline::grounded_v5::{GroundedV5Config, GroundedV5Strategy};
+use ontology_engine::pipeline::grounded_v6::{GroundedV6Config, GroundedV6Strategy};
 use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
@@ -101,6 +102,7 @@ pub fn is_gold_invocation(args: &[String]) -> bool {
                 | "--tune"
                 | "--worker"
                 | "--ablations"
+                | "--gate"
         )
     })
 }
@@ -118,6 +120,9 @@ struct Args {
     tune: bool,
     ablations: bool,
     compare: bool,
+    gate: bool,
+    candidate: Option<String>,
+    incumbent: Option<String>,
     write_results: bool,
     worker: bool,
     gold: PathBuf,
@@ -145,12 +150,15 @@ fn parse(args: &[String]) -> Args {
         tune: false,
         ablations: false,
         compare: false,
+        gate: false,
+        candidate: None,
+        incumbent: None,
         write_results: false,
         worker: false,
         gold: PathBuf::from("datasets/gold/manifest.json"),
         cassettes: PathBuf::from("datasets/gold/cassettes"),
         split: "test".into(),
-        strategy: "grounded_v5".into(),
+        strategy: ontology_engine::pipeline::DEFAULT_STRATEGY.into(),
         lever: "full".into(),
         threshold: None,
         out: None,
@@ -182,6 +190,9 @@ fn parse(args: &[String]) -> Args {
             "--ablations" => a.ablations = true,
             "--worker" => a.worker = true,
             "--compare" => a.compare = true,
+            "--gate" => a.gate = true,
+            "--candidate" => a.candidate = Some(val()),
+            "--incumbent" => a.incumbent = Some(val()),
             "--write" => a.write_results = true,
             "--gold" => a.gold = PathBuf::from(val()),
             "--cassettes" => a.cassettes = PathBuf::from(val()),
@@ -215,6 +226,8 @@ fn parse(args: &[String]) -> Args {
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
                      \t--compare [--write] [--check]       replay v1, v2 and v3 on --gold and compare them per category (docs/open-benchmark.json)\n\
+                     \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on both the synthetic and the public benchmark\n\
+                     \t--live --candidate <name>            record cassettes for that one strategy on --gold\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
                 );
                 std::process::exit(0);
@@ -414,6 +427,14 @@ async fn run_doc(
         source_title: Some(d.id.clone()),
         source_author: None,
     };
+    // Built before the memory window, so adding a strategy leaves the allocation counts
+    // (and so the virtual-clock latency) of the strategies recorded before it unchanged.
+    let mut g6cfg = GroundedV6Config::default();
+    if let Some(t) = a.threshold {
+        g6cfg.v5.confidence_threshold = t;
+    }
+    let v6 = Arc::new(GroundedV6Strategy::new(g6cfg));
+    lane.engine.register_strategy(v6.clone());
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     let allocs_base = heap::allocs();
@@ -468,7 +489,9 @@ async fn run_doc(
         serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string()))
     });
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v5" {
+    let stats = if a.strategy == "grounded_v6" {
+        v6.take_stats().pop()
+    } else if a.strategy == "grounded_v5" {
         v5.take_stats().pop()
     } else if a.strategy == "grounded_v4" {
         v4.take_stats().pop()
@@ -646,7 +669,12 @@ fn spawn_worker(
     tuning: bool,
     no_latency: bool,
 ) -> WorkerResult {
-    let out = PathBuf::from(OUT_DIR).join(format!("run-{strategy}-{lever}-{split}.json"));
+    // One file per call: concurrent benchmark processes (and the two suites of `--gate`)
+    // run the same strategy/lever/split and must not share a result file.
+    let out = PathBuf::from(OUT_DIR).join(format!(
+        "run-{strategy}-{lever}-{split}-{}.json",
+        unique_suffix()
+    ));
     let _ = std::fs::remove_file(&out);
     let exe = std::env::current_exe().unwrap_or_else(|e| die(&e.to_string()));
     let mut cmd = Command::new(exe);
@@ -688,10 +716,9 @@ fn spawn_worker(
             "worker for {strategy}/{lever}/{split} failed with {status}"
         ));
     }
-    serde_json::from_slice(
-        &std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}"))),
-    )
-    .unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
+    let bytes = std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}")));
+    let _ = std::fs::remove_file(&out);
+    serde_json::from_slice(&bytes).unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
 }
 
 // ---------------------------------------------------------------------------
@@ -938,8 +965,22 @@ fn write_json(path: &Path, v: &impl Serialize) {
     if let Some(p) = path.parent() {
         let _ = std::fs::create_dir_all(p);
     }
-    std::fs::write(path, serde_json::to_vec_pretty(v).unwrap())
+    // Write then rename: two benchmark runs at once (parallel checks) each leave a whole
+    // file instead of interleaving their bytes into one.
+    let tmp = path.with_extension(format!("{}.tmp", unique_suffix()));
+    std::fs::write(&tmp, serde_json::to_vec_pretty(v).unwrap())
+        .and_then(|_| std::fs::rename(&tmp, path))
         .unwrap_or_else(|e| die(&format!("write {}: {e}", path.display())));
+}
+
+/// `<pid>-<n>`: unique per process and per call, for scratch files under target/bench.
+fn unique_suffix() -> String {
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    format!(
+        "{}-{}",
+        std::process::id(),
+        N.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+    )
 }
 
 fn print_run(label: &str, m: &RunMetrics) {
@@ -997,21 +1038,23 @@ fn record(a: &Args) {
     }
     let mut remaining = a.budget_usd;
     let mut runs: Vec<(&str, &str, &str)> = Vec::new();
-    if a.include_v1 {
-        runs.push(("map_reduce_v1", "dev", "full"));
-        runs.push(("map_reduce_v1", "test", "full"));
+    if let Some(c) = a.candidate.as_deref() {
+        runs.push((c, "dev", "full"));
+        runs.push((c, "test", "full"));
     }
-    runs.push(("grounded_v2", "dev", "full"));
-    runs.push(("grounded_v2", "test", "full"));
-    runs.push(("grounded_v3", "dev", "full"));
-    runs.push(("grounded_v3", "test", "full"));
-    runs.push(("grounded_v4", "dev", "full"));
-    runs.push(("grounded_v4", "test", "full"));
-    runs.push(("grounded_v5", "dev", "full"));
-    runs.push(("grounded_v5", "test", "full"));
-    if a.ablations {
-        for l in ABLATIONS {
-            runs.push(("grounded_v2", "test", l));
+    if a.candidate.is_none() {
+        if a.include_v1 {
+            runs.push(("map_reduce_v1", "dev", "full"));
+            runs.push(("map_reduce_v1", "test", "full"));
+        }
+        for strategy in COMPARE_STRATEGIES.iter().skip(1) {
+            runs.push((strategy, "dev", "full"));
+            runs.push((strategy, "test", "full"));
+        }
+        if a.ablations {
+            for l in ABLATIONS {
+                runs.push(("grounded_v2", "test", l));
+            }
         }
     }
     println!(
@@ -1280,7 +1323,8 @@ fn verdict(a: &Args) {
     let baseline_v2 = load_baseline_v2();
     let active_baseline = if (a.strategy == "grounded_v3"
         || a.strategy == "grounded_v4"
-        || a.strategy == "grounded_v5")
+        || a.strategy == "grounded_v5"
+        || a.strategy == "grounded_v6")
         && baseline_v2.is_some()
     {
         ("v2", baseline_v2.as_ref())
@@ -1530,12 +1574,13 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 5] = [
+const COMPARE_STRATEGIES: [&str; 6] = [
     "map_reduce_v1",
     "grounded_v2",
     "grounded_v3",
     "grounded_v4",
     "grounded_v5",
+    "grounded_v6",
 ];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 
@@ -1816,6 +1861,198 @@ fn compare(a: &Args) {
     }
 }
 
+/// One benchmark a new version must win: the synthetic gold set or the public set.
+const GATE_SUITES: [(&str, &str, &str); 2] = [
+    (
+        "synthetic",
+        "datasets/gold/manifest.json",
+        "datasets/gold/cassettes",
+    ),
+    (
+        "public",
+        "datasets/open/manifest.json",
+        "datasets/open/cassettes",
+    ),
+];
+const GATE_PATH: &str = "target/bench/gate.json";
+
+#[derive(Debug, Clone, Serialize)]
+struct GateSide {
+    strategy: String,
+    /// Mean of the headline F1s below: the number the candidate must raise.
+    score: f64,
+    /// `category entity` / `category relation` F1, relation only where gold has relations.
+    f1: BTreeMap<String, f64>,
+    ufr: f64,
+    unsupported: usize,
+    output_facts: usize,
+    cost_usd_per_doc: f64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct GateSuite {
+    suite: String,
+    incumbent: GateSide,
+    candidate: GateSide,
+    passed: bool,
+    failures: Vec<String>,
+}
+
+fn gate_side(
+    a: &Args,
+    split: &LoadedSplit,
+    strategy: &str,
+    failures: &mut Vec<String>,
+) -> GateSide {
+    let run = spawn_worker(a, strategy, &a.split, "full", None, None, false, true);
+    let m = metrics(split, &run, None);
+    if m.cassette_misses > 0 {
+        failures.push(format!(
+            "{strategy}: {} cassette misses; record them with --live --candidate {strategy} --gold {}",
+            m.cassette_misses,
+            a.gold.display()
+        ));
+    }
+    for e in m.errors.iter().take(3) {
+        failures.push(format!("{strategy}: extraction error: {e}"));
+    }
+    let mut gold_rels: BTreeMap<&str, usize> = BTreeMap::new();
+    for d in &split.split.docs {
+        *gold_rels.entry(d.category.as_str()).or_default() += d.relations.len();
+    }
+    let mut f1 = BTreeMap::new();
+    for (cat, c) in &m.accuracy.by_category {
+        f1.insert(format!("{cat} entity"), round6(c.entities.f1));
+        if gold_rels.get(cat.as_str()).copied().unwrap_or(0) > 0 {
+            f1.insert(format!("{cat} relation"), round6(c.relations.f1));
+        }
+    }
+    let score = round6(f1.values().sum::<f64>() / f1.len().max(1) as f64);
+    GateSide {
+        strategy: strategy.to_string(),
+        score,
+        f1,
+        ufr: round6(m.accuracy.ufr),
+        unsupported: m.accuracy.unsupported,
+        output_facts: m.accuracy.output_facts,
+        cost_usd_per_doc: round6(m.cost_usd_per_doc),
+    }
+}
+
+/// The acceptance gate for a new version. The candidate passes only when, on BOTH the
+/// synthetic gold set and the public set, its headline score (mean of per-category entity
+/// and relation F1) is strictly higher than the incumbent's, no headline F1 goes down,
+/// and it emits no more unsupported facts. Exits 1 otherwise.
+fn gate(a: &Args) {
+    let started = Instant::now();
+    let candidate = a
+        .candidate
+        .clone()
+        .unwrap_or_else(|| die("--gate needs --candidate <strategy>"));
+    let incumbent = a
+        .incumbent
+        .clone()
+        .unwrap_or_else(|| ontology_engine::pipeline::DEFAULT_STRATEGY.to_string());
+    if candidate == incumbent {
+        die(&format!(
+            "the candidate is already the incumbent ({incumbent}); pass --incumbent <previous version>"
+        ));
+    }
+    println!("=== Version gate: {candidate} vs {incumbent} ===");
+    let mut suites = Vec::new();
+    for (name, gold, cassettes) in GATE_SUITES {
+        let sa = Args {
+            gold: PathBuf::from(gold),
+            cassettes: PathBuf::from(cassettes),
+            split: "test".into(),
+            ..a.clone()
+        };
+        let split = LoadedSplit::load(&sa.gold, &sa.split, SplitPurpose::Verdict)
+            .unwrap_or_else(|e| die(&e.to_string()));
+        let mut failures = split.check_dataset();
+        let inc = gate_side(&sa, &split, &incumbent, &mut failures);
+        let cand = gate_side(&sa, &split, &candidate, &mut failures);
+        if cand.score <= inc.score {
+            failures.push(format!(
+                "{name}: score {:.6} is not higher than {incumbent}'s {:.6}",
+                cand.score, inc.score
+            ));
+        }
+        for (k, v) in &inc.f1 {
+            let c = cand.f1.get(k).copied().unwrap_or(0.0);
+            if c < *v {
+                failures.push(format!("{name}: {k} F1 fell {v:.6} -> {c:.6}"));
+            }
+        }
+        // Counted, not as a rate: dropping wrong facts shrinks the denominator and would
+        // read as a higher rate with not one new unsupported fact.
+        if cand.unsupported > inc.unsupported {
+            failures.push(format!(
+                "{name}: unsupported facts rose {} -> {}",
+                inc.unsupported, cand.unsupported
+            ));
+        }
+        println!(
+            "\n[{name}] {} ({} docs)",
+            split.manifest.dataset_name,
+            split.split.docs.len()
+        );
+        println!(
+            "  {:<22} {:>14} {:>14} {:>9}",
+            "metric", incumbent, candidate, "delta"
+        );
+        for (k, v) in &inc.f1 {
+            let c = cand.f1.get(k).copied().unwrap_or(0.0);
+            println!(
+                "  {:<22} {:>14.3} {:>14.3} {:>+9.3}",
+                format!("{k} F1"),
+                v,
+                c,
+                c - v
+            );
+        }
+        println!(
+            "  {:<22} {:>14.4} {:>14.4} {:>+9.4}",
+            "score",
+            inc.score,
+            cand.score,
+            cand.score - inc.score
+        );
+        println!(
+            "  {:<22} {:>14} {:>14}",
+            "unsupported facts",
+            format!("{} / {}", inc.unsupported, inc.output_facts),
+            format!("{} / {}", cand.unsupported, cand.output_facts)
+        );
+        println!(
+            "  {:<22} {:>14.6} {:>14.6}",
+            "AI cost / doc ($)", inc.cost_usd_per_doc, cand.cost_usd_per_doc
+        );
+        suites.push(GateSuite {
+            suite: name.to_string(),
+            incumbent: inc,
+            candidate: cand,
+            passed: failures.is_empty(),
+            failures,
+        });
+    }
+    write_json(Path::new(GATE_PATH), &suites);
+    let failures: Vec<&String> = suites.iter().flat_map(|s| &s.failures).collect();
+    println!(
+        "\nReport: {GATE_PATH} | {:.1}s",
+        started.elapsed().as_secs_f64()
+    );
+    if failures.is_empty() {
+        println!("Version gate: PASS ({candidate} beats {incumbent} on both benchmarks)");
+    } else {
+        eprintln!("Version gate: FAIL ({candidate} is not accepted)");
+        for f in failures {
+            eprintln!("  - {f}");
+        }
+        std::process::exit(1);
+    }
+}
+
 pub async fn run(raw: &[String]) {
     let a = parse(raw);
     if a.worker {
@@ -1832,6 +2069,8 @@ pub async fn run(raw: &[String]) {
         ablations(&a);
     } else if a.compare {
         compare(&a);
+    } else if a.gate {
+        gate(&a);
     } else {
         verdict(&a);
     }

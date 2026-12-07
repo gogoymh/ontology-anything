@@ -63,6 +63,9 @@ pub struct GroundedV3Config {
     pub enable_symbolic_fast_path: bool,
     pub enable_cross_modal_recovery: bool,
     pub enable_chunk_cache: bool,
+    /// Keep JSONL columns in the order the author wrote them instead of `serde_json`'s
+    /// alphabetical order. Off for v3-v5 so their recorded results stay reproducible.
+    pub source_ordered_headers: bool,
 }
 
 impl Default for GroundedV3Config {
@@ -80,6 +83,7 @@ impl Default for GroundedV3Config {
             enable_symbolic_fast_path: true,
             enable_cross_modal_recovery: true,
             enable_chunk_cache: true,
+            source_ordered_headers: false,
         }
     }
 }
@@ -707,8 +711,14 @@ impl GroundedV3Strategy {
         let stream_probe = structured_ext::try_stream_csv(text, mime, schema, |_| {})
             .map(|(h, m, _)| (0u8, h, m))
             .or_else(|| {
-                structured_ext::try_stream_jsonl(text, mime, schema, |_| {})
-                    .map(|(h, m, _)| (1u8, h, m))
+                structured_ext::try_stream_jsonl_ordered(
+                    text,
+                    mime,
+                    schema,
+                    self.cfg.source_ordered_headers,
+                    |_| {},
+                )
+                .map(|(h, m, _)| (1u8, h, m))
             })
             .or_else(|| {
                 structured_ext::try_stream_yaml(text, mime, schema, |_| {})
@@ -799,7 +809,13 @@ impl GroundedV3Strategy {
                     let _ = structured_ext::try_stream_csv(text, mime, schema, &mut handle_row);
                 }
                 1 => {
-                    let _ = structured_ext::try_stream_jsonl(text, mime, schema, &mut handle_row);
+                    let _ = structured_ext::try_stream_jsonl_ordered(
+                        text,
+                        mime,
+                        schema,
+                        self.cfg.source_ordered_headers,
+                        &mut handle_row,
+                    );
                 }
                 _ => {
                     let _ = structured_ext::try_stream_yaml(text, mime, schema, &mut handle_row);

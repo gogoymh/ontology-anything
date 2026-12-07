@@ -2,6 +2,8 @@
 # Renders docs/how-it-works.html into the README figure, once per theme:
 #   docs/assets/how-it-works-light.png and docs/assets/how-it-works-dark.png
 # Needs Google Chrome or Chromium. Headless, so it never takes window focus.
+# Also records the page's SHA-256 in docs/assets/how-it-works.sha256, so
+# `scripts/next_version.sh verify` can tell the PNGs match the current page.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -29,3 +31,5 @@ for theme in light dark; do
     --screenshot="$out/how-it-works-$theme.png" "file://$src$hash" >/dev/null 2>&1
   echo "render_how_it_works: wrote docs/assets/how-it-works-$theme.png"
 done
+shasum -a 256 "$src" | cut -d' ' -f1 >"$out/how-it-works.sha256"
+echo "render_how_it_works: wrote docs/assets/how-it-works.sha256"

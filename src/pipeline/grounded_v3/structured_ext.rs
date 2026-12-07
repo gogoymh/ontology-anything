@@ -248,6 +248,20 @@ pub fn try_stream_jsonl(
     text: &str,
     mime: &str,
     schema: &OntologySchema,
+    on_row: impl FnMut(&[Option<StreamCell>]),
+) -> Option<(Vec<String>, HeaderMapping, usize)> {
+    try_stream_jsonl_ordered(text, mime, schema, false, on_row)
+}
+
+/// [`try_stream_jsonl`] with a choice of column order. `serde_json` sorts object keys, so
+/// by default the columns come out alphabetical. With `source_order` they keep the order
+/// the author wrote them in the first record, which decides the row's hub column when
+/// several columns tie (`project, lead, organization, tool` links through `project`).
+pub fn try_stream_jsonl_ordered(
+    text: &str,
+    mime: &str,
+    schema: &OntologySchema,
+    source_order: bool,
     mut on_row: impl FnMut(&[Option<StreamCell>]),
 ) -> Option<(Vec<String>, HeaderMapping, usize)> {
     let mime_l = mime.to_ascii_lowercase();
@@ -264,7 +278,16 @@ pub fn try_stream_jsonl(
     if obj.len() < 2 {
         return None;
     }
-    let headers: Vec<String> = obj.keys().cloned().collect();
+    let mut headers: Vec<String> = obj.keys().cloned().collect();
+    if source_order {
+        headers.sort_by_key(|k| {
+            let quoted = serde_json::Value::String(k.clone()).to_string();
+            first_line
+                .find(&format!("{quoted}:"))
+                .or_else(|| first_line.find(&quoted))
+                .unwrap_or(usize::MAX)
+        });
+    }
     let mapping = structured::deterministic_mapping(&headers, schema);
     if mapping.columns.iter().any(|c| c.is_none())
         || !structured::ambiguous_pairs(&mapping, schema).is_empty()
@@ -866,6 +889,55 @@ fn build_table_from_kv_rows(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// serde_json sorts keys: without source order `organization` ties `project` for the
+    /// hub and wins alphabetically, linking the lead to the organization (WORKS_FOR).
+    #[test]
+    fn jsonl_source_order_links_rows_through_the_first_column() {
+        let schema: OntologySchema = serde_json::from_str(
+            &std::fs::read_to_string(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/datasets/gold/schema.json"
+            ))
+            .unwrap(),
+        )
+        .unwrap();
+        let text = "{\"project\": \"Project Loom\", \"lead\": \"Sara Silva\", \"organization\": \"Lumen Metals\", \"tool\": \"Vector Box\"}\n\
+                    {\"project\": \"Project Ion\", \"lead\": \"Nia Ito\", \"organization\": \"Quill\", \"tool\": \"Tide\"}\n";
+        let links = |source_order| {
+            let (headers, mapping, rows) = try_stream_jsonl_ordered(
+                text,
+                "application/x-ndjson",
+                &schema,
+                source_order,
+                |_| {},
+            )
+            .unwrap();
+            assert_eq!(rows, 2);
+            let mut l: Vec<String> = structured::row_links(&mapping, &schema)
+                .into_iter()
+                .map(|(r, a, b)| format!("{r}:{}>{}", headers[a], headers[b]))
+                .collect();
+            l.sort();
+            l
+        };
+        assert_eq!(
+            links(true),
+            [
+                "LEADS:lead>project",
+                "PART_OF:project>organization",
+                "USES:project>tool"
+            ]
+        );
+        assert_eq!(
+            links(false),
+            [
+                "DEVELOPS:organization>tool",
+                "PART_OF:project>organization",
+                "WORKS_FOR:lead>organization"
+            ]
+        );
+    }
 
     fn slice(text: &str, c: &Cell) -> String {
         text.chars()

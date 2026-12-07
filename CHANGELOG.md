@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `grounded_v6` is the new default strategy. It sends the same model requests as `grounded_v5`, keeps JSONL columns in the author's order (so a `project, lead, organization, tool` row links through `project`, not through the alphabetically first tied column), and ends with a zero-call graph-hygiene pass: anonymized initials keep only the initial (`A 씨` → `A`), people named only by a pronoun go to `held`, same-type article and initialism variants merge (`the United States`, `U.S.` → `United States`), and self-loops and repeated relations are dropped. On `datasets/gold` relation F1 goes from `0.975` to `0.991` (structured `0.959` → `0.997`); on `datasets/open` Re-DocRED entity / relation F1 go from `0.866` / `0.512` to `0.867` / `0.515` and KLUE-NER entity F1 from `0.783` to `0.793`, with no new unsupported fact and the same cost.
+- `scripts/next_version.sh` and `ontology_bench --gate`: a new strategy becomes the default only when it beats the current one on both the synthetic gold set and the public set (strictly higher mean per-category F1, no category F1 lower, no more unsupported facts). `promote` switches the default and rewrites the benchmark records, `verify` checks that the README tables, results page, skill and How It Works figure match the default, and `start` / `finish` run an attempt in its own worktree that is merged only when it passes. `ontology_bench --live --candidate <name>` records cassettes for one new strategy.
+
 ### Fixed
 - PDF conversion leaves out pinyin ruby shorter than its two ideographs (`āyí` over 阿姨) and capitalised pinyin for proper nouns (`Běijīng`, `Àomén`), which used to leak into Chrome-printed Chinese text.
 
