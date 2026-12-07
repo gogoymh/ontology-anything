@@ -7,10 +7,10 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Fixed
-- OGG audio was rejected as a corrupted header. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
-- Text that is not UTF-8 failed. UTF-16 with a byte-order mark is decoded, as is legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252, picked from the `charset` in the content type or by the first encoding that reads the whole file cleanly.
+- Ogg audio failed with a corrupted-header error. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
+- Text that is not UTF-8 failed. The engine now decodes UTF-16 with a byte-order mark and legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252. It uses the `charset` in the content type, or else the first encoding that reads the whole file without an invalid byte.
 - A JSON file starting with a UTF-8 byte-order mark (common in Excel and Windows exports) went to the model instead of the offline table parser.
-- HTML reached the model with its tags, styles and scripts. It is now read as Markdown text, and its tables are parsed offline like Markdown tables.
+- HTML reached the model with its tags, styles and scripts. The engine now converts it to Markdown text and parses its tables offline like Markdown tables.
 - MKV files were reported as `video/webm`.
 
 ### Added

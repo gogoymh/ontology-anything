@@ -164,6 +164,68 @@ examples hanging with no verb. Attach them to the sentence they explain.
 - Before: `text (or a page image) plus where it came from. A PDF page number, a DOCX paragraph, a PPTX slide, ...`
 - After: `text (or a page image) plus where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, ...`
 
+### 23. One thing named two ways in the same entry
+"OGG audio ... detects Ogg files" makes the reader wonder whether OGG and Ogg differ. Pick one
+spelling per text (the container is "Ogg"; uppercase only in an extension list) and keep it.
+- Before: `OGG audio was rejected as a corrupted header. The engine now detects Ogg files ...`
+- After: `Ogg audio failed with a corrupted-header error. The engine now detects Ogg files ...`
+
+### 24. Changelog fixes that switch to the passive after the problem
+A Fixed entry states the old failure, then drifts into "X is decoded, as is Y" or "it is now
+read as". Name the component once ("The engine now ...") and give each change its own verb.
+- Before: `UTF-16 with a byte-order mark is decoded, as is legacy text such as CP949 ..., picked from the charset ...`
+- After: `The engine now decodes UTF-16 with a byte-order mark and legacy text such as CP949 .... It uses the charset ...`
+- Before: `It is now read as Markdown text, and its tables are parsed offline like Markdown tables.`
+- After: `The engine now converts it to Markdown text and parses its tables offline like Markdown tables.`
+
+### 25. Manner adverbs that stand in for a condition
+"reads the file cleanly", "handles it gracefully", "works correctly" sound precise but hide the
+test. Say what has to be true.
+- Before: `the first encoding that reads the whole file cleanly`
+- After: `the first encoding that reads the whole file without an invalid byte`
+
+### 26. Extra sentences crammed into a table cell
+A cell that lists formats and then adds "UTF-8, UTF-16 and legacy encodings such as ..." as a
+verbless second sentence reads like notes. Join the fragment to the list, and repeat the noun
+instead of "ones".
+- Before: `| Text | TXT, ..., HTML, XHTML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. HTML tables parse like Markdown ones. |`
+- After: `| Text | TXT, ..., HTML, XHTML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. HTML tables parse like Markdown tables. |`
+
+The next patterns come from open-source guides (see Sources) rather than from this repo, so the
+examples are written in its style.
+
+### 27. "serves as", "acts as", "stands as" instead of "is"
+Wikipedia's "Signs of AI writing" calls this copula avoidance: models dodge a plain "is" or
+"has" with a grander verb. Use "is", "has", or the verb that says what it does.
+- Before: `The oa-convert crate serves as the document layer and boasts a pure-Rust PDF reader.`
+- After: `The oa-convert crate is the document layer and has a pure-Rust PDF reader.`
+
+### 28. "Not just X, it's Y" and "not only ... but also"
+A negative parallelism sets up a contrast nobody raised. State the positive claim.
+- Before: `It's not just a parser, it's a full ontology engine.`
+- After: `It parses the input and builds an ontology from it.`
+- Before: `It not only reads HWP but also keeps paragraph locators.`
+- After: `It reads HWP and keeps paragraph locators.`
+
+### 29. A trailing "-ing" clause that comments on the sentence
+", ensuring ...", ", highlighting ...", ", making it ideal for ..." tacks an opinion or a vague
+benefit onto a fact. Drop it, or say the concrete result in its own clause.
+- Before: `Every extension runs on a real sample, ensuring robust and reliable format support.`
+- After: `Every extension runs on a real sample, so a format with no sample fails the test.`
+
+### 30. "There is" / "there are" openers
+write-good flags these: the sentence spends its start on nothing. Make the real subject lead.
+- Before: `There are five legacy encodings that the engine tries in order.`
+- After: `The engine tries five legacy encodings in order.`
+
+### 31. Weasel quantifiers and "simply", "just", "easily"
+"various formats", "many options", "a number of fixes" (write-good's weasel words) hide a count
+you usually know. "Simply run", "just add", "easily" (the Google developer style guide's words
+to avoid) tell a stuck reader the task should have been easy. Give the number or the list, and
+drop the minimizer.
+- Before: `It supports various audio formats; simply pass the file.`
+- After: `It reads WAV, MP3, M4A, Ogg, Opus and FLAC; pass the file.`
+
 When you change an error or log string, grep the tests for the old wording and update them
 in the same commit.
 
@@ -173,4 +235,12 @@ re-run its render script so the image matches the source.
 ## Also watch for
 "stay tuned", "robust", "seamless", "cutting-edge", "leverage", "in order to",
 "it's worth noting that", "out of the box", "under the hood", three-item lists added for rhythm,
-and bullet lists of one idea.
+bullet lists of one idea, em dashes where a comma, colon or period would do, and "delve",
+"testament", "pivotal", "crucial", "vibrant", which Wikipedia lists as words models overuse.
+
+## Sources
+Patterns 1 to 26 come from reviewing this repo's merged text. Patterns 27 to 31 and the last
+words above come from these open-source guides; check them again for new patterns:
+- Wikipedia, "Wikipedia:Signs of AI writing" (WikiProject AI Cleanup)
+- write-good, https://github.com/btford/write-good (passive, "there is", weasel words, adverbs)
+- Google developer documentation style guide, https://developers.google.com/style (word list: "easy", "simply", "just")

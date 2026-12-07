@@ -87,7 +87,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 | Kind | Formats | Each fact points to |
 |---|---|---|
-| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. HTML tables parse like Markdown ones. | Character offsets |
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. HTML tables parse like Markdown tables. | Character offsets |
 | Documents | PDF | Page. A scanned page goes through the image path. |
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
