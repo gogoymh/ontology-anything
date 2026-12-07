@@ -240,7 +240,7 @@ impl Collector {
         }
         let mut rotated = self.rotated;
         let (mut glyphs, mut vertical) = (self.glyphs, self.vertical);
-        let stacked = stacked_columns(&mut glyphs, self.right);
+        let stacked = stacked_columns(&mut glyphs, &vertical, self.right);
         if !stacked.is_empty() {
             join_columns(&mut vertical, stacked);
         }
@@ -297,14 +297,25 @@ fn is_cjk(text: &str) -> bool {
         | '\u{20000}'..='\u{3FFFF}'))
 }
 
+/// Punctuation that stands in a column as a glyph of its own: vertical presentation forms
+/// (︵ ︶ ︒) come out folded to `(` `)` `。`, so they are no longer CJK by their code.
+fn is_column_mark(text: &str) -> bool {
+    let mut cs = text.chars();
+    matches!((cs.next(), cs.next()), (Some(c), None)
+        if c.is_ascii_punctuation() || matches!(c, '\u{2010}'..='\u{2027}'))
+}
+
 /// Finds vertical writing drawn without a vertical font: Chrome (`writing-mode:
 /// vertical-rl`) shows each CJK glyph upright on its own, one under the other, on an
 /// Identity-H font. A run of at least [`MIN_STACK`] such glyphs at one centre x, about one
 /// em apart, none touching a glyph beside it on its baseline (which horizontal text on a
-/// character grid always does), is a column. Its glyphs leave `glyphs` and come back in
-/// the coordinates of the turned page (see [`Collector`]): `x` down the column, `y` from
-/// the right edge to the column's left edge.
-fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
+/// character grid always does), is a column, unless most of its glyphs share a baseline
+/// with a horizontal word (a table's column of one-character cells). Digits and Latin
+/// turned sideways in the column (`vertical`) bridge the gaps they fill. Once a page has
+/// columns, shorter runs of two beside them (a two-character heading) are columns too.
+/// The glyphs leave `glyphs` and come back in the coordinates of the turned page (see
+/// [`Collector`]): `x` down the column, `y` from the right edge to the column's left edge.
+fn stacked_columns(glyphs: &mut Vec<Glyph>, vertical: &[Glyph], right: f64) -> Vec<Glyph> {
     if !glyphs.iter().any(|g| is_cjk(&g.text)) {
         return Vec::new();
     }
@@ -312,6 +323,7 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
     let mut order: Vec<usize> = (0..glyphs.len()).collect();
     order.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
     let mut touching = vec![false; glyphs.len()];
+    let mut beside_word = vec![false; glyphs.len()];
     let mut start = 0;
     while start < order.len() {
         let first = &glyphs[order[start]];
@@ -334,99 +346,174 @@ fn stacked_columns(glyphs: &mut Vec<Glyph>, right: f64) -> Vec<Glyph> {
                 touching[pair[1]] = true;
             }
         }
+        if line.iter().any(|&i| touching[i]) {
+            for &i in &line {
+                beside_word[i] = true;
+            }
+        }
         start = end;
     }
     // Widths are clamped to an em: `pdf-extract` misreads some (Chrome's synthetic bold).
     let centre = |g: &Glyph| g.x + 0.5 * g.w.min(g.size);
     let mut cand: Vec<usize> = (0..glyphs.len())
-        .filter(|&i| !touching[i] && is_cjk(&glyphs[i].text))
+        .filter(|&i| !touching[i] && (is_cjk(&glyphs[i].text) || is_column_mark(&glyphs[i].text)))
         .collect();
     cand.sort_by(|&a, &b| {
         centre(&glyphs[a])
             .total_cmp(&centre(&glyphs[b]))
             .then(glyphs[a].y.total_cmp(&glyphs[b].y))
     });
+    let em = median(cand.iter().map(|&i| glyphs[i].size).collect());
+    // Sideways glyphs as (centre x on the page, top), y growing downwards.
+    let sideways: Vec<(f64, f64)> = vertical
+        .iter()
+        .filter(|g| !g.text.trim().is_empty())
+        .map(|g| (right - g.y + 0.5 * g.size, g.x))
+        .collect();
+    // Whether sideways glyphs of the column at `c` fill the gap between baselines a and b.
+    let bridged = |c: f64, a: &Glyph, b: &Glyph| {
+        let (top, bottom) = (a.y - 0.2 * a.size, b.y - 0.7 * b.size);
+        sideways
+            .iter()
+            .any(|&(x, t)| (x - c).abs() < 0.6 * a.size && t >= top && t <= bottom)
+    };
     // Columns: candidates sharing a centre x, then runs about one em apart down them.
     let mut cols: Vec<Col> = Vec::new();
-    let mut start = 0;
-    while start < cand.len() {
-        let c0 = centre(&glyphs[cand[start]]);
-        let end = start
-            + cand[start..]
-                .iter()
-                .take_while(|&&i| centre(&glyphs[i]) - c0 < 0.2 * glyphs[i].size)
-                .count();
-        let mut col = cand[start..end].to_vec();
-        col.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
-        start = end;
-        // Runs of glyphs about one em apart; the column is real once one run is long
-        // and tight enough.
-        let mut accepted = vec![false; col.len()];
-        let mut steps_seen: Vec<f64> = Vec::new();
-        let mut run_start = 0;
-        for k in 1..=col.len() {
-            let follows = k < col.len() && {
-                let (l, g) = (&glyphs[col[k - 1]], &glyphs[col[k]]);
-                let size = l.size.max(g.size);
-                (0.8 * size..=2.2 * size).contains(&(g.y - l.y))
-            };
-            if follows {
+    let mut used = vec![false; glyphs.len()];
+    for min_stack in [MIN_STACK, 2] {
+        // The first pass looks everywhere; short columns only next to the long ones.
+        let area = if min_stack == MIN_STACK {
+            (
+                f64::NEG_INFINITY,
+                f64::INFINITY,
+                f64::NEG_INFINITY,
+                f64::INFINITY,
+            )
+        } else if cols.is_empty() {
+            break;
+        } else {
+            cols.iter().fold(
+                (
+                    f64::INFINITY,
+                    f64::NEG_INFINITY,
+                    f64::INFINITY,
+                    f64::NEG_INFINITY,
+                ),
+                |(l, r, t, b), c| {
+                    (
+                        l.min(c.centre - 4.5 * em),
+                        r.max(c.centre + 4.5 * em),
+                        t.min(c.top - 2.0 * em),
+                        b.max(c.bottom),
+                    )
+                },
+            )
+        };
+        let cand: Vec<usize> = cand.iter().copied().filter(|&i| !used[i]).collect();
+        let mut start = 0;
+        while start < cand.len() {
+            let c0 = centre(&glyphs[cand[start]]);
+            let end = start
+                + cand[start..]
+                    .iter()
+                    .take_while(|&&i| centre(&glyphs[i]) - c0 < 0.2 * glyphs[i].size)
+                    .count();
+            let mut col = cand[start..end].to_vec();
+            col.sort_by(|&a, &b| glyphs[a].y.total_cmp(&glyphs[b].y));
+            start = end;
+            if !(area.0..=area.1).contains(&c0) {
                 continue;
             }
-            if k - run_start >= MIN_STACK {
-                let steps: Vec<f64> = (run_start + 1..k)
-                    .map(|j| (glyphs[col[j]].y - glyphs[col[j - 1]].y) / glyphs[col[j]].size)
-                    .collect();
-                if median(steps.clone()) <= STACK_STEP {
-                    accepted[run_start..k].fill(true);
-                    steps_seen.extend(steps);
+            // Steps between neighbours in font sizes: `Some(None)` when sideways glyphs
+            // fill the gap, `None` when the gap breaks the run.
+            let gap = |k: usize| {
+                let (l, g) = (&glyphs[col[k - 1]], &glyphs[col[k]]);
+                let size = l.size.max(g.size);
+                let d = g.y - l.y;
+                let filled = bridged(c0, l, g);
+                if (0.8 * size..=2.2 * size).contains(&d) && !filled {
+                    Some(Some(d / g.size))
+                } else if d > 0.8 * size && d <= 12.0 * size && filled {
+                    Some(None)
+                } else {
+                    None
                 }
-            }
-            run_start = k;
-        }
-        if steps_seen.is_empty() {
-            continue;
-        }
-        // Short pieces of the same column (cut by digits or Latin drawn sideways) join it.
-        loop {
-            let mut grew = false;
-            for k in 0..col.len() {
-                if accepted[k] {
+            };
+            // Runs of glyphs about one em apart; the column is real once one run is long
+            // and tight enough, and not a table column beside horizontal words.
+            let mut accepted = vec![false; col.len()];
+            let mut steps_seen: Vec<f64> = Vec::new();
+            let mut any = false;
+            let mut run_start = 0;
+            for k in 1..=col.len() {
+                if k < col.len() && gap(k).is_some() {
                     continue;
                 }
-                let g = &glyphs[col[k]];
-                let near = [k.checked_sub(1), Some(k + 1)]
-                    .into_iter()
-                    .flatten()
-                    .filter(|&j| j < col.len() && accepted[j])
-                    .any(|j| (glyphs[col[j]].y - g.y).abs() <= 8.0 * g.size);
-                if near {
-                    accepted[k] = true;
-                    grew = true;
+                let run = &col[run_start..k];
+                let cjk = run.iter().filter(|&&i| is_cjk(&glyphs[i].text)).count();
+                let worded = run.iter().filter(|&&i| beside_word[i]).count();
+                let (top, bottom) = (glyphs[run[0]].y, glyphs[run[run.len() - 1]].y);
+                if cjk >= min_stack && 2 * worded <= run.len() && bottom >= area.2 && top <= area.3
+                {
+                    let steps: Vec<Option<f64>> =
+                        (run_start + 1..k).map(|j| gap(j).flatten()).collect();
+                    // A gap the sideways glyphs fill counts as a usual step.
+                    if median(steps.iter().map(|s| s.unwrap_or(1.0)).collect()) <= STACK_STEP {
+                        accepted[run_start..k].fill(true);
+                        steps_seen.extend(steps.into_iter().flatten());
+                        any = true;
+                    }
+                }
+                run_start = k;
+            }
+            if !any {
+                continue;
+            }
+            // Short pieces of the same column (cut by digits or Latin drawn sideways) join it.
+            loop {
+                let mut grew = false;
+                for k in 0..col.len() {
+                    if accepted[k] {
+                        continue;
+                    }
+                    let g = &glyphs[col[k]];
+                    let near = [k.checked_sub(1), Some(k + 1)]
+                        .into_iter()
+                        .flatten()
+                        .filter(|&j| j < col.len() && accepted[j])
+                        .any(|j| (glyphs[col[j]].y - g.y).abs() <= 8.0 * g.size);
+                    if near {
+                        accepted[k] = true;
+                        grew = true;
+                    }
+                }
+                if !grew {
+                    break;
                 }
             }
-            if !grew {
-                break;
+            // The usual advance down the column, so neighbours join into words.
+            let step = steps_seen.iter().copied().fold(f64::INFINITY, f64::min);
+            let step = if step.is_finite() { step } else { 1.0 };
+            let members: Vec<usize> = col
+                .iter()
+                .zip(&accepted)
+                .filter(|(_, &a)| a)
+                .map(|(&i, _)| i)
+                .collect();
+            for &k in &members {
+                used[k] = true;
             }
+            let n = members.len() as f64;
+            let ys = members.iter().map(|&k| glyphs[k].y);
+            cols.push(Col {
+                centre: members.iter().map(|&k| centre(&glyphs[k])).sum::<f64>() / n,
+                size: median(members.iter().map(|&k| glyphs[k].size).collect()),
+                top: ys.clone().fold(f64::INFINITY, f64::min),
+                bottom: ys.fold(f64::NEG_INFINITY, f64::max),
+                step,
+                members,
+            });
         }
-        // The usual advance down the column, so neighbours join into words.
-        let step = steps_seen.iter().copied().fold(f64::INFINITY, f64::min);
-        let members: Vec<usize> = col
-            .iter()
-            .zip(&accepted)
-            .filter(|(_, &a)| a)
-            .map(|(&i, _)| i)
-            .collect();
-        let n = members.len() as f64;
-        let ys = members.iter().map(|&k| glyphs[k].y);
-        cols.push(Col {
-            centre: members.iter().map(|&k| centre(&glyphs[k])).sum::<f64>() / n,
-            size: median(members.iter().map(|&k| glyphs[k].size).collect()),
-            top: ys.clone().fold(f64::INFINITY, f64::min),
-            bottom: ys.fold(f64::NEG_INFINITY, f64::max),
-            step,
-            members,
-        });
     }
     // Ruby: glyphs at most `RUBY_SIZE` of a column's size right beside it, along its
     // length. A run of them may have stacked into a column of its own.
@@ -1370,7 +1457,7 @@ mod tests {
                 ));
             }
         }
-        assert!(stacked_columns(&mut grid.clone(), 400.0).is_empty());
+        assert!(stacked_columns(&mut grid.clone(), &[], 400.0).is_empty());
         assert_eq!(page(grid).text(), lines.join("\n"));
         // A table of one-character cells: rows are taller than a column's step.
         let mut table = Vec::new();
@@ -1383,7 +1470,7 @@ mod tests {
                 ));
             }
         }
-        assert!(stacked_columns(&mut table.clone(), 400.0).is_empty());
+        assert!(stacked_columns(&mut table.clone(), &[], 400.0).is_empty());
         let text = page(table).text();
         for cells in ["甲 | 乙", "丙 | 丁", "戊 | 己", "庚 | 辛"] {
             assert!(
