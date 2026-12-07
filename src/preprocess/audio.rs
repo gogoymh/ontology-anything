@@ -1,9 +1,7 @@
-use std::process::Command;
-
 use crate::config::PreprocessingConfig;
 use crate::error::{EngineError, Result};
 use crate::ir::{Modality, Provenance};
-use crate::preprocess::{AudioPayload, MultimodalChunk, PreprocessedInput};
+use crate::preprocess::{ffmpeg, AudioPayload, MultimodalChunk, PreprocessedInput};
 
 pub fn preprocess_audio(
     data: &[u8],
@@ -22,23 +20,21 @@ pub fn preprocess_audio(
     std::fs::write(&in_path, data)
         .map_err(|e| EngineError::Internal(format!("write temp audio failed: {e}")))?;
 
-    let output = Command::new("ffmpeg")
-        .args([
-            "-y",
-            "-v",
-            "error",
-            "-i",
-            in_path.to_str().unwrap_or_default(),
-            "-ac",
-            "1",
-            "-ar",
-            "16000",
-            "-f",
-            "wav",
-            out_path.to_str().unwrap_or_default(),
-        ])
-        .output()
-        .map_err(|e| EngineError::Internal(format!("failed to invoke ffmpeg: {e}")))?;
+    let output = ffmpeg::run(&[
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        in_path.to_str().unwrap_or_default(),
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-f",
+        "wav",
+        out_path.to_str().unwrap_or_default(),
+    ])
+    .map_err(|e| EngineError::Internal(format!("failed to invoke ffmpeg: {e}")))?;
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
@@ -48,7 +44,10 @@ pub fn preprocess_audio(
         )));
     }
 
-    preprocess_wav_file(&out_path, detected_mime, cfg)
+    let input = preprocess_wav_file(&out_path, detected_mime, cfg)?;
+    // The normalize run decoded the whole track.
+    ffmpeg::charge_media(input.duration_ms.unwrap_or(0));
+    Ok(input)
 }
 
 /// Splits a WAV file on disk without loading it whole: the header is read first, then

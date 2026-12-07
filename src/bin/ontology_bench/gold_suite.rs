@@ -28,6 +28,7 @@ use ontology_engine::pipeline::grounded_v2::{
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
 use ontology_engine::pipeline::grounded_v5::{GroundedV5Config, GroundedV5Strategy};
+use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
 use ontology_engine::provider::{
@@ -255,6 +256,12 @@ struct WorkerDoc {
     /// where one document at a time owns the allocator.
     #[serde(default)]
     allocs: u64,
+    /// ffmpeg runs this extraction started and the media milliseconds they decoded;
+    /// recorded by the sequential memory run like `allocs`.
+    #[serde(default)]
+    ffmpeg_runs: u64,
+    #[serde(default)]
+    ffmpeg_media_ms: u64,
     output: DocOutput,
 }
 
@@ -410,6 +417,7 @@ async fn run_doc(
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     let allocs_base = heap::allocs();
+    let ffmpeg_base = ffmpeg::work();
     // Cold path: a fresh strategy (empty chunk cache) for every document.
     let mut gcfg = GroundedV2Config {
         levers,
@@ -446,13 +454,14 @@ async fn run_doc(
         .extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts)
         .await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
-    let (peak_heap_bytes, allocs) = if measure_heap {
+    let (peak_heap_bytes, allocs, ff) = if measure_heap {
         (
             heap::peak().saturating_sub(heap_base) as u64,
             heap::allocs().saturating_sub(allocs_base) as u64,
+            ffmpeg::work().since(ffmpeg_base),
         )
     } else {
-        (0, 0)
+        (0, 0, ffmpeg::Work::default())
     };
     // Scoring happens outside the memory window.
     let res = res.and_then(|b| {
@@ -482,6 +491,8 @@ async fn run_doc(
         stats,
         peak_heap_bytes,
         allocs,
+        ffmpeg_runs: ff.runs,
+        ffmpeg_media_ms: ff.media_ms,
         ..Default::default()
     };
     match res {
@@ -506,8 +517,13 @@ async fn run_doc(
         wd.cost_usd,
         if measure_heap {
             format!(
-                "  heap {:>7.1} KiB  allocs {allocs}",
-                peak_heap_bytes as f64 / 1024.0
+                "  heap {:>7.1} KiB  allocs {allocs}{}",
+                peak_heap_bytes as f64 / 1024.0,
+                if ff.runs > 0 {
+                    format!("  ffmpeg {} runs / {} ms media", ff.runs, ff.media_ms)
+                } else {
+                    String::new()
+                }
             )
         } else {
             String::new()
@@ -802,31 +818,55 @@ fn metrics(split: &LoadedSplit, run: &WorkerResult, outputs: Option<Vec<DocOutpu
 /// the allocation count of the sequential memory run, which is the same on every run and
 /// every machine. 100 ns is the slow end of what text and structured documents measured
 /// on an Apple M-series release build (50-100 ns per allocation, 2-3 ms for a median
-/// document), so the charge rounds latency up, never down. ffmpeg runs for audio and video
-/// happen outside the allocator and are not charged; those documents wait about 10 s on
-/// model calls, so the gap stays under 1%.
+/// document), so the charge rounds latency up, never down.
 pub const LOCAL_NS_PER_ALLOC: f64 = 100.0;
 
-/// Adds each document's local compute (its allocation count in the memory run times
-/// `LOCAL_NS_PER_ALLOC`) to its virtual-clock latency in the timed run.
+/// ffmpeg runs outside the allocator, in its own process, so audio and video documents
+/// are charged from the ffmpeg work the memory run counted instead: a start-up cost per
+/// run plus a decode cost per second of media the runs decoded. Both counts are the same
+/// on every run and every machine. Measured on an Apple M-series machine with Homebrew
+/// ffmpeg 9 over the 30 gold audio and video documents: `ffmpeg -version` alone takes
+/// 20 ms; the release memory run spends 19-25 ms end to end on an 11-16 s mp3 (one run)
+/// and 63-79 ms on a 20 s mp4 (a frame run and an audio run). 20 ms + 1 ms per media
+/// second charges 31-36 ms for that audio and 80 ms for that video, so like
+/// `LOCAL_NS_PER_ALLOC` the charge rounds latency up, never down.
+pub const FFMPEG_MS_PER_RUN: f64 = 20.0;
+pub const FFMPEG_MS_PER_MEDIA_SEC: f64 = 1.0;
+
+fn ffmpeg_ms(runs: u64, media_ms: u64) -> f64 {
+    runs as f64 * FFMPEG_MS_PER_RUN + media_ms as f64 / 1000.0 * FFMPEG_MS_PER_MEDIA_SEC
+}
+
+/// Adds each document's local compute to its virtual-clock latency in the timed run: its
+/// allocation count in the memory run times `LOCAL_NS_PER_ALLOC`, plus its ffmpeg work
+/// (`ffmpeg_ms`).
 fn charge_local_compute(run: &mut WorkerResult, memory_run: &WorkerResult) {
-    let allocs: std::collections::HashMap<&str, u64> = memory_run
-        .docs
-        .iter()
-        .map(|d| (d.id.as_str(), d.allocs))
-        .collect();
-    let (mut charged_ms, mut total_allocs) = (0.0, 0u64);
+    let counts: HashMap<&str, &WorkerDoc> =
+        memory_run.docs.iter().map(|d| (d.id.as_str(), d)).collect();
+    let (mut alloc_ms, mut ff_ms) = (0.0, 0.0);
+    let (mut total_allocs, mut ff_runs, mut ff_media_ms) = (0u64, 0u64, 0u64);
     for d in &mut run.docs {
-        let n = allocs.get(d.id.as_str()).copied().unwrap_or(0);
-        let ms = local_compute_ms(n);
-        d.allocs = n;
-        d.latency_ms += ms;
-        charged_ms += ms;
-        total_allocs += n;
+        let Some(m) = counts.get(d.id.as_str()) else {
+            continue;
+        };
+        let (a, f) = (
+            local_compute_ms(m.allocs),
+            ffmpeg_ms(m.ffmpeg_runs, m.ffmpeg_media_ms),
+        );
+        d.allocs = m.allocs;
+        d.ffmpeg_runs = m.ffmpeg_runs;
+        d.ffmpeg_media_ms = m.ffmpeg_media_ms;
+        d.latency_ms += a + f;
+        alloc_ms += a;
+        ff_ms += f;
+        total_allocs += m.allocs;
+        ff_runs += m.ffmpeg_runs;
+        ff_media_ms += m.ffmpeg_media_ms;
     }
     let wall_ms: f64 = memory_run.docs.iter().map(|d| d.latency_ms).sum();
     eprintln!(
-        "  local compute: {total_allocs} allocations x {LOCAL_NS_PER_ALLOC} ns = {charged_ms:.1} ms charged on the virtual clock (memory run wall: {wall_ms:.1} ms, ffmpeg included)"
+        "  local compute: {total_allocs} allocations x {LOCAL_NS_PER_ALLOC} ns = {alloc_ms:.1} ms + {ff_runs} ffmpeg runs x {FFMPEG_MS_PER_RUN} ms + {:.1} s media x {FFMPEG_MS_PER_MEDIA_SEC} ms/s = {ff_ms:.1} ms charged on the virtual clock (memory run wall: {wall_ms:.1} ms)",
+        ff_media_ms as f64 / 1000.0
     );
 }
 
@@ -1414,7 +1454,7 @@ fn verdict(a: &Args) {
         split: a.split.clone(),
         docs: split.split.docs.len(),
         latency_clock: format!(
-            "virtual: recorded cassette latency on the critical path + {LOCAL_NS_PER_ALLOC} ns of local compute per allocation"
+            "virtual: recorded cassette latency on the critical path + {LOCAL_NS_PER_ALLOC} ns of local compute per allocation + ffmpeg at {FFMPEG_MS_PER_RUN} ms per run and {FFMPEG_MS_PER_MEDIA_SEC} ms per decoded media second"
         ),
         output_facts: m.accuracy.output_facts,
         unsupported: m.accuracy.unsupported,
@@ -1793,5 +1833,50 @@ pub async fn run(raw: &[String]) {
         compare(&a);
     } else {
         verdict(&a);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The ffmpeg charge for the gold set's media stays inside what ffmpeg measured on
+    /// it (see `FFMPEG_MS_PER_RUN`): one normalize run for 11.3-15.6 s of mp3, and a
+    /// frame run plus an audio run that each decode a 20 s mp4.
+    #[test]
+    fn ffmpeg_charge_matches_measured_ffmpeg_time() {
+        for media_ms in [11_290, 15_560] {
+            let ms = ffmpeg_ms(1, media_ms);
+            assert!(
+                (25.0..=36.0).contains(&ms),
+                "audio {media_ms} ms -> {ms} ms"
+            );
+        }
+        let video = ffmpeg_ms(2, 2 * 20_000);
+        assert!((72.0..=100.0).contains(&video), "video -> {video} ms");
+        assert_eq!(ffmpeg_ms(0, 0), 0.0, "documents without ffmpeg pay nothing");
+    }
+
+    #[test]
+    fn ffmpeg_charge_lands_on_the_virtual_clock() {
+        let doc = |id: &str, latency_ms, runs, media_ms| WorkerDoc {
+            id: id.into(),
+            latency_ms,
+            ffmpeg_runs: runs,
+            ffmpeg_media_ms: media_ms,
+            ..Default::default()
+        };
+        let mut run = WorkerResult {
+            docs: vec![doc("text", 0.0, 0, 0), doc("video", 10_000.0, 0, 0)],
+            ..Default::default()
+        };
+        let memory = WorkerResult {
+            docs: vec![doc("text", 3.0, 0, 0), doc("video", 90.0, 2, 40_000)],
+            ..Default::default()
+        };
+        charge_local_compute(&mut run, &memory);
+        assert_eq!(run.docs[0].latency_ms, 0.0);
+        assert_eq!(run.docs[1].latency_ms, 10_080.0);
+        assert_eq!(run.docs[1].ffmpeg_runs, 2);
     }
 }
