@@ -190,20 +190,37 @@ curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final
 
 ## Use it from your agent
 
-Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Install the skill and they learn the flags, the schema format, and how to read `held` facts and provenance:
+`skills/ontology-anything/SKILL.md` follows the open [Agent Skills](https://agentskills.io) format, so coding agents load the same instructions for flags, schemas, `held` facts, and provenance:
 
 ```bash
-ontology-anything skill install          # writes ~/.claude/skills/ontology-anything/SKILL.md
+ontology-anything skill install                    # writes ~/.agents/skills plus any detected agent
+ontology-anything skill install --agent codex      # or claude, cursor, gemini, opencode, copilot, windsurf, all
+ontology-anything skill install --project          # writes .agents/skills in the current repo
+ontology-anything skill install --dir /custom/path # any other skills folder
 ```
 
-Or install it as a Claude Code plugin:
+| Agent | Flag | Personal path | Project path (`--project`) |
+|---|---|---|---|
+| Agent Skills standard *(Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf)* | `--agent agents` | `~/.agents/skills/ontology-anything/` | `.agents/skills/ontology-anything/` |
+| Claude Code | `--agent claude` | `~/.claude/skills/ontology-anything/` | `.claude/skills/ontology-anything/` |
+| OpenAI Codex | `--agent codex` | `~/.codex/skills/ontology-anything/` | `.codex/skills/ontology-anything/` |
+| Cursor | `--agent cursor` | `~/.cursor/skills/ontology-anything/` | `.cursor/skills/ontology-anything/` |
+| Gemini CLI | `--agent gemini` | `~/.gemini/skills/ontology-anything/` | `.gemini/skills/ontology-anything/` |
+| OpenCode | `--agent opencode` | `~/.config/opencode/skills/ontology-anything/` | `.opencode/skills/ontology-anything/` |
+| GitHub Copilot | `--agent copilot` | `~/.copilot/skills/ontology-anything/` | `.github/skills/ontology-anything/` |
+| Windsurf | `--agent windsurf` | `~/.codeium/windsurf/skills/ontology-anything/` | `.windsurf/skills/ontology-anything/` |
+
+`ontology-anything doctor` checks all of these paths and reports where the skill is installed. For agents that read a single instruction file instead of `SKILL.md`, run `ontology-anything skill show` and paste the output into `AGENTS.md` or your system prompt.
+
+<details>
+<summary><strong>Claude Code plugin</strong> (optional)</summary>
 
 ```text
 /plugin marketplace add gogoymh/ontology-anything
 /plugin install ontology-anything@ontology-anything
 ```
 
-For other agents, `ontology-anything skill show` prints the same instructions to paste into your `AGENTS.md`.
+</details>
 
 ## How It Works
 
@@ -614,13 +631,13 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 
 ```text
 .
-├── .claude-plugin/          # Claude Code plugin and marketplace manifests
+├── .claude-plugin/          # Optional Claude Code plugin and marketplace manifests
 ├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
 ├── config.example.toml      # Reference config
 ├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML to located segments (lib + CLI)
 ├── Dockerfile               # Server image with ffmpeg
 ├── examples/                # Sample table and YAML schema to try --offline
-├── skills/ontology-anything # Agent skill, embedded in the binary
+├── skills/ontology-anything # Cross-agent Agent Skill (SKILL.md), embedded in the binary
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
 ├── docs/                    # Benchmark guide, results, PRD, assets

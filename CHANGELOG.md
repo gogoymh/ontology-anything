@@ -34,6 +34,7 @@ All notable changes to this project are listed here. The format follows
 - CI on Linux, macOS and Windows, benchmark gates, release binaries for five targets, and a Docker image.
 
 ### Changed
+- `ontology-anything skill install` now defaults to the cross-agent `~/.agents/skills` folder plus any detected coding agent (`~/.claude`, `~/.codex`, `~/.cursor`, `~/.gemini`, `~/.config/opencode`, `~/.copilot`, `~/.codeium/windsurf`), and adds `--agent <name|all>` and `--project`. `ontology-anything doctor` now checks all supported personal and project skill folders instead of only `~/.claude/skills`.
 - The crate is now published as `ontology-anything` (the library is still imported as `ontology_engine`).
 - When the header-mapping model call fails, `grounded_v2` keeps the columns Rust could map instead of failing the whole document.
 
