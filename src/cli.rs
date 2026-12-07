@@ -4,7 +4,7 @@
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use tracing::info;
+use tracing::{debug, info};
 
 use crate::config::EngineConfig;
 use crate::error::{EngineError, Result};
@@ -14,8 +14,9 @@ use crate::schema::OntologySchema;
 pub const SKILL_MD: &str = include_str!("../skills/ontology-anything/SKILL.md");
 pub const SKILL_NAME: &str = "ontology-anything";
 
-/// Guesses a MIME type from the file extension. Binary media is still detected by
-/// magic bytes later; this mostly tells text, CSV, Markdown, JSON and YAML apart.
+/// Guesses a MIME type from the file extension. Binary media and documents are still
+/// detected by magic bytes later; this mostly tells text, CSV, Markdown, JSON and YAML
+/// apart, and marks `.eml` files as e-mail.
 pub fn content_type_for(path: &Path) -> Option<&'static str> {
     let ext = path.extension()?.to_str()?.to_ascii_lowercase();
     Some(match ext.as_str() {
@@ -30,6 +31,15 @@ pub fn content_type_for(path: &Path) -> Option<&'static str> {
         "png" => "image/png",
         "jpg" | "jpeg" => "image/jpeg",
         "webp" => "image/webp",
+        "gif" => "image/gif",
+        "bmp" => "image/bmp",
+        "tif" | "tiff" => "image/tiff",
+        "pdf" => "application/pdf",
+        "docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "pptx" => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "epub" => "application/epub+zip",
+        "eml" => "message/rfc822",
         "wav" => "audio/wav",
         "mp3" => "audio/mpeg",
         "m4a" => "audio/mp4",
@@ -41,6 +51,102 @@ pub fn content_type_for(path: &Path) -> Option<&'static str> {
         "mkv" => "video/x-matroska",
         _ => return None,
     })
+}
+
+/// Files under `dir`, recursively and sorted, skipping hidden entries (names that start
+/// with `.`) and symlinked folders. Each file comes with its MIME guess; `None` means
+/// the extension is not a supported input.
+pub fn walk_inputs(dir: &Path) -> Result<Vec<(PathBuf, Option<&'static str>)>> {
+    fn visit(dir: &Path, out: &mut Vec<(PathBuf, Option<&'static str>)>) -> std::io::Result<()> {
+        let mut entries: Vec<_> = std::fs::read_dir(dir)?.flatten().collect();
+        entries.sort_by_key(|e| e.file_name());
+        for e in entries {
+            let name = e.file_name();
+            if name.to_string_lossy().starts_with('.') {
+                debug!(path = %e.path().display(), "hidden entry skipped");
+                continue;
+            }
+            let ft = e.file_type()?;
+            let path = e.path();
+            if ft.is_dir() {
+                visit(&path, out)?;
+            } else if ft.is_file() || (ft.is_symlink() && path.is_file()) {
+                let ct = content_type_for(&path);
+                out.push((path, ct));
+            }
+        }
+        Ok(())
+    }
+    let mut out = Vec::new();
+    visit(dir, &mut out).map_err(|e| EngineError::BadRequest(format!("cannot read folder {}: {e}", dir.display())))?;
+    Ok(out)
+}
+
+/// True for `http://` and `https://` inputs.
+pub fn is_url(s: &str) -> bool {
+    let l = s.get(..8).unwrap_or(s).to_ascii_lowercase();
+    l.starts_with("http://") || l.starts_with("https://")
+}
+
+/// A downloaded input: its bytes, the MIME type the server sent (generic binary types
+/// dropped), and a file name taken from the URL path.
+pub struct Download {
+    pub bytes: Vec<u8>,
+    pub content_type: Option<String>,
+    pub filename: String,
+}
+
+/// Downloads `url`, refusing bodies over `max_bytes` (checked against Content-Length
+/// first, then while streaming).
+pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
+    let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(120))
+        .user_agent(concat!("ontology-anything/", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| EngineError::Internal(format!("cannot build HTTP client: {e}")))?;
+    info!(url, "download started");
+    let mut resp = client
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| EngineError::BadRequest(format!("cannot download {url}: {e}")))?;
+    let status = resp.status();
+    if !status.is_success() {
+        return Err(EngineError::BadRequest(format!("cannot download {url}: HTTP {status}")));
+    }
+    if let Some(len) = resp.content_length() {
+        if len as usize > max_bytes {
+            return Err(EngineError::PayloadTooLarge(format!("{url} is {len} bytes; the limit is {max_bytes}")));
+        }
+    }
+    let content_type = resp
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .map(|v| v.split(';').next().unwrap_or("").trim().to_ascii_lowercase())
+        .filter(|v| !v.is_empty() && !matches!(v.as_str(), "application/octet-stream" | "binary/octet-stream" | "application/x-download"));
+    let path = resp.url().path().to_string();
+    let filename = path
+        .rsplit('/')
+        .find(|s| !s.is_empty())
+        .map(str::to_string)
+        .or_else(|| resp.url().host_str().map(str::to_string))
+        .unwrap_or_else(|| "download".to_string());
+    let mut bytes = Vec::new();
+    while let Some(chunk) = resp
+        .chunk()
+        .await
+        .map_err(|e| EngineError::BadRequest(format!("download of {url} failed: {e}")))?
+    {
+        if bytes.len() + chunk.len() > max_bytes {
+            return Err(EngineError::PayloadTooLarge(format!("{url} is larger than the {max_bytes}-byte limit")));
+        }
+        bytes.extend_from_slice(&chunk);
+    }
+    // The server's type wins; a known file extension fills in when it sent none.
+    let content_type = content_type.or_else(|| content_type_for(Path::new(&filename)).map(str::to_string));
+    info!(url, bytes = bytes.len(), content_type = content_type.as_deref().unwrap_or("auto"), file = %filename, "download finished");
+    Ok(Download { bytes, content_type, filename })
 }
 
 /// Loads an ontology schema from a JSON or YAML file and validates it.
@@ -173,6 +279,16 @@ mod tests {
         assert_eq!(content_type_for(Path::new("a.CSV")), Some("text/csv"));
         assert_eq!(content_type_for(Path::new("a.yml")), Some("application/yaml"));
         assert_eq!(content_type_for(Path::new("a")), None);
+    }
+
+    #[test]
+    fn guesses_document_and_new_image_types() {
+        assert_eq!(content_type_for(Path::new("r.PDF")), Some("application/pdf"));
+        assert_eq!(content_type_for(Path::new("a.xlsx")), Some("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+        assert_eq!(content_type_for(Path::new("m.eml")), Some("message/rfc822"));
+        assert_eq!(content_type_for(Path::new("s.tif")), Some("image/tiff"));
+        assert!(is_url("HTTPS://example.com/a.pdf"));
+        assert!(!is_url("docs/a.pdf"));
     }
 
     #[test]

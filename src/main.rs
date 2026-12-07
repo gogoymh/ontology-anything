@@ -6,7 +6,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
-use tracing::{error, info};
+use tracing::{error, info, warn};
 use tracing_subscriber::EnvFilter;
 
 use ontology_engine::api::grpc::GrpcOntologyService;
@@ -22,7 +22,7 @@ use ontology_engine::schema::{ExtractionOptions, OutputFormat, ProviderOptions, 
     name = "ontology-anything",
     version,
     about = "Turn any data into a verified ontology",
-    long_about = "Turn text, images, audio and video into schema-grounded entities and relations \
+    long_about = "Turn text, documents (PDF, Office, EPUB, e-mail), images, audio and video into schema-grounded entities and relations \
                   with provenance for every fact.\n\nRun without a subcommand to start the server."
 )]
 struct Cli {
@@ -32,7 +32,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Extract an ontology from a file and print it as JSON
+    /// Extract an ontology from a file, folder or URL and print it as JSON
     Extract(ExtractArgs),
     /// Run the HTTP (:8080) and gRPC (:50051) server
     Serve,
@@ -61,7 +61,7 @@ enum SkillCmd {
 
 #[derive(clap::Args)]
 struct ExtractArgs {
-    /// Input file, or `-` for stdin
+    /// Input file, folder (every supported file, JSON Lines out), http(s) URL, or `-` for stdin
     file: PathBuf,
     /// Output format
     #[arg(short, long, value_enum, default_value_t = Format::PropertyGraph)]
@@ -199,25 +199,6 @@ async fn serve() -> AnyResult<ExitCode> {
 }
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
-    let stdin = args.file == Path::new("-");
-    let data = if stdin {
-        let mut buf = Vec::new();
-        std::io::stdin().read_to_end(&mut buf)?;
-        buf
-    } else {
-        std::fs::read(&args.file)
-            .map_err(|e| format!("cannot read {}: {e}", args.file.display()))?
-    };
-    let filename = if stdin {
-        "stdin".to_string()
-    } else {
-        args.file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
-    };
-    let content_type = args
-        .content_type
-        .clone()
-        .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
-
     let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
     let schema_mode = match (args.mode, schema.is_some()) {
         (Some(Mode::Strict), _) => SchemaMode::Strict,
@@ -243,36 +224,127 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let mut config = EngineConfig::from_env_or_file()?;
     config.limits.sync_max_bytes = config.limits.sync_max_bytes.max(config.limits.async_max_bytes);
     config.limits.sync_max_media_secs = u64::MAX / 1000;
+    let max_download = config.limits.async_max_bytes;
     let engine = Arc::new(OntologyEngine::new(config)?);
     if args.offline {
         engine.register_provider(Arc::new(OfflineProvider), true);
     }
+
+    let input = args.file.to_string_lossy().into_owned();
+    if cli::is_url(&input) {
+        let dl = cli::download(&input, max_download).await?;
+        let content_type = args.content_type.clone().or(dl.content_type);
+        let json = extract_one(&engine, &dl.bytes, dl.filename, content_type, options.clone(), &args).await?;
+        return write_json(&args, &json);
+    }
+    if args.file.is_dir() {
+        return extract_dir(&engine, &args, options).await;
+    }
+
+    let stdin = args.file == Path::new("-");
+    let data = if stdin {
+        let mut buf = Vec::new();
+        std::io::stdin().read_to_end(&mut buf)?;
+        buf
+    } else {
+        std::fs::read(&args.file)
+            .map_err(|e| format!("cannot read {}: {e}", args.file.display()))?
+    };
+    let filename = if stdin {
+        "stdin".to_string()
+    } else {
+        args.file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+    };
+    let content_type = args
+        .content_type
+        .clone()
+        .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
+    let json = extract_one(&engine, &data, filename, content_type, options, &args).await?;
+    write_json(&args, &json)
+}
+
+async fn extract_one(
+    engine: &Arc<OntologyEngine>,
+    data: &[u8],
+    filename: String,
+    content_type: Option<String>,
+    options: ExtractionOptions,
+    args: &ExtractArgs,
+) -> AnyResult<serde_json::Value> {
     info!(
         file = %filename,
         bytes = data.len(),
         content_type = content_type.as_deref().unwrap_or("auto"),
-        mode = schema_mode.as_str(),
+        mode = options.schema_mode.as_str(),
         offline = args.offline,
         "extract started"
     );
+    let json = engine.extract_sync(data, filename.clone(), content_type, options).await?;
+    let count = |k: &str| json.get(k).and_then(|v| v.as_array()).map_or(0, |a| a.len());
+    info!(file = %filename, entities = count("entities"), relations = count("relations"), "extract finished");
+    Ok(json)
+}
 
-    let json = engine.extract_sync(&data, filename, content_type, options).await?;
+fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCode> {
     let pretty = args.pretty || (args.output.is_none() && std::io::stdout().is_terminal());
-    let mut bytes = if pretty { serde_json::to_vec_pretty(&json)? } else { serde_json::to_vec(&json)? };
+    let mut bytes = if pretty { serde_json::to_vec_pretty(json)? } else { serde_json::to_vec(json)? };
     bytes.push(b'\n');
-
     match &args.output {
         Some(path) => std::fs::write(path, &bytes)
             .map_err(|e| format!("cannot write {}: {e}", path.display()))?,
         None => std::io::stdout().lock().write_all(&bytes)?,
     }
-    let count = |k: &str| json.get(k).and_then(|v| v.as_array()).map_or(0, |a| a.len());
-    info!(
-        entities = count("entities"),
-        relations = count("relations"),
-        output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()),
-        "extract finished"
-    );
+    info!(output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()), "output written");
+    Ok(ExitCode::SUCCESS)
+}
+
+/// Folder input: every supported file, one JSON object per line
+/// (`{"file": ..., "ontology": ...}` or `{"file": ..., "error": ...}`), in path order.
+/// Hidden files and unsupported types are skipped with a log line. Fails only when no
+/// file could be extracted.
+async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: ExtractionOptions) -> AnyResult<ExitCode> {
+    let files = cli::walk_inputs(&args.file)?;
+    let mut out: Box<dyn Write> = match &args.output {
+        Some(path) => Box::new(std::io::BufWriter::new(
+            std::fs::File::create(path).map_err(|e| format!("cannot write {}: {e}", path.display()))?,
+        )),
+        None => Box::new(std::io::stdout().lock()),
+    };
+    let (mut ok, mut failed, mut skipped) = (0usize, 0usize, 0usize);
+    for (path, ct) in files {
+        let rel = path.strip_prefix(&args.file).unwrap_or(&path).to_string_lossy().replace('\\', "/");
+        let Some(ct) = ct else {
+            warn!(file = %rel, "skipped: unsupported file type");
+            skipped += 1;
+            continue;
+        };
+        let content_type = args.content_type.clone().unwrap_or_else(|| ct.to_string());
+        let line = match std::fs::read(&path) {
+            Err(e) => Err(format!("cannot read {rel}: {e}")),
+            Ok(data) => {
+                let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                extract_one(engine, &data, name, Some(content_type), options.clone(), args).await.map_err(|e| e.to_string())
+            }
+        };
+        let row = match line {
+            Ok(json) => {
+                ok += 1;
+                serde_json::json!({ "file": rel, "ontology": json })
+            }
+            Err(e) => {
+                failed += 1;
+                warn!(file = %rel, error = %e, "file failed");
+                serde_json::json!({ "file": rel, "error": e })
+            }
+        };
+        serde_json::to_writer(&mut out, &row)?;
+        out.write_all(b"\n")?;
+    }
+    out.flush()?;
+    info!(folder = %args.file.display(), ok, failed, skipped, "folder extract finished");
+    if ok == 0 {
+        return Err(format!("no file in {} could be extracted ({failed} failed, {skipped} skipped)", args.file.display()).into());
+    }
     Ok(ExitCode::SUCCESS)
 }
 

@@ -369,6 +369,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 evidence: Some(format!("segment {i}")),
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             }],
             confidence: None,
         });
@@ -393,6 +394,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 evidence: Some(format!("relation {i}")),
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             }],
             confidence: None,
         });

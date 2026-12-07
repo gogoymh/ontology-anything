@@ -7,6 +7,11 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- Document input: PDF, DOCX, PPTX, XLSX, EPUB and EML, through the new `oa-convert` workspace crate (pure Rust, usable on its own as a library or the `oa-convert` CLI). It is behind the default-on `documents` cargo feature.
+- Provenance can carry `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` and `section`. Unset fields stay out of the JSON, so earlier outputs are byte-identical. auto-ontology-mcp `_locator` uses them too.
+- The engine sends a PDF page with no text layer through the image path, using the page's embedded image. Rust parses each XLSX sheet as a CSV table, so `--offline` works on spreadsheets.
+- GIF, BMP and TIFF images.
+- `extract <folder>` writes one JSON line per supported file. `extract <https://...>` downloads the input first.
 - `ontology-anything` command line: `extract` a file to JSON without running a server, `serve` the HTTP and gRPC API, `doctor` to check config, API key and `ffmpeg`, and `skill install` to set up the agent skill.
 - `extract --offline` parses CSV, TSV, JSON, JSONL, YAML and Markdown tables with zero model calls and no network.
 - Claude Code plugin (`.claude-plugin/`) and agent skill (`skills/ontology-anything/SKILL.md`).

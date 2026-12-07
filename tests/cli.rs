@@ -167,3 +167,117 @@ fn plugin_manifests_are_valid() {
         assert_eq!(v["name"], "ontology-anything", "{f}");
     }
 }
+
+#[path = "../crates/oa-convert/tests/fixtures/mod.rs"]
+mod fixtures;
+
+/// Serves one HTTP response on a local port and returns the base URL.
+fn serve_once(content_type: &'static str, body: Vec<u8>) -> String {
+    use std::io::Read;
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    std::thread::spawn(move || {
+        if let Ok((mut s, _)) = listener.accept() {
+            let mut buf = [0u8; 4096];
+            let _ = s.read(&mut buf);
+            let head = format!("HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+            let _ = s.write_all(head.as_bytes());
+            let _ = s.write_all(&body);
+        }
+    });
+    format!("http://{addr}")
+}
+
+fn bin_no_proxy() -> Command {
+    let mut c = bin();
+    for k in ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"] {
+        c.env_remove(k);
+    }
+    c
+}
+
+#[test]
+fn extracts_from_a_url() {
+    let base = serve_once("text/csv; charset=utf-8", std::fs::read("examples/team.csv").unwrap());
+    let out = bin_no_proxy()
+        .args(["extract", &format!("{base}/data/team"), "--offline", "--schema", "examples/team.schema.yaml", "-m", "strict"])
+        .output()
+        .unwrap();
+    let doc = json(&out);
+    assert_eq!(doc["entities"].as_array().unwrap().len(), 11);
+}
+
+#[cfg(feature = "documents")]
+#[test]
+fn url_format_comes_from_magic_bytes_when_the_server_is_vague() {
+    let csv = std::fs::read_to_string("examples/team.csv").unwrap();
+    let rows: Vec<Vec<&str>> = csv.lines().map(|l| l.split(',').collect()).collect();
+    let rows: Vec<&[&str]> = rows.iter().map(Vec::as_slice).collect();
+    let base = serve_once("application/octet-stream", fixtures::xlsx(&[("Team", &rows)]));
+    let out = bin_no_proxy()
+        .args(["extract", &format!("{base}/download?id=7"), "--offline", "--schema", "examples/team.schema.yaml", "-m", "strict"])
+        .output()
+        .unwrap();
+    let doc = json(&out);
+    assert_eq!(doc["entities"][0]["provenance"][0]["sheet"], "Team");
+}
+
+#[cfg(feature = "documents")]
+#[test]
+fn extracts_every_supported_file_in_a_folder() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    std::fs::create_dir(root.join("sub")).unwrap();
+    std::fs::copy("examples/team.csv", root.join("a_team.csv")).unwrap();
+    let csv = std::fs::read_to_string("examples/team.csv").unwrap();
+    let rows: Vec<Vec<&str>> = csv.lines().map(|l| l.split(',').collect()).collect();
+    let rows: Vec<&[&str]> = rows.iter().map(Vec::as_slice).collect();
+    std::fs::write(root.join("sub/b_team.xlsx"), fixtures::xlsx(&[("People", &rows)])).unwrap();
+    std::fs::write(root.join(".hidden.csv"), "person\nGhost\n").unwrap();
+    std::fs::write(root.join("c_blob.bin"), [0u8, 1, 2]).unwrap();
+    std::fs::write(root.join("d_prose.txt"), "Plain prose needs a model.").unwrap();
+
+    let out = run(&[
+        "extract", root.to_str().unwrap(), "--offline", "--schema", "examples/team.schema.yaml", "-m", "strict",
+    ]);
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let lines: Vec<Value> = String::from_utf8(out.stdout).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    let files: Vec<&str> = lines.iter().map(|l| l["file"].as_str().unwrap()).collect();
+    assert_eq!(files, vec!["a_team.csv", "d_prose.txt", "sub/b_team.xlsx"]);
+    assert_eq!(lines[0]["ontology"]["entities"].as_array().unwrap().len(), 11);
+    assert!(lines[1]["error"].as_str().unwrap().contains("offline mode"));
+    assert_eq!(lines[2]["ontology"]["entities"][0]["provenance"][0]["sheet"], "People");
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("c_blob.bin") && stderr.contains("unsupported"), "{stderr}");
+    assert!(!stderr.contains(".hidden"), "{stderr}");
+}
+
+#[test]
+fn empty_or_unsupported_folder_fails() {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("x.bin"), [0u8]).unwrap();
+    let out = run(&["extract", dir.path().to_str().unwrap(), "--offline"]);
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("no file in"));
+}
+
+#[test]
+fn new_extensions_map_to_mime_types() {
+    use ontology_engine::cli::content_type_for;
+    use std::path::Path;
+    let ooxml = "application/vnd.openxmlformats-officedocument";
+    for (file, mime) in [
+        ("a.pdf", "application/pdf".to_string()),
+        ("a.docx", format!("{ooxml}.wordprocessingml.document")),
+        ("a.PPTX", format!("{ooxml}.presentationml.presentation")),
+        ("a.xlsx", format!("{ooxml}.spreadsheetml.sheet")),
+        ("a.epub", "application/epub+zip".to_string()),
+        ("a.eml", "message/rfc822".to_string()),
+        ("a.gif", "image/gif".to_string()),
+        ("a.bmp", "image/bmp".to_string()),
+        ("a.tiff", "image/tiff".to_string()),
+        ("a.tif", "image/tiff".to_string()),
+    ] {
+        assert_eq!(content_type_for(Path::new(file)), Some(mime.as_str()), "{file}");
+    }
+}

@@ -5,9 +5,10 @@ description: Turn a document, table, image, audio clip or video into a verified 
 
 # ontology-anything
 
-`ontology-anything extract` reads one file and prints an ontology as JSON. Every
-entity and relation carries provenance (character offsets, frame index or timestamp),
-and a fact is kept only when its evidence is found in the source.
+`ontology-anything extract` reads a file, folder or URL and prints an ontology as JSON.
+Every entity and relation carries provenance (character offsets, PDF page, slide, sheet
+and cell range, frame index or timestamp), and a fact is kept only when its evidence is
+found in the source.
 
 ## Before you start
 
@@ -22,12 +23,17 @@ ontology-anything extract notes.md --schema schema.json           # hybrid: your
 ontology-anything extract notes.md --schema schema.json -m strict # only your schema
 ontology-anything extract table.csv --schema schema.json --offline  # no model, no network
 ontology-anything extract meeting.mp4 -f auto_ontology_mcp --title "Weekly sync" -o sync.json
+ontology-anything extract report.pdf                              # also DOCX, PPTX, XLSX, EPUB, EML
+ontology-anything extract inbox/ -o inbox.jsonl                   # every supported file in a folder
+ontology-anything extract https://example.com/q4.xlsx --offline   # download, then extract
 ```
 
-- Input: text, Markdown, CSV, TSV, JSON, JSONL, YAML, PNG, JPEG, WebP, WAV, MP3, MP4 and more. Use `-` to read stdin, and `--content-type` when the extension is missing.
+- Input: text, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, PDF, DOCX, PPTX, XLSX, EPUB, EML, PNG, JPEG, WebP, GIF, BMP, TIFF, WAV, MP3, MP4 and more. Use `-` to read stdin, and `--content-type` when the extension is missing.
+- A folder prints JSON Lines: `{"file": ..., "ontology": ...}` per file, or `{"file": ..., "error": ...}`. Hidden files and unknown types are skipped.
+- Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`. Quote it when you cite a fact.
 - `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
-- `--offline`: CSV, TSV, JSON, JSONL, YAML and Markdown tables are parsed in Rust with zero model calls. Steps that need a model fail with a clear error.
+- `--offline`: CSV, TSV, JSON, JSONL, YAML, Markdown tables and XLSX sheets are parsed in Rust with zero model calls. Steps that need a model fail with a clear error.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
 
 A schema file is JSON or YAML:

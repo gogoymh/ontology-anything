@@ -156,6 +156,7 @@ pub fn preprocess_video(
                 evidence: None,
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             },
         });
     }

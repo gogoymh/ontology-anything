@@ -72,6 +72,7 @@ pub fn preprocess_text(
                 evidence: None,
                 bbox: None,
                 verified: None,
+                doc: Default::default(),
             },
         });
 
