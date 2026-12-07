@@ -328,7 +328,7 @@ fn markdown_prose_sentences<'a>(text: &'a str, prose: &[(usize, usize)]) -> Vec<
     sents
 }
 
-fn split_sentences_slices<'a>(text: &'a str, base_char: usize) -> Vec<(&'a str, usize)> {
+fn split_sentences_slices(text: &str, base_char: usize) -> Vec<(&str, usize)> {
     let mut out = Vec::new();
     let bytes = text.as_bytes();
     let mut start_b = 0usize;
@@ -449,8 +449,8 @@ fn contains_hangul(s: &str) -> bool {
 /// commas, particles, or non-Hangul text (so `London, UK` stays separate).
 fn coalesce_adjacent_hangul_locations(
     full_text: &str,
-    verified_ents: &mut Vec<VerifiedEnt>,
-    verified_rels: &mut Vec<VerifiedRel>,
+    verified_ents: &mut [VerifiedEnt],
+    verified_rels: &mut [VerifiedRel],
 ) {
     let chars: Vec<char> = full_text.chars().collect();
     // Collect active Hangul Location entities with their primary (char_start, char_end).
@@ -817,7 +817,12 @@ impl GroundedV5Strategy {
                         });
                     }
                     ledger.lock().unwrap().deterministic_units += total_rows as u64;
-                    markdown_prose_sentences(&text, &prose_ranges)
+                    let chars = prose_ranges.iter().map(|(a, b)| b - a).sum();
+                    if ctx.skip_prose_offline("grounded_v5", chars) {
+                        Vec::new()
+                    } else {
+                        markdown_prose_sentences(&text, &prose_ranges)
+                    }
                 } else {
                     collect_prose_sentences(&text)
                 }
@@ -1435,7 +1440,7 @@ impl GroundedV5Strategy {
                 }
 
                 // Apply Pass-2 delta operations (grounding all additions, applying audited removals)
-                for (bi, (batch, mut state)) in batches.into_iter().zip(batch_states.into_iter()).enumerate() {
+                for (bi, (batch, mut state)) in batches.into_iter().zip(batch_states).enumerate() {
                     let ops = delta_answers[bi].take().unwrap_or_default();
                     if ops.is_empty() {
                         continue;
