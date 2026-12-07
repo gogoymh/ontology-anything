@@ -82,3 +82,36 @@ fn offline_yaml_file_extracts_without_frontmatter() {
         }
     }
 }
+
+#[test]
+fn uppercase_yaml_config_extension_loads() {
+    use ontology_engine::config::EngineConfig;
+    let dir = tempfile::tempdir().unwrap();
+    // Valid YAML that is not valid TOML: a TOML fallback would fail.
+    let yaml = "server:\n  http_addr: \"127.0.0.1:9911\"\n  grpc_addr: \"127.0.0.1:9912\"\n";
+    for name in ["config.yaml", "CONFIG.YAML", "Config.Yml"] {
+        let path = dir.path().join(name);
+        std::fs::write(&path, yaml).unwrap();
+        let cfg = EngineConfig::from_file(&path).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(cfg.server.http_addr, "127.0.0.1:9911", "{name}");
+        assert_eq!(cfg.server.grpc_addr, "127.0.0.1:9912", "{name}");
+    }
+}
+
+#[test]
+fn dataset_yaml_schema_file_loads() {
+    use ontology_engine::dataset::SampleItem;
+    let dir = tempfile::tempdir().unwrap();
+    for name in ["team.schema.yaml", "TEAM.SCHEMA.YML"] {
+        std::fs::copy("examples/team.schema.yaml", dir.path().join(name)).unwrap();
+        let item: SampleItem = serde_json::from_value(serde_json::json!({
+            "id": "team", "file": "team.csv", "modality": "text", "content_type": "text/csv",
+            "schema_file": name, "schema_mode": "strict", "output_format": "property_graph",
+            "source_title": null, "source_author": null, "description": "",
+            "expected_min_entities": 1, "expected_min_relations": 0
+        }))
+        .unwrap();
+        let schema = item.load_schema(dir.path()).unwrap_or_else(|e| panic!("{name}: {e}")).expect("schema");
+        assert!(!schema.entity_types.is_empty(), "{name}");
+    }
+}

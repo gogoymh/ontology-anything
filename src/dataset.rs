@@ -85,12 +85,17 @@ impl SampleItem {
                         self.id
                     ))
                 })?;
-                let schema: OntologySchema = serde_json::from_str(&raw).map_err(|e| {
-                    EngineError::InvalidSchema(format!(
-                        "invalid schema JSON '{}': {e}",
-                        p.display()
-                    ))
-                })?;
+                let yaml = crate::config::is_yaml_path(&p);
+                tracing::debug!(path = %p.display(), sample = %self.id, yaml, "dataset schema read");
+                let schema: OntologySchema = if yaml {
+                    serde_yaml::from_str(&raw).map_err(|e| {
+                        EngineError::InvalidSchema(format!("invalid schema YAML '{}': {e}", p.display()))
+                    })?
+                } else {
+                    serde_json::from_str(&raw).map_err(|e| {
+                        EngineError::InvalidSchema(format!("invalid schema JSON '{}': {e}", p.display()))
+                    })?
+                };
                 schema.validate()?;
                 Ok(Some(schema))
             }
