@@ -1,0 +1,13 @@
+{
+  "key": "d1adb3c7f471f868a3fb24a5d0213230b68bdb78e3139edbf8433bde2d803f2b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "885ba7caf7b814291615a45b10dd9e7bcd43ae0e337c70c608f3cc084ef632f1",
+  "content": "E|e1|Location|일본|s1\nE|e2|Location|태평양|s1\nE|e3|Location|일본 나리타공항|s1\nE|e4|Organization|용인서부경찰서|s2\nE|e5|Location|경기 용인시 수지구|s2\nE|e6|Person|플린|s6\nE|e7|Person|포티아|s7\nR|LOCATED_IN|e4|e5|s2\nR|WITHIN|e3|e1|s1",
+  "prompt_tokens": 1623,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 1744,
+  "reported_cost_usd": 0.0012165,
+  "recorded_at": "2026-12-07T10:29:01.503256+00:00"
+}

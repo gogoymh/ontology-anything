@@ -1,0 +1,13 @@
+{
+  "key": "fe1261b68ef692750a642f151a6ad2dfbfa3cf21ea044d4f732f0dc781fb8caa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "af5228da5e1e2ce4fdf8f462e503f445f2eadb756fb337cd5a6f760ab7e2b803",
+  "content": "E|e1|Person|Walter Newman|s1,s2,s3,s4,s5,s6|alias=Newman\nE|e2|Location|American|s1\nE|e3|Location|Hollywood|s2\nE|e4|Person|John Sturges|s4\nE|e5|Location|New York City|s5\nE|e6|Location|Sherman Oaks|s6\nE|e7|Location|California|s6\nE|e8|Location|Los Angeles|s6\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e5|s5\nR|DIED_IN|e1|e6|s6\nR|WITHIN|e6|e7|s6\nR|WITHIN|e6|e8|s6\nR|WITHIN|e7|e2|s1,s6\nR|WITHIN|e8|e7|s6",
+  "prompt_tokens": 1642,
+  "cached_tokens": 0,
+  "completion_tokens": 230,
+  "latency_ms": 2866,
+  "reported_cost_usd": 0.001511,
+  "recorded_at": "2026-12-07T10:26:48.978849+00:00"
+}

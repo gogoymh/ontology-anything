@@ -1,0 +1,13 @@
+{
+  "key": "1bf97c27561525da99fe661e9a527807fcdd2789396bca57bd1c5d95972e9ecc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "431bd6ec770c492309c7f7e75b2bdcd5f071bde8980678b6c0c02b0635cc59c7",
+  "content": "E|e1|Location|United States|s1\nE|e2|Location|British|s1\nE|e3|Person|David Lean|s1,s3,s5,s6\nE|e4|Person|Ann Todd|s3,s4\nE|e5|Person|Alexander Korda|s3\nE|e6|Organization|London Films|s3\nE|e7|Organization|Cineguild|s3\nE|e8|Person|Ralph Richardson|s4\nE|e9|Person|Nigel Patrick|s4\nR|CITIZEN_OF|e3|e2|s1\nR|WORKS_FOR|e3|e6|s3\nR|FOUNDED_BY|e6|e5|s3\nR|WORKS_FOR|e4|e6|s3,s4\nR|WORKS_FOR|e8|e6|s4\nR|WORKS_FOR|e9|e6|s4",
+  "prompt_tokens": 1603,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 3194,
+  "reported_cost_usd": 0.0014795,
+  "recorded_at": "2026-12-07T10:26:15.251518+00:00"
+}

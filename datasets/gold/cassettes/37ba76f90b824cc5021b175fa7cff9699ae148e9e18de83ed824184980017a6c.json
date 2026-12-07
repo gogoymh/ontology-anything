@@ -1,0 +1,13 @@
+{
+  "key": "37ba76f90b824cc5021b175fa7cff9699ae148e9e18de83ed824184980017a6c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8599dd138f6ab1c1344c04ad7bb019350440830a82e4304bdb8e40e7cb333d81",
+  "content": "E|e1|Organization|Pixelforge|s1,s2,s3,s4\nE|e2|Product|Canvas Live|s1,s4\nE|e3|Product|Frame Studio|s1\nE|e4|Location|Montreal|s2\nE|e5|Person|Chloé Martin|s3\nE|e6|Project|Project Prism|s4\nE|e7|Person|Omar Haddad|s4\nR|DEVELOPS|e1|e2|s1\nR|DEVELOPS|e1|e3|s1\nR|LOCATED_IN|e1|e4|s2\nR|WORKS_FOR|e5|e1|s3\nR|PART_OF|e6|e1|s4\nR|LEADS|e7|e6|s4\nR|USES|e6|e2|s4",
+  "prompt_tokens": 1403,
+  "cached_tokens": 0,
+  "completion_tokens": 207,
+  "latency_ms": 1965,
+  "reported_cost_usd": 0.0013225,
+  "recorded_at": "2026-12-07T10:29:46.361368+00:00"
+}

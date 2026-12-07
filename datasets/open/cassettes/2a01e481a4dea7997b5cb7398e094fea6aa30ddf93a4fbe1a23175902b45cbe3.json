@@ -1,0 +1,13 @@
+{
+  "key": "2a01e481a4dea7997b5cb7398e094fea6aa30ddf93a4fbe1a23175902b45cbe3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9d026c3349e3e2a8e99b2db1a9e62995f67fec282eb7ce540da9d94d18d9948b",
+  "content": "+E|n1|Person|James L. Brooks|s3,s4,s5|alias=Brooks\n+E|n2|Person|Joel H. Cohen|s5,s6\n+E|n3|Organization|Academy|s12\n-E|E4\n+R|CITIZEN_OF|E1|E11|s1,s10\n+R|WORKS_FOR|E5|E10|s4,s8\n+R|WORKS_FOR|E6|E10|s5,s8\n+R|WORKS_FOR|E7|E10|s5,s8\n+R|WORKS_FOR|E8|E10|s5,s8\n+R|WORKS_FOR|E9|E10|s6,s8\n+R|WORKS_FOR|n1|E10|s3,s8\n+R|WORKS_FOR|n2|E10|s5,s8\n+R|CITIZEN_OF|E5|E2|s1,s4\n+R|CITIZEN_OF|E6|E2|s1,s5\n+R|CITIZEN_OF|E7|E2|s1,s5\n+R|CITIZEN_OF|E8|E2|s1,s5\n+R|CITIZEN_OF|E9|E2|s1,s6\n+R|CITIZEN_OF|n1|E2|s1,s3\n+R|CITIZEN_OF|n2|E2|s1,s5\n+R|WITHIN|E2|E11|s1,s10",
+  "prompt_tokens": 1469,
+  "cached_tokens": 0,
+  "completion_tokens": 394,
+  "latency_ms": 3036,
+  "reported_cost_usd": 0.0019165,
+  "recorded_at": "2026-12-07T10:28:38.665463+00:00"
+}

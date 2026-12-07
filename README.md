@@ -48,9 +48,9 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you from the first chunk. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
-| **Accurate on public data, cold** | With the cache off, on documents nobody here wrote: Re-DocRED entity F1 `0.865` and relation F1 `0.507` (2.0× the naive two-call baseline on the same model), KLUE-NER entity F1 `0.771`, at 3.9× lower AI cost. |
+| **Accurate on public data, cold** | With the cache off, on documents nobody here wrote: Re-DocRED entity F1 `0.866` and relation F1 `0.512` (2.0× the naive baseline on the same model), KLUE-NER entity F1 `0.783`, with **0.07%** combined unsupported facts (**162×** lower than v1, **27×** lower than v4) at 2.3× lower AI cost. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v4` default; `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v5` default; `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
 
 ## Quick Start
 
@@ -473,21 +473,22 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 > [!NOTE]
 > We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
 
-### Accuracy & Cold-Cache Efficiency (`grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
+### Accuracy, Quality Index & Cold-Cache Efficiency (`grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v4`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **17.9 s**, delivering **1,923×** composite efficiency over `grounded_v2` and **352,072×** over `map_reduce_v1` with **0 unsupported facts** out of 46,427 emitted.
+Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v5`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **19.5 s**, achieving a conservative **Quality Index `Q = 164,962.6×` over `map_reduce_v1`** (`109.8×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 1,278.2×` over `grounded_v2` / `234,023.5×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,418 emitted.
 
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | **`grounded_v4` (default)** |
-|---|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) |
-| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) |
-| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **0.975** (P 0.977 / R **0.974**) |
-| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | 79 ms (p95: 10,590 ms) |
-| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | 1,923.0 *(vs v2)* / 352,072 *(vs v1)* |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | **`grounded_v5` (default)** |
+|---|---:|---:|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) | **0.0000%** (0 / 46,418) |
+| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) |
+| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **0.975** (P 0.977 / R **0.974**) | **0.975** (P 0.977 / R 0.973) |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | $0.000306 ($0.0692 total, 113 calls) |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | 79 ms (p95: 10,590 ms) | 91 ms (p95: 10,627 ms) |
+| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** | **0.54 MiB** |
+| **Quality Index (`Q` vs v1)** | 1.0× | 2,003× | 164,962× | **165,000×** | 164,962.6× *(109.8× vs v2)* |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | 1,923.0 *(vs v2)* / 352,072 *(vs v1)* | 1,278.2 *(vs v2)* / 234,023.5 *(vs v1)* |
 
-| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v4` Ent / Rel F1 (UFR)** |
+| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v5` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
 | **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (**0.000%**) | **0.991** / **0.984** (**0.000%**) |
 | **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (**0.000%**) | **0.997** / **0.959** (**0.000%**) |
@@ -497,7 +498,7 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 | **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | **0.967** / 0.809 (2.041%) | 0.957 / **0.915** (**0.000%**) |
 
 ```bash
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v4 --check
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v5 --check
 ```
 
 ### Public Benchmarks (Re-DocRED · KLUE-NER)
@@ -509,9 +510,10 @@ The gold set above was written for this project. To test generalization on real-
 | `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.756 / 0.814 | 10.73% | $0.005606 |
 | `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.752 / 0.691 | **0.00%** | **$0.000177** |
 | `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.754 / 0.691 | **0.00%** | **$0.000177** |
-| **`grounded_v4` (default)** | **0.865** | **0.507** | **0.771** | **0.877 / 0.847** | 1.82% *(0.00% KO)* | $0.001434 |
+| `grounded_v4` (v4) | 0.865 | 0.507 | 0.771 | 0.877 / 0.847 | 1.82% *(0.00% KO)* | $0.001434 |
+| **`grounded_v5` (default)** | **0.866** | **0.512** | **0.783** | **0.880 / 0.848** | 0.07% *(0.00% KO)* | $0.002437 |
 
-Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). Using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`) with a single compact line-tuple call instead of two JSON calls, **`grounded_v4`** delivers **+0.154 Re-DocRED Entity F1**, **2.0× Re-DocRED Relation F1** (`0.256` → `0.507`), **+0.075 KLUE-NER Entity F1** (`+0.218` over v2/v3), **5.9× lower unsupported facts** (`10.73%` → `1.82%`, `0.00%` on KLUE-NER), and **3.9× lower cost** than `map_reduce_v1`.
+Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). Using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`), **`grounded_v5`** adds Pass-2 entity-conditioned relation gleaning & adversarial self-critic (`+E`/`+R`/`-E`/`-R`), deterministic Hangul compound-location coalescing, strict grounded relation locality, and demonym–country co-projection closure — beating `grounded_v4` on every F1 metric (**Re-DocRED Entity F1 `0.866`**, **Relation F1 `0.512` (2.0× v1)**, **KLUE-NER Entity F1 `0.783` (+0.087 vs v1)**) while cutting unsupported facts **27.4× below `grounded_v4`** and **162× below `map_reduce_v1`** (`10.73%` → `1.82%` → **`0.07%`**, only 1 unsupported fact out of 1,509 emitted; `0.00%` on KLUE-NER) at **2.3× lower cost** than `map_reduce_v1`.
 
 ```bash
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check

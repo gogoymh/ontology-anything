@@ -1,0 +1,13 @@
+{
+  "key": "d9f4d674615f5b0141e387746b28cab83185f83d49bc2736543aee80c139f025",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3a4f0b3176433b30b71e96fbdf8ac239138d83ac28c8a72813214c6ebe4119a7",
+  "content": "E|e1|Person|노진구|s1\nE|e2|Person|도라에몽|s1\nE|e3|Person|노다메|s3\nE|e4|Person|신데렐라|s4\nE|e5|Person|김|s5\nE|e6|Location|평양 대성구역|s5\nE|e7|Location|강원도|s5\nE|e8|Location|원산|s5\nE|e9|Location|갈마비행장|s5\nE|e10|Location|평안남도|s5\nE|e11|Location|강동|s5\nE|e12|Location|묘향산|s5\nR|WITHIN|e8|e7|s5\nR|WITHIN|e9|e8|s5\nR|WITHIN|e11|e10|s5",
+  "prompt_tokens": 1594,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 2442,
+  "reported_cost_usd": 0.001448,
+  "recorded_at": "2026-12-07T10:27:35.178661+00:00"
+}

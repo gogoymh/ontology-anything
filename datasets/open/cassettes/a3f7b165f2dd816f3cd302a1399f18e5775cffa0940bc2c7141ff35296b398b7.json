@@ -1,0 +1,13 @@
+{
+  "key": "a3f7b165f2dd816f3cd302a1399f18e5775cffa0940bc2c7141ff35296b398b7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d840ae88f84d7ef93d040a019bdb7849ee3bd0ede3f4fbc3b282197f1cb7030c",
+  "content": "+E|n1|Organization|Cuban government|s2\n+E|n2|Organization|Venezuela government|s6\n+E|n3|Organization|Escuela Latinoamericana de Medicina A.P. Réverénd|s6,s8,s9\n+R|LOCATED_IN|n1|E2|s2\n+R|LOCATED_IN|n2|E9|s6\n+R|LOCATED_IN|n3|E10|s6\n+R|LOCATED_IN|n3|E11|s6\n+R|LOCATED_IN|n3|E9|s6\n+R|WITHIN|E10|E9|s6\n+R|FOUNDED_BY|n3|E13|s8,s9\n-R|R2\n-R|R3",
+  "prompt_tokens": 1553,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 1919,
+  "reported_cost_usd": 0.0013615,
+  "recorded_at": "2026-12-07T10:24:25.412643+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f812eb71d4f39dc7738d196c5d9f1a553f7589c37f6fd07110220075be9e9aaa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "53b8e6c08f52e38453b01960291b6ac2d5ab964b46858ece0d143719ade65f2b",
+  "content": "E|e1|Person|치프라스|s1\nE|e2|Organization|독립그리스인당|s1\nE|e3|Person|파노스 캄메노스|s1\nE|e4|Person|디미트리스 캄메노스|s1\nE|e5|Location|네덜란드 암스테르담|s2\nE|e6|Location|말레이시아|s2\nE|e7|Location|쿠알라룸푸르|s2\nE|e8|Organization|말레이시아 항공|s2\nE|e9|Person|케빈코스트너|s3\nE|e10|Person|노다메|s4\nE|e11|Person|치아키|s4\nE|e12|Person|쌍제이|s5\nE|e13|Person|스필버그|s5\nR|WORKS_FOR|e3|e2|s1\nR|WITHIN|e7|e6|s2\nR|LOCATED_IN|e8|e6|s2",
+  "prompt_tokens": 1672,
+  "cached_tokens": 0,
+  "completion_tokens": 255,
+  "latency_ms": 2375,
+  "reported_cost_usd": 0.001601,
+  "recorded_at": "2026-12-07T10:24:27.546396+00:00"
+}

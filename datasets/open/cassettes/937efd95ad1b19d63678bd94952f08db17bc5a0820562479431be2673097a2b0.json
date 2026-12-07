@@ -1,0 +1,13 @@
+{
+  "key": "937efd95ad1b19d63678bd94952f08db17bc5a0820562479431be2673097a2b0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "149cf8ce7bef3675ac7cd93067b470987d15708b8151f1caaad5d85cbf9d4abe",
+  "content": "+E|n1|Location|Atlantic|s10\n+E|n2|Location|Indian|s10\n+R|WITHIN|E3|E2|s9,s10\n+R|WITHIN|E4|E2|s9,s10\n+R|WITHIN|E5|E2|s9,s10\n+R|WITHIN|n1|E2|s9,s10\n+R|WITHIN|n2|E2|s9,s10",
+  "prompt_tokens": 1436,
+  "cached_tokens": 0,
+  "completion_tokens": 122,
+  "latency_ms": 2687,
+  "reported_cost_usd": 0.001084,
+  "recorded_at": "2026-12-07T10:26:32.245852+00:00"
+}

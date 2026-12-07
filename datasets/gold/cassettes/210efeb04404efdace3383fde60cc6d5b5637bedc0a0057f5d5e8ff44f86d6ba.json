@@ -1,0 +1,13 @@
+{
+  "key": "210efeb04404efdace3383fde60cc6d5b5637bedc0a0057f5d5e8ff44f86d6ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "06a6b2100c448c2a1f0b5adc006c3f023d803d6163d785ef0d0415d19ba40a35",
+  "content": "E|e1|Organization|새벽모빌리티|s1,s2,s3,s4\nE|e2|Location|부산|s1\nE|e3|Person|최지훈|s2\nE|e4|Project|프로젝트 파도|s2,s3\nE|e5|Product|길잡이OS|s3\nE|e6|Person|윤하은|s4\nR|LOCATED_IN|e1|e2|s1\nR|WORKS_FOR|e3|e1|s2\nR|LEADS|e3|e4|s2\nR|PART_OF|e4|e1|s2,s3\nR|DEVELOPS|e1|e5|s3\nR|USES|e4|e5|s3\nR|WORKS_FOR|e6|e1|s4",
+  "prompt_tokens": 1417,
+  "cached_tokens": 0,
+  "completion_tokens": 203,
+  "latency_ms": 3065,
+  "reported_cost_usd": 0.0013175,
+  "recorded_at": "2026-12-07T10:29:39.206897+00:00"
+}

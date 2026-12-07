@@ -1,0 +1,13 @@
+{
+  "key": "612d21bac2c205b62f4319c5442e60f0f4e8432f50ede70ab1ba7bc54ca0c3bd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "08a0992946baf212ce5a43a57af190044eda2259a8ad37fac19de65323e70538",
+  "content": "E|e1|Organization|Ubisoft Montreal|s1\nE|e2|Organization|Ubisoft|s1,s12\nE|e3|Location|Paris|s6\nE|e4|Location|French|s6\nE|e5|Person|Arno Victor Dorian|s6\nE|e6|Location|England|s13\nR|LOCATED_IN|e1|e2|s1\nR|CITIZEN_OF|e5|e4|s6",
+  "prompt_tokens": 1830,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 1791,
+  "reported_cost_usd": 0.00126,
+  "recorded_at": "2026-12-07T10:28:35.932098+00:00"
+}

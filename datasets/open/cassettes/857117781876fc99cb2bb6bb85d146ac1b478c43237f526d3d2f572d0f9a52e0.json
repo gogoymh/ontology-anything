@@ -1,0 +1,13 @@
+{
+  "key": "857117781876fc99cb2bb6bb85d146ac1b478c43237f526d3d2f572d0f9a52e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ef131e22a0620aef396ecdadbc303e42eb7e27b17ff3aa81728ad9461e78d0ec",
+  "content": "E|e1|Person|Medini Ray|s1,s2,s3,s4,s5,s6|alias=Madini Rai;Madini Ray\nE|e2|Location|Palamu|s1,s2\nE|e3|Location|India|s1\nE|e4|Location|Jharkhand|s1,s2\nE|e5|Location|Bihar|s2,s4\nE|e6|Location|South Gaya|s4\nE|e7|Location|Hazaribagh|s4\nE|e8|Location|Surguja|s4\nE|e9|Location|Chhattisgarh|s4\nE|e10|Location|Doisa|s5|alias=Navaratragarh\nE|e11|Location|Ranchi|s5\nE|e12|Location|Satberwa|s6\nR|WITHIN|e2|e3|s1\nR|WITHIN|e2|e4|s1,s2\nR|WITHIN|e2|e5|s2\nR|WITHIN|e6|e5|s4\nR|WITHIN|e8|e9|s4\nR|WITHIN|e10|e11|s5",
+  "prompt_tokens": 1608,
+  "cached_tokens": 0,
+  "completion_tokens": 290,
+  "latency_ms": 2743,
+  "reported_cost_usd": 0.001674,
+  "recorded_at": "2026-12-07T10:26:22.181210+00:00"
+}

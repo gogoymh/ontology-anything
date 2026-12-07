@@ -1,0 +1,13 @@
+{
+  "key": "496a9f4c1e7288b97c20d9adae8690e04ed3bda89595761e185421c0547d4d73",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "239da96974c06a66907f79e7e76f2e9cad2c1feb68cf4efe30aa0a0e55a23567",
+  "content": "+E|n1|Location|Paris|s3\n+E|n2|Organization|British troops|s3\n-E|E2\n-E|E4\n+E|n3|Location|America|s1\n+E|n4|Location|Britain|s3\n+R|CITIZEN_OF|E1|n3|s1\n+R|WITHIN|E3|n3|s1\n+R|WITHIN|E5|n3|s3,s4\n+R|WITHIN|E10|n3|s3\n+R|WITHIN|E13|n3|s4\n+R|LOCATED_IN|n2|n4|s3\n+R|LOCATED_IN|n2|E5|s3\n-R|R2\n-R|R8\n+R|LOCATED_IN|E6|E11|s4\n+R|LOCATED_IN|E6|E5|s4\n+R|LOCATED_IN|E7|E10|s3",
+  "prompt_tokens": 1522,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 2196,
+  "reported_cost_usd": 0.001499,
+  "recorded_at": "2026-12-07T10:26:26.876515+00:00"
+}

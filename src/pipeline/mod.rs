@@ -1,6 +1,7 @@
 pub mod grounded_v2;
 pub mod grounded_v3;
 pub mod grounded_v4;
+pub mod grounded_v5;
 pub mod map_reduce_v1;
 pub mod resolver;
 pub mod validator;
@@ -110,12 +111,13 @@ impl Default for StrategyRegistry {
     fn default() -> Self {
         let mut reg = Self {
             strategies: HashMap::new(),
-            default_name: "grounded_v4".to_string(),
+            default_name: "grounded_v5".to_string(),
         };
         reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
         reg.register(Arc::new(grounded_v2::GroundedV2Strategy::default()));
         reg.register(Arc::new(grounded_v3::GroundedV3Strategy::default()));
         reg.register(Arc::new(grounded_v4::GroundedV4Strategy::default()));
+        reg.register(Arc::new(grounded_v5::GroundedV5Strategy::default()));
         reg
     }
 }

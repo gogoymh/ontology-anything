@@ -1,0 +1,13 @@
+{
+  "key": "af0c681fb340455706de535b453b4a93ee84ea7114784feffaa2dca8131e0594",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c918df486a21763245b5bf743926790a28fb1fd9ad74650a991cae5ded10a186",
+  "content": "E|e1|Person|Elif Demir|s2\nE|e2|Organization|Kepler Robotics|s2|alias=A5\nE|e3|Project|Project Nova|s2\nR|WORKS_FOR|e1|e2|s2\nR|LEADS|e1|e3|s2\nR|PART_OF|e3|e2|s2",
+  "prompt_tokens": 1408,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1596,
+  "reported_cost_usd": 0.000971,
+  "recorded_at": "2026-12-07T10:29:45.479060+00:00"
+}

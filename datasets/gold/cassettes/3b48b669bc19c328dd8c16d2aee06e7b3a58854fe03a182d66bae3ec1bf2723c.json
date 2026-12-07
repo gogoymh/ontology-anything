@@ -1,0 +1,13 @@
+{
+  "key": "3b48b669bc19c328dd8c16d2aee06e7b3a58854fe03a182d66bae3ec1bf2723c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "caa2d94f2edd3a1963b6e092c0f483636f28efc0aefbf274c5ff54d6c50784cb",
+  "content": "E|e1|Person|Wanjiru Mwangi|s2,s3\nE|e2|Project|Project Savanna|s3\nR|WORKS_FOR|e1|A1|s2\nR|LEADS|e1|e2|s3\nR|PART_OF|e2|A1|s3\nR|USES|e2|A3|s3",
+  "prompt_tokens": 1403,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1441,
+  "reported_cost_usd": 0.0009685,
+  "recorded_at": "2026-12-07T10:29:55.770096+00:00"
+}

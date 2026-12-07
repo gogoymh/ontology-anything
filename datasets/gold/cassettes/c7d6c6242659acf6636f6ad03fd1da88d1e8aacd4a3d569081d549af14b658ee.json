@@ -1,0 +1,13 @@
+{
+  "key": "c7d6c6242659acf6636f6ad03fd1da88d1e8aacd4a3d569081d549af14b658ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5ad3972db35654df1e25753136054cc3f5bca8a5078782c8e6ccf1d3c2b8abb4",
+  "content": "E|e1|Organization|Redwood Robotics|s1,s2\nE|e2|Product|Sprout Arm|s1,s2\nE|e3|Location|Austin|s1\nE|e4|Organization|Clayton Metals|s2\nR|DEVELOPS|e1|e2|s1,s2\nR|LOCATED_IN|e1|e3|s1\nR|DEVELOPS|e4|e2|s2",
+  "prompt_tokens": 1408,
+  "cached_tokens": 0,
+  "completion_tokens": 108,
+  "latency_ms": 1666,
+  "reported_cost_usd": 0.001028,
+  "recorded_at": "2026-12-07T10:26:28.797755+00:00"
+}

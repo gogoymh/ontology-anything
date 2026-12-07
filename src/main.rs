@@ -117,7 +117,7 @@ struct ExtractArgs {
     #[arg(short, long, value_enum)]
     mode: Option<Mode>,
     /// Extraction strategy
-    #[arg(long, default_value = "grounded_v4")]
+    #[arg(long, default_value = "grounded_v5")]
     strategy: String,
     /// Model id for the provider, e.g. google/gemini-2.5-flash
     #[arg(long)]

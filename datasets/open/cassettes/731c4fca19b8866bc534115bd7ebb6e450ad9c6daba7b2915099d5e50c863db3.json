@@ -1,0 +1,13 @@
+{
+  "key": "731c4fca19b8866bc534115bd7ebb6e450ad9c6daba7b2915099d5e50c863db3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "43ef3cb3d93e4ed37acf6ce334dd6ad303dec1caa80f5ee16d46b121c92205da",
+  "content": "+E|n1|Location|Montreal|s1\n+R|LOCATED_IN|E1|n1|s1\n+R|WITHIN|n1|E4|s1\n+R|LOCATED_IN|E1|E4|s1\n+R|WORKS_FOR|E5|E4|s6\n-R|R1",
+  "prompt_tokens": 1488,
+  "cached_tokens": 0,
+  "completion_tokens": 83,
+  "latency_ms": 1471,
+  "reported_cost_usd": 0.000993,
+  "recorded_at": "2026-12-07T10:28:37.404023+00:00"
+}

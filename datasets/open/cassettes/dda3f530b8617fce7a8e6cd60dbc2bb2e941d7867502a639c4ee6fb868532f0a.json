@@ -1,0 +1,13 @@
+{
+  "key": "dda3f530b8617fce7a8e6cd60dbc2bb2e941d7867502a639c4ee6fb868532f0a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d1b0c326cabaa97214ab761f7da41cfae47c89cc9afee4b0442f9924ba17874d",
+  "content": "E|e1|Location|Tuzantla|s1,s2,s4,s6\nE|e2|Location|Mexican|s1\nE|e3|Location|Michoacán|s1,s2\nE|e4|Location|Jungapeo|s2\nE|e5|Location|Hidalgo|s2\nE|e6|Location|Juárez|s2\nE|e7|Location|Susupuato|s2\nE|e8|Location|Tiquicheo|s2\nE|e9|Location|México|s2\nE|e10|Location|Tzitzio|s2\nE|e11|Organization|Aztecs|s5\nR|WITHIN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|LOCATED_IN|e11|e1|s5",
+  "prompt_tokens": 1611,
+  "cached_tokens": 0,
+  "completion_tokens": 209,
+  "latency_ms": 2268,
+  "reported_cost_usd": 0.0014325,
+  "recorded_at": "2026-12-07T10:28:43.911893+00:00"
+}

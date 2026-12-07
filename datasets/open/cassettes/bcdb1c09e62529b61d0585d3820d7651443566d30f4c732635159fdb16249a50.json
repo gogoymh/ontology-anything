@@ -1,0 +1,13 @@
+{
+  "key": "bcdb1c09e62529b61d0585d3820d7651443566d30f4c732635159fdb16249a50",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eddeec42e905da1c4bac9472495e1e77d730c4e979060c68d577d4b7a9892c89",
+  "content": "E|e1|Organization|Capistrano Films|s1,s7\nE|e2|Location|United States|s2,s6\nE|e3|Location|Africa|s2\nE|e4|Location|Middle East|s2\nE|e5|Location|Los Angeles|s7\nE|e6|Location|California|s7\nE|e7|Location|Detroit|s7\nE|e8|Location|Michigan|s7\nR|LOCATED_IN|e1|e5|s7\nR|LOCATED_IN|e1|e7|s7\nR|WITHIN|e5|e6|s7\nR|WITHIN|e7|e8|s7\nR|WITHIN|e6|e2|s7\nR|WITHIN|e8|e2|s7",
+  "prompt_tokens": 1624,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 1996,
+  "reported_cost_usd": 0.001394,
+  "recorded_at": "2026-12-07T10:24:23.552831+00:00"
+}

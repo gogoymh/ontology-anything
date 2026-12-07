@@ -1,0 +1,13 @@
+{
+  "key": "84a872642352d8abf7dc1d1fa173a94e01c3131570b6eeb4b83eeb13b348f55e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "13483c8b5d24edec17c0e0b245f37ca780277b8c31908716d530b4d989f693af",
+  "content": "+E|n1|Location|East St. Louis|s4,s5\n+E|n2|Location|St. Louis|s5,s6\n+R|WITHIN|E1|E4|s5\n+R|WITHIN|n1|E2|s4\n+R|WITHIN|E4|n2|s5,s6",
+  "prompt_tokens": 1465,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 1813,
+  "reported_cost_usd": 0.0009845,
+  "recorded_at": "2026-12-07T10:27:01.877418+00:00"
+}

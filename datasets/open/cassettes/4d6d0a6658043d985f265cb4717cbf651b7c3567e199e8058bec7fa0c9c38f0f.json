@@ -1,0 +1,13 @@
+{
+  "key": "4d6d0a6658043d985f265cb4717cbf651b7c3567e199e8058bec7fa0c9c38f0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a98264bc29c8c060cd70324f0132ebd1d2d1bd9785928a9669ea2c27913f82c3",
+  "content": "-E|E6\n+E|n1|Location|Vaasa|s3\n-R|R4\n-R|R5\n+R|WITHIN|E1|n1|s3\n+R|WITHIN|n1|E7|s3,s4\n+R|WITHIN|E8|E2|s5,s8\n+R|LOCATED_IN|E9|E2|s8",
+  "prompt_tokens": 1387,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 1501,
+  "reported_cost_usd": 0.0009905,
+  "recorded_at": "2026-12-07T10:27:09.625526+00:00"
+}

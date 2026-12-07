@@ -1,0 +1,13 @@
+{
+  "key": "45e96be1f5a10f5b3ccb22c88c69401db9a4340f407632b4ad150afbb0592951",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8f52b776323d2685203838959a385c970e8970edd114ff692d583fce373ebb6a",
+  "content": "E|e1|Person|프랑크 베옌스|s1\nE|e2|Organization|루뱅대학|s1\nE|e3|Location|벨기에|s1\nE|e4|Organization|인디펜던트|s1\nE|e5|Location|영국|s1\nE|e6|Person|케리|s2\nE|e7|Location|워싱턴DC|s2\nE|e8|Organization|국무부|s2\nE|e9|Person|윤병세|s2\nE|e10|Organization|외교부|s2\nE|e11|Person|최세윤|s3\nE|e12|Person|브라이언 키니|s4\nE|e13|Location|일본 교토|s5\nR|WORKS_FOR|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1\nR|LOCATED_IN|e4|e5|s1\nR|WORKS_FOR|e6|e8|s2\nR|LOCATED_IN|e8|e7|s2\nR|WORKS_FOR|e9|e10|s2",
+  "prompt_tokens": 1658,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 2451,
+  "reported_cost_usd": 0.001678,
+  "recorded_at": "2026-12-07T10:27:20.464461+00:00"
+}

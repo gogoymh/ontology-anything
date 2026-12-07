@@ -1,0 +1,13 @@
+{
+  "key": "847bfa4d169b30f37442241ea66cde3b610b1ff2efa503cfe0ab132f89528648",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a3b23e66efadf3a973b532ce9a65e50124a026136112d882429cc7613ed64877",
+  "content": "+E|n1|Location|일본|s5\n+E|n2|Location|교토|s5\n+R|WITHIN|n2|n1|s5\n+R|LOCATED_IN|E8|E7|s2\n-E|E13\n-R|R5\n+R|WITHIN|E7|n1|s2\n+R|LOCATED_IN|E10|n1|s2\n+R|CITIZEN_OF|E9|n1|s2\n+R|CITIZEN_OF|E6|n1|s2",
+  "prompt_tokens": 1471,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 1765,
+  "reported_cost_usd": 0.0011555,
+  "recorded_at": "2026-12-07T10:27:22.230248+00:00"
+}

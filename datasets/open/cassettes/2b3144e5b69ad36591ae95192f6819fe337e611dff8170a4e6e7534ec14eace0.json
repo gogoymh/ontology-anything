@@ -1,0 +1,13 @@
+{
+  "key": "2b3144e5b69ad36591ae95192f6819fe337e611dff8170a4e6e7534ec14eace0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "649ac5bc2568a0d1d9809ade3a072d533b687fe2714643a83f0bca13bf477071",
+  "content": "E|e1|Location|Albemarle County|s1,s2,s3,s4,s5,s6,s7\nE|e2|Location|Piedmont|s1\nE|e3|Location|Virginia|s1|alias=Commonwealth of Virginia\nE|e4|Location|Charlottesville|s2,s3\nE|e5|Location|Goochland County|s5\nE|e6|Person|Willem Anne van Keppel|s6|alias=2nd Earl of Albemarle\nE|e7|Person|Thomas Jefferson|s7\nE|e8|Location|Monticello|s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e1|s2\nR|WITHIN|e8|e1|s7",
+  "prompt_tokens": 1612,
+  "cached_tokens": 0,
+  "completion_tokens": 207,
+  "latency_ms": 1876,
+  "reported_cost_usd": 0.001427,
+  "recorded_at": "2026-12-07T10:26:18.278455+00:00"
+}

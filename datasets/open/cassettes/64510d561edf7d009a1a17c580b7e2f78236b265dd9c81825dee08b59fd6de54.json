@@ -1,0 +1,13 @@
+{
+  "key": "64510d561edf7d009a1a17c580b7e2f78236b265dd9c81825dee08b59fd6de54",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "90024c3943742ec9e7271f8098ff2070ba92bad02ddd33e2f211e68604be8539",
+  "content": "+E|n1|Location|Anatolian|s1\n+R|LOCATED_IN|E1|E2|s1\n+R|LOCATED_IN|E1|E4|s2,s6\n+R|LOCATED_IN|E5|E4|s2\n+R|WITHIN|E3|n1|s1\n+R|WITHIN|n1|E4|s1\n-R|R4\n-R|R5\n-R|R6\n-R|R7",
+  "prompt_tokens": 1513,
+  "cached_tokens": 0,
+  "completion_tokens": 122,
+  "latency_ms": 2074,
+  "reported_cost_usd": 0.0011225,
+  "recorded_at": "2026-12-07T10:24:26.093861+00:00"
+}

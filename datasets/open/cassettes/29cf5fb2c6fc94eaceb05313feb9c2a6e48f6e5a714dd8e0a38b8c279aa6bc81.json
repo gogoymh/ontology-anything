@@ -1,0 +1,13 @@
+{
+  "key": "29cf5fb2c6fc94eaceb05313feb9c2a6e48f6e5a714dd8e0a38b8c279aa6bc81",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b87028d19e06708c305a4ffe39e6c52bfc971850ffb0d8eb05b8806781aecfa7",
+  "content": "E|e1|Location|Czech|s5\nE|e2|Organization|Czech National Library|s5|alias=Národní knihovna Ceské republiky\nE|e3|Location|Prague|s5,s7\nE|e4|Person|Velislav|s6|alias=Velislav the Canon\nE|e5|Person|John I|s7\nE|e6|Location|Bohemia|s7\nE|e7|Person|Charles IV|s7\nR|LOCATED_IN|e2|e1|s5\nR|LOCATED_IN|e2|e3|s5\nR|WORKS_FOR|e4|e5|s6,s7\nR|WORKS_FOR|e4|e7|s6,s7\nR|CITIZEN_OF|e5|e6|s7",
+  "prompt_tokens": 1669,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2201,
+  "reported_cost_usd": 0.0014195,
+  "recorded_at": "2026-12-07T10:26:15.568790+00:00"
+}

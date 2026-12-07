@@ -1,0 +1,13 @@
+{
+  "key": "0e142e03e7b0afacdd57c40764eb5c01c276addb85802fcb5f9ecf3b6d629f3e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "29e98472b71682e1e2608b1638ea3d79885c6807c58825342e4c227c353fc99a",
+  "content": "E|e1|Product|Atlas CRM|s1,s2,s4|alias=Atlas CRM 4.2\nE|e2|Organization|Summit Apps|s2,s3\nE|e3|Location|Denver|s2\nE|e4|Person|Kevin Brooks|s3\nE|e5|Project|Project Ridge|s4\nE|e6|Person|Nadia Petrova|s4\nR|DEVELOPS|e2|e1|s2\nR|LOCATED_IN|e2|e3|s2\nR|WORKS_FOR|e4|e2|s3\nR|LEADS|e6|e5|s4\nR|USES|e5|e1|s4",
+  "prompt_tokens": 1397,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 1675,
+  "reported_cost_usd": 0.0012055,
+  "recorded_at": "2026-12-07T10:29:51.926115+00:00"
+}

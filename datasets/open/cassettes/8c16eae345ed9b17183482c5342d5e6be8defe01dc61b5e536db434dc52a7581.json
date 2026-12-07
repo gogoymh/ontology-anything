@@ -1,0 +1,13 @@
+{
+  "key": "8c16eae345ed9b17183482c5342d5e6be8defe01dc61b5e536db434dc52a7581",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "808fa9cca282653a1b230c33a64b7a223aa0228e063119e74ee4c9be843a0b32",
+  "content": "E|e1|Location|British|s1\nE|e2|Person|J. Elder Wills|s1,s2\nE|e3|Person|Paul Robeson|s2,s4,s5,s8,s9,s10,s16|alias=Robeson\nE|e4|Person|Gabriel Donizetti|s3\nE|e5|Person|Gaetano Donizetti|s3\nE|e6|Location|African|s4,s9,s12,s13,s14\nE|e7|Location|West|s5\nE|e8|Location|West African|s9\nE|e9|Person|Zinga|s10\nE|e10|Location|England|s10,s12\nE|e11|Location|US|s15\nE|e12|Location|Ghana|s15,s16\nE|e13|Organization|Convention People's Party|s15\nE|e14|Person|Kwame Nkrumah|s16\nE|e15|Location|London|s16\nR|CITIZEN_OF|e3|e1|s1,s2\nR|LOCATED_IN|e13|e12|s15\nR|WORKS_FOR|e14|e13|s15,s16\nR|CITIZEN_OF|e14|e12|s16",
+  "prompt_tokens": 1892,
+  "cached_tokens": 0,
+  "completion_tokens": 345,
+  "latency_ms": 2574,
+  "reported_cost_usd": 0.001981,
+  "recorded_at": "2026-12-07T10:24:23.859538+00:00"
+}
