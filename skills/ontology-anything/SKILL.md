@@ -29,7 +29,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 ```
 
 - Input: text, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, PDF, DOCX, PPTX, XLSX, EPUB, EML, PNG, JPEG, WebP, GIF, BMP, TIFF, WAV, MP3, MP4 and more. Use `-` to read stdin, and `--content-type` when the extension is missing.
-- A folder prints JSON Lines: `{"file": ..., "ontology": ...}` per file, or `{"file": ..., "error": ...}`. Hidden files and unknown types are skipped.
+- A folder prints JSON Lines: `{"file": ..., "ontology": ...}` per file, or `{"file": ..., "error": ...}`. It skips hidden files and unknown types.
 - Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`. Quote it when you cite a fact.
 - `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).

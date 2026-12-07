@@ -136,7 +136,7 @@ pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
     while let Some(chunk) = resp
         .chunk()
         .await
-        .map_err(|e| EngineError::BadRequest(format!("download of {url} failed: {e}")))?
+        .map_err(|e| EngineError::BadRequest(format!("cannot download {url}: {e}")))?
     {
         if bytes.len() + chunk.len() > max_bytes {
             return Err(EngineError::PayloadTooLarge(format!("{url} is larger than the {max_bytes}-byte limit")));

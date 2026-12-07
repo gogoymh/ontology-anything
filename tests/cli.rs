@@ -258,7 +258,7 @@ fn empty_or_unsupported_folder_fails() {
     std::fs::write(dir.path().join("x.bin"), [0u8]).unwrap();
     let out = run(&["extract", dir.path().to_str().unwrap(), "--offline"]);
     assert!(!out.status.success());
-    assert!(String::from_utf8_lossy(&out.stderr).contains("no file in"));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("could not extract any file in"));
 }
 
 #[test]

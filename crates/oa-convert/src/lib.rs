@@ -1,6 +1,6 @@
 //! `oa-convert` turns documents into **located segments**: text (or a page image) plus
-//! where it came from. A PDF page number, a DOCX paragraph, a PPTX slide, an XLSX sheet
-//! and cell range, an EPUB chapter, an e-mail header block.
+//! where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, an
+//! XLSX sheet and cell range, an EPUB chapter or an e-mail header block.
 //!
 //! It is pure Rust with no system libraries, and it never flattens a document into one
 //! Markdown blob, so every fact extracted downstream can point back at its source.
@@ -222,7 +222,7 @@ impl Document {
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("unsupported or unrecognized document format")]
+    #[error("not a PDF, DOCX, PPTX, XLSX, EPUB or EML file")]
     Unsupported,
     #[error("malformed {format}: {detail}")]
     Malformed { format: &'static str, detail: String },

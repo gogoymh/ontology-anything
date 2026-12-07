@@ -113,6 +113,60 @@ fits every subject, or rephrase around the purpose.
 - Before: `# Table and YAML schema that run with --offline`
 - After: `# Sample table and YAML schema to try --offline`
 
+### 17. Data "goes through" or "is stored on" something
+A doc that explains a pipeline slides into "X goes through Y" and "the locator is stored on
+Z and shows up in W". Name the component that does the work and give it a verb.
+- Before: ``Documents go through the [`oa-convert`](crates/oa-convert) crate, which is pure Rust and needs no system libraries.``
+- After: ``The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.``
+- Before: `The locator is stored on each provenance (...) and shows up in every output format`
+- After: `Each provenance records where the fact came from (...), and every output format includes it`
+
+### 18. A paragraph of agentless passives describing a command
+"A folder is read recursively", "are skipped with a log line", "no file could be extracted",
+"is capped at": every clause hides that the CLI is the one acting. Make the command the subject
+once and let the rest of the paragraph follow it.
+- Before: `A folder is read recursively in path order. ... Hidden files and unknown extensions are skipped with a log line, and the command fails only when no file could be extracted. A URL download is capped at 512 MB; ...`
+- After: `For a folder, the CLI walks every subfolder in path order ... It skips hidden files and unknown extensions, logging each one, and the command fails only when it could not extract any file. For a URL, it downloads at most 512 MB and ...`
+
+### 19. Insider jargon and math symbols in reader-facing prose
+"sniff" (for detecting a type), "`section` = the heading", "runs anywhere Rust does" are
+shorthand an engineer writes in a hurry. Use the plain word, and keep `=` for code.
+- Before: `# downloads, then sniffs the format`
+- After: `# downloads it, then detects the format`
+- Before: ``| DOCX | `paragraph`, and `section` = the heading above it |``
+- After: ``| DOCX | `paragraph`, with the heading above it as `section` |``
+- Before: `so it needs no system libraries and runs anywhere Rust does.`
+- After: `so it needs no system libraries and builds wherever Rust does.`
+
+### 20. Error messages: doublets, passive tails, and one failure said two ways
+"unsupported or unrecognized" says the same thing twice and still does not tell the user what
+would work. "...; it was skipped" tacks a passive onto the end. Two errors for the same failure
+("cannot download X" and "download of X failed") look like two different problems. Lead with
+what happened, name what is accepted, and reuse the wording that already exists.
+- Before: `unsupported or unrecognized document format`
+- After: `not a PDF, DOCX, PPTX, XLSX, EPUB or EML file`
+- Before: `page {n} has no extractable text and no decodable image; it was skipped`
+- After: `page {n} skipped: no text and no image that could be decoded` (matches `slide {n} skipped: ...`)
+- Before: `download of {url} failed: {e}`
+- After: `cannot download {url}: {e}` (the other download errors already say this)
+- Before: `no file in {dir} could be extracted (2 failed, 1 skipped)`
+- After: `could not extract any file in {dir} (2 failed, 1 skipped)`
+
+### 21. Sweeping claims in feature labels
+A highlight title like "**One endpoint, every common format**" promises more than the row lists.
+Name what the row actually covers.
+- Before: `| **One endpoint, every common format** | Upload text, PDF, Word, ... |`
+- After: `| **One endpoint for documents and media** | Upload text, PDF, Word, ... |`
+
+### 22. A sentence fragment that is only a list
+"...plus where it came from. A PDF page number, a DOCX paragraph, a PPTX slide." leaves the
+examples hanging with no verb. Attach them to the sentence they explain.
+- Before: `text (or a page image) plus where it came from. A PDF page number, a DOCX paragraph, a PPTX slide, ...`
+- After: `text (or a page image) plus where it came from, such as a PDF page number, a DOCX paragraph, a PPTX slide, ...`
+
+When you change an error or log string, grep the tests for the old wording and update them
+in the same commit.
+
 Diagram captions (HTML figures rendered to PNG) count as prose too. After changing one,
 re-run its render script so the image matches the source.
 

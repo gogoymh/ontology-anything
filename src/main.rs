@@ -300,8 +300,8 @@ fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCod
 
 /// Folder input: every supported file, one JSON object per line
 /// (`{"file": ..., "ontology": ...}` or `{"file": ..., "error": ...}`), in path order.
-/// Hidden files and unsupported types are skipped with a log line. Fails only when no
-/// file could be extracted.
+/// Skips hidden files and unsupported types with a log line. Fails only when no file
+/// could be extracted.
 async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: ExtractionOptions) -> AnyResult<ExitCode> {
     let files = cli::walk_inputs(&args.file)?;
     let mut out: Box<dyn Write> = match &args.output {
@@ -343,7 +343,7 @@ async fn extract_dir(engine: &Arc<OntologyEngine>, args: &ExtractArgs, options: 
     out.flush()?;
     info!(folder = %args.file.display(), ok, failed, skipped, "folder extract finished");
     if ok == 0 {
-        return Err(format!("no file in {} could be extracted ({failed} failed, {skipped} skipped)", args.file.display()).into());
+        return Err(format!("could not extract any file in {} ({failed} failed, {skipped} skipped)", args.file.display()).into());
     }
     Ok(ExitCode::SUCCESS)
 }
