@@ -363,7 +363,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 ## Benchmarks
 
 > [!NOTE]
-> **Living benchmark.** We're actively improving the extraction algorithms, and the scores below are updated with every release that moves the numbers. Expect them to keep climbing. Full results and methodology live in [docs/benchmark-results.md](docs/benchmark-results.md).
+> We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
 
 ### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
