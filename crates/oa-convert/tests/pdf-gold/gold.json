@@ -290,6 +290,14 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-edges-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby>, Arial Unicode MS as CID Identity-H: a 10 pt kanji chapter label right above a 24 pt heading, and five-kana ruby over one ideograph at a line's start and end, overhanging the line by three quarters of an em",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby"],
+      "order": ["第三章", "河川の調査報告書", "志を持って進む。", "私は志を持って承りました。", "これは志", "調査団は柳の木を見た。"],
+      "ruby": ["こころざし", "やなぎ"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],

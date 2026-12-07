@@ -779,8 +779,8 @@ fn ruby_fit(glyphs: &[Glyph], body: &Baseline, (x0, x1): (f64, f64)) -> Option<(
 ///
 /// Over the line (the default), ruby stands on a baseline [`RUBY_RISE`] body sizes above
 /// the body's: Chrome puts it just above the body's ascent, so without this it reads as a
-/// line before the body. It may be kana, hangul, ideographs or pinyin (Latin letters on a
-/// baseline with tone marks, over ideographs).
+/// line before the body. It may be kana, hangul, bopomofo or pinyin (Latin letters on a
+/// baseline with tone marks, over ideographs); small ideographs alone are a label.
 ///
 /// Under the line (`ruby-position: under`), it hangs [`RUBY_DROP`] body sizes below,
 /// where a note set close under the text could also stand. So ruby there must read like
@@ -829,16 +829,24 @@ fn drop_horizontal_ruby(glyphs: &mut Vec<Glyph>) {
                 if size > RUBY_SIZE * l.size || l.members.iter().any(|m| run.contains(m)) {
                     continue;
                 }
+                // Ruby much longer than its base, such as five kana over one ideograph at
+                // a line's start or end, overhangs the line by more than half an em; it is
+                // still centred over its base.
+                let fit = ruby_fit(glyphs, l, (x0, x1));
                 let (b0, b1) = line_extent(glyphs, l);
-                if x0 < b0 - 0.5 * l.size || x1 > b1 + 0.5 * l.size {
+                if (x0 < b0 - 0.5 * l.size || x1 > b1 + 0.5 * l.size)
+                    && fit.is_none_or(|(off, _)| off > RUBY_CENTRED)
+                {
                     continue;
                 }
-                let fit = ruby_fit(glyphs, l, (x0, x1));
                 let off = if i >= at {
                     if !RUBY_RISE.contains(&((l.y - line.y) / l.size)) {
                         continue;
                     }
                     match (script, fit) {
+                        // Small ideographs over a line are a label, such as a chapter
+                        // number set solid over a heading; ruby spells a reading.
+                        (RubyScript::Cjk, _) => continue,
                         (RubyScript::Pinyin, Some((off, true))) => off,
                         (RubyScript::Pinyin, _) => continue,
                         (_, fit) => fit.map_or(f64::MAX, |f| f.0),
@@ -1865,6 +1873,32 @@ mod tests {
         );
         body(&mut glyphs);
         assert!(page(glyphs).text().contains("とても長い小さな文字の行"));
+    }
+
+    #[test]
+    fn horizontal_ruby_overhanging_a_line_edge_is_left_out() {
+        // Chrome: [志]を持って進む。 with こころざし centred over 志, which is moved in
+        // from the line's start; then これは[志] with the ruby past the line's end.
+        let mut glyphs = line(51.75, 111.0, 12.0, 18.0, "志を");
+        glyphs.extend(line(81.75, 111.0, 12.0, 12.0, "持って進む。"));
+        glyphs.extend(line(42.75, 99.75, 6.0, 6.0, "こころざし"));
+        glyphs.extend(line(42.75, 183.0, 12.0, 12.0, "これは"));
+        glyphs.extend(line(84.75, 183.0, 12.0, 12.0, "志"));
+        glyphs.extend(line(75.75, 171.75, 6.0, 6.0, "こころざし"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["志を持って進む。", "これは志"], "{text}");
+    }
+
+    #[test]
+    fn small_kanji_label_over_a_heading_is_not_horizontal_ruby() {
+        // A 10 pt chapter label set solid right above a 24 pt heading: ruby spells a
+        // reading in kana, not ideographs.
+        let mut glyphs = line(42.75, 52.5, 10.0, 10.0, "第三章");
+        glyphs.extend(line(42.75, 78.0, 24.0, 24.0, "河川の調査報告書"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["第三章", "河川の調査報告書"], "{text}");
     }
 
     #[test]
