@@ -91,6 +91,25 @@ pub fn trigram_jaccard(a: &str, b: &str) -> f64 {
 
 /// Lowest Jaro-Winkler score that can lead to a fuzzy merge.
 const FUZZY_MIN_JW: f64 = 0.85;
+/// Names shorter than this (in chars) never fuzzy-merge.
+const FUZZY_MIN_CHARS: usize = 4;
+
+/// Smallest char-multiset overlap a name of `la` chars can have with any name it
+/// may fuzzy-merge with. With the full Winkler boost (4 prefix chars),
+/// jw >= FUZZY_MIN_JW needs jaro >= (FUZZY_MIN_JW - 0.4) / 0.6, and
+/// jaro <= (m/la + m/lb + 1) / 3 for m matched chars, so m/la + m/lb must reach
+/// 3 * jaro_min - 1. The bound only rounds down, so it never drops a merge.
+pub fn min_char_overlap(la: usize) -> usize {
+    let jaro_min = (FUZZY_MIN_JW - 0.4) / 0.6;
+    let need = 3.0 * jaro_min - 1.0 - 1e-9;
+    for lb in FUZZY_MIN_CHARS..=la.saturating_mul(4).max(FUZZY_MIN_CHARS) {
+        let mm = (need / (1.0 / la as f64 + 1.0 / lb as f64)).ceil().max(1.0) as usize;
+        if mm <= la.min(lb) {
+            return mm;
+        }
+    }
+    1
+}
 
 /// Upper bound of `strsim::jaro_winkler(a, b)` from lengths and common prefix alone.
 /// Jaro is at most (1 + lo/hi + 1) / 3 (every char of the shorter string matches,
@@ -205,105 +224,126 @@ pub fn resolve_entities_and_relations(
     }
     drop(alias_index);
 
-    // 3. Type-blocked fuzzy similarity (Trigram + Prefix inverted index -> Jaro-Winkler)
-    // Only compare distinct cluster representatives after exact/alias union.
+    // 3. Type-blocked fuzzy similarity with lossless prefix-filter blocking.
+    // Every distinct member name takes part (not only cluster roots), and no bucket
+    // is capped, so the result equals the plain O(N^2) rule over all names.
     let mut by_type: HashMap<&str, Vec<usize>> = HashMap::new();
-    let mut rep_seen: HashSet<usize> = HashSet::new();
+    let mut name_seen: HashSet<(&str, &str)> = HashSet::new();
     for i in 0..n {
-        let r = uf.find(i);
-        if names[r].as_ref().map(|s| s.chars().count() >= 4).unwrap_or(false) && rep_seen.insert(r) {
-            by_type.entry(type_keys[r].as_str()).or_default().push(r);
+        if let Some(nm) = names[i].as_deref() {
+            if nm.chars().count() >= FUZZY_MIN_CHARS
+                && name_seen.insert((type_keys[i].as_str(), nm))
+            {
+                by_type.entry(type_keys[i].as_str()).or_default().push(i);
+            }
         }
     }
+    drop(name_seen);
 
+    let mut fuzzy_candidates = 0usize;
+    let mut fuzzy_merges = 0usize;
     for (_tk, reps) in by_type {
         let m = reps.len();
         if m < 2 {
             continue;
         }
-        let char_lens: Vec<usize> = reps
-            .iter()
-            .map(|&r| names[r].as_deref().unwrap().chars().count())
-            .collect();
-        let tris: Vec<Vec<[char; 3]>> = reps
-            .iter()
-            .map(|&r| trigram_vec(names[r].as_deref().unwrap()))
-            .collect();
+        let strs: Vec<&str> = reps.iter().map(|&r| names[r].as_deref().unwrap()).collect();
+        let char_lens: Vec<usize> = strs.iter().map(|s| s.chars().count()).collect();
 
-        // Build trigram + 2-char prefix inverted indices for sub-quadratic blocking
-        let mut tri_idx: HashMap<[char; 3], Vec<usize>> = HashMap::with_capacity(m * 6);
-        let mut pfx_idx: HashMap<(char, char), Vec<usize>> = HashMap::with_capacity(m);
-        for (li, &r) in reps.iter().enumerate() {
-            for &tg in &tris[li] {
-                tri_idx.entry(tg).or_default().push(li);
-            }
-            let mut ch = names[r].as_deref().unwrap().chars();
-            if let (Some(c0), Some(c1)) = (ch.next(), ch.next()) {
-                pfx_idx.entry((c0, c1)).or_default().push(li);
-            }
+        // Multiset of chars as a set of (char, occurrence) tokens; a Jaro match of m
+        // chars implies a token overlap of at least m.
+        let mut tok_id: HashMap<(char, u32), u32> = HashMap::new();
+        let mut tok_freq: Vec<u32> = Vec::new();
+        let mut toks: Vec<Vec<u32>> = Vec::with_capacity(m);
+        let mut occ: HashMap<char, u32> = HashMap::new();
+        for s in &strs {
+            occ.clear();
+            let mut v: Vec<u32> = s
+                .chars()
+                .map(|c| {
+                    let k = occ.entry(c).or_insert(0);
+                    *k += 1;
+                    let next = tok_id.len() as u32;
+                    let id = *tok_id.entry((c, *k)).or_insert(next);
+                    if id as usize == tok_freq.len() {
+                        tok_freq.push(0);
+                    }
+                    tok_freq[id as usize] += 1;
+                    id
+                })
+                .collect();
+            v.sort_unstable();
+            toks.push(v);
         }
+        drop(tok_id);
+        // Global order: rarest token first.
+        let mut order: Vec<u32> = (0..tok_freq.len() as u32).collect();
+        order.sort_unstable_by_key(|&t| (tok_freq[t as usize], t));
+        let mut rank = vec![0u32; order.len()];
+        for (r, &t) in order.iter().enumerate() {
+            rank[t as usize] = r as u32;
+        }
+        drop(order);
 
-        let mut stamp = vec![0u32; m];
-        let mut cur_stamp = 0u32;
+        // Prefix filter: two names with overlap >= t share a token among their
+        // first (len - t + 1) tokens in the global order.
+        let mut postings: Vec<Vec<u32>> = vec![Vec::new(); tok_freq.len()];
+        let mut prefixes: Vec<Vec<u32>> = Vec::with_capacity(m);
+        for (li, v) in toks.iter_mut().enumerate() {
+            for t in v.iter_mut() {
+                *t = rank[*t as usize];
+            }
+            v.sort_unstable();
+            let p = (char_lens[li] + 1).saturating_sub(min_char_overlap(char_lens[li]));
+            let pre: Vec<u32> = v[..p.min(v.len())].to_vec();
+            for &t in &pre {
+                postings[t as usize].push(li as u32);
+            }
+            prefixes.push(pre);
+        }
+        drop(toks);
+
+        let mut stamp = vec![u32::MAX; m];
         let mut candidates: Vec<usize> = Vec::new();
-
         for a in 0..m {
-            cur_stamp = cur_stamp.wrapping_add(1);
-            if cur_stamp == 0 {
-                stamp.fill(0);
-                cur_stamp = 1;
-            }
             candidates.clear();
-
-            for &tg in &tris[a] {
-                if let Some(bucket) = tri_idx.get(&tg) {
-                    if bucket.len() > 256 {
-                        continue; // skip ultra-common trigrams (e.g., "  a", "th ")
-                    }
-                    for &b in bucket {
-                        if b > a && stamp[b] != cur_stamp {
-                            stamp[b] = cur_stamp;
-                            candidates.push(b);
-                        }
+            for &t in &prefixes[a] {
+                let post = &postings[t as usize];
+                let start = post.partition_point(|&b| b as usize <= a);
+                for &b in &post[start..] {
+                    if stamp[b as usize] != a as u32 {
+                        stamp[b as usize] = a as u32;
+                        candidates.push(b as usize);
                     }
                 }
             }
-            let na = names[reps[a]].as_deref().unwrap();
-            let mut ch = na.chars();
-            if let (Some(c0), Some(c1)) = (ch.next(), ch.next()) {
-                if let Some(bucket) = pfx_idx.get(&(c0, c1)) {
-                    if bucket.len() <= 256 {
-                        for &b in bucket {
-                            if b > a && stamp[b] != cur_stamp {
-                                stamp[b] = cur_stamp;
-                                candidates.push(b);
-                            }
-                        }
-                    }
-                }
-            }
-
-            let la = char_lens[a];
+            fuzzy_candidates += candidates.len();
+            let (na, la) = (strs[a], char_lens[a]);
             for &b in &candidates {
-                let ra = reps[a];
-                let rb = reps[b];
+                let (ra, rb) = (reps[a], reps[b]);
                 if uf.find(ra) == uf.find(rb) {
                     continue;
                 }
-                let lb = char_lens[b];
-                let nb = names[rb].as_deref().unwrap();
+                let nb = strs[b];
                 // Lossless pre-filter: skip only when even the best-case Jaro-Winkler
                 // score for these lengths and shared prefix cannot reach the merge bar.
-                if jaro_winkler_upper_bound(na, nb, la, lb) < FUZZY_MIN_JW {
+                if jaro_winkler_upper_bound(na, nb, la, char_lens[b]) < FUZZY_MIN_JW {
                     continue;
                 }
                 let jw = strsim::jaro_winkler(na, nb);
-                if jw >= 0.90 || (jw >= FUZZY_MIN_JW && sorted_trigram_jaccard(&tris[a], &tris[b]) >= 0.60) {
+                if jw >= 0.90 || (jw >= FUZZY_MIN_JW && trigram_jaccard(na, nb) >= 0.60) {
                     uf.union(ra, rb);
+                    fuzzy_merges += 1;
                 }
             }
         }
     }
+    tracing::debug!(
+        entities = n,
+        fuzzy_candidates,
+        fuzzy_merges,
+        "resolver fuzzy blocking finished"
+    );
 
     // 4. Group components and build canonical entities
     let mut groups: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
