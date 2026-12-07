@@ -1,0 +1,13 @@
+{
+  "key": "1b57673c65514fcc4f7c3f6e12e9581a06b2375fadfdb14635e8faaaca93f54d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Project Glacier\",\"type\":\"Project\",\"properties\":{},\"evidence\":\"Project Glacier is part of Polar Data.\"},{\"id\":\"Polar Data\",\"type\":\"Organization\",\"properties\":{},\"evidence\":\"Project Glacier is part of Polar Data.\"},{\"id\":\"Anna Fox\",\"type\":\"Person\",\"properties\":{},\"evidence\":\"Anna Fox leads Project Glacier.\"},{\"id\":\"SnowBase\",\"type\":\"Product\",\"properties\":{},\"evidence\":\"Project Glacier uses SnowBase.\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"Project Glacier\",\"target_id\":\"Polar Data\",\"evidence\":\"Project Glacier is part of Polar Data.\"},{\"type\":\"LEADS\",\"source_id\":\"Anna Fox\",\"target_id\":\"Project Glacier\",\"evidence\":\"Anna Fox leads Project Glacier.\"},{\"type\":\"USES\",\"source_id\":\"Project Glacier\",\"target_id\":\"SnowBase\",\"evidence\":\"Project Glacier uses SnowBase.\"},{\"type\":\"DEVELOPS\",\"source_id\":\"Polar Data\",\"target_id\":\"SnowBase\",\"evidence\":\"Polar Data develops SnowBase.\"}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 2913,
+  "reported_cost_usd": 0.0017015,
+  "recorded_at": "2026-12-06T12:07:17.121722+00:00"
+}

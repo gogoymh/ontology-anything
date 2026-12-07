@@ -1,83 +1,87 @@
-# Ontology Engine 릴리즈 벤치마크 결과 보고서
+# Ontology Engine Release Benchmark Results
 
-> 본 문서는 `ontology-anything` (`ontology-engine`)의 `--release` 프로파일 벤치마크 실행 결과(Gold 데이터셋 기반 실제 모델 Replay 정확도·효율 벤치마크 및 4개 오프라인 런타임 스위트)를 정리한 보고서입니다.
+> Release-profile benchmark results for `ontology-anything` (`ontology-engine`): the gold-dataset accuracy and efficiency benchmark (offline replay of real model responses) and four offline runtime suites.
 
 ---
 
-## 0. Gold 데이터셋 정확도·효율 벤치마크 (`grounded_v2` vs `map_reduce_v1`)
+## 0. Gold Dataset Accuracy & Efficiency (`grounded_v2` vs `map_reduce_v1`)
 
-- **데이터셋**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 41문서: 텍스트 16, 정형 표 10, 이미지 5, 음성 5, 비디오 5; 정답 사실 5,921건)
-- **실행 방식**: 실제 OpenRouter 응답을 `datasets/gold/cassettes/`에 녹화한 뒤 네트워크 없이 결정론적으로 Replay, 캐시 비활성화(`max_entries = 0`) Cold 경로 측정
-- **모델 및 가격 스냅샷**: `map_reduce_v1`은 `google/gemini-3-flash-preview`, `grounded_v2`는 `google/gemini-2.5-flash-lite`, 비용은 `bench/prices.toml` 고정 가격표 적용
-- **기준선 파일**: `docs/baseline-v1.json`, dev 튜닝 임계값: `bench/calibration.toml` (`confidence_threshold = 0.75`)
+- **Dataset**: `ontology-gold` v1.0.0 (`datasets/gold/test`, 91 documents: 16 short texts, 40 English long reports, 10 Korean long reports, 10 structured tables, 5 images, 5 audio, 5 video; 20,794 gold facts)
+- **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path
+- **Models and prices**: `google/gemini-3-flash-preview` for `map_reduce_v1`, `google/gemini-2.5-flash-lite` for `grounded_v2`, costs from the frozen price table `bench/prices.toml`
+- **Baseline**: `docs/baseline-v1.json`; dev-tuned threshold in `bench/calibration.toml`
+- **Memory**: peak heap per document above the pre-extraction level, measured by a counting allocator in a sequential replay (one document owns the heap at a time). Process RSS is dominated by the fixed runtime and does not separate the strategies, so it is reported for reference only.
 
-### 0.1 종합 비교
+### 0.1 Summary
 
-| 지표 | `map_reduce_v1` (기준선) | `grounded_v2` | 배율 / 변화 |
+| Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Multiplier / Delta |
 |---|---:|---:|---:|
-| **비근거 사실 비율 (UFR)** | 0.7477% (38 / 5,082) | **0.0000%** (0 / 5,754) | **∞x 낮음** |
-| **Entity Precision / Recall / F1** | 0.728 / 0.719 / 0.724 | **0.999 / 0.975 / 0.987** | **+0.264** |
-| **Relation Precision / Recall / F1** | 0.784 / 0.582 / 0.668 | **0.999 / 0.967 / 0.983** | **+0.315** |
-| **문서당 AI 비용** | $0.035579 (총 $1.4587, 151 calls) | **$0.000145** (총 $0.0059, 41 calls) | **245.7x 절감** |
-| **Cold p50 / p95 지연** | 7,306 ms / 141,517 ms | **1,663 ms / 9,062 ms** | **4.4x 단축** (p50) |
-| **프로세스 피크 RSS** | 23.9 MiB | **23.0 MiB** | **1.04x** |
-| **효율 지수 $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **1,120.6** | **1,120.6x** |
-| **최대 에스컬레이션 비율** | 0.0% | **0.0%** | ≤ 10% |
+| **Unsupported Fact Rate (UFR)** | 2.5098% (358 / 14,264) | **0.0000%** (0 / 17,304) | **∞x lower** |
+| **Entity Precision / Recall / F1** | 0.817 / 0.640 / 0.718 | **0.986 / 0.897 / 0.939** | **+0.221** |
+| **Relation Precision / Recall / F1** | 0.870 / 0.529 / 0.658 | **0.984 / 0.759 / 0.857** | **+0.199** |
+| **AI cost per document** | $0.036160 (total $3.2905, 384 calls) | **$0.001532** (total $0.1394, 131 calls) | **23.6x cheaper** |
+| **Cold p50 / p95 latency** | 38,583 ms / 128,005 ms | **14,611 ms** / 206,866 ms | **2.6x faster** (p50) |
+| **Peak heap per document** | 1.86 MiB | **0.82 MiB** | **2.3x smaller** |
+| **Process peak RSS (reference)** | 25.3 MiB | 25.6 MiB | 0.99x |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | **141.8** | **141.8x** |
+| **Max escalation ratio** | 0.0% | **0.4%** | ≤ 10% |
 
-### 0.2 모달리티별 분해 (`test` 분할)
+### 0.2 By Modality (`test` split)
 
-| 카테고리 | 문서 수 | `map_reduce_v1` Ent F1 | `map_reduce_v1` Rel F1 | `map_reduce_v1` UFR | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR |
+| Category | Docs | `map_reduce_v1` Ent F1 | `map_reduce_v1` Rel F1 | `map_reduce_v1` UFR | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `text` | 16 | 0.929 | 0.899 | 6.566% | **0.985** | **0.931** | **0.000%** |
+| `text` | 66 | 0.719 | 0.657 | 3.550% | **0.918** | **0.805** | **0.000%** |
 | `structured` | 10 | 0.712 | 0.656 | 0.274% | **0.991** | **0.988** | **0.000%** |
 | `image` | 5 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
-| `audio` | 5 | 0.905 | 0.706 | 18.421% | 0.000 (ASR 보류) | 0.000 (ASR 보류) | **0.000%** |
+| `audio` | 5 | 0.905 | 0.706 | 18.421% | 0.000 (ASR facts held) | 0.000 (ASR facts held) | **0.000%** |
 | `video` | 5 | 0.706 | 0.649 | 9.804% | **1.000** | **0.786** | **0.000%** |
 
-### 0.3 레버 제거 실험 (Ablation)
+### 0.3 Ablations
 
-| 구성 | UFR | Entity F1 | Relation F1 | 문서당 비용 | 비고 |
+| Configuration | UFR | Entity F1 | Relation F1 | Cost / doc | Note |
 |---|---:|---:|---:|---:|---|
-| `full` (`grounded_v2`) | **0.0000%** | **0.987** | **0.983** | $0.000145 | 전체 레버 활성 (cassette miss 0) |
-| `no_verifier` | 0.0000% | 0.961 | 0.963 | $0.000145 | 결정론적 근거 검증기 비활성 시 F1 -0.026 / -0.020 (cassette miss 0) |
+| `full` (`grounded_v2`) | **0.0000%** | **0.939** | **0.857** | $0.001532 | all levers on (0 cassette misses) |
+| `no_verifier` | 0.0000% | 0.439 | 0.401 | $0.001532 | deterministic grounding verifier off: F1 -0.500 / -0.456 (0 cassette misses) |
 
-> **참고 (`--check` 잔여 2건)**: 현 41문서 test 세트에서 UFR(0.0000%), F1(0.987/0.983), 비용(245.7x), p50 지연(4.4x), 효율 지수 $E$(1,120.6)는 모두 목표를 크게 상회했으나, (1) 기준선 UFR 0.7477% 기준 Rule of Three 하한(40,122 사실 vs 현재 5,754 사실)과 (2) 소형 파일(5~27 KB) 기준 프로세스 전체 `ru_maxrss` 하한으로 인한 피크 RSS 배율(1.04x vs 2.0x)은 데이터셋 규모 및 프로세스 고정 RSS 특성상 미달 상태입니다.
+The other levers (`no_structured`, `no_batching`, `no_dedupe`, `no_routing`) send different requests than the recorded ones, so their replays have cassette misses and are not comparable; they are not reported here.
+
+> **Verdict (`--accuracy --efficiency --check`)**: **PASS** (0 failed checks, 280 s offline deterministic replay). With the baseline UFR at 2.5098%, the 100x target is 0.0251%, requiring at least 3 / 0.000251 = 11,954 output facts under the rule of three; `grounded_v2` emits 17,304 verified facts with 0 unsupported.
 
 ---
 
-## 1. 개요 및 테스트 환경 (Sample 스위트)
+## 1. Overview and Test Environment (Sample Suite)
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| **데이터셋** | `ontology-anything-sample-v1` v1.0.0 (`datasets/sample/manifest.json`, 멀티모달 7종) |
-| **측정 시각 (UTC)** | `2026-12-06T05:30:55Z` |
-| **하드웨어 / OS** | Apple M5 Max (18코어, 36 GiB RAM) / macOS 26.7.3 (Darwin 25.6.0 `arm64`) |
-| **Rust 컴파일러** | `rustc 1.100.0 (0ef1bc386 2026-11-09)` |
-| **FFmpeg** | `ffmpeg 9.0.2` (비디오 키프레임 및 오디오 트랙 분리용) |
-| **빌드 프로파일** | `--release` (최적화 빌드) |
-| **실행 명령** | `cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json` |
-| **벤치마크 설정** | `iterations=10`, `concurrency=24`, `simulated_ai_ms=5ms` |
-| **AI Provider (오프라인)** | `DatasetBenchmarkProvider` (`src/dataset.rs`, 결정론적 스키마 인식 Mock) |
-| **종합 판정 (`--check`)** | **PASS** (`checks_passed: true`, 실패 항목 0건) |
+| **Dataset** | `ontology-anything-sample-v1` v1.0.0 (`datasets/sample/manifest.json`, 7 multimodal samples) |
+| **Measured at (UTC)** | `2026-12-06T05:30:55Z` |
+| **Hardware / OS** | Apple M5 Max (18 cores, 36 GiB RAM) / macOS 26.7.3 (Darwin 25.6.0 `arm64`) |
+| **Rust compiler** | `rustc 1.100.0 (0ef1bc386 2026-11-09)` |
+| **FFmpeg** | `ffmpeg 9.0.2` (video keyframe extraction and audio track separation) |
+| **Build profile** | `--release` (optimized build) |
+| **Command** | `cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json` |
+| **Benchmark settings** | `iterations=10`, `concurrency=24`, `simulated_ai_ms=5ms` |
+| **AI provider (offline)** | `DatasetBenchmarkProvider` (`src/dataset.rs`, deterministic schema-aware mock) |
+| **Overall verdict (`--check`)** | **PASS** (`checks_passed: true`, 0 failed checks) |
 
 ---
 
-## 2. 핵심 요약 (Executive Summary)
+## 2. Executive Summary
 
-| 스위트 | 핵심 측정 항목 | 릴리즈 측정 결과 | 판정 |
+| Suite | Key metrics | Release result | Verdict |
 |---|---|---|---|
-| **Suite 1: 멀티모달 E2E (Cold vs. Warm)** | 7종 멀티모달 BLAKE3 캐시 히트율 / Warm AI 호출 수 / 최대 가속비 | **100.0% (70/70)** / **0회** / 최대 **4,234.5x** (`video_demo_walkthrough`) | PASS |
-| **Suite 2: 전처리 마이크로 벤치마크 (CPU)** | 텍스트(6청크) / 1080p PNG 리사이징 / 3초 WAV / 3초 MP4 | `0.007ms` / `18.818ms` / `0.001ms` / `43.729ms` | PASS |
-| **Suite 3: Entity Resolution & 검증** | 200 엔티티 병합 지연 / 중복 제거율 / 스키마 위반 | `20.169ms` / **72.5%** (200→55) / **0건** (검증 `0.0060ms`) | PASS |
-| **Suite 4: 동시성 및 백프레셔 부하** | 24 동시 요청 (제한 8) 처리 결과 / 처리량 / 성공 p95 | 성공 **8건**, `429` 차단 **16건**, 오류 **0건** / **976.7 req/s** / `24.47ms` | PASS |
+| **Suite 1: Multimodal E2E (Cold vs. Warm)** | BLAKE3 cache hit rate across 7 multimodal samples / Warm AI calls / max speedup | **100.0% (70/70)** / **0** / up to **4,234.5x** (`video_demo_walkthrough`) | PASS |
+| **Suite 2: Preprocessing micro-benchmark (CPU)** | Text (6 chunks) / 1080p PNG resize / 3 s WAV / 3 s MP4 | `0.007ms` / `18.818ms` / `0.001ms` / `43.729ms` | PASS |
+| **Suite 3: Entity Resolution & validation** | 200-entity merge latency / dedup rate / schema violations | `20.169ms` / **72.5%** (200→55) / **0** (validation `0.0060ms`) | PASS |
+| **Suite 4: Concurrency and backpressure load** | 24 concurrent requests (limit 8) outcome / throughput / success p95 | **8** succeeded, **16** rejected with `429`, **0** errors / **976.7 req/s** / `24.47ms` | PASS |
 
 ---
 
-## 3. Suite 1: 멀티모달 E2E (Cold vs. Warm BLAKE3 캐시)
+## 3. Suite 1: Multimodal E2E (Cold vs. Warm BLAKE3 Cache)
 
-7종의 멀티모달 샘플 각각에 대해 최초 1회 Cold 추출을 수행한 뒤, 동일 입력·스키마·모드·포맷 조합으로 10회(`iterations=10`) Warm 재요청을 수행하여 BLAKE3 콘텐츠 캐시 효과와 AI 호출 절감량을 측정했습니다.
+For each of the 7 multimodal samples, we ran one cold extraction, then repeated the same input, schema, mode, and format combination 10 times (`iterations=10`) as warm requests to measure the effect of the BLAKE3 content cache and the reduction in AI calls.
 
-| Sample ID | 모달리티 | 크기 (Bytes) | Cold (ms) | Cold AI 호출 | Warm Mean (ms) | Warm p50 (ms) | Warm p95 (ms) | 가속비 (Speedup) | Warm AI 호출 |
+| Sample ID | Modality | Size (Bytes) | Cold (ms) | Cold AI calls | Warm Mean (ms) | Warm p50 (ms) | Warm p95 (ms) | Speedup | Warm AI calls |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `text_architecture_meeting` | text | 1,624 | 7.10 | 1 | 0.015 | 0.013 | 0.019 | **472.7x** | 0 |
 | `text_incident_postmortem` | text | 5,589 | 7.15 | 6 | 0.019 | 0.018 | 0.021 | **369.8x** | 0 |
@@ -87,126 +91,126 @@
 | `audio_standup_clip` | audio | 96,078 | 6.68 | 1 | 0.049 | 0.048 | 0.050 | **137.1x** | 0 |
 | `video_demo_walkthrough` | video | 41,747 | 111.23 | 1 | 0.026 | 0.025 | 0.028 | **4,234.5x** | 0 |
 
-- **Warm 캐시 히트율**: `100.0%` (`70 / 70`)
-- **Warm 총 AI 호출 수**: `0`회
+- **Warm cache hit rate**: `100.0%` (`70 / 70`)
+- **Total warm AI calls**: `0`
 
-### 상세 분석
-1. **전처리 이전 BLAKE3 캐시 단락(Short-Circuit)**: `OntologyEngine::extract_internal` (`src/api/mod.rs`)은 무거운 CPU/FFmpeg 전처리 전에 매직 바이트 기반 모달리티 탐지(`detect_modality`)와 `BLAKE3(입력 바이트) + 스키마 해시 + 모드 + 전략 + Provider + 모델 + 출력 포맷` 캐시 키 조회를 먼저 수행합니다. 그 결과 고해상도 이미지 다운스케일링(`image_highres_board`, Cold `26.46ms` → Warm `0.013ms`, **2,015.3x**)과 MP4 FFmpeg 디코딩(`video_demo_walkthrough`, Cold `111.23ms` → Warm `0.026ms`, **4,234.5x**)을 완전히 건너뜁니다.
-2. **병렬 청크 추출 효과 (`text_incident_postmortem`)**: `text_chunk_chars=1200`, `text_overlap_ratio=0.15` 설정으로 6개 청크가 생성되어 Cold AI 호출이 6회 발생하지만, `tokio` 비동기 태스크와 세마포어로 병렬 실행되어 전체 Cold 지연 시간은 단일 청크(`7.10ms`)와 거의 동일한 `7.15ms`로 유지되었습니다.
-3. **2-Pass `auto` 스키마 유도 (`text_product_catalog_csv`)**: 스키마가 없는 `auto` 모드에서는 Pass 1(대표 샘플 기반 스키마 초안 유도) + Pass 2(고정 스키마 기반 추출)로 순차 2회 AI 호출이 발생해 Cold `13.43ms`가 소요되며, Warm 히트 시 `0.005ms`(**2,946.3x**)로 응답합니다.
-4. **페이로드 크기와 BLAKE3 해싱 비용**: `audio_standup_clip`(96,078 bytes)은 다른 샘플보다 바이트 크기가 커 Warm 해싱 시간이 `0.049ms`로 소폭 높지만 여전히 50µs 미만입니다.
+### Analysis
+1. **BLAKE3 cache short-circuit before preprocessing**: `OntologyEngine::extract_internal` (`src/api/mod.rs`) runs magic-byte modality detection (`detect_modality`) and looks up the cache key `BLAKE3(input bytes) + schema hash + mode + strategy + provider + model + output format` before any heavy CPU/FFmpeg preprocessing. As a result, high-resolution image downscaling (`image_highres_board`, Cold `26.46ms` → Warm `0.013ms`, **2,015.3x**) and MP4 FFmpeg decoding (`video_demo_walkthrough`, Cold `111.23ms` → Warm `0.026ms`, **4,234.5x**) are skipped entirely.
+2. **Parallel chunk extraction (`text_incident_postmortem`)**: With `text_chunk_chars=1200` and `text_overlap_ratio=0.15`, the input is split into 6 chunks, producing 6 cold AI calls. Because they run in parallel as `tokio` async tasks behind a semaphore, total cold latency stays at `7.15ms`, nearly the same as a single chunk (`7.10ms`).
+3. **Two-pass `auto` schema induction (`text_product_catalog_csv`)**: In schema-less `auto` mode, Pass 1 (draft schema induction from representative samples) and Pass 2 (extraction against the fixed schema) run sequentially as 2 AI calls, taking `13.43ms` cold. A warm hit returns in `0.005ms` (**2,946.3x**).
+4. **Payload size and BLAKE3 hashing cost**: `audio_standup_clip` (96,078 bytes) is larger than the other samples, so its warm hashing time is slightly higher at `0.049ms`, but still under 50µs.
 
 ---
 
-## 4. Suite 2: 전처리 마이크로 벤치마크 (CPU-only, AI 호출 없음)
+## 4. Suite 2: Preprocessing Micro-benchmark (CPU-only, No AI Calls)
 
-외부 AI 호출 없이 순수 Rust 전처리 파이프라인(`preprocess_input`)의 모달리티별 처리 성능을 측정했습니다. 비디오는 외부 `ffmpeg` 프로세스를 호출하므로 벤치마크 실행 시간을 고려해 3회 반복(`iterations.min(3)`), 나머지는 10회 반복 측정했습니다.
+We measured per-modality performance of the pure Rust preprocessing pipeline (`preprocess_input`) without any external AI calls. Video invokes an external `ffmpeg` process, so it was run 3 times (`iterations.min(3)`) to keep benchmark time reasonable; all other modalities were run 10 times.
 
-| Sample ID | 모달리티 | 입력 크기 (Bytes) | 생성 청크 수 | 반복 횟수 | Mean (ms) | p50 (ms) | p95 (ms) | 처리량 (Ops/sec) | 대역폭 (MB/sec) |
+| Sample ID | Modality | Input size (Bytes) | Chunks produced | Iterations | Mean (ms) | p50 (ms) | p95 (ms) | Throughput (Ops/sec) | Bandwidth (MB/sec) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `text_incident_postmortem` | text | 5,589 | 6 | 10 | 0.007 | 0.006 | 0.008 | 146,518.0 | 780.95 |
 | `image_highres_board` | image | 8,763 | 1 | 10 | 18.818 | 18.539 | 18.745 | 53.1 | 0.44 |
 | `audio_standup_clip` | audio | 96,078 | 1 | 10 | 0.001 | 0.001 | 0.001 | 766,753.6 | 70,255.42 |
 | `video_demo_walkthrough` | video | 41,747 | 1 | 3 | 43.729 | 41.497 | 41.497 | 22.9 | 0.91 |
 
-### 상세 분석
-- **텍스트 (`0.007ms`, `780.95 MB/s`)**: UTF-8 검증 및 15% 오버랩 문장/경계 청킹이 마이크로초 단위로 완료되어 텍스트 파이프라인에서 전처리 병목이 사실상 0에 가깝습니다.
-- **이미지 (`18.818ms`, `53.1 ops/s`)**: 1920×1080 PNG 디코딩, `image_max_dimension=1280` 기준 비율 유지 다운스케일링, PNG 재인코딩을 포함한 순수 CPU 비용입니다.
-- **오디오 (`0.001ms`, `766,753.6 ops/s`)**: 3초 16kHz 모노 PCM WAV 헤더 파싱 및 타임스탬프 윈도우 분할이 제로-디코딩(헤더 메타데이터 기반)으로 동작해 ~1.3µs에 완료됩니다.
-- **비디오 (`43.729ms`, `22.9 ops/s`)**: 3초 320×240 MP4(AAC 포함)에 대해 `ffmpeg`로 키프레임 추출 및 오디오 트랙 분리를 수행한 결과이며, 대용량 비디오는 비동기 Job API(`/v1/ontology/jobs`)로 백그라운드 처리합니다.
+### Analysis
+- **Text (`0.007ms`, `780.95 MB/s`)**: UTF-8 validation and sentence/boundary chunking with 15% overlap finish in microseconds, so preprocessing is effectively not a bottleneck in the text pipeline.
+- **Image (`18.818ms`, `53.1 ops/s`)**: Pure CPU cost of decoding a 1920×1080 PNG, aspect-preserving downscaling to `image_max_dimension=1280`, and PNG re-encoding.
+- **Audio (`0.001ms`, `766,753.6 ops/s`)**: Header parsing and timestamp windowing of a 3 s 16 kHz mono PCM WAV use zero decoding (header metadata only) and finish in ~1.3µs.
+- **Video (`43.729ms`, `22.9 ops/s`)**: Keyframe extraction and audio track separation with `ffmpeg` on a 3 s 320×240 MP4 (with AAC). Large videos are processed in the background through the async Job API (`/v1/ontology/jobs`).
 
 ---
 
-## 5. Suite 3: Entity Resolution (Union-Find) & 스키마 검증 스케일 벤치마크
+## 5. Suite 3: Entity Resolution (Union-Find) & Schema Validation Scale Benchmark
 
-합성 그래프 생성기(`synthetic_graph`)로 대소문자 변형, 앞뒤 공백, 단축 별칭(예: `Alice Kim` ↔ `  A. Kim `)이 섞인 중복 엔티티와 관계를 생성하고, Union-Find 기반 엔티티 병합(`resolve_entities_and_relations`)과 결정론적 Rust 스키마 검증기(`validate_graph`, `SchemaMode::Strict`)의 스케일별 성능을 측정했습니다.
+The synthetic graph generator (`synthetic_graph`) produces duplicate entities and relations mixed with case variations, leading/trailing whitespace, and short aliases (e.g. `Alice Kim` ↔ `  A. Kim `). We measured how Union-Find entity merging (`resolve_entities_and_relations`) and the deterministic Rust schema validator (`validate_graph`, `SchemaMode::Strict`) perform at each scale.
 
-| 원본 엔티티 | 병합 후 엔티티 | 중복 제거율 (Dedup%) | 원본 관계 → 병합 후 관계 | Resolve Mean (ms) | Resolve p95 (ms) | Validate Mean (ms) | Validate p95 (ms) | 스키마 위반 |
+| Source entities | Merged entities | Dedup rate (Dedup%) | Source relations → merged relations | Resolve Mean (ms) | Resolve p95 (ms) | Validate Mean (ms) | Validate p95 (ms) | Schema violations |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 50 | 48 | 4.0% | 25 → 25 | 1.248 | 1.271 | 0.0032 | 0.0038 | 0 |
 | 200 | 55 | 72.5% | 100 → 50 | 20.169 | 20.507 | 0.0060 | 0.0064 | 0 |
 | 500 | 70 | 86.0% | 250 → 102 | 115.169 | 114.718 | 0.0086 | 0.0085 | 0 |
 
-### 상세 분석
-- **계층적 중복 병합 품질**: 200개 원본 엔티티에서 72.5%(200→55), 500개 원본 엔티티에서 86.0%(500→70)의 중복을 병합하고, 관계의 `source_id`/`target_id` 리매핑 및 중복 엣지 제거(250→102)를 무결하게 완료했습니다.
-- **검증기 $O(V+E)$ 성능**: `validate_graph`는 500개 규모 그래프에서도 평균 `0.0086ms`(8.6µs)로 동작하며, 모든 스케일에서 Dangling Edge나 스키마 위반이 `0`건이었습니다.
-- **스케일 특성**: 현재 `resolve_entities_and_relations`는 동일 타입 내 쌍별(pairwise) Fuzzy 유사도(Jaro-Winkler) 비교를 포함하므로 50→200→500으로 증가할 때 약 $O(N^2)$ 추세(`1.25ms` → `20.17ms` → `115.17ms`)를 보입니다. 일반적인 문서/미디어 추출 단위(수십~수백 엔티티)에서는 20~115ms 수준으로 충분히 빠릅니다.
+### Analysis
+- **Hierarchical merge quality**: Merged 72.5% of duplicates at 200 source entities (200→55) and 86.0% at 500 (500→70), and correctly remapped relation `source_id`/`target_id` and removed duplicate edges (250→102).
+- **$O(V+E)$ validator performance**: `validate_graph` averages `0.0086ms` (8.6µs) even on the 500-entity graph, with `0` dangling edges or schema violations at every scale.
+- **Scaling behavior**: `resolve_entities_and_relations` currently includes pairwise fuzzy similarity (Jaro-Winkler) comparisons within each type, so it shows a roughly $O(N^2)$ trend from 50→200→500 (`1.25ms` → `20.17ms` → `115.17ms`). For typical document/media extraction sizes (tens to hundreds of entities), 20–115ms is fast enough.
 
 ---
 
-## 6. Suite 4: 동시성 처리량 및 백프레셔 부하 테스트
+## 6. Suite 4: Concurrency Throughput and Backpressure Load Test
 
-`max_concurrent_requests=8`, `max_concurrent_ai_calls=8`로 제한된 엔진 인스턴스에 서로 다른 24개의 고유 페이로드(Cold 캐시 강제, `SchemaMode::Auto` 2-Pass, `simulated_ai_ms=10ms`)를 `tokio::spawn`으로 동시에 투입해 백프레셔 동작과 안정성을 검증했습니다.
+We submitted 24 distinct payloads (forced cold cache, `SchemaMode::Auto` two-pass, `simulated_ai_ms=10ms`) concurrently via `tokio::spawn` to an engine instance limited to `max_concurrent_requests=8` and `max_concurrent_ai_calls=8`, to verify backpressure behavior and stability.
 
-| 측정 항목 | 결과 |
+| Metric | Result |
 |---|---|
-| **총 동시 요청 수** | `24` |
-| **동시성 제한 (`max_concurrent_requests`)** | `8` |
-| **정상 완료 (`200 OK`)** | `8` |
-| **백프레셔 차단 (`429 Too Many Requests`)** | `16` |
-| **예기치 않은 오류 (Unexpected Errors)** | `0` |
-| **전체 경과 시간 (Wall Time)** | `24.57ms` |
-| **전체 요청 처리량 (Throughput)** | `976.7 req/s` |
-| **성공 요청 지연 (Mean / p50 / p95 / Max)** | `24.45ms` / `24.44ms` / `24.47ms` / `24.50ms` |
+| **Total concurrent requests** | `24` |
+| **Concurrency limit (`max_concurrent_requests`)** | `8` |
+| **Completed (`200 OK`)** | `8` |
+| **Rejected by backpressure (`429 Too Many Requests`)** | `16` |
+| **Unexpected errors** | `0` |
+| **Wall time** | `24.57ms` |
+| **Overall throughput** | `976.7 req/s` |
+| **Successful request latency (Mean / p50 / p95 / Max)** | `24.45ms` / `24.44ms` / `24.47ms` / `24.50ms` |
 
-### 상세 분석
-- `request_semaphore.try_acquire()` 기반 Fail-Fast 백프레셔가 정확히 작동하여 허용량 8개 요청만 진입시키고, 초과 16개 요청은 큐 적체나 크래시 없이 즉시 `429 Too Many Requests`로 거절했습니다.
-- 8개의 성공 요청이 2-Pass `auto` 모드(`10ms × 2 = ~20ms` + 스케줄링 오버헤드)를 병렬 완료하며 p50(`24.44ms`)과 p95(`24.47ms`) 편차가 0.03ms에 불과해 높은 지연 안정성을 보였습니다.
+### Analysis
+- Fail-fast backpressure based on `request_semaphore.try_acquire()` worked as intended: only the allowed 8 requests were admitted, and the 16 excess requests were rejected immediately with `429 Too Many Requests`, with no queue buildup or crashes.
+- The 8 successful requests completed two-pass `auto` mode (`10ms × 2 = ~20ms` + scheduling overhead) in parallel, with only 0.03ms between p50 (`24.44ms`) and p95 (`24.47ms`), showing highly stable latency.
 
 ---
 
-## 7. `--check` 임계치 검증 및 PRD 완료 기준 매핑
+## 7. `--check` Threshold Validation and PRD Completion Criteria Mapping
 
-### 7.1 `ontology_bench --check` 자동 임계치 검증
+### 7.1 `ontology_bench --check` Automatic Threshold Validation
 
-| 검증 항목 | 기준 (Threshold) | 측정값 | 판정 |
+| Check | Threshold | Measured | Verdict |
 |---|---|---|---|
-| Warm 캐시 히트율 | `== 100.0%` | `100.0%` (70/70) | **PASS** |
-| Warm 총 AI 호출 수 | `== 0` | `0` | **PASS** |
-| 텍스트 전처리 평균 지연 | `<= 50.0ms` | `0.007ms` | **PASS** |
-| 이미지 전처리 평균 지연 | `<= 500.0ms` | `18.818ms` | **PASS** |
-| 오디오 전처리 평균 지연 | `<= 50.0ms` | `0.001ms` | **PASS** |
-| Entity Resolution (200) 평균 지연 | `<= 500.0ms` | `20.169ms` | **PASS** |
-| Entity Resolution (200) 중복 제거율 | `>= 25.0%` | `72.5%` | **PASS** |
-| Entity Resolution (200) 스키마 위반 | `== 0` | `0` | **PASS** |
-| 동시성 부하 예기치 않은 오류 | `== 0` | `0` | **PASS** |
-| 동시성 부하 성공 요청 수 | `>= 1` | `8` (429 차단 16) | **PASS** |
+| Warm cache hit rate | `== 100.0%` | `100.0%` (70/70) | **PASS** |
+| Total warm AI calls | `== 0` | `0` | **PASS** |
+| Text preprocessing mean latency | `<= 50.0ms` | `0.007ms` | **PASS** |
+| Image preprocessing mean latency | `<= 500.0ms` | `18.818ms` | **PASS** |
+| Audio preprocessing mean latency | `<= 50.0ms` | `0.001ms` | **PASS** |
+| Entity Resolution (200) mean latency | `<= 500.0ms` | `20.169ms` | **PASS** |
+| Entity Resolution (200) dedup rate | `>= 25.0%` | `72.5%` | **PASS** |
+| Entity Resolution (200) schema violations | `== 0` | `0` | **PASS** |
+| Concurrency load unexpected errors | `== 0` | `0` | **PASS** |
+| Concurrency load successful requests | `>= 1` | `8` (16 rejected with 429) | **PASS** |
 
-### 7.2 PRD 성능·기능 완료 기준 매핑
+### 7.2 PRD Performance and Feature Completion Criteria Mapping
 
-| PRD 완료 기준 (`docs/prd/어떤-데이터든-간에-온톨로지로-만드는-엔진-만들기.md`) | 검증 스위트 / 테스트 | 충족 근거 |
+| PRD completion criterion (`docs/prd/어떤-데이터든-간에-온톨로지로-만드는-엔진-만들기.md`) | Validating suite / test | Evidence |
 |---|---|---|
-| 텍스트·이미지·음성·비디오 4종 멀티모달 직접 업로드 → 온톨로지 추출 E2E | Suite 1, `dataset_benchmark` | 4개 모달리티 7개 샘플 전수 통과 |
-| `strict` / `hybrid` / `auto` 3가지 스키마 모드 & `property_graph` / `json_ld` / `auto_ontology_mcp` 3종 포맷 | Suite 1, `dataset_benchmark` | 7개 샘플이 3종 모드와 3종 포맷을 모두 커버 |
-| `map_reduce_v1` 6단계 파이프라인 (`auto` 2-Pass, Union-Find 병합, Rust 검증기) | Suite 1, Suite 3 | 2-Pass 유도(Cold AI 2회), 72.5%~86.0% 병합, 0 위반 |
-| 동일 입력+스키마+모델 재요청 시 캐시 히트 & 외부 AI 호출 0회 | Suite 1 | Warm 히트율 100% (70/70), Warm AI 0회 |
-| 동시 요청 부하에서 백프레셔·동시성 제한 동작 및 초과 시 크래시 없이 `429` 반환 | Suite 4 | 24 동시 요청 중 8 성공 / 16 `429` / 0 오류 |
+| Direct upload of 4 modalities (text, image, audio, video) → ontology extraction E2E | Suite 1, `dataset_benchmark` | All 7 samples across 4 modalities pass |
+| 3 schema modes `strict` / `hybrid` / `auto` & 3 formats `property_graph` / `json_ld` / `auto_ontology_mcp` | Suite 1, `dataset_benchmark` | The 7 samples cover all 3 modes and all 3 formats |
+| `map_reduce_v1` 6-stage pipeline (`auto` two-pass, Union-Find merge, Rust validator) | Suite 1, Suite 3 | Two-pass induction (2 cold AI calls), 72.5%–86.0% merge, 0 violations |
+| Cache hit & 0 external AI calls on repeat request with same input + schema + model | Suite 1 | Warm hit rate 100% (70/70), 0 warm AI calls |
+| Backpressure and concurrency limits under concurrent load; returns `429` without crashing when exceeded | Suite 4 | Of 24 concurrent requests: 8 succeeded / 16 `429` / 0 errors |
 
 ---
 
-## 8. 입출력 구조 및 구체적 예시
+## 8. Input/Output Structure and Concrete Examples
 
-### 8.1 오프라인 벤치마크 Provider 구조 (`DatasetBenchmarkProvider`)
+### 8.1 Offline Benchmark Provider (`DatasetBenchmarkProvider`)
 
-오프라인 벤치마크와 CI 통합 테스트는 외부 OpenRouter API 키나 네트워크 변동성에 의존하지 않고 재현 가능한 성능을 측정하기 위해 `src/dataset.rs`의 **`DatasetBenchmarkProvider`**를 사용합니다.
-- `ModelProvider` trait을 구현하며, 실제 엔진 파이프라인(매직 바이트 탐지 → BLAKE3 캐시 → Rust 전처리/청킹 → 6단계 `map_reduce_v1` 전략 → Union-Find 병합 → 스키마 검증 → 포맷 직렬화)은 프로덕션 경로와 100% 동일하게 실행됩니다.
-- 요청의 시스템 프롬프트(`SCHEMA_INDUCTION`, 스키마 타입 키워드)와 모달리티에 따라 스키마 규격에 맞는 결정론적 JSON을 반환하며, `--simulated-ai-ms`만큼 비동기 대기(`tokio::time::sleep`)해 동시성·캐시 효과를 정밀하게 측정합니다.
+Offline benchmarks and CI integration tests use **`DatasetBenchmarkProvider`** in `src/dataset.rs` so that performance is reproducible without depending on an external OpenRouter API key or network variability.
+- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → 6-stage `map_reduce_v1` strategy → Union-Find merge → schema validation → format serialization) runs exactly as it does in production.
+- It returns deterministic, schema-conforming JSON based on the request's system prompt (`SCHEMA_INDUCTION`, schema type keywords) and modality, and waits asynchronously (`tokio::time::sleep`) for `--simulated-ai-ms` to measure concurrency and cache effects precisely.
 
-### 8.2 7종 샘플 데이터셋 입력 매트릭스 (`datasets/sample/manifest.json`)
+### 8.2 7-Sample Dataset Input Matrix (`datasets/sample/manifest.json`)
 
-| Sample ID | 파일 경로 (`datasets/sample/`) | 모달리티 | 스키마 파일 | 스키마 모드 | 출력 포맷 | 검증 목적 |
+| Sample ID | File path (`datasets/sample/`) | Modality | Schema file | Schema mode | Output format | Purpose |
 |---|---|---|---|---|---|---|
-| `text_architecture_meeting` | `files/architecture_meeting.txt` | `text` (`text/plain`) | `schemas/org_project.json` | `hybrid` | `property_graph` | 한/영 아키텍처 회의록 + `proposed_extensions` |
-| `text_incident_postmortem` | `files/incident_postmortem.md` | `text` (`text/markdown`) | `schemas/incident_postmortem.json` | `strict` | `property_graph` | 6청크 오버랩 분할 및 크로스-청크 Union-Find 병합 |
-| `text_product_catalog_csv` | `files/product_catalog.csv` | `text` (`text/csv`) | `null` (자동 추론) | `auto` | `auto_ontology_mcp` | 2-Pass 자동 스키마 유도 + MCP 번들 직렬화 |
-| `image_architecture_diagram` | `files/architecture_diagram.png` | `image` (`image/png`) | `schemas/org_project.json` | `hybrid` | `json_ld` | 640×480 PNG 검증 및 JSON-LD 직렬화 |
-| `image_highres_board` | `files/highres_board.png` | `image` (`image/png`) | `schemas/org_project.json` | `strict` | `property_graph` | 1920×1080 PNG 다운스케일링 (`image_max_dimension=1280`) |
-| `audio_standup_clip` | `files/standup_clip.wav` | `audio` (`audio/wav`) | `schemas/org_project.json` | `hybrid` | `property_graph` | 3초 16kHz 모노 PCM WAV 헤더 파싱 및 윈도우 분할 |
-| `video_demo_walkthrough` | `files/demo_walkthrough.mp4` | `video` (`video/mp4`) | `schemas/org_project.json` | `hybrid` | `auto_ontology_mcp` | 3초 320×240 MP4 키프레임·오디오 분리 + MCP 번들 |
+| `text_architecture_meeting` | `files/architecture_meeting.txt` | `text` (`text/plain`) | `schemas/org_project.json` | `hybrid` | `property_graph` | Korean/English architecture meeting notes + `proposed_extensions` |
+| `text_incident_postmortem` | `files/incident_postmortem.md` | `text` (`text/markdown`) | `schemas/incident_postmortem.json` | `strict` | `property_graph` | 6-chunk overlapping split and cross-chunk Union-Find merge |
+| `text_product_catalog_csv` | `files/product_catalog.csv` | `text` (`text/csv`) | `null` (inferred) | `auto` | `auto_ontology_mcp` | Two-pass automatic schema induction + MCP bundle serialization |
+| `image_architecture_diagram` | `files/architecture_diagram.png` | `image` (`image/png`) | `schemas/org_project.json` | `hybrid` | `json_ld` | 640×480 PNG validation and JSON-LD serialization |
+| `image_highres_board` | `files/highres_board.png` | `image` (`image/png`) | `schemas/org_project.json` | `strict` | `property_graph` | 1920×1080 PNG downscaling (`image_max_dimension=1280`) |
+| `audio_standup_clip` | `files/standup_clip.wav` | `audio` (`audio/wav`) | `schemas/org_project.json` | `hybrid` | `property_graph` | 3 s 16 kHz mono PCM WAV header parsing and windowing |
+| `video_demo_walkthrough` | `files/demo_walkthrough.mp4` | `video` (`video/mp4`) | `schemas/org_project.json` | `hybrid` | `auto_ontology_mcp` | 3 s 320×240 MP4 keyframe/audio separation + MCP bundle |
 
-### 8.3 구체적 입력 예시
+### 8.3 Concrete Input Example
 
-#### 입력 파일 (`datasets/sample/files/architecture_meeting.txt`)
+#### Input file (`datasets/sample/files/architecture_meeting.txt`)
 ```text
 # 2026-12 Architecture Review Meeting Notes
 
@@ -219,7 +223,7 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
 이영희 엔지니어는 BLAKE3 콘텐츠 캐싱과 Union-Find 기반 엔티티 중복 병합(Entity Resolution) 모듈을 담당하며, 메모리 사용량을 제한하기 위해 비동기 Job 스풀링 구조를 적용한다.
 ```
 
-#### 입력 스키마 (`datasets/sample/schemas/org_project.json`)
+#### Input schema (`datasets/sample/schemas/org_project.json`)
 ```json
 {
   "entity_types": [
@@ -264,12 +268,12 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
 }
 ```
 
-### 8.4 3종 출력 포맷별 JSON 구조 예시
+### 8.4 JSON Structure Examples for the 3 Output Formats
 
-엔진 내부의 단일 `OntologyIR` (`src/ir/mod.rs`)은 요청의 `output_format` 옵션에 따라 아래 3가지 포맷으로 무손실 직렬화됩니다.
+The engine's single internal `OntologyIR` (`src/ir/mod.rs`) is serialized losslessly into one of the 3 formats below, depending on the request's `output_format` option.
 
 #### 1) `property_graph` (`src/serializer/property_graph.rs`)
-표준 그래프 데이터베이스/RAG 파이프라인용 JSON입니다. `hybrid` 모드에서는 `proposed_extensions`가 함께 포함됩니다.
+JSON for standard graph databases and RAG pipelines. In `hybrid` mode, `proposed_extensions` is included as well.
 ```json
 {
   "meta": {
@@ -282,8 +286,8 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
     "elapsed_ms": 7
   },
   "schema": {
-    "entity_types": [ "...Person, Project, Organization 정의..." ],
-    "relation_types": [ "...DESIGNS, WORKS_AT, OWNED_BY 정의..." ],
+    "entity_types": [ "...Person, Project, Organization definitions..." ],
+    "relation_types": [ "...DESIGNS, WORKS_AT, OWNED_BY definitions..." ],
     "constraints": []
   },
   "entities": [
@@ -365,10 +369,9 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
     ]
   }
 }
-```
 
 #### 2) `json_ld` (`src/serializer/json_ld.rs`)
-시맨틱 웹/RDF 호환 포맷입니다. 관계 동사는 `snake_case`로 정규화되어 `@context`와 `@graph` 노드의 `@id` 링크로 연결됩니다.
+A Semantic Web/RDF-compatible format. Relation verbs are normalized to `snake_case` and linked through `@context` and `@id` links between `@graph` nodes.
 ```json
 {
   "@context": {
@@ -420,7 +423,7 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
 ```
 
 #### 3) `auto_ontology_mcp` (`src/serializer/auto_ontology_mcp.rs`)
-`auto-ontology-mcp`의 Knowledge Store 툴(`define_entity`, `add_records`, `save_concept`, `save_passages`, `save_glossary`)에 별도 변환 없이 즉시 적재할 수 있는 번들 JSON입니다.
+A bundle JSON that can be loaded directly, with no conversion, into the Knowledge Store tools of `auto-ontology-mcp` (`define_entity`, `add_records`, `save_concept`, `save_passages`, `save_glossary`).
 ```json
 {
   "meta": {
@@ -496,48 +499,37 @@ Ontology Engine은 텍스트, 이미지, 음성, 비디오 4종 멀티모달 입
 
 ---
 
-## 9. 재현 명령어
+## 9. Reproduction Commands
 
 ```bash
-# 1. 데이터셋 및 벤치마크 통합 테스트 실행
+# 1. Run the dataset and benchmark integration tests
 cargo test --test dataset_benchmark
 
-# 2. 릴리즈 벤치마크 + 임계치(--check) 검증 실행
+# 2. Run the release benchmark with threshold (--check) validation
 cargo run --release --bin ontology_bench -- --check
 
-# 3. JSON 리포트 파일 출력 포함 실행
+# 3. Run with JSON report output
 cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
 ```
 
-## 10. 골드셋 정확도·효율 벤치마크 (`grounded_v2` vs `map_reduce_v1`)
+## 10. Gold Set Accuracy & Efficiency Benchmark (`grounded_v2` vs `map_reduce_v1`)
 
-`datasets/gold`는 직접 쓴 글, 시드로 만든 표, 직접 렌더링·합성한 이미지·음성·영상으로만 만든 평가 세트입니다. 출처와 라이선스는 `datasets/gold/manifest.json`에 있고, `python3 scripts/build_gold.py`로 언제든 똑같이 다시 만들 수 있습니다.
+`datasets/gold` is built only from self-authored text, seeded tables, English and Korean long reports written from our own templates, and images, audio and video we rendered or synthesized ourselves. Sources and licenses are listed in `datasets/gold/manifest.json`, and `python3 scripts/build_gold.py` rebuilds it identically at any time (it also runs `scripts/build_gold_long.py` and `scripts/build_gold_ko.py`).
 
-| 분할 | 텍스트 | 표 | 이미지 | 음성 | 영상 | 엔티티 | 관계 |
-|---|---|---|---|---|---|---|---|
-| dev (튜닝 전용) | 5 | 3 | 2 | 2 | 2 | 136 | 137 |
-| test (판정 전용) | 16 | 10 | 5 | 5 | 5 | 2,788 | 3,133 |
+| Split | Text | Long reports (EN / KO) | Tables | Images | Audio | Video | Entities | Relations |
+|---|---|---|---|---|---|---|---|---|
+| dev (tuning only) | 5 | 0 / 0 | 3 | 2 | 2 | 2 | 136 | 137 |
+| test (judging only) | 16 | 40 / 10 | 10 | 5 | 5 | 5 | 9,172 | 11,622 |
 
-### 실행 순서
+### Run order
 
 ```bash
-export OPENROUTER_API_KEY=...                                   # 키는 로그·커밋에 남지 않습니다
-cargo run --release --bin ontology_bench -- --live --budget-usd 5   # 실제 응답을 카세트로 녹화
-cargo run --release --bin ontology_bench -- --freeze-baseline       # docs/baseline-v1.json 고정
-cargo run --release --bin ontology_bench -- --tune                  # dev에서만 신뢰도 임계값 선택
+export OPENROUTER_API_KEY=...                                   # never written to logs or commits
+cargo run --release --bin ontology_bench -- --live --budget-usd 5   # record real responses as cassettes
+cargo run --release --bin ontology_bench -- --freeze-baseline       # freeze docs/baseline-v1.json
+cargo run --release --bin ontology_bench -- --tune                  # pick the confidence threshold on dev only
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
-cargo run --release --bin ontology_bench -- --ablations             # 레버별 제거 실험
+cargo run --release --bin ontology_bench -- --ablations             # lever-by-lever ablations
 ```
 
-### 현재 상태
-
-카세트와 기준선이 아직 녹화되지 않았습니다(`OPENROUTER_API_KEY` 대기). 녹화 전에는 `--check`가 카세트 누락과 기준선 부재를 이유로 명시적으로 실패하며, 가짜 숫자는 쓰지 않습니다. 모델 호출이 필요 없는 결정적 경로는 이미 동작합니다. 예를 들어 `table_04`(JSON 200행)는 모델 호출 0회로 엔티티 249/249, 관계 480/480을 정확히 추출합니다.
-
-### 제거 실험 (ablations)
-
-`--ablations`는 `no_verifier`, `no_structured`, `no_batching`, `no_dedupe`, `no_routing`을 test 분할에서 하나씩 끄고 재생합니다. 결과는 `target/bench/ablations.json`에 쌓이며, 녹화 후 이 표에 옮깁니다.
-
-| 레버 제거 | UFR | F1 엔티티 | F1 관계 | 비용/문서 | p50 | 피크 RSS |
-|---|---|---|---|---|---|---|
-| (녹화 대기) | – | – | – | – | – | – |
-
+The replay runs offline and deterministically in about 4.7 minutes. Results are in section 0.

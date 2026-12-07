@@ -1,4 +1,6 @@
-use serde_json::Value;
+//! LRU of serialized extraction results. Entries are shared `Bytes`, so a hit or an
+//! insert never copies the JSON.
+use bytes::Bytes;
 use std::collections::{HashMap, VecDeque};
 use std::sync::Mutex;
 
@@ -7,7 +9,7 @@ use crate::schema::{OutputFormat, SchemaMode};
 #[derive(Debug)]
 struct LruInner {
     capacity: usize,
-    map: HashMap<String, Value>,
+    map: HashMap<String, Bytes>,
     order: VecDeque<String>,
 }
 
@@ -56,7 +58,7 @@ impl ContentCache {
         blake3::hash(data).to_hex().to_string()
     }
 
-    pub fn get(&self, key: &str) -> Option<Value> {
+    pub fn get(&self, key: &str) -> Option<Bytes> {
         let mut inner = self.inner.lock().unwrap();
         let val = inner.map.get(key)?.clone();
         if let Some(pos) = inner.order.iter().position(|k| k == key) {
@@ -66,7 +68,12 @@ impl ContentCache {
         Some(val)
     }
 
-    pub fn insert(&self, key: String, value: Value) {
+    /// True when the cache keeps entries (capacity above zero).
+    pub fn enabled(&self) -> bool {
+        self.inner.lock().unwrap().capacity > 0
+    }
+
+    pub fn insert(&self, key: String, value: Bytes) {
         let mut inner = self.inner.lock().unwrap();
         if inner.capacity == 0 {
             return;

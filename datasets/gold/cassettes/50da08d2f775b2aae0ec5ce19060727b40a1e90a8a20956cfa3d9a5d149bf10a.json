@@ -1,0 +1,13 @@
+{
+  "key": "50da08d2f775b2aae0ec5ce19060727b40a1e90a8a20956cfa3d9a5d149bf10a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "46a4d07b282b95554c73b5dd7ad5c5b7f2616662dfebd2ec5552171486b21a03",
+  "content": "E|e1|Organization|Quill Dynamics|s1\nE|e2|Location|Lagos|s1\nE|e3|Product|HarvestLens|s2\nE|e4|Person|Kenji Adeyemi|s4\nE|e5|Project|Project Nova|s6\nE|e6|Product|SproutFlow|s7\nE|e7|Project|Project Jade|s8\nE|e8|Product|LedgerHub|s9\nE|e9|Organization|Pixel Analytics|s12\nE|e10|Location|Lagos|s12\nE|e11|Product|PulseFlow|s13\nE|e12|Person|Yuna Adeyemi|s14\nE|e13|Person|Lena Choi|s15\nE|e14|Project|Project Mosaic|s16\nE|e15|Product|SproutLens|s17\nE|e16|Project|Project Pioneer|s18\nE|e17|Organization|Clayton Health|s21\nE|e18|Location|Denver|s21\nE|e19|Product|WalletOS|s22\nE|e20|Product|VectorHub|s23\nE|e21|Person|Kira Kowalski|s24\nE|e22|Person|Emma Ibrahim|s25\nE|e23|Project|Project Raven|s26\nE|e24|Product|WeaveStudio|s27\nE|e25|Product|GeneSuite|s28\nE|e26|Organization|Quartz Metals|s31\nE|e27|Location|Daejeon|s31\nE|e28|Product|CanvasSuite|s32\nE|e29|Product|SparkOS|s33\nE|e30|Person|Milo Raman|s35\nE|e31|Person|Uma Demir|s36\nE|e32|Project|Project Aurora|s37\nE|e33|Product|VectorHub|s38\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|LEADS|e4|e5|s6\nR|USES|e5|e6|s7\nR|LEADS|e8|e7|s8\nR|USES|e7|e8|s9\nR|LOCATED_IN|e9|e10|s12\nR|DEVELOPS|e9|e11|s13\nR|WORKS_FOR|e12|e9|s14\nR|WORKS_FOR|e13|e9|s15\nR|LEADS|e13|e14|s16\nR|USES|e14|e15|s17\nR|LEADS|e12|e16|s18\nR|USES|e16|e3|s19\nR|LOCATED_IN|e17|e18|s21\nR|DEVELOPS|e17|e19|s22\nR|DEVELOPS|e17|e20|s23\nR|WORKS_FOR|e21|e17|s24\nR|WORKS_FOR|e22|e17|s25\nR|LEADS|e21|e23|s26\nR|USES|e23|e24|s27\nR|USES|e23|e25|s28\nR|LOCATED_IN|e26|e27|s31\nR|DEVELOPS|e26|e28|s32\nR|DEVELOPS|e26|e29|s33\nR|WORKS_FOR|e30|e26|s35\nR|WORKS_FOR|e31|e26|s36\nR|PART_OF|e32|e26|s37\nR|LEADS|e30|e32|s37\nR|USES|e32|e20|s38\nR|USES|e32|e28|s39",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 1022,
+  "latency_ms": 4941,
+  "reported_cost_usd": 0.0005203,
+  "recorded_at": "2026-12-06T12:01:07.139514+00:00"
+}

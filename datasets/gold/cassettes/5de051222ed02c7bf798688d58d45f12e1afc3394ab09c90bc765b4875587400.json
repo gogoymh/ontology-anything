@@ -1,0 +1,13 @@
+{
+  "key": "5de051222ed02c7bf798688d58d45f12e1afc3394ab09c90bc765b4875587400",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "02f3b33221c961637c6f8061baae046ff27916f00c27bcbed632cd5c8b25b3fc",
+  "content": "{\n  \"entities\": [],\n  \"relations\": [\n    {\n      \"id\": \"rel_26\",\n      \"source_id\": \"ent_21\",\n      \"target_id\": \"ent_22\",\n      \"type\": \"WORKS_FOR\",\n      \"properties\": {}\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 722,
+  "cached_tokens": 0,
+  "completion_tokens": 75,
+  "latency_ms": 2009,
+  "reported_cost_usd": 0.0001533,
+  "recorded_at": "2026-12-06T12:31:14.890553+00:00"
+}

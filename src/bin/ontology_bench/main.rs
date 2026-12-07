@@ -1,5 +1,9 @@
 mod gold_suite;
 
+
+#[global_allocator]
+static GLOBAL: ontology_engine::bench::heap::CountingAlloc = ontology_engine::bench::heap::CountingAlloc;
+
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;

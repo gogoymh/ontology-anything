@@ -1,0 +1,13 @@
+{
+  "key": "da459826800283fd16d3dd5bad80f8ca5f3211281569d2f4ab8f8176b6a691df",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8ecd48fa17d83ec4aaeaf565e72861fa7fe7bb6a30426fb5144b430f8ace5e5b",
+  "content": "E|e1|Organization|Fjord Payments|s1,s2,s4,s5,s7,s9\nE|e2|Location|Seoul|s1\nE|e3|Product|ArmHub|s2\nE|e4|Product|InsightHub|s4\nE|e5|Person|Dana Dubois|s5,s7\nE|e6|Person|Felix Ahmed|s6,s9\nE|e7|Project|Project Nova|s7,s8\nE|e8|Product|TideBox|s8\nE|e9|Project|Project Kindle|s9,s10\nE|e10|Product|SignalHub|s10\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s6\nR|LEADS|e5|e7|s7\nR|USES|e7|e8|s8\nR|PART_OF|e9|e1|s9\nR|LEADS|e6|e9|s9\nR|USES|e9|e10|s10",
+  "prompt_tokens": 606,
+  "cached_tokens": 0,
+  "completion_tokens": 306,
+  "latency_ms": 2139,
+  "reported_cost_usd": 0.000183,
+  "recorded_at": "2026-12-06T12:44:47.059896+00:00"
+}

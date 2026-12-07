@@ -1,0 +1,13 @@
+{
+  "key": "e039bbe0c27a3a85e16a91f30e4cc1f584812d1579169a918d62b499c7a6f02f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Amber Foods\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Amber Foods is based in Chicago.\"},{\"id\":\"Chicago\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Amber Foods is based in Chicago.\"},{\"id\":\"Peter Grant\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Peter Grant works for Amber Foods.\"},{\"id\":\"Project Harvest\",\"type\":\"Project\",\"properties\":{},\"aliases\":[],\"evidence\":\"Peter Grant leads Project Harvest.\"},{\"id\":\"FarmLink\",\"type\":\"Product\",\"properties\":{},\"aliases\":[],\"evidence\":\"Project Harvest uses FarmLink.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Amber Foods\",\"target_id\":\"Chicago\",\"evidence\":\"Amber Foods is based in Chicago.\",\"id\":\"Amber Foods_LOCATED_IN_Chicago\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Peter Grant\",\"target_id\":\"Amber Foods\",\"evidence\":\"Peter Grant works for Amber Foods.\",\"id\":\"Peter Grant_WORKS_FOR_Amber Foods\",\"properties\":{}},{\"type\":\"LEADS\",\"source_id\":\"Peter Grant\",\"target_id\":\"Project Harvest\",\"evidence\":\"Peter Grant leads Project Harvest.\",\"id\":\"Peter Grant_LEADS_Project Harvest\",\"properties\":{}},{\"type\":\"USES\",\"source_id\":\"Project Harvest\",\"target_id\":\"FarmLink\",\"evidence\":\"Project Harvest uses FarmLink.\",\"id\":\"Project Harvest_USES_FarmLink\",\"properties\":{}}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 313,
+  "latency_ms": 3984,
+  "reported_cost_usd": 0.0020045,
+  "recorded_at": "2026-12-06T12:07:05.889251+00:00"
+}

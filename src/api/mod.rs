@@ -1,6 +1,7 @@
 pub mod grpc;
 pub mod http;
 
+use bytes::Bytes;
 use serde_json::Value;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -18,7 +19,7 @@ use crate::preprocess::preprocess_input;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
-use crate::serializer::serialize_ir;
+use crate::serializer::serialize_ir_bytes;
 
 pub struct OntologyEngine {
     pub config: EngineConfig,
@@ -82,6 +83,19 @@ impl OntologyEngine {
         content_type: Option<String>,
         options: ExtractionOptions,
     ) -> Result<Value> {
+        let bytes = self.extract_sync_json(data, filename, content_type, options).await?;
+        serde_json::from_slice(&bytes).map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
+    }
+
+    /// Like [`Self::extract_sync`], but returns the serialized JSON document as shared
+    /// bytes: no `Value` tree is built, and the result cache shares the same buffer.
+    pub async fn extract_sync_json(
+        self: &Arc<Self>,
+        data: &[u8],
+        filename: String,
+        content_type: Option<String>,
+        options: ExtractionOptions,
+    ) -> Result<Bytes> {
         let started = Instant::now();
 
         // Concurrency backpressure (fail fast with 429 when saturated)
@@ -117,7 +131,7 @@ impl OntologyEngine {
         content_type: Option<String>,
         options: ExtractionOptions,
         enforce_sync_duration: bool,
-    ) -> Result<Value> {
+    ) -> Result<Bytes> {
         options.validate()?;
 
         // Resolve provider & strategy
@@ -157,13 +171,14 @@ impl OntologyEngine {
             options.output_format,
         );
 
-        if let Some(mut cached) = self.cache.get(&cache_key) {
+        if let Some(cached) = self.cache.get(&cache_key) {
             self.metrics.record_cache_hit();
-            if let Some(meta) = cached.get_mut("meta").and_then(|m| m.as_object_mut()) {
+            let mut v: Value = serde_json::from_slice(&cached).map_err(|e| EngineError::Internal(format!("cached result is not valid JSON: {e}")))?;
+            if let Some(meta) = v.get_mut("meta").and_then(|m| m.as_object_mut()) {
                 meta.insert("cache_hit".to_string(), Value::Bool(true));
                 meta.insert("elapsed_ms".to_string(), Value::from(0u64));
             }
-            return Ok(cached);
+            return Ok(Bytes::from(serde_json::to_vec(&v).unwrap_or_default()));
         }
         self.metrics.record_cache_miss();
 
@@ -197,8 +212,12 @@ impl OntologyEngine {
         };
 
         let ir = strategy.extract(&preprocessed, &options, &ctx).await?;
-        let serialized = serialize_ir(&ir, options.output_format);
-        self.cache.insert(cache_key, serialized.clone());
+        drop(preprocessed);
+        let serialized = Bytes::from(serialize_ir_bytes(&ir, options.output_format));
+        drop(ir);
+        if self.cache.enabled() {
+            self.cache.insert(cache_key, serialized.clone());
+        }
         Ok(serialized)
     }
 
@@ -269,7 +288,10 @@ impl OntologyEngine {
                 .update_progress(&jid, JobState::Extracting, 0.55, "running ontology extraction pipeline")
                 .await;
 
-            let work = engine.extract_internal(&data, filename, content_type, options, false);
+            let work = async {
+                let bytes = engine.extract_internal(&data, filename, content_type, options, false).await?;
+                serde_json::from_slice::<Value>(&bytes).map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
+            };
             let outcome = tokio::select! {
                 _ = &mut cancel_rx => {
                     engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);

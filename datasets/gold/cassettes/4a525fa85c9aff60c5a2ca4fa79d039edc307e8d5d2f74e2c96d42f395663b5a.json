@@ -1,0 +1,13 @@
+{
+  "key": "4a525fa85c9aff60c5a2ca4fa79d039edc307e8d5d2f74e2c96d42f395663b5a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30b31b5c87849f985dc737dad22ba32537d03ade8f954f0e963831700b2c98bb",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Opal Energy\",\n      \"type\": \"Organization\",\n      \"properties\": {\n              }\n    }\n  ]\n  ,\n  \"relations\": [\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Tara Kaur\",\n      \"target_id\": \"Opal Energy\",\n      \"evidence\": \"Tara Kaur joined Opal Energy as a recruiter\"\n    }\n  ]\n}",
+  "prompt_tokens": 1807,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 2654,
+  "reported_cost_usd": 0.0012455,
+  "recorded_at": "2026-12-07T00:24:01.903006+00:00"
+}

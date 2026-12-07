@@ -262,8 +262,13 @@ struct CandEnt {
     ty: String,
     /// Grounded surface form (source text, not the model's spelling).
     name: String,
-    props: BTreeMap<String, Value>,
+    /// Properties other than `name` (which is `name` above). A small vec instead of a
+    /// map: most candidates have none, and a map node costs ~600 bytes per candidate.
+    props: Vec<(String, String)>,
     prov: Provenance,
+    /// Further distinct mentions merged into this candidate while streaming table rows
+    /// (at most 7, so `prov` + `more_prov` never exceeds the 8 provenance entries kept).
+    more_prov: Vec<Provenance>,
     quality: f32,
     route: Route,
     chunk: usize,
@@ -290,6 +295,11 @@ struct CandRel {
     implied: bool,
     route: Route,
     held: Option<HeldReason>,
+    /// Row-level provenance of a deterministic (table) relation; endpoints of merged
+    /// candidates no longer carry the row's own mention.
+    prov: Option<Provenance>,
+    /// Further distinct rows stating the same relation (at most 7).
+    more_prov: Vec<Provenance>,
 }
 
 /// Evidence units of one chunk plus how to turn a unit into provenance.
@@ -599,15 +609,14 @@ impl GroundedV2Strategy {
                 None => Status::Pending(HeldReason::TypeConflict),
             };
             let et = mapped.as_ref().and_then(|t| schema.entity_types.iter().find(|e| &e.name == t));
-            let mut pmap = BTreeMap::new();
-            pmap.insert("name".to_string(), Value::String(m.surface.clone()));
+            let mut pmap: Vec<(String, String)> = Vec::new();
             for (k, v) in props {
                 let allowed = et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
                 let scope: Vec<usize> = cited.iter().copied().chain(neighbors(&cited)).collect();
                 let grounded = !self.cfg.levers.verifier
                     || verify::match_name(&cu.units, &scope, &[], v).is_some();
-                if allowed && grounded {
-                    pmap.insert(k.clone(), Value::String(v.clone()));
+                if allowed && grounded && !pmap.iter().any(|(pk, _)| pk == k) {
+                    pmap.push((k.clone(), v.clone()));
                 } else {
                     debug!(property = %k, allowed, grounded, "property dropped");
                 }
@@ -618,6 +627,7 @@ impl GroundedV2Strategy {
                 name: m.surface,
                 props: pmap,
                 prov,
+                more_prov: Vec::new(),
                 quality: m.kind.quality(),
                 route: Route::Small,
                 chunk,
@@ -658,7 +668,7 @@ impl GroundedV2Strategy {
                 st.hold("relation", ty, &label, HeldReason::TypeConflict, None, ctx);
                 continue;
             };
-            st.rels.push(CandRel { ty: rel_ty, src: s, dst: d, chunk, units, implied: *implied, route: Route::Small, held: None });
+            st.rels.push(CandRel { ty: rel_ty, src: s, dst: d, chunk, units, implied: *implied, route: Route::Small, held: None, prov: None, more_prov: Vec::new() });
         }
         st.chunk_units.push(cu);
     }
@@ -896,7 +906,7 @@ impl ExtractionStrategy for GroundedV2Strategy {
             }
         }
 
-        let (entities, relations) = resolve(&st, &conf, &rel_conf, input.modality);
+        let (entities, relations) = resolve(&mut st, &conf, &rel_conf, input.modality);
 
         let led = ledger.into_inner().unwrap();
         let mut held_counts: BTreeMap<String, usize> = BTreeMap::new();
@@ -1124,20 +1134,18 @@ impl GroundedV2Strategy {
             }
         }
 
+        // Streaming merge: a table entity seen again (same type and normalized name) is
+        // folded into its first candidate instead of becoming a new one, so candidate
+        // memory grows with distinct entities, not with rows.
+        let mut seen_at: HashMap<(String, String), usize> = HashMap::new();
+        // Deterministic relations are merged the same way: (type, source, target) -> index.
+        let mut rel_at: HashMap<(String, usize, usize), usize> = HashMap::new();
+        let mut slot: Vec<usize> = Vec::new();
         for (t, m) in parsed.tables.iter().zip(&mappings) {
-            let (rents, rrels) = structured::extract_rows(t, m, schema);
-            let base = st.ents.len();
-            for re in &rents {
-                let mut props = BTreeMap::new();
-                props.insert("name".to_string(), Value::String(re.name.value.clone()));
-                for (k, c) in &re.properties {
-                    props.insert(k.clone(), Value::String(c.value.clone()));
-                }
-                st.ents.push(CandEnt {
-                    ty: re.entity_type.clone(),
-                    name: re.name.value.clone(),
-                    props,
-                    prov: Provenance {
+            structured::for_each_row(t, m, schema, |rents, rrels| {
+                slot.clear();
+                for re in rents {
+                    let prov = Provenance {
                         modality: Modality::Text,
                         chunk_id: None,
                         char_start: Some(re.name.char_start),
@@ -1148,26 +1156,89 @@ impl GroundedV2Strategy {
                         evidence: Some(re.name.value.clone()),
                         bbox: None,
                         verified: Some(true),
-                    },
-                    quality: 1.0,
-                    route: Route::Deterministic,
-                    chunk: usize::MAX,
-                    status: Status::Ok,
-                });
-                ctx.metrics.record_evidence_verified();
-            }
-            for rr in rrels {
-                st.rels.push(CandRel {
-                    ty: rr.relation_type,
-                    src: base + rr.source,
-                    dst: base + rr.target,
-                    chunk: usize::MAX,
-                    units: vec![],
-                    implied: false,
-                    route: Route::Deterministic,
-                    held: None,
-                });
-            }
+                    };
+                    ctx.metrics.record_evidence_verified();
+                    let key = (re.entity_type.clone(), verify::normalize(&re.name.value));
+                    if let Some(&ci) = seen_at.get(&key) {
+                        let c = &mut st.ents[ci];
+                        // Same canonical-name rule as `resolve`: longest, then smallest.
+                        let (cur, new) = (c.name.chars().count(), re.name.value.chars().count());
+                        if new > cur || (new == cur && re.name.value < c.name) {
+                            c.name = re.name.value.clone();
+                        }
+                        for (k, v) in &re.properties {
+                            if k != "name" && !c.props.iter().any(|(pk, _)| pk == k) {
+                                c.props.push((k.clone(), v.value.clone()));
+                            }
+                        }
+                        if c.more_prov.len() < 7 && c.prov != prov && !c.more_prov.contains(&prov) {
+                            c.more_prov.push(prov);
+                        }
+                        slot.push(ci);
+                        continue;
+                    }
+                    let props: Vec<(String, String)> = re
+                        .properties
+                        .iter()
+                        .filter(|(k, _)| k.as_str() != "name")
+                        .map(|(k, c)| (k.clone(), c.value.clone()))
+                        .collect();
+                    seen_at.insert(key, st.ents.len());
+                    slot.push(st.ents.len());
+                    st.ents.push(CandEnt {
+                        ty: re.entity_type.clone(),
+                        name: re.name.value.clone(),
+                        props,
+                        prov,
+                        more_prov: Vec::new(),
+                        quality: 1.0,
+                        route: Route::Deterministic,
+                        chunk: usize::MAX,
+                        status: Status::Ok,
+                    });
+                }
+                for rr in rrels {
+                    let (a, b) = (&rents[rr.source].name, &rents[rr.target].name);
+                    let mut ev = String::with_capacity(a.value.len() + b.value.len() + 3);
+                    ev.push_str(&a.value);
+                    ev.push_str(" | ");
+                    ev.push_str(&b.value);
+                    let prov = Provenance {
+                        modality: Modality::Text,
+                        chunk_id: None,
+                        char_start: Some(a.char_start.min(b.char_start)),
+                        char_end: Some(a.char_end.max(b.char_end)),
+                        frame_index: None,
+                        start_ms: None,
+                        end_ms: None,
+                        evidence: Some(ev),
+                        bbox: None,
+                        verified: Some(true),
+                    };
+                    let (src, dst) = (slot[rr.source], slot[rr.target]);
+                    if let Some(&ri) = rel_at.get(&(rr.relation_type.clone(), src, dst)) {
+                        let r = &mut st.rels[ri];
+                        let first = r.prov.as_ref();
+                        if r.more_prov.len() < 7 && first != Some(&prov) && !r.more_prov.contains(&prov) {
+                            r.more_prov.push(prov);
+                        }
+                        continue;
+                    }
+                    rel_at.insert((rr.relation_type.clone(), src, dst), st.rels.len());
+                    st.rels.push(CandRel {
+                        ty: rr.relation_type.clone(),
+                        src,
+                        dst,
+                        chunk: usize::MAX,
+                        units: vec![],
+                        implied: false,
+                        route: Route::Deterministic,
+                        held: None,
+                        prov: Some(prov),
+                        more_prov: Vec::new(),
+                    });
+                }
+            });
             ledger.lock().unwrap().deterministic_units += t.rows.len() as u64;
         }
         ctx.metrics.record_route(Route::Deterministic.as_str());
@@ -1672,7 +1743,12 @@ fn split_batch_answer(batch: &[usize], chunk_texts: &[Vec<String>], lines: Vec<L
 }
 
 /// Type-blocked, natural-key-first entity resolution over verified candidates.
-fn resolve(st: &DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: Modality) -> (Vec<Entity>, Vec<Relation>) {
+/// Builds the output graph. Consumes the candidates' strings and provenance (they are
+/// moved, not cloned) and frees candidate state as soon as it is no longer needed, so
+/// the candidates and the output are never both fully in memory.
+fn resolve(st: &mut DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: Modality) -> (Vec<Entity>, Vec<Relation>) {
+    // Clustering scratch (interner, groups, union-find) is dropped before output is built.
+    let clusters: Vec<Vec<usize>> = {
     // Interned keys: (type, normalized name) -> group.
     let mut interner: HashMap<(String, String), usize> = HashMap::new();
     let mut groups: Vec<Vec<usize>> = Vec::new();
@@ -1740,105 +1816,159 @@ fn resolve(st: &DocState, conf: &[f32], rel_conf: &[Option<f32>], modality: Moda
     // Order clusters by first appearance so ids are stable.
     let mut clusters: Vec<Vec<usize>> = merged.into_values().map(|mut v| { v.sort_unstable(); v }).collect();
     clusters.sort_by_key(|c| c[0]);
+    clusters
+    };
+
+    // Cluster of each candidate; output ids are `ent_<cluster + 1>`.
+    let mut cluster_of: Vec<Option<usize>> = vec![None; st.ents.len()];
+    for (ci, members) in clusters.iter().enumerate() {
+        for &i in members {
+            cluster_of[i] = Some(ci);
+        }
+    }
+    let ent_id = |c: usize| format!("ent_{}", c + 1);
+
+    // Relations first: deterministic ones read their endpoints' provenance.
+    let live_rels = rel_conf.iter().filter(|c| c.is_some()).count();
+    let mut relations: Vec<Relation> = Vec::with_capacity(live_rels);
+    {
+        // Key: (relation type id, source cluster, target cluster); few distinct types.
+        let mut index: HashMap<(usize, usize, usize), usize> = HashMap::with_capacity(live_rels);
+        let mut rel_types: Vec<String> = Vec::new();
+        let DocState { ents, rels, chunk_units, .. } = &mut *st;
+        for (ri, r) in rels.iter_mut().enumerate() {
+            let Some(c) = rel_conf[ri] else { continue };
+            let (Some(s), Some(d)) = (cluster_of[r.src], cluster_of[r.dst]) else { continue };
+            let prov = if let Some(p) = r.prov.take() {
+                p
+            } else if r.route == Route::Deterministic {
+                let a = &ents[r.src].prov;
+                let b = &ents[r.dst].prov;
+                let (ea, eb) = (a.evidence.as_deref().unwrap_or_default(), b.evidence.as_deref().unwrap_or_default());
+                let mut ev = String::with_capacity(ea.len() + eb.len() + 3);
+                ev.push_str(ea);
+                ev.push_str(" | ");
+                ev.push_str(eb);
+                Provenance {
+                    modality,
+                    chunk_id: None,
+                    char_start: a.char_start.min(b.char_start),
+                    char_end: a.char_end.max(b.char_end),
+                    frame_index: None,
+                    start_ms: None,
+                    end_ms: None,
+                    evidence: Some(ev),
+                    bbox: None,
+                    verified: Some(true),
+                }
+            } else {
+                let cu = &chunk_units[r.chunk];
+                let first = r.units.first().copied().unwrap_or(0);
+                let mut p = provenance_for(modality, r.chunk, cu, first, None);
+                if r.units.len() > 1 {
+                    let last = *r.units.last().unwrap();
+                    let end = provenance_for(modality, r.chunk, cu, last, None);
+                    p.char_end = end.char_end.or(p.char_end);
+                    p.end_ms = end.end_ms.or(p.end_ms);
+                    p.evidence = Some(r.units.iter().map(|&u| cu.units[u].text.as_str()).collect::<Vec<_>>().join(" "));
+                }
+                p
+            };
+            let tid = match rel_types.iter().position(|t| *t == r.ty) {
+                Some(t) => t,
+                None => {
+                    rel_types.push(r.ty.clone());
+                    rel_types.len() - 1
+                }
+            };
+            let extra = std::mem::take(&mut r.more_prov);
+            match index.get(&(tid, s, d)) {
+                Some(&k) => {
+                    let rel: &mut Relation = &mut relations[k];
+                    for p in std::iter::once(prov).chain(extra) {
+                        if rel.provenance.len() < 8 && !rel.provenance.contains(&p) {
+                            rel.provenance.push(p);
+                        }
+                    }
+                    rel.confidence = Some(rel.confidence.unwrap_or(0.0).max((c * 1000.0).round() / 1000.0));
+                }
+                None => {
+                    index.insert((tid, s, d), relations.len());
+                    relations.push(Relation {
+                        id: format!("rel_{}", relations.len() + 1),
+                        relation_type: r.ty.clone(),
+                        source_id: ent_id(s),
+                        target_id: ent_id(d),
+                        properties: BTreeMap::new(),
+                        provenance: {
+                            let mut v = Vec::with_capacity(1 + extra.len());
+                            v.push(prov);
+                            for p in extra {
+                                if v.len() < 8 && !v.contains(&p) {
+                                    v.push(p);
+                                }
+                            }
+                            v
+                        },
+                        confidence: Some((c * 1000.0).round() / 1000.0),
+                    });
+                }
+            }
+        }
+    }
+    relations.shrink_to_fit();
+    // Relation candidates and evidence units are no longer needed.
+    st.rels = Vec::new();
+    st.chunk_units = Vec::new();
 
     let mut entities = Vec::with_capacity(clusters.len());
-    let mut id_of: HashMap<usize, String> = HashMap::new();
     for (ci, members) in clusters.iter().enumerate() {
-        let id = format!("ent_{}", ci + 1);
         // Canonical name: the longest surface form (natural key), others become aliases.
-        let mut names: Vec<&str> = members.iter().map(|&i| st.ents[i].name.as_str()).collect();
-        names.sort_by(|a, b| b.chars().count().cmp(&a.chars().count()).then(a.cmp(b)));
-        let canonical = names[0].to_string();
+        let mut order: Vec<usize> = members.clone();
+        order.sort_by(|&a, &b| {
+            let (na, nb) = (&st.ents[a].name, &st.ents[b].name);
+            nb.chars().count().cmp(&na.chars().count()).then(na.cmp(nb))
+        });
+        let canonical = std::mem::take(&mut st.ents[order[0]].name);
         let mut aliases: Vec<String> = Vec::new();
         let mut seen: HashSet<String> = HashSet::from([verify::normalize(&canonical)]);
-        for n in &names {
-            if seen.insert(verify::normalize(n)) {
-                aliases.push(n.to_string());
+        for &i in &order[1..] {
+            let n = std::mem::take(&mut st.ents[i].name);
+            if seen.insert(verify::normalize(&n)) {
+                aliases.push(n);
             }
         }
         let mut props: BTreeMap<String, Value> = BTreeMap::new();
         let mut prov: Vec<Provenance> = Vec::new();
         let mut best = 0f32;
         for &i in members {
-            let e = &st.ents[i];
-            for (k, v) in &e.props {
-                props.entry(k.clone()).or_insert_with(|| v.clone());
+            let e = &mut st.ents[i];
+            for (k, v) in std::mem::take(&mut e.props) {
+                props.entry(k).or_insert(Value::String(v));
             }
             if prov.len() < 8 && !prov.contains(&e.prov) {
-                prov.push(e.prov.clone());
+                prov.push(std::mem::replace(&mut e.prov, Provenance::empty(modality)));
+            }
+            for p in std::mem::take(&mut e.more_prov) {
+                if prov.len() < 8 && !prov.contains(&p) {
+                    prov.push(p);
+                }
             }
             best = best.max(conf[i]);
-            id_of.insert(i, id.clone());
         }
         props.insert("name".to_string(), Value::String(canonical));
+        prov.shrink_to_fit();
         if members.len() > 1 {
             debug!(reason = "natural_key", members = members.len(), "entities merged");
         }
         entities.push(Entity {
-            id,
+            id: ent_id(ci),
             entity_type: st.ents[members[0]].ty.clone(),
             properties: props,
             aliases,
             provenance: prov,
             confidence: Some((best * 1000.0).round() / 1000.0),
         });
-    }
-
-    let mut relations: Vec<Relation> = Vec::new();
-    let mut index: HashMap<(String, String, String), usize> = HashMap::new();
-    for (ri, r) in st.rels.iter().enumerate() {
-        let Some(c) = rel_conf[ri] else { continue };
-        let (Some(s), Some(d)) = (id_of.get(&r.src), id_of.get(&r.dst)) else { continue };
-        let key = (r.ty.clone(), s.clone(), d.clone());
-        let prov = if r.route == Route::Deterministic {
-            let a = &st.ents[r.src].prov;
-            let b = &st.ents[r.dst].prov;
-            Provenance {
-                modality,
-                chunk_id: None,
-                char_start: a.char_start.min(b.char_start),
-                char_end: a.char_end.max(b.char_end),
-                frame_index: None,
-                start_ms: None,
-                end_ms: None,
-                evidence: Some(format!("{} | {}", a.evidence.clone().unwrap_or_default(), b.evidence.clone().unwrap_or_default())),
-                bbox: None,
-                verified: Some(true),
-            }
-        } else {
-            let cu = &st.chunk_units[r.chunk];
-            let first = r.units.first().copied().unwrap_or(0);
-            let mut p = provenance_for(modality, r.chunk, cu, first, None);
-            if r.units.len() > 1 {
-                let last = *r.units.last().unwrap();
-                let end = provenance_for(modality, r.chunk, cu, last, None);
-                p.char_end = end.char_end.or(p.char_end);
-                p.end_ms = end.end_ms.or(p.end_ms);
-                p.evidence = Some(r.units.iter().map(|&u| cu.units[u].text.as_str()).collect::<Vec<_>>().join(" "));
-            }
-            p
-        };
-        match index.get(&key) {
-            Some(&k) => {
-                let rel: &mut Relation = &mut relations[k];
-                if rel.provenance.len() < 8 && !rel.provenance.contains(&prov) {
-                    rel.provenance.push(prov);
-                }
-                rel.confidence = Some(rel.confidence.unwrap_or(0.0).max((c * 1000.0).round() / 1000.0));
-            }
-            None => {
-                index.insert(key, relations.len());
-                relations.push(Relation {
-                    id: format!("rel_{}", relations.len() + 1),
-                    relation_type: r.ty.clone(),
-                    source_id: s.clone(),
-                    target_id: d.clone(),
-                    properties: BTreeMap::new(),
-                    provenance: vec![prov],
-                    confidence: Some((c * 1000.0).round() / 1000.0),
-                });
-            }
-        }
     }
     (entities, relations)
 }

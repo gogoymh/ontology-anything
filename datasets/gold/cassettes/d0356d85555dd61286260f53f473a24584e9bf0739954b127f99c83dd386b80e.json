@@ -1,0 +1,13 @@
+{
+  "key": "d0356d85555dd61286260f53f473a24584e9bf0739954b127f99c83dd386b80e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "75b176d75229caaf7dd1a86e782bbd81cd9c1e906883a27cb461ca19f5c8ff38",
+  "content": "E|e1|Organization|Redwood Analytics|s1\nE|e2|Location|Istanbul|s1\nE|e3|Product|TideFlow|s2\nE|e4|Product|SproutCloud|s3\nE|e5|Person|Ivy Weber|s5\nE|e6|Person|Maya Varga|s6\nE|e7|Person|Milo Ortiz|s6\nE|e8|Person|Emma Herrera|s7\nE|e9|Project|Project Keystone|s9\nE|e10|Person|Sami Nilsen|s15\nE|e11|Person|Xavi Costa|s15\nE|e12|Organization|Quill Health|s11\nE|e13|Location|Daejeon|s12\nE|e14|Product|WeaveCloud|s13\nE|e15|Person|Kai Romero|s16\nE|e16|Person|Ella Tanaka|s17\nE|e17|Person|Lucas Ibrahim|s17\nE|e18|Project|Project Maple|s18\nE|e19|Product|SparkOS|s19\nE|e20|Organization|Tessellate Studios|s21\nE|e21|Location|Rotterdam|s22\nE|e22|Product|HarvestEngine|s23\nE|e23|Person|Lila Moreau|s24\nE|e24|Person|Lucas Kim|s25\nE|e25|Project|Project Loom|s26\nE|e26|Project|Project Echo|s28\nE|e27|Product|SproutHub|s30\nE|e28|Organization|Vireo Freight|s32\nE|e29|Location|Toronto|s32\nE|e30|Product|HelixBox|s33\nE|e31|Person|Luz Romero|s34\nE|e32|Person|Vera Choi|s35\nE|e33|Person|Uma Kim|s36\nE|e34|Project|Project Lantern|s37\nE|e35|Product|WeaveSuite|s41\nE|e36|Project|Project Fable|s40\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s3\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s6\nR|WORKS_FOR|e8|e1|s7\nR|PART_OF|e9|e1|s9\nR|LEADS|e8|e9|s9\nR|USES|e9|e3|s10\nR|LOCATED_IN|e12|e13|s12\nR|DEVELOPS|e12|e14|s13\nR|WORKS_FOR|e10|e12|s15\nR|WORKS_FOR|e11|e12|s15\nR|WORKS_FOR|e15|e12|s16\nR|WORKS_FOR|e16|e12|s17\nR|WORKS_FOR|e17|e12|s17\nR|LEADS|e11|e18|s18\nR|USES|e18|e19|s19\nR|LOCATED_IN|e20|e21|s22\nR|DEVELOPS|e20|e22|s23\nR|WORKS_FOR|e23|e20|s24\nR|WORKS_FOR|e24|e20|s25\nR|PART_OF|e25|e20|s26\nR|LEADS|e24|e25|s26\nR|USES|e25|e14|s27\nR|LEADS|e24|e26|s28\nR|USES|e26|e19|s29\nR|USES|e26|e27|s30\nR|LOCATED_IN|e28|e29|s32\nR|DEVELOPS|e28|e30|s33\nR|WORKS_FOR|e31|e28|s34\nR|WORKS_FOR|e32|e28|s35\nR|WORKS_FOR|e33|e28|s36\nR|LEADS|e31|e34|s37\nR|PART_OF|e34|e28|s37\nR|USES|e34|e14|s38\nR|PART_OF|e36|e28|s40\nR|LEADS|e32|e36|s40\nR|USES|e36|e35|s41",
+  "prompt_tokens": 1152,
+  "cached_tokens": 0,
+  "completion_tokens": 1214,
+  "latency_ms": 5793,
+  "reported_cost_usd": 0.0006008,
+  "recorded_at": "2026-12-07T00:25:39.735332+00:00"
+}

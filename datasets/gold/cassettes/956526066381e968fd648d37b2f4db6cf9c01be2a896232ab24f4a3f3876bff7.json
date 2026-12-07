@@ -1,0 +1,13 @@
+{
+  "key": "956526066381e968fd648d37b2f4db6cf9c01be2a896232ab24f4a3f3876bff7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"vanta-labs\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Vanta Labs\"],\"evidence\":\"Vanta Labs - Team Board\"},{\"id\":\"seoul\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Seoul\"],\"evidence\":\"Vanta Labs is based in Seoul.\"},{\"id\":\"grace-hall\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Grace Hall\"],\"evidence\":\"Grace Hall works for Vanta Labs.\"},{\"id\":\"project-comet\",\"type\":\"Project\",\"properties\":{\n  }\n,\"aliases\":[\"Project Comet\"],\"evidence\":\"Grace Hall leads Project Comet.\"},{\"id\":\"stardb\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[\"StarDB\"],\"evidence\":\"Project Comet uses StarDB.\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"vanta-labs\",\"target_id\":\"seoul\",\"evidence\":\"Vanta Labs is based in Seoul.\",\"id\":\"vanta-labs-located-in-seoul\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"grace-hall\",\"target_id\":\"vanta-labs\",\"evidence\":\"Grace Hall works for Vanta Labs.\",\"id\":\"grace-hall-works-for-vanta-labs\",\"properties\":{\n  }\n},{\"type\":\"LEADS\",\"source_id\":\"grace-hall\",\"target_id\":\"project-comet\",\"evidence\":\"Grace Hall leads Project Comet.\",\"id\":\"grace-hall-leads-project-comet\",\"properties\":{\n  }\n},{\"type\":\"USES\",\"source_id\":\"project-comet\",\"target_id\":\"stardb\",\"evidence\":\"Project Comet uses StarDB.\",\"id\":\"project-comet-uses-stardb\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 387,
+  "latency_ms": 3297,
+  "reported_cost_usd": 0.0022265,
+  "recorded_at": "2026-12-06T12:06:39.338136+00:00"
+}

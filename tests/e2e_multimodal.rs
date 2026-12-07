@@ -192,6 +192,8 @@ async fn test_multimodal_four_types_e2e() {
             schema_mode: SchemaMode::Hybrid,
             output_format: OutputFormat::PropertyGraph,
             ontology_schema: Some(sample_schema()),
+            // map_reduce_v1's JSON contract, answered by the JSON mock.
+            extraction_strategy: "map_reduce_v1".into(),
             ..Default::default()
         };
 
@@ -323,6 +325,8 @@ async fn test_schema_modes_and_output_formats() {
                 schema_mode: SchemaMode::Strict,
                 output_format: OutputFormat::PropertyGraph,
                 ontology_schema: Some(sample_schema()),
+                // map_reduce_v1's JSON contract, answered by the JSON mock.
+                extraction_strategy: "map_reduce_v1".into(),
                 ..Default::default()
             },
         )
@@ -348,6 +352,8 @@ async fn test_schema_modes_and_output_formats() {
                 schema_mode: SchemaMode::Hybrid,
                 output_format: OutputFormat::PropertyGraph,
                 ontology_schema: Some(sample_schema()),
+                // map_reduce_v1's JSON contract, answered by the JSON mock.
+                extraction_strategy: "map_reduce_v1".into(),
                 ..Default::default()
             },
         )
@@ -368,6 +374,8 @@ async fn test_schema_modes_and_output_formats() {
                 schema_mode: SchemaMode::Hybrid,
                 output_format: OutputFormat::JsonLd,
                 ontology_schema: Some(sample_schema()),
+                // map_reduce_v1's JSON contract, answered by the JSON mock.
+                extraction_strategy: "map_reduce_v1".into(),
                 ..Default::default()
             },
         )
@@ -388,6 +396,8 @@ async fn test_schema_modes_and_output_formats() {
                 ontology_schema: None,
                 source_title: Some("Architecture Review".to_string()),
                 source_author: Some("김철수".to_string()),
+                // map_reduce_v1's JSON contract, answered by the JSON mock.
+                extraction_strategy: "map_reduce_v1".into(),
                 ..Default::default()
             },
         )

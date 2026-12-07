@@ -1,0 +1,13 @@
+{
+  "key": "02504aa3bb257f7a54429aaf602e6e627c614403dd728fe607f5eb02c091d894",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d77d3f7baf0a32bd286fe91b8782dfb61e90d5390ba20806fcb4ca8d6ba3c3d2",
+  "content": "E|e1|Organization|Nimbus Software|s1,s2,s4,s5,s8\nE|e2|Location|Berlin|s1\nE|e3|Product|WeaveOS|s2\nE|e4|Person|Mia Lee|s4,s5,s8\nE|e5|Person|Hiro Romero|s4\nE|e6|Project|Project Ion|s5,s6\nE|e7|Product|GridSuite|s6\nE|e8|Project|Project Jetty|s8,s9\nE|e9|Product|CareDesk|s9\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|WORKS_FOR|e5|e1|s4\nR|PART_OF|e6|e1|s5\nR|LEADS|e4|e6|s5\nR|USES|e6|e7|s6\nR|PART_OF|e8|e1|s8\nR|LEADS|e4|e8|s8\nR|USES|e8|e9|s9",
+  "prompt_tokens": 591,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2663,
+  "reported_cost_usd": 0.0001727,
+  "recorded_at": "2026-12-06T12:33:26.290669+00:00"
+}

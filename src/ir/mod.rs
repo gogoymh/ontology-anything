@@ -51,6 +51,11 @@ pub struct Provenance {
 }
 
 impl Provenance {
+    /// A provenance with only the modality set.
+    pub fn empty(modality: Modality) -> Self {
+        Self { modality, chunk_id: None, char_start: None, char_end: None, frame_index: None, start_ms: None, end_ms: None, evidence: None, bbox: None, verified: None }
+    }
+
     pub fn to_locator(&self) -> String {
         if let Some(start_ms) = self.start_ms {
             let start_s = format_timestamp(start_ms);

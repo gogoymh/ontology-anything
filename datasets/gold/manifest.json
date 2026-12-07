@@ -52,6 +52,22 @@
    "commercial_use": true,
    "tool": "Pillow + eSpeak NG + ffmpeg/libx264",
    "notes": "Slide videos with synthesized narration, built from our own scripts."
+  },
+  {
+   "id": "self-authored-long-reports",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_long.py",
+   "notes": "Long fictional company reports written from our own sentence templates over fictional name pools with fixed seeds."
+  },
+  {
+   "id": "self-authored-korean-long-reports",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_ko.py",
+   "notes": "Long fictional Korean company reports written from our own sentence templates over fictional Korean name pools with fixed seeds."
   }
  ]
 }

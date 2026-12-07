@@ -1,0 +1,13 @@
+{
+  "key": "f4a4cc31a51d48c0df32ec2c41e859647448a0a8692416929b3101318a2b7ae0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "086c3427f243f42b8f2fb201e572df399cca2a2ac84f6625c015f591eac8027f",
+  "content": "E|e1|Organization|Fjord Software|s1\nE|e2|Location|Boston|s1\nE|e3|Product|SparkOS|s2\nE|e4|Person|Owen Nguyen|s3\nE|e5|Person|Lena Singh|s4\nE|e6|Person|Maya Rossi|s5\nE|e7|Person|Felix Herrera|s5\nE|e8|Project|Project Echo|s6\nE|e9|Product|GeneSuite|s7\nE|e10|Product|ArmDesk|s8\nE|e11|Organization|Helio Robotics|s10\nE|e12|Location|Oslo|s10\nE|e13|Product|HarvestEngine|s11\nE|e14|Person|Nia Price|s12\nE|e15|Person|Owen Nakamura|s13\nE|e16|Person|Leo Becker|s14\nE|e17|Project|Project Hollow|s15\nE|e18|Product|HarvestHub|s16\nE|e19|Product|SignalCloud|s17\nE|e20|Organization|Kite Freight|s19\nE|e21|Location|Rotterdam|s19\nE|e22|Product|HelixLens|s20\nE|e23|Product|SparkFlow|s21\nE|e24|Person|Lila Moreau|s22\nE|e25|Person|Oskar Weber|s23\nE|e26|Person|Kai Morales|s24\nE|e27|Person|Uma Adeyemi|s24\nE|e28|Person|Uma Rossi|s25\nE|e29|Project|Project Kestrel|s26\nE|e30|Project|Project Rapids|s28\nE|e31|Product|HelixCloud|s29\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s4\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s5\nR|LEADS|e7|e8|s6\nR|PART_OF|e8|e1|s6\nR|USES|e8|e9|s7\nR|USES|e8|e10|s8\nR|WORKS_FOR|e15|e11|s13\nR|WORKS_FOR|e14|e11|s12\nR|WORKS_FOR|e16|e11|s14\nR|LEADS|e15|e17|s15\nR|PART_OF|e17|e11|s15\nR|USES|e17|e18|s16\nR|USES|e17|e19|s17\nR|LOCATED_IN|e20|e21|s19\nR|DEVELOPS|e20|e22|s20\nR|DEVELOPS|e20|e23|s21\nR|WORKS_FOR|e24|e20|s22\nR|WORKS_FOR|e25|e20|s23\nR|WORKS_FOR|e26|e20|s24\nR|WORKS_FOR|e27|e20|s24\nR|WORKS_FOR|e28|e20|s25\nR|LEADS|e27|e29|s26\nR|PART_OF|e29|e20|s26\nR|USES|e29|e19|s27\nR|LEADS|e25|e30|s28\nR|PART_OF|e30|e20|s28\nR|USES|e30|e31|s29\nR|LOCATED_IN|e11|e12|s10\nR|DEVELOPS|e11|e13|s11",
+  "prompt_tokens": 935,
+  "cached_tokens": 0,
+  "completion_tokens": 1002,
+  "latency_ms": 5097,
+  "reported_cost_usd": 0.0004943,
+  "recorded_at": "2026-12-06T12:03:35.841007+00:00"
+}

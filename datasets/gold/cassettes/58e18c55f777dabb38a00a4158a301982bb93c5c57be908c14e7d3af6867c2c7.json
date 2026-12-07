@@ -1,0 +1,13 @@
+{
+  "key": "58e18c55f777dabb38a00a4158a301982bb93c5c57be908c14e7d3af6867c2c7",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "681a65477f1e8f4a97e12994acb7e93122f10c4565439734e0500764eeb72c59",
+  "content": "E|e1|Organization|Seabird Foods|s1\nE|e2|Location|Bergen|s1\nE|e3|Product|AtlasEngine|s2\nE|e4|Product|HarvestLens|s4\nE|e5|Person|Leo Varga|s5\nE|e6|Person|Mia Price|s5\nE|e7|Person|Zoe Chen|s6\nE|e8|Project|Project Umbra|s7\nE|e9|Product|HarvestEngine|s8\nE|e10|Project|Project Falcon|s10\nE|e11|Product|InsightLens|s11\nE|e12|Organization|Sable Foods|s12\nE|e13|Location|Vienna|s12\nE|e14|Product|PulseOS|s13\nE|e15|Product|SignalHub|s14\nE|e16|Person|Kira Becker|s16\nE|e17|Person|Gus Nguyen|s16\nE|e18|Person|Mateo Choi|s17\nE|e19|Project|Project Lynx|s18\nE|e20|Product|TideDesk|s19\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s6\nR|LEADS|e6|e8|s7\nR|PART_OF|e8|e1|s7\nR|USES|e8|e9|s8\nR|LEADS|e5|e10|s10\nR|PART_OF|e10|e1|s10\nR|USES|e10|e11|s11\nR|LOCATED_IN|e12|e13|s12\nR|DEVELOPS|e12|e14|s13\nR|DEVELOPS|e12|e15|s14\nR|WORKS_FOR|e16|e12|s16\nR|WORKS_FOR|e17|e12|s16\nR|WORKS_FOR|e18|e12|s17\nR|LEADS|e18|e19|s18\nR|PART_OF|e19|e12|s18\nR|USES|e19|e20|s19",
+  "prompt_tokens": 771,
+  "cached_tokens": 0,
+  "completion_tokens": 628,
+  "latency_ms": 3680,
+  "reported_cost_usd": 0.0003283,
+  "recorded_at": "2026-12-06T11:57:13.408919+00:00"
+}

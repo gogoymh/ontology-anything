@@ -1,0 +1,13 @@
+{
+  "key": "c099601ca314d7ba7392f1458dd696b594866ade9eda872638cd179c8f99de94",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fa0e1c5d2379e0e5638b2717500f8d75fcdf1ee09d5d0363e4a9c3d9cef245e4",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_6\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Lumen Dynamics\"\n      }\n    },\n    {\n      \"id\": \"c0_Austin\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Austin\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_4\",\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"ent_6\",\n      \"target_id\": \"c0_Austin\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"char_end\": 2996,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Headquartered in Austin, Lumen Dynamics works in retail analytics.\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 682,
+  "cached_tokens": 0,
+  "completion_tokens": 260,
+  "latency_ms": 2572,
+  "reported_cost_usd": 0.001121,
+  "recorded_at": "2026-12-06T12:11:22.303951+00:00"
+}

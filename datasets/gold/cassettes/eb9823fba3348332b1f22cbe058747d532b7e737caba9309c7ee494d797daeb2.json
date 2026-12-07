@@ -1,0 +1,13 @@
+{
+  "key": "eb9823fba3348332b1f22cbe058747d532b7e737caba9309c7ee494d797daeb2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "dfb33ed125a4f7080999e4a40d1f3df622c91815574c38d956571ebd71b7ec01",
+  "content": "E|e1|Organization|Voltana Works|s1\nE|e2|Location|Montreal|s1\nE|e3|Product|VectorBox|s2\nE|e4|Product|HelixEngine|s4\nE|e5|Person|Kira Demir|s6\nE|e6|Person|Dana Novak|s9\nE|e7|Person|Jonas Sato|s7\nE|e8|Person|Hiro Tanaka|s8\nE|e9|Project|Project Umbra|s9\nE|e10|Product|WeaveHub|s10\nE|e11|Organization|Kite Labs|s11\nE|e12|Location|Perth|s11\nE|e13|Product|SparkBox|s12\nE|e14|Product|VectorSuite|s16\nE|e15|Product|WalletOS|s17\nE|e16|Person|Kai Haddad|s13\nE|e17|Person|Mateo Moreau|s15\nE|e18|Person|Liam Sato|s14\nE|e19|Project|Project Heron|s15\nE|e20|Organization|Kepler Payments|s18\nE|e21|Location|Lyon|s18\nE|e22|Product|HarvestBox|s19\nE|e23|Product|HarvestSuite|s20\nE|e24|Person|Jo Kowalski|s22\nE|e25|Person|Mina Fischer|s21\nE|e26|Project|Project Hollow|s22\nE|e27|Product|HelixOS|s23\nE|e28|Organization|Summit Software|s24\nE|e29|Location|Austin|s24\nE|e30|Product|GridLens|s25\nE|e31|Person|Bea Dubois|s27\nE|e32|Person|Milo Kim|s28\nE|e33|Person|Uma Nilsen|s34\nE|e34|Project|Project Delta|s31\nE|e35|Project|Project Grove|s34\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s6\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s7\nR|WORKS_FOR|e8|e1|s8\nR|PART_OF|e9|e1|s9\nR|LEADS|e6|e9|s9\nR|USES|e9|e10|s10\nR|LOCATED_IN|e11|e12|s11\nR|DEVELOPS|e11|e13|s12\nR|WORKS_FOR|e16|e11|s13\nR|WORKS_FOR|e17|e11|s13\nR|WORKS_FOR|e18|e11|s14\nR|PART_OF|e19|e11|s15\nR|LEADS|e17|e19|s15\nR|USES|e19|e14|s16\nR|USES|e19|e15|s17\nR|LOCATED_IN|e20|e21|s18\nR|DEVELOPS|e20|e22|s19\nR|DEVELOPS|e20|e23|s20\nR|WORKS_FOR|e24|e20|s21\nR|WORKS_FOR|e25|e20|s21\nR|LEADS|e24|e26|s22\nR|PART_OF|e26|e20|s22\nR|USES|e26|e27|s23\nR|LOCATED_IN|e28|e29|s24\nR|DEVELOPS|e28|e30|s25\nR|WORKS_FOR|e31|e28|s27\nR|WORKS_FOR|e32|e28|s28\nR|WORKS_FOR|e33|e28|s28\nR|LEADS|e33|e34|s30\nR|PART_OF|e34|e28|s30\nR|USES|e34|e22|s31\nR|USES|e34|e13|s32\nR|LEADS|e33|e35|s34\nR|PART_OF|e35|e28|s34\nR|USES|e35|e15|s35\nR|USES|e35|e13|s36",
+  "prompt_tokens": 1079,
+  "cached_tokens": 0,
+  "completion_tokens": 1190,
+  "latency_ms": 5582,
+  "reported_cost_usd": 0.0005839,
+  "recorded_at": "2026-12-06T12:33:07.148100+00:00"
+}

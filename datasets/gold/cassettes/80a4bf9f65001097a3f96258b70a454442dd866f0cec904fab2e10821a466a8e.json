@@ -1,0 +1,13 @@
+{
+  "key": "80a4bf9f65001097a3f96258b70a454442dd866f0cec904fab2e10821a466a8e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d881eb1f3926bc6b70aa249bd5616d320269709727ffe8285a3e43ff5a6487e9",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_70\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Nova\"\n      }\n    },\n    {\n      \"id\": \"ent_71\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Kepler Core\"\n      }\n    },\n    {\n      \"id\": \"ent_72\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        \"name\": \"Kepler Freight\"\n      }\n    },\n    {\n      \"id\": \"ent_73\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Daejeon\"\n      }\n    },\n    {\n      \"id\": \"ent_74\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Voltana Suite\"\n      }\n    },\n    {\n      \"id\": \"ent_75\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Cinder API\"\n      }\n    },\n    {\n      \"id\": \"ent_76\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Jo Lopez\",\n        \"role\": \"Lead\"\n      }\n    },\n    {\n      \"id\": \"ent_77\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Pia Nilsen\",\n        \"role\": \"Lead\"\n      }\n    },\n    {\n      \"id\": \"ent_78\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Uma Rossi\",\n        \"role\": \"Lead\"\n      }\n    },\n    {\n      \"id\": \"ent_79\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Maple\"\n      }\n    },\n    {\n      \"id\": \"ent_80\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Maple Engine\"\n      }\n    },\n    {\n      \"id\": \"ent_81\",\n      \"type\": \"Project\",\n      \"properties\": {\n        \"name\": \"Project Cinder\"\n      }\n    },\n    {\n      \"id\": \"ent_82\",\n      \"type\": \"Product\",\n      \"properties\": {\n        \"name\": \"Pioneer Tool\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": [\n    \"rel_46\",\n    \"rel_47\",\n    \"rel_49\",\n    \"rel_59\"\n  ]\n}\n```",
+  "prompt_tokens": 2412,
+  "cached_tokens": 0,
+  "completion_tokens": 671,
+  "latency_ms": 5622,
+  "reported_cost_usd": 0.003219,
+  "recorded_at": "2026-12-06T12:08:29.304956+00:00"
+}

@@ -664,11 +664,28 @@ pub fn row_links(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(Strin
 
 /// Turns mapped rows into entities and relations. Columns still unresolved are ignored.
 pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema) -> (Vec<RowEntity>, Vec<RowRelation>) {
-    let links = row_links(mapping, schema);
     let mut ents = Vec::new();
     let mut rels = Vec::new();
+    for_each_row(table, mapping, schema, |re, rr| {
+        let base = ents.len();
+        ents.extend_from_slice(re);
+        rels.extend(rr.iter().map(|r| RowRelation { source: base + r.source, target: base + r.target, ..r.clone() }));
+    });
+    (ents, rels)
+}
+
+/// Streams [`extract_rows`] one row at a time: `f` gets the row's entities and its
+/// relations (indices into that row's entities). The buffers are reused across rows,
+/// so memory does not grow with the table.
+pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema, mut f: impl FnMut(&[RowEntity], &[RowRelation])) {
+    let links = row_links(mapping, schema);
+    let mut ents: Vec<RowEntity> = Vec::new();
+    let mut rels: Vec<RowRelation> = Vec::new();
+    let mut col_ent: BTreeMap<usize, usize> = BTreeMap::new(); // column -> entity index
     for (ri, row) in table.rows.iter().enumerate() {
-        let mut col_ent: BTreeMap<usize, usize> = BTreeMap::new(); // column -> entity index
+        ents.clear();
+        rels.clear();
+        col_ent.clear();
         for (ci, role) in mapping.columns.iter().enumerate() {
             if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) = (role, row.get(ci)) {
                 col_ent.insert(ci, ents.len());
@@ -689,8 +706,8 @@ pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
                 }
             }
         }
+        f(&ents, &rels);
     }
-    (ents, rels)
 }
 
 fn schema_allows(schema: &OntologySchema, rel: &str, src: &str, dst: &str) -> bool {

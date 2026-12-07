@@ -1,0 +1,13 @@
+{
+  "key": "1ce039418887c4283f2f22bc412895de8b25419cbfd9570300f21a650d22d64d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5853ad44d63362d3dc4e56b5283548243b3c8d3251eddcc7b870c4dbb5a74281",
+  "content": "E|e1|Organization|Voltana Aerospace|s1\nE|e2|Location|Vienna|s1\nE|e3|Product|ArmSuite|s2\nE|e4|Person|Uma Ortiz|s4\nE|e5|Person|Milo Yilmaz|s5\nE|e6|Person|Nora Singh|s5\nE|e7|Person|Hugo Holm|s6\nE|e8|Person|Liam Nakamura|s7\nE|e9|Project|Project Quill|s8\nE|e10|Product|InsightHub|s9\nE|e11|Organization|Pixel Aerospace|s10\nE|e12|Location|Singapore|s10\nE|e13|Product|GridFlow|s11\nE|e14|Product|GeneHub|s12\nE|e15|Person|Yuna Romero|s13\nE|e16|Person|Hugo Lopez|s14\nE|e17|Person|Pia Patel|s15\nE|e18|Project|Project Oriole|s16\nE|e19|Product|VectorOS|s17\nE|e20|Product|AtlasStudio|s18\nE|e21|Organization|Quill Robotics|s20\nE|e22|Location|Boston|s20\nE|e23|Product|SparkOS|s21\nE|e24|Person|Freya Sato|s22\nE|e25|Person|Dara Rossi|s22\nE|e26|Person|Theo Bauer|s23\nE|e27|Project|Project Hollow|s24\nE|e28|Product|SignalHub|s25\nE|e29|Product|WeaveFlow|s26\nE|e30|Organization|Redwood Metals|s28\nE|e31|Location|Istanbul|s28\nE|e32|Product|TideCloud|s29\nE|e33|Product|BeaconDesk|s31\nE|e34|Person|Emma Haddad|s32\nE|e35|Person|Pia Choi|s33\nE|e36|Person|Bea Varga|s34\nE|e37|Person|Jules Romero|s34\nE|e38|Project|Project Orchard|s35\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s6\nR|WORKS_FOR|e8|e1|s7\nR|LEADS|e4|e9|s8\nR|USES|e9|e10|s9\nR|LOCATED_IN|e11|e12|s10\nR|DEVELOPS|e11|e13|s11\nR|DEVELOPS|e11|e14|s12\nR|WORKS_FOR|e15|e11|s13\nR|WORKS_FOR|e16|e11|s14\nR|WORKS_FOR|e17|e11|s15\nR|LEADS|e16|e18|s16\nR|PART_OF|e18|e11|s16\nR|USES|e18|e19|s17\nR|USES|e18|e20|s18\nR|LOCATED_IN|e21|e22|s20\nR|DEVELOPS|e21|e23|s21\nR|WORKS_FOR|e24|e21|s22\nR|WORKS_FOR|e25|e21|s22\nR|WORKS_FOR|e26|e21|s23\nR|PART_OF|e27|e21|s24\nR|LEADS|e26|e27|s24\nR|USES|e27|e28|s25\nR|USES|e27|e29|s26\nR|LOCATED_IN|e30|e31|s28\nR|DEVELOPS|e30|e32|s29\nR|DEVELOPS|e30|e33|s31\nR|WORKS_FOR|e34|e30|s32\nR|WORKS_FOR|e35|e30|s33\nR|WORKS_FOR|e36|e30|s34\nR|WORKS_FOR|e37|e30|s34\nR|PART_OF|e38|e30|s35\nR|LEADS|e36|e38|s35\nR|USES|e38|e19|s36",
+  "prompt_tokens": 1103,
+  "cached_tokens": 0,
+  "completion_tokens": 1206,
+  "latency_ms": 5939,
+  "reported_cost_usd": 0.0005927,
+  "recorded_at": "2026-12-06T12:00:18.973959+00:00"
+}

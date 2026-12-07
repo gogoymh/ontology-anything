@@ -1,0 +1,13 @@
+{
+  "key": "2631a8bfbcba97dc428ddf6dc1b7c896bc526cb73a273f84ec2a36d3cb980859",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,50,200,30|Project Card\nO|o2|50,110,400,20|Project Glacier is part of Polar Data.\nO|o3|50,150,280,20|Anna Fox leads Project Glacier.\nO|o4|50,190,270,20|Project Glacier uses SnowBase.\nO|o5|50,230,300,20|Polar Data develops SnowBase.\nE|e1|Project|Project Glacier|o2,o3,o4\nE|e2|Organization|Polar Data|o2,o5\nE|e3|Person|Anna Fox|o3\nE|e4|Product|SnowBase|o4,o5\nR|PART_OF|e1|e2|o2\nR|LEADS|e3|e1|o3\nR|USES|e1|e4|o4\nR|DEVELOPS|e2|e4|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 247,
+  "latency_ms": 6601,
+  "reported_cost_usd": 0.0001834,
+  "recorded_at": "2026-12-06T12:07:54.678446+00:00"
+}

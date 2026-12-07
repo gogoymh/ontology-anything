@@ -1,0 +1,13 @@
+{
+  "key": "4572523d1e63ed6fdb678d7726a50830dd40ba37613fbcd895f92336de0ef1bd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"delta-motors\",\"type\":\"Organization\",\"properties\":{\n  }\n,\"aliases\":[\"Delta Motors\"],\"evidence\":\"Delta Motors develops RoadMind.\"},{\"id\":\"roadmind\",\"type\":\"Product\",\"properties\":{\n  }\n,\"aliases\":[\"RoadMind\"],\"evidence\":\"Delta Motors develops RoadMind.\"},{\"id\":\"detroit\",\"type\":\"Location\",\"properties\":{\n  }\n,\"aliases\":[\"Detroit\"],\"evidence\":\"Delta Motors is based in Detroit.\"},{\"id\":\"susan-ward\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Susan Ward\"],\"evidence\":\"Susan Ward works for Delta Motors.\"},{\"id\":\"mark-bell\",\"type\":\"Person\",\"properties\":{\n  }\n,\"aliases\":[\"Mark Bell\"],\"evidence\":\"Mark Bell works for Delta Motors.\"}],\"relations\":[{\"type\":\"DEVELOPS\",\"source_id\":\"delta-motors\",\"target_id\":\"roadmind\",\"evidence\":\"Delta Motors develops RoadMind.\",\"id\":\"delta-motors-develops-roadmind\",\"properties\":{\n  }\n},{\"type\":\"LOCATED_IN\",\"source_id\":\"delta-motors\",\"target_id\":\"detroit\",\"evidence\":\"Delta Motors is based in Detroit.\",\"id\":\"delta-motors-located-in-detroit\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"susan-ward\",\"target_id\":\"delta-motors\",\"evidence\":\"Susan Ward works for Delta Motors.\",\"id\":\"susan-ward-works-for-delta-motors\",\"properties\":{\n  }\n},{\"type\":\"WORKS_FOR\",\"source_id\":\"mark-bell\",\"target_id\":\"delta-motors\",\"evidence\":\"Mark Bell works for Delta Motors.\",\"id\":\"mark-bell-works-for-delta-motors\",\"properties\":{\n  }\n}]}",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 380,
+  "latency_ms": 4381,
+  "reported_cost_usd": 0.0022055,
+  "recorded_at": "2026-12-06T12:07:14.207668+00:00"
+}

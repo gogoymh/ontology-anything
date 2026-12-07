@@ -102,9 +102,9 @@ pub fn preprocess_video(
         ])
         .output();
 
-    let extracted_audio = match audio_out {
+    let mut extracted_audio: Option<bytes::Bytes> = match audio_out {
         Ok(out) if out.status.success() && audio_path.exists() => {
-            std::fs::read(&audio_path).ok().filter(|b| b.len() > 44)
+            std::fs::read(&audio_path).ok().filter(|b| b.len() > 44).map(bytes::Bytes::from)
         }
         _ => None,
     };
@@ -113,16 +113,20 @@ pub fn preprocess_video(
     for (idx, path) in frame_paths.iter().enumerate() {
         let bytes = std::fs::read(path)
             .map_err(|e| EngineError::Internal(format!("read extracted frame failed: {e}")))?;
-        let img = image::load_from_memory(&bytes)
+        // Header only: the frame is passed on as is, so its pixels are never decoded.
+        let (width, height) = image::ImageReader::new(std::io::Cursor::new(&bytes))
+            .with_guessed_format()
+            .map_err(|e| EngineError::InvalidMedia(format!("decoded frame invalid: {e}")))?
+            .into_dimensions()
             .map_err(|e| EngineError::InvalidMedia(format!("decoded frame invalid: {e}")))?;
 
         let start_ms = (idx as u64) * interval * 1000;
         let end_ms = ((idx as u64) + 1) * interval * 1000;
 
         let chunk_audio = if idx == 0 {
-            extracted_audio.as_ref().map(|b| AudioPayload {
+            extracted_audio.take().map(|b| AudioPayload {
                 mime_type: "audio/wav".to_string(),
-                bytes: b.clone(),
+                bytes: b,
                 duration_ms: (frame_paths.len() as u64) * interval * 1000,
             })
         } else {
@@ -135,9 +139,9 @@ pub fn preprocess_video(
             text: None,
             images: vec![ImagePayload {
                 mime_type: "image/png".to_string(),
-                bytes,
-                width: img.width(),
-                height: img.height(),
+                bytes: bytes.into(),
+                width,
+                height,
                 frame_index: idx,
             }],
             audio: chunk_audio,

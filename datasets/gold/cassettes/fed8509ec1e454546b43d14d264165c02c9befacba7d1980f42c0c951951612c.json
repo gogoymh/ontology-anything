@@ -1,0 +1,13 @@
+{
+  "key": "fed8509ec1e454546b43d14d264165c02c9befacba7d1980f42c0c951951612c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273c6d9a9e5888994edadff9a32aadf10874887655f5a6cdddd05469b8721d29",
+  "content": "{\"entities\":[{\"id\":\"Swift Cargo\",\"type\":\"Organization\",\"properties\" : {  \n  } , \"aliases\" : [ ] , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"id\" : \"TrackPad\" , \"type\" : \"Product\" , \"properties\" : { } , \"aliases\" : [ ] , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"id\" : \"Project Relay\" , \"type\" : \"Project\" , \"properties\" : { } , \"aliases\" : [ ] , \"evidence\" : \"Project Relay uses TrackPad.\" } , { \"id\" : \"Henry Price\" , \"type\" : \"Person\" , \"properties\" : { } , \"aliases\" : [ ] , \"evidence\" : \"Henry Price leads Project Relay.\" } ] , \"relations\" : [ { \"type\" : \"DEVELOPS\" , \"source_id\" : \"Swift Cargo\" , \"target_id\" : \"TrackPad\" , \"evidence\" : \"Swift Cargo develops TrackPad.\" } , { \"type\" : \"USES\" , \"source_id\" : \"Project Relay\" , \"target_id\" : \"TrackPad\" , \"evidence\" : \"Project Relay uses TrackPad.\" } , { \"type\" : \"PART_OF\" , \"source_id\" : \"Project Relay\" , \"target_id\" : \"Swift Cargo\" , \"evidence\" : \"Project Relay is part of Swift Cargo.\" } , { \"type\" : \"LEADS\" , \"source_id\" : \"Henry Price\" , \"target_id\" : \"Project Relay\" , \"evidence\" : \"Henry Price leads Project Relay.\" } ] }",
+  "prompt_tokens": 2131,
+  "cached_tokens": 0,
+  "completion_tokens": 366,
+  "latency_ms": 4860,
+  "reported_cost_usd": 0.0021635,
+  "recorded_at": "2026-12-06T12:07:32.005825+00:00"
+}

@@ -96,7 +96,7 @@ impl Default for StrategyRegistry {
     fn default() -> Self {
         let mut reg = Self {
             strategies: HashMap::new(),
-            default_name: "map_reduce_v1".to_string(),
+            default_name: "grounded_v2".to_string(),
         };
         reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
         reg.register(Arc::new(grounded_v2::GroundedV2Strategy::default()));

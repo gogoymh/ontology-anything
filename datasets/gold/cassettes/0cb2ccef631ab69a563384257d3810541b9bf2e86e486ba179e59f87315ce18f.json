@@ -1,0 +1,13 @@
+{
+  "key": "0cb2ccef631ab69a563384257d3810541b9bf2e86e486ba179e59f87315ce18f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "f0cf8f045d98fbc93e655f5e754c262e721a63cbafbc2af287a10c168ce3caac",
+  "content": "{\n  \"entities\": [],\n  \"relations\": [\n    {\n      \"id\": \"rel_78\",\n      \"properties\": {},\n      \"source_id\": \"ent_10\",\n      \"target_id\": \"ent_68\",\n      \"type\": \"PART_OF\"\n    }\n  ],\n  \"drop_entity_ids\": [\n    \"c1_AtlasHub\",\n    \"c2_o Varga\",\n    \"c2_Omar Haddad\",\n    \"c2_Singapore\",\n    \"c3_Osaka\"\n  ],\n  \"drop_relation_ids\": [\n    \"rel_51\",\n    \"rel_52\",\n    \"rel_53\",\n    \"rel_88\",\n    \"rel_97\"\n  ]\n}",
+  "prompt_tokens": 1341,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 2577,
+  "reported_cost_usd": 0.00029055,
+  "recorded_at": "2026-12-06T12:30:37.052885+00:00"
+}
