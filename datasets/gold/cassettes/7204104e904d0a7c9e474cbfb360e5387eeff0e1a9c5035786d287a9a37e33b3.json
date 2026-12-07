@@ -1,0 +1,13 @@
+{
+  "key": "7204104e904d0a7c9e474cbfb360e5387eeff0e1a9c5035786d287a9a37e33b3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "c92dc6192b73895d65c4286725b75129d9c30a12c180b3078100f5e89a5a362c",
+  "content": "E|e1|Person|Lucas Moreau|s1\nE|e2|Person|Zara Ahmed|s1|alias=Zara Ahmed\nE|e3|Organization|Helio Studios|s1,s2\nE|e4|Location|Paris|s1\nE|e5|Project|Project Lantern|s2\nE|e6|Product|Spark Render|s2\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e2|e3|s1\nR|LOCATED_IN|e3|e4|s1\nR|PART_OF|e5|e3|s2\nR|USES|e5|e6|s2\nR|DEVELOPS|e3|e6|s2",
+  "prompt_tokens": 1201,
+  "cached_tokens": 1024,
+  "completion_tokens": 174,
+  "latency_ms": 2815,
+  "reported_cost_usd": 0.00020775,
+  "recorded_at": "2026-12-07T09:39:29.657491+00:00"
+}

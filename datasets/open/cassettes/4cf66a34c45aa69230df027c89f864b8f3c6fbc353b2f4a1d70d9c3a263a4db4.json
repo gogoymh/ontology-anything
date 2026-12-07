@@ -1,0 +1,13 @@
+{
+  "key": "4cf66a34c45aa69230df027c89f864b8f3c6fbc353b2f4a1d70d9c3a263a4db4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9b5f9fced6d661d91c586d71130bfc72d370d42384f966eef45c2d508f91d0f4",
+  "content": "E|e1|Person|Shneur Zalman|s1,s2,s3,s4|alias=Shneur Zalman of Liady;Shneur Zalman Baruchovitch;RaShaZ;Alter Rebbe;Admor HaZaken;Rabbenu HaZaken;Rabbenu HaGadol;GRaZ;Rav\nE|e2|Location|Liady|s1,s2|alias=Liadi\nE|e3|Organization|Chabad|s2\nE|e4|Location|Russian Empire|s2\nE|e5|Location|Russian|s2,s4\nE|e6|Person|Baruch|s4\nR|BORN_IN|e1|e2|s1,s2\nR|FOUNDED_BY|e3|e1|s2\nR|LOCATED_IN|e3|e2|s2\nR|WITHIN|e2|e4|s2\nR|CITIZEN_OF|e1|e5|s2,s4",
+  "prompt_tokens": 1546,
+  "cached_tokens": 0,
+  "completion_tokens": 236,
+  "latency_ms": 2445,
+  "reported_cost_usd": 0.001481,
+  "recorded_at": "2026-12-07T09:38:36.396526+00:00"
+}

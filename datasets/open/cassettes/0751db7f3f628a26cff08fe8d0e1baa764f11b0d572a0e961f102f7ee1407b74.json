@@ -1,0 +1,13 @@
+{
+  "key": "0751db7f3f628a26cff08fe8d0e1baa764f11b0d572a0e961f102f7ee1407b74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "126d23cdbf53f6614be20afbe0a93bb02db619a0c02e1ad9a85650641bc9a65f",
+  "content": "E|e1|Organization|Bell System|s1\nE|e2|Location|USA|s1,s6\nE|e3|Location|Canada|s1\nE|e4|Location|North American|s7\nE|e5|Location|United Kingdom|s10\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e2|e4|s1,s7\nR|WITHIN|e3|e4|s1,s7",
+  "prompt_tokens": 1551,
+  "cached_tokens": 0,
+  "completion_tokens": 132,
+  "latency_ms": 1731,
+  "reported_cost_usd": 0.0011715,
+  "recorded_at": "2026-12-07T09:38:39.140785+00:00"
+}

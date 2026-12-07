@@ -1,0 +1,13 @@
+{
+  "key": "91cc5160b8e613b67421e99359671775481c332d8f97c7f9b5267bac7b772a81",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c2fa2d093cb3cf7bf80ddc25f1603e4cd2aab047ccdfdd93ae7cc36349f8dc2e",
+  "content": "E|e1|Organization|엠비씨|s1\nE|e2|Person|알파치노|s3\nE|e3|Person|김재원|s5\nE|e4|Person|이아현|s6\nE|e5|Person|김원준|s6\nE|e6|Person|박소현|s6\nE|e7|Organization|한수원|s7\nE|e8|Location|서울|s7\nE|e9|Location|삼성동|s7\nE|e10|Organization|그랜드 인터콘티넨탈|s7\nE|e11|Organization|CNNP|s7\nR|LOCATED_IN|e7|e8|s7\nR|LOCATED_IN|e7|e9|s7\nR|WITHIN|e9|e8|s7\nR|LOCATED_IN|e10|e9|s7\nR|LOCATED_IN|e10|e8|s7",
+  "prompt_tokens": 1464,
+  "cached_tokens": 0,
+  "completion_tokens": 236,
+  "latency_ms": 1953,
+  "reported_cost_usd": 0.00144,
+  "recorded_at": "2026-12-07T09:38:43.083653+00:00"
+}

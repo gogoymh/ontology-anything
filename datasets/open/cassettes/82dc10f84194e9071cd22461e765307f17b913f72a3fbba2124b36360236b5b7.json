@@ -1,0 +1,13 @@
+{
+  "key": "82dc10f84194e9071cd22461e765307f17b913f72a3fbba2124b36360236b5b7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4ae83f1aba9d13622e2ecdc02f530203918b6c4638dc96e3850c31de5e295b76",
+  "content": "E|e1|Location|Granskär|s1,s3,s5\nE|e2|Location|Kvarken|s1,s8|alias=The Throat\nE|e3|Location|Gulf of Bothnia|s1\nE|e4|Location|Baltic sea|s1\nE|e5|Location|Swedish|s2,s4\nE|e6|Organization|Vaasa|s3\nE|e7|Location|Finland|s4\nE|e8|Location|Replot|s5\nE|e9|Organization|UNESCO|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|LOCATED_IN|e6|e7|s3,s4\nR|WITHIN|e1|e6|s3\nR|WITHIN|e8|e2|s5,s8",
+  "prompt_tokens": 1467,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 1983,
+  "reported_cost_usd": 0.0014115,
+  "recorded_at": "2026-12-07T09:38:41.126304+00:00"
+}

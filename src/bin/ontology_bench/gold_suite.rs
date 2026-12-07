@@ -24,6 +24,7 @@ use ontology_engine::error::EngineError;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
+use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
 use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
@@ -123,7 +124,7 @@ fn parse(args: &[String]) -> Args {
         gold: PathBuf::from("datasets/gold/manifest.json"),
         cassettes: PathBuf::from("datasets/gold/cassettes"),
         split: "test".into(),
-        strategy: "grounded_v3".into(),
+        strategy: "grounded_v4".into(),
         lever: "full".into(),
         threshold: None,
         out: None,
@@ -331,6 +332,12 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     }
     let v3 = Arc::new(GroundedV3Strategy::new(g3cfg));
     lane.engine.register_strategy(v3.clone());
+    let mut g4cfg = GroundedV4Config::default();
+    if let Some(t) = a.threshold {
+        g4cfg.confidence_threshold = t;
+    }
+    let v4 = Arc::new(GroundedV4Strategy::new(g4cfg));
+    lane.engine.register_strategy(v4.clone());
     let t0 = Instant::now();
     let res = lane.engine.extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts).await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
@@ -338,7 +345,9 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     // Scoring happens outside the memory window.
     let res = res.and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string())));
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v3" {
+    let stats = if a.strategy == "grounded_v4" {
+        v4.take_stats().pop()
+    } else if a.strategy == "grounded_v3" {
         v3.take_stats().pop()
     } else {
         v2.take_stats().pop()
@@ -631,6 +640,8 @@ fn record(a: &Args) {
     runs.push(("grounded_v2", "test", "full"));
     runs.push(("grounded_v3", "dev", "full"));
     runs.push(("grounded_v3", "test", "full"));
+    runs.push(("grounded_v4", "dev", "full"));
+    runs.push(("grounded_v4", "test", "full"));
     if a.ablations {
         for l in ABLATIONS {
             runs.push(("grounded_v2", "test", l));
@@ -818,7 +829,7 @@ fn verdict(a: &Args) {
     let mut e_index = None;
     let mut target_ufr = None;
     let baseline_v2 = load_baseline_v2();
-    let active_baseline = if a.strategy == "grounded_v3" && baseline_v2.is_some() {
+    let active_baseline = if (a.strategy == "grounded_v3" || a.strategy == "grounded_v4") && baseline_v2.is_some() {
         ("v2", baseline_v2.as_ref())
     } else {
         ("v1", baseline.as_ref())
@@ -963,7 +974,7 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 3] = ["map_reduce_v1", "grounded_v2", "grounded_v3"];
+const COMPARE_STRATEGIES: [&str; 4] = ["map_reduce_v1", "grounded_v2", "grounded_v3", "grounded_v4"];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

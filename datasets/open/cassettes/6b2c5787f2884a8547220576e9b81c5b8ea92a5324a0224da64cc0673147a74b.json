@@ -1,0 +1,13 @@
+{
+  "key": "6b2c5787f2884a8547220576e9b81c5b8ea92a5324a0224da64cc0673147a74b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c9e8b9058215edc9a5978224bcf2ece2c480a13f08d840cbb8b72ed2f6dc8b1",
+  "content": "E|e1|Organization|Roketsan|s1,s2,s3,s4,s6,s7\nE|e2|Location|Turkish|s1,s7\nE|e3|Location|Ankara|s1\nE|e4|Location|Turkey|s2,s6\nE|e5|Organization|Defense Industry Executive Committee|s2|alias=SSİK\nE|e6|Organization|TSKGV|s3|alias=Turkish Armed Forces Foundation\nE|e7|Organization|Aselsan|s3\nE|e8|Organization|MKEK|s3\nE|e9|Organization|Vakıflar Bankası|s3\nE|e10|Organization|Havelsan|s3\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e3|e2|s1\nR|SUBSIDIARY_OF|e1|e6|s3\nR|SUBSIDIARY_OF|e1|e7|s3\nR|SUBSIDIARY_OF|e1|e8|s3\nR|SUBSIDIARY_OF|e1|e9|s3\nR|SUBSIDIARY_OF|e1|e10|s3\nR|LOCATED_IN|e1|e4|s2,s6",
+  "prompt_tokens": 1534,
+  "cached_tokens": 0,
+  "completion_tokens": 324,
+  "latency_ms": 2183,
+  "reported_cost_usd": 0.001739,
+  "recorded_at": "2026-12-07T09:37:59.911536+00:00"
+}

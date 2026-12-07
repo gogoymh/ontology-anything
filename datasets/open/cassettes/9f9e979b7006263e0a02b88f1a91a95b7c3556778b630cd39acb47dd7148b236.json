@@ -1,0 +1,13 @@
+{
+  "key": "9f9e979b7006263e0a02b88f1a91a95b7c3556778b630cd39acb47dd7148b236",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "427cedbab895198b4aa9d9e1fabdad18a1dfa45d2b2bd41a054ab3fbdb626e8b",
+  "content": "E|e1|Location|Irish|s1\nE|e2|Person|James Joyce|s1,s2,s4,s6,s8,s9|alias=Joyce\nE|e3|Location|American|s2\nE|e4|Organization|The Little Review|s2\nE|e5|Location|Paris|s2\nE|e6|Person|Sylvia Beach|s2\nE|e7|Person|Declan Kiberd|s4\nE|e8|Person|Leopold Bloom|s5,s6\nE|e9|Location|Dublin|s5,s6\nE|e10|Person|Odysseus|s6\nE|e11|Person|Homer|s6\nE|e12|Person|Molly Bloom|s6\nE|e13|Person|Penelope|s6\nE|e14|Person|Stephen Dedalus|s6\nE|e15|Person|Telemachus|s6\nE|e16|Location|Ireland|s6\nE|e17|Location|Britain|s6\nE|e18|Location|English|s7\nE|e19|Location|United States|s8\nR|CITIZEN_OF|e2|e1|s1\nR|LOCATED_IN|e4|e3|s2\nR|WORKS_FOR|e2|e4|s1,s2\nR|CITIZEN_OF|e8|e1|s1,s5\nR|CITIZEN_OF|e8|e16|s1,s5,s6\nR|WITHIN|e9|e16|s5,s6\nR|CITIZEN_OF|e12|e16|s6\nR|CITIZEN_OF|e14|e16|s6\nR|WITHIN|e3|e19|s2,s8",
+  "prompt_tokens": 1662,
+  "cached_tokens": 0,
+  "completion_tokens": 453,
+  "latency_ms": 2929,
+  "reported_cost_usd": 0.00219,
+  "recorded_at": "2026-12-07T09:38:31.213118+00:00"
+}

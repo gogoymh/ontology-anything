@@ -1,0 +1,13 @@
+{
+  "key": "2e7231f265bf1d459e7cf43e5f16932356f93dc3ffb3d06d4ccd990a733663f7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "553ed711defdbc728de89f9d163db28497a5f2a90331dcf7810255c47227b390",
+  "content": "E|e1|Person|조니 뎁|s1\nE|e2|Person|말론브랜도|s2\nE|e3|Person|시원|s4\nE|e4|Organization|한국 교통대|s5\nE|e5|Organization|철도대학|s5\nE|e6|Person|희래엄마|s6\nE|e7|Person|홍해숙|s6\nE|e8|Person|태평|s6\nE|e9|Person|이현도|s7\nE|e10|Organization|MBC|s7\nE|e11|Organization|듀스|s7\nR|SUBSIDIARY_OF|e5|e4|s5\nR|WORKS_FOR|e9|e11|s7",
+  "prompt_tokens": 1473,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 1857,
+  "reported_cost_usd": 0.0012975,
+  "recorded_at": "2026-12-07T09:38:46.080581+00:00"
+}

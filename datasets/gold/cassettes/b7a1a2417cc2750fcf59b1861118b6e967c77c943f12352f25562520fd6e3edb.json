@@ -1,0 +1,13 @@
+{
+  "key": "b7a1a2417cc2750fcf59b1861118b6e967c77c943f12352f25562520fd6e3edb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "66727eb6b0355cf9411ded93b611e60dce74fffac0d86084a1204227111d3d79",
+  "content": "E|e1|Person|강하늘|s1,s3\nE|e2|Location|제주|s1\nE|e3|Organization|바다식탁|s1,s2\nE|e4|Product|한입오더|s2,s3\nE|e5|Project|해녀밥상|s3\nR|WORKS_FOR|e1|e3|s1\nR|LOCATED_IN|e3|e2|s1\nR|DEVELOPS|e3|e4|s2\nR|LEADS|e1|e5|s3\nR|PART_OF|e5|e3|s1,s3\nR|USES|e5|e4|s3",
+  "prompt_tokens": 1237,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 1829,
+  "reported_cost_usd": 0.0011315,
+  "recorded_at": "2026-12-07T09:39:26.160419+00:00"
+}

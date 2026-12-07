@@ -1,0 +1,13 @@
+{
+  "key": "c25c65b2ef289b868296632735ca5bca29a61941f9b56e4e3b39a71df92e4069",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d2831c5cee5861f3b070f2c5147624fb1639c86764c36af4c6fe1250f8a3f7d5",
+  "content": "E|e1|Person|Wilfried Schneider|s1,s2,s3,s4,s5,s6|alias=Willi;Schneider\nE|e2|Location|Mediaș|s1\nE|e3|Location|Transylvania|s1\nE|e4|Location|German|s1\nE|e5|Location|Salt Lake City|s3\nE|e6|Organization|Canadian skeleton team|s5\nE|e7|Location|Turin|s5\nE|e8|Person|Duff Gibson|s5\nE|e9|Person|Jeff Pain|s5\nE|e10|Person|Melissa Hollingsworth|s5\nE|e11|Person|Jon Montgomery|s5\nE|e12|Location|Vancouver|s5\nE|e13|Location|British Columbia|s5\nE|e14|Location|Canada|s5\nE|e15|Organization|Russian skeleton team|s6\nR|BORN_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|CITIZEN_OF|e1|e4|s1\nR|WORKS_FOR|e1|e6|s5\nR|WORKS_FOR|e8|e6|s5\nR|WORKS_FOR|e9|e6|s5\nR|WORKS_FOR|e10|e6|s5\nR|WITHIN|e12|e13|s5\nR|WITHIN|e13|e14|s5\nR|WITHIN|e12|e14|s5\nR|WORKS_FOR|e1|e15|s6",
+  "prompt_tokens": 1496,
+  "cached_tokens": 0,
+  "completion_tokens": 398,
+  "latency_ms": 3085,
+  "reported_cost_usd": 0.001942,
+  "recorded_at": "2026-12-07T09:37:57.727229+00:00"
+}

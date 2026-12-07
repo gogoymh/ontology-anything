@@ -1,0 +1,13 @@
+{
+  "key": "42057703ae4db46bea553120f997d324345cc285b4880b73bde02defca6b5140",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fbfc7901c73c35ec73d60c06b5e1d521df6fb0081f6fa3e6a128d896b92dec45",
+  "content": "E|e1|Location|Mitchell|s1,s2,s4,s5,s7,s9,s10,s12\nE|e2|Location|Illinois|s1,s2\nE|e3|Location|Madison County|s1\nE|e4|Location|East St. Louis|s4,s5\nE|e5|Location|Metro East|s5\nE|e6|Location|St. Louis|s5,s6\nE|e7|Location|Granite City|s8\nE|e8|Location|Pontoon Beach|s8\nE|e9|Location|Edwardsville|s8\nE|e10|Location|Hartford|s8\nE|e11|Organization|Mitchell School|s10\nE|e12|Organization|Gateway Commercial Business Center|s11\nE|e13|Organization|Luna Cafe|s12\nR|WITHIN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e5|s5\nR|WITHIN|e5|e6|s5,s6\nR|LOCATED_IN|e11|e1|s10\nR|LOCATED_IN|e13|e1|s12",
+  "prompt_tokens": 1512,
+  "cached_tokens": 0,
+  "completion_tokens": 321,
+  "latency_ms": 2416,
+  "reported_cost_usd": 0.001719,
+  "recorded_at": "2026-12-07T09:38:38.814204+00:00"
+}

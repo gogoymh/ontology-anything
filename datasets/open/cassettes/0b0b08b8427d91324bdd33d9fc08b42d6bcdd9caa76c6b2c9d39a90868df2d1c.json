@@ -1,0 +1,13 @@
+{
+  "key": "0b0b08b8427d91324bdd33d9fc08b42d6bcdd9caa76c6b2c9d39a90868df2d1c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c3723aa13ad98d3890a8345ce7176577a91af30bfd85fb8eca92c63fbe62475",
+  "content": "E|e1|Organization|SpaceX|s1,s3,s6,s8,s14,s15\nE|e2|Location|Mars|s3,s13\nE|e3|Location|Earth|s10,s12\nR|LOCATED_IN|e1|e3|s1,s10",
+  "prompt_tokens": 1850,
+  "cached_tokens": 0,
+  "completion_tokens": 82,
+  "latency_ms": 1793,
+  "reported_cost_usd": 0.001171,
+  "recorded_at": "2026-12-07T09:38:32.271462+00:00"
+}

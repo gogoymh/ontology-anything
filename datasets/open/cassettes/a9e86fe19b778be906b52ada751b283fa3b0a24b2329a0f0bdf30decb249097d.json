@@ -1,0 +1,13 @@
+{
+  "key": "a9e86fe19b778be906b52ada751b283fa3b0a24b2329a0f0bdf30decb249097d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5ce93c973f9c166a3a797d9a20bbc5da925cf24b60b16882dd416ebcd988d729",
+  "content": "E|e1|Location|Paraguay|s1,s7,s11\nE|e2|Person|Dora Acuña|s2\nE|e3|Person|Gladys Carmagnola|s3\nE|e4|Person|Raquel Chaves|s4\nE|e5|Person|Susy Delgado|s5\nE|e6|Location|Spanish|s5\nE|e7|Location|Guarani|s5\nE|e8|Person|Renée Ferrer de Arréllaga|s6\nE|e9|Person|Josefina Pla|s7\nE|e10|Location|Spanish|s7\nE|e11|Location|Paraguayan|s7\nE|e12|Person|Mercedes Sandoval de Hempel|s8\nE|e13|Person|Carmen Soler|s9\nE|e14|Location|Argentina|s9\nE|e15|Person|Elsa Wiezell|s10\nE|e16|Person|Faith Wilding|s11\nE|e17|Location|Paraguayan|s11\nE|e18|Location|American|s11\nR|BORN_IN|e2|e1|s1,s2\nR|BORN_IN|e3|e1|s1,s3\nR|BORN_IN|e4|e1|s1,s4\nR|BORN_IN|e5|e1|s1,s5\nR|BORN_IN|e8|e1|s1,s6\nR|CITIZEN_OF|e9|e10|s7\nR|CITIZEN_OF|e9|e11|s7\nR|BORN_IN|e12|e1|s1,s8\nR|BORN_IN|e13|e1|s1,s9\nR|BORN_IN|e15|e1|s1,s10\nR|CITIZEN_OF|e16|e17|s11\nR|CITIZEN_OF|e16|e18|s11\nR|BORN_IN|e16|e1|s1,s11",
+  "prompt_tokens": 1538,
+  "cached_tokens": 0,
+  "completion_tokens": 529,
+  "latency_ms": 3130,
+  "reported_cost_usd": 0.002356,
+  "recorded_at": "2026-12-07T09:38:20.293538+00:00"
+}

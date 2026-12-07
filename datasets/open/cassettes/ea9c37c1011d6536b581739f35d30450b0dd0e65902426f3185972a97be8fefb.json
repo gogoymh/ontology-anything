@@ -1,0 +1,13 @@
+{
+  "key": "ea9c37c1011d6536b581739f35d30450b0dd0e65902426f3185972a97be8fefb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b80edf7ac0d5e0a67f0f2eb231447cb1221beba5a0f796193dfefb16e205e61",
+  "content": "E|e1|Organization|Escuela Latinoamericana de Medicina|s1,s2,s3,s4,s5,s6,s7,s8|alias=ELAM;Escuela Latinoamericana de Ciencias Médicas;Latin American School of Medicine;LASM;Latin American School of Medical Sciences\nE|e2|Location|Cuba|s1,s2,s3\nE|e3|Location|Cuban|s1,s2\nE|e4|Location|Latin America|s3\nE|e5|Location|Caribbean|s3\nE|e6|Location|Africa|s3\nE|e7|Location|Asia|s3\nE|e8|Location|United States|s4\nE|e9|Organization|Escuela Latinoamericana de Medicina A.P. Réverénd|s6,s7,s8,s9\nE|e10|Location|Venezuela|s6\nE|e11|Location|Guri|s6\nE|e12|Location|Bolívar|s6\nE|e13|Location|French|s9\nE|e14|Person|Alejandro Próspero Réverénd|s9\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e11|e12|s6\nR|WITHIN|e12|e10|s6\nR|WITHIN|e11|e10|s6\nR|LOCATED_IN|e9|e11|s6\nR|LOCATED_IN|e9|e12|s6\nR|LOCATED_IN|e9|e10|s6\nR|CITIZEN_OF|e14|e13|s9\nR|SUBSIDIARY_OF|e9|e1|s6",
+  "prompt_tokens": 1548,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 2557,
+  "reported_cost_usd": 0.00204,
+  "recorded_at": "2026-12-07T09:37:59.572070+00:00"
+}

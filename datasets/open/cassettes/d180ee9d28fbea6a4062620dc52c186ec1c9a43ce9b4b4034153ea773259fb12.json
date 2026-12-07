@@ -1,0 +1,13 @@
+{
+  "key": "d180ee9d28fbea6a4062620dc52c186ec1c9a43ce9b4b4034153ea773259fb12",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3cd7c21ac747a28c25590190bea667b7c57ef9048efffb2f57a2dbb19471f1b5",
+  "content": "E|e1|Person|Rihanna|s1,s2,s3,s5\nE|e2|Location|Barbadian|s1\nE|e3|Location|Americas|s2\nE|e4|Location|Europe|s2\nE|e5|Location|United Kingdom|s4\nE|e6|Location|London|s5\nE|e7|Organization|The O2 Arena|s5\nR|CITIZEN_OF|e1|e2|s1\nR|WITHIN|e6|e5|s4,s5\nR|LOCATED_IN|e7|e6|s5\nR|LOCATED_IN|e7|e5|s4,s5",
+  "prompt_tokens": 1451,
+  "cached_tokens": 0,
+  "completion_tokens": 168,
+  "latency_ms": 2023,
+  "reported_cost_usd": 0.0012295,
+  "recorded_at": "2026-12-07T09:38:06.689706+00:00"
+}

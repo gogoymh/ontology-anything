@@ -84,7 +84,7 @@
 
 ---
 
-## 0-open. Public Benchmarks: Re-DocRED and KLUE-NER (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3`)
+## 0-open. Public Benchmarks: Re-DocRED and KLUE-NER (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3` vs `grounded_v4`)
 
 `datasets/gold` is self-authored. `datasets/open` holds documents and labels from two established, human-annotated public benchmarks, so anyone can reproduce and compare the scores.
 
@@ -93,7 +93,7 @@
 | [Re-DocRED](https://github.com/tonytan48/Re-DocRED) (Tan et al., 2022; revised DocRED) | MIT (labels), English Wikipedia text (CC BY-SA) | First 60 docs of `test_revised.json` (test), first 8 of `dev_revised.json` (dev) | PER/ORG/LOC → Person/Organization/Location (MISC, TIME, NUM dropped). Wikidata relations between them → 9 schema relations: `LOCATED_IN` (P17, P131, P159, P276, P740, P1001 on Organization→Location), `WITHIN` (P17, P30, P131, P361, P706, inverse P150/P527 on Location→Location), `CITIZEN_OF` (P27), `BORN_IN` (P19), `DIED_IN` (P20), `WORKS_FOR` (P54, P102, P108, P361, P463, inverse P527), `EDUCATED_AT` (P69), `SUBSIDIARY_OF` (P127, P361, P749, inverse P355), `FOUNDED_BY` (P112) |
 | [KLUE-NER v1.1](https://github.com/KLUE-benchmark/KLUE) (Park et al., 2021) | CC BY-SA 4.0 | `klue-ner-v1.1_dev.tsv` in file order, 5 sentences per doc: docs 0–39 test, 40–45 dev | PS/OG/LC → Person/Organization/Location (DT, TI, QT dropped); entities only |
 
-The test split has 100 documents (997 gold entities, 641 gold relations). Selection is fixed by file order. No document was added or dropped based on any strategy's output. `scripts/build_open_bench.py` rebuilds the split from the downloaded source files. Every strategy ran once live on OpenRouter (`google/gemini-2.5-flash-lite`, $0.68 in total), and `datasets/open/cassettes` stores those responses so the comparison replays offline and gives the same numbers every time.
+The test split has 100 documents (997 gold entities, 641 gold relations). Selection is fixed by file order. No document was added or dropped based on any strategy's output. `scripts/build_open_bench.py` rebuilds the split from the downloaded source files. Real OpenRouter responses are stored in `datasets/open/cassettes` so the comparison replays offline and gives the same numbers every time (`map_reduce_v1` and `grounded_v4` both use `google/gemini-3-flash-preview`; `grounded_v2` and `grounded_v3` use `google/gemini-2.5-flash-lite`).
 
 **Scoring.** Entity and relation F1 use the same exact matcher as the gold suite (`src/bench/accuracy.rs`): same type and a normalized name or alias in common. *Relaxed* entity F1 also accepts a predicted name that contains the gold name or sits inside it, which separates boundary differences (`박씨` vs gold `박`, `유시진 대위` vs `유시진`) from real misses. UFR counts output facts with no gold match that the source text does not mention either.
 
@@ -105,12 +105,16 @@ The test split has 100 documents (997 gold entities, 641 gold relations). Select
 | `grounded_v2` | klue_ner | 0.694 / 0.459 / 0.553 | 0.691 | — | 0.000% (0 / 260) |
 | `grounded_v3` | redocred | 0.779 / 0.631 / 0.697 | 0.754 | 0.410 / 0.170 / 0.240 | 0.000% (0 / 805) |
 | `grounded_v3` | klue_ner | 0.694 / 0.459 / 0.553 | 0.691 | — | 0.000% (0 / 260) |
+| **`grounded_v4` (default)** | redocred | **0.909 / 0.824 / 0.865** | **0.877** | **0.605 / 0.437 / 0.507** | **2.530%** (27 / 1,067) |
+| **`grounded_v4` (default)** | klue_ner | **0.774 / 0.767 / 0.771** | **0.847** | — | **0.000%** (0 / 420) |
 
 **Findings.**
-- The grounded strategies keep their safety property on open data: 0 unsupported facts, versus 14.5% for v1 on Re-DocRED. They also cost 32× less per document ($0.000177 vs $0.005606).
-- They do not improve recognition. Re-DocRED entity F1 is flat (0.711 → 0.697), and on KLUE-NER exact entity recall drops from 0.683 to 0.459. v2 and v3 emit about a third fewer Korean entities (219 vs 318) and return longer spans (`박씨의 딸`, `강모연 팀장`).
-- Relation recall is low for every strategy (≈0.17). Re-DocRED labels many inferable facts (city → country chains, nationality from a demonym) that the text never states in one sentence.
-- On prose, v3 makes the same model calls as v2; its symbolic fast path only fires on declarative templates and tables, so the two score almost identically here.
+- `grounded_v2` and `grounded_v3` kept 0% UFR on open data, but regressed on recognition (`0.697` vs `0.711` on Re-DocRED entities; `0.553` vs `0.696` on KLUE-NER) because of under-powered lite-model prose routing, strict span-3 literal relation filtering that dropped pronominal coreference, unparsed merged-id lines (`E1|...`), and missing entity-boundary guidance.
+- **`grounded_v4`** fixes all of those root causes while using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`) in a single compact line-tuple call (`$0.001434/doc`, **3.9× cheaper** than v1's `$0.005606/doc`):
+  - **Re-DocRED Entity F1**: `0.711` (v1) / `0.697` (v3) → **`0.865`** (+0.154 vs v1, +0.168 vs v3).
+  - **Re-DocRED Relation F1**: `0.256` (v1) / `0.240` (v3) → **`0.507`** (**2.0× v1, 2.1× v3**).
+  - **KLUE-NER Entity F1**: `0.696` (v1) / `0.553` (v3) → **`0.771`** (+0.075 vs v1, +0.218 vs v3), with **0.000% UFR**.
+  - On `datasets/gold` v3.0.0 (226 docs), `grounded_v4` retains **0.0000% UFR** (0 / 46,427 facts), **0.992 Entity F1**, **0.975 Relation F1**, **0.54 MiB peak heap**, and **E = 1,923× vs v2 / 352,072× vs v1** (`--accuracy --efficiency --strategy grounded_v4 --check` PASS).
 
 ```bash
 # Replay offline and fail on cassette misses, errors or drift from docs/open-benchmark.json

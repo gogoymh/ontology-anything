@@ -1,0 +1,13 @@
+{
+  "key": "b9de63a1469f4f322ee1aa4249bb6007a2d5bd74667423c02cf31106449bffc9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2b0192dfd52180043b8204b1623512c00728c57d20d64883b43c39f968148a32",
+  "content": "E|e1|Person|Hannah Cho|s2,s3\nE|e2|Organization|Quill Analytics|s2,s3,s4\nE|e3|Project|Project Mosaic|s3\nE|e4|Product|InsightDeck|s3,s4\nE|e5|Location|Singapore|s4\nE|e6|Person|Raj Mehta|s6\nR|WORKS_FOR|e1|e2|s2,s3\nR|LEADS|e1|e3|s3\nR|PART_OF|e3|e2|s3\nR|USES|e3|e4|s3\nR|DEVELOPS|e2|e4|s4\nR|LOCATED_IN|e2|e5|s4",
+  "prompt_tokens": 1242,
+  "cached_tokens": 0,
+  "completion_tokens": 180,
+  "latency_ms": 1706,
+  "reported_cost_usd": 0.001161,
+  "recorded_at": "2026-12-07T09:39:22.344512+00:00"
+}

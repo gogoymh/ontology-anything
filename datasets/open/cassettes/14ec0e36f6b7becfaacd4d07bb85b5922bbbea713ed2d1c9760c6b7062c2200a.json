@@ -1,0 +1,13 @@
+{
+  "key": "14ec0e36f6b7becfaacd4d07bb85b5922bbbea713ed2d1c9760c6b7062c2200a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "830fbb170bd915567b812b6eb8f03d01c9233d45c1ae64c02844c32e16e7403b",
+  "content": "E|e1|Location|대한민국|s2\nE|e2|Organization|KBS|s2\nE|e3|Person|이상화|s2\nE|e4|Location|미국|s6\nE|e5|Organization|연방 하원|s6\nR|LOCATED_IN|e2|e1|s2\nR|WORKS_FOR|e3|e2|s2\nR|LOCATED_IN|e5|e4|s6",
+  "prompt_tokens": 1444,
+  "cached_tokens": 0,
+  "completion_tokens": 113,
+  "latency_ms": 2228,
+  "reported_cost_usd": 0.001061,
+  "recorded_at": "2026-12-07T09:38:54.129066+00:00"
+}

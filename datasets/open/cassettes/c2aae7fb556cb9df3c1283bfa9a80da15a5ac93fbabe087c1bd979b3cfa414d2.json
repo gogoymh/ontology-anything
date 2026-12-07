@@ -1,0 +1,13 @@
+{
+  "key": "c2aae7fb556cb9df3c1283bfa9a80da15a5ac93fbabe087c1bd979b3cfa414d2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f1e7e76d064d45825453b1d4eae380c1c597fcb40088f2eb93f80fae7a5180c6",
+  "content": "E|e1|Person|Maggie Simpson|s1,s2\nE|e2|Location|American|s1\nE|e3|Person|Baby Gerald|s2\nE|e4|Person|James L. Brooks|s3,s5|alias=Brooks\nE|e5|Person|David Silverman|s4\nE|e6|Person|Al Jean|s5\nE|e7|Person|David Mirkin|s5\nE|e8|Person|Michael Price|s5\nE|e9|Person|Joel H. Cohen|s5\nE|e10|Person|Matt Groening|s6\nE|e11|Organization|20th Century Fox|s8\nE|e12|Location|USA|s10\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e4|e11|s3,s5,s8\nR|WORKS_FOR|e5|e11|s4,s8\nR|WORKS_FOR|e6|e11|s5,s8\nR|WORKS_FOR|e7|e11|s5,s8\nR|WORKS_FOR|e8|e11|s5,s8\nR|WORKS_FOR|e9|e11|s5,s8\nR|WORKS_FOR|e10|e11|s6,s8",
+  "prompt_tokens": 1576,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 3022,
+  "reported_cost_usd": 0.001778,
+  "recorded_at": "2026-12-07T09:38:28.282619+00:00"
+}

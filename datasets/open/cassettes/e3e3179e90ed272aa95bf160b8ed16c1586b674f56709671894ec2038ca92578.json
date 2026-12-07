@@ -1,0 +1,13 @@
+{
+  "key": "e3e3179e90ed272aa95bf160b8ed16c1586b674f56709671894ec2038ca92578",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61f6ec880b8ea285101522e3cf9abd78679a6602b4f2526eb745aba603f61aa4",
+  "content": "E|e1|Location|Brussels Midi / Zuid|s1\nE|e2|Location|Brussels|s1,s4\nE|e3|Location|Belgium|s1,s2\nE|e4|Location|France|s1,s3\nE|e5|Location|Switzerland|s1,s4\nE|e6|Location|Italy|s1\nE|e7|Organization|National Railway Company of Belgium|s2|alias=NMBS / SNCB\nE|e8|Organization|Chemins de Fer Luxembourgeois|s2|alias=CFL\nE|e9|Organization|SNCF|s2\nE|e10|Organization|Swiss Federal Railways|s2|alias=SBB-CFF-FFS\nE|e11|Organization|Italian State Railways|s2|alias=FS\nE|e12|Person|Sébastien Le Prestre|s3|alias=Vauban\nE|e13|Location|Basel|s4\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|LOCATED_IN|e7|e3|s2\nR|LOCATED_IN|e9|e4|s2\nR|LOCATED_IN|e10|e5|s2\nR|LOCATED_IN|e11|e6|s2\nR|CITIZEN_OF|e12|e4|s3\nR|WITHIN|e13|e5|s4",
+  "prompt_tokens": 1438,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 2415,
+  "reported_cost_usd": 0.001784,
+  "recorded_at": "2026-12-07T09:38:11.112602+00:00"
+}

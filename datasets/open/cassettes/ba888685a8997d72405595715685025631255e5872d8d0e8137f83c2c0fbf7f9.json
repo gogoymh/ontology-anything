@@ -1,0 +1,13 @@
+{
+  "key": "ba888685a8997d72405595715685025631255e5872d8d0e8137f83c2c0fbf7f9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e36b32808e8310994d2b2c1357bf681217298c1dca05f5a266d78c29f6d08ca0",
+  "content": "E|e1|Location|Latourell Falls|s1,s7,s9\nE|e2|Location|Columbia River Gorge|s1,s7|alias=Columbia Gorge\nE|e3|Location|U.S.|s1\nE|e4|Location|Oregon|s2\nE|e5|Location|Guy W. Talbot State Park|s2,s3\nE|e6|Location|Multnomah Falls|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e4|s1,s2\nR|WITHIN|e1|e5|s1,s2,s3\nR|WITHIN|e2|e3|s1\nR|WITHIN|e2|e4|s1,s2\nR|WITHIN|e4|e3|s1,s2\nR|WITHIN|e5|e4|s2,s3\nR|WITHIN|e6|e2|s8",
+  "prompt_tokens": 1437,
+  "cached_tokens": 0,
+  "completion_tokens": 233,
+  "latency_ms": 2240,
+  "reported_cost_usd": 0.0014175,
+  "recorded_at": "2026-12-07T09:38:16.572725+00:00"
+}

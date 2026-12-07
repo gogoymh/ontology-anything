@@ -1,0 +1,13 @@
+{
+  "key": "d96f800d5d905088315ebc4796b334d7216a7cc3eef7e1c81b997e9a40890182",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1886b8f5820b224f0bf0c7ee09c63de219eccc91013a305dd77daa1eeee19208",
+  "content": "E|e1|Location|한국|s1,s5\nE|e2|Location|여수|s3\nE|e3|Location|거문도|s3\nE|e4|Location|몽골|s3\nE|e5|Location|북한|s3\nE|e6|Organization|서울시립미술관|s6\nE|e7|Location|서울|s6\nR|WITHIN|e3|e2|s3\nR|LOCATED_IN|e6|e7|s6",
+  "prompt_tokens": 1498,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 1483,
+  "reported_cost_usd": 0.001127,
+  "recorded_at": "2026-12-07T09:38:44.526375+00:00"
+}

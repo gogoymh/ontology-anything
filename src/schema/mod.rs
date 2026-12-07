@@ -65,7 +65,7 @@ impl Default for ExtractionOptions {
         Self {
             schema_mode: SchemaMode::Auto,
             output_format: OutputFormat::PropertyGraph,
-            extraction_strategy: "grounded_v3".to_string(),
+            extraction_strategy: "grounded_v4".to_string(),
             provider: None,
             ontology_schema: None,
             source_title: None,

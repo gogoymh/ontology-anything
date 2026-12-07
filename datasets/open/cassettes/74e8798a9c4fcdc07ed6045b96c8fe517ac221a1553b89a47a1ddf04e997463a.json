@@ -1,0 +1,13 @@
+{
+  "key": "74e8798a9c4fcdc07ed6045b96c8fe517ac221a1553b89a47a1ddf04e997463a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31d2bde3effc63f53f6a715725d8d27ac6a751be8834a06627b400fb28a78ce8",
+  "content": "E|e1|Person|Jirō Shiizaki|s1,s2,s3,s4,s7|alias=椎崎二郎;Shiizaki Jirō;Shiizaki\nE|e2|Organization|Imperial Japanese Army|s1\nE|e3|Location|Japan|s3\nE|e4|Organization|Military Affairs Bureau|s2\nE|e5|Organization|War Affairs Section|s2\nE|e6|Person|Kenji Hatanaka|s4\nE|e7|Organization|First Imperial Guard Division|s4\nE|e8|Location|Imperial Palace|s4,s6,s7\nE|e9|Person|Hirohito|s4\nE|e10|Person|Shizuichi Tanaka|s6\nE|e11|Organization|Eastern District Army|s6\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e4|s1,s2\nR|WORKS_FOR|e1|e5|s1,s2\nR|SUBSIDIARY_OF|e5|e4|s2\nR|WORKS_FOR|e6|e2|s1,s4\nR|WORKS_FOR|e10|e11|s6\nR|DIED_IN|e1|e8|s7",
+  "prompt_tokens": 1604,
+  "cached_tokens": 0,
+  "completion_tokens": 312,
+  "latency_ms": 2471,
+  "reported_cost_usd": 0.001738,
+  "recorded_at": "2026-12-07T09:38:12.186121+00:00"
+}

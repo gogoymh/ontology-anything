@@ -1,0 +1,13 @@
+{
+  "key": "51ccf9f867494565f4d0258cd098cfe8ffb0afac1756b0546746f8b1d69618d8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "94fc2323c904f1fbc18896943033e8ece95478038535c8325f08a20150581c3e",
+  "content": "E|e1|Organization|Northern Territory Force|s1,s2,s3,s4,s5|alias=12th Division\nE|e2|Organization|Australian Army|s1,s4\nE|e3|Location|Northern Territory|s1,s2\nE|e4|Location|Darwin|s2\nE|e5|Location|Japanese|s2\nE|e6|Location|Australia|s4\nE|e7|Organization|7th Military District|s6\nR|SUBSIDIARY_OF|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1,s2\nR|WITHIN|e4|e3|s2\nR|WITHIN|e3|e6|s1,s4\nR|LOCATED_IN|e2|e6|s4",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 1841,
+  "reported_cost_usd": 0.0013175,
+  "recorded_at": "2026-12-07T09:38:25.684120+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "0877ca3cfeb4aa419204ca03fadc50883665fd039b86bfcb3e7c0ceee01a0332",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d457315e21347703c2a0b919b8c86e24fdf70551eab3640241596fd00d2db3bd",
+  "content": "E|e1|Organization|Brightline Energy|s1,s2,s3\nE|e2|Person|Sofia Alvarez|s1,s2,s3|alias=Alvarez;She\nE|e3|Location|Madrid|s2\nE|e4|Project|Project Solstice|s3\nE|e5|Product|GridPilot|s3,s4\nE|e6|Organization|Voltana Systems|s4\nE|e7|Location|Lyon|s4\nR|WORKS_FOR|e2|e1|s1,s2,s3\nR|LOCATED_IN|e1|e3|s2\nR|LEADS|e2|e4|s3\nR|PART_OF|e4|e1|s3\nR|USES|e4|e5|s3\nR|DEVELOPS|e6|e5|s4\nR|LOCATED_IN|e6|e7|s4",
+  "prompt_tokens": 1245,
+  "cached_tokens": 0,
+  "completion_tokens": 223,
+  "latency_ms": 2083,
+  "reported_cost_usd": 0.0012915,
+  "recorded_at": "2026-12-07T09:39:22.721895+00:00"
+}
