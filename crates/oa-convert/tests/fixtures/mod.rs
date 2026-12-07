@@ -253,6 +253,53 @@ pub fn pdf(pages: &[Option<&[&str]>]) -> Vec<u8> {
     out
 }
 
+/// A one-page PDF with Helvetica text placed at `(x, y, size, text)`, y measured from the
+/// bottom of a US Letter page, for layout tests that need exact positions.
+#[allow(dead_code)]
+pub fn pdf_placed(items: &[(f64, f64, f64, &str)]) -> Vec<u8> {
+    let mut cs = String::new();
+    for (x, y, size, t) in items {
+        // Helvetica uses WinAnsiEncoding: escape everything past ASCII as an octal byte.
+        let mut e = String::new();
+        for c in t.chars() {
+            match c {
+                '\\' | '(' | ')' => {
+                    e.push('\\');
+                    e.push(c);
+                }
+                '\u{2013}' => e.push_str("\\226"),
+                '\u{2014}' => e.push_str("\\227"),
+                c if (c as u32) < 0x80 => e.push(c),
+                c if (c as u32) < 0x100 => e.push_str(&format!("\\{:03o}", c as u32)),
+                _ => e.push('?'),
+            }
+        }
+        cs.push_str(&format!("BT /F1 {size} Tf {x} {y} Td ({e}) Tj ET\n"));
+    }
+    let objs: Vec<Vec<u8>> = vec![
+        b"<< /Type /Catalog /Pages 2 0 R >>".to_vec(),
+        b"<< /Type /Pages /Kids [4 0 R] /Count 1 >>".to_vec(),
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>".to_vec(),
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>".to_vec(),
+        format!("<< /Length {} >>\nstream\n{cs}\nendstream", cs.len()).into_bytes(),
+    ];
+    let mut out = b"%PDF-1.4\n".to_vec();
+    let mut offsets = Vec::new();
+    for (i, o) in objs.iter().enumerate() {
+        offsets.push(out.len());
+        out.extend_from_slice(format!("{} 0 obj\n", i + 1).as_bytes());
+        out.extend_from_slice(o);
+        out.extend_from_slice(b"\nendobj\n");
+    }
+    let xref = out.len();
+    out.extend_from_slice(format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1).as_bytes());
+    for off in offsets {
+        out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
+    }
+    out.extend_from_slice(format!("trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).as_bytes());
+    out
+}
+
 /// A multipart e-mail: quoted-printable plain text, an HTML alternative and a base64
 /// attachment.
 pub fn eml() -> String {
