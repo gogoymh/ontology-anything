@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Source of the README "How It Works" figure (default strategy: grounded_v4).
+  Source of the README "How It Works" figure (default strategy: grounded_v5).
   Render with scripts/render_how_it_works.sh, which screenshots this page in light and
   dark themes into docs/assets/how-it-works-{light,dark}.png.
   Open it with #dark to preview the dark theme.
@@ -54,7 +54,7 @@
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -83,7 +83,7 @@
     background: var(--accent-soft); color: var(--accent);
   }
   .num {
-    flex: none; width: 22px; height: 22px; border-radius: 7px;
+    flex: none; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px;
     display: inline-grid; place-items: center;
     font-size: 12px; font-weight: 700; color: #fff; background: var(--accent);
   }
@@ -114,7 +114,7 @@
   header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; }
   header h1 span { color: var(--ink-3); font-weight: 600; }
 
-  svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visible; }
+  svg.wires { position: absolute; inset: 0; width: 1600px; height: 1000px; overflow: visible; }
   svg.wires path { fill: none; stroke: var(--arrow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   svg.wires path.hit { stroke: var(--green); }
   svg.wires path.held { stroke: var(--rose); stroke-dasharray: 5 6; }
@@ -127,7 +127,7 @@
 
 <header>
   <div class="eyebrow">How it works</div>
-  <h1>grounded_v4 <span>· each fact takes the cheapest path that can prove it</span></h1>
+  <h1>grounded_v5 <span>· each fact takes the cheapest path that can prove it</span></h1>
 </header>
 
 <!-- ───────── Request path (top row) ───────── -->
@@ -157,7 +157,7 @@
 <div class="edge" style="left:766px; top:268px">miss</div>
 
 <!-- ───────── Extraction (main panel) ───────── -->
-<div class="panel" style="left:24px; top:318px; width:1552px; height:556px"></div>
+<div class="panel" style="left:24px; top:318px; width:1552px; height:656px"></div>
 <div class="lane-label" style="left:48px; top:338px">Extraction</div>
 
 <div class="card" style="left:48px; top:450px; width:230px; height:166px">
@@ -179,18 +179,23 @@
   <p>Schema-compiled English and Korean rules pull declarative facts and drop prompt injections. Unclear sentences move on.</p>
 </div>
 
-<div class="card tinted blue" style="left:338px; top:676px; width:330px; height:178px">
-  <h3><span class="num">3</span>Tiered compact model</h3>
-  <p>Residual prose goes to <span class="mono">gemini-3-flash-preview</span> via <span class="mono">compact_v4</span>: aliases, tight spans and coreference in 1 call.</p>
-  <p>Media: <span class="mono">2.5-flash-lite</span>, audio <span class="mono">3-flash</span>. SimHash, pHash, chunk cache skip repeats.</p>
+<div class="card tinted blue" style="left:338px; top:676px; width:330px; height:142px">
+  <h3><span class="num">3a</span>Pass 1 · extract</h3>
+  <p>Residual prose goes to <span class="mono">gemini-3-flash-preview</span>: tight spans, aliases and coreference in 1 call.</p>
+  <p>Media: <span class="mono">2.5-flash-lite</span>, audio <span class="mono">3-flash</span>.</p>
+</div>
+
+<div class="card tinted blue" style="left:338px; top:840px; width:330px; height:112px">
+  <h3><span class="num">3b</span>Pass 2 · glean &amp; critic</h3>
+  <p>One delta call: <span class="mono">+E +R</span> add missed facts, <span class="mono">-E -R</span> reject wrong ones.</p>
 </div>
 
 <div class="edge blue" style="left:516px; top:647px; color:var(--blue)">residual</div>
 
 <div class="card tinted violet" style="left:728px; top:406px; width:250px; height:240px">
-  <h3>Verifier &amp; graph closure</h3>
-  <p>Names are grounded exact, fuzzy, by bridged span or alias. Korean honorifics are canonicalized. Relations pass coreference-aware checks.</p>
-  <p>Media needs model consensus. Transitive and compositional closure adds implied links.</p>
+  <h3>Verifier &amp; <span class="mono" style="font-size:13.5px">closure_v5</span></h3>
+  <p>Every name, Pass 2 additions too, must appear in its evidence. Both ends of a relation must be grounded nearby.</p>
+  <p>Closure adds transitive, place-event and demonym–country links.</p>
 </div>
 
 <div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
@@ -220,7 +225,7 @@
 <div class="edge rose" style="left:986px; top:796px">over cap</div>
 
 <!-- ───────── wires ───────── -->
-<svg class="wires" viewBox="0 0 1600 900">
+<svg class="wires" viewBox="0 0 1600 1000">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--arrow)"/></marker>
     <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--green)"/></marker>
@@ -240,7 +245,7 @@
   <!-- preprocess to rungs -->
   <path d="M280 533 H302 Q310 533 310 525 V436 Q310 428 318 428 H334" marker-end="url(#a)"/>
   <path d="M280 533 H302 Q310 533 310 541 V565 Q310 573 318 573 H334" marker-end="url(#a)"/>
-  <path d="M310 573 V757 Q310 765 318 765 H334" marker-end="url(#a)"/>
+  <path d="M310 573 V739 Q310 747 318 747 H334" marker-end="url(#a)"/>
 
   <!-- symbolic residual down to small model -->
   <path class="blue" style="stroke:var(--blue)" d="M503 642 V671" marker-end="url(#b)"/>
@@ -249,8 +254,11 @@
   <path class="hit" d="M670 428 H692 Q700 428 700 420 V396 Q700 388 708 388 H1296 Q1304 388 1304 396 V507 Q1304 515 1312 515 H1330" marker-end="url(#g)"/>
   <path class="hit" d="M670 573 H692 Q700 573 700 565 V420"/>
 
-  <!-- small model to verifier -->
-  <path d="M670 765 H692 Q700 765 700 757 V614 Q700 606 708 606 H724" marker-end="url(#a)"/>
+  <!-- pass 1 down to pass 2 -->
+  <path class="blue" style="stroke:var(--blue)" d="M503 820 V835" marker-end="url(#b)"/>
+
+  <!-- pass 2 to verifier -->
+  <path d="M670 896 H692 Q700 896 700 888 V614 Q700 606 708 606 H724" marker-end="url(#a)"/>
 
   <!-- verifier to agreement -->
   <path d="M980 533 H1034" marker-end="url(#a)"/>

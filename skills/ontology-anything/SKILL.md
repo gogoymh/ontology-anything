@@ -35,6 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
+- `--strategy`: extraction strategy, `grounded_v5` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -47,6 +48,19 @@ A schema file is JSON or YAML:
   "relation_types": [{ "name": "LEADS", "source": "Person", "target": "Project" }]
 }
 ```
+
+## How facts are found
+
+The default strategy is `grounded_v5`. Rust parses tables and plain declarative
+sentences itself. Other prose gets two model passes: Pass 1 extracts, then Pass 2
+gleans what was missed (`+E`, `+R`) and rejects wrong facts (`-E`, `-R`) in one
+delta call. Every fact, Pass 2 additions included, must appear in the source, and
+`closure_v5` adds the links the schema implies (containment, place of an event,
+demonym and country). Facts the critic rejected show up in `held` as `low_agreement`.
+
+Older strategies (`grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+kept as baselines. Pick one with `--strategy grounded_v4`, or with
+`"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
 
 ## Read the result
 

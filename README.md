@@ -103,7 +103,7 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
   -F 'options={
     "schema_mode": "hybrid",
     "output_format": "property_graph",
-    "extraction_strategy": "grounded_v4",
+    "extraction_strategy": "grounded_v5",
     "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash-lite" }
   }'
 ```
@@ -193,11 +193,11 @@ for seg in &doc.segments {
 
 ## How It Works
 
-Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v4` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose runs through the resilient compact v4 protocol with grounded aliases, coreference-aware verification, Korean honorific canonicalization, and deterministic ontology graph closure.
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v5` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose gets two model passes: Pass 1 extracts, and Pass 2 gleans what it missed and critiques what it got wrong. Every fact from either pass is then checked against its evidence before `closure_v5` adds the links the schema implies.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
-  <img src="docs/assets/how-it-works-light.png" alt="grounded_v4 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers, a symbolic fast path, and compact v4 prose/media extraction; facts pass alias- and coreference-aware evidence verification, honorific canonicalization, deterministic ontology graph closure, held facts with reasons, and Union-Find resolution into the output format" width="100%">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v5 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers, a symbolic fast path, Pass 1 prose/media extraction and a Pass 2 gleaning and self-critic delta call; facts pass evidence verification with strict relation locality, closure_v5 graph closure, held facts with reasons, and Union-Find resolution into the output format" width="100%">
 </picture>
 
 <details>
@@ -206,14 +206,15 @@ Identical requests are served from a BLAKE3 result cache. On a miss, the default
 0. **Preprocess.** Documents become located segments, text is split into sentences, images are downscaled, audio is windowed, and `ffmpeg` pulls keyframes and the audio track from video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
 1. **Structured parsers.** Rust streams CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML tables and Markdown tables row by row, without loading the whole table. A model is asked at most once to map headers Rust can't place. Everything else costs zero AI calls.
 2. **Symbolic fast path.** In `strict` mode, the schema compiles into English and Korean rules that pull declarative facts ("Alex Chen leads Core Platform") straight from each sentence. The same pass drops prompt injections, protocol spoofs and metric filler. If a rule matches but a name fails the entity-boundary check, the whole sentence is marked residual instead of half-extracted.
-3. **Tiered compact model routing.** Residual natural-language prose goes to `google/gemini-3-flash-preview` using the resilient `compact_v4` line-tuple protocol (tolerating merged IDs, extracting grounded `|alias=...` lists, enforcing minimal entity boundaries, and resolving document-level coreference in a single call). Images and video keyframes use `google/gemini-2.5-flash-lite`; audio uses `google/gemini-3-flash-preview`. Entities Rust already found are sent along as anchors. SimHash skips near-duplicate paragraphs, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
-4. **Evidence verifier, canonicalization & graph closure.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then bounded edit distance, bridged-span recovery (`Wilfried Schneider` → `Wilfried "Willi" Schneider`), or grounded alias fallback. Korean Person honorifics (`씨`, `님`, `모`, `모씨`) are canonicalized while keeping exact source spans. Relations are verified using canonical names, grounded aliases, and pronominal coreference cues (blocking spurious links across unrelated sentences), then enriched with deterministic schema-driven transitive (`WITHIN`, `PART_OF`, `SUBSIDIARY_OF`) and compositional (`LOCATED_IN × WITHIN`) closure. Audio rejects fuzzy-only matches. Facts from steps 1 and 2 are already proven by Rust and skip this step with confidence 1.0.
-5. **Media consensus.** For audio, a second model must also hear each name. For video, a name heard only in the soundtrack must be confirmed by the audio model or spelled the same on screen. Then the symbolic rules run again over verified OCR and transcript lines to recover relations without another call.
-6. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
-7. **Held facts.** Anything that fails goes to `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently.
-8. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases. When every fact was proven by Rust, `property_graph` JSON is written straight from the arena with no intermediate copy. Otherwise the merged `OntologyIR` is written in the format you asked for.
+3. **Pass 1: extract.** Residual natural-language prose goes to `google/gemini-3-flash-preview` with the `compact_v5` line-tuple prompt. It keeps contiguous Korean and CJK addresses and facilities whole, splits comma-separated English appositives, strips honorifics, and returns grounded `|alias=...` lists and document-level coreference in one call. Images and video keyframes use `google/gemini-2.5-flash-lite`; audio uses `google/gemini-3-flash-preview`. Entities Rust already found are sent along as anchors. SimHash skips near-duplicate paragraphs, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
+4. **Pass 2: glean and critique.** The model sees the grounded entity list `E1..Ek` and the Pass 1 relations `R1..Rm` and answers with one compact delta: `+E` and `+R` add entities and relations it missed, `-E` and `-R` reject misclassified entities, inverted relations and long-range guesses, and `OK` keeps everything. Additions get no shortcut through verification, and rejected facts go to `held` as `low_agreement`. `GroundedV5Config::critic_model` audits with a different model; a request's `provider.model` overrides both passes.
+5. **Evidence verifier & `closure_v5`.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then bounded edit distance, bridged-span recovery (`Wilfried Schneider` → `Wilfried "Willi" Schneider`), or grounded alias fallback. Korean Person honorifics (`씨`, `님`, `모`, `모씨`) are canonicalized while keeping exact source spans, and adjacent Hangul location fragments merge into one compound place. Strict relation locality keeps a relation only when both ends are grounded within two evidence units of each other. `closure_v5` then adds transitive containment (`WITHIN`, `PART_OF`, `SUBSIDIARY_OF`), place-event propagation (`BORN_IN`, `DIED_IN`, `LOCATED_IN` × `WITHIN`), and demonym–country co-projection. Audio rejects fuzzy-only matches. Facts from steps 1 and 2 are already proven by Rust and skip this step with confidence 1.0.
+6. **Media consensus.** For audio, a second model must also hear each name. For video, a name heard only in the soundtrack must be confirmed by the audio model or spelled the same on screen. Then the symbolic rules run again over verified OCR and transcript lines to recover relations without another call.
+7. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
+8. **Held facts.** Anything that fails goes to `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently.
+9. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases. When every fact was proven by Rust, `property_graph` JSON is written straight from the arena with no intermediate copy. Otherwise the merged `OntologyIR` is written in the format you asked for.
 
-Earlier strategies stay registered as baselines: `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
+Earlier strategies stay registered as baselines: `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
 
 Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`.
 
@@ -244,7 +245,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v4",
+    "extraction_strategy": "grounded_v5",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -334,7 +335,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v4",
+    "extraction_strategy": "grounded_v5",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -378,7 +379,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v4",
+    "extraction_strategy": "grounded_v5",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -674,7 +675,7 @@ cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & sc
 │   ├── cache/               # BLAKE3-keyed LRU cache
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
-│   ├── pipeline/            # grounded_v4 (default), grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
+│   ├── pipeline/            # grounded_v5 (default), grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
 │   ├── preprocess/          # Modality detection, media and document preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser
