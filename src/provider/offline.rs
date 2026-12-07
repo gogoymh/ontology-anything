@@ -1,8 +1,10 @@
 //! A provider that never calls a model.
 //!
 //! With it, only the deterministic parts of a pipeline run: `grounded_v2` still parses
-//! CSV, TSV, JSON, JSONL, YAML and Markdown tables in Rust, and any step that needs a
-//! model fails fast with a clear error instead of reaching the network.
+//! CSV, TSV, JSON, JSONL, YAML and Markdown tables in Rust. Prose that sits beside a
+//! table (a title, a caption) is skipped with a warning so the table facts still come
+//! back; any other step that needs a model fails fast with a clear error instead of
+//! reaching the network.
 
 use async_trait::async_trait;
 use tracing::debug;

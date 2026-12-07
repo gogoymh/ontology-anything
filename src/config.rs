@@ -3,6 +3,13 @@ use std::path::Path;
 
 use crate::error::{EngineError, Result};
 
+/// True when the path ends in `.yaml` or `.yml`, in any letter case.
+pub fn is_yaml_path(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"))
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct EngineConfig {
@@ -18,16 +25,14 @@ impl EngineConfig {
         let content = std::fs::read_to_string(path.as_ref()).map_err(|e| {
             EngineError::Config(format!("failed to read config file: {e}"))
         })?;
-        let ext = path
-            .as_ref()
-            .extension()
-            .and_then(|s| s.to_str())
-            .unwrap_or("toml");
-        match ext {
-            "yaml" | "yml" => serde_yaml::from_str(&content)
-                .map_err(|e| EngineError::Config(format!("invalid YAML config: {e}"))),
-            _ => toml::from_str(&content)
-                .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}"))),
+        let yaml = is_yaml_path(path.as_ref());
+        tracing::debug!(path = %path.as_ref().display(), format = if yaml { "yaml" } else { "toml" }, "config file read");
+        if yaml {
+            serde_yaml::from_str(&content)
+                .map_err(|e| EngineError::Config(format!("invalid YAML config: {e}")))
+        } else {
+            toml::from_str(&content)
+                .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}")))
         }
     }
 

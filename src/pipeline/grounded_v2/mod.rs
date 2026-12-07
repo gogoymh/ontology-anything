@@ -788,7 +788,11 @@ impl ExtractionStrategy for GroundedV2Strategy {
                         self.extract_tables(&parsed, &schema, &mut st, &mut anchors, options, ctx, &ledger, &doc_hash).await?;
                     }
                 }
-                let has_prose = prose.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
+                let mut has_prose = prose.as_ref().map(|p| !p.is_empty()).unwrap_or(true);
+                if let Some(ranges) = prose.as_ref().filter(|p| !p.is_empty()) {
+                    let chars = ranges.iter().map(|(a, b)| b - a).sum();
+                    has_prose = !ctx.skip_prose_offline(self.name(), chars);
+                }
                 if has_prose {
                     let (chunks, chunk_texts) = {
                         let doc: Vec<char> = text.chars().collect();
