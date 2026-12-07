@@ -826,9 +826,10 @@ pub const LOCAL_NS_PER_ALLOC: f64 = 100.0;
 /// run plus a decode cost per second of media the runs decoded. Both counts are the same
 /// on every run and every machine. Measured on an Apple M-series machine with Homebrew
 /// ffmpeg 9 over the 30 gold audio and video documents: `ffmpeg -version` alone takes
-/// 20 ms; the release memory run spends 19-25 ms end to end on an 11-16 s mp3 (one run)
-/// and 63-79 ms on a 20 s mp4 (a frame run and an audio run). 20 ms + 1 ms per media
-/// second charges 31-36 ms for that audio and 80 ms for that video, so like
+/// 20 ms; the release memory run spends 19-25 ms end to end on an 11-16 s mp3 (one run),
+/// and one run that writes a 20 s mp4's keyframes and audio track together takes 34-39 ms
+/// (two separate runs took 55-64 ms). 20 ms + 1 ms per media second charges 31-36 ms for
+/// that audio and 40 ms for that video, so like
 /// `LOCAL_NS_PER_ALLOC` the charge rounds latency up, never down.
 pub const FFMPEG_MS_PER_RUN: f64 = 20.0;
 pub const FFMPEG_MS_PER_MEDIA_SEC: f64 = 1.0;
@@ -1841,8 +1842,8 @@ mod tests {
     use super::*;
 
     /// The ffmpeg charge for the gold set's media stays inside what ffmpeg measured on
-    /// it (see `FFMPEG_MS_PER_RUN`): one normalize run for 11.3-15.6 s of mp3, and a
-    /// frame run plus an audio run that each decode a 20 s mp4.
+    /// it (see `FFMPEG_MS_PER_RUN`): one normalize run for 11.3-15.6 s of mp3, and one
+    /// run that decodes a 20 s mp4 once for its keyframes and audio track.
     #[test]
     fn ffmpeg_charge_matches_measured_ffmpeg_time() {
         for media_ms in [11_290, 15_560] {
@@ -1852,8 +1853,8 @@ mod tests {
                 "audio {media_ms} ms -> {ms} ms"
             );
         }
-        let video = ffmpeg_ms(2, 2 * 20_000);
-        assert!((72.0..=100.0).contains(&video), "video -> {video} ms");
+        let video = ffmpeg_ms(1, 20_000);
+        assert!((39.0..=45.0).contains(&video), "video -> {video} ms");
         assert_eq!(ffmpeg_ms(0, 0), 0.0, "documents without ffmpeg pay nothing");
     }
 
@@ -1871,12 +1872,12 @@ mod tests {
             ..Default::default()
         };
         let memory = WorkerResult {
-            docs: vec![doc("text", 3.0, 0, 0), doc("video", 90.0, 2, 40_000)],
+            docs: vec![doc("text", 3.0, 0, 0), doc("video", 45.0, 1, 20_000)],
             ..Default::default()
         };
         charge_local_compute(&mut run, &memory);
         assert_eq!(run.docs[0].latency_ms, 0.0);
-        assert_eq!(run.docs[1].latency_ms, 10_080.0);
-        assert_eq!(run.docs[1].ffmpeg_runs, 2);
+        assert_eq!(run.docs[1].latency_ms, 10_040.0);
+        assert_eq!(run.docs[1].ffmpeg_runs, 1);
     }
 }
