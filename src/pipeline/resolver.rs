@@ -89,6 +89,31 @@ pub fn trigram_jaccard(a: &str, b: &str) -> f64 {
     sorted_trigram_jaccard(&ta, &tb)
 }
 
+/// Lowest Jaro-Winkler score that can lead to a fuzzy merge.
+const FUZZY_MIN_JW: f64 = 0.85;
+
+/// Upper bound of `strsim::jaro_winkler(a, b)` from lengths and common prefix alone.
+/// Jaro is at most (1 + lo/hi + 1) / 3 (every char of the shorter string matches,
+/// no transpositions); Winkler adds 0.1 per common-prefix char (max 4).
+/// Never below the real score, so filtering on it cannot drop a merge.
+pub fn jaro_winkler_upper_bound(a: &str, b: &str, la: usize, lb: usize) -> f64 {
+    let (lo, hi) = if la <= lb { (la, lb) } else { (lb, la) };
+    if hi == 0 {
+        return 1.0;
+    }
+    if lo == 0 {
+        return 0.0;
+    }
+    let jaro = (2.0 + lo as f64 / hi as f64) / 3.0;
+    let prefix = a
+        .chars()
+        .zip(b.chars())
+        .take(4)
+        .take_while(|(x, y)| x == y)
+        .count();
+    jaro + prefix as f64 * 0.1 * (1.0 - jaro)
+}
+
 pub struct UnionFind {
     parent: Vec<usize>,
     rank: Vec<u8>,
@@ -266,13 +291,14 @@ pub fn resolve_entities_and_relations(
                     continue;
                 }
                 let lb = char_lens[b];
-                let (lo, hi) = if la <= lb { (la, lb) } else { (lb, la) };
-                if lo * 3 < hi * 2 {
+                let nb = names[rb].as_deref().unwrap();
+                // Lossless pre-filter: skip only when even the best-case Jaro-Winkler
+                // score for these lengths and shared prefix cannot reach the merge bar.
+                if jaro_winkler_upper_bound(na, nb, la, lb) < FUZZY_MIN_JW {
                     continue;
                 }
-                let nb = names[rb].as_deref().unwrap();
                 let jw = strsim::jaro_winkler(na, nb);
-                if jw >= 0.90 || (jw >= 0.85 && sorted_trigram_jaccard(&tris[a], &tris[b]) >= 0.60) {
+                if jw >= 0.90 || (jw >= FUZZY_MIN_JW && sorted_trigram_jaccard(&tris[a], &tris[b]) >= 0.60) {
                     uf.union(ra, rb);
                 }
             }
