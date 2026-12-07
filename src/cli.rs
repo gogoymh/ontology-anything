@@ -171,10 +171,7 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
     let raw = std::fs::read_to_string(path).map_err(|e| {
         EngineError::BadRequest(format!("cannot read schema {}: {e}", path.display()))
     })?;
-    let is_yaml = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"));
+    let is_yaml = crate::config::is_yaml_path(path);
     let schema: OntologySchema = if is_yaml {
         serde_yaml::from_str(&raw)
             .map_err(|e| EngineError::InvalidSchema(format!("{}: {e}", path.display())))?
