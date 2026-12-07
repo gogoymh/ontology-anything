@@ -479,22 +479,22 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 
 | Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | **`grounded_v4` (default)** |
 |---|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | 0.0000% (0 / 46,420) | **0.0000%** (0 / 46,427) |
-| **Entity F1** | 0.732 | 0.938 | 0.992 (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) |
-| **Relation F1** | 0.668 | 0.879 | 0.975 (P 0.977 / R 0.973) | **0.975** (P 0.977 / R 0.974) |
-| **AI Cost / Document** | $0.035729 | $0.001621 | $0.000173 ($0.0392 total, 95 calls) | **$0.000234** ($0.0528 total, 95 calls) |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | 52 ms (p95: 10,580 ms) | **79 ms** (p95: 10,590 ms) |
-| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | 0.54 MiB | **0.54 MiB** |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | 3,959.0 *(vs v2)* / 724,854 *(vs v1)* | **1,923.0** *(vs v2)* / **352,072** *(vs v1)* |
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) |
+| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **0.992** (P 0.992 / R 0.993) |
+| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **0.975** (P 0.977 / R **0.974**) |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | 79 ms (p95: 10,590 ms) |
+| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | 1,923.0 *(vs v2)* / 352,072 *(vs v1)* |
 
 | Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v4` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
-| **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (0.000%) | **0.991 / 0.984 (0.000%)** |
-| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (0.000%) | **0.997 / 0.959 (0.000%)** |
-| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (0.000%) | **0.990 / 0.987 (0.000%)** |
-| **`image`** *(rendered slides & boards)* | 15 | 1.000 / 1.000 (0.000%) | **1.000 / 1.000 (0.000%)** |
-| **`audio`** *(synthesized speech clips, dual-model acoustic consensus)* | 15 | 0.968 / 0.932 (4.348%) | **0.950 / 0.905 (0.000%)** |
-| **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | 0.967 / 0.809 (2.041%) | **0.957 / 0.915 (0.000%)** |
+| **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (**0.000%**) | **0.991** / **0.984** (**0.000%**) |
+| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (**0.000%**) | **0.997** / **0.959** (**0.000%**) |
+| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (**0.000%**) | **0.990** / **0.987** (**0.000%**) |
+| **`image`** *(rendered slides & boards)* | 15 | **1.000** / **1.000** (**0.000%**) | **1.000** / **1.000** (**0.000%**) |
+| **`audio`** *(synthesized speech clips, dual-model acoustic consensus)* | 15 | **0.968** / **0.932** (4.348%) | 0.950 / 0.905 (**0.000%**) |
+| **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | **0.967** / 0.809 (2.041%) | 0.957 / **0.915** (**0.000%**) |
 
 ```bash
 cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v4 --check
@@ -507,9 +507,9 @@ The gold set above was written for this project. To test generalization on real-
 | Strategy | Re-DocRED Entity F1 | Re-DocRED Relation F1 | KLUE-NER Entity F1 | Relaxed Entity F1 (EN / KO) | Unsupported facts | AI cost / doc |
 |---|---:|---:|---:|---:|---:|---:|
 | `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.756 / 0.814 | 10.73% | $0.005606 |
-| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.752 / 0.691 | 0.00% | $0.000177 |
-| `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.754 / 0.691 | 0.00% | $0.000177 |
-| **`grounded_v4` (default)** | **0.865** | **0.507** | **0.771** | **0.877 / 0.847** | **1.82%** *(0.00% KO)* | **$0.001434** |
+| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.752 / 0.691 | **0.00%** | **$0.000177** |
+| `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.754 / 0.691 | **0.00%** | **$0.000177** |
+| **`grounded_v4` (default)** | **0.865** | **0.507** | **0.771** | **0.877 / 0.847** | 1.82% *(0.00% KO)* | $0.001434 |
 
 Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). Using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`) with a single compact line-tuple call instead of two JSON calls, **`grounded_v4`** delivers **+0.154 Re-DocRED Entity F1**, **2.0× Re-DocRED Relation F1** (`0.256` → `0.507`), **+0.075 KLUE-NER Entity F1** (`+0.218` over v2/v3), **5.9× lower unsupported facts** (`10.73%` → `1.82%`, `0.00%` on KLUE-NER), and **3.9× lower cost** than `map_reduce_v1`.
 
