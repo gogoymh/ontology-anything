@@ -126,8 +126,8 @@ mod tests {
         // Video: one run writes the frames and the audio track, decoding the 20 s once.
         assert_eq!(v1.0.runs, 1);
         assert_eq!(v1.0.media_ms, 20_000);
-        // A silent video: the combined run fails before decoding, then the frame-only
-        // fallback decodes the 20 s once.
+        // A silent video: the same single run, with an empty filler track for the audio
+        // output, decodes the 20 s once.
         let silent = make(
             &[
                 "-f",
@@ -140,7 +140,7 @@ mod tests {
             "mp4",
         );
         let s = measure(&|| video::preprocess_video(&silent, "video/mp4".into(), &cfg));
-        assert_eq!(s.0.runs, 2);
+        assert_eq!(s.0.runs, 1);
         assert_eq!(s.0.media_ms, 20_000);
         // A WAV needs no ffmpeg.
         let wav = make(
