@@ -148,6 +148,8 @@ pub struct GleanReport {
 }
 
 /// Adds the verified answer lines to `ir`. `order[i]` is the IR index of prompt entity `E{i+1}`.
+/// `person_gap` is the widest sentence gap allowed when one endpoint is a Person
+/// ([`MAX_SENTENCE_GAP`] in v7; `grounded_v8` asks for the same sentence).
 pub fn apply(
     ir: &mut OntologyIR,
     schema: &OntologySchema,
@@ -155,6 +157,7 @@ pub fn apply(
     sents_raw: &[String],
     order: &[usize],
     proposals: &[(String, usize, usize)],
+    person_gap: usize,
 ) -> GleanReport {
     let mut report = GleanReport {
         proposed: proposals.len(),
@@ -194,10 +197,15 @@ pub fn apply(
             report.rejected_schema += 1;
             continue;
         };
+        let gap = if def.source == "Person" || def.target == "Person" {
+            person_gap.min(MAX_SENTENCE_GAP)
+        } else {
+            MAX_SENTENCE_GAP
+        };
         let near = mentions[*s].iter().find_map(|&a| {
             mentions[*t]
                 .iter()
-                .find(|&&b| a.abs_diff(b) <= MAX_SENTENCE_GAP)
+                .find(|&&b| a.abs_diff(b) <= gap)
                 .map(|&b| (a.min(b), a.max(b)))
         });
         let Some((lo, hi)) = near else {
@@ -317,7 +325,15 @@ mod tests {
             ("WITHIN".to_string(), 3, 1), // Person source: schema mismatch
             ("WITHIN".to_string(), 1, 1), // self-loop
         ];
-        let r = apply(&mut ir, &schema(), &norm, &raw, &order, &props);
+        let r = apply(
+            &mut ir,
+            &schema(),
+            &norm,
+            &raw,
+            &order,
+            &props,
+            MAX_SENTENCE_GAP,
+        );
         assert_eq!(r.added, 1);
         assert_eq!(r.duplicates, 1);
         assert_eq!(r.rejected_locality, 1);

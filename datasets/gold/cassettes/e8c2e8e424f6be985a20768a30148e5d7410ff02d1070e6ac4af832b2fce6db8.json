@@ -1,0 +1,13 @@
+{
+  "key": "e8c2e8e424f6be985a20768a30148e5d7410ff02d1070e6ac4af832b2fce6db8",
+  "model_requested": "google/gemini-3.5-flash",
+  "model_used": "google/gemini-3.5-flash",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-4500|Silmer Peak Energy develops Mold Track.\nT|t2|4500|8500|Project Comet uses Mold Track.\nT|t3|8500|13500|Project Comet is part of Silmer Peak Energy.\nT|t4|13500|20000|Daniel Ross leads Project Comet.\nE|e1|Organization|Silmer Peak Energy|t1,t3\nE|e2|Product|Mold Track|t1,t2\nE|e3|Project|Project Comet|t2,t3,t4\nE|e4|Person|Daniel Ross|t4\nR|DEVELOPS|e1|e2|t1\nR|USES|e3|e2|t2\nR|PART_OF|e3|e1|t3\nR|LEADS|e4|e3|t4\nR?|WORKS_FOR|e4|e1|t3,t4",
+  "prompt_tokens": 930,
+  "cached_tokens": 0,
+  "completion_tokens": 1213,
+  "latency_ms": 5612,
+  "reported_cost_usd": 0.0128235,
+  "recorded_at": "2026-12-07T14:32:09.793127+00:00"
+}

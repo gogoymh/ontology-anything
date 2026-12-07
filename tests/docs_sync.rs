@@ -29,12 +29,15 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v7" {
+    if d == "grounded_v8" {
         assert!(readme.contains("**Pass 2: glean and critique.**"));
         assert!(readme.contains("`closure_v5`"));
         assert!(readme.contains("**Media consensus.**"));
+        assert!(readme.contains("third hearing"));
         assert!(readme.contains("**Graph hygiene.**"));
+        assert!(readme.contains("`박씨의 딸` → `박`"));
         assert!(readme.contains("**Relation gleaning.**"));
+        assert!(readme.contains("in the same sentence when one end is a person"));
         assert!(readme.contains("scripts/next_version.sh"));
     }
 }
@@ -45,12 +48,14 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v7" {
+    if d == "grounded_v8" {
         assert!(skill.contains("Pass 2"));
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
         assert!(skill.contains("relation-gleaning"));
+        assert!(skill.contains("share a sentence"));
         assert!(skill.contains("speech hearings"));
+        assert!(skill.contains("third hearing"));
     }
 }
 
@@ -60,7 +65,7 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v7" {
+    if d == "grounded_v8" {
         for stage in [
             "Pass 1 · extract",
             "Pass 2 · glean &amp; critic",
@@ -68,7 +73,9 @@ fn how_it_works_figure_shows_the_default_strategy() {
             "Graph hygiene",
             "source-ordered",
             "second hearing",
+            "third hearing settles disputed people",
             "Relation gleaning",
+            "share a sentence (people)",
         ] {
             assert!(html.contains(stage), "figure lacks {stage}");
         }

@@ -1,0 +1,13 @@
+{
+  "key": "8dc9d9d9040fb64556483316ceb9d8f47ad69eade90595f972a8e5daad3608e7",
+  "model_requested": "google/gemini-3.5-flash",
+  "model_used": "google/gemini-3.5-flash",
+  "prompt_hash": "64810b3c7df75abde5e39f388d05888e0dc8a56a0026da2584de8a767b646626",
+  "content": "T|t1|0-1120|Partner memo.\nT|t2|1120-4500|Blue Harbor Energy is based in Portland.\nT|t3|4500-8100|Thomas Bell works for Blue Harbor Energy.\nT|t4|8100-11290|Thomas Bell leads Project Solar.\nE|e1|Organization|Blue Harbor Energy|t2,t3\nE|e2|Location|Portland|t2\nE|e3|Person|Thomas Bell|t3,t4\nE|e4|Project|Project Solar|t4\nR|LOCATED_IN|e1|e2|t2\nR|WORKS_FOR|e3|e1|t3\nR|LEADS|e3|e4|t4\nR?|PART_OF|e4|e1|t3,t4",
+  "prompt_tokens": 872,
+  "cached_tokens": 0,
+  "completion_tokens": 1079,
+  "latency_ms": 5662,
+  "reported_cost_usd": 0.0114435,
+  "recorded_at": "2026-12-07T14:32:11.259284+00:00"
+}

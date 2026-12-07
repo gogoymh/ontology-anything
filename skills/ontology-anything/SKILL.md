@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v7` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v8` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,7 +51,7 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v7`. Rust parses tables and plain declarative
+The default strategy is `grounded_v8`. Rust parses tables and plain declarative
 sentences itself. Other prose gets two model passes: Pass 1 extracts, then Pass 2
 gleans what was missed (`+E`, `+R`) and rejects wrong facts (`-E`, `-R`) in one
 delta call. Every fact, Pass 2 additions included, must appear in the source, and
@@ -61,13 +61,16 @@ A last hygiene pass, with no model call, merges name variants of one entity (`th
 and `United States` become one entity with both as aliases), keeps only the initial of
 an anonymized person (`A 씨` -> `A`), and moves self-loops and people named only by a
 pronoun to `held`. Korean titles and stacked place names next to a name become aliases
-copied from the text (`김` also answers to `김 선수`). A short prose document then gets one
-relation-gleaning call that lists missing relations; only those whose two entities are
-mentioned at most two sentences apart are kept. For audio and video, a name the two
-speech hearings spell differently stays in `held`, unless it is not a person and the
-spellings are a few edits apart (`ClaimDesk` / `claim task`).
+copied from the text (`김` also answers to `김 선수`), a possessive phrase gives the person
+it names (`박씨의 딸` -> `박`), and `전`/`현` before a title is not part of the name. A short
+prose document then gets one relation-gleaning call that lists missing relations; one with
+a person at either end is kept only when both names share a sentence, any other only when
+they are at most two sentences apart. For audio and video, a non-person name the two
+speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`). A person's
+name they spell differently goes to a third hearing: the spelling it shares with a
+full-size model wins, and with no such majority the name stays in `held`.
 
-Older strategies (`grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+Older strategies (`grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v4`, or with
 `"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
 
