@@ -25,7 +25,7 @@ for theme in light dark; do
   hash=""; [[ "$theme" == dark ]] && hash="#dark"
   "$chrome" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
     --user-data-dir="$profile" --force-device-scale-factor=2 \
-    --window-size=1600,900 --virtual-time-budget=1000 \
+    --window-size=1600,1000 --virtual-time-budget=1000 \
     --screenshot="$out/how-it-works-$theme.png" "file://$src$hash" >/dev/null 2>&1
   echo "render_how_it_works: wrote docs/assets/how-it-works-$theme.png"
 done
