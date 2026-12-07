@@ -1,0 +1,13 @@
+{
+  "key": "d8502bf54c169acf38d025e8ec2cc301cb389f51f25d4908da780102a106f216",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,40,240,40|Silver Line Rail\nO|f1o2|40,80,160,30|Product: RailView\nO|f2o1|40,40,200,40|Project Express\nO|f2o2|40,80,160,30|Uses RailView\nT|t1|0-2000|Silver Line Rail develops RailView.\nT|t2|3000-5000|Project Express uses RailView.\nT|t3|6000-9000|Project Express is part of Silver Line Rail.\nT|t4|10000-13000|Helen Price leads Project Express.\nE|e1|Organization|Silver Line Rail|f1o1,t1\nE|e2|Product|RailView|f1o2,t1,t2\nE|e3|Project|Project Express|f2o1,t2,t3,t4\nE|e4|Person|Helen Price|t4\nR|DEVELOPS|e1|e2|f1o1,t1\nR|USES|e3|e2|f2o2,t2\nR|PART_OF|e3|e1|t3\nR|LEADS|e4|e3|t4",
+  "prompt_tokens": 1672,
+  "cached_tokens": 0,
+  "completion_tokens": 329,
+  "latency_ms": 10142,
+  "reported_cost_usd": 0.0003846,
+  "recorded_at": "2026-12-07T07:08:13.339534+00:00"
+}

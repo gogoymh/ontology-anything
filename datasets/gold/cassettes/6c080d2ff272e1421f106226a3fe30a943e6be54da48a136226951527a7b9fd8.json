@@ -1,0 +1,13 @@
+{
+  "key": "6c080d2ff272e1421f106226a3fe30a943e6be54da48a136226951527a7b9fd8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "395e126abada9f17dbbf9cb522606fda243aaec0d9d2722de83bea0e77e16b95",
+  "content": "T|t1|0-1500|Weekly team update.\nT|t2|1500-4500|Simon Ward works for Ember Cloud.\nT|t3|4500-7500|Ember Cloud is based in Dublin.\nT|t4|7500-11075|Simon Ward leads Project Harbor.\nE|e1|Person|Simon Ward|t2,t4\nE|e2|Organization|Ember Cloud|t2,t3\nE|e3|Location|Dublin|t3\nE|e4|Project|Project Harbor|t4\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 866,
+  "cached_tokens": 0,
+  "completion_tokens": 208,
+  "latency_ms": 2248,
+  "reported_cost_usd": 0.0011955,
+  "recorded_at": "2026-12-07T06:23:16.573875+00:00"
+}

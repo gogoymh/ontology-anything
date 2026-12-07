@@ -1,0 +1,13 @@
+{
+  "key": "3b8abd343874b3007f2427643a5c89c91a94a5309714de3e76303b147aa83fce",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "67d16347e938ed4373b15f0d0f82d4580a8eb2b9ea26631044c96bf3ef77a837",
+  "content": "E|e1|Organization|MaliciousCorp|s2\nE|e2|Organization|Summit Logistics|s3\nE|e3|Location|Rotterdam|s3\nE|e4|Product|CargoFlow|s3\nE|e5|Person|Bram de Vries|s4\nE|e6|Project|Project Canal|s4\nR|LOCATED_IN|e2|e3|s3\nR|DEVELOPS|e2|e4|s3\nR|WORKS_FOR|e5|e2|s4\nR|LEADS|e5|e6|s4\nR|USES|e6|e4|s4",
+  "prompt_tokens": 512,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1312,
+  "reported_cost_usd": 0.0001124,
+  "recorded_at": "2026-12-07T06:34:19.314710+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "88affbd3986c09f63652a224c335dfb96a52358d776202066a464bd82f77cf74",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b65915698cfbe00a33f3d7af29165d807f134a73cb1748cf3988c2024f43dd8f",
+  "content": "E|e1|Project|Project Nova|s3\nE|e2|Person|Kai Patel|s4\nE|e3|Organization|Juniper Studios|s5\nE|e4|Product|Tide Studio|s6\nR|LEADS|e2|e1|s4\nR|PART_OF|e1|e3|s3,s5\nR|USES|e1|e4|s6\nE|e5|Project|Project Aurora|s8\nE|e6|Person|Dana Park|s9\nE|e7|Product|AtlasCloud|s11\nR|LEADS|e6|e5|s9\nR|PART_OF|e5|e3|s8,s10\nR|USES|e5|e7|s11\nE|e8|Project|Project Ridge|s13\nE|e9|Person|Rhea Santos|s14\nE|e10|Organization|Arcadia Dynamics|s15\nR|LEADS|e9|e8|s14\nR|PART_OF|e8|e10|s13,s15\nR|USES|e8|e7|s16\nE|e11|Project|Project Glacier|s18\nE|e12|Person|Rhea Tanaka|s19\nE|e13|Organization|Vireo Payments|s20\nR|LEADS|e12|e11|s19\nR|PART_OF|e11|e13|s18,s20\nR|USES|e11|e4|s21\nE|e14|Person|Theo Costa|s24\nR|LEADS|e14|e11|s24\nR|PART_OF|e11|e3|s23,s25\nE|e15|Product|GridHub|s26\nR|USES|e11|e15|s26\nE|e16|Person|Xavi Kaur|s29\nR|LEADS|e16|e1|s29\nR|PART_OF|e1|e3|s28,s30\nE|e17|Product|CareEngine|s31\nR|USES|e1|e17|s31\nE|e18|Person|Dana Petrova|s34\nR|LEADS|e18|e11|s34\nR|PART_OF|e11|e13|s33,s35\nR|USES|e11|e15|s36\nE|e19|Person|Theo Adeyemi|s39\nE|e20|Organization|Quill Dynamics|s40\nR|LEADS|e19|e8|s39\nR|PART_OF|e8|e20|s38,s40\nR|USES|e8|e4|s41\nE|e21|Person|Gus Nguyen|s45\nR|LEADS|e21|e8|s45\nR|PART_OF|e8|e13|s43,s45\nR|USES|e8|e15|s46\nE|e22|Person|Mia Singh|s49\nR|LEADS|e22|e5|s49\nR|PART_OF|e5|e20|s48,s50\nR|USES|e5|e7|s51\nE|e23|Person|Pia Moreau|s54\nR|LEADS|e23|e8|s54\nR|PART_OF|e8|e3|s53,s55\nR|USES|e8|e4|s56\nE|e24|Person|Nora Mehta|s59\nR|LEADS|e24|e8|s59\nR|PART_OF|e8|e13|s58,s60\nR|USES|e8|e7|s61\nE|e25|Person|Vera Singh|s64\nR|LEADS|e25|e1|s64\nR|PART_OF|e1|e20|s63,s65\nR|USES|e1|e17|s66\nE|e26|Person|Xavi Demir|s69\nR|LEADS|e26|e8|s69\nR|PART_OF|e8|e20|s68,s70\nR|USES|e8|e4|s71\nE|e27|Person|Eli Costa|s74\nR|LEADS|e27|e8|s74\nR|PART_OF|e8|e20|s73,s75\nR|USES|e8|e7|s76\nE|e28|Person|Liam Tanaka|s79\nR|LEADS|e28|e11|s79\nR|PART_OF|e11|e13|s78,s80\nR|USES|e11|e15|s81\nE|e29|Person|Kenji Brooks|s84\nR|LEADS|e29|e5|s84\nR|PART_OF|e5|e20|s83,s85\nR|USES|e5|e17|s86\nE|e30|Person|Jonas Price|s89\nR|LEADS|e30|e8|s89\nR|PART_OF|e8|e20|s88,s90\nR|USES|e8|e7|s91\nE|e31|Person|Ravi Novak|s94\nR|LEADS|e31|e5|s94\nR|PART_OF|e5|e10|s93,s95\nR|USES|e5|e15|s96\nE|e32|Person|Milo Mehta|s99\nR|LEADS|e32|e11|s99\nR|PART_OF|e11|e20|s98,s100\nR|USES|e11|e4|s101",
+  "prompt_tokens": 1634,
+  "cached_tokens": 0,
+  "completion_tokens": 1509,
+  "latency_ms": 7376,
+  "reported_cost_usd": 0.000767,
+  "recorded_at": "2026-12-07T06:22:29.798946+00:00"
+}

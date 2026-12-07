@@ -102,7 +102,13 @@ pub fn detect_modality(
             let mime = claimed_content_type
                 .filter(|ct| {
                     let ct = ct.to_ascii_lowercase();
-                    ct.starts_with("text/") || ct.contains("json") || ct.contains("csv") || ct.contains("yaml") || ct.contains("xhtml")
+                    ct.starts_with("text/")
+                        || ct.contains("json")
+                        || ct.contains("csv")
+                        || ct.contains("yaml")
+                        || ct.contains("xhtml")
+                        || ct.contains("xml")
+                        || ct.contains("toml")
                 })
                 .map(|ct| ct.split(';').next().unwrap_or("").trim().to_ascii_lowercase())
                 .unwrap_or_else(|| "text/plain".to_string());

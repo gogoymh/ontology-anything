@@ -1,18 +1,18 @@
 {
  "dataset_name": "ontology-gold",
- "version": "2.0.0",
+ "version": "3.0.0",
  "schema": "schema.json",
  "splits": {
   "dev": "dev/gold.json",
   "test": "test/gold.json"
  },
  "test_minimums": {
-  "text": 70,
-  "structured": 18,
-  "adversarial": 15,
-  "image": 10,
-  "audio": 10,
-  "video": 10
+  "text": 100,
+  "structured": 35,
+  "adversarial": 30,
+  "image": 15,
+  "audio": 15,
+  "video": 15
  },
  "sources": [
   {
@@ -101,6 +101,38 @@
    "commercial_use": true,
    "tool": "Pillow + eSpeak NG + ffmpeg",
    "notes": "Additional rendered slides, synthesized speech clips, and slide videos."
+  },
+  {
+   "id": "self-authored-v3-structured",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_v3.py",
+   "notes": "XML records, HTML tables, TOML arrays-of-tables, and large CSV/TSV/JSONL/Markdown tables."
+  },
+  {
+   "id": "self-authored-v3-prose",
+   "kind": "self-authored (seeded generator)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_v3.py",
+   "notes": "Additional English and Korean multi-section reports for v3 scale and accuracy testing."
+  },
+  {
+   "id": "self-authored-v3-adversarial",
+   "kind": "self-authored",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "scripts/build_gold_v3.py",
+   "notes": "Adversarial v3 documents testing prompt injection, protocol spoofing, coreference chains, bilingual code-switching, and boilerplate repetition."
+  },
+  {
+   "id": "self-authored-v3-media",
+   "kind": "self-authored (rendered/synthesized)",
+   "license": "Apache-2.0",
+   "commercial_use": true,
+   "tool": "Pillow + eSpeak NG + ffmpeg",
+   "notes": "Additional rendered slides, synthesized speech clips, and slide videos for v3 multimodal coverage."
   }
  ]
 }

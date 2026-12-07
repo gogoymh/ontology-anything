@@ -1,0 +1,13 @@
+{
+  "key": "c9acce43311090078f1aa245462be4c7c730417c76f886b9a935e36caef29c40",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f67fde753b504e7e114a410b10fbc5a3ca695634f14abd424789ecc3c6d10c11",
+  "content": "E|e1|Organization|한울바이오|s2\nE|e2|Location|광주|s2\nE|e3|Product|진단허브|s2\nE|e4|Person|송하늘|s3\nE|e5|Person|최민서|s3\nE|e6|Project|프로젝트 새싹|s4\nE|e7|Product|진단허브|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e4|e6|s4\nR|USES|e6|e7|s4",
+  "prompt_tokens": 553,
+  "cached_tokens": 0,
+  "completion_tokens": 188,
+  "latency_ms": 1544,
+  "reported_cost_usd": 0.0001305,
+  "recorded_at": "2026-12-07T06:34:19.769763+00:00"
+}

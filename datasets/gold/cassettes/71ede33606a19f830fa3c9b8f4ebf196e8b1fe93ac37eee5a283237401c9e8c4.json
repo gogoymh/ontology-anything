@@ -1,0 +1,13 @@
+{
+  "key": "71ede33606a19f830fa3c9b8f4ebf196e8b1fe93ac37eee5a283237401c9e8c4",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "df13423a42095973ffd69e9734aabfad47ccd197f34d3555187211e4f01c301c",
+  "content": "E|e1|Organization|Quartz Payments|s1\nE|e2|Location|Osaka|s1\nE|e3|Product|BeaconSuite|s2\nE|e4|Product|HarvestStudio|s3\nE|e5|Person|Milo Kowalski|s4\nE|e6|Person|Ava Novak|s6\nE|e7|Project|Project Orchard|s6\nE|e8|Product|SparkEngine|s7\nE|e9|Project|Project Yarrow|s8\nE|e10|Product|BeaconOS|s9\nE|e11|Organization|Kepler Metals|s11\nE|e12|Location|Lisbon|s11\nE|e13|Product|AtlasSuite|s12\nE|e14|Person|Lila Lee|s14\nE|e15|Person|Hiro Park|s15\nE|e16|Person|Bea Demir|s16\nE|e17|Person|Nora Brooks|s17\nE|e18|Person|Emma Lindqvist|s17\nE|e19|Project|Project Sierra|s18\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s3\nR|WORKS_FOR|e5|e1|s4\nR|WORKS_FOR|e6|e1|s5\nR|LEADS|e6|e7|s6\nR|USES|e7|e8|s7\nR|LEADS|e5|e9|s8\nR|PART_OF|e9|e1|s8\nR|USES|e9|e10|s9\nR|LOCATED_IN|e11|e12|s11\nR|DEVELOPS|e11|e13|s12\nR|WORKS_FOR|e14|e11|s14\nR|WORKS_FOR|e15|e11|s15\nR|WORKS_FOR|e16|e11|s16\nR|WORKS_FOR|e17|e11|s17\nR|WORKS_FOR|e18|e11|s17\nR|LEADS|e15|e19|s18\nR|USES|e19|e3|s19",
+  "prompt_tokens": 791,
+  "cached_tokens": 0,
+  "completion_tokens": 576,
+  "latency_ms": 3154,
+  "reported_cost_usd": 0.0003095,
+  "recorded_at": "2026-12-07T06:34:24.089169+00:00"
+}

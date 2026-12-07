@@ -1,0 +1,13 @@
+{
+  "key": "d8d80f64cb6d7a968aae2955ab6cc49a782c6a998922375a7c4789b10a43b076",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,50,200,30|Program Board\nO|o2|50,110,350,20|Project Orbit is part of Lunar Systems.\nO|o3|50,150,250,20|Leo Grant leads Project Orbit.\nO|o4|50,190,250,20|Project Orbit uses StarMesh.\nO|o5|50,230,300,20|Lunar Systems develops StarMesh.\nE|e1|Project|Project Orbit|o2,o3,o4\nE|e2|Organization|Lunar Systems|o2,o5\nE|e3|Person|Leo Grant|o3\nE|e4|Product|StarMesh|o4,o5\nR|PART_OF|e1|e2|o2\nR|LEADS|e3|e1|o3\nR|USES|e1|e4|o4\nR|DEVELOPS|e2|e4|o5",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 245,
+  "latency_ms": 6786,
+  "reported_cost_usd": 0.0001826,
+  "recorded_at": "2026-12-07T06:32:10.139702+00:00"
+}

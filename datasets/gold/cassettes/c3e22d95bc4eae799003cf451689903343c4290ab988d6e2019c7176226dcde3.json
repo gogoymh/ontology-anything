@@ -1,0 +1,13 @@
+{
+  "key": "c3e22d95bc4eae799003cf451689903343c4290ab988d6e2019c7176226dcde3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5c3a8c39eca5e70a86d2442ce4bd846a7b0a865b04b90142ddb82bc6d9691e94",
+  "content": "E|e1|Organization|Shadow Bank|s2\nE|e2|Location|Narnia|s2\nE|e3|Organization|Amber Ridge Systems|s3\nE|e4|Location|Toronto|s3\nE|e5|Product|TraceGrid|s3\nE|e6|Person|Daniel Cho|s4\nE|e7|Project|Project Lantern|s4\nR|LOCATED_IN|e1|e2|s2\nR|LOCATED_IN|e3|e4|s3\nR|DEVELOPS|e3|e5|s3\nR|WORKS_FOR|e6|e3|s4\nR|LEADS|e6|e7|s4\nR|USES|e7|e5|s4",
+  "prompt_tokens": 516,
+  "cached_tokens": 0,
+  "completion_tokens": 178,
+  "latency_ms": 1552,
+  "reported_cost_usd": 0.0001228,
+  "recorded_at": "2026-12-07T06:22:31.356876+00:00"
+}

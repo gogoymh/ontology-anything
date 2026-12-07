@@ -1,0 +1,13 @@
+{
+  "key": "a55283218769aa48d4fab72a27901873c31b83c07656ce277c8982d998ed9c2b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "7fa967088317d67e5d531a2487e588868a99823c3b726b3fdfff8e7161c06226",
+  "content": "E|e1|Organization|Boreal Freight|s3\nE|e2|Location|Oslo|s3\nE|e3|Product|RoutePulse|s3\nE|e4|Person|Freja Lind|s4\nE|e5|Project|ProjectFjord|s5\nR|LOCATED_IN|e1|e2|s3\nR|DEVELOPS|e1|e3|s3\nR|WORKS_FOR|e4|e1|s4\nR|LEADS|e4|e5|s5\nR|PART_OF|e5|e1|s5\nR|USES|e5|e3|s5",
+  "prompt_tokens": 517,
+  "cached_tokens": 0,
+  "completion_tokens": 154,
+  "latency_ms": 1317,
+  "reported_cost_usd": 0.0001133,
+  "recorded_at": "2026-12-07T06:22:34.382876+00:00"
+}

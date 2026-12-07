@@ -20,7 +20,7 @@ use crate::preprocess::preprocess_parts;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
-use crate::serializer::serialize_ir_bytes;
+use crate::serializer::serialize_ir_bytes_consuming;
 
 pub struct OntologyEngine {
     pub config: EngineConfig,
@@ -217,6 +217,24 @@ impl OntologyEngine {
             options.source_title = parts.iter().find_map(|p| p.title.clone());
         }
         let n_parts = parts.len();
+        if n_parts == 1 && parts[0].locator.is_none() {
+            let part = parts.into_iter().next().unwrap();
+            if let Some(direct_json) = strategy.extract_json_direct(&part.input, &options, &ctx).await? {
+                drop(part);
+                let serialized = Bytes::from(direct_json);
+                if self.cache.enabled() {
+                    self.cache.insert(cache_key, serialized.clone());
+                }
+                return Ok(serialized);
+            }
+            let ir = strategy.extract(&part.input, &options, &ctx).await?;
+            drop(part);
+            let serialized = Bytes::from(serialize_ir_bytes_consuming(ir, options.output_format));
+            if self.cache.enabled() {
+                self.cache.insert(cache_key, serialized.clone());
+            }
+            return Ok(serialized);
+        }
         let mut irs = Vec::with_capacity(n_parts);
         for (i, part) in parts.into_iter().enumerate() {
             let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
@@ -233,8 +251,7 @@ impl OntologyEngine {
             irs.push(ir);
         }
         let ir = crate::ir::merge_parts(irs).ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
-        let serialized = Bytes::from(serialize_ir_bytes(&ir, options.output_format));
-        drop(ir);
+        let serialized = Bytes::from(serialize_ir_bytes_consuming(ir, options.output_format));
         if self.cache.enabled() {
             self.cache.insert(cache_key, serialized.clone());
         }

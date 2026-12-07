@@ -1,0 +1,13 @@
+{
+  "key": "995bfd7ced56f5acadcb1f71143a97dc54e7b262364201f82eb1e37a2b5215bc",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "536dc0e852f5af11393db3769f10ec23aab62e5792ce350ad800dba5b32a8112",
+  "content": "T|t1|0-1|Morning sync call.\nT|t2|2-4|Tracy works for Silverline Logistics.\nT|t3|5-8|Silverline Logistics is based in Chicago.\nT|t4|9-11|Tracy leads Project Beacon.\nT|t5|12-14|Project Beacon uses Trackflow.\nE|e1|Person|Tracy|t2,t4\nE|e2|Organization|Silverline Logistics|t2,t3\nE|e3|Location|Chicago|t3\nE|e4|Project|Project Beacon|t4,t5\nE|e5|Product|Trackflow|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5",
+  "prompt_tokens": 1076,
+  "cached_tokens": 0,
+  "completion_tokens": 213,
+  "latency_ms": 4593,
+  "reported_cost_usd": 0.0002898,
+  "recorded_at": "2026-12-07T06:33:48.245837+00:00"
+}

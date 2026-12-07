@@ -1,0 +1,13 @@
+{
+  "key": "d2b85a28b35a22105400c68e2c63b03f97ea80218c9776d5dd54c46b2072ac3b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-3000|Silverline Rail develops RailView.\nT|t2|3000-6000|Project Express uses RailView.\nT|t3|6000-9000|Project Express is part of Silverline Rail.\nT|t4|9000-12000|Helen Price leads Project Express.\nE|e1|Organization|Silverline Rail|t1,t3\nE|e2|Product|RailView|t1,t2\nE|e3|Project|Project Express|t2,t3,t4\nE|e4|Person|Helen Price|t4\nR|DEVELOPS|e1|e2|t1\nR|USES|e3|e2|t2\nR|PART_OF|e3|e1|t3\nR|LEADS|e4|e3|t4\nR?|WORKS_FOR|e4|e1|t3,t4",
+  "prompt_tokens": 922,
+  "cached_tokens": 0,
+  "completion_tokens": 230,
+  "latency_ms": 2716,
+  "reported_cost_usd": 0.0013175,
+  "recorded_at": "2026-12-07T07:06:57.702553+00:00"
+}

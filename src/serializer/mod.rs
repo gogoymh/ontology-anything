@@ -23,3 +23,12 @@ pub fn serialize_ir_bytes(ir: &OntologyIR, format: OutputFormat) -> Vec<u8> {
         other => serde_json::to_vec(&serialize_ir(ir, other)).unwrap_or_default(),
     }
 }
+
+/// Consuming variant of [`serialize_ir_bytes`] that drops `entities` and `relations`
+/// progressively as they are serialized to minimize peak heap usage.
+pub fn serialize_ir_bytes_consuming(ir: OntologyIR, format: OutputFormat) -> Vec<u8> {
+    match format {
+        OutputFormat::PropertyGraph => property_graph::to_vec_consuming(ir),
+        other => serde_json::to_vec(&serialize_ir(&ir, other)).unwrap_or_default(),
+    }
+}

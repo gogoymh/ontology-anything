@@ -1,0 +1,13 @@
+{
+  "key": "0dbb8be9ee930969c15ea1f6a06efba5b63253fd02e485507f342b5f6f11ca75",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,80,180,30|Cobalt Bio\nO|f1o2|40,120,170,20|Based In Boston\nO|f2o1|40,80,150,30|Project Helix\nO|f2o2|40,120,110,20|Uses BioGrid\nT|t1|0-2000|Cobalt Bio is based in Boston.\nT|t2|3000-5000|David Park works for Cobalt Bio.\nT|t3|6000-8000|David Park leads Project Helix.\nT|t4|9000-12000|Project Helix uses BioGrid.\nE|e1|Organization|Cobalt Bio|f1o1,t1\nE|e2|Location|Boston|f1o2,t1\nR|LOCATED_IN|e1|e2|f1o2,t1\nE|e3|Person|David Park|t2,t3\nE|e4|Organization|Cobalt Bio|t2\nR|WORKS_FOR|e3|e4|t2\nE|e5|Project|Project Helix|f2o1,t3,t4\nE|e6|Organization|Cobalt Bio|t3\nR|LEADS|e3|e5|t3\nE|e7|Product|BioGrid|t4\nR|USES|e5|e7|f2o2,t4",
+  "prompt_tokens": 1644,
+  "cached_tokens": 0,
+  "completion_tokens": 366,
+  "latency_ms": 10619,
+  "reported_cost_usd": 0.000391,
+  "recorded_at": "2026-12-07T06:32:14.733249+00:00"
+}

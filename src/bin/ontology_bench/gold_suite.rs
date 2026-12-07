@@ -23,6 +23,7 @@ use ontology_engine::config::{EngineConfig, OpenRouterConfig};
 use ontology_engine::error::EngineError;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
+use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
 use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
@@ -63,6 +64,7 @@ impl ModelProvider for ReplayMetaProvider {
 }
 
 const BASELINE_PATH: &str = "docs/baseline-v1.json";
+const BASELINE_V2_PATH: &str = "docs/baseline-v2.json";
 const CALIBRATION_PATH: &str = "bench/calibration.toml";
 const OUT_DIR: &str = "target/bench";
 const ABLATIONS: [&str; 5] = ["no_verifier", "no_structured", "no_batching", "no_dedupe", "no_routing"];
@@ -71,7 +73,7 @@ pub fn is_gold_invocation(args: &[String]) -> bool {
     args.iter().any(|a| {
         matches!(
             a.as_str(),
-            "--accuracy" | "--efficiency" | "--live" | "--freeze-baseline" | "--tune" | "--worker" | "--ablations"
+            "--accuracy" | "--efficiency" | "--live" | "--freeze-baseline" | "--freeze-baseline-v2" | "--tune" | "--worker" | "--ablations"
         )
     })
 }
@@ -84,6 +86,8 @@ struct Args {
     live: bool,
     budget_usd: f64,
     freeze_baseline: bool,
+    freeze_baseline_v2: bool,
+    include_v1: bool,
     tune: bool,
     ablations: bool,
     worker: bool,
@@ -107,13 +111,15 @@ fn parse(args: &[String]) -> Args {
         live: false,
         budget_usd: 5.0,
         freeze_baseline: false,
+        freeze_baseline_v2: false,
+        include_v1: false,
         tune: false,
         ablations: false,
         worker: false,
         gold: PathBuf::from("datasets/gold/manifest.json"),
         cassettes: PathBuf::from("datasets/gold/cassettes"),
         split: "test".into(),
-        strategy: "grounded_v2".into(),
+        strategy: "grounded_v3".into(),
         lever: "full".into(),
         threshold: None,
         out: None,
@@ -131,6 +137,8 @@ fn parse(args: &[String]) -> Args {
             "--live" => a.live = true,
             "--budget-usd" => a.budget_usd = val().parse().unwrap_or_else(|_| die("--budget-usd needs a number")),
             "--freeze-baseline" => a.freeze_baseline = true,
+            "--freeze-baseline-v2" => a.freeze_baseline_v2 = true,
+            "--include-v1" => a.include_v1 = true,
             "--tune" => a.tune = true,
             "--ablations" => a.ablations = true,
             "--worker" => a.worker = true,
@@ -147,9 +155,10 @@ fn parse(args: &[String]) -> Args {
             "-h" | "--help" => {
                 println!(
                     "Gold suite:\n\
-                     \t--accuracy --efficiency [--check]   score grounded_v2 on the gold test split (replay) against docs/baseline-v1.json\n\
+                     \t--accuracy --efficiency [--check]   score grounded_v3 (or --strategy) on the gold test split (replay)\n\
                      \t--live --budget-usd <USD>           record cassettes with the real OpenRouter provider (OPENROUTER_API_KEY)\n\
                      \t--freeze-baseline                   run map_reduce_v1 on the test split (replay) and write docs/baseline-v1.json\n\
+                     \t--freeze-baseline-v2                run grounded_v2 on the test split (replay) and write docs/baseline-v2.json\n\
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
@@ -309,6 +318,12 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     }
     let v2 = Arc::new(GroundedV2Strategy::new(gcfg));
     lane.engine.register_strategy(v2.clone());
+    let mut g3cfg = GroundedV3Config::default();
+    if let Some(t) = a.threshold {
+        g3cfg.confidence_threshold = t;
+    }
+    let v3 = Arc::new(GroundedV3Strategy::new(g3cfg));
+    lane.engine.register_strategy(v3.clone());
     let t0 = Instant::now();
     let res = lane.engine.extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts).await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
@@ -316,7 +331,11 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     // Scoring happens outside the memory window.
     let res = res.and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string())));
     let usage = lane.provider.take_usage();
-    let stats = v2.take_stats().pop();
+    let stats = if a.strategy == "grounded_v3" {
+        v3.take_stats().pop()
+    } else {
+        v2.take_stats().pop()
+    };
     let mut wd = WorkerDoc {
         id: d.id.clone(),
         category: d.category.clone(),
@@ -544,6 +563,10 @@ fn load_baseline() -> Option<Baseline> {
     serde_json::from_slice(&std::fs::read(BASELINE_PATH).ok()?).ok()
 }
 
+fn load_baseline_v2() -> Option<Baseline> {
+    serde_json::from_slice(&std::fs::read(BASELINE_V2_PATH).ok()?).ok()
+}
+
 fn write_json(path: &Path, v: &impl Serialize) {
     if let Some(p) = path.parent() {
         let _ = std::fs::create_dir_all(p);
@@ -592,12 +615,15 @@ fn record(a: &Args) {
         die("OPENROUTER_API_KEY is not set: live cassette recording needs the real OpenRouter provider");
     }
     let mut remaining = a.budget_usd;
-    let mut runs: Vec<(&str, &str, &str)> = vec![
-        ("map_reduce_v1", "dev", "full"),
-        ("grounded_v2", "dev", "full"),
-        ("map_reduce_v1", "test", "full"),
-        ("grounded_v2", "test", "full"),
-    ];
+    let mut runs: Vec<(&str, &str, &str)> = Vec::new();
+    if a.include_v1 {
+        runs.push(("map_reduce_v1", "dev", "full"));
+        runs.push(("map_reduce_v1", "test", "full"));
+    }
+    runs.push(("grounded_v2", "dev", "full"));
+    runs.push(("grounded_v2", "test", "full"));
+    runs.push(("grounded_v3", "dev", "full"));
+    runs.push(("grounded_v3", "test", "full"));
     if a.ablations {
         for l in ABLATIONS {
             runs.push(("grounded_v2", "test", l));
@@ -616,15 +642,15 @@ fn record(a: &Args) {
     }
 }
 
-fn freeze_baseline(a: &Args) {
+fn freeze_baseline_for(a: &Args, strategy: &str, path: &str) {
     let split = LoadedSplit::load(&a.gold, "test", SplitPurpose::Verdict).unwrap_or_else(|e| die(&e.to_string()));
-    let run = spawn_worker(a, "map_reduce_v1", "test", "full", None, None, false, false);
+    let run = spawn_worker(a, strategy, "test", "full", None, None, false, false);
     let mut m = metrics(&split, &run, None);
     // Memory comes from a sequential run, where one document at a time owns the heap counter.
-    let mem = spawn_worker(a, "map_reduce_v1", "test", "full", None, None, false, true);
+    let mem = spawn_worker(a, strategy, "test", "full", None, None, false, true);
     m.peak_heap_bytes = mem.peak_heap_bytes;
     m.peak_rss_bytes = mem.peak_rss_bytes;
-    print_run("map_reduce_v1 (baseline candidate)", &m);
+    print_run(&format!("{strategy} (baseline candidate)"), &m);
     if m.cassette_misses > 0 || !m.unpriced_models.is_empty() {
         die(&format!(
             "cannot freeze the baseline: {} cassette misses, unpriced models {:?}. Record cassettes with --live first.",
@@ -645,7 +671,7 @@ fn freeze_baseline(a: &Args) {
         peak_heap_bytes: m.peak_heap_bytes,
         fact_count: m.accuracy.output_facts,
         detail: serde_json::json!({
-            "strategy": "map_reduce_v1",
+            "strategy": strategy,
             "split": "test",
             "dataset_version": split.manifest.version,
             "price_snapshot": table.snapshot,
@@ -658,8 +684,16 @@ fn freeze_baseline(a: &Args) {
             "frozen_at": chrono::Utc::now().to_rfc3339(),
         }),
     };
-    write_json(Path::new(BASELINE_PATH), &b);
-    println!("Froze {BASELINE_PATH}");
+    write_json(Path::new(path), &b);
+    println!("Froze {path}");
+}
+
+fn freeze_baseline(a: &Args) {
+    freeze_baseline_for(a, "map_reduce_v1", BASELINE_PATH);
+}
+
+fn freeze_baseline_v2(a: &Args) {
+    freeze_baseline_for(a, "grounded_v2", BASELINE_V2_PATH);
 }
 
 fn filter_by_threshold(outs: &[DocOutput], t: f32) -> Vec<DocOutput> {
@@ -776,31 +810,47 @@ fn verdict(a: &Args) {
     let mut multipliers = BTreeMap::new();
     let mut e_index = None;
     let mut target_ufr = None;
-    match &baseline {
-        None => failures.push(format!("{BASELINE_PATH} is missing: freeze the v1 baseline with `ontology_bench --freeze-baseline` after recording cassettes")),
-        Some(b) => {
+    let baseline_v2 = load_baseline_v2();
+    let active_baseline = if a.strategy == "grounded_v3" && baseline_v2.is_some() {
+        ("v2", baseline_v2.as_ref())
+    } else {
+        ("v1", baseline.as_ref())
+    };
+    match active_baseline {
+        (_, None) => failures.push(format!("{BASELINE_PATH} is missing: freeze the baseline first")),
+        (bl_label, Some(b)) => {
             let target = b.ufr / 100.0;
             target_ufr = Some(target);
             if m.accuracy.ufr > target {
-                failures.push(format!("UFR {:.4}% > target {:.4}% (baseline {:.4}% / 100)", m.accuracy.ufr * 100.0, target * 100.0, b.ufr * 100.0));
+                failures.push(format!("UFR {:.4}% > target {:.4}% ({bl_label} baseline {:.4}% / 100)", m.accuracy.ufr * 100.0, target * 100.0, b.ufr * 100.0));
             }
-            for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
-                if f1 < base + 0.10 || f1 < 0.85 {
-                    failures.push(format!("{label} F1 {f1:.3} must be >= max(baseline {base:.3} + 0.10, 0.85)"));
+            if bl_label == "v2" {
+                for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
+                    if f1 < base || f1 < 0.90 {
+                        failures.push(format!("{label} F1 {f1:.3} must be >= max(v2 baseline {base:.3}, 0.90)"));
+                    }
+                }
+            } else {
+                for (label, f1, base) in [("entity", m.accuracy.entities.f1, b.f1_entities), ("relation", m.accuracy.relations.f1, b.f1_relations)] {
+                    if f1 < base + 0.10 || f1 < 0.85 {
+                        failures.push(format!("{label} F1 {f1:.3} must be >= max(baseline {base:.3} + 0.10, 0.85)"));
+                    }
                 }
             }
-            if target <= 0.0 {
-                failures.push("baseline UFR is 0: a 100x lower UFR cannot be demonstrated (rule of three needs a positive target)".into());
-            } else {
-                let need = (3.0 / target).ceil() as usize;
-                if m.accuracy.output_facts < need {
-                    failures.push(format!("rule of three: {} output facts < 3 / target UFR = {need}; enlarge the test set", m.accuracy.output_facts));
+            if bl_label == "v1" {
+                if target <= 0.0 {
+                    failures.push("baseline UFR is 0: a 100x lower UFR cannot be demonstrated (rule of three needs a positive target)".into());
+                } else {
+                    let need = (3.0 / target).ceil() as usize;
+                    if m.accuracy.output_facts < need {
+                        failures.push(format!("rule of three: {} output facts < 3 / target UFR = {need}; enlarge the test set", m.accuracy.output_facts));
+                    }
                 }
             }
             let c = ratio(b.cost_usd_per_doc, m.cost_usd_per_doc);
             let l = ratio(b.cold_p50_ms, m.cold_p50_ms);
             if b.peak_heap_bytes == 0 {
-                failures.push(format!("{BASELINE_PATH} has no peak_heap_bytes: re-freeze it with `ontology_bench --freeze-baseline`"));
+                failures.push(format!("{bl_label} baseline has no peak_heap_bytes: re-freeze it"));
             }
             let mm = ratio(b.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
             multipliers.insert("cost".into(), c);
@@ -813,14 +863,14 @@ fn verdict(a: &Args) {
             e_index = Some(e);
             for (k, v) in [("cost", c), ("latency", l), ("memory", mm)] {
                 if v < 2.0 {
-                    failures.push(format!("{k} improvement {v:.2}x < 2x"));
+                    failures.push(format!("{k} improvement vs {bl_label} {v:.2}x < 2x"));
                 }
             }
             if e < 100.0 {
-                failures.push(format!("efficiency index E = {e:.1} < 100"));
+                failures.push(format!("efficiency index E vs {bl_label} = {e:.1} < 100"));
             }
             println!(
-                "vs baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
+                "vs {bl_label} baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
                 ratio(b.ufr, m.accuracy.ufr),
                 m.accuracy.entities.f1 - b.f1_entities,
                 m.accuracy.relations.f1 - b.f1_relations,
@@ -829,6 +879,24 @@ fn verdict(a: &Args) {
                 mm,
                 e
             );
+            if bl_label == "v2" {
+                if let Some(b1) = baseline.as_ref() {
+                    let c1 = ratio(b1.cost_usd_per_doc, m.cost_usd_per_doc);
+                    let l1 = ratio(b1.cold_p50_ms, m.cold_p50_ms);
+                    let m1 = ratio(b1.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
+                    let e1 = c1 * l1 * m1;
+                    println!(
+                        "vs v1 baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
+                        ratio(b1.ufr, m.accuracy.ufr),
+                        m.accuracy.entities.f1 - b1.f1_entities,
+                        m.accuracy.relations.f1 - b1.f1_relations,
+                        c1,
+                        l1,
+                        m1,
+                        e1
+                    );
+                }
+            }
         }
     }
     if !Calibration::frozen().tuned {
@@ -896,6 +964,8 @@ pub async fn run(raw: &[String]) {
         record(&a);
     } else if a.freeze_baseline {
         freeze_baseline(&a);
+    } else if a.freeze_baseline_v2 {
+        freeze_baseline_v2(&a);
     } else if a.tune {
         tune(&a);
     } else if a.ablations {

@@ -1,0 +1,13 @@
+{
+  "key": "d21bc18f2e25c4073fd0735d91cca7994161f4fe2d4298265d0b1ffdc580982d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "376e4f86919963a6a5e840ef968c151c7775e5f32cbc6eee5065c8cadbc2451b",
+  "content": "E|e1|Person|Grace Liu|s1\nE|e2|Organization|Nimbus Health|s1,s2\nE|e3|Product|CareFlow|s1,s2\nE|e4|Location|Boston|s2\nR|WORKS_FOR|e1|e2|s1\nR|DEVELOPS|e2|e3|s2\nR|LOCATED_IN|e2|e4|s2",
+  "prompt_tokens": 516,
+  "cached_tokens": 0,
+  "completion_tokens": 102,
+  "latency_ms": 1442,
+  "reported_cost_usd": 0.0000924,
+  "recorded_at": "2026-12-07T06:32:04.114426+00:00"
+}

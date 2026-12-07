@@ -1,0 +1,13 @@
+{
+  "key": "5fd613f87c646386cfb8c7d6ec3823eaa4fd56302e1ad73b0b957640949e224d",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c284656d7feafbceec69dc17f2d76f6fe2beef063ad0df65346d492218f19521",
+  "content": "E|e1|Organization|Granite Energy|s2\nE|e2|Product|VoltEngine|s2,s3\nE|e3|Person|Owen Grant|s3\nE|e4|Project|Project Turbine|s3\nE|e5|Location|Calgary|s2\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e3|e1|s3\nR|LEADS|e3|e4|s3\nR|USES|e4|e2|s3\nR|LOCATED_IN|e1|e5|s2",
+  "prompt_tokens": 541,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1345,
+  "reported_cost_usd": 0.0001105,
+  "recorded_at": "2026-12-07T06:34:19.111277+00:00"
+}

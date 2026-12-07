@@ -1,0 +1,13 @@
+{
+  "key": "53afb2c566ebb8d1c9ba7c4ecc35db7884eec58d6f2827f38300ed40244a3b64",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "45a2fc603e47b2728872ccb2684299ed9972652890f4db71f9a9a16a40e1b216",
+  "content": "E|e1|Location|Lisbon|s1\nE|e2|Organization|Brightline Energy|s4,s69,s143\nE|e3|Product|PulseEngine|s5,s139\nE|e4|Location|Seoul|s6,s70,s144\nE|e5|Organization|Cobalt Studios|s9,s74,s148\nE|e6|Product|LedgerDesk|s10,s120\nE|e7|Location|Perth|s11,s75,s150\nE|e8|Organization|Redwood Aerospace|s14,s79,s153\nE|e9|Product|BeaconEngine|s15,s95,s190\nE|e10|Location|Denver|s16,s81,s155\nE|e11|Organization|Sable Analytics|s19,s84,s158\nE|e12|Product|WeaveLens|s85,s159,s173\nE|e13|Location|Singapore|s21,s86,s160\nE|e14|Organization|Arcadia Metals|s24,s89,s163\nE|e15|Product|GeneSuite|s25,s90,s100,s105,s164\nE|e16|Location|Oslo|s26,s91,s165\nE|e17|Organization|Cobalt Energy|s29,s94,s168\nE|e18|Product|Atlas Lens|s30,s169\nE|e19|Location|Vienna|s31,s96,s170\nE|e20|Organization|Sable Metals|s34,s99,s173\nE|e21|Product|Sprout Hub|s100,s128\nE|e22|Location|Porto|s36,s101,s175\nE|e23|Organization|Lumen Works|s39,s104,s178\nE|e24|Product|GeneSuite|s105,s179\nE|e25|Location|Boston|s46,s110,s184\nE|e26|Organization|Umber Freight|s49,s114,s188\nE|e27|Product|Atlas Lens|s50,s170\nE|e28|Location|Paris|s51,s116,s190\nE|e29|Organization|Quill Labs|s54,s119,s128\nE|e30|Product|Helix Studio|s55\nE|e31|Location|Lima|s56,s121\nR|LOCATED_IN(e2 -> e4)|s4,s69,s143\nR|DEVELOPS(e2 -> e3)|s5,s139\nR|LOCATED_IN(e5 -> e7)|s9,s74,s148\nR|DEVELOPS(e5 -> e6)|s10,s120\nR|LOCATED_IN(e8 -> e10)|s14,s79,s153\nR|DEVELOPS(e8 -> e9)|s15,s95,s190\nR|LOCATED_IN(e11 -> e13)|s19,s84,s158\nR|DEVELOPS(e11 -> e12)|s85,s159,s173\nR|LOCATED_IN(e14 -> e16)|s24,s89,s163\nR|DEVELOPS(e14 -> e15)|s25,s90,s100,s105,s164\nR|LOCATED_IN(e17 -> e19)|s29,s94,s168\nR|DEVELOPS(e17 -> e18)|s30,s169\nR|LOCATED_IN(e20 -> e22)|s34,s99,s173\nR|DEVELOPS(e20 -> e21)|s100,s128\nR|LOCATED_IN(e23 -> e22)|s39,s104,s178\nR|DEVELOPS(e23 -> e24)|s105,s179\nR|LOCATED_IN(e26 -> e28)|s49,s114,s188\nR|DEVELOPS(e26 -> e27)|s50,s170\nR|LOCATED_IN(e29 -> e31)|s54,s119,s128\nR|DEVELOPS(e29 -> e30)|s55",
+  "prompt_tokens": 2162,
+  "cached_tokens": 0,
+  "completion_tokens": 865,
+  "latency_ms": 548339,
+  "reported_cost_usd": 0.0008433,
+  "recorded_at": "2026-12-07T06:43:23.848853+00:00"
+}

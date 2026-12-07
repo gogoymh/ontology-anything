@@ -1,0 +1,13 @@
+{
+  "key": "b3e6dd5acb1ba713a666d92a2c24caee39a2009f374f932488d9efd00213b049",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2500|Riverstone Energy is based in Houston.\nT|t2|2500-5000|Daniel Ward works for Riverstone Energy.\nT|t3|5000-7500|Daniel Ward leads Project Spark.\nT|t4|7500-10000|Project Spark is part of Riverstone Energy.\nT|t5|10000-12500|Project Spark uses PowerGrid.\nE|e1|Organization|Riverstone Energy|t1,t2,t4\nE|e2|Location|Houston|t1\nE|e3|Person|Daniel Ward|t2,t3\nE|e4|Project|Project Spark|t3,t4,t5\nE|e5|Product|PowerGrid|t5\nR|LOCATED_IN|e1|e2|t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|t3\nR|PART_OF|e4|e1|t4\nR|USES|e4|e5|t5",
+  "prompt_tokens": 904,
+  "cached_tokens": 0,
+  "completion_tokens": 269,
+  "latency_ms": 2582,
+  "reported_cost_usd": 0.0014165,
+  "recorded_at": "2026-12-07T07:08:16.801798+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e58a1e0d864c63cd83275ed5dec2777d0d641d37488f54a73134b3c1a03eaafb",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "983adbd6f388ef4759862872a5d1d4a39297d3a5aa55e6bf56527f9bd32f4340",
+  "content": "T|t1|0-1|Staffing briefing.\nT|t2|2-5|Olivia Scott works for Bright Field Robotics.\nT|t3|6-9|Daniel Price also works for Bright Field Robotics.\nT|t4|10-12|Bright Field Robotics is based in Austin.\nE|e1|Organization|Bright Field Robotics|t2, t3, t4\nE|e2|Person|Olivia Scott|t2\nE|e3|Person|Daniel Price|t3\nE|e4|Location|Austin|t4\nR|WORKS_FOR|e2|e1|t2\nR|WORKS_FOR|e3|e1|t3\nR|LOCATED_IN|e1|e4|t4",
+  "prompt_tokens": 1015,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 4177,
+  "reported_cost_usd": 0.0002555,
+  "recorded_at": "2026-12-07T06:33:47.827075+00:00"
+}

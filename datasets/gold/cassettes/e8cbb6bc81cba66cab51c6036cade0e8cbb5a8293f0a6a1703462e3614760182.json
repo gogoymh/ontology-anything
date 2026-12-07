@@ -1,0 +1,13 @@
+{
+  "key": "e8cbb6bc81cba66cab51c6036cade0e8cbb5a8293f0a6a1703462e3614760182",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "64810b3c7df75abde5e39f388d05888e0dc8a56a0026da2584de8a767b646626",
+  "content": "T|t1|0-400|Arthur Manno\nT|t2|1000-4000|Blue Harbor Energy is based in Portland.\nT|t3|5000-8000|Thomas Mall works for Blue Harbor Energy.\nT|t4|9000-11000|Thomas Mall leads Project Solar.\nE|e1|Organization|Blue Harbor Energy|t2\nE|e2|Location|Portland|t2\nR|LOCATED_IN|e1|e2|t2\nE|e3|Person|Thomas Mall|t3, t4\nE|e4|Organization|Blue Harbor Energy|t3\nR|WORKS_FOR|e3|e4|t3\nE|e5|Project|Project Solar|t4\nR|LEADS|e3|e5|t4",
+  "prompt_tokens": 953,
+  "cached_tokens": 0,
+  "completion_tokens": 199,
+  "latency_ms": 6674,
+  "reported_cost_usd": 0.0002473,
+  "recorded_at": "2026-12-07T06:33:50.336801+00:00"
+}

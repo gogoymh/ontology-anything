@@ -1,0 +1,13 @@
+{
+  "key": "85e6a4df26f4b06b375ac52b5bafa995688fb0bfd83d7233a95f294a94019627",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,80,200,30|Project Atlas\nO|f1o2|40,120,260,30|Part of Green Valley Tech\nO|f2o1|40,80,200,30|Project Atlas\nO|f2o2|40,120,180,30|Lead: Robert Hill\nT|t1|0-3000|Project Atlas is part of Green Valley Tech.\nT|t2|3000-5000|Robert Hill leads Project Atlas.\nT|t3|7000-9000|Robert Hill works for Green Valley Tech.\nE|e1|Project|Project Atlas|f1o1,f2o1,t1,t2\nE|e2|Organization|Green Valley Tech|f1o2,t1,t3\nE|e3|Person|Robert Hill|f2o2,t2,t3\nR|PART_OF|e1|e2|f1o2,t1\nR|LEADS|e3|e1|f2o2,t2\nR|WORKS_FOR|e3|e2|t3",
+  "prompt_tokens": 1564,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 9424,
+  "reported_cost_usd": 0.0003354,
+  "recorded_at": "2026-12-07T07:08:12.924527+00:00"
+}

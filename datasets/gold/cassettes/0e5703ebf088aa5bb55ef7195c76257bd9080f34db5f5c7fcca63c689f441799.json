@@ -1,0 +1,13 @@
+{
+  "key": "0e5703ebf088aa5bb55ef7195c76257bd9080f34db5f5c7fcca63c689f441799",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,47,268,70|Pine Ridge Foods\nO|f1o2|80,93,230,113|Based In Chicago\nO|f2o1|40,47,100,69|Team\nO|f2o2|80,93,220,113|Julia Baker\nO|f2o3|80,126,220,146|Mark Young\nT|t1|0-2500|Pine Ridge Foods is based in Chicago.\nT|t2|3000-5500|Julia Baker works for Pine Ridge Foods.\nT|t3|6000-8500|Mark Young works for Pine Ridge Foods.\nE|e1|Organization|Pine Ridge Foods|f1o1,t1\nE|e2|Location|Chicago|f1o2,t1\nR|LOCATED_IN|e1|e2|f1o1,f1o2,t1\nE|e3|Person|Julia Baker|f2o2,t2\nE|e4|Organization|Pine Ridge Foods|f1o1,t2\nR|WORKS_FOR|e3|e1|f2o2,t2\nE|e5|Person|Mark Young|f2o3,t3\nE|e6|Organization|Pine Ridge Foods|f1o1,t3\nR|WORKS_FOR|e5|e1|f2o3,t3",
+  "prompt_tokens": 1560,
+  "cached_tokens": 0,
+  "completion_tokens": 363,
+  "latency_ms": 10500,
+  "reported_cost_usd": 0.0003646,
+  "recorded_at": "2026-12-07T07:08:14.006796+00:00"
+}

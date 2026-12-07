@@ -82,8 +82,9 @@ pub fn preprocess_video(
         ));
     }
 
-    // Attempt to extract audio track (optional: silent videos may have no audio stream).
-    let audio_path = tmp.path().join("audio.wav");
+    // Attempt to extract audio track as compact 32kbps mono MP3 (~8x smaller in RAM and over
+    // the wire than uncompressed 16kHz PCM WAV; optional: silent videos may have no audio stream).
+    let audio_path = tmp.path().join("audio.mp3");
     let audio_out = Command::new("ffmpeg")
         .args([
             "-y",
@@ -96,15 +97,17 @@ pub fn preprocess_video(
             "1",
             "-ar",
             "16000",
-            "-f",
-            "wav",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "64k",
             audio_path.to_str().unwrap_or_default(),
         ])
         .output();
 
     let mut extracted_audio: Option<bytes::Bytes> = match audio_out {
         Ok(out) if out.status.success() && audio_path.exists() => {
-            std::fs::read(&audio_path).ok().filter(|b| b.len() > 44).map(bytes::Bytes::from)
+            std::fs::read(&audio_path).ok().filter(|b| b.len() > 64).map(bytes::Bytes::from)
         }
         _ => None,
     };
@@ -125,7 +128,7 @@ pub fn preprocess_video(
 
         let chunk_audio = if idx == 0 {
             extracted_audio.take().map(|b| AudioPayload {
-                mime_type: "audio/wav".to_string(),
+                mime_type: "audio/mpeg".to_string(),
                 bytes: b,
                 duration_ms: (frame_paths.len() as u64) * interval * 1000,
             })

@@ -1,0 +1,13 @@
+{
+  "key": "37993e1deaea89f24bfae187149b4119e29f27fec9fb83fe4adeb9b4d65fd40c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "706b05314680db7e8e45f0f8cf1fa47648a7b2db750788c359b865cdb6f5f6d6",
+  "content": "E|e1|Organization|Pixelforge|s1,s2\nE|e2|Product|Canvas Live|s1\nE|e3|Product|Frame Studio|s1\nE|e4|Location|Montreal|s2\nR|LOCATED_IN|e1|e4|s2\nR|DEVELOPS|e1|e2|s1\nR|DEVELOPS|e1|e3|s1",
+  "prompt_tokens": 537,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 1382,
+  "reported_cost_usd": 0.0000933,
+  "recorded_at": "2026-12-07T06:32:04.056292+00:00"
+}

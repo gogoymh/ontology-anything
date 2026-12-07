@@ -1,0 +1,13 @@
+{
+  "key": "6a2c7ba4b3e9348d15fba10301d712898a90401b61c9e6cbd715cef66ac96ba5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "983adbd6f388ef4759862872a5d1d4a39297d3a5aa55e6bf56527f9bd32f4340",
+  "content": "T|t1|0-1200|Staffing briefing.\nT|t2|1200-4800|Olivia Scott works for Brightfield Robotics.\nT|t3|4800-8400|Daniel Price also works for Brightfield Robotics.\nT|t4|8400-10800|Brightfield Robotics is based in Austin.\nE|e1|Person|Olivia Scott|t2\nE|e2|Organization|Brightfield Robotics|t2,t3,t4\nE|e3|Person|Daniel Price|t3\nE|e4|Location|Austin|t4\nR|WORKS_FOR|e1|e2|t2\nR|WORKS_FOR|e3|e2|t3\nR|LOCATED_IN|e2|e4|t4",
+  "prompt_tokens": 920,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 3859,
+  "reported_cost_usd": 0.0012075,
+  "recorded_at": "2026-12-07T06:32:07.827901+00:00"
+}

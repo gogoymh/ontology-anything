@@ -1,0 +1,13 @@
+{
+  "key": "046a509940439e0be3872ddc52c8160dd565c6366b6c6c933713b8d6e88b5603",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,40,260,40|Silver Peak Energy\nO|f1o2|40,80,160,30|Product: VoltTrack\nO|f2o1|40,40,180,40|Project Comet\nO|f2o2|40,80,160,30|Uses VoltTrack\nT|t1|0-2000|Silver Peak Energy\nT|t2|2000-4000|Product: VoltTrack\nT|t3|4000-6000|Project Comet\nT|t4|6000-8000|Uses VoltTrack\nT|t5|8000-10000|Project Comet is part of Silver Peak Energy\nT|t6|10000-13000|Manuel Rossi leads Project Comet\nE|e1|Organization|Silver Peak Energy|f1o1,t1\nE|e2|Product|VoltTrack|f1o2,t2\nE|e3|Project|Project Comet|f2o1,t3\nE|e4|Person|Manuel Rossi|t6\nR|DEVELOPS|e1|e2|f1o1,f1o2,t1,t2\nR|USES|e3|e2|f2o2,t4\nR|PART_OF|e3|e1|t5\nR|LEADS|e4|e3|t6",
+  "prompt_tokens": 1681,
+  "cached_tokens": 0,
+  "completion_tokens": 357,
+  "latency_ms": 11077,
+  "reported_cost_usd": 0.0003985,
+  "recorded_at": "2026-12-07T06:47:48.947804+00:00"
+}
