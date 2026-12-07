@@ -1,0 +1,13 @@
+{
+  "key": "c835a3860b88a8dfd27be67ad6463a6dfff321473c61435c8f5a5a4e7d802b62",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "04292881a2adec0e95ec5f9ce81f0ddd16114dc7fcf608ef63d9df6694944167",
+  "content": "E|e1|Organization|오름바이오|s1,s2\nE|e2|Person|한유진|s1\nE|e3|Location|인천|s2\nR|WORKS_FOR|e2|e1|s1\nR|LEADS|e2|A1|s1\nR|PART_OF|A1|e1|s1\nR|LOCATED_IN|e1|e3|s2\nR|DEVELOPS|e1|A2|s2",
+  "prompt_tokens": 1396,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1742,
+  "reported_cost_usd": 0.001055,
+  "recorded_at": "2026-12-07T10:29:52.851537+00:00"
+}

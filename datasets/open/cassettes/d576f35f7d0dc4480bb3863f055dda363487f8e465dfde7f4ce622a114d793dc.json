@@ -1,0 +1,13 @@
+{
+  "key": "d576f35f7d0dc4480bb3863f055dda363487f8e465dfde7f4ce622a114d793dc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "174cd9037185ce73a41df805b2cd40d30d9abc12d078c295b7d0ade32e9bc38c",
+  "content": "+E|n1|Location|부산시|s4\n+E|n2|Location|사하구|s4\n+E|n3|Location|하단동|s4\n-E|E6\n+R|WITHIN|n2|n1|s4\n+R|WITHIN|n3|n2|s4",
+  "prompt_tokens": 1343,
+  "cached_tokens": 0,
+  "completion_tokens": 79,
+  "latency_ms": 1665,
+  "reported_cost_usd": 0.0009085,
+  "recorded_at": "2026-12-07T10:28:56.305878+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a41740b54768a0f5be34864d89806b9199c8257096244562a6fa10f8a6310dba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "456b2ebdb62aa579318192f84d2479352138a7ef6d96152bc86c788ad24baa2f",
+  "content": "+E|n1|Organization|Chero|s1,s2,s3\n+E|n2|Location|Chhotanagpur|s5\n+R|WORKS_FOR|E1|n1|s1,s2,s3\n+R|WITHIN|E4|E3|s1\n+R|WITHIN|E7|E4|s4\n+R|WITHIN|E11|E4|s5\n+R|WITHIN|E12|E4|s6\n-R|R6",
+  "prompt_tokens": 1424,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 1694,
+  "reported_cost_usd": 0.00109,
+  "recorded_at": "2026-12-07T10:26:23.876231+00:00"
+}

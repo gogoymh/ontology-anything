@@ -1,0 +1,13 @@
+{
+  "key": "dffb747f2d837d8ae7c8e1a7d80bc9fff54e0462507818c88f83fd1e562e6510",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0790c910f21af3ee5e9e251ff8affcdb84a3783b7f4ca7d0436077787849175b",
+  "content": "+E|n1|Person|Charles L. Hutchinson|s5,s6\n+R|LOCATED_IN|E1|E5|s1,s3\n+R|LOCATED_IN|E1|E6|s3\n+R|SUBSIDIARY_OF|E3|E4|s1\n+R|WORKS_FOR|n1|E2|s5\n+R|FOUNDED_BY|E1|n1|s5,s6\n-R|R2",
+  "prompt_tokens": 1315,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 1677,
+  "reported_cost_usd": 0.0010025,
+  "recorded_at": "2026-12-07T10:27:00.720889+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "dc8e0465a6c430f10c256a12d91df1739e8356d7f8274816b3f4fc1984ecef39",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6b98b52cf2d060d7c4418b4146e7fe7b7ac33b78adbfca4f6943a65f5406b5ff",
+  "content": "E|e1|Organization|WHTV|s1,s2,s3,s4,s5\nE|e2|Location|Jackson|s1\nE|e3|Location|Michigan|s1\nE|e4|Location|United States|s1\nE|e5|Location|Central Lower Peninsula|s1\nE|e6|Location|Lansing|s1,s3\nE|e7|Location|Lyndon Township|s2\nE|e8|Location|Washtenaw County|s2\nE|e9|Location|Detroit|s2\nE|e10|Organization|Venture Technologies Group|s3\nE|e11|Organization|UPN|s4\nE|e12|Organization|MyNetworkTV|s4\nE|e13|Organization|Jewelry TV|s4\nE|e14|Organization|Federal Communications Commission|s5|alias=FCC\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e6|s3\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e3|s1\nR|WITHIN|e6|e3|s1\nR|WITHIN|e7|e8|s2\nR|WITHIN|e8|e3|s2\nR|SUBSIDIARY_OF|e1|e10|s3",
+  "prompt_tokens": 1619,
+  "cached_tokens": 0,
+  "completion_tokens": 346,
+  "latency_ms": 2684,
+  "reported_cost_usd": 0.0018475,
+  "recorded_at": "2026-12-07T10:26:10.857951+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5d267e614536e085663bc19fbd9a41b9d3eabd34bc05fa7e3c1ce36241b722b2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "afd061312c125e68c8606dc23d71dad0e48439925ad3cbca275d38468742fec1",
+  "content": "E|e1|Location|Catalan|s1,s5\nE|e2|Person|Mercè Rodoreda|s1\nE|e3|Location|Barcelona|s3,s7\nE|e4|Location|Gràcia|s3\nE|e5|Person|Harold Bloom|s4\nE|e6|Location|Catalonia|s6\nE|e7|Location|Spanish|s7\nR|CITIZEN_OF|e2|e1|s1\nR|WITHIN|e4|e3|s3\nR|WITHIN|e3|e6|s3,s6",
+  "prompt_tokens": 1698,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 2278,
+  "reported_cost_usd": 0.001287,
+  "recorded_at": "2026-12-07T10:28:29.724740+00:00"
+}

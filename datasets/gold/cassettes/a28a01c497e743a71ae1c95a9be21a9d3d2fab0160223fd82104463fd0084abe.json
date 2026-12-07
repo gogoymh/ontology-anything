@@ -1,0 +1,13 @@
+{
+  "key": "a28a01c497e743a71ae1c95a9be21a9d3d2fab0160223fd82104463fd0084abe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3b7c5daf8ba89169b6783a26e03b3013865b673172bf9b9f55b7092611b5511a",
+  "content": "+E|n1|Project|새싹|s1\n+E|n2|Product|셀스캔|s2\n-R|R2\n-R|R3\n-R|R5\n+R|LEADS|E2|n1|s1\n+R|PART_OF|n1|E1|s1\n+R|DEVELOPS|E1|n2|s2",
+  "prompt_tokens": 1042,
+  "cached_tokens": 0,
+  "completion_tokens": 93,
+  "latency_ms": 1475,
+  "reported_cost_usd": 0.0008,
+  "recorded_at": "2026-12-07T10:29:54.327468+00:00"
+}

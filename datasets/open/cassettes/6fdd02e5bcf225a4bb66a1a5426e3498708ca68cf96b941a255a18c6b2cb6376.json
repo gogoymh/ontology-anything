@@ -1,0 +1,13 @@
+{
+  "key": "6fdd02e5bcf225a4bb66a1a5426e3498708ca68cf96b941a255a18c6b2cb6376",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9f6a661903d5b75942a14ce84dc004408141fb3522d1edc26e298106f5833a9a",
+  "content": "E|e1|Location|대한민국|s2\nE|e2|Person|이상화|s2\nE|e3|Location|미국|s6\nE|e4|Organization|연방 하원|s6\nR|CITIZEN_OF|e2|e1|s2\nR|LOCATED_IN|e4|e3|s6",
+  "prompt_tokens": 1600,
+  "cached_tokens": 0,
+  "completion_tokens": 86,
+  "latency_ms": 1716,
+  "reported_cost_usd": 0.001058,
+  "recorded_at": "2026-12-07T10:27:31.371725+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4028f467a72fc291b61264e8c786b9cb5e30502f365ece79d987004cb69bc856",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "64fd38304b8e1874121d6f61d9498444aa8b970820555ac8e768057aac7b7ca1",
+  "content": "E|e1|Location|Canada|s1,s5,s7,s8,s9,s10\nE|e2|Location|Columbia|s2,s7\nE|e3|Location|Mackenzie|s3\nE|e4|Location|Dauphin|s4\nE|e5|Location|Manitoba|s4\nE|e6|Location|Winnipeg|s4,s10\nE|e7|Location|Mississippi|s5\nE|e8|Location|Yukon|s7\nE|e9|Location|Porcupine|s7\nE|e10|Location|Kootenay|s7,s9\nE|e11|Location|United States|s7,s8,s9,s10\nE|e12|Location|Milk|s8,s9\nE|e13|Location|Pend d'Oreille|s8\nE|e14|Location|Saint Lawrence|s8\nE|e15|Location|Red|s8\nE|e16|Location|Saint John|s8\nE|e17|Location|Fraser|s10\nE|e18|Location|Assiniboine|s10\nE|e19|Location|South Saskatchewan|s10\nE|e20|Location|Saskatchewan|s10\nE|e21|Location|Nelson|s10\nE|e22|Person|Ruth Patrick|s12\nR|WITHIN|e2|e1|s7\nR|WITHIN|e8|e1|s7\nR|WITHIN|e9|e1|s7\nR|WITHIN|e10|e1|s7\nR|WITHIN|e12|e11|s8\nR|WITHIN|e13|e11|s8\nR|WITHIN|e14|e11|s8\nR|WITHIN|e15|e11|s8\nR|WITHIN|e16|e11|s8\nR|WITHIN|e17|e1|s10\nR|WITHIN|e18|e1|s10\nR|WITHIN|e19|e1|s10\nR|WITHIN|e20|e1|s10\nR|WITHIN|e21|e1|s10\nR|WITHIN|e6|e1|s10",
+  "prompt_tokens": 1855,
+  "cached_tokens": 0,
+  "completion_tokens": 578,
+  "latency_ms": 3417,
+  "reported_cost_usd": 0.0026615,
+  "recorded_at": "2026-12-07T10:26:41.551217+00:00"
+}

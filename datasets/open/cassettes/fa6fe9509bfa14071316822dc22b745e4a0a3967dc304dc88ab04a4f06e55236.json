@@ -1,0 +1,13 @@
+{
+  "key": "fa6fe9509bfa14071316822dc22b745e4a0a3967dc304dc88ab04a4f06e55236",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "98293051835e34aac4cd3bd0aa3e28be089e76980abeb71a7075474462501981",
+  "content": "E|e1|Person|Myra Clark Gaines|s1,s2,s3,s5|alias=Gaines\nE|e2|Location|American|s2\nE|e3|Location|United States|s2\nE|e4|Location|New Orleans|s3\nE|e5|Organization|Supreme Court|s4\nE|e6|Location|Louisiana|s4\nR|CITIZEN_OF|e1|e2|s2\nR|LOCATED_IN|e5|e3|s2,s4",
+  "prompt_tokens": 1603,
+  "cached_tokens": 0,
+  "completion_tokens": 127,
+  "latency_ms": 1834,
+  "reported_cost_usd": 0.0011825,
+  "recorded_at": "2026-12-07T10:26:10.676124+00:00"
+}

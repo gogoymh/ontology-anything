@@ -1,0 +1,13 @@
+{
+  "key": "2ac57b56f37bfbcf3e3bd957c1411656d8c320052fd1c07f9f80da146c966257",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "03a2338aaa08c3668177a8d30fd2471e0f7501d1bbac6bf14ea27ebfd6e8de41",
+  "content": "E|e1|Person|Pierre Seghers|s1,s2,s3,s4,s5,s6,s7,s8\nE|e2|Location|Paris|s1,s8\nE|e3|Location|Créteil|s1\nE|e4|Location|French|s1,s2,s4\nE|e5|Person|François Lachenal|s4\nE|e6|Person|Paul Eluard|s4\nE|e7|Person|Jean Lescure|s4\nE|e8|Organization|Les Editions de Minuit|s4\nE|e9|Organization|Saint Andrews University|s6\nE|e10|Location|Scotland|s6\nE|e11|Location|Montparnasse Cemetery|s7\nE|e12|Organization|Musée du Montparnasse|s8\nR|BORN_IN|e1|e2|s1\nR|DIED_IN|e1|e3|s1\nR|CITIZEN_OF|e1|e4|s1\nR|WORKS_FOR|e1|e8|s4\nR|EDUCATED_AT|e1|e9|s6\nR|WITHIN|e9|e10|s6\nR|LOCATED_IN|e12|e2|s8",
+  "prompt_tokens": 1704,
+  "cached_tokens": 0,
+  "completion_tokens": 316,
+  "latency_ms": 2467,
+  "reported_cost_usd": 0.0018,
+  "recorded_at": "2026-12-07T10:26:52.895278+00:00"
+}

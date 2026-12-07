@@ -1,0 +1,13 @@
+{
+  "key": "3c133fb3a5883a388e67a1ee17593018593715ba615400ccce7ec8b8f3eb024a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1e61ec8010bb70b42ae6f94156c0f6b8f08b14f1d391623d0d6b0066d7496c86",
+  "content": "+E|n1|Location|Canada|s1,s4\n+R|WITHIN|E3|n1|s1\n+R|WITHIN|E6|n1|s2\n+R|CITIZEN_OF|E1|n1|s1,s4\n+R|LOCATED_IN|E7|E3|s3\n+R|LOCATED_IN|E8|n1|s4\n+R|LOCATED_IN|E9|n1|s5\n-R|R1\n-R|R6\n-R|R7\n-R|R8",
+  "prompt_tokens": 1673,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1915,
+  "reported_cost_usd": 0.0012595,
+  "recorded_at": "2026-12-07T10:31:34.612936+00:00"
+}

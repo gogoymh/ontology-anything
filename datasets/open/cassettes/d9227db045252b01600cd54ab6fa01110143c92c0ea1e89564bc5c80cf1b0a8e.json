@@ -1,0 +1,13 @@
+{
+  "key": "d9227db045252b01600cd54ab6fa01110143c92c0ea1e89564bc5c80cf1b0a8e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "40e0bd87456c6d756423afb66ef76d5dce85ad4ee9788d257e621318f8ef0dae",
+  "content": "E|e1|Person|키이나|s2\nE|e2|Person|맥어보이|s2\nE|e3|Organization|시 인권센터|s3\nE|e4|Person|러셀 크로우|s4\nE|e5|Organization|MBC|s9\nE|e6|Organization|방송문화진흥회|s9\nE|e7|Person|김재철|s9\nR|WORKS_FOR|e7|e5|s9\nR|SUBSIDIARY_OF|e5|e6|s9",
+  "prompt_tokens": 1634,
+  "cached_tokens": 0,
+  "completion_tokens": 131,
+  "latency_ms": 1622,
+  "reported_cost_usd": 0.00121,
+  "recorded_at": "2026-12-07T10:28:54.534655+00:00"
+}

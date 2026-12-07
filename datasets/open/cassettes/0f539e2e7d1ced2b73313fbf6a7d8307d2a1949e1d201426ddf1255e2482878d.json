@@ -1,0 +1,13 @@
+{
+  "key": "0f539e2e7d1ced2b73313fbf6a7d8307d2a1949e1d201426ddf1255e2482878d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6fd0164d702d0fe7a2fdeeab9b195fabf6c14a5226e1e4f8941ee92e13a4953f",
+  "content": "+E|n1|Location|영국|s4\n+E|n2|Location|일본|s4\n+E|n3|Location|한국|s5\n-E|E4\n-E|E6\n-E|E7\n+R|LOCATED_IN|E5|n1|s4\n-R|R1",
+  "prompt_tokens": 1365,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1564,
+  "reported_cost_usd": 0.0009225,
+  "recorded_at": "2026-12-07T10:27:41.850626+00:00"
+}

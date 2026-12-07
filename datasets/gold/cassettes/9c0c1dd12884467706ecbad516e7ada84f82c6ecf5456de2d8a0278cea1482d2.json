@@ -1,0 +1,13 @@
+{
+  "key": "9c0c1dd12884467706ecbad516e7ada84f82c6ecf5456de2d8a0278cea1482d2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4378cbd8a1866cb07b51d4b835db9ac4dfac01b2250ec2d219aad41206369c52",
+  "content": "E|e1|Person|Grace Liu|s1,s3|role=product director\nE|e2|Organization|Nimbus Health|s1,s2\nE|e3|Product|CareFlow|s1,s2,s3\nE|e4|Location|Boston|s2\nE|e5|Project|Project Beacon|s3\nR|WORKS_FOR|e1|e2|s1\nR|DEVELOPS|e2|e3|s2\nR|LOCATED_IN|e2|e4|s2\nR|LEADS|e1|e5|s3\nR|PART_OF|e5|e2|s1,s3\nR|USES|e5|e3|s3",
+  "prompt_tokens": 1386,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 1872,
+  "reported_cost_usd": 0.001206,
+  "recorded_at": "2026-12-07T10:29:40.060522+00:00"
+}

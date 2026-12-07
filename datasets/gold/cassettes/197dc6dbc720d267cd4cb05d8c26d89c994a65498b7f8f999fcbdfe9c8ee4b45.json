@@ -1,0 +1,13 @@
+{
+  "key": "197dc6dbc720d267cd4cb05d8c26d89c994a65498b7f8f999fcbdfe9c8ee4b45",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "068e02b94fcea6714aa8a49af39000647007a3bcedddd6105540547783708608",
+  "content": "+E|n1|Organization|Lumen Labs|s1,s2\n+E|n2|Location|Busan|s1\n+E|n3|Product|Helix Vision|s2\n-R|R2\n-R|R3\n-R|R4\n-R|R5\n+R|LOCATED_IN|n1|n2|s1\n+R|WORKS_FOR|E1|n1|s1,s2\n+R|PART_OF|E2|n1|s1\n+R|USES|E2|n3|s2\n+R|WORKS_FOR|E3|n1|s3",
+  "prompt_tokens": 1065,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 1700,
+  "reported_cost_usd": 0.0009855,
+  "recorded_at": "2026-12-07T10:29:28.138088+00:00"
+}

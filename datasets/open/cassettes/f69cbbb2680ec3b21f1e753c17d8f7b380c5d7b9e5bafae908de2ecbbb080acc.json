@@ -1,0 +1,13 @@
+{
+  "key": "f69cbbb2680ec3b21f1e753c17d8f7b380c5d7b9e5bafae908de2ecbbb080acc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d2044c1a45913633fbeceb1d1593f1aa809544644e803a15b86c02e941f9f234",
+  "content": "+E|n1|Organization|입센 로랑|s1,s2\n+E|n2|Organization|그랜드포춘1호|s3\n+E|n3|Location|여수|s3\n+E|n4|Location|거문도|s3\n+E|n5|Location|서울|s6\n-E|E2\n-E|E6\n-R|R1\n+R|WITHIN|n4|n3|s3\n+R|WITHIN|n3|E1|s3\n+R|LOCATED_IN|E5|n5|s6\n+R|WITHIN|n5|E1|s6",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 158,
+  "latency_ms": 2183,
+  "reported_cost_usd": 0.0011335,
+  "recorded_at": "2026-12-07T10:28:50.009181+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "28a41eb67f889670b01afb68c4c0ddba11b5c5b4befefd939cfcf40c42bf912b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0eb40c9eae4426433a811793e8e6a92808b675bf3fde8909864e50f802b2c5b1",
+  "content": "+E|n1|Location|Los Angeles|s1\n+R|WITHIN|n1|E2|s1\n+R|LOCATED_IN|E3|n1|s1\n+R|WORKS_FOR|E9|E8|s4,s6\n-E|E4\n+E|n2|Organization|Ritz Brothers|s3\n+R|WORKS_FOR|E1|n2|s3\n+R|WORKS_FOR|E1|E5|s3\n+R|WORKS_FOR|E1|E6|s3\n+R|WORKS_FOR|E1|E7|s3",
+  "prompt_tokens": 1449,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 1990,
+  "reported_cost_usd": 0.0011715,
+  "recorded_at": "2026-12-07T10:24:21.052968+00:00"
+}

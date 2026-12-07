@@ -1,0 +1,13 @@
+{
+  "key": "d43c4e0a9414b8027af9591224997c7c847f11754955ec8a3ebf9e0ead242960",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fc167ac99d80481d2672ea9129871e208ce8a4442c79f680e0cdf043550e5ee0",
+  "content": "E|e1|Location|Canadian|s1\nE|e2|Organization|Arcade Fire|s1,s2\nE|e3|Location|US|s1\nE|e4|Location|UK|s1\nE|e5|Organization|Merge Records|s3\nE|e6|Person|Mathieu Samaille|s4\nE|e7|Person|Olivier Groulx|s4\nE|e8|Person|Tracy Maurice|s4\nE|e9|Person|Vincent Morisset|s5\nR|CITIZEN_OF|e2|e1|s1\nR|LOCATED_IN|e2|e3|s1",
+  "prompt_tokens": 1575,
+  "cached_tokens": 0,
+  "completion_tokens": 154,
+  "latency_ms": 2189,
+  "reported_cost_usd": 0.0012495,
+  "recorded_at": "2026-12-07T10:28:31.909147+00:00"
+}

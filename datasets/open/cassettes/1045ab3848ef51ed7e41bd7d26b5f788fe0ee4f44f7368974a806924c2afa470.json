@@ -1,0 +1,13 @@
+{
+  "key": "1045ab3848ef51ed7e41bd7d26b5f788fe0ee4f44f7368974a806924c2afa470",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "28e5698d62b2af9ef7783b3ac6baa99a8190a9d6f232a5d08ce8c807fe1d7124",
+  "content": "+E|n1|Organization|비정상회담|s1\n+E|n2|Location|의정부|s2\n+R|WITHIN|n2|E2|s2\n+R|LOCATED_IN|E3|n2|s2",
+  "prompt_tokens": 1280,
+  "cached_tokens": 0,
+  "completion_tokens": 63,
+  "latency_ms": 1545,
+  "reported_cost_usd": 0.000829,
+  "recorded_at": "2026-12-07T10:27:26.399687+00:00"
+}

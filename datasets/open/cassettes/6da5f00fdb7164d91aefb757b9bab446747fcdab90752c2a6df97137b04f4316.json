@@ -1,0 +1,13 @@
+{
+  "key": "6da5f00fdb7164d91aefb757b9bab446747fcdab90752c2a6df97137b04f4316",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0aeceb23273e8840290adcaad6b8793f4730c71e7f26b5160e87effb8cc63ef0",
+  "content": "-E|E1\n-E|E2\n-E|E3\n-E|E4\n+E|n1|Person|박씨의 딸|s1\n+E|n2|Person|김모|s1\n+E|n3|Person|B 씨|s2\n+E|n4|Person|A 씨|s2\n+R|LOCATED_IN|E6|E5|s5\n+R|LOCATED_IN|E8|E5|s5",
+  "prompt_tokens": 1334,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 1594,
+  "reported_cost_usd": 0.001012,
+  "recorded_at": "2026-12-07T10:27:08.396288+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a279691b80f3446cfe2ea43670469dad499c2f4971bbb7aae380bec19cb911f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fbfa83518775e2078cf8e94fcf93cd1af5a3e61fdd9d2ec325c5f6a6575749ca",
+  "content": "+E|n1|Location|Canada|s1,s4\n+E|n2|Organization|Ctrain|s11\n+R|WITHIN|E3|n1|s1\n+R|WITHIN|E6|n1|s2\n+R|CITIZEN_OF|E1|n1|s1\n+R|WORKS_FOR|E1|E8|s4\n+R|EDUCATED_AT|E1|E9|s5\n+R|WORKS_FOR|E1|E10|s8\n+R|CITIZEN_OF|E11|n1|s9\n+R|CITIZEN_OF|E12|n1|s12\n-R|R1",
+  "prompt_tokens": 1617,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 2333,
+  "reported_cost_usd": 0.0013275,
+  "recorded_at": "2026-12-07T10:24:21.904090+00:00"
+}

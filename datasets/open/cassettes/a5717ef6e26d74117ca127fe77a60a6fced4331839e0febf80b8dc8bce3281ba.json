@@ -1,0 +1,13 @@
+{
+  "key": "a5717ef6e26d74117ca127fe77a60a6fced4331839e0febf80b8dc8bce3281ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1d4089b1d874a95b835b943ce6b5d9083cb7efb4712d101aec6db4b33bbd7b44",
+  "content": "E|e1|Person|Wilfried \"Willi\" Schneider|s1,s2,s3,s4,s5,s6|alias=Schneider;Willi\nE|e2|Location|Mediaș|s1\nE|e3|Location|Transylvania|s1\nE|e4|Location|German|s1\nE|e5|Location|Salt Lake City|s3\nE|e6|Location|Canadian|s5\nE|e7|Location|Turin|s5\nE|e8|Person|Duff Gibson|s5\nE|e9|Person|Jeff Pain|s5\nE|e10|Person|Melissa Hollingsworth|s5\nE|e11|Person|Jon Montgomery|s5\nE|e12|Location|Vancouver|s5\nE|e13|Location|British Columbia|s5\nE|e14|Location|Canada|s5\nE|e15|Location|Russian|s6\nR|BORN_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|CITIZEN_OF|e1|e4|s1\nR|CITIZEN_OF|e8|e6|s5\nR|CITIZEN_OF|e9|e6|s5\nR|CITIZEN_OF|e10|e6|s5\nR|CITIZEN_OF|e11|e6|s5\nR|WITHIN|e12|e13|s5\nR|WITHIN|e13|e14|s5",
+  "prompt_tokens": 1652,
+  "cached_tokens": 0,
+  "completion_tokens": 375,
+  "latency_ms": 3166,
+  "reported_cost_usd": 0.001951,
+  "recorded_at": "2026-12-07T10:24:19.477950+00:00"
+}

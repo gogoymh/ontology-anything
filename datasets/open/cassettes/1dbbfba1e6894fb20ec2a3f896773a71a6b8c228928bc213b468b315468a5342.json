@@ -1,0 +1,13 @@
+{
+  "key": "1dbbfba1e6894fb20ec2a3f896773a71a6b8c228928bc213b468b315468a5342",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9421fcceeda3af1515265b0a2cf33e4b2d2a0da3327ad16fbc4e785c1cae67bc",
+  "content": "+E|n1|Location|네덜란드|s2\n+E|n2|Location|암스테르담|s2\n-E|E5\n+R|WORKS_FOR|E4|E2|s1\n+R|WITHIN|n2|n1|s2\n+R|LOCATED_IN|E8|n1|s2\n+R|LOCATED_IN|E8|n2|s2\n+R|LOCATED_IN|E8|E7|s2",
+  "prompt_tokens": 1463,
+  "cached_tokens": 0,
+  "completion_tokens": 118,
+  "latency_ms": 5563,
+  "reported_cost_usd": 0.0010855,
+  "recorded_at": "2026-12-07T10:24:33.110290+00:00"
+}
