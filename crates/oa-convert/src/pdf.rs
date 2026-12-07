@@ -50,7 +50,10 @@ fn plain_page_text(pdf: &Pdf, page: u32) -> String {
         Err(_) => debug!(page, "pdf-extract panicked on page; trying lopdf"),
         _ => {}
     }
-    catch_unwind(AssertUnwindSafe(|| pdf.extract_text(&[page]).unwrap_or_default())).unwrap_or_default()
+    catch_unwind(AssertUnwindSafe(|| {
+        pdf.extract_text(&[page]).unwrap_or_default()
+    }))
+    .unwrap_or_default()
 }
 
 fn visible_chars(s: &str) -> usize {
@@ -77,7 +80,9 @@ fn tidy(s: &str) -> String {
 }
 
 fn page_images(pdf: &Pdf, page_id: ObjectId) -> Vec<(String, Vec<u8>)> {
-    let Ok(images) = pdf.get_page_images(page_id) else { return Vec::new() };
+    let Ok(images) = pdf.get_page_images(page_id) else {
+        return Vec::new();
+    };
     let mut out = Vec::new();
     for img in images {
         if img.width < MIN_IMAGE_SIDE || img.height < MIN_IMAGE_SIDE {
@@ -93,7 +98,10 @@ fn page_images(pdf: &Pdf, page_id: ObjectId) -> Vec<(String, Vec<u8>)> {
             }
             continue;
         }
-        if filters.iter().any(|f| matches!(f.as_str(), "JPXDecode" | "JBIG2Decode" | "CCITTFaxDecode")) {
+        if filters
+            .iter()
+            .any(|f| matches!(f.as_str(), "JPXDecode" | "JBIG2Decode" | "CCITTFaxDecode"))
+        {
             debug!(filters = ?filters, "embedded image format not decodable in pure Rust; skipped");
             continue;
         }
@@ -123,11 +131,16 @@ fn page_images(pdf: &Pdf, page_id: ObjectId) -> Vec<(String, Vec<u8>)> {
         let mut png_bytes = Vec::new();
         {
             let mut enc = png::Encoder::new(&mut png_bytes, w, h);
-            enc.set_color(if channels == 1 { png::ColorType::Grayscale } else { png::ColorType::Rgb });
+            enc.set_color(if channels == 1 {
+                png::ColorType::Grayscale
+            } else {
+                png::ColorType::Rgb
+            });
             enc.set_depth(png::BitDepth::Eight);
-            let ok = enc
-                .write_header()
-                .and_then(|mut wr| wr.write_image_data(&raw[..(w as usize) * (h as usize) * channels]).and_then(|_| wr.finish()));
+            let ok = enc.write_header().and_then(|mut wr| {
+                wr.write_image_data(&raw[..(w as usize) * (h as usize) * channels])
+                    .and_then(|_| wr.finish())
+            });
             if ok.is_err() {
                 continue;
             }
@@ -143,7 +156,10 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         .map_err(|e| crate::malformed("pdf", e))?;
     if pdf.is_encrypted() {
         if let Err(e) = pdf.decrypt("") {
-            return Err(crate::malformed("pdf", format!("encrypted with a password: {e}")));
+            return Err(crate::malformed(
+                "pdf",
+                format!("encrypted with a password: {e}"),
+            ));
         }
     }
     expand_cid_width_ranges(&mut pdf);
@@ -168,17 +184,33 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         let text = tidy(&page_text(&pdf, n));
         if visible_chars(&text) >= MIN_PAGE_CHARS {
             text_pages += 1;
-            doc.segments.push(Segment::text(crate::Role::Body, Locator { page: Some(n), ..Locator::default() }, text));
+            doc.segments.push(Segment::text(
+                crate::Role::Body,
+                Locator {
+                    page: Some(n),
+                    ..Locator::default()
+                },
+                text,
+            ));
             continue;
         }
         let images = page_images(&pdf, id);
         if images.is_empty() {
-            doc.warn(format!("page {n} skipped: no text and no image that could be decoded"));
+            doc.warn(format!(
+                "page {n} skipped: no text and no image that could be decoded"
+            ));
             continue;
         }
         image_pages += 1;
         for (mime, bytes) in images {
-            doc.segments.push(Segment::image(Locator { page: Some(n), ..Locator::default() }, mime, bytes));
+            doc.segments.push(Segment::image(
+                Locator {
+                    page: Some(n),
+                    ..Locator::default()
+                },
+                mime,
+                bytes,
+            ));
         }
     }
     info!(pages = pages.len(), text_pages, image_pages, "pdf read");
@@ -192,7 +224,11 @@ pub fn baseline_pages(data: &[u8]) -> crate::Result<Vec<String>> {
     let pdf = catch_unwind(AssertUnwindSafe(|| Pdf::load_mem(data)))
         .map_err(|_| crate::malformed("pdf", "parser panicked"))?
         .map_err(|e| crate::malformed("pdf", e))?;
-    Ok(pdf.get_pages().keys().map(|&n| tidy(&plain_page_text(&pdf, n))).collect())
+    Ok(pdf
+        .get_pages()
+        .keys()
+        .map(|&n| tidy(&plain_page_text(&pdf, n)))
+        .collect())
 }
 
 /// `pdf-extract` 0.12 reads the `cfirst clast w` form of a CID font's `W` array as an
@@ -202,7 +238,13 @@ fn expand_cid_width_ranges(pdf: &mut Pdf) {
     let ids: Vec<ObjectId> = pdf
         .objects
         .iter()
-        .filter(|(_, o)| o.as_dict().is_ok_and(|d| d.get(b"Subtype").and_then(Object::as_name).is_ok_and(|n| n == b"CIDFontType0" || n == b"CIDFontType2")))
+        .filter(|(_, o)| {
+            o.as_dict().is_ok_and(|d| {
+                d.get(b"Subtype")
+                    .and_then(Object::as_name)
+                    .is_ok_and(|n| n == b"CIDFontType0" || n == b"CIDFontType2")
+            })
+        })
         .map(|(id, _)| *id)
         .collect();
     let num = |o: &Object| match o {
@@ -211,7 +253,9 @@ fn expand_cid_width_ranges(pdf: &mut Pdf) {
         _ => None,
     };
     for id in ids {
-        let Ok(dict) = pdf.get_dictionary(id) else { continue };
+        let Ok(dict) = pdf.get_dictionary(id) else {
+            continue;
+        };
         let (target, w) = match dict.get(b"W") {
             Ok(Object::Array(a)) => (None, a.clone()),
             Ok(Object::Reference(r)) => match pdf.get_object(*r).and_then(Object::as_array) {
@@ -230,13 +274,17 @@ fn expand_cid_width_ranges(pdf: &mut Pdf) {
                     i += 2;
                 }
                 (Some(a), Some(b), Some(c)) => {
-                    let (Some(first), Some(last), Some(width)) = (num(a), num(b), num(c)) else { break };
+                    let (Some(first), Some(last), Some(width)) = (num(a), num(b), num(c)) else {
+                        break;
+                    };
                     let n = (last - first) as i64 + 1;
                     if !(1..=65536).contains(&n) {
                         break;
                     }
                     out.push(Object::Integer(first as i64));
-                    out.push(Object::Array((0..n).map(|_| Object::Real(width as f32)).collect()));
+                    out.push(Object::Array(
+                        (0..n).map(|_| Object::Real(width as f32)).collect(),
+                    ));
                     changed = true;
                     i += 3;
                 }
@@ -277,9 +325,13 @@ fn add_korean_cid_unicode(pdf: &mut Pdf) {
         .iter()
         .filter(|(_, o)| {
             o.as_dict().is_ok_and(|d| {
-                d.get(b"Subtype").and_then(Object::as_name).is_ok_and(|n| n == b"Type0")
+                d.get(b"Subtype")
+                    .and_then(Object::as_name)
+                    .is_ok_and(|n| n == b"Type0")
                     && d.get(b"ToUnicode").is_err()
-                    && d.get(b"Encoding").and_then(Object::as_name).is_ok_and(|n| n == b"Identity-H" || n == b"Identity-V")
+                    && d.get(b"Encoding")
+                        .and_then(Object::as_name)
+                        .is_ok_and(|n| n == b"Identity-H" || n == b"Identity-V")
             })
         })
         .map(|(id, _)| *id)
@@ -312,7 +364,10 @@ fn add_korean_cid_unicode(pdf: &mut Pdf) {
         }
         let stream = *cmap.get_or_insert_with(|| {
             let body = korea1_to_unicode();
-            pdf.add_object(pdf_extract::Stream::new(pdf_extract::Dictionary::new(), body.into_bytes()))
+            pdf.add_object(pdf_extract::Stream::new(
+                pdf_extract::Dictionary::new(),
+                body.into_bytes(),
+            ))
         });
         if let Ok(Object::Dictionary(font)) = pdf.get_object_mut(id) {
             font.set("ToUnicode", Object::Reference(stream));
@@ -350,7 +405,12 @@ fn korea1_to_unicode() -> String {
 /// PDF text strings are UTF-16BE with a BOM, or PDFDocEncoding (close to Latin-1).
 fn pdf_string(b: &[u8]) -> String {
     if b.starts_with(&[0xFE, 0xFF]) {
-        let units: Vec<u16> = b[2..].as_chunks::<2>().0.iter().map(|c| u16::from_be_bytes(*c)).collect();
+        let units: Vec<u16> = b[2..]
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|c| u16::from_be_bytes(*c))
+            .collect();
         String::from_utf16_lossy(&units)
     } else {
         b.iter().map(|&c| c as char).collect()

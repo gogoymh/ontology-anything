@@ -17,9 +17,12 @@ use ontology_engine::error::Result;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v4::closure::{compute_closure, ClosureTriple};
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{
-    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef, SchemaMode,
+    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
+    SchemaMode,
 };
 
 type Responder = dyn Fn(&CompletionRequest) -> String + Send + Sync;
@@ -38,7 +41,11 @@ impl ModelProvider for RecordingProvider {
     }
 
     fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities { vision: true, audio: true, structured_output: true }
+        ProviderCapabilities {
+            vision: true,
+            audio: true,
+            structured_output: true,
+        }
     }
 
     fn default_model_for(&self, _modality: Modality) -> String {
@@ -46,7 +53,10 @@ impl ModelProvider for RecordingProvider {
     }
 
     async fn complete(&self, req: CompletionRequest) -> Result<CompletionResponse> {
-        self.prompts.lock().unwrap().push(format!("{}\n{}", req.system_prompt, req.user_prompt));
+        self.prompts
+            .lock()
+            .unwrap()
+            .push(format!("{}\n{}", req.system_prompt, req.user_prompt));
         Ok(CompletionResponse {
             content: (self.respond)(&req),
             model_used: "google/gemini-3-flash-preview".to_string(),
@@ -62,7 +72,12 @@ fn schema() -> OntologySchema {
     let mut name_prop = BTreeMap::new();
     name_prop.insert(
         "name".to_string(),
-        PropertyDef { prop_type: "string".to_string(), required: true, description: None, enum_values: None },
+        PropertyDef {
+            prop_type: "string".to_string(),
+            required: true,
+            description: None,
+            enum_values: None,
+        },
     );
     let ent = |n: &str| EntityTypeDef {
         name: n.into(),
@@ -102,7 +117,13 @@ async fn run(
     cfg.cache.max_entries = 0;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
     let prompts = Arc::new(Mutex::new(Vec::new()));
-    engine.register_provider(Arc::new(RecordingProvider { prompts: prompts.clone(), respond }), true);
+    engine.register_provider(
+        Arc::new(RecordingProvider {
+            prompts: prompts.clone(),
+            respond,
+        }),
+        true,
+    );
     engine.register_strategy(Arc::new(GroundedV4Strategy::new(GroundedV4Config {
         enable_symbolic_fast_path: symbolic,
         enable_chunk_cache: false,
@@ -139,7 +160,12 @@ fn rel_triples(out: &Value) -> Vec<(String, String, String)> {
         .as_array()
         .unwrap()
         .iter()
-        .map(|e| (e["id"].as_str().unwrap().to_string(), e["properties"]["name"].as_str().unwrap().to_string()))
+        .map(|e| {
+            (
+                e["id"].as_str().unwrap().to_string(),
+                e["properties"]["name"].as_str().unwrap().to_string(),
+            )
+        })
         .collect();
     out["relations"]
         .as_array()
@@ -161,19 +187,45 @@ fn adv_closure_derived_relation_cites_only_its_own_premises_not_last_provenance_
     // clamped every derived-from-derived premise to `existing.len() - 1`, so a WITHIN
     // chain of length 3 cited this WORKS_FOR as its evidence.
     let existing = vec![
-        ClosureTriple { rel_ty: "WITHIN".into(), src: 1, dst: 2 },
-        ClosureTriple { rel_ty: "WITHIN".into(), src: 2, dst: 3 },
-        ClosureTriple { rel_ty: "WITHIN".into(), src: 3, dst: 4 },
-        ClosureTriple { rel_ty: "LOCATED_IN".into(), src: 0, dst: 1 },
-        ClosureTriple { rel_ty: "WORKS_FOR".into(), src: 5, dst: 6 },
+        ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 1,
+            dst: 2,
+        },
+        ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 2,
+            dst: 3,
+        },
+        ClosureTriple {
+            rel_ty: "WITHIN".into(),
+            src: 3,
+            dst: 4,
+        },
+        ClosureTriple {
+            rel_ty: "LOCATED_IN".into(),
+            src: 0,
+            dst: 1,
+        },
+        ClosureTriple {
+            rel_ty: "WORKS_FOR".into(),
+            src: 5,
+            dst: 6,
+        },
     ];
     let derived = compute_closure(&schema(), &existing);
     assert!(!derived.is_empty());
     for (t, premises) in &derived {
         assert!(!premises.is_empty(), "derived {t:?} has no premises");
         for &p in premises {
-            assert_ne!(p, 4, "derived {t:?} received provenance index 4 (unrelated WORKS_FOR)");
-            assert!(p < existing.len(), "derived {t:?} cites out-of-range premise {p}");
+            assert_ne!(
+                p, 4,
+                "derived {t:?} received provenance index 4 (unrelated WORKS_FOR)"
+            );
+            assert!(
+                p < existing.len(),
+                "derived {t:?} cites out-of-range premise {p}"
+            );
         }
     }
     let premises_of = |rel: &str, s: usize, d: usize| -> Vec<usize> {
@@ -210,12 +262,24 @@ async fn adv_closure_provenance_end_to_end_carries_chain_evidence_only() {
         R|WITHIN|e3|e4|s3\n\
         R|WITHIN|e4|e5|s4\n\
         R|WORKS_FOR|e6|e7|s5\n";
-    let (out, _) = run(text, "chain.txt", "text/plain", false, Box::new(move |_| resp.to_string())).await;
+    let (out, _) = run(
+        text,
+        "chain.txt",
+        "text/plain",
+        false,
+        Box::new(move |_| resp.to_string()),
+    )
+    .await;
     let id_to_name: BTreeMap<&str, &str> = out["entities"]
         .as_array()
         .unwrap()
         .iter()
-        .map(|e| (e["id"].as_str().unwrap(), e["properties"]["name"].as_str().unwrap()))
+        .map(|e| {
+            (
+                e["id"].as_str().unwrap(),
+                e["properties"]["name"].as_str().unwrap(),
+            )
+        })
         .collect();
     let derived = out["relations"]
         .as_array()
@@ -229,7 +293,10 @@ async fn adv_closure_provenance_end_to_end_carries_chain_evidence_only() {
         .expect("closure should derive WITHIN(Vancouver, North America)");
     for p in derived["provenance"].as_array().unwrap() {
         let ev = p["evidence"].as_str().unwrap_or("");
-        assert!(!ev.contains("Zeta Corp"), "derived WITHIN cites unrelated WORKS_FOR evidence: {ev}");
+        assert!(
+            !ev.contains("Zeta Corp"),
+            "derived WITHIN cites unrelated WORKS_FOR evidence: {ev}"
+        );
     }
 }
 
@@ -256,9 +323,20 @@ Last spring the quiet engineer Joon Lee quietly signed on with Orbit Dynamics af
 
 #[tokio::test]
 async fn adv_markdown_with_table_and_prose_must_use_v4_prose_protocol() {
-    let prose = "E|e1|Person|Joon Lee|s1\nE|e2|Organization|Orbit Dynamics|s1\nR|WORKS_FOR|e1|e2|s1\n";
-    let (out, prompts) = run(MD_DOC, "team.md", "text/markdown", true, markdown_responder(prose)).await;
-    let text_prompts: Vec<&String> = prompts.iter().filter(|p| p.contains("GROUNDED_EXTRACT_TEXT")).collect();
+    let prose =
+        "E|e1|Person|Joon Lee|s1\nE|e2|Organization|Orbit Dynamics|s1\nR|WORKS_FOR|e1|e2|s1\n";
+    let (out, prompts) = run(
+        MD_DOC,
+        "team.md",
+        "text/markdown",
+        true,
+        markdown_responder(prose),
+    )
+    .await;
+    let text_prompts: Vec<&String> = prompts
+        .iter()
+        .filter(|p| p.contains("GROUNDED_EXTRACT_TEXT"))
+        .collect();
     assert!(
         !text_prompts.is_empty() && text_prompts.iter().all(|p| p.contains("grounded-v4.1")),
         "expected residual prose in Markdown+table doc to run through grounded_v4 (grounded-v4.1), but got prompts: {:?}",
@@ -267,8 +345,18 @@ async fn adv_markdown_with_table_and_prose_must_use_v4_prose_protocol() {
     assert_eq!(out["meta"]["extraction_strategy"], "grounded_v4");
     let rels = rel_triples(&out);
     // The table keeps its model-mapped row relation; the prose gets the v4 extraction.
-    assert!(rels.contains(&("WORKS_FOR".into(), "Mina Park".into(), "Lumen Labs".into())), "table relation lost: {rels:?}");
-    assert!(rels.contains(&("WORKS_FOR".into(), "Joon Lee".into(), "Orbit Dynamics".into())), "prose relation lost: {rels:?}");
+    assert!(
+        rels.contains(&("WORKS_FOR".into(), "Mina Park".into(), "Lumen Labs".into())),
+        "table relation lost: {rels:?}"
+    );
+    assert!(
+        rels.contains(&(
+            "WORKS_FOR".into(),
+            "Joon Lee".into(),
+            "Orbit Dynamics".into()
+        )),
+        "prose relation lost: {rels:?}"
+    );
 }
 
 #[tokio::test]
@@ -277,12 +365,23 @@ async fn adv_markdown_table_only_still_delegates_without_prose_calls() {
 | employee | company |\n\
 | --- | --- |\n\
 | Mina Park | Lumen Labs |\n";
-    let (out, prompts) = run(text, "rows.md", "text/markdown", true, markdown_responder("NONE")).await;
+    let (out, prompts) = run(
+        text,
+        "rows.md",
+        "text/markdown",
+        true,
+        markdown_responder("NONE"),
+    )
+    .await;
     assert!(
         prompts.iter().all(|p| !p.contains("GROUNDED_EXTRACT_TEXT")),
         "table-only Markdown must not call the prose extractor"
     );
-    assert!(rel_triples(&out).contains(&("WORKS_FOR".into(), "Mina Park".into(), "Lumen Labs".into())));
+    assert!(rel_triples(&out).contains(&(
+        "WORKS_FOR".into(),
+        "Mina Park".into(),
+        "Lumen Labs".into()
+    )));
 }
 
 #[tokio::test]
@@ -296,14 +395,25 @@ async fn adv_pronoun_alias_fallback_must_not_ground_hallucinated_entity() {
         E|e2|Organization|Acme Corp|s1\n\
         E|e3|Person|John Smith|s2|alias=He\n\
         R|WORKS_FOR|e3|e2|s2\n";
-    let (out, _) = run(text, "pron.txt", "text/plain", false, Box::new(move |_| resp.to_string())).await;
+    let (out, _) = run(
+        text,
+        "pron.txt",
+        "text/plain",
+        false,
+        Box::new(move |_| resp.to_string()),
+    )
+    .await;
     let n = names(&out);
     assert!(
         !n.iter().any(|x| x == "He" || x == "John Smith"),
         "hallucinated Person with pronoun alias `He` must be held, not emitted as {n:?}"
     );
     let held = out["held"].as_array().unwrap();
-    assert!(held.iter().any(|h| h["kind"] == "entity" && h["name"] == "John Smith"), "held={held:?}");
+    assert!(
+        held.iter()
+            .any(|h| h["kind"] == "entity" && h["name"] == "John Smith"),
+        "held={held:?}"
+    );
     assert!(n.contains(&"Alice Brown".to_string()));
 }
 
@@ -342,9 +452,22 @@ async fn adv_symbolic_anchor_coref_in_first_residual_sentence() {
 async fn adv_korean_given_name_ending_in_mo_is_not_stripped() {
     let text = "이정모 교수가 강연을 했다.\n김모씨가 질문했다.";
     let resp = "E|e1|Person|이정모|s1\nE|e2|Person|김모씨|s2\n";
-    let (out, _) = run(text, "ko.txt", "text/plain", false, Box::new(move |_| resp.to_string())).await;
+    let (out, _) = run(
+        text,
+        "ko.txt",
+        "text/plain",
+        false,
+        Box::new(move |_| resp.to_string()),
+    )
+    .await;
     let n = names(&out);
-    assert!(n.contains(&"이정모".to_string()), "given name 이정모 must be kept intact: {n:?}");
+    assert!(
+        n.contains(&"이정모".to_string()),
+        "given name 이정모 must be kept intact: {n:?}"
+    );
     assert!(!n.contains(&"이정".to_string()));
-    assert!(n.contains(&"김".to_string()), "anonymized 김모씨 still canonicalizes to 김: {n:?}");
+    assert!(
+        n.contains(&"김".to_string()),
+        "anonymized 김모씨 still canonicalizes to 김: {n:?}"
+    );
 }

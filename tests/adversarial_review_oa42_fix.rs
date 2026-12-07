@@ -15,21 +15,47 @@ const TEAM: &str = "examples/team.csv";
 const WANT: [&str; 3] = ["Alex Chen", "Hana Kim", "Developer Experience"];
 
 fn offline_team(file: &Path) -> Vec<String> {
-    let args = ["extract", file.to_str().unwrap(), "--offline", "-s", "examples/team.schema.yaml", "-m", "strict"];
-    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything")).args(args).env("NO_COLOR", "1").output().unwrap();
-    assert!(out.status.success(), "{args:?} failed: {}", String::from_utf8_lossy(&out.stderr));
+    let args = [
+        "extract",
+        file.to_str().unwrap(),
+        "--offline",
+        "-s",
+        "examples/team.schema.yaml",
+        "-m",
+        "strict",
+    ];
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .args(args)
+        .env("NO_COLOR", "1")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args:?} failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     let doc: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0, "{}", file.display());
-    let got: Vec<String> =
-        doc["entities"].as_array().unwrap().iter().filter_map(|e| e["properties"]["name"].as_str().map(String::from)).collect();
+    let got: Vec<String> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|e| e["properties"]["name"].as_str().map(String::from))
+        .collect();
     for w in WANT {
-        assert!(got.iter().any(|g| g == w), "{}: {w} missing from {got:?}", file.display());
+        assert!(
+            got.iter().any(|g| g == w),
+            "{}: {w} missing from {got:?}",
+            file.display()
+        );
     }
     got
 }
 
 fn utf16(s: &str, le: bool) -> Vec<u8> {
-    s.encode_utf16().flat_map(|u| if le { u.to_le_bytes() } else { u.to_be_bytes() }).collect()
+    s.encode_utf16()
+        .flat_map(|u| if le { u.to_le_bytes() } else { u.to_be_bytes() })
+        .collect()
 }
 
 /// `s` with each Hangul syllable split into conjoining jamo (Unicode NFD), as macOS writes it.
@@ -52,8 +78,14 @@ fn nfd_hangul(s: &str) -> String {
 }
 
 fn decoded(data: &[u8]) -> String {
-    let parts = preprocess_parts(data, None, &PreprocessingConfig::default()).expect("BOM-less UTF-16 should decode");
-    parts[0].input.chunks.iter().filter_map(|c| c.text.clone()).collect()
+    let parts = preprocess_parts(data, None, &PreprocessingConfig::default())
+        .expect("BOM-less UTF-16 should decode");
+    parts[0]
+        .input
+        .chunks
+        .iter()
+        .filter_map(|c| c.text.clone())
+        .collect()
 }
 
 const KOREAN_ROWS: &str = "김하나,디자이너,리뷰 콘솔,TypeScript,개발자 경험팀\n";
@@ -65,7 +97,11 @@ fn team_kr_utf16le_nfd_extracts_offline() {
     let dir = tempfile::tempdir().unwrap();
     let team = std::fs::read_to_string(TEAM).unwrap();
     let path = dir.path().join("team_kr_utf16le.csv");
-    std::fs::write(&path, utf16(&nfd_hangul(&format!("{team}{KOREAN_ROWS}")), true)).unwrap();
+    std::fs::write(
+        &path,
+        utf16(&nfd_hangul(&format!("{team}{KOREAN_ROWS}")), true),
+    )
+    .unwrap();
     offline_team(&path);
 }
 
@@ -89,15 +125,25 @@ fn utf16_korean_dense_with_high_byte_nuls_decodes() {
 #[test]
 fn utf16_random_binary_is_still_rejected() {
     let cfg = PreprocessingConfig::default();
-    let data: Vec<u8> = (0..1024u32).flat_map(|i| [(i * 37 % 31) as u8, 0]).collect();
+    let data: Vec<u8> = (0..1024u32)
+        .flat_map(|i| [(i * 37 % 31) as u8, 0])
+        .collect();
     assert!(preprocess_parts(&data, None, &cfg).is_err());
-    let data: Vec<u8> = (0..1024u32).flat_map(|i| [0, (i * 37 % 31) as u8]).collect();
+    let data: Vec<u8> = (0..1024u32)
+        .flat_map(|i| [0, (i * 37 % 31) as u8])
+        .collect();
     assert!(preprocess_parts(&data, None, &cfg).is_err());
-    let data: Vec<u8> = (0..1024u32).flat_map(|i| [(i * 131 % 256) as u8, if i % 3 == 0 { 0 } else { 0xd9 }]).collect();
+    let data: Vec<u8> = (0..1024u32)
+        .flat_map(|i| [(i * 131 % 256) as u8, if i % 3 == 0 { 0 } else { 0xd9 }])
+        .collect();
     assert!(preprocess_parts(&data, None, &cfg).is_err());
 }
 
-fn team_html(name: &str, table_open: &str, cell: impl Fn(&str, &str) -> String) -> std::path::PathBuf {
+fn team_html(
+    name: &str,
+    table_open: &str,
+    cell: impl Fn(&str, &str) -> String,
+) -> std::path::PathBuf {
     let team = std::fs::read_to_string(TEAM).unwrap();
     let mut html = format!("<html><body><h2 class=\"title\">Team</h2>{table_open}");
     for (i, line) in team.lines().enumerate() {
@@ -120,9 +166,21 @@ type CellFn = Box<dyn Fn(&str, &str) -> String>;
 #[test]
 fn html_table_with_heading_and_attr_in_cell_extracts_offline() {
     let cases: [(&str, &str, CellFn); 4] = [
-        ("team_attr.html", "<table>", Box::new(|t, c| format!("<{t} title='a<b'><h4 class=\"n\">{c}</h4></{t}>"))),
-        ("team_gt.html", "<table>", Box::new(|t, c| format!("<{t} data-x=\"a>b\"><h4>{c}</h4></{t}>"))),
-        ("team_lt.html", "<table>", Box::new(|t, c| format!("<{t}><h3 style=\"color:red\" title=\"x<y\">{c}</h3></{t}>"))),
+        (
+            "team_attr.html",
+            "<table>",
+            Box::new(|t, c| format!("<{t} title='a<b'><h4 class=\"n\">{c}</h4></{t}>")),
+        ),
+        (
+            "team_gt.html",
+            "<table>",
+            Box::new(|t, c| format!("<{t} data-x=\"a>b\"><h4>{c}</h4></{t}>")),
+        ),
+        (
+            "team_lt.html",
+            "<table>",
+            Box::new(|t, c| format!("<{t}><h3 style=\"color:red\" title=\"x<y\">{c}</h3></{t}>")),
+        ),
         (
             "team_caption.html",
             "<table border=1><caption>Team list</caption>",
@@ -133,6 +191,9 @@ fn html_table_with_heading_and_attr_in_cell_extracts_offline() {
         let path = team_html(name, open, cell);
         let got = offline_team(&path);
         let _ = std::fs::remove_file(&path);
-        assert!(!got.iter().any(|g| g.contains('<') || g.contains('>')), "{name}: {got:?}");
+        assert!(
+            !got.iter().any(|g| g.contains('<') || g.contains('>')),
+            "{name}: {got:?}"
+        );
     }
 }

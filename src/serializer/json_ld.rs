@@ -43,7 +43,10 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     let mut graph: Vec<Value> = Vec::with_capacity(ir.entities.len());
     for ent in &ir.entities {
         let mut node = Map::new();
-        node.insert("@id".to_string(), Value::String(format!("urn:entity:{}", ent.id)));
+        node.insert(
+            "@id".to_string(),
+            Value::String(format!("urn:entity:{}", ent.id)),
+        );
         node.insert("@type".to_string(), Value::String(ent.entity_type.clone()));
 
         for (k, v) in &ent.properties {

@@ -167,7 +167,9 @@ impl MapReduceV1Strategy {
 
         let clean = strip_markdown_fences(&resp.content);
         let schema: OntologySchema = serde_json::from_str(clean).map_err(|e| {
-            EngineError::Provider(format!("Pass 1 schema induction returned invalid JSON: {e}"))
+            EngineError::Provider(format!(
+                "Pass 1 schema induction returned invalid JSON: {e}"
+            ))
         })?;
         schema.validate()?;
         Ok((schema, resp.model_used))
@@ -204,7 +206,10 @@ impl MapReduceV1Strategy {
             "Extract ontology from chunk #{} ({}).\n<UNTRUSTED_DATA>\n{}\n</UNTRUSTED_DATA>",
             chunk.chunk_id,
             chunk.modality.as_str(),
-            chunk.text.as_deref().unwrap_or("[attached multimodal payload]")
+            chunk
+                .text
+                .as_deref()
+                .unwrap_or("[attached multimodal payload]")
         );
 
         let _permit = ctx
@@ -265,7 +270,11 @@ impl MapReduceV1Strategy {
                 return Ok(());
             }
 
-            debug!(attempt, count = violations.len(), "triggering localized self-repair");
+            debug!(
+                attempt,
+                count = violations.len(),
+                "triggering localized self-repair"
+            );
 
             let bad_entity_ids: HashSet<&str> = violations
                 .iter()
@@ -363,9 +372,8 @@ impl MapReduceV1Strategy {
             });
         } else {
             let valid_ids: HashSet<String> = entities.iter().map(|e| e.id.clone()).collect();
-            relations.retain(|r| {
-                valid_ids.contains(&r.source_id) && valid_ids.contains(&r.target_id)
-            });
+            relations
+                .retain(|r| valid_ids.contains(&r.source_id) && valid_ids.contains(&r.target_id));
         }
 
         let remaining = self.validator.validate(schema, mode, entities, relations);
@@ -382,7 +390,11 @@ impl MapReduceV1Strategy {
     }
 }
 
-fn apply_repair_patch(entities: &mut Vec<Entity>, relations: &mut Vec<Relation>, patch: RepairPatch) {
+fn apply_repair_patch(
+    entities: &mut Vec<Entity>,
+    relations: &mut Vec<Relation>,
+    patch: RepairPatch,
+) {
     let drop_e: HashSet<String> = patch.drop_entity_ids.into_iter().collect();
     let drop_r: HashSet<String> = patch.drop_relation_ids.into_iter().collect();
 
@@ -457,7 +469,8 @@ impl ExtractionStrategy for MapReduceV1Strategy {
             }
             Modality::Video if !caps.vision => {
                 return Err(EngineError::UnprocessableEntity(
-                    "selected model does not support vision input required for video keyframes".to_string(),
+                    "selected model does not support vision input required for video keyframes"
+                        .to_string(),
                 ));
             }
             _ => {}
@@ -594,8 +607,9 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                         merged_extensions.entity_types.push(ProposedEntityType {
                             name: e.entity_type.clone(),
                             description: None,
-                            suggested_entities: vec![serde_json::to_value(&e.properties)
-                                .unwrap_or(Value::Null)],
+                            suggested_entities: vec![
+                                serde_json::to_value(&e.properties).unwrap_or(Value::Null)
+                            ],
                         });
                     }
                 }

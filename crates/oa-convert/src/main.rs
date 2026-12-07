@@ -16,8 +16,15 @@ Converts PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML into located segments.
   --type    format hint when the bytes are ambiguous, e.g. eml, hwp or application/pdf";
 
 fn main() -> ExitCode {
-    let filter = tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn"));
-    tracing_subscriber::fmt().with_env_filter(filter).with_writer(std::io::stderr).compact().without_time().with_target(false).init();
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn"));
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_writer(std::io::stderr)
+        .compact()
+        .without_time()
+        .with_target(false)
+        .init();
 
     let mut file: Option<String> = None;
     let mut mode = "json";
@@ -60,7 +67,11 @@ fn main() -> ExitCode {
             }
         }
     };
-    let hint = hint.or_else(|| std::path::Path::new(&file).extension().map(|e| e.to_string_lossy().into_owned()));
+    let hint = hint.or_else(|| {
+        std::path::Path::new(&file)
+            .extension()
+            .map(|e| e.to_string_lossy().into_owned())
+    });
     let doc = match oa_convert::convert(&data, hint.as_deref()) {
         Ok(d) => d,
         Err(e) => {
@@ -70,12 +81,24 @@ fn main() -> ExitCode {
     };
     let mut out = std::io::stdout().lock();
     let res = match mode {
-        "jsonl" => doc.segments.iter().try_for_each(|s| writeln!(out, "{}", serde_json::to_string(s).unwrap_or_default())),
+        "jsonl" => doc
+            .segments
+            .iter()
+            .try_for_each(|s| writeln!(out, "{}", serde_json::to_string(s).unwrap_or_default())),
         "text" => doc.segments.iter().try_for_each(|s| match s.as_text() {
-            Some(t) => writeln!(out, "[{}] {}", s.locator.describe(), t.replace('\n', "\n    ")),
+            Some(t) => writeln!(
+                out,
+                "[{}] {}",
+                s.locator.describe(),
+                t.replace('\n', "\n    ")
+            ),
             None => writeln!(out, "[{}] <image>", s.locator.describe()),
         }),
-        _ => writeln!(out, "{}", serde_json::to_string_pretty(&doc).unwrap_or_default()),
+        _ => writeln!(
+            out,
+            "{}",
+            serde_json::to_string_pretty(&doc).unwrap_or_default()
+        ),
     };
     match res {
         Ok(()) => ExitCode::SUCCESS,

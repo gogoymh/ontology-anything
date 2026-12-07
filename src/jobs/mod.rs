@@ -73,7 +73,11 @@ pub struct JobManager {
 }
 
 impl JobManager {
-    pub fn new(max_concurrent_jobs: usize, ttl_secs: u64, spool_dir: Option<PathBuf>) -> Result<Self> {
+    pub fn new(
+        max_concurrent_jobs: usize,
+        ttl_secs: u64,
+        spool_dir: Option<PathBuf>,
+    ) -> Result<Self> {
         let dir = match spool_dir {
             Some(d) => {
                 std::fs::create_dir_all(&d)
@@ -140,7 +144,13 @@ impl JobManager {
         (status, cancel_rx)
     }
 
-    pub async fn update_progress(&self, job_id: &str, state: JobState, progress: f32, message: impl Into<String>) {
+    pub async fn update_progress(
+        &self,
+        job_id: &str,
+        state: JobState,
+        progress: f32,
+        message: impl Into<String>,
+    ) {
         let mut jobs = self.jobs.write().await;
         if let Some(rec) = jobs.get_mut(job_id) {
             if rec.status.status.is_terminal() {
@@ -254,7 +264,10 @@ impl JobManager {
         }
     }
 
-    pub async fn subscribe(&self, job_id: &str) -> Result<(JobStatus, broadcast::Receiver<JobStatus>)> {
+    pub async fn subscribe(
+        &self,
+        job_id: &str,
+    ) -> Result<(JobStatus, broadcast::Receiver<JobStatus>)> {
         let jobs = self.jobs.read().await;
         let rec = jobs
             .get(job_id)

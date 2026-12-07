@@ -14,9 +14,12 @@ use ontology_engine::config::EngineConfig;
 use ontology_engine::error::Result;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{
-    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef, SchemaMode,
+    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
+    SchemaMode,
 };
 
 struct FixedResponseProvider {
@@ -30,7 +33,11 @@ impl ModelProvider for FixedResponseProvider {
     }
 
     fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities { vision: true, audio: true, structured_output: true }
+        ProviderCapabilities {
+            vision: true,
+            audio: true,
+            structured_output: true,
+        }
     }
 
     fn default_model_for(&self, _modality: Modality) -> String {
@@ -53,20 +60,78 @@ fn open_schema() -> OntologySchema {
     let mut name_prop = BTreeMap::new();
     name_prop.insert(
         "name".to_string(),
-        PropertyDef { prop_type: "string".to_string(), required: true, description: None, enum_values: None },
+        PropertyDef {
+            prop_type: "string".to_string(),
+            required: true,
+            description: None,
+            enum_values: None,
+        },
     );
     OntologySchema {
         entity_types: vec![
-            EntityTypeDef { name: "Person".into(), description: None, properties: name_prop.clone(), keys: vec!["name".into()], synonyms: vec![] },
-            EntityTypeDef { name: "Organization".into(), description: None, properties: name_prop.clone(), keys: vec!["name".into()], synonyms: vec![] },
-            EntityTypeDef { name: "Location".into(), description: None, properties: name_prop, keys: vec!["name".into()], synonyms: vec![] },
+            EntityTypeDef {
+                name: "Person".into(),
+                description: None,
+                properties: name_prop.clone(),
+                keys: vec!["name".into()],
+                synonyms: vec![],
+            },
+            EntityTypeDef {
+                name: "Organization".into(),
+                description: None,
+                properties: name_prop.clone(),
+                keys: vec!["name".into()],
+                synonyms: vec![],
+            },
+            EntityTypeDef {
+                name: "Location".into(),
+                description: None,
+                properties: name_prop,
+                keys: vec!["name".into()],
+                synonyms: vec![],
+            },
         ],
         relation_types: vec![
-            RelationTypeDef { name: "LOCATED_IN".into(), description: None, source: "Organization".into(), target: "Location".into(), properties: BTreeMap::new(), cardinality: None },
-            RelationTypeDef { name: "WITHIN".into(), description: None, source: "Location".into(), target: "Location".into(), properties: BTreeMap::new(), cardinality: None },
-            RelationTypeDef { name: "EDUCATED_AT".into(), description: None, source: "Person".into(), target: "Organization".into(), properties: BTreeMap::new(), cardinality: None },
-            RelationTypeDef { name: "BORN_IN".into(), description: None, source: "Person".into(), target: "Location".into(), properties: BTreeMap::new(), cardinality: None },
-            RelationTypeDef { name: "WORKS_FOR".into(), description: None, source: "Person".into(), target: "Organization".into(), properties: BTreeMap::new(), cardinality: None },
+            RelationTypeDef {
+                name: "LOCATED_IN".into(),
+                description: None,
+                source: "Organization".into(),
+                target: "Location".into(),
+                properties: BTreeMap::new(),
+                cardinality: None,
+            },
+            RelationTypeDef {
+                name: "WITHIN".into(),
+                description: None,
+                source: "Location".into(),
+                target: "Location".into(),
+                properties: BTreeMap::new(),
+                cardinality: None,
+            },
+            RelationTypeDef {
+                name: "EDUCATED_AT".into(),
+                description: None,
+                source: "Person".into(),
+                target: "Organization".into(),
+                properties: BTreeMap::new(),
+                cardinality: None,
+            },
+            RelationTypeDef {
+                name: "BORN_IN".into(),
+                description: None,
+                source: "Person".into(),
+                target: "Location".into(),
+                properties: BTreeMap::new(),
+                cardinality: None,
+            },
+            RelationTypeDef {
+                name: "WORKS_FOR".into(),
+                description: None,
+                source: "Person".into(),
+                target: "Organization".into(),
+                properties: BTreeMap::new(),
+                cardinality: None,
+            },
         ],
         constraints: vec![],
     }
@@ -94,7 +159,12 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
-    engine.register_provider(Arc::new(FixedResponseProvider { response: mock_resp.to_string() }), true);
+    engine.register_provider(
+        Arc::new(FixedResponseProvider {
+            response: mock_resp.to_string(),
+        }),
+        true,
+    );
     engine.register_strategy(Arc::new(GroundedV4Strategy::new(GroundedV4Config {
         enable_symbolic_fast_path: false,
         ..GroundedV4Config::default()
@@ -111,7 +181,12 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
     };
 
     let out = engine
-        .extract_sync(text.as_bytes(), "bio.txt".into(), Some("text/plain".into()), opts)
+        .extract_sync(
+            text.as_bytes(),
+            "bio.txt".into(),
+            Some("text/plain".into()),
+            opts,
+        )
         .await
         .unwrap();
 
@@ -125,17 +200,29 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
         .expect("Person entity should be recovered via bridged span");
     assert_eq!(person["properties"]["name"], "Wilfried \"Willi\" Schneider");
     // Pronoun `He` must be filtered out of aliases while grounded `Schneider` is kept
-    let aliases: Vec<&str> = person["aliases"].as_array().unwrap().iter().filter_map(|v| v.as_str()).collect();
+    let aliases: Vec<&str> = person["aliases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|v| v.as_str())
+        .collect();
     assert!(aliases.contains(&"Schneider"));
     assert!(!aliases.contains(&"He"));
 
     // Merged-ID `E2|Location|Mediaș|s1` must be parsed and grounded
-    assert!(ents.iter().any(|e| e["type"] == "Location" && e["properties"]["name"] == "Mediaș"));
+    assert!(ents
+        .iter()
+        .any(|e| e["type"] == "Location" && e["properties"]["name"] == "Mediaș"));
 
     // Build relation triples by (type, src_name, dst_name)
     let id_to_name: BTreeMap<&str, &str> = ents
         .iter()
-        .map(|e| (e["id"].as_str().unwrap(), e["properties"]["name"].as_str().unwrap()))
+        .map(|e| {
+            (
+                e["id"].as_str().unwrap(),
+                e["properties"]["name"].as_str().unwrap(),
+            )
+        })
         .collect();
     let rels: Vec<(&str, &str, &str)> = out["relations"]
         .as_array()
@@ -152,7 +239,11 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
 
     // Direct + pronominal coref relations
     assert!(rels.contains(&("BORN_IN", "Wilfried \"Willi\" Schneider", "Mediaș")));
-    assert!(rels.contains(&("EDUCATED_AT", "Wilfried \"Willi\" Schneider", "Acme University")));
+    assert!(rels.contains(&(
+        "EDUCATED_AT",
+        "Wilfried \"Willi\" Schneider",
+        "Acme University"
+    )));
     // Deterministic transitive & compositional closure:
     assert!(rels.contains(&("WITHIN", "Vancouver", "Canada")));
     assert!(rels.contains(&("LOCATED_IN", "Acme University", "British Columbia")));
@@ -175,7 +266,12 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
-    engine.register_provider(Arc::new(FixedResponseProvider { response: mock_resp.to_string() }), true);
+    engine.register_provider(
+        Arc::new(FixedResponseProvider {
+            response: mock_resp.to_string(),
+        }),
+        true,
+    );
     engine.register_strategy(Arc::new(GroundedV4Strategy::new(GroundedV4Config {
         enable_symbolic_fast_path: false,
         ..GroundedV4Config::default()
@@ -192,7 +288,12 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
     };
 
     let out = engine
-        .extract_sync(text.as_bytes(), "ko.txt".into(), Some("text/plain".into()), opts)
+        .extract_sync(
+            text.as_bytes(),
+            "ko.txt".into(),
+            Some("text/plain".into()),
+            opts,
+        )
         .await
         .unwrap();
 

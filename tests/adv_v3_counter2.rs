@@ -13,7 +13,9 @@ use ontology_engine::config::EngineConfig;
 use ontology_engine::error::Result;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v3::symbolic::{extract_sentences, SentenceOutcome};
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{ExtractionOptions, OntologySchema, OutputFormat, SchemaMode};
 
 struct CountingProvider {
@@ -26,7 +28,11 @@ impl ModelProvider for CountingProvider {
         "mock_adv_v3"
     }
     fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities { vision: true, audio: true, structured_output: true }
+        ProviderCapabilities {
+            vision: true,
+            audio: true,
+            structured_output: true,
+        }
     }
     fn default_model_for(&self, _modality: Modality) -> String {
         "mock/adv-v3".to_string()
@@ -66,17 +72,34 @@ fn adv_symbolic_rejects_adverb_and_time_phrase_spans() {
         let names: Vec<&str> = res.entities.iter().map(|e| e.name.as_str()).collect();
         for n in &names {
             assert!(
-                n.split_whitespace().all(|t| t.chars().next().is_none_or(|c| !c.is_lowercase())),
+                n.split_whitespace()
+                    .all(|t| t.chars().next().is_none_or(|c| !c.is_lowercase())),
                 "garbled span {n:?} emitted for {sent:?}"
             );
         }
-        assert_eq!(res.outcomes[0], SentenceOutcome::Residual, "{sent:?} must go to the LLM fallback, got {names:?}");
+        assert_eq!(
+            res.outcomes[0],
+            SentenceOutcome::Residual,
+            "{sent:?} must go to the LLM fallback, got {names:?}"
+        );
     }
     // Clean template sentences stay on the deterministic path.
-    let res = extract_sentences(&[("Clara joined Zephyr Dynamics.", 0), ("Bram de Vries works for Lumen Labs.", 30)], &schema);
+    let res = extract_sentences(
+        &[
+            ("Clara joined Zephyr Dynamics.", 0),
+            ("Bram de Vries works for Lumen Labs.", 30),
+        ],
+        &schema,
+    );
     assert_eq!(res.residual_sentences, 0);
-    assert!(res.relations.iter().any(|r| r.src_name == "Clara" && r.dst_name == "Zephyr Dynamics"));
-    assert!(res.relations.iter().any(|r| r.src_name == "Bram de Vries" && r.dst_name == "Lumen Labs"));
+    assert!(res
+        .relations
+        .iter()
+        .any(|r| r.src_name == "Clara" && r.dst_name == "Zephyr Dynamics"));
+    assert!(res
+        .relations
+        .iter()
+        .any(|r| r.src_name == "Bram de Vries" && r.dst_name == "Lumen Labs"));
 }
 
 #[tokio::test]
@@ -85,7 +108,12 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
     cfg.cache.max_entries = 0;
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
     let calls = Arc::new(AtomicUsize::new(0));
-    engine.register_provider(Arc::new(CountingProvider { calls: calls.clone() }), true);
+    engine.register_provider(
+        Arc::new(CountingProvider {
+            calls: calls.clone(),
+        }),
+        true,
+    );
 
     for prefix in ["", "Lumen Labs is based in Seoul. "] {
         let before = calls.load(Ordering::SeqCst);
@@ -100,7 +128,12 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
             source_author: None,
         };
         let out: Value = engine
-            .extract_sync(doc.as_bytes(), "prose.txt".to_string(), Some("text/plain".to_string()), opts)
+            .extract_sync(
+                doc.as_bytes(),
+                "prose.txt".to_string(),
+                Some("text/plain".to_string()),
+                opts,
+            )
             .await
             .unwrap();
         let names: Vec<String> = out["entities"]
@@ -109,15 +142,24 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
             .iter()
             .filter_map(|e| e["properties"]["name"].as_str().map(str::to_string))
             .collect();
-        let garbled: Vec<&String> = names.iter().filter(|n| *n == "Clara quietly" || *n == "Zephyr Dynamics last spring").collect();
+        let garbled: Vec<&String> = names
+            .iter()
+            .filter(|n| *n == "Clara quietly" || *n == "Zephyr Dynamics last spring")
+            .collect();
         let ai_calls = calls.load(Ordering::SeqCst) - before;
         assert!(
             garbled.is_empty(),
             "v3 deterministic path emitted wrong entities as verified facts with conf 1.0: {garbled:?} (ai_calls={ai_calls})"
         );
-        assert!(ai_calls >= 1, "out-of-template prose must route to the LLM fallback (prefix={prefix:?})");
+        assert!(
+            ai_calls >= 1,
+            "out-of-template prose must route to the LLM fallback (prefix={prefix:?})"
+        );
         if !prefix.is_empty() {
-            assert!(names.iter().any(|n| n == "Lumen Labs"), "clean sentence must still be extracted: {names:?}");
+            assert!(
+                names.iter().any(|n| n == "Lumen Labs"),
+                "clean sentence must still be extracted: {names:?}"
+            );
         }
     }
 }

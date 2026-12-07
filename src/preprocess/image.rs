@@ -13,8 +13,12 @@ fn validated_png_size(data: &[u8]) -> Result<Option<(u32, u32)>> {
     if !data.starts_with(b"\x89PNG\r\n\x1a\n") {
         return Ok(None);
     }
-    let bad = |e: png::DecodingError| EngineError::InvalidMedia(format!("corrupted or undecodable image: {e}"));
-    let mut reader = png::Decoder::new(Cursor::new(data)).read_info().map_err(bad)?;
+    let bad = |e: png::DecodingError| {
+        EngineError::InvalidMedia(format!("corrupted or undecodable image: {e}"))
+    };
+    let mut reader = png::Decoder::new(Cursor::new(data))
+        .read_info()
+        .map_err(bad)?;
     let (w, h, interlaced) = {
         let i = reader.info();
         (i.width, i.height, i.interlaced)
@@ -27,7 +31,9 @@ fn validated_png_size(data: &[u8]) -> Result<Option<(u32, u32)>> {
         rows += 1;
     }
     if rows != h {
-        return Err(EngineError::InvalidMedia("corrupted or undecodable image: truncated pixel data".to_string()));
+        return Err(EngineError::InvalidMedia(
+            "corrupted or undecodable image: truncated pixel data".to_string(),
+        ));
     }
     reader.finish().map_err(bad)?;
     Ok(Some((w, h)))
@@ -65,7 +71,12 @@ pub fn preprocess_image(
     Ok(single_image(detected_mime, out_bytes, width, height))
 }
 
-fn single_image(detected_mime: String, png_bytes: Vec<u8>, width: u32, height: u32) -> PreprocessedInput {
+fn single_image(
+    detected_mime: String,
+    png_bytes: Vec<u8>,
+    width: u32,
+    height: u32,
+) -> PreprocessedInput {
     let chunk = MultimodalChunk {
         chunk_id: 0,
         modality: Modality::Image,
@@ -106,9 +117,13 @@ mod tests {
     use super::*;
 
     fn png(w: u32, h: u32) -> Vec<u8> {
-        let img = image::RgbImage::from_fn(w, h, |x, y| image::Rgb([(x % 256) as u8, (y % 256) as u8, 7]));
+        let img = image::RgbImage::from_fn(w, h, |x, y| {
+            image::Rgb([(x % 256) as u8, (y % 256) as u8, 7])
+        });
         let mut out = Vec::new();
-        image::DynamicImage::ImageRgb8(img).write_to(&mut Cursor::new(&mut out), ImageFormat::Png).unwrap();
+        image::DynamicImage::ImageRgb8(img)
+            .write_to(&mut Cursor::new(&mut out), ImageFormat::Png)
+            .unwrap();
         out
     }
 
@@ -118,7 +133,11 @@ mod tests {
         let data = png(120, 80);
         let out = preprocess_image(&data, "image/png".into(), &cfg).unwrap();
         let img = &out.chunks[0].images[0];
-        assert_eq!(&img.bytes[..], &data[..], "a PNG within limits is sent unchanged");
+        assert_eq!(
+            &img.bytes[..],
+            &data[..],
+            "a PNG within limits is sent unchanged"
+        );
         assert_eq!((img.width, img.height), (120, 80));
 
         // A flipped byte inside the compressed pixel data breaks a CRC or the zlib stream.
@@ -132,7 +151,10 @@ mod tests {
 
     #[test]
     fn large_png_is_downscaled() {
-        let cfg = PreprocessingConfig { image_max_dimension: 64, ..PreprocessingConfig::default() };
+        let cfg = PreprocessingConfig {
+            image_max_dimension: 64,
+            ..PreprocessingConfig::default()
+        };
         let out = preprocess_image(&png(300, 100), "image/png".into(), &cfg).unwrap();
         let img = &out.chunks[0].images[0];
         assert!(img.width <= 64 && img.height <= 64);

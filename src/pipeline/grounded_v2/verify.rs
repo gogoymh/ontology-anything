@@ -55,7 +55,10 @@ pub fn normalize_with_map(s: &str) -> NormText {
     for (idx, &c) in src.iter().enumerate() {
         let between_digits = idx > 0
             && src[idx - 1].is_ascii_digit()
-            && src.get(idx + 1).map(|n| n.is_ascii_digit()).unwrap_or(false);
+            && src
+                .get(idx + 1)
+                .map(|n| n.is_ascii_digit())
+                .unwrap_or(false);
         if c.is_alphanumeric() {
             if pending_space && !chars.is_empty() {
                 chars.push(' ');
@@ -83,8 +86,29 @@ pub fn normalize_with_map(s: &str) -> NormText {
 fn is_separator_punct(c: char) -> bool {
     matches!(
         c,
-        '-' | '_' | '/' | '|' | '(' | ')' | '[' | ']' | '{' | '}' | ':' | ';' | '"' | '“' | '”'
-            | '·' | '•' | '–' | '—' | '\u{3001}' | '\u{3002}' | '\'' | '’' | ','
+        '-' | '_'
+            | '/'
+            | '|'
+            | '('
+            | ')'
+            | '['
+            | ']'
+            | '{'
+            | '}'
+            | ':'
+            | ';'
+            | '"'
+            | '“'
+            | '”'
+            | '·'
+            | '•'
+            | '–'
+            | '—'
+            | '\u{3001}'
+            | '\u{3002}'
+            | '\''
+            | '’'
+            | ','
     )
 }
 
@@ -101,7 +125,10 @@ pub fn find_exact(hay: &[char], needle: &[char]) -> Option<usize> {
     let first = needle[0];
     let mut i = 0;
     while i + needle.len() <= hay.len() {
-        if hay[i] == first && hay[i..i + needle.len()] == *needle && boundary_ok(hay, i, i + needle.len()) {
+        if hay[i] == first
+            && hay[i..i + needle.len()] == *needle
+            && boundary_ok(hay, i, i + needle.len())
+        {
             return Some(i);
         }
         i += 1;
@@ -110,8 +137,10 @@ pub fn find_exact(hay: &[char], needle: &[char]) -> Option<usize> {
 }
 
 fn boundary_ok(hay: &[char], start: usize, end: usize) -> bool {
-    let left_ok = start == 0 || !(hay[start - 1].is_ascii_alphanumeric() && hay[start].is_ascii_alphanumeric());
-    let right_ok = end >= hay.len() || !(hay[end].is_ascii_alphanumeric() && hay[end - 1].is_ascii_alphanumeric());
+    let left_ok = start == 0
+        || !(hay[start - 1].is_ascii_alphanumeric() && hay[start].is_ascii_alphanumeric());
+    let right_ok = end >= hay.len()
+        || !(hay[end].is_ascii_alphanumeric() && hay[end - 1].is_ascii_alphanumeric());
     left_ok && right_ok
 }
 
@@ -213,7 +242,12 @@ fn source_span(unit: &Unit, ns: usize, ne: usize) -> (usize, usize, String) {
 
 /// Matches `name` in the cited units, then fuzzy in the cited units, then exact in the
 /// neighbors of the cited units (`neighbors` lists unit indices adjacent to the citation).
-pub fn match_name(units: &[Unit], cited: &[usize], neighbors: &[usize], name: &str) -> Option<NameMatch> {
+pub fn match_name(
+    units: &[Unit],
+    cited: &[usize],
+    neighbors: &[usize],
+    name: &str,
+) -> Option<NameMatch> {
     let needle = normalize(name).chars().collect::<Vec<_>>();
     if needle.is_empty() {
         return None;
@@ -222,21 +256,39 @@ pub fn match_name(units: &[Unit], cited: &[usize], neighbors: &[usize], name: &s
         let unit = units.get(u)?;
         if let Some(ns) = find_exact(&unit.norm.chars, &needle) {
             let (cs, ce, surface) = source_span(unit, ns, ns + needle.len());
-            return Some(NameMatch { kind: MatchKind::Exact, unit: u, char_start: cs, char_end: ce, surface });
+            return Some(NameMatch {
+                kind: MatchKind::Exact,
+                unit: u,
+                char_start: cs,
+                char_end: ce,
+                surface,
+            });
         }
     }
     for &u in cited {
         let unit = &units[u];
         if let Some((ns, ne)) = find_fuzzy(&unit.norm.chars, &needle) {
             let (cs, ce, surface) = source_span(unit, ns, ne);
-            return Some(NameMatch { kind: MatchKind::Fuzzy, unit: u, char_start: cs, char_end: ce, surface });
+            return Some(NameMatch {
+                kind: MatchKind::Fuzzy,
+                unit: u,
+                char_start: cs,
+                char_end: ce,
+                surface,
+            });
         }
     }
     for &u in neighbors {
         let Some(unit) = units.get(u) else { continue };
         if let Some(ns) = find_exact(&unit.norm.chars, &needle) {
             let (cs, ce, surface) = source_span(unit, ns, ns + needle.len());
-            return Some(NameMatch { kind: MatchKind::Neighbor, unit: u, char_start: cs, char_end: ce, surface });
+            return Some(NameMatch {
+                kind: MatchKind::Neighbor,
+                unit: u,
+                char_start: cs,
+                char_end: ce,
+                surface,
+            });
         }
     }
     None
@@ -245,7 +297,10 @@ pub fn match_name(units: &[Unit], cited: &[usize], neighbors: &[usize], name: &s
 /// True when the normalized `name` occurs anywhere in `units` (used to detect implied facts).
 pub fn appears_anywhere(units: &[Unit], name: &str) -> bool {
     let needle: Vec<char> = normalize(name).chars().collect();
-    !needle.is_empty() && units.iter().any(|u| find_exact(&u.norm.chars, &needle).is_some())
+    !needle.is_empty()
+        && units
+            .iter()
+            .any(|u| find_exact(&u.norm.chars, &needle).is_some())
 }
 
 /// Number of units that mention `name` exactly.
@@ -254,7 +309,10 @@ pub fn mention_count(units: &[Unit], name: &str) -> usize {
     if needle.is_empty() {
         return 0;
     }
-    units.iter().filter(|u| find_exact(&u.norm.chars, &needle).is_some()).count()
+    units
+        .iter()
+        .filter(|u| find_exact(&u.norm.chars, &needle).is_some())
+        .count()
 }
 
 /// Splits text into sentence units with their char offsets in `text`.
@@ -270,8 +328,14 @@ pub fn split_sentences(text: &str) -> Vec<(usize, usize)> {
             '.' | '!' | '?' | '。' | '？' | '！' => {
                 // `3.5` or `v1.2` are not sentence ends.
                 let next = chars.get(i + 1).copied();
-                let prev = if i > 0 { chars.get(i - 1).copied() } else { None };
-                !(c == '.' && prev.map(|p| p.is_ascii_digit()).unwrap_or(false) && next.map(|n| n.is_ascii_digit()).unwrap_or(false))
+                let prev = if i > 0 {
+                    chars.get(i - 1).copied()
+                } else {
+                    None
+                };
+                !(c == '.'
+                    && prev.map(|p| p.is_ascii_digit()).unwrap_or(false)
+                    && next.map(|n| n.is_ascii_digit()).unwrap_or(false))
                     && next.map(|n| n.is_whitespace()).unwrap_or(true)
             }
             _ => false,
@@ -333,7 +397,10 @@ mod tests {
 
     #[test]
     fn neighbor_match_only_when_cited_fails() {
-        let units = vec![Unit::new("Mina Park joined Lumen Labs."), Unit::new("She leads Aurora.")];
+        let units = vec![
+            Unit::new("Mina Park joined Lumen Labs."),
+            Unit::new("She leads Aurora."),
+        ];
         let m = match_name(&units, &[1], &[0], "Mina Park").unwrap();
         assert_eq!(m.kind, MatchKind::Neighbor);
         assert_eq!(m.surface, "Mina Park");
@@ -344,7 +411,11 @@ mod tests {
         let text = "Version 2.5 shipped. Next is 3.0!\nDone";
         let spans = split_sentences(text);
         assert_eq!(spans.len(), 3);
-        let first: String = text.chars().skip(spans[0].0).take(spans[0].1 - spans[0].0).collect();
+        let first: String = text
+            .chars()
+            .skip(spans[0].0)
+            .take(spans[0].1 - spans[0].0)
+            .collect();
         assert_eq!(first, "Version 2.5 shipped.");
     }
 }

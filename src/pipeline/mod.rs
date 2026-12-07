@@ -81,8 +81,11 @@ pub trait SchemaInducer: Send + Sync {
 }
 
 pub trait EntityResolver: Send + Sync {
-    fn resolve(&self, entities: Vec<Entity>, relations: Vec<Relation>)
-        -> (Vec<Entity>, Vec<Relation>);
+    fn resolve(
+        &self,
+        entities: Vec<Entity>,
+        relations: Vec<Relation>,
+    ) -> (Vec<Entity>, Vec<Relation>);
 }
 
 pub trait SchemaValidator: Send + Sync {
@@ -153,8 +156,9 @@ impl StrategyRegistry {
         } else {
             name
         };
-        self.strategies.get(key).cloned().ok_or_else(|| {
-            EngineError::BadRequest(format!("unknown extraction_strategy: '{key}'"))
-        })
+        self.strategies
+            .get(key)
+            .cloned()
+            .ok_or_else(|| EngineError::BadRequest(format!("unknown extraction_strategy: '{key}'")))
     }
 }

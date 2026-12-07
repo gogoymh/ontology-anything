@@ -90,11 +90,9 @@ async fn extract_sync(
                 content_type = field.content_type().map(|s| s.to_string());
 
                 let mut buf = Vec::new();
-                while let Some(chunk) = field
-                    .chunk()
-                    .await
-                    .map_err(|e| EngineError::BadRequest(format!("failed reading file field: {e}")))?
-                {
+                while let Some(chunk) = field.chunk().await.map_err(|e| {
+                    EngineError::BadRequest(format!("failed reading file field: {e}"))
+                })? {
                     if buf.len() + chunk.len() > max_bytes {
                         return Err(EngineError::PayloadTooLarge(format!(
                             "uploaded file exceeds sync limit of {} bytes",
@@ -116,14 +114,17 @@ async fn extract_sync(
         }
     }
 
-    let bytes = file_bytes.ok_or_else(|| {
-        EngineError::BadRequest("multipart field 'file' is required".to_string())
-    })?;
+    let bytes = file_bytes
+        .ok_or_else(|| EngineError::BadRequest("multipart field 'file' is required".to_string()))?;
 
     let result = engine
         .extract_sync_json(&bytes, filename, content_type, options)
         .await?;
-    Ok((StatusCode::OK, [(axum::http::header::CONTENT_TYPE, "application/json")], result))
+    Ok((
+        StatusCode::OK,
+        [(axum::http::header::CONTENT_TYPE, "application/json")],
+        result,
+    ))
 }
 
 async fn submit_job(

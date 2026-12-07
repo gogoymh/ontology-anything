@@ -8,15 +8,31 @@ use crate::html::html_to_blocks;
 use crate::{Document, Format, Locator, Role, Segment};
 
 const KNOWN: &[&str] = &[
-    "from", "to", "cc", "bcc", "subject", "date", "received", "return-path", "message-id", "mime-version",
-    "delivered-to", "reply-to", "sender", "in-reply-to", "references", "content-type",
+    "from",
+    "to",
+    "cc",
+    "bcc",
+    "subject",
+    "date",
+    "received",
+    "return-path",
+    "message-id",
+    "mime-version",
+    "delivered-to",
+    "reply-to",
+    "sender",
+    "in-reply-to",
+    "references",
+    "content-type",
 ];
 
 /// True when the bytes open with an RFC 822 header block naming at least two of the
 /// usual headers, one of them `From`, `Subject`, `Received` or `Message-ID`.
 pub(crate) fn looks_like_email(data: &[u8]) -> bool {
     let head = &data[..data.len().min(8192)];
-    let Ok(text) = std::str::from_utf8(head).or_else(|e| std::str::from_utf8(&head[..e.valid_up_to()])) else {
+    let Ok(text) =
+        std::str::from_utf8(head).or_else(|e| std::str::from_utf8(&head[..e.valid_up_to()]))
+    else {
         return false;
     };
     let mut seen = 0usize;
@@ -28,7 +44,9 @@ pub(crate) fn looks_like_email(data: &[u8]) -> bool {
         if line.starts_with([' ', '\t']) {
             continue;
         }
-        let Some((name, _)) = line.split_once(':') else { return false };
+        let Some((name, _)) = line.split_once(':') else {
+            return false;
+        };
         if name.is_empty() || name.contains(' ') || !name.is_ascii() {
             return false;
         }
@@ -51,29 +69,51 @@ struct Part {
 
 impl Part {
     fn header(&self, name: &str) -> Option<&str> {
-        self.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map(|(_, v)| v.as_str())
+        self.headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case(name))
+            .map(|(_, v)| v.as_str())
     }
 
     /// `(type/subtype, params)` from Content-Type, defaulting to text/plain.
     fn content_type(&self) -> (String, Vec<(String, String)>) {
         let raw = self.header("content-type").unwrap_or("text/plain");
         let mut it = raw.split(';');
-        let ty = it.next().unwrap_or("text/plain").trim().to_ascii_lowercase();
+        let ty = it
+            .next()
+            .unwrap_or("text/plain")
+            .trim()
+            .to_ascii_lowercase();
         (ty, params(it))
     }
 
     fn param(&self, header: &str, key: &str) -> Option<String> {
         let raw = self.header(header)?;
-        params(raw.split(';').skip(1)).into_iter().find(|(k, _)| k == key).map(|(_, v)| v)
+        params(raw.split(';').skip(1))
+            .into_iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v)
     }
 
     fn decoded_body(&self) -> Vec<u8> {
-        match self.header("content-transfer-encoding").map(|s| s.trim().to_ascii_lowercase()).as_deref() {
+        match self
+            .header("content-transfer-encoding")
+            .map(|s| s.trim().to_ascii_lowercase())
+            .as_deref()
+        {
             Some("base64") => {
-                let clean: Vec<u8> = self.body.iter().copied().filter(|b| !b.is_ascii_whitespace()).collect();
+                let clean: Vec<u8> = self
+                    .body
+                    .iter()
+                    .copied()
+                    .filter(|b| !b.is_ascii_whitespace())
+                    .collect();
                 base64::engine::general_purpose::STANDARD
                     .decode(&clean)
-                    .or_else(|_| base64::engine::general_purpose::STANDARD_NO_PAD.decode(clean.strip_suffix(b"=").unwrap_or(&clean)))
+                    .or_else(|_| {
+                        base64::engine::general_purpose::STANDARD_NO_PAD
+                            .decode(clean.strip_suffix(b"=").unwrap_or(&clean))
+                    })
                     .unwrap_or_else(|e| {
                         debug!(error = %e, "base64 body could not be decoded; kept raw");
                         self.body.clone()
@@ -94,14 +134,26 @@ fn params<'a>(it: impl Iterator<Item = &'a str>) -> Vec<(String, String)> {
     it.filter_map(|p| {
         let (k, v) = p.split_once('=')?;
         let v = v.trim().trim_matches('"').to_string();
-        Some((k.trim().to_ascii_lowercase().trim_end_matches('*').to_string(), v))
+        Some((
+            k.trim()
+                .to_ascii_lowercase()
+                .trim_end_matches('*')
+                .to_string(),
+            v,
+        ))
     })
     .collect()
 }
 
 fn split_header_body(data: &[u8]) -> (&[u8], &[u8]) {
-    let crlf = data.windows(4).position(|w| w == b"\r\n\r\n").map(|p| (p, p + 4));
-    let lf = data.windows(2).position(|w| w == b"\n\n").map(|p| (p, p + 2));
+    let crlf = data
+        .windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .map(|p| (p, p + 4));
+    let lf = data
+        .windows(2)
+        .position(|w| w == b"\n\n")
+        .map(|p| (p, p + 2));
     match (crlf, lf) {
         (Some(a), Some(b)) => {
             let (h, b) = if a.0 < b.0 { a } else { b };
@@ -126,7 +178,10 @@ fn parse_part(data: &[u8]) -> Part {
             headers.push((k.trim().to_string(), v.trim().to_string()));
         }
     }
-    Part { headers, body: body.to_vec() }
+    Part {
+        headers,
+        body: body.to_vec(),
+    }
 }
 
 /// Splits a multipart body on its boundary, dropping the preamble and epilogue.
@@ -152,7 +207,11 @@ fn split_multipart<'a>(body: &'a [u8], boundary: &str) -> Vec<&'a [u8]> {
         let e = starts.get(w + 1).copied().unwrap_or(body.len());
         let mut chunk = &body[s..e];
         // Drop the line break after the boundary and the one before the next.
-        while let Some(rest) = chunk.strip_prefix(b"\r").or_else(|| chunk.strip_prefix(b"\n")).or_else(|| chunk.strip_prefix(b" ")) {
+        while let Some(rest) = chunk
+            .strip_prefix(b"\r")
+            .or_else(|| chunk.strip_prefix(b"\n"))
+            .or_else(|| chunk.strip_prefix(b" "))
+        {
             chunk = rest;
         }
         let chunk = chunk.strip_suffix(b"\n").unwrap_or(chunk);
@@ -175,10 +234,21 @@ fn visit(part: &Part, found: &mut Found, depth: usize) {
         .param("content-disposition", "filename")
         .or_else(|| ps.iter().find(|(k, _)| k == "name").map(|(_, v)| v.clone()))
         .map(|n| decode_words(&n));
-    let attachment = part.header("content-disposition").map(|d| d.trim_start().to_ascii_lowercase().starts_with("attachment")).unwrap_or(false);
+    let attachment = part
+        .header("content-disposition")
+        .map(|d| {
+            d.trim_start()
+                .to_ascii_lowercase()
+                .starts_with("attachment")
+        })
+        .unwrap_or(false);
 
     if ty.starts_with("multipart/") && depth < 16 {
-        let Some(boundary) = ps.iter().find(|(k, _)| k == "boundary").map(|(_, v)| v.clone()) else {
+        let Some(boundary) = ps
+            .iter()
+            .find(|(k, _)| k == "boundary")
+            .map(|(_, v)| v.clone())
+        else {
             debug!("multipart part without a boundary skipped");
             return;
         };
@@ -188,13 +258,17 @@ fn visit(part: &Part, found: &mut Found, depth: usize) {
         return;
     }
     if attachment || (filename.is_some() && !ty.starts_with("text/")) {
-        found.attachments.push(filename.unwrap_or_else(|| format!("unnamed {ty}")));
+        found
+            .attachments
+            .push(filename.unwrap_or_else(|| format!("unnamed {ty}")));
         return;
     }
     match ty.as_str() {
         "text/plain" if found.plain.is_none() => found.plain = Some(part.text_body()),
         "text/html" if found.html.is_none() => found.html = Some(part.text_body()),
-        "message/rfc822" => found.attachments.push(filename.unwrap_or_else(|| "forwarded message".to_string())),
+        "message/rfc822" => found
+            .attachments
+            .push(filename.unwrap_or_else(|| "forwarded message".to_string())),
         _ if filename.is_some() => found.attachments.extend(filename),
         _ => debug!(content_type = %ty, "MIME part ignored"),
     }
@@ -216,29 +290,60 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
             }
         }
     }
-    doc.title = root.header("subject").map(decode_words).filter(|s| !s.trim().is_empty());
+    doc.title = root
+        .header("subject")
+        .map(decode_words)
+        .filter(|s| !s.trim().is_empty());
     if !header_lines.is_empty() {
-        doc.segments.push(Segment::text(Role::Headers, Locator { section: Some("headers".into()), ..Locator::default() }, header_lines.join("\n")));
+        doc.segments.push(Segment::text(
+            Role::Headers,
+            Locator {
+                section: Some("headers".into()),
+                ..Locator::default()
+            },
+            header_lines.join("\n"),
+        ));
     }
 
     let mut found = Found::default();
     visit(&root, &mut found, 0);
     let body = match (found.plain.filter(|p| !p.trim().is_empty()), found.html) {
         (Some(p), _) => Some(p.replace("\r\n", "\n").trim().to_string()),
-        (None, Some(h)) => Some(html_to_blocks(&h).into_iter().map(|b| b.text).collect::<Vec<_>>().join("\n")),
+        (None, Some(h)) => Some(
+            html_to_blocks(&h)
+                .into_iter()
+                .map(|b| b.text)
+                .collect::<Vec<_>>()
+                .join("\n"),
+        ),
         (None, None) => None,
     };
     if let Some(b) = body.filter(|b| !b.is_empty()) {
-        doc.segments.push(Segment::text(Role::Body, Locator { section: Some("body".into()), ..Locator::default() }, b));
+        doc.segments.push(Segment::text(
+            Role::Body,
+            Locator {
+                section: Some("body".into()),
+                ..Locator::default()
+            },
+            b,
+        ));
     }
     if !found.attachments.is_empty() {
         doc.segments.push(Segment::text(
             Role::Attachments,
-            Locator { section: Some("attachments".into()), ..Locator::default() },
+            Locator {
+                section: Some("attachments".into()),
+                ..Locator::default()
+            },
             format!("Attachments: {}", found.attachments.join(", ")),
         ));
     }
-    info!(headers = header_lines.len(), attachments = found.attachments.len(), segments = doc.segments.len(), "eml read");
+    info!(
+        headers = header_lines.len(),
+        attachments = found.attachments.len(),
+        segments = doc.segments.len(),
+        "eml read"
+    );
     Ok(doc)
 }
 
@@ -281,7 +386,9 @@ fn quoted_printable(input: &[u8], header: bool) -> Vec<u8> {
 fn decode_charset(bytes: &[u8], charset: Option<&str>) -> String {
     let cs = charset.unwrap_or("utf-8").trim().to_ascii_lowercase();
     match cs.as_str() {
-        "iso-8859-1" | "latin1" | "latin-1" | "windows-1252" | "cp1252" | "us-ascii" | "ascii" if std::str::from_utf8(bytes).is_err() => {
+        "iso-8859-1" | "latin1" | "latin-1" | "windows-1252" | "cp1252" | "us-ascii" | "ascii"
+            if std::str::from_utf8(bytes).is_err() =>
+        {
             bytes.iter().map(|&b| b as char).collect()
         }
         _ => String::from_utf8_lossy(bytes).into_owned(),
@@ -307,7 +414,9 @@ fn decode_words(s: &str) -> String {
             let (enc, r) = r.split_once('?')?;
             let (text, r) = r.split_once("?=")?;
             let bytes = match enc.to_ascii_uppercase().as_str() {
-                "B" => base64::engine::general_purpose::STANDARD.decode(text).ok()?,
+                "B" => base64::engine::general_purpose::STANDARD
+                    .decode(text)
+                    .ok()?,
                 "Q" => quoted_printable(text.as_bytes(), true),
                 _ => return None,
             };
@@ -336,13 +445,18 @@ mod tests {
 
     #[test]
     fn decodes_encoded_words_and_qp() {
-        assert_eq!(decode_words("=?UTF-8?B?7ZWc6riA?= =?UTF-8?Q?caf=C3=A9_ok?="), "한글café ok");
+        assert_eq!(
+            decode_words("=?UTF-8?B?7ZWc6riA?= =?UTF-8?Q?caf=C3=A9_ok?="),
+            "한글café ok"
+        );
         assert_eq!(quoted_printable(b"a=3Db=\r\nc", false), b"a=bc");
     }
 
     #[test]
     fn plain_text_is_not_mail() {
-        assert!(!looks_like_email(b"Subject: notes\nThis is just a text file."));
+        assert!(!looks_like_email(
+            b"Subject: notes\nThis is just a text file."
+        ));
         assert!(looks_like_email(b"From: a@b.c\nSubject: hi\n\nbody"));
     }
 }

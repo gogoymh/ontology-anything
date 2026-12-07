@@ -14,9 +14,12 @@ use ontology_engine::config::EngineConfig;
 use ontology_engine::error::Result;
 use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v5::{GroundedV5Config, GroundedV5Strategy};
-use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use ontology_engine::provider::{
+    CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities,
+};
 use ontology_engine::schema::{
-    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef, SchemaMode,
+    EntityTypeDef, ExtractionOptions, OntologySchema, OutputFormat, PropertyDef, RelationTypeDef,
+    SchemaMode,
 };
 
 struct SequencedProvider {
@@ -39,7 +42,11 @@ impl ModelProvider for SequencedProvider {
     }
 
     fn capabilities(&self, _model: Option<&str>) -> ProviderCapabilities {
-        ProviderCapabilities { vision: true, audio: true, structured_output: true }
+        ProviderCapabilities {
+            vision: true,
+            audio: true,
+            structured_output: true,
+        }
     }
 
     fn default_model_for(&self, _modality: Modality) -> String {
@@ -68,7 +75,12 @@ fn open_schema() -> OntologySchema {
     let mut name_prop = BTreeMap::new();
     name_prop.insert(
         "name".to_string(),
-        PropertyDef { prop_type: "string".to_string(), required: true, description: None, enum_values: None },
+        PropertyDef {
+            prop_type: "string".to_string(),
+            required: true,
+            description: None,
+            enum_values: None,
+        },
     );
     OntologySchema {
         entity_types: vec![
@@ -173,7 +185,12 @@ async fn v5_pass2_gleans_missed_facts_prunes_false_positives_and_applies_closure
         ..ExtractionOptions::default()
     };
     let out = engine
-        .extract_sync(text.as_bytes(), "bio.txt".into(), Some("text/plain".into()), opts)
+        .extract_sync(
+            text.as_bytes(),
+            "bio.txt".into(),
+            Some("text/plain".into()),
+            opts,
+        )
         .await
         .unwrap();
 
@@ -181,15 +198,32 @@ async fn v5_pass2_gleans_missed_facts_prunes_false_positives_and_applies_closure
     assert_eq!(out["meta"]["ai_calls"], 2);
 
     let ents = out["entities"].as_array().unwrap();
-    let names: Vec<&str> = ents.iter().map(|e| e["properties"]["name"].as_str().unwrap()).collect();
+    let names: Vec<&str> = ents
+        .iter()
+        .map(|e| e["properties"]["name"].as_str().unwrap())
+        .collect();
     assert!(names.contains(&"Jan de Vries"));
-    assert!(names.contains(&"Dutch"), "Pass-2 gleaned demonym should be present: {names:?}");
-    assert!(!names.contains(&"athlete"), "Pass-2 critic should have removed false-positive entity");
-    assert!(!names.contains(&"Hallucinated Person"), "Ungrounded Pass-2 addition must be held");
+    assert!(
+        names.contains(&"Dutch"),
+        "Pass-2 gleaned demonym should be present: {names:?}"
+    );
+    assert!(
+        !names.contains(&"athlete"),
+        "Pass-2 critic should have removed false-positive entity"
+    );
+    assert!(
+        !names.contains(&"Hallucinated Person"),
+        "Ungrounded Pass-2 addition must be held"
+    );
 
     let by_id: BTreeMap<&str, &str> = ents
         .iter()
-        .map(|e| (e["id"].as_str().unwrap(), e["properties"]["name"].as_str().unwrap()))
+        .map(|e| {
+            (
+                e["id"].as_str().unwrap(),
+                e["properties"]["name"].as_str().unwrap(),
+            )
+        })
         .collect();
     let rels: Vec<(&str, &str, &str)> = out["relations"]
         .as_array()
@@ -207,14 +241,27 @@ async fn v5_pass2_gleans_missed_facts_prunes_false_positives_and_applies_closure
     assert!(rels.contains(&("WORKS_FOR", "Jan de Vries", "Acme Corp")));
     assert!(rels.contains(&("CITIZEN_OF", "Jan de Vries", "Netherlands")));
     // Demonym-country co-projection from closure_v5:
-    assert!(rels.contains(&("CITIZEN_OF", "Jan de Vries", "Dutch")), "missing demonym projection: {rels:?}");
+    assert!(
+        rels.contains(&("CITIZEN_OF", "Jan de Vries", "Dutch")),
+        "missing demonym projection: {rels:?}"
+    );
     // Transitive WITHIN & compositional LOCATED_IN:
-    assert!(rels.contains(&("WITHIN", "Amsterdam", "Netherlands")), "missing transitive WITHIN: {rels:?}");
-    assert!(rels.contains(&("LOCATED_IN", "Acme Corp", "Netherlands")), "missing propagated LOCATED_IN: {rels:?}");
+    assert!(
+        rels.contains(&("WITHIN", "Amsterdam", "Netherlands")),
+        "missing transitive WITHIN: {rels:?}"
+    );
+    assert!(
+        rels.contains(&("LOCATED_IN", "Acme Corp", "Netherlands")),
+        "missing propagated LOCATED_IN: {rels:?}"
+    );
     // Held facts record both the critic removal and the hallucinated addition:
     let held = out["held"].as_array().unwrap();
-    assert!(held.iter().any(|h| h["name"] == "athlete" && h["reason"] == "low_agreement"));
-    assert!(held.iter().any(|h| h["name"] == "Hallucinated Person" && h["reason"] == "evidence_not_found"));
+    assert!(held
+        .iter()
+        .any(|h| h["name"] == "athlete" && h["reason"] == "low_agreement"));
+    assert!(held
+        .iter()
+        .any(|h| h["name"] == "Hallucinated Person" && h["reason"] == "evidence_not_found"));
 }
 
 #[tokio::test]
@@ -252,20 +299,37 @@ async fn v5_coalesces_adjacent_hangul_locations_and_blocks_distant_relations() {
         ..ExtractionOptions::default()
     };
     let out = engine
-        .extract_sync(text.as_bytes(), "ko.txt".into(), Some("text/plain".into()), opts)
+        .extract_sync(
+            text.as_bytes(),
+            "ko.txt".into(),
+            Some("text/plain".into()),
+            opts,
+        )
         .await
         .unwrap();
 
     let ents = out["entities"].as_array().unwrap();
-    let names: Vec<&str> = ents.iter().map(|e| e["properties"]["name"].as_str().unwrap()).collect();
+    let names: Vec<&str> = ents
+        .iter()
+        .map(|e| e["properties"]["name"].as_str().unwrap())
+        .collect();
     assert!(
         names.contains(&"경기 수원시 팔달구 매교동"),
         "expected coalesced Hangul compound location, got: {names:?}"
     );
-    assert!(!names.contains(&"경기"), "sub-location should be absorbed: {names:?}");
-    assert!(names.contains(&"박"), "honorific '박씨' should canonicalize to '박': {names:?}");
+    assert!(
+        !names.contains(&"경기"),
+        "sub-location should be absorbed: {names:?}"
+    );
+    assert!(
+        names.contains(&"박"),
+        "honorific '박씨' should canonicalize to '박': {names:?}"
+    );
 
     // Distant relation (s1 -> s5, 4 sentences apart) must be blocked by strict_relation_locality.
     let rels = out["relations"].as_array().unwrap();
-    assert!(rels.is_empty(), "expected distant s1->s5 relation to be held, got: {rels:?}");
+    assert!(
+        rels.is_empty(),
+        "expected distant s1->s5 relation to be held, got: {rels:?}"
+    );
 }

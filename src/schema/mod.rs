@@ -316,7 +316,17 @@ pub fn is_valid_property_type(t: &str) -> bool {
     }
     matches!(
         t.to_lowercase().as_str(),
-        "string" | "text" | "integer" | "int" | "number" | "float" | "boolean" | "bool" | "date"
-            | "datetime" | "array" | "object"
+        "string"
+            | "text"
+            | "integer"
+            | "int"
+            | "number"
+            | "float"
+            | "boolean"
+            | "bool"
+            | "date"
+            | "datetime"
+            | "array"
+            | "object"
     )
 }

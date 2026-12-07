@@ -7,15 +7,26 @@ use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// A ZIP with the given entries; `mimetype` is stored first and uncompressed (EPUB rule).
 pub fn zip_of(entries: &[(&str, String)]) -> Vec<u8> {
     let mut w = ZipWriter::new(Cursor::new(Vec::new()));
     for (name, body) in entries {
-        let method = if *name == "mimetype" { CompressionMethod::Stored } else { CompressionMethod::Deflated };
-        w.start_file(*name, SimpleFileOptions::default().compression_method(method)).unwrap();
+        let method = if *name == "mimetype" {
+            CompressionMethod::Stored
+        } else {
+            CompressionMethod::Deflated
+        };
+        w.start_file(
+            *name,
+            SimpleFileOptions::default().compression_method(method),
+        )
+        .unwrap();
         w.write_all(body.as_bytes()).unwrap();
     }
     w.finish().unwrap().into_inner()
@@ -33,14 +44,20 @@ pub fn docx(paras: &[(&str, &str)], table: &[&[&str]]) -> Vec<u8> {
         if !style.is_empty() {
             body.push_str(&format!(r#"<w:pPr><w:pStyle w:val="{style}"/></w:pPr>"#));
         }
-        body.push_str(&format!(r#"<w:r><w:t xml:space="preserve">{}</w:t></w:r></w:p>"#, esc(text)));
+        body.push_str(&format!(
+            r#"<w:r><w:t xml:space="preserve">{}</w:t></w:r></w:p>"#,
+            esc(text)
+        ));
     }
     if !table.is_empty() {
         body.push_str("<w:tbl>");
         for row in table {
             body.push_str("<w:tr>");
             for cell in *row {
-                body.push_str(&format!("<w:tc><w:p><w:r><w:t>{}</w:t></w:r></w:p></w:tc>", esc(cell)));
+                body.push_str(&format!(
+                    "<w:tc><w:p><w:r><w:t>{}</w:t></w:r></w:p></w:tc>",
+                    esc(cell)
+                ));
             }
             body.push_str("</w:tr>");
         }
@@ -50,8 +67,18 @@ pub fn docx(paras: &[(&str, &str)], table: &[&[&str]]) -> Vec<u8> {
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr/></w:body></w:document>"#
     );
     zip_of(&[
-        ("[Content_Types].xml", format!(r#"{CT_HEAD}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>"#)),
-        ("_rels/.rels", format!(r#"{RELS_HEAD}<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>"#)),
+        (
+            "[Content_Types].xml",
+            format!(
+                r#"{CT_HEAD}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>"#
+            ),
+        ),
+        (
+            "_rels/.rels",
+            format!(
+                r#"{RELS_HEAD}<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>"#
+            ),
+        ),
         ("word/document.xml", document),
     ])
 }
@@ -75,7 +102,11 @@ pub fn pptx(slides: &[(&[&str], Option<&str>)]) -> Vec<u8> {
     ct.push_str(r#"<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>"#);
     for (i, (lines, notes)) in slides.iter().enumerate() {
         let file_no = n - i;
-        ids.push_str(&format!(r#"<p:sldId id="{}" r:id="rId{}"/>"#, 256 + i, i + 1));
+        ids.push_str(&format!(
+            r#"<p:sldId id="{}" r:id="rId{}"/>"#,
+            256 + i,
+            i + 1
+        ));
         prels.push_str(&format!(
             r#"<Relationship Id="rId{}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide{file_no}.xml"/>"#,
             i + 1
@@ -103,7 +134,10 @@ pub fn pptx(slides: &[(&[&str], Option<&str>)]) -> Vec<u8> {
     entries.push(("ppt/presentation.xml".into(), format!(r#"<?xml version="1.0"?><p:presentation {ns}><p:sldIdLst>{ids}</p:sldIdLst></p:presentation>"#)));
     entries.push(("ppt/_rels/presentation.xml.rels".into(), prels));
     entries.push(("[Content_Types].xml".into(), ct));
-    let refs: Vec<(&str, String)> = entries.iter().map(|(a, b)| (a.as_str(), b.clone())).collect();
+    let refs: Vec<(&str, String)> = entries
+        .iter()
+        .map(|(a, b)| (a.as_str(), b.clone()))
+        .collect();
     zip_of(&refs)
 }
 
@@ -138,7 +172,12 @@ pub fn xlsx(sheets: &[(&str, &[&[&str]])]) -> Vec<u8> {
             format!("xl/worksheets/sheet{}.xml", si + 1),
             format!(r#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>{data}</sheetData></worksheet>"#),
         ));
-        wb_sheets.push_str(&format!(r#"<sheet name="{}" sheetId="{}" r:id="rId{}"/>"#, esc(name), si + 1, si + 1));
+        wb_sheets.push_str(&format!(
+            r#"<sheet name="{}" sheetId="{}" r:id="rId{}"/>"#,
+            esc(name),
+            si + 1,
+            si + 1
+        ));
         wrels.push_str(&format!(
             r#"<Relationship Id="rId{}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{}.xml"/>"#,
             si + 1,
@@ -146,7 +185,10 @@ pub fn xlsx(sheets: &[(&str, &[&[&str]])]) -> Vec<u8> {
         ));
     }
     wrels.push_str("</Relationships>");
-    let sst: String = shared.iter().map(|s| format!("<si><t>{}</t></si>", esc(s))).collect();
+    let sst: String = shared
+        .iter()
+        .map(|s| format!("<si><t>{}</t></si>", esc(s)))
+        .collect();
     entries.push(("xl/sharedStrings.xml".into(), format!(r#"<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{sst}</sst>"#)));
     entries.push((
         "xl/workbook.xml".into(),
@@ -157,7 +199,10 @@ pub fn xlsx(sheets: &[(&str, &[&[&str]])]) -> Vec<u8> {
         "[Content_Types].xml".into(),
         format!(r#"{CT_HEAD}<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>"#),
     ));
-    let refs: Vec<(&str, String)> = entries.iter().map(|(a, b)| (a.as_str(), b.clone())).collect();
+    let refs: Vec<(&str, String)> = entries
+        .iter()
+        .map(|(a, b)| (a.as_str(), b.clone()))
+        .collect();
     zip_of(&refs)
 }
 
@@ -178,7 +223,10 @@ pub fn epub(title: &str, chapters: &[(&str, &[&str])]) -> Vec<u8> {
             format!("OEBPS/text/ch{}.xhtml", i + 1),
             format!(r#"<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>{0}</title></head><body><h1>{0}</h1>{body}</body></html>"#, esc(h)),
         ));
-        manifest.push_str(&format!(r#"<item id="c{0}" href="text/ch{0}.xhtml" media-type="application/xhtml+xml"/>"#, i + 1));
+        manifest.push_str(&format!(
+            r#"<item id="c{0}" href="text/ch{0}.xhtml" media-type="application/xhtml+xml"/>"#,
+            i + 1
+        ));
         spine.push_str(&format!(r#"<itemref idref="c{}"/>"#, i + 1));
     }
     entries.push((
@@ -188,7 +236,10 @@ pub fn epub(title: &str, chapters: &[(&str, &[&str])]) -> Vec<u8> {
             esc(title)
         ),
     ));
-    let refs: Vec<(&str, String)> = entries.iter().map(|(a, b)| (a.as_str(), b.clone())).collect();
+    let refs: Vec<(&str, String)> = entries
+        .iter()
+        .map(|(a, b)| (a.as_str(), b.clone()))
+        .collect();
     zip_of(&refs)
 }
 
@@ -199,7 +250,9 @@ pub fn pdf(pages: &[Option<&[&str]>]) -> Vec<u8> {
     // 1: catalog, 2: pages, 3: font; pages follow.
     let n = pages.len();
     let first_page = 4;
-    let kids: Vec<String> = (0..n).map(|i| format!("{} 0 R", first_page + i * 3)).collect();
+    let kids: Vec<String> = (0..n)
+        .map(|i| format!("{} 0 R", first_page + i * 3))
+        .collect();
     objs.push(b"<< /Type /Catalog /Pages 2 0 R >>".to_vec());
     objs.push(format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" ")).into_bytes());
     objs.push(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>".to_vec());
@@ -211,14 +264,19 @@ pub fn pdf(pages: &[Option<&[&str]>]) -> Vec<u8> {
             Some(lines) => {
                 let mut cs = String::from("BT /F1 12 Tf 72 720 Td 14 TL\n");
                 for l in *lines {
-                    let e = l.replace('\\', "\\\\").replace('(', "\\(").replace(')', "\\)");
+                    let e = l
+                        .replace('\\', "\\\\")
+                        .replace('(', "\\(")
+                        .replace(')', "\\)");
                     cs.push_str(&format!("({e}) Tj T*\n"));
                 }
                 cs.push_str("ET");
                 objs.push(
                     format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents {content_id} 0 R >>").into_bytes(),
                 );
-                objs.push(format!("<< /Length {} >>\nstream\n{cs}\nendstream", cs.len()).into_bytes());
+                objs.push(
+                    format!("<< /Length {} >>\nstream\n{cs}\nendstream", cs.len()).into_bytes(),
+                );
                 objs.push(b"<< >>".to_vec());
             }
             None => {
@@ -226,7 +284,9 @@ pub fn pdf(pages: &[Option<&[&str]>]) -> Vec<u8> {
                 objs.push(
                     format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im1 {extra_id} 0 R >> >> /Contents {content_id} 0 R >>").into_bytes(),
                 );
-                objs.push(format!("<< /Length {} >>\nstream\n{cs}\nendstream", cs.len()).into_bytes());
+                objs.push(
+                    format!("<< /Length {} >>\nstream\n{cs}\nendstream", cs.len()).into_bytes(),
+                );
                 let (w, h) = (48usize, 48usize);
                 let pixels: Vec<u8> = (0..w * h).map(|p| ((p % w) * 5) as u8).collect();
                 let mut img = format!("<< /Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace /DeviceGray /BitsPerComponent 8 /Length {} >>\nstream\n", pixels.len()).into_bytes();
@@ -249,7 +309,13 @@ pub fn pdf(pages: &[Option<&[&str]>]) -> Vec<u8> {
     for off in offsets {
         out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
     }
-    out.extend_from_slice(format!("trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).as_bytes());
+    out.extend_from_slice(
+        format!(
+            "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n",
+            objs.len() + 1
+        )
+        .as_bytes(),
+    );
     out
 }
 
@@ -296,7 +362,13 @@ pub fn pdf_placed(items: &[(f64, f64, f64, &str)]) -> Vec<u8> {
     for off in offsets {
         out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
     }
-    out.extend_from_slice(format!("trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).as_bytes());
+    out.extend_from_slice(
+        format!(
+            "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n",
+            objs.len() + 1
+        )
+        .as_bytes(),
+    );
     out
 }
 
@@ -344,8 +416,15 @@ pub fn eml() -> String {
 /// table; a page header that readers must skip comes first.
 pub fn hwpx(title: &str, paras: &[(&str, &str)], table: &[&[&str]]) -> Vec<u8> {
     const NS: &str = r#"xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section""#;
-    let p = |style: u32, inner: &str| format!(r#"<hp:p paraPrIDRef="0" styleIDRef="{style}"><hp:run charPrIDRef="0">{inner}</hp:run></hp:p>"#);
-    let mut body = p(0, r#"<hp:ctrl><hp:header><hp:subList><hp:p styleIDRef="0"><hp:run><hp:t>Page header</hp:t></hp:run></hp:p></hp:subList></hp:header></hp:ctrl>"#);
+    let p = |style: u32, inner: &str| {
+        format!(
+            r#"<hp:p paraPrIDRef="0" styleIDRef="{style}"><hp:run charPrIDRef="0">{inner}</hp:run></hp:p>"#
+        )
+    };
+    let mut body = p(
+        0,
+        r#"<hp:ctrl><hp:header><hp:subList><hp:p styleIDRef="0"><hp:run><hp:t>Page header</hp:t></hp:run></hp:p></hp:subList></hp:header></hp:ctrl>"#,
+    );
     for (style, text) in paras {
         let id = match *style {
             "Outline1" => 1,
@@ -370,7 +449,11 @@ pub fn hwpx(title: &str, paras: &[(&str, &str)], table: &[&[&str]]) -> Vec<u8> {
         t.push_str("</hp:tbl>");
         body.push_str(&p(0, &t));
     }
-    let style = |id: u32, name: &str, eng: &str| format!(r#"<hh:style id="{id}" type="PARA" name="{name}" engName="{eng}" paraPrIDRef="0"/>"#);
+    let style = |id: u32, name: &str, eng: &str| {
+        format!(
+            r#"<hh:style id="{id}" type="PARA" name="{name}" engName="{eng}" paraPrIDRef="0"/>"#
+        )
+    };
     zip_of(&[
         ("mimetype", "application/hwp+zip".into()),
         ("version.xml", r#"<?xml version="1.0" encoding="UTF-8"?><hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" major="5" minor="1"/>"#.into()),
@@ -462,7 +545,14 @@ pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
         start: u32,
         size: u32,
     }
-    let mut dir = vec![E { name: "Root Entry".into(), kind: 5, child: FREE, right: FREE, start: END, size: 0 }];
+    let mut dir = vec![E {
+        name: "Root Entry".into(),
+        kind: 5,
+        child: FREE,
+        right: FREE,
+        start: END,
+        size: 0,
+    }];
     let mut last_child: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
     let mut storages: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
     let mut link = |dir: &mut Vec<E>, parent: usize, e: E| -> usize {
@@ -480,13 +570,35 @@ pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
         let parts: Vec<&str> = path.split('/').collect();
         for (i, part) in parts.iter().enumerate() {
             if i + 1 == parts.len() {
-                stream_ids.push(link(&mut dir, parent, E { name: part.to_string(), kind: 2, child: FREE, right: FREE, start: END, size: 0 }));
+                stream_ids.push(link(
+                    &mut dir,
+                    parent,
+                    E {
+                        name: part.to_string(),
+                        kind: 2,
+                        child: FREE,
+                        right: FREE,
+                        start: END,
+                        size: 0,
+                    },
+                ));
             } else {
                 let key = parts[..=i].join("/");
                 parent = match storages.get(&key) {
                     Some(&id) => id,
                     None => {
-                        let id = link(&mut dir, parent, E { name: part.to_string(), kind: 1, child: FREE, right: FREE, start: END, size: 0 });
+                        let id = link(
+                            &mut dir,
+                            parent,
+                            E {
+                                name: part.to_string(),
+                                kind: 1,
+                                child: FREE,
+                                right: FREE,
+                                start: END,
+                                size: 0,
+                            },
+                        );
                         storages.insert(key, id);
                         id
                     }
@@ -506,7 +618,11 @@ pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
             let mut s = chunk.to_vec();
             s.resize(512, 0);
             sectors.push(s);
-            fat.push(if i + 1 == n { END } else { first + i as u32 + 1 });
+            fat.push(if i + 1 == n {
+                END
+            } else {
+                first + i as u32 + 1
+            });
         }
         first
     };
@@ -518,7 +634,11 @@ pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
             let first = (mini.len() / 64) as u32;
             let n = data.len().div_ceil(64).max(1);
             for i in 0..n {
-                minifat.push(if i + 1 == n { END } else { first + i as u32 + 1 });
+                minifat.push(if i + 1 == n {
+                    END
+                } else {
+                    first + i as u32 + 1
+                });
             }
             mini.extend_from_slice(data);
             mini.resize((first as usize + n) * 64, 0);
@@ -573,7 +693,11 @@ pub fn cfb(streams: &[(&str, Vec<u8>)]) -> Vec<u8> {
     h[0x40..0x44].copy_from_slice(&n_minifat.to_le_bytes());
     h[0x44..0x48].copy_from_slice(&END.to_le_bytes());
     for i in 0..109 {
-        let v = if i < n_fat { fat_start + i as u32 } else { FREE };
+        let v = if i < n_fat {
+            fat_start + i as u32
+        } else {
+            FREE
+        };
         h[0x4C + i * 4..0x50 + i * 4].copy_from_slice(&v.to_le_bytes());
     }
     let mut out = h;
@@ -603,7 +727,11 @@ pub fn hwp5(paras: &[(&str, &str)], table: &[&[&str]], opts: HwpOpts) -> Vec<u8>
     header.resize(256, 0);
 
     let mut doc_info = Vec::new();
-    for (name, eng) in [("바탕글", "Normal"), ("개요 1", "Outline 1"), ("개요 2", "Outline 2")] {
+    for (name, eng) in [
+        ("바탕글", "Normal"),
+        ("개요 1", "Outline 1"),
+        ("개요 2", "Outline 2"),
+    ] {
         let mut b = Vec::new();
         for s in [name, eng] {
             b.extend_from_slice(&(s.encode_utf16().count() as u16).to_le_bytes());
@@ -644,17 +772,29 @@ pub fn hwp5(paras: &[(&str, &str)], table: &[&[&str]], opts: HwpOpts) -> Vec<u8>
     }
     if opts.large {
         for i in 0..80 {
-            hwp_para(&mut sec, 0, 0, &hwp_text(&format!("Filler paragraph number {i} keeps the section large.")));
+            hwp_para(
+                &mut sec,
+                0,
+                0,
+                &hwp_text(&format!(
+                    "Filler paragraph number {i} keeps the section large."
+                )),
+            );
         }
     }
     let pack = |b: Vec<u8>| {
         if opts.compressed {
-            let mut e = flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::default());
+            let mut e =
+                flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::default());
             e.write_all(&b).unwrap();
             e.finish().unwrap()
         } else {
             b
         }
     };
-    cfb(&[("FileHeader", header), ("DocInfo", pack(doc_info)), ("BodyText/Section0", pack(sec))])
+    cfb(&[
+        ("FileHeader", header),
+        ("DocInfo", pack(doc_info)),
+        ("BodyText/Section0", pack(sec)),
+    ])
 }

@@ -1,7 +1,7 @@
 pub mod api;
 pub mod bench;
-pub mod cli;
 pub mod cache;
+pub mod cli;
 pub mod config;
 pub mod dataset;
 pub mod error;

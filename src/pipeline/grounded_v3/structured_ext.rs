@@ -61,29 +61,51 @@ pub fn detect_and_parse_extended(text: &str, mime: &str) -> Option<ParsedExtende
         || (trimmed.contains("<table") && trimmed.contains("</table>"))
     {
         if let Some(tables) = parse_html_tables(text) {
-            return Some(ParsedExtended { kind: ExtendedKind::Html, tables, prose: vec![] });
+            return Some(ParsedExtended {
+                kind: ExtendedKind::Html,
+                tables,
+                prose: vec![],
+            });
         }
     }
 
     // 2. XML records
-    if mime_l.contains("xml") || trimmed.starts_with("<?xml") || (trimmed.starts_with('<') && !trimmed.starts_with("<!")) {
+    if mime_l.contains("xml")
+        || trimmed.starts_with("<?xml")
+        || (trimmed.starts_with('<') && !trimmed.starts_with("<!"))
+    {
         if let Some(tables) = parse_xml_records(text) {
-            return Some(ParsedExtended { kind: ExtendedKind::Xml, tables, prose: vec![] });
+            return Some(ParsedExtended {
+                kind: ExtendedKind::Xml,
+                tables,
+                prose: vec![],
+            });
         }
     }
 
     // 3. TOML array-of-tables (`[[records]]`)
-    if mime_l.contains("toml") || text.lines().any(|l| {
-        let t = l.trim();
-        t.starts_with("[[") && t.ends_with("]]") && t.len() > 4
-    }) {
+    if mime_l.contains("toml")
+        || text.lines().any(|l| {
+            let t = l.trim();
+            t.starts_with("[[") && t.ends_with("]]") && t.len() > 4
+        })
+    {
         if let Some(tables) = parse_toml_tables(text) {
-            return Some(ParsedExtended { kind: ExtendedKind::Toml, tables, prose: vec![] });
+            return Some(ParsedExtended {
+                kind: ExtendedKind::Toml,
+                tables,
+                prose: vec![],
+            });
         }
     }
 
     // 4. Existing v2 formats (CSV/TSV, JSON, JSONL, YAML, Markdown)
-    if let Some(ParsedStructured { kind, tables, prose }) = structured::detect_and_parse(text, mime) {
+    if let Some(ParsedStructured {
+        kind,
+        tables,
+        prose,
+    }) = structured::detect_and_parse(text, mime)
+    {
         let ek = match kind {
             StructuredKind::Csv => ExtendedKind::Csv,
             StructuredKind::Json => ExtendedKind::Json,
@@ -91,7 +113,11 @@ pub fn detect_and_parse_extended(text: &str, mime: &str) -> Option<ParsedExtende
             StructuredKind::Yaml => ExtendedKind::Yaml,
             StructuredKind::Markdown => ExtendedKind::Markdown,
         };
-        return Some(ParsedExtended { kind: ek, tables, prose });
+        return Some(ParsedExtended {
+            kind: ek,
+            tables,
+            prose,
+        });
     }
     None
 }
@@ -118,7 +144,11 @@ pub fn try_stream_yaml(
 ) -> Option<(Vec<String>, HeaderMapping, usize)> {
     let mime_l = mime.to_ascii_lowercase();
     let trimmed = text.trim_start();
-    if !(mime_l.contains("yaml") || mime_l.contains("yml") || trimmed.starts_with("---\n") || trimmed.starts_with("---\r\n")) {
+    if !(mime_l.contains("yaml")
+        || mime_l.contains("yml")
+        || trimmed.starts_with("---\n")
+        || trimmed.starts_with("---\r\n"))
+    {
         return None;
     }
     // Probe first record to discover headers; bail out on nested/grouped YAML (falls back to full parser).
@@ -153,7 +183,9 @@ pub fn try_stream_yaml(
         return None;
     }
     let mapping = structured::deterministic_mapping(&headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none()) || !structured::ambiguous_pairs(&mapping, schema).is_empty() {
+    if mapping.columns.iter().any(|c| c.is_none())
+        || !structured::ambiguous_pairs(&mapping, schema).is_empty()
+    {
         return None;
     }
 
@@ -189,9 +221,16 @@ pub fn try_stream_yaml(
             let val = v.trim().trim_matches('"').trim_matches('\'');
             if !val.is_empty() {
                 if let Some(col) = headers.iter().position(|h| h == key) {
-                    let cs = line.find(val).map(|b| char_offset + line[..b].chars().count()).unwrap_or(char_offset);
+                    let cs = line
+                        .find(val)
+                        .map(|b| char_offset + line[..b].chars().count())
+                        .unwrap_or(char_offset);
                     let ce = cs + val.chars().count();
-                    row_buf[col] = Some(StreamCell { value: val.to_string(), char_start: cs, char_end: ce });
+                    row_buf[col] = Some(StreamCell {
+                        value: val.to_string(),
+                        char_start: cs,
+                        char_end: ce,
+                    });
                 }
             }
         }
@@ -213,7 +252,10 @@ pub fn try_stream_jsonl(
 ) -> Option<(Vec<String>, HeaderMapping, usize)> {
     let mime_l = mime.to_ascii_lowercase();
     let trimmed = text.trim_start();
-    if !(mime_l.contains("ndjson") || mime_l.contains("jsonl") || (trimmed.starts_with('{') && trimmed.contains("\n{"))) {
+    if !(mime_l.contains("ndjson")
+        || mime_l.contains("jsonl")
+        || (trimmed.starts_with('{') && trimmed.contains("\n{")))
+    {
         return None;
     }
     let first_line = text.lines().find(|l| !l.trim().is_empty())?;
@@ -224,7 +266,9 @@ pub fn try_stream_jsonl(
     }
     let headers: Vec<String> = obj.keys().cloned().collect();
     let mapping = structured::deterministic_mapping(&headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none()) || !structured::ambiguous_pairs(&mapping, schema).is_empty() {
+    if mapping.columns.iter().any(|c| c.is_none())
+        || !structured::ambiguous_pairs(&mapping, schema).is_empty()
+    {
         return None;
     }
 
@@ -239,7 +283,8 @@ pub fn try_stream_jsonl(
             char_offset = next_offset;
             continue;
         }
-        let Ok(serde_json::Value::Object(map)) = serde_json::from_str::<serde_json::Value>(line) else {
+        let Ok(serde_json::Value::Object(map)) = serde_json::from_str::<serde_json::Value>(line)
+        else {
             return None;
         };
         row_buf.clear();
@@ -251,9 +296,16 @@ pub fn try_stream_jsonl(
                 _ => None,
             });
             row_buf.push(cell.map(|val| {
-                let cs = line.find(&val).map(|b| char_offset + line[..b].chars().count()).unwrap_or(char_offset);
+                let cs = line
+                    .find(&val)
+                    .map(|b| char_offset + line[..b].chars().count())
+                    .unwrap_or(char_offset);
                 let ce = cs + val.chars().count();
-                StreamCell { value: val, char_start: cs, char_end: ce }
+                StreamCell {
+                    value: val,
+                    char_start: cs,
+                    char_end: ce,
+                }
             }));
         }
         on_row(&row_buf);
@@ -282,7 +334,9 @@ pub fn try_stream_csv(
         return None;
     }
     let mapping = structured::deterministic_mapping(&headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none()) || !structured::ambiguous_pairs(&mapping, schema).is_empty() {
+    if mapping.columns.iter().any(|c| c.is_none())
+        || !structured::ambiguous_pairs(&mapping, schema).is_empty()
+    {
         // Needs LLM header mapping; fall back to full table path.
         return None;
     }
@@ -344,10 +398,17 @@ fn detect_delim(first_line: &str) -> u8 {
 fn split_csv_line_values(line: &str, delim: u8) -> Vec<String> {
     let mut out = Vec::new();
     parse_csv_line_cells(line, delim, 0, &mut out);
-    out.into_iter().map(|c| c.map(|x| x.value).unwrap_or_default()).collect()
+    out.into_iter()
+        .map(|c| c.map(|x| x.value).unwrap_or_default())
+        .collect()
 }
 
-fn parse_csv_line_cells(line: &str, delim: u8, base_char: usize, out: &mut Vec<Option<StreamCell>>) {
+fn parse_csv_line_cells(
+    line: &str,
+    delim: u8,
+    base_char: usize,
+    out: &mut Vec<Option<StreamCell>>,
+) {
     let bytes = line.as_bytes();
     let mut i = 0usize;
     let mut cur_char = base_char;
@@ -403,10 +464,16 @@ fn parse_csv_line_cells(line: &str, delim: u8, base_char: usize, out: &mut Vec<O
         } else {
             let cs = fstart_char + lead_chars;
             let ce = cs + trimmed.chars().count();
-            out.push(Some(StreamCell { value: trimmed.to_string(), char_start: cs, char_end: ce }));
+            out.push(Some(StreamCell {
+                value: trimmed.to_string(),
+                char_start: cs,
+                char_end: ce,
+            }));
         }
         if i >= bytes.len() {
-            if bytes.last() == Some(&delim) && out.len() == line.bytes().filter(|&x| x == delim).count() {
+            if bytes.last() == Some(&delim)
+                && out.len() == line.bytes().filter(|&x| x == delim).count()
+            {
                 out.push(None);
             }
             break;
@@ -445,7 +512,9 @@ pub fn parse_xml_records(text: &str) -> Option<Vec<Table>> {
     let mut row_tag: Option<String> = None;
 
     while i < len {
-        let Some(lt_rel) = text[i..].find('<') else { break };
+        let Some(lt_rel) = text[i..].find('<') else {
+            break;
+        };
         let lt = i + lt_rel;
         if lt + 1 >= len {
             break;
@@ -466,7 +535,9 @@ pub fn parse_xml_records(text: &str) -> Option<Vec<Table>> {
                 break;
             }
         }
-        let Some(gt_rel) = text[lt..].find('>') else { break };
+        let Some(gt_rel) = text[lt..].find('>') else {
+            break;
+        };
         let gt = lt + gt_rel;
         let tag_inner = text[lt + 1..gt].trim();
         if tag_inner.is_empty() {
@@ -540,7 +611,9 @@ pub fn parse_html_tables(text: &str) -> Option<Vec<Table>> {
 
     while let Some(t_rel) = lower[pos..].find("<table") {
         let t_start = pos + t_rel;
-        let Some(t_end_rel) = lower[t_start..].find("</table>") else { break };
+        let Some(t_end_rel) = lower[t_start..].find("</table>") else {
+            break;
+        };
         let t_end = t_start + t_end_rel + "</table>".len();
         if let Some(tbl) = parse_single_html_table(text, &lower, t_start, t_end) {
             tables.push(tbl);
@@ -571,9 +644,13 @@ fn parse_single_html_table(text: &str, lower: &str, start: usize, end: usize) ->
 
     while let Some(tr_rel) = lower[pos..end].find("<tr") {
         let tr_open = pos + tr_rel;
-        let Some(tr_gt) = lower[tr_open..end].find('>') else { break };
+        let Some(tr_gt) = lower[tr_open..end].find('>') else {
+            break;
+        };
         let tr_body_start = tr_open + tr_gt + 1;
-        let Some(tr_close_rel) = lower[tr_body_start..end].find("</tr>") else { break };
+        let Some(tr_close_rel) = lower[tr_body_start..end].find("</tr>") else {
+            break;
+        };
         let tr_body_end = tr_body_start + tr_close_rel;
 
         let mut is_header_row = false;
@@ -583,7 +660,13 @@ fn parse_single_html_table(text: &str, lower: &str, start: usize, end: usize) ->
             let next_th = lower[cpos..tr_body_end].find("<th");
             let next_td = lower[cpos..tr_body_end].find("<td");
             let (cell_rel, is_th) = match (next_th, next_td) {
-                (Some(a), Some(b)) => if a < b { (a, true) } else { (b, false) },
+                (Some(a), Some(b)) => {
+                    if a < b {
+                        (a, true)
+                    } else {
+                        (b, false)
+                    }
+                }
                 (Some(a), None) => (a, true),
                 (None, Some(b)) => (b, false),
                 (None, None) => break,
@@ -592,10 +675,14 @@ fn parse_single_html_table(text: &str, lower: &str, start: usize, end: usize) ->
                 is_header_row = true;
             }
             let c_open = cpos + cell_rel;
-            let Some(c_gt) = lower[c_open..tr_body_end].find('>') else { break };
+            let Some(c_gt) = lower[c_open..tr_body_end].find('>') else {
+                break;
+            };
             let c_body = c_open + c_gt + 1;
             let close_tag = if is_th { "</th>" } else { "</td>" };
-            let Some(c_close_rel) = lower[c_body..tr_body_end].find(close_tag) else { break };
+            let Some(c_close_rel) = lower[c_body..tr_body_end].find(close_tag) else {
+                break;
+            };
             let c_end = c_body + c_close_rel;
             let raw = strip_inner_tags(&text[c_body..c_end]);
             let lead = raw.len() - raw.trim_start().len();
@@ -615,7 +702,13 @@ fn parse_single_html_table(text: &str, lower: &str, start: usize, end: usize) ->
                 rows.push(
                     cells
                         .into_iter()
-                        .map(|(v, cs, ce)| (!v.is_empty()).then_some(Cell { value: v, char_start: cs, char_end: ce }))
+                        .map(|(v, cs, ce)| {
+                            (!v.is_empty()).then_some(Cell {
+                                value: v,
+                                char_start: cs,
+                                char_end: ce,
+                            })
+                        })
                         .collect(),
                 );
             }
@@ -687,10 +780,16 @@ pub fn parse_toml_tables(text: &str) -> Option<Vec<Table>> {
                 let val_part = &line[eq_idx + 1..];
                 let lead = val_part.len() - val_part.trim_start().len();
                 let val_trimmed = val_part.trim();
-                let (val, extra_lead) = if val_trimmed.starts_with('"') && val_trimmed.ends_with('"') && val_trimmed.len() >= 2 {
+                let (val, extra_lead) = if val_trimmed.starts_with('"')
+                    && val_trimmed.ends_with('"')
+                    && val_trimmed.len() >= 2
+                {
                     let inner = &val_trimmed[1..val_trimmed.len() - 1];
                     (inner.replace("\\\"", "\"").replace("\\\\", "\\"), 1usize)
-                } else if val_trimmed.starts_with('\'') && val_trimmed.ends_with('\'') && val_trimmed.len() >= 2 {
+                } else if val_trimmed.starts_with('\'')
+                    && val_trimmed.ends_with('\'')
+                    && val_trimmed.len() >= 2
+                {
                     (val_trimmed[1..val_trimmed.len() - 1].to_string(), 1usize)
                 } else {
                     (val_trimmed.to_string(), 0usize)
@@ -714,7 +813,10 @@ pub fn parse_toml_tables(text: &str) -> Option<Vec<Table>> {
 
 /// Converts a sequence of `(key, value, byte_start)` rows into a `Table` with exact char offsets
 /// computed in a single forward pass over `text`.
-fn build_table_from_kv_rows(text: &str, rows_raw: Vec<Vec<(String, String, usize)>>) -> Option<Table> {
+fn build_table_from_kv_rows(
+    text: &str,
+    rows_raw: Vec<Vec<(String, String, usize)>>,
+) -> Option<Table> {
     let mut headers: Vec<String> = Vec::new();
     let mut header_idx: BTreeMap<String, usize> = BTreeMap::new();
     for r in &rows_raw {
@@ -749,7 +851,11 @@ fn build_table_from_kv_rows(text: &str, rows_raw: Vec<Vec<(String, String, usize
             if let Some(&col) = header_idx.get(&k) {
                 let cs = byte_to_char(bstart);
                 let ce = cs + v.chars().count();
-                row[col] = Some(Cell { value: v, char_start: cs, char_end: ce });
+                row[col] = Some(Cell {
+                    value: v,
+                    char_start: cs,
+                    char_end: ce,
+                });
             }
         }
         rows.push(row);
@@ -762,7 +868,10 @@ mod tests {
     use super::*;
 
     fn slice(text: &str, c: &Cell) -> String {
-        text.chars().skip(c.char_start).take(c.char_end - c.char_start).collect()
+        text.chars()
+            .skip(c.char_start)
+            .take(c.char_end - c.char_start)
+            .collect()
     }
 
     #[test]
@@ -782,7 +891,10 @@ mod tests {
 </records>"#;
         let parsed = detect_and_parse_extended(xml, "application/xml").unwrap();
         assert_eq!(parsed.kind, ExtendedKind::Xml);
-        assert_eq!(parsed.tables[0].headers, vec!["employee", "company", "city"]);
+        assert_eq!(
+            parsed.tables[0].headers,
+            vec!["employee", "company", "city"]
+        );
         assert_eq!(parsed.tables[0].rows.len(), 2);
         let c = parsed.tables[0].rows[1][0].as_ref().unwrap();
         assert_eq!(c.value, "Jo Kim");

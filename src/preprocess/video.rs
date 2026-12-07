@@ -10,8 +10,8 @@ pub fn preprocess_video(
     detected_mime: String,
     cfg: &PreprocessingConfig,
 ) -> Result<PreprocessedInput> {
-    let tmp = tempfile::tempdir()
-        .map_err(|e| EngineError::Internal(format!("tempdir error: {e}")))?;
+    let tmp =
+        tempfile::tempdir().map_err(|e| EngineError::Internal(format!("tempdir error: {e}")))?;
     let in_path = tmp.path().join("input_video");
     let frames_dir = tmp.path().join("frames");
     std::fs::create_dir_all(&frames_dir)
@@ -106,9 +106,10 @@ pub fn preprocess_video(
         .output();
 
     let mut extracted_audio: Option<bytes::Bytes> = match audio_out {
-        Ok(out) if out.status.success() && audio_path.exists() => {
-            std::fs::read(&audio_path).ok().filter(|b| b.len() > 64).map(bytes::Bytes::from)
-        }
+        Ok(out) if out.status.success() && audio_path.exists() => std::fs::read(&audio_path)
+            .ok()
+            .filter(|b| b.len() > 64)
+            .map(bytes::Bytes::from),
         _ => None,
     };
 

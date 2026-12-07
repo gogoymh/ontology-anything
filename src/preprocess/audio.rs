@@ -15,8 +15,8 @@ pub fn preprocess_audio(
     }
 
     // For MP3 / M4A / FLAC, transcode/validate via ffmpeg to 16kHz mono PCM WAV and reuse WAV splitter.
-    let tmp = tempfile::tempdir()
-        .map_err(|e| EngineError::Internal(format!("tempdir error: {e}")))?;
+    let tmp =
+        tempfile::tempdir().map_err(|e| EngineError::Internal(format!("tempdir error: {e}")))?;
     let in_path = tmp.path().join("input_audio");
     let out_path = tmp.path().join("normalized.wav");
     std::fs::write(&in_path, data)
@@ -53,9 +53,14 @@ pub fn preprocess_audio(
 
 /// Splits a WAV file on disk without loading it whole: the header is read first, then
 /// each segment's PCM is read straight into that segment's buffer.
-fn preprocess_wav_file(path: &std::path::Path, detected_mime: String, cfg: &PreprocessingConfig) -> Result<PreprocessedInput> {
+fn preprocess_wav_file(
+    path: &std::path::Path,
+    detected_mime: String,
+    cfg: &PreprocessingConfig,
+) -> Result<PreprocessedInput> {
     use std::io::{Read, Seek, SeekFrom};
-    let read_err = |e: std::io::Error| EngineError::Internal(format!("read normalized wav failed: {e}"));
+    let read_err =
+        |e: std::io::Error| EngineError::Internal(format!("read normalized wav failed: {e}"));
     let mut f = std::fs::File::open(path).map_err(read_err)?;
     let total = f.metadata().map_err(read_err)?.len() as usize;
     let mut prefix = vec![0u8; total.min(64 * 1024)];
@@ -63,7 +68,8 @@ fn preprocess_wav_file(path: &std::path::Path, detected_mime: String, cfg: &Prep
     let info = parse_wav_prefix(&prefix, total)?;
     drop(prefix);
     split_wav(&info, detected_mime, cfg, |offset, buf| {
-        f.seek(SeekFrom::Start((info.data_offset + offset) as u64)).map_err(read_err)?;
+        f.seek(SeekFrom::Start((info.data_offset + offset) as u64))
+            .map_err(read_err)?;
         f.read_exact(buf).map_err(read_err)
     })
 }
@@ -98,18 +104,13 @@ fn parse_wav_prefix(data: &[u8], total_len: usize) -> Result<WavInfo> {
 
     while pos + 8 <= data.len() {
         let chunk_id = &data[pos..pos + 4];
-        let chunk_size = u32::from_le_bytes([
-            data[pos + 4],
-            data[pos + 5],
-            data[pos + 6],
-            data[pos + 7],
-        ]) as usize;
+        let chunk_size =
+            u32::from_le_bytes([data[pos + 4], data[pos + 5], data[pos + 6], data[pos + 7]])
+                as usize;
         pos += 8;
 
         if pos + chunk_size > data.len() && chunk_id != b"data" {
-            return Err(EngineError::InvalidMedia(
-                "truncated WAV chunk".to_string(),
-            ));
+            return Err(EngineError::InvalidMedia("truncated WAV chunk".to_string()));
         }
 
         if chunk_id == b"fmt " {
@@ -119,12 +120,8 @@ fn parse_wav_prefix(data: &[u8], total_len: usize) -> Result<WavInfo> {
                 ));
             }
             channels = u16::from_le_bytes([data[pos + 2], data[pos + 3]]);
-            sample_rate = u32::from_le_bytes([
-                data[pos + 4],
-                data[pos + 5],
-                data[pos + 6],
-                data[pos + 7],
-            ]);
+            sample_rate =
+                u32::from_le_bytes([data[pos + 4], data[pos + 5], data[pos + 6], data[pos + 7]]);
             bits_per_sample = u16::from_le_bytes([data[pos + 14], data[pos + 15]]);
             found_fmt = true;
         } else if chunk_id == b"data" {
@@ -156,7 +153,13 @@ fn parse_wav_prefix(data: &[u8], total_len: usize) -> Result<WavInfo> {
 }
 
 /// A canonical 44-byte header followed by `pcm_len` bytes filled by `fill`.
-fn build_wav_with(channels: u16, sample_rate: u32, bits_per_sample: u16, pcm_len: usize, fill: impl FnOnce(&mut [u8]) -> Result<()>) -> Result<Vec<u8>> {
+fn build_wav_with(
+    channels: u16,
+    sample_rate: u32,
+    bits_per_sample: u16,
+    pcm_len: usize,
+    fill: impl FnOnce(&mut [u8]) -> Result<()>,
+) -> Result<Vec<u8>> {
     let byte_rate = sample_rate * (channels as u32) * (bits_per_sample as u32) / 8;
     let block_align = channels * (bits_per_sample / 8);
     let data_size = pcm_len as u32;
@@ -236,7 +239,13 @@ fn split_wav(
 
         let start_ms = ((offset as u128 * 1000) / bytes_per_sec as u128) as u64;
         let end_ms = ((aligned_end as u128 * 1000) / bytes_per_sec as u128) as u64;
-        let seg_wav = build_wav_with(info.channels, info.sample_rate, info.bits_per_sample, seg_len, |buf| read_pcm(offset, buf))?;
+        let seg_wav = build_wav_with(
+            info.channels,
+            info.sample_rate,
+            info.bits_per_sample,
+            seg_len,
+            |buf| read_pcm(offset, buf),
+        )?;
 
         chunks.push(MultimodalChunk {
             chunk_id,
@@ -284,7 +293,9 @@ mod tests {
 
     #[test]
     fn file_split_matches_in_memory_split() {
-        let pcm: Vec<u8> = (0..16000u32 * 2 * 75).map(|i| (i * 31 % 251) as u8).collect();
+        let pcm: Vec<u8> = (0..16000u32 * 2 * 75)
+            .map(|i| (i * 31 % 251) as u8)
+            .collect();
         let wav = build_wav_with(1, 16000, 16, pcm.len(), |b| {
             b.copy_from_slice(&pcm);
             Ok(())
@@ -299,7 +310,10 @@ mod tests {
         assert!(mem.chunks.len() > 1, "75 s of audio spans several windows");
         assert_eq!(mem.chunks.len(), file.chunks.len());
         for (a, b) in mem.chunks.iter().zip(&file.chunks) {
-            assert_eq!(a.audio.as_ref().unwrap().bytes, b.audio.as_ref().unwrap().bytes);
+            assert_eq!(
+                a.audio.as_ref().unwrap().bytes,
+                b.audio.as_ref().unwrap().bytes
+            );
             assert_eq!(a.provenance, b.provenance);
         }
     }

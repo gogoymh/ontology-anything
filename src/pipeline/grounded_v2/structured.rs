@@ -61,14 +61,22 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
             }
         }
     }
-    if mime.contains("yaml") || mime.contains("yml") || trimmed.starts_with("---\n") || trimmed.starts_with("---\r\n") {
+    if mime.contains("yaml")
+        || mime.contains("yml")
+        || trimmed.starts_with("---\n")
+        || trimmed.starts_with("---\r\n")
+    {
         if let Some(p) = parse_yaml(text) {
             return Some(p);
         }
     }
     if mime.contains("csv") || mime.contains("tab-separated") {
         if let Some(t) = parse_csv(text) {
-            return Some(ParsedStructured { kind: StructuredKind::Csv, tables: vec![t], prose: vec![] });
+            return Some(ParsedStructured {
+                kind: StructuredKind::Csv,
+                tables: vec![t],
+                prose: vec![],
+            });
         }
     }
     if let Some(p) = parse_markdown(text) {
@@ -76,7 +84,11 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
     }
     if !mime.contains("markdown") {
         if let Some(t) = parse_csv(text) {
-            return Some(ParsedStructured { kind: StructuredKind::Csv, tables: vec![t], prose: vec![] });
+            return Some(ParsedStructured {
+                kind: StructuredKind::Csv,
+                tables: vec![t],
+                prose: vec![],
+            });
         }
     }
     None
@@ -126,7 +138,11 @@ pub fn parse_csv(text: &str) -> Option<Table> {
         let lead_chars = raw[..lead].chars().count();
         let val = raw.trim().to_string();
         let s = fs + lead_chars;
-        row.push(Cell { char_start: s, char_end: s + val.chars().count(), value: val });
+        row.push(Cell {
+            char_start: s,
+            char_end: s + val.chars().count(),
+            value: val,
+        });
         let _ = fe;
     };
 
@@ -200,7 +216,11 @@ pub fn parse_csv(text: &str) -> Option<Table> {
         .into_iter()
         .skip(1)
         .filter(|r| r.len() == width)
-        .map(|r| r.into_iter().map(|c| (!c.value.is_empty()).then_some(c)).collect())
+        .map(|r| {
+            r.into_iter()
+                .map(|c| (!c.value.is_empty()).then_some(c))
+                .collect()
+        })
         .collect();
     Some(Table { headers, rows })
 }
@@ -222,7 +242,11 @@ fn flatten(prefix: &str, v: &Value, out: &mut Vec<(String, String)>) {
     match v {
         Value::Object(m) => {
             for (k, child) in m {
-                let key = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
+                let key = if prefix.is_empty() {
+                    k.clone()
+                } else {
+                    format!("{prefix}.{k}")
+                };
                 flatten(&key, child, out);
             }
         }
@@ -264,60 +288,71 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
     let chars: Vec<char> = text.chars().collect();
     let mut tables = Vec::new();
 
-    let build = |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
-        if items.is_empty() || !items.iter().all(|v| v.is_object()) {
-            return None;
-        }
-        let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
-        let mut flat_rows = Vec::with_capacity(items.len());
-        for it in items {
-            let mut f = Vec::new();
-            flatten("", it, &mut f);
-            for (k, _) in &f {
-                if !headers.contains(k) {
-                    headers.push(k.clone());
-                }
+    let build =
+        |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
+            if items.is_empty() || !items.iter().all(|v| v.is_object()) {
+                return None;
             }
-            flat_rows.push(f);
-        }
-        // serde_json sorts object keys; restore the author's column order from where each
-        // key first appears in the source (flattened keys use their last segment).
-        let first_at = |k: &str| -> usize {
-            let leaf = k.rsplit('.').next().unwrap_or(k);
-            text.find(&format!("\"{leaf}\"")).unwrap_or(usize::MAX)
+            let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
+            let mut flat_rows = Vec::with_capacity(items.len());
+            for it in items {
+                let mut f = Vec::new();
+                flatten("", it, &mut f);
+                for (k, _) in &f {
+                    if !headers.contains(k) {
+                        headers.push(k.clone());
+                    }
+                }
+                flat_rows.push(f);
+            }
+            // serde_json sorts object keys; restore the author's column order from where each
+            // key first appears in the source (flattened keys use their last segment).
+            let first_at = |k: &str| -> usize {
+                let leaf = k.rsplit('.').next().unwrap_or(k);
+                text.find(&format!("\"{leaf}\"")).unwrap_or(usize::MAX)
+            };
+            let ctx_n = context.len();
+            headers[ctx_n..].sort_by_key(|k| first_at(k));
+            // Context cells: located once, shared by every row.
+            let ctx_cells: Vec<Option<Cell>> = context
+                .iter()
+                .map(|(_, v)| {
+                    let s = scalar_text(v)?;
+                    let (a, b) = locate(&chars, &s, v.is_string(), 0)?;
+                    Some(Cell {
+                        value: s,
+                        char_start: a,
+                        char_end: b,
+                    })
+                })
+                .collect();
+            let mut rows = Vec::with_capacity(items.len());
+            for it in items.iter() {
+                let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+                for (i, c) in ctx_cells.iter().enumerate() {
+                    row[i] = c.clone();
+                }
+                let mut row_end = *cursor;
+                let mut leaves = Vec::new();
+                flatten_values("", it, &mut leaves);
+                for (k, s, is_str) in leaves {
+                    let Some(col) = headers.iter().position(|h| *h == k) else {
+                        continue;
+                    };
+                    if let Some((a, b)) = locate(&chars, &s, is_str, *cursor) {
+                        row_end = row_end.max(b);
+                        row[col] = (!s.trim().is_empty()).then_some(Cell {
+                            value: s,
+                            char_start: a,
+                            char_end: b,
+                        });
+                    }
+                }
+                *cursor = row_end;
+                rows.push(row);
+            }
+            Some(Table { headers, rows })
         };
-        let ctx_n = context.len();
-        headers[ctx_n..].sort_by_key(|k| first_at(k));
-        // Context cells: located once, shared by every row.
-        let ctx_cells: Vec<Option<Cell>> = context
-            .iter()
-            .map(|(_, v)| {
-                let s = scalar_text(v)?;
-                let (a, b) = locate(&chars, &s, v.is_string(), 0)?;
-                Some(Cell { value: s, char_start: a, char_end: b })
-            })
-            .collect();
-        let mut rows = Vec::with_capacity(items.len());
-        for it in items.iter() {
-            let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
-            for (i, c) in ctx_cells.iter().enumerate() {
-                row[i] = c.clone();
-            }
-            let mut row_end = *cursor;
-            let mut leaves = Vec::new();
-            flatten_values("", it, &mut leaves);
-            for (k, s, is_str) in leaves {
-                let Some(col) = headers.iter().position(|h| *h == k) else { continue };
-                if let Some((a, b)) = locate(&chars, &s, is_str, *cursor) {
-                    row_end = row_end.max(b);
-                    row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
-                }
-            }
-            *cursor = row_end;
-            rows.push(row);
-        }
-        Some(Table { headers, rows })
-    };
 
     let mut cursor = 0usize;
     match &root {
@@ -347,7 +382,11 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
         }
         _ => {}
     }
-    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Json, tables, prose: vec![] })
+    (!tables.is_empty()).then_some(ParsedStructured {
+        kind: StructuredKind::Json,
+        tables,
+        prose: vec![],
+    })
 }
 
 /// Parses newline-delimited JSON (JSONL / NDJSON): one JSON object per non-empty line.
@@ -394,10 +433,16 @@ pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
         let mut leaves = Vec::new();
         flatten_values("", it, &mut leaves);
         for (k, s, is_str) in leaves {
-            let Some(col) = headers.iter().position(|h| *h == k) else { continue };
+            let Some(col) = headers.iter().position(|h| *h == k) else {
+                continue;
+            };
             if let Some((a, b)) = locate(&chars, &s, is_str, cursor) {
                 row_end = row_end.max(b);
-                row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
+                row[col] = (!s.trim().is_empty()).then_some(Cell {
+                    value: s,
+                    char_start: a,
+                    char_end: b,
+                });
             }
         }
         cursor = row_end;
@@ -431,58 +476,69 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
     let chars: Vec<char> = text.chars().collect();
     let mut tables = Vec::new();
 
-    let build = |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
-        if items.len() < 2 || !items.iter().all(|v| v.is_object()) {
-            return None;
-        }
-        let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
-        for it in items {
-            let mut f = Vec::new();
-            flatten("", it, &mut f);
-            for (k, _) in &f {
-                if !headers.contains(k) {
-                    headers.push(k.clone());
+    let build =
+        |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
+            if items.len() < 2 || !items.iter().all(|v| v.is_object()) {
+                return None;
+            }
+            let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
+            for it in items {
+                let mut f = Vec::new();
+                flatten("", it, &mut f);
+                for (k, _) in &f {
+                    if !headers.contains(k) {
+                        headers.push(k.clone());
+                    }
                 }
             }
-        }
-        let first_at = |k: &str| -> usize {
-            let leaf = k.rsplit('.').next().unwrap_or(k);
-            text.find(&format!("{leaf}:")).unwrap_or(usize::MAX)
+            let first_at = |k: &str| -> usize {
+                let leaf = k.rsplit('.').next().unwrap_or(k);
+                text.find(&format!("{leaf}:")).unwrap_or(usize::MAX)
+            };
+            let ctx_n = context.len();
+            headers[ctx_n..].sort_by_key(|k| first_at(k));
+            if headers.len() < 2 {
+                return None;
+            }
+            let ctx_cells: Vec<Option<Cell>> = context
+                .iter()
+                .map(|(_, v)| {
+                    let s = scalar_text(v)?;
+                    let (a, b) = locate_raw(&chars, &s, 0)?;
+                    Some(Cell {
+                        value: s,
+                        char_start: a,
+                        char_end: b,
+                    })
+                })
+                .collect();
+            let mut rows = Vec::with_capacity(items.len());
+            for it in items {
+                let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+                for (i, c) in ctx_cells.iter().enumerate() {
+                    row[i] = c.clone();
+                }
+                let mut row_end = *cursor;
+                let mut leaves = Vec::new();
+                flatten_values("", it, &mut leaves);
+                for (k, s, _) in leaves {
+                    let Some(col) = headers.iter().position(|h| *h == k) else {
+                        continue;
+                    };
+                    if let Some((a, b)) = locate_raw(&chars, &s, *cursor) {
+                        row_end = row_end.max(b);
+                        row[col] = (!s.trim().is_empty()).then_some(Cell {
+                            value: s,
+                            char_start: a,
+                            char_end: b,
+                        });
+                    }
+                }
+                *cursor = row_end;
+                rows.push(row);
+            }
+            Some(Table { headers, rows })
         };
-        let ctx_n = context.len();
-        headers[ctx_n..].sort_by_key(|k| first_at(k));
-        if headers.len() < 2 {
-            return None;
-        }
-        let ctx_cells: Vec<Option<Cell>> = context
-            .iter()
-            .map(|(_, v)| {
-                let s = scalar_text(v)?;
-                let (a, b) = locate_raw(&chars, &s, 0)?;
-                Some(Cell { value: s, char_start: a, char_end: b })
-            })
-            .collect();
-        let mut rows = Vec::with_capacity(items.len());
-        for it in items {
-            let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
-            for (i, c) in ctx_cells.iter().enumerate() {
-                row[i] = c.clone();
-            }
-            let mut row_end = *cursor;
-            let mut leaves = Vec::new();
-            flatten_values("", it, &mut leaves);
-            for (k, s, _) in leaves {
-                let Some(col) = headers.iter().position(|h| *h == k) else { continue };
-                if let Some((a, b)) = locate_raw(&chars, &s, *cursor) {
-                    row_end = row_end.max(b);
-                    row[col] = (!s.trim().is_empty()).then_some(Cell { value: s, char_start: a, char_end: b });
-                }
-            }
-            *cursor = row_end;
-            rows.push(row);
-        }
-        Some(Table { headers, rows })
-    };
 
     let mut cursor = 0usize;
     match &root {
@@ -507,14 +563,22 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
         }
         _ => {}
     }
-    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Yaml, tables, prose: vec![] })
+    (!tables.is_empty()).then_some(ParsedStructured {
+        kind: StructuredKind::Yaml,
+        tables,
+        prose: vec![],
+    })
 }
 
 fn flatten_values(prefix: &str, v: &Value, out: &mut Vec<(String, String, bool)>) {
     match v {
         Value::Object(m) => {
             for (k, child) in m {
-                let key = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
+                let key = if prefix.is_empty() {
+                    k.clone()
+                } else {
+                    format!("{prefix}.{k}")
+                };
                 flatten_values(&key, child, out);
             }
         }
@@ -548,7 +612,11 @@ fn split_md_row(line: &str, line_start: usize) -> Vec<Cell> {
                 let lead = seg.chars().take_while(|c| c.is_whitespace()).count();
                 let val = seg.trim().to_string();
                 let a = line_start + s + lead;
-                cells.push(Cell { char_end: a + val.chars().count(), char_start: a, value: val });
+                cells.push(Cell {
+                    char_end: a + val.chars().count(),
+                    char_start: a,
+                    value: val,
+                });
             }
             seg_start = Some(i + 1);
         }
@@ -588,7 +656,10 @@ pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
             }
             prose_has_text = false;
             let lead = l.chars().take_while(|c| c.is_whitespace()).count();
-            let headers: Vec<String> = split_md_row(l.trim_start(), off + lead).into_iter().map(|c| c.value).collect();
+            let headers: Vec<String> = split_md_row(l.trim_start(), off + lead)
+                .into_iter()
+                .map(|c| c.value)
+                .collect();
             let mut rows = Vec::new();
             let mut j = i + 2;
             while j < lines.len() && lines[j].1.trim_start().starts_with('|') {
@@ -617,7 +688,11 @@ pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
     if let Some(ps) = prose_start.filter(|_| prose_has_text) {
         prose.push((ps, text.chars().count()));
     }
-    (!tables.is_empty()).then_some(ParsedStructured { kind: StructuredKind::Markdown, tables, prose })
+    (!tables.is_empty()).then_some(ParsedStructured {
+        kind: StructuredKind::Markdown,
+        tables,
+        prose,
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -681,11 +756,18 @@ pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> Hea
             let owners: Vec<&str> = schema
                 .entity_types
                 .iter()
-                .filter(|e| e.properties.keys().any(|p| p != "name" && normalize(p) == n))
+                .filter(|e| {
+                    e.properties
+                        .keys()
+                        .any(|p| p != "name" && normalize(p) == n)
+                })
                 .map(|e| e.name.as_str())
                 .collect();
             if owners.len() == 1 {
-                role = Some(ColumnRole::Property(owners[0].to_string(), header_prop(schema, owners[0], &n)));
+                role = Some(ColumnRole::Property(
+                    owners[0].to_string(),
+                    header_prop(schema, owners[0], &n),
+                ));
             }
         }
         if role.is_none() && n == "name" && schema.entity_types.len() == 1 {
@@ -693,7 +775,10 @@ pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> Hea
         }
         columns.push(role);
     }
-    HeaderMapping { columns, links: Vec::new() }
+    HeaderMapping {
+        columns,
+        links: Vec::new(),
+    }
 }
 
 fn header_prop(schema: &OntologySchema, ty: &str, norm: &str) -> String {
@@ -748,7 +833,9 @@ pub fn apply_model_mapping(mapping: &mut HeaderMapping, schema: &OntologySchema,
         let parts: Vec<&str> = line.trim().split('|').map(str::trim).collect();
         match parts.as_slice() {
             ["M", col, target] => {
-                let Ok(col) = col.parse::<usize>() else { continue };
+                let Ok(col) = col.parse::<usize>() else {
+                    continue;
+                };
                 if col >= mapping.columns.len() || mapping.columns[col].is_some() {
                     continue;
                 }
@@ -760,17 +847,24 @@ pub fn apply_model_mapping(mapping: &mut HeaderMapping, schema: &OntologySchema,
                     Some((t, p)) => (t, Some(p)),
                     None => (*target, None),
                 };
-                let Some(et) = schema.entity_types.iter().find(|e| e.name == ty) else { continue };
+                let Some(et) = schema.entity_types.iter().find(|e| e.name == ty) else {
+                    continue;
+                };
                 match prop {
-                    None | Some("name") => mapping.columns[col] = Some(ColumnRole::EntityName(et.name.clone())),
+                    None | Some("name") => {
+                        mapping.columns[col] = Some(ColumnRole::EntityName(et.name.clone()))
+                    }
                     Some(p) if et.properties.contains_key(p) => {
-                        mapping.columns[col] = Some(ColumnRole::Property(et.name.clone(), p.to_string()))
+                        mapping.columns[col] =
+                            Some(ColumnRole::Property(et.name.clone(), p.to_string()))
                     }
                     _ => {}
                 }
             }
             ["L", rel, a, b] => {
-                let (Ok(a), Ok(b)) = (a.parse::<usize>(), b.parse::<usize>()) else { continue };
+                let (Ok(a), Ok(b)) = (a.parse::<usize>(), b.parse::<usize>()) else {
+                    continue;
+                };
                 if schema.relation_types.iter().any(|r| r.name == *rel) {
                     mapping.links.push((rel.to_string(), a, b));
                 }
@@ -824,7 +918,10 @@ pub fn row_links(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(Strin
         .iter()
         .enumerate()
         .max_by_key(|(k, (c, t))| {
-            let n = ents.iter().filter(|(c2, t2)| c2 != c && unique(t, t2).is_some()).count();
+            let n = ents
+                .iter()
+                .filter(|(c2, t2)| c2 != c && unique(t, t2).is_some())
+                .count();
             (n, std::cmp::Reverse(*k))
         })
         .map(|(_, e)| *e);
@@ -839,7 +936,11 @@ pub fn row_links(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(Strin
                     .and_then(|&(c, t)| unique(t, ty).map(|r| (c, r)))
             };
             if let Some((other, (rel, other_is_source))) = target {
-                let (s, t) = if other_is_source { (other, col) } else { (col, other) };
+                let (s, t) = if other_is_source {
+                    (other, col)
+                } else {
+                    (col, other)
+                };
                 links.push((rel, s, t));
             }
         }
@@ -852,13 +953,21 @@ pub fn row_links(mapping: &HeaderMapping, schema: &OntologySchema) -> Vec<(Strin
 }
 
 /// Turns mapped rows into entities and relations. Columns still unresolved are ignored.
-pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema) -> (Vec<RowEntity>, Vec<RowRelation>) {
+pub fn extract_rows(
+    table: &Table,
+    mapping: &HeaderMapping,
+    schema: &OntologySchema,
+) -> (Vec<RowEntity>, Vec<RowRelation>) {
     let mut ents = Vec::new();
     let mut rels = Vec::new();
     for_each_row(table, mapping, schema, |re, rr| {
         let base = ents.len();
         ents.extend_from_slice(re);
-        rels.extend(rr.iter().map(|r| RowRelation { source: base + r.source, target: base + r.target, ..r.clone() }));
+        rels.extend(rr.iter().map(|r| RowRelation {
+            source: base + r.source,
+            target: base + r.target,
+            ..r.clone()
+        }));
     });
     (ents, rels)
 }
@@ -868,7 +977,11 @@ pub fn extract_rows(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
 /// so memory does not grow with the table.
 /// Builds the single header-mapping question for every table whose columns are not
 /// fully resolved (or whose entity pairs are ambiguous). Empty when nothing needs a model.
-pub fn mapping_question(tables: &[Table], mappings: &[HeaderMapping], schema: &OntologySchema) -> String {
+pub fn mapping_question(
+    tables: &[Table],
+    mappings: &[HeaderMapping],
+    schema: &OntologySchema,
+) -> String {
     let mut ask = String::new();
     for (ti, (t, m)) in tables.iter().zip(mappings).enumerate() {
         let unresolved = (0..t.headers.len()).any(|c| m.columns[c].is_none());
@@ -891,7 +1004,10 @@ pub fn mapping_question(tables: &[Table], mappings: &[HeaderMapping], schema: &O
         }
         ask.push_str("SAMPLE ROWS\n");
         for row in t.rows.iter().take(3) {
-            let cells: Vec<String> = row.iter().map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default()).collect();
+            let cells: Vec<String> = row
+                .iter()
+                .map(|c| c.as_ref().map(|c| c.value.clone()).unwrap_or_default())
+                .collect();
             ask.push_str(&cells.join(" | "));
             ask.push('\n');
         }
@@ -907,7 +1023,10 @@ pub fn apply_mapping_answer(mappings: &mut [HeaderMapping], schema: &OntologySch
     let mut per_table: Vec<String> = vec![String::new(); n];
     for line in answer.lines() {
         let t = line.trim();
-        if let Some(k) = t.strip_prefix("TABLE ").and_then(|k| k.trim().parse::<usize>().ok()) {
+        if let Some(k) = t
+            .strip_prefix("TABLE ")
+            .and_then(|k| k.trim().parse::<usize>().ok())
+        {
             current = k.saturating_sub(1).min(n.saturating_sub(1));
             continue;
         }
@@ -921,7 +1040,12 @@ pub fn apply_mapping_answer(mappings: &mut [HeaderMapping], schema: &OntologySch
     }
 }
 
-pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySchema, mut f: impl FnMut(&[RowEntity], &[RowRelation])) {
+pub fn for_each_row(
+    table: &Table,
+    mapping: &HeaderMapping,
+    schema: &OntologySchema,
+    mut f: impl FnMut(&[RowEntity], &[RowRelation]),
+) {
     let links = row_links(mapping, schema);
     let mut ents: Vec<RowEntity> = Vec::new();
     let mut rels: Vec<RowRelation> = Vec::new();
@@ -933,7 +1057,12 @@ pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
         for (ci, role) in mapping.columns.iter().enumerate() {
             if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) = (role, row.get(ci)) {
                 col_ent.insert(ci, ents.len());
-                ents.push(RowEntity { entity_type: ty.clone(), name: cell.clone(), properties: BTreeMap::new(), row: ri });
+                ents.push(RowEntity {
+                    entity_type: ty.clone(),
+                    name: cell.clone(),
+                    properties: BTreeMap::new(),
+                    row: ri,
+                });
             }
         }
         for (ci, role) in mapping.columns.iter().enumerate() {
@@ -946,7 +1075,12 @@ pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
         for (rel, a, b) in &links {
             if let (Some(&s), Some(&t)) = (col_ent.get(a), col_ent.get(b)) {
                 if schema_allows(schema, rel, &ents[s].entity_type, &ents[t].entity_type) {
-                    rels.push(RowRelation { relation_type: rel.clone(), source: s, target: t, row: ri });
+                    rels.push(RowRelation {
+                        relation_type: rel.clone(),
+                        source: s,
+                        target: t,
+                        row: ri,
+                    });
                 }
             }
         }
@@ -955,10 +1089,11 @@ pub fn for_each_row(table: &Table, mapping: &HeaderMapping, schema: &OntologySch
 }
 
 fn schema_allows(schema: &OntologySchema, rel: &str, src: &str, dst: &str) -> bool {
-    schema
-        .relation_types
-        .iter()
-        .any(|r| r.name == rel && (r.source == "*" || r.source == src) && (r.target == "*" || r.target == dst))
+    schema.relation_types.iter().any(|r| {
+        r.name == rel
+            && (r.source == "*" || r.source == src)
+            && (r.target == "*" || r.target == dst)
+    })
 }
 
 #[cfg(test)]
@@ -966,7 +1101,10 @@ mod tests {
     use super::*;
 
     fn slice(text: &str, c: &Cell) -> String {
-        text.chars().skip(c.char_start).take(c.char_end - c.char_start).collect()
+        text.chars()
+            .skip(c.char_start)
+            .take(c.char_end - c.char_start)
+            .collect()
     }
 
     #[test]
@@ -1003,13 +1141,17 @@ mod tests {
         assert_eq!(slice(text, c), "Lumen Labs");
         assert_eq!(p.prose.len(), 2);
         // A heading-only title is not prose.
-        let p = parse_markdown("## Team\n\n| Person | Company |\n|---|---|\n| Mina Park | Lumen Labs |\n\n### Notes\n").unwrap();
+        let p = parse_markdown(
+            "## Team\n\n| Person | Company |\n|---|---|\n| Mina Park | Lumen Labs |\n\n### Notes\n",
+        )
+        .unwrap();
         assert!(p.prose.is_empty(), "{:?}", p.prose);
     }
 
     #[test]
     fn json_keeps_column_order_and_links_rows_through_the_hub() {
-        let schema: OntologySchema = serde_json::from_str(include_str!("../../../datasets/gold/schema.json")).unwrap();
+        let schema: OntologySchema =
+            serde_json::from_str(include_str!("../../../datasets/gold/schema.json")).unwrap();
         let text = r#"[{"project": "Project Nova", "lead": "Elif Demir", "organization": "Kepler Robotics", "tool": "ArmSuite"}]"#;
         let t = &parse_json(text).unwrap().tables[0];
         assert_eq!(t.headers, vec!["project", "lead", "organization", "tool"]);
@@ -1017,10 +1159,22 @@ mod tests {
         let (ents, rels) = extract_rows(t, &m, &schema);
         let mut got: Vec<String> = rels
             .iter()
-            .map(|r| format!("{}:{}>{}", r.relation_type, ents[r.source].name.value, ents[r.target].name.value))
+            .map(|r| {
+                format!(
+                    "{}:{}>{}",
+                    r.relation_type, ents[r.source].name.value, ents[r.target].name.value
+                )
+            })
             .collect();
         got.sort();
-        assert_eq!(got, vec!["LEADS:Elif Demir>Project Nova", "PART_OF:Project Nova>Kepler Robotics", "USES:Project Nova>ArmSuite"]);
+        assert_eq!(
+            got,
+            vec![
+                "LEADS:Elif Demir>Project Nova",
+                "PART_OF:Project Nova>Kepler Robotics",
+                "USES:Project Nova>ArmSuite"
+            ]
+        );
     }
 
     #[test]
@@ -1036,7 +1190,11 @@ mod tests {
         let py = detect_and_parse(yaml, "application/yaml").unwrap();
         assert_eq!(py.kind, StructuredKind::Yaml);
         assert_eq!(py.tables[0].rows.len(), 2);
-        let name_col = py.tables[0].headers.iter().position(|h| h == "name").unwrap();
+        let name_col = py.tables[0]
+            .headers
+            .iter()
+            .position(|h| h == "name")
+            .unwrap();
         let yc = py.tables[0].rows[1][name_col].as_ref().unwrap();
         assert_eq!(slice(yaml, yc), "Jo Kim");
     }

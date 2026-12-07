@@ -41,9 +41,7 @@ use crate::ir::{
     ProposedEntityType, ProposedExtensions, Provenance, Relation, SourceMetadata,
 };
 use crate::pipeline::grounded_v2::{
-    compact,
-    dedupe,
-    structured,
+    compact, dedupe, structured,
     verify::{self, Unit},
     Calibration, ChunkCache, DocStats, Route, DEFAULT_AUDIO_MODEL, DEFAULT_SMALL_MODEL,
 };
@@ -57,7 +55,10 @@ use crate::preprocess::PreprocessedInput;
 use crate::provider::{CompletionRequest, CompletionResponse};
 use crate::schema::{ExtractionOptions, OntologySchema, OutputFormat, SchemaMode};
 
-use closure::{canonicalize_person_name, compute_closure, entity_mentioned_in, has_coref_cue, infer_grounded_aliases, is_pronoun_alias, match_bridged_span, ClosureTriple};
+use closure::{
+    canonicalize_person_name, compute_closure, entity_mentioned_in, has_coref_cue,
+    infer_grounded_aliases, is_pronoun_alias, match_bridged_span, ClosureTriple,
+};
 use compact_v4::{LineV4, PROMPT_VERSION_V4};
 
 /// Default model for residual natural-language prose in `grounded_v4`.
@@ -180,15 +181,18 @@ impl GroundedV4Strategy {
         let text = borrow_full_text(input);
         // 1. Streaming CSV / JSONL / YAML with full deterministic mapping
         if structured_ext::try_stream_csv(&text, &input.detected_mime, schema, |_| {}).is_some()
-            || structured_ext::try_stream_jsonl(&text, &input.detected_mime, schema, |_| {}).is_some()
-            || structured_ext::try_stream_yaml(&text, &input.detected_mime, schema, |_| {}).is_some()
+            || structured_ext::try_stream_jsonl(&text, &input.detected_mime, schema, |_| {})
+                .is_some()
+            || structured_ext::try_stream_yaml(&text, &input.detected_mime, schema, |_| {})
+                .is_some()
         {
             return true;
         }
         // 2. Any structured document (XML, HTML, TOML, JSON, CSV). Markdown with tables
         //    is delegated only when it has no residual prose: its free text must run
         //    through the v4 prose protocol, not v3's.
-        if let Some(parsed) = structured_ext::detect_and_parse_extended(&text, &input.detected_mime) {
+        if let Some(parsed) = structured_ext::detect_and_parse_extended(&text, &input.detected_mime)
+        {
             if parsed.kind != ExtendedKind::Markdown {
                 return true;
             }
@@ -203,7 +207,10 @@ impl GroundedV4Strategy {
                     .iter()
                     .all(|o| *o != SentenceOutcome::Residual);
             if !covered {
-                tracing::debug!(sentences = sents.len(), "grounded_v4: markdown has residual prose, not delegating to v3");
+                tracing::debug!(
+                    sentences = sents.len(),
+                    "grounded_v4: markdown has residual prose, not delegating to v3"
+                );
             }
             return covered;
         }
@@ -271,7 +278,11 @@ fn borrow_full_text(input: &PreprocessedInput) -> Cow<'_, str> {
         } else {
             out.extend(t.chars().skip(skip));
         }
-        covered = c.provenance.char_end.unwrap_or(start + t.chars().count()).max(covered);
+        covered = c
+            .provenance
+            .char_end
+            .unwrap_or(start + t.chars().count())
+            .max(covered);
     }
     Cow::Owned(out)
 }
@@ -285,7 +296,10 @@ fn collect_prose_sentences(text: &str) -> Vec<(&str, usize)> {
         let trimmed = para.trim();
         let is_dup = if trimmed.chars().count() >= 40 {
             let h = dedupe::simhash(trimmed);
-            if seen_hashes.iter().any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP) {
+            if seen_hashes
+                .iter()
+                .any(|&p| dedupe::hamming(p, h) <= dedupe::SIMHASH_NEAR_DUP)
+            {
                 true
             } else {
                 seen_hashes.push(h);
@@ -304,7 +318,11 @@ fn collect_prose_sentences(text: &str) -> Vec<(&str, usize)> {
 
 /// Splits the non-table prose ranges (char offsets) of a Markdown document into sentences.
 fn markdown_prose_sentences<'a>(text: &'a str, prose: &[(usize, usize)]) -> Vec<(&'a str, usize)> {
-    let char_indices: Vec<usize> = text.char_indices().map(|(b, _)| b).chain(std::iter::once(text.len())).collect();
+    let char_indices: Vec<usize> = text
+        .char_indices()
+        .map(|(b, _)| b)
+        .chain(std::iter::once(text.len()))
+        .collect();
     let mut sents = Vec::new();
     for &(rs, re) in prose {
         let bs = *char_indices.get(rs).unwrap_or(&text.len());
@@ -366,7 +384,10 @@ fn map_type(schema: &OntologySchema, raw: &str) -> Option<String> {
     schema
         .entity_types
         .iter()
-        .find(|et| verify::normalize(&et.name) == n || et.synonyms.iter().any(|s| verify::normalize(s) == n))
+        .find(|et| {
+            verify::normalize(&et.name) == n
+                || et.synonyms.iter().any(|s| verify::normalize(s) == n)
+        })
         .map(|et| et.name.clone())
 }
 
@@ -388,7 +409,12 @@ fn chunk_key(parts: &[&[u8]]) -> String {
     h.finalize().to_hex().to_string()
 }
 
-fn text_prov(chunk_id: usize, base_char: usize, text: &str, span: Option<(usize, usize)>) -> Provenance {
+fn text_prov(
+    chunk_id: usize,
+    base_char: usize,
+    text: &str,
+    span: Option<(usize, usize)>,
+) -> Provenance {
     let (cs, ce) = match span {
         Some((a, b)) => (base_char + a, base_char + b),
         None => (base_char, base_char + text.chars().count()),
@@ -423,10 +449,16 @@ impl GroundedV4Strategy {
         let res = ctx.provider.complete(req).await;
         match res {
             Ok(r) => {
-                ctx.metrics.record_ai_call(r.prompt_tokens, r.completion_tokens, true);
+                ctx.metrics
+                    .record_ai_call(r.prompt_tokens, r.completion_tokens, true);
                 let cost = self
                     .prices
-                    .cost(&r.model_used, r.prompt_tokens, r.cached_tokens, r.completion_tokens)
+                    .cost(
+                        &r.model_used,
+                        r.prompt_tokens,
+                        r.cached_tokens,
+                        r.completion_tokens,
+                    )
                     .or(r.reported_cost_usd)
                     .unwrap_or(0.0);
                 ctx.metrics.record_route(Route::Small.as_str());
@@ -481,9 +513,16 @@ impl GroundedV4Strategy {
             temperature: Some(0.0),
         };
         let resp = self.call_llm(ctx, ledger, req).await?;
-        let raw = resp.content.trim().trim_start_matches("```json").trim_start_matches("```").trim_end_matches("```").trim();
-        let schema: OntologySchema = serde_json::from_str(raw)
-            .map_err(|e| EngineError::Provider(format!("schema induction returned invalid JSON: {e}")))?;
+        let raw = resp
+            .content
+            .trim()
+            .trim_start_matches("```json")
+            .trim_start_matches("```")
+            .trim_end_matches("```")
+            .trim();
+        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| {
+            EngineError::Provider(format!("schema induction returned invalid JSON: {e}"))
+        })?;
         schema.validate()?;
         Ok(schema)
     }
@@ -500,8 +539,10 @@ impl GroundedV4Strategy {
         ctx: &PipelineContext,
         ledger: &Mutex<Ledger>,
     ) -> Vec<structured::HeaderMapping> {
-        let mut mappings: Vec<structured::HeaderMapping> =
-            tables.iter().map(|t| structured::deterministic_mapping(&t.headers, schema)).collect();
+        let mut mappings: Vec<structured::HeaderMapping> = tables
+            .iter()
+            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .collect();
         let ask = structured::mapping_question(tables, &mappings, schema);
         if ask.is_empty() {
             return mappings;
@@ -519,7 +560,12 @@ impl GroundedV4Strategy {
             schema.canonical_hash().as_bytes(),
             ask.as_bytes(),
         ]);
-        let answer: Arc<str> = match self.cfg.enable_chunk_cache.then(|| self.cache.get(&key)).flatten() {
+        let answer: Arc<str> = match self
+            .cfg
+            .enable_chunk_cache
+            .then(|| self.cache.get(&key))
+            .flatten()
+        {
             Some(a) => {
                 ledger.lock().unwrap().cache_hits += 1;
                 ctx.metrics.record_chunk_cache(true);
@@ -602,106 +648,118 @@ impl GroundedV4Strategy {
         // Step 0: If this is a Markdown document with embedded tables + prose, extract
         // the tables deterministically at $0 cost and restrict prose extraction to the
         // non-table prose ranges.
-        let all_sents: Vec<(&str, usize)> =
-            if let Some(parsed) = structured_ext::detect_and_parse_extended(&text, &input.detected_mime) {
-                if parsed.kind == ExtendedKind::Markdown {
-                    let mappings = self.map_table_headers(&parsed.tables, &schema, options, ctx, &ledger).await;
-                    let mut total_rows = 0usize;
-                    let prose_ranges = parsed.prose;
-                    // Consume each table as soon as its rows are materialized (lower peak heap).
-                    for (t, mapping) in parsed.tables.into_iter().zip(&mappings) {
-                        total_rows += t.rows.len();
-                        let mut slot: Vec<usize> = Vec::new();
-                        structured::for_each_row(&t, mapping, &schema, |rents, rrels| {
-                            slot.clear();
-                            for re in rents {
+        let all_sents: Vec<(&str, usize)> = if let Some(parsed) =
+            structured_ext::detect_and_parse_extended(&text, &input.detected_mime)
+        {
+            if parsed.kind == ExtendedKind::Markdown {
+                let mappings = self
+                    .map_table_headers(&parsed.tables, &schema, options, ctx, &ledger)
+                    .await;
+                let mut total_rows = 0usize;
+                let prose_ranges = parsed.prose;
+                // Consume each table as soon as its rows are materialized (lower peak heap).
+                for (t, mapping) in parsed.tables.into_iter().zip(&mappings) {
+                    total_rows += t.rows.len();
+                    let mut slot: Vec<usize> = Vec::new();
+                    structured::for_each_row(&t, mapping, &schema, |rents, rrels| {
+                        slot.clear();
+                        for re in rents {
+                            let prov = Provenance {
+                                modality: Modality::Text,
+                                chunk_id: None,
+                                char_start: Some(re.name.char_start),
+                                char_end: Some(re.name.char_end),
+                                frame_index: None,
+                                start_ms: None,
+                                end_ms: None,
+                                evidence: Some(re.name.value.clone()),
+                                bbox: None,
+                                verified: Some(true),
+                                doc: Default::default(),
+                            };
+                            let key = (re.entity_type.clone(), verify::normalize(&re.name.value));
+                            let idx = *ent_dedup.entry(key).or_insert_with(|| {
+                                let i = verified_ents.len();
+                                let mut props = BTreeMap::new();
+                                props.insert(
+                                    "name".to_string(),
+                                    Value::String(re.name.value.clone()),
+                                );
+                                for (k, cell) in &re.properties {
+                                    if k != "name" {
+                                        props.insert(k.clone(), Value::String(cell.value.clone()));
+                                    }
+                                }
+                                verified_ents.push(VerifiedEnt {
+                                    ty: re.entity_type.clone(),
+                                    name: re.name.value.clone(),
+                                    aliases: Vec::new(),
+                                    props,
+                                    provenance: vec![prov],
+                                    quality: 1.0,
+                                    first_char: re.name.char_start,
+                                });
+                                i
+                            });
+                            slot.push(idx);
+                        }
+                        for rr in rrels {
+                            let si = slot[rr.source];
+                            let di = slot[rr.target];
+                            if rel_dedup.insert((rr.relation_type.clone(), si, di)) {
+                                let (a, b) = (&rents[rr.source].name, &rents[rr.target].name);
                                 let prov = Provenance {
                                     modality: Modality::Text,
                                     chunk_id: None,
-                                    char_start: Some(re.name.char_start),
-                                    char_end: Some(re.name.char_end),
+                                    char_start: Some(a.char_start.min(b.char_start)),
+                                    char_end: Some(a.char_end.max(b.char_end)),
                                     frame_index: None,
                                     start_ms: None,
                                     end_ms: None,
-                                    evidence: Some(re.name.value.clone()),
+                                    evidence: Some(format!("{} | {}", a.value, b.value)),
                                     bbox: None,
                                     verified: Some(true),
                                     doc: Default::default(),
                                 };
-                                let key = (re.entity_type.clone(), verify::normalize(&re.name.value));
-                                let idx = *ent_dedup.entry(key).or_insert_with(|| {
-                                    let i = verified_ents.len();
-                                    let mut props = BTreeMap::new();
-                                    props.insert("name".to_string(), Value::String(re.name.value.clone()));
-                                    for (k, cell) in &re.properties {
-                                        if k != "name" {
-                                            props.insert(k.clone(), Value::String(cell.value.clone()));
-                                        }
-                                    }
-                                    verified_ents.push(VerifiedEnt {
-                                        ty: re.entity_type.clone(),
-                                        name: re.name.value.clone(),
-                                        aliases: Vec::new(),
-                                        props,
-                                        provenance: vec![prov],
-                                        quality: 1.0,
-                                        first_char: re.name.char_start,
-                                    });
-                                    i
+                                verified_rels.push(VerifiedRel {
+                                    ty: rr.relation_type.clone(),
+                                    src: si,
+                                    dst: di,
+                                    provenance: vec![prov],
+                                    quality: 1.0,
                                 });
-                                slot.push(idx);
                             }
-                            for rr in rrels {
-                                let si = slot[rr.source];
-                                let di = slot[rr.target];
-                                if rel_dedup.insert((rr.relation_type.clone(), si, di)) {
-                                    let (a, b) = (&rents[rr.source].name, &rents[rr.target].name);
-                                    let prov = Provenance {
-                                        modality: Modality::Text,
-                                        chunk_id: None,
-                                        char_start: Some(a.char_start.min(b.char_start)),
-                                        char_end: Some(a.char_end.max(b.char_end)),
-                                        frame_index: None,
-                                        start_ms: None,
-                                        end_ms: None,
-                                        evidence: Some(format!("{} | {}", a.value, b.value)),
-                                        bbox: None,
-                                        verified: Some(true),
-                                        doc: Default::default(),
-                                    };
-                                    verified_rels.push(VerifiedRel {
-                                        ty: rr.relation_type.clone(),
-                                        src: si,
-                                        dst: di,
-                                        provenance: vec![prov],
-                                        quality: 1.0,
-                                    });
-                                }
-                            }
-                        });
-                    }
-                    ledger.lock().unwrap().deterministic_units += total_rows as u64;
-                    let chars = prose_ranges.iter().map(|(a, b)| b - a).sum();
-                    if ctx.skip_prose_offline("grounded_v4", chars) {
-                        Vec::new()
-                    } else {
-                        markdown_prose_sentences(&text, &prose_ranges)
-                    }
+                        }
+                    });
+                }
+                ledger.lock().unwrap().deterministic_units += total_rows as u64;
+                let chars = prose_ranges.iter().map(|(a, b)| b - a).sum();
+                if ctx.skip_prose_offline("grounded_v4", chars) {
+                    Vec::new()
                 } else {
-                    collect_prose_sentences(&text)
+                    markdown_prose_sentences(&text, &prose_ranges)
                 }
             } else {
                 collect_prose_sentences(&text)
-            };
+            }
+        } else {
+            collect_prose_sentences(&text)
+        };
 
         // Step 1: Optional symbolic fast path for declarative sentences & injection filtering
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
-        if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict && !all_sents.is_empty() {
+        if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict && !all_sents.is_empty()
+        {
             let sym = symbolic::extract_sentences(&all_sents, &schema);
             let mut sym_map: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {
                 let sent_text = all_sents[se.sent_idx].0;
-                let prov = text_prov(0, se.char_start, sent_text, Some((0, se.char_end.saturating_sub(se.char_start))));
+                let prov = text_prov(
+                    0,
+                    se.char_start,
+                    sent_text,
+                    Some((0, se.char_end.saturating_sub(se.char_start))),
+                );
                 let key = (se.ty.clone(), verify::normalize(&se.name));
                 let idx = *ent_dedup.entry(key.clone()).or_insert_with(|| {
                     let i = verified_ents.len();
@@ -802,7 +860,12 @@ impl GroundedV4Strategy {
                     joined.as_bytes(),
                 ]);
                 batch_keys.push(key.clone());
-                if let Some(cached) = self.cfg.enable_chunk_cache.then(|| self.cache.get(&key)).flatten() {
+                if let Some(cached) = self
+                    .cfg
+                    .enable_chunk_cache
+                    .then(|| self.cache.get(&key))
+                    .flatten()
+                {
                     ledger.lock().unwrap().cache_hits += 1;
                     ctx.metrics.record_chunk_cache(true);
                     batch_answers[bi] = Some(compact_v4::parse_v4(&cached).lines);
@@ -836,18 +899,22 @@ impl GroundedV4Strategy {
             }
 
             let ledger_ref = &ledger;
-            let results: Vec<(usize, Result<CompletionResponse>)> = stream::iter(
-                reqs.into_iter().map(|(bi, req)| async move { (bi, self.call_llm(ctx, ledger_ref, req).await) }),
-            )
-            .buffer_unordered(self.cfg.max_parallel_calls.max(1))
-            .collect()
-            .await;
+            let results: Vec<(usize, Result<CompletionResponse>)> =
+                stream::iter(reqs.into_iter().map(|(bi, req)| async move {
+                    (bi, self.call_llm(ctx, ledger_ref, req).await)
+                }))
+                .buffer_unordered(self.cfg.max_parallel_calls.max(1))
+                .collect()
+                .await;
 
             for (bi, res) in results {
                 let resp = res?;
                 let parsed = compact_v4::parse_v4(&resp.content);
                 if self.cfg.enable_chunk_cache {
-                    self.cache.insert(batch_keys[bi].clone(), Arc::from(compact_v4::render_v4(&parsed.lines)));
+                    self.cache.insert(
+                        batch_keys[bi].clone(),
+                        Arc::from(compact_v4::render_v4(&parsed.lines)),
+                    );
                 }
                 batch_answers[bi] = Some(parsed.lines);
             }
@@ -856,9 +923,14 @@ impl GroundedV4Strategy {
             for (bi, batch) in batches.into_iter().enumerate() {
                 let units: Vec<Unit> = batch.iter().map(|(s, _)| Unit::new(*s)).collect();
                 let all_unit_indices: Vec<usize> = (0..units.len()).collect();
-                let id_index: HashMap<String, usize> = (0..units.len()).map(|i| (format!("s{}", i + 1), i)).collect();
+                let id_index: HashMap<String, usize> = (0..units.len())
+                    .map(|i| (format!("s{}", i + 1), i))
+                    .collect();
                 let resolve_cites = |cites: &[String]| -> Vec<usize> {
-                    let mut v: Vec<usize> = cites.iter().filter_map(|c| id_index.get(c).copied()).collect();
+                    let mut v: Vec<usize> = cites
+                        .iter()
+                        .filter_map(|c| id_index.get(c).copied())
+                        .collect();
                     v.sort_unstable();
                     v.dedup();
                     v
@@ -879,7 +951,17 @@ impl GroundedV4Strategy {
 
                 // Pass A: Verify entities
                 for line in &lines {
-                    let LineV4::Entity { id, ty, name, cites, aliases, props } = line else { continue };
+                    let LineV4::Entity {
+                        id,
+                        ty,
+                        name,
+                        cites,
+                        aliases,
+                        props,
+                    } = line
+                    else {
+                        continue;
+                    };
                     llm_candidates += 1;
                     let cited = resolve_cites(cites);
                     let mapped = map_type(&schema, ty);
@@ -898,10 +980,17 @@ impl GroundedV4Strategy {
                             .or_else(|| match_bridged_span(&units, &all_unit_indices, name))
                     }
                     .or_else(|| {
-                        aliases.iter().filter(|a| !is_pronoun_alias(a)).find_map(|a| {
-                            let scope = if !cited.is_empty() { &cited } else { &all_unit_indices };
-                            verify::match_name(&units, scope, &all_unit_indices, a)
-                        })
+                        aliases
+                            .iter()
+                            .filter(|a| !is_pronoun_alias(a))
+                            .find_map(|a| {
+                                let scope = if !cited.is_empty() {
+                                    &cited
+                                } else {
+                                    &all_unit_indices
+                                };
+                                verify::match_name(&units, scope, &all_unit_indices, a)
+                            })
                     });
 
                     let Some(m) = matched else {
@@ -928,7 +1017,12 @@ impl GroundedV4Strategy {
                                 name: m.surface.clone(),
                                 reason: HeldReason::TypeConflict,
                                 confidence: None,
-                                provenance: Some(text_prov(bi, batch[m.unit].1, batch[m.unit].0, Some((m.char_start, m.char_end)))),
+                                provenance: Some(text_prov(
+                                    bi,
+                                    batch[m.unit].1,
+                                    batch[m.unit].0,
+                                    Some((m.char_start, m.char_end)),
+                                )),
                             });
                             ctx.metrics.record_held(HeldReason::TypeConflict);
                         }
@@ -936,20 +1030,32 @@ impl GroundedV4Strategy {
                     };
 
                     // Canonicalize unambiguous Korean Person honorifics while keeping exact source span.
-                    let (canon_name, stripped_chars) = canonicalize_person_name(&canon_ty, &m.surface);
-                    let char_end = m.char_end.saturating_sub(stripped_chars).max(m.char_start + 1);
-                    let prov = text_prov(bi, batch[m.unit].1, batch[m.unit].0, Some((m.char_start, char_end)));
+                    let (canon_name, stripped_chars) =
+                        canonicalize_person_name(&canon_ty, &m.surface);
+                    let char_end = m
+                        .char_end
+                        .saturating_sub(stripped_chars)
+                        .max(m.char_start + 1);
+                    let prov = text_prov(
+                        bi,
+                        batch[m.unit].1,
+                        batch[m.unit].0,
+                        Some((m.char_start, char_end)),
+                    );
 
                     // Ground aliases (only aliases that genuinely occur in the batch units)
-                    let grounded_aliases = infer_grounded_aliases(&canon_ty, &canon_name, aliases, &units);
+                    let grounded_aliases =
+                        infer_grounded_aliases(&canon_ty, &canon_name, aliases, &units);
 
                     let et = schema.entity_types.iter().find(|e| e.name == canon_ty);
                     let mut pmap = BTreeMap::new();
                     pmap.insert("name".to_string(), Value::String(canon_name.clone()));
                     for (k, v) in props {
-                        let allowed = et.map(|e| e.properties.contains_key(k)).unwrap_or(false) && k != "name";
+                        let allowed = et.map(|e| e.properties.contains_key(k)).unwrap_or(false)
+                            && k != "name";
                         if allowed && verify::appears_anywhere(&units, v) {
-                            pmap.entry(k.clone()).or_insert_with(|| Value::String(v.clone()));
+                            pmap.entry(k.clone())
+                                .or_insert_with(|| Value::String(v.clone()));
                         }
                     }
 
@@ -958,7 +1064,11 @@ impl GroundedV4Strategy {
                         let existing = &mut verified_ents[existing_idx];
                         existing.provenance.push(prov);
                         for a in grounded_aliases {
-                            if !existing.aliases.iter().any(|x| verify::normalize(x) == verify::normalize(&a)) {
+                            if !existing
+                                .aliases
+                                .iter()
+                                .any(|x| verify::normalize(x) == verify::normalize(&a))
+                            {
                                 existing.aliases.push(a);
                             }
                         }
@@ -988,7 +1098,16 @@ impl GroundedV4Strategy {
 
                 // Pass B: Verify relations (alias-aware & coreference-aware)
                 for line in &lines {
-                    let LineV4::Relation { ty, src, dst, cites, implied: _ } = line else { continue };
+                    let LineV4::Relation {
+                        ty,
+                        src,
+                        dst,
+                        cites,
+                        implied: _,
+                    } = line
+                    else {
+                        continue;
+                    };
                     llm_candidates += 1;
                     let endpoint = |raw_id: &str| -> Option<usize> {
                         if let Some(n) = raw_id
@@ -1022,7 +1141,10 @@ impl GroundedV4Strategy {
                         held.push(HeldFact {
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
-                            name: format!("{} -> {}", verified_ents[si].name, verified_ents[di].name),
+                            name: format!(
+                                "{} -> {}",
+                                verified_ents[si].name, verified_ents[di].name
+                            ),
                             reason: HeldReason::TypeConflict,
                             confidence: None,
                             provenance: None,
@@ -1036,13 +1158,19 @@ impl GroundedV4Strategy {
                         .relation_types
                         .iter()
                         .find(|rt| rt.name == rel_ty)
-                        .map(|rt| (rt.source == "*" || rt.source == *s_ty) && (rt.target == "*" || rt.target == *d_ty))
+                        .map(|rt| {
+                            (rt.source == "*" || rt.source == *s_ty)
+                                && (rt.target == "*" || rt.target == *d_ty)
+                        })
                         .unwrap_or(false);
                     if !rt_ok {
                         held.push(HeldFact {
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
-                            name: format!("{} -> {}", verified_ents[si].name, verified_ents[di].name),
+                            name: format!(
+                                "{} -> {}",
+                                verified_ents[si].name, verified_ents[di].name
+                            ),
                             reason: HeldReason::TypeConflict,
                             confidence: None,
                             provenance: None,
@@ -1056,7 +1184,10 @@ impl GroundedV4Strategy {
                         held.push(HeldFact {
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
-                            name: format!("{} -> {}", verified_ents[si].name, verified_ents[di].name),
+                            name: format!(
+                                "{} -> {}",
+                                verified_ents[si].name, verified_ents[di].name
+                            ),
                             reason: HeldReason::EvidenceNotFound,
                             confidence: None,
                             provenance: None,
@@ -1065,15 +1196,37 @@ impl GroundedV4Strategy {
                         continue;
                     }
 
-                    let s_in_cited = entity_mentioned_in(&units, &cited, &verified_ents[si].name, &verified_ents[si].aliases);
-                    let d_in_cited = entity_mentioned_in(&units, &cited, &verified_ents[di].name, &verified_ents[di].aliases);
+                    let s_in_cited = entity_mentioned_in(
+                        &units,
+                        &cited,
+                        &verified_ents[si].name,
+                        &verified_ents[si].aliases,
+                    );
+                    let d_in_cited = entity_mentioned_in(
+                        &units,
+                        &cited,
+                        &verified_ents[di].name,
+                        &verified_ents[di].aliases,
+                    );
 
                     let mut widened = cited.clone();
                     widened.extend(neighbors(&cited));
                     widened.sort_unstable();
                     widened.dedup();
-                    let s_in_wide = s_in_cited || entity_mentioned_in(&units, &widened, &verified_ents[si].name, &verified_ents[si].aliases);
-                    let d_in_wide = d_in_cited || entity_mentioned_in(&units, &widened, &verified_ents[di].name, &verified_ents[di].aliases);
+                    let s_in_wide = s_in_cited
+                        || entity_mentioned_in(
+                            &units,
+                            &widened,
+                            &verified_ents[si].name,
+                            &verified_ents[si].aliases,
+                        );
+                    let d_in_wide = d_in_cited
+                        || entity_mentioned_in(
+                            &units,
+                            &widened,
+                            &verified_ents[di].name,
+                            &verified_ents[di].aliases,
+                        );
 
                     let has_coref = cited.iter().any(|&u| has_coref_cue(&units[u]));
                     let last_cited = *cited.last().unwrap();
@@ -1086,7 +1239,8 @@ impl GroundedV4Strategy {
                     } else if s_in_wide && d_in_wide {
                         Some(0.90f32)
                     } else if has_coref
-                        && ((d_in_cited && s_is_prior_subject) || (s_in_cited && d_is_prior_subject))
+                        && ((d_in_cited && s_is_prior_subject)
+                            || (s_in_cited && d_is_prior_subject))
                     {
                         // Verified pronominal coreference: both endpoints are grounded entities
                         // in the document, one is in the cited predicate unit, the cited unit
@@ -1101,7 +1255,10 @@ impl GroundedV4Strategy {
                         held.push(HeldFact {
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
-                            name: format!("{} -> {}", verified_ents[si].name, verified_ents[di].name),
+                            name: format!(
+                                "{} -> {}",
+                                verified_ents[si].name, verified_ents[di].name
+                            ),
                             reason: HeldReason::EvidenceNotFound,
                             confidence: None,
                             provenance: None,
@@ -1119,7 +1276,11 @@ impl GroundedV4Strategy {
                         if cited.len() > 1 {
                             prov.char_end = Some(batch[last].1 + batch[last].0.chars().count());
                             prov.evidence = Some(
-                                cited.iter().map(|&u| batch[u].0).collect::<Vec<_>>().join(" "),
+                                cited
+                                    .iter()
+                                    .map(|&u| batch[u].0)
+                                    .collect::<Vec<_>>()
+                                    .join(" "),
                             );
                         }
                         verified_rels.push(VerifiedRel {
@@ -1219,7 +1380,10 @@ impl GroundedV4Strategy {
         if mode == SchemaMode::Hybrid {
             let mut by_ty: BTreeMap<String, Vec<Value>> = BTreeMap::new();
             for (ty, name) in proposed {
-                by_ty.entry(ty).or_default().push(serde_json::json!({ "name": name }));
+                by_ty
+                    .entry(ty)
+                    .or_default()
+                    .push(serde_json::json!({ "name": name }));
             }
             for (name, suggested_entities) in by_ty {
                 ext.entity_types.push(ProposedEntityType {
@@ -1238,7 +1402,9 @@ impl GroundedV4Strategy {
         };
         let mut held_counts: BTreeMap<String, usize> = BTreeMap::new();
         for h in &held {
-            *held_counts.entry(h.reason.as_str().to_string()).or_insert(0) += 1;
+            *held_counts
+                .entry(h.reason.as_str().to_string())
+                .or_insert(0) += 1;
         }
         let stats = DocStats {
             candidates: llm_candidates,
@@ -1268,7 +1434,10 @@ impl GroundedV4Strategy {
                 ai_calls: Some(l.ai_calls),
             },
             source: SourceMetadata {
-                title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
+                title: options
+                    .source_title
+                    .clone()
+                    .unwrap_or_else(|| ctx.filename.clone()),
                 kind: input.modality.as_str().to_string(),
                 author: options.source_author.clone(),
                 published_on: None,

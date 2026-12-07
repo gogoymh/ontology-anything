@@ -32,7 +32,12 @@ fn adv_alias_merged_member_name_still_participates_in_fuzzy_merge() {
     // "International Business Machines" joins the "IBM" cluster by alias; the root's
     // own name is too short for fuzzy matching, but the member name must still match.
     let ents = vec![
-        ent("a", "Organization", "IBM", &["International Business Machines"]),
+        ent(
+            "a",
+            "Organization",
+            "IBM",
+            &["International Business Machines"],
+        ),
         ent("b", "Organization", "International Business Machines", &[]),
         ent("c", "Organization", "International Business Machine", &[]),
     ];
@@ -69,7 +74,12 @@ fn adv_google_vs_google_inc_merges_even_in_large_prefix_bucket() {
     let mut st = 7u64;
     for i in 0..400 {
         let tail = word(&mut st, 8, b"bcdfhjkmpqrstvwxyz0123456789");
-        ents.push(ent(&format!("f{i}"), "Organization", &format!("goog{tail}ogle"), &[]));
+        ents.push(ent(
+            &format!("f{i}"),
+            "Organization",
+            &format!("goog{tail}ogle"),
+            &[],
+        ));
     }
     let (out, _) = resolve_entities_and_relations(ents, vec![]);
     let groups: Vec<(Option<String>, Vec<String>)> = out
@@ -145,7 +155,11 @@ fn reference_partition(ents: &[Entity]) -> BTreeSet<BTreeSet<String>> {
 fn adv_random_names_match_quadratic_reference() {
     let mut st = 42u64;
     for round in 0..6 {
-        let alphabet: &[u8] = if round % 2 == 0 { b"abcde" } else { b"abcdefghij0123" };
+        let alphabet: &[u8] = if round % 2 == 0 {
+            b"abcde"
+        } else {
+            b"abcdefghij0123"
+        };
         let mut ents = Vec::new();
         let mut bases = Vec::new();
         for i in 0..150 {
@@ -184,7 +198,11 @@ fn adv_random_names_match_quadratic_reference() {
             .map(|e| (e.id.clone(), normalize_key(&e.display_name().unwrap())))
             .collect();
         let (out, _) = resolve_entities_and_relations(ents.clone(), vec![]);
-        assert_eq!(out.len(), expected.len(), "round {round}: group count differs");
+        assert_eq!(
+            out.len(),
+            expected.len(),
+            "round {round}: group count differs"
+        );
         // Every reference group's names must land in a single output entity.
         for g in &expected {
             let names: BTreeSet<&String> = ids_by_name

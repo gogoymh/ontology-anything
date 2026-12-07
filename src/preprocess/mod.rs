@@ -57,7 +57,9 @@ pub fn detect_modality(
         return Err(EngineError::InvalidMedia("empty input payload".to_string()));
     }
 
-    let detected = detect_magic_bytes(data).or_else(|| detect_document(data, claimed_content_type)).transpose()?;
+    let detected = detect_magic_bytes(data)
+        .or_else(|| detect_document(data, claimed_content_type))
+        .transpose()?;
     let claimed_modality = claimed_content_type.and_then(modality_from_mime);
 
     match (detected, claimed_modality) {
@@ -88,7 +90,9 @@ pub fn detect_modality(
                 })
             })?;
             if s.contains('\0') {
-                return Err(EngineError::InvalidMedia("unsupported binary format (unknown magic bytes)".to_string()));
+                return Err(EngineError::InvalidMedia(
+                    "unsupported binary format (unknown magic bytes)".to_string(),
+                ));
             }
             let control_count = s
                 .chars()
@@ -110,7 +114,13 @@ pub fn detect_modality(
                         || ct.contains("xml")
                         || ct.contains("toml")
                 })
-                .map(|ct| ct.split(';').next().unwrap_or("").trim().to_ascii_lowercase())
+                .map(|ct| {
+                    ct.split(';')
+                        .next()
+                        .unwrap_or("")
+                        .trim()
+                        .to_ascii_lowercase()
+                })
                 .unwrap_or_else(|| "text/plain".to_string());
             Ok((Modality::Text, mime))
         }
@@ -144,8 +154,15 @@ fn modality_from_mime(mime: &str) -> Option<Modality> {
 fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
     let format = oa_convert::sniff(data)?;
     if format == oa_convert::Format::Eml {
-        let claimed_base = claimed.map(|c| c.split(';').next().unwrap_or("").trim().to_ascii_lowercase());
-        if matches!(claimed_base.as_deref(), Some(c) if c.starts_with("text/") || c.contains("json") || c.contains("yaml")) {
+        let claimed_base = claimed.map(|c| {
+            c.split(';')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase()
+        });
+        if matches!(claimed_base.as_deref(), Some(c) if c.starts_with("text/") || c.contains("json") || c.contains("yaml"))
+        {
             return None;
         }
     }
@@ -155,9 +172,13 @@ fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modalit
 /// Without the `documents` feature, PDF and ZIP input fails with a pointer to it.
 #[cfg(not(feature = "documents"))]
 fn detect_document(data: &[u8], _claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
-    (data.starts_with(b"%PDF-") || data.starts_with(b"PK\x03\x04") || data.starts_with(&[0xD0, 0xCF, 0x11, 0xE0])).then(|| {
+    (data.starts_with(b"%PDF-")
+        || data.starts_with(b"PK\x03\x04")
+        || data.starts_with(&[0xD0, 0xCF, 0x11, 0xE0]))
+    .then(|| {
         Err(EngineError::InvalidMedia(
-            "PDF and Office documents need the `documents` cargo feature (on by default)".to_string(),
+            "PDF and Office documents need the `documents` cargo feature (on by default)"
+                .to_string(),
         ))
     })
 }
@@ -224,15 +245,24 @@ fn detect_media(data: &[u8]) -> Option<(Modality, String)> {
     // WebM / Matroska: 1A 45 DF A3, told apart by the DocType in the EBML header.
     if data.len() >= 4 && data.starts_with(&[0x1A, 0x45, 0xDF, 0xA3]) {
         let head = &data[..data.len().min(64)];
-        let mime = if head.windows(8).any(|w| w == b"matroska") { "video/x-matroska" } else { "video/webm" };
+        let mime = if head.windows(8).any(|w| w == b"matroska") {
+            "video/x-matroska"
+        } else {
+            "video/webm"
+        };
         return Some((Modality::Video, mime.to_string()));
     }
     // Ogg: the first page's codec header says Theora or VP8 (video) or else audio
     // (Vorbis, Opus, FLAC, Speex).
     if data.len() >= 4 && &data[0..4] == b"OggS" {
         let head = &data[..data.len().min(128)];
-        let video = head.windows(7).any(|w| w == b"\x80theora") || head.windows(5).any(|w| w == b"OVP80");
-        return Some(if video { (Modality::Video, "video/ogg".to_string()) } else { (Modality::Audio, "audio/ogg".to_string()) });
+        let video =
+            head.windows(7).any(|w| w == b"\x80theora") || head.windows(5).any(|w| w == b"OVP80");
+        return Some(if video {
+            (Modality::Video, "video/ogg".to_string())
+        } else {
+            (Modality::Audio, "audio/ogg".to_string())
+        });
     }
 
     None
@@ -266,15 +296,31 @@ pub fn preprocess_parts(
         #[cfg(feature = "documents")]
         if text::is_html(&detected_mime) {
             let md = oa_convert::html_to_markdown(&decoded);
-            tracing::info!(html_bytes = decoded.len(), text_bytes = md.len(), "html converted to text");
+            tracing::info!(
+                html_bytes = decoded.len(),
+                text_bytes = md.len(),
+                "html converted to text"
+            );
             let input = text::preprocess_text(md.as_bytes(), detected_mime, cfg)?;
-            return Ok(vec![LocatedInput { input, locator: None, title: None }]);
+            return Ok(vec![LocatedInput {
+                input,
+                locator: None,
+                title: None,
+            }]);
         }
         let input = text::preprocess_text(decoded.as_bytes(), detected_mime, cfg)?;
-        return Ok(vec![LocatedInput { input, locator: None, title: None }]);
+        return Ok(vec![LocatedInput {
+            input,
+            locator: None,
+            title: None,
+        }]);
     }
     let input = preprocess_media(data, modality, detected_mime, cfg)?;
-    Ok(vec![LocatedInput { input, locator: None, title: None }])
+    Ok(vec![LocatedInput {
+        input,
+        locator: None,
+        title: None,
+    }])
 }
 
 /// Preprocesses one input. For a document this is its first part only (its text, or
@@ -286,7 +332,9 @@ pub fn preprocess_input(
 ) -> Result<PreprocessedInput> {
     let mut parts = preprocess_parts(data, claimed_content_type, cfg)?;
     if parts.is_empty() {
-        return Err(EngineError::InvalidMedia("input has no readable content".to_string()));
+        return Err(EngineError::InvalidMedia(
+            "input has no readable content".to_string(),
+        ));
     }
     Ok(parts.swap_remove(0).input)
 }
