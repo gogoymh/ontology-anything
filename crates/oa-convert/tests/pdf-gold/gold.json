@@ -258,6 +258,78 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby>, Arial Unicode MS as CID Identity-H: furigana at half the body size on a baseline of its own just above the body line, centred over base glyphs Chrome spreads apart; a small source note at the end is real text",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby"],
+      "order": ["河川の調査報告", "柳の木は川岸に二十五本ありました。", "調査団は金曜日に濁りを測り、帳面に書きました。", "水温は十二月に三度下がりました。", "夏には岸辺の木が切られ、日陰がなくなりました。", "出典：上流監視グループの記録より。"],
+      "ruby": ["かせん", "ちょうさ", "やなぎ", "にご", "ちょうめん", "きしべ", "ひかげ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-under-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby> and ruby-position: under, Arial Unicode MS as CID Identity-H: furigana at half the body size hung just below the body's descent; a 7pt note set close under a paragraph is real text",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby", "ruby-under"],
+      "order": ["湖沼の水質記録", "葦の茂る入り江で水を汲みました。", "職員は朝に透明度を測り、台帳に残しました。", "秋の水温は前の年より二度低くなりました。", "注一：測定は午前九時に行いました。", "渚には菖蒲が咲き、鳥が戻りました。"],
+      "ruby": ["こしょう", "すいしつ", "あし", "とうめいど", "だいちょう", "なぎさ", "しょうぶ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-ko.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Korean with hangul <ruby> over hanja, Arial Unicode MS as CID Identity-H: readings at half the body size just above the body line; a small source note at the end is real text",
+      "features": ["cid", "korean", "ruby", "horizontal-ruby"],
+      "order": ["漢江 水質 보고", "조사단은 上流에서 물을 떠 왔습니다.", "오전에는 濁度를 재고 帳簿에 적었습니다.", "겨울 수온은 지난해보다 이 도 낮았습니다.", "강가의 柳은 봄마다 새잎을 냅니다.", "출처: 강 감시 모임의 기록."],
+      "ruby": ["한강", "수질", "상류", "탁도", "장부", "버들"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby> (Latin letters with tone marks), Arial Unicode MS as CID Identity-H: pinyin at half the body size centred over the ideographs, which Chrome spreads under long readings; a small source note at the end is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "pinyin"],
+      "order": ["河流调查报告", "岸边有二十五棵柳树。", "调查组在周五测量了浑浊度，写进了账本。", "十二月的水温下降了三度。", "夏天岸边的树被砍了，树荫没有了。", "来源：上游监测小组的记录。"],
+      "ruby": ["héliú", "liǔshù", "húnzhuódù", "zhàngběn", "ànbiān", "shùyīn"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-pinyin-edges-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby>, Arial Unicode MS as CID Identity-H: short pinyin narrower than its two ideographs, and capitalised pinyin for proper nouns and a line's first word (Běijīng, Èr, Àomén)",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "pinyin"],
+      "order": ["阿姨调查报告", "这是阿姨和意义的说明。", "北京和上海的天气很好。", "二月的澳门很暖和。"],
+      "ruby": ["āyí", "yìyì", "Běijīng", "Shànghǎi", "Èr", "Àomén"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-edges-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby>, Arial Unicode MS as CID Identity-H: a 10 pt kanji chapter label right above a 24 pt heading, and five-kana ruby over one ideograph at a line's start and end, overhanging the line by three quarters of an em",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby"],
+      "order": ["第三章", "河川の調査報告書", "志を持って進む。", "私は志を持って承りました。", "これは志", "調査団は柳の木を見た。"],
+      "ruby": ["こころざし", "やなぎ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-zh-tw.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Traditional Chinese with Taiwanese bopomofo (zhuyin) <ruby>, one reading per ideograph, tone marks after the syllable and the neutral-tone dot before it, Arial Unicode MS as CID Identity-H: bopomofo at half the body size centred over each ideograph, which Chrome spreads under long readings; a small source note at the end is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "bopomofo"],
+      "order": ["河川調查報告", "岸邊有二十五棵柳樹。", "調查組在週五測量了濁度，寫進了帳簿。", "十二月的水溫下降了三度。", "他們看見了石頭。", "來源：上游監測小組的紀錄。"],
+      "ruby": ["ㄏㄜˊ", "ㄔㄨㄢ", "ㄌㄧㄡˇ", "ㄕㄨˋ", "ㄓㄨㄛˊ", "ㄉㄨˋ", "ㄓㄤˋ", "ㄅㄨˋ", "˙ㄇㄣ", "ㄕˊ", "˙ㄊㄡ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-under-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby> and ruby-position: under, Arial Unicode MS as CID Identity-H: pinyin with tone marks under a heading and a line, a line whose pinyin is all neutral tone (no tone marks) under it and another over it; a small source note mixing Latin words into Chinese is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "ruby-under", "pinyin", "neutral-tone"],
+      "order": ["湖泊水质记录", "工作人员在芦苇旁边取了水。", "他们说了好几遍。", "秋天的水温比去年低了两度。", "我的朋友们来了。", "来源：湖泊 monitoring group 的 field notes。"],
+      "ruby": ["húpō", "lúwěi", "men", "le", "de"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-under-ko.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Korean with hangul <ruby> under hanja (ruby-position: under), Arial Unicode MS as CID Identity-H: readings at half the body size hung just below the body's descent; a 7pt hangul note set close under a paragraph is real text",
+      "features": ["cid", "korean", "ruby", "horizontal-ruby", "ruby-under"],
+      "order": ["湖沼 水質 기록", "조사단은 葦 숲에서 물을 떠 왔습니다.", "오전에는 透明度를 재고 臺帳에 적었습니다.", "가을 수온은 지난해보다 이 도 낮았습니다.", "주 일: 측정은 오전 아홉 시에 했습니다.", "물가에는 菖蒲가 피고 새가 돌아왔습니다."],
+      "ruby": ["호소", "수질", "갈대", "투명도", "대장", "창포"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],
