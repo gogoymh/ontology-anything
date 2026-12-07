@@ -162,7 +162,7 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 | Kind | Formats | Each fact points to |
 |---|---|---|
 | Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, XML, HTML, XHTML, TOML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. Tables and records parse deterministically with zero model calls. | Character offsets |
-| Documents | PDF | Page. A scanned page goes through the image path. |
+| Documents | PDF | Page, in reading order across columns; table rows as `cell \| cell`. A scanned page goes through the image path. |
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
 | | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
