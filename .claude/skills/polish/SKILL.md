@@ -39,6 +39,31 @@ marketing. Keep the claim, but fold it into the sentence it follows.
 - Before: `Full results and methodology live in [docs/benchmark-results.md](...)`
 - After: `Full results and methodology are in [docs/benchmark-results.md](...)`
 
+### 6. Slogan label that the sentence then repeats
+A bold tag like "**Held, not lost.**" makes a little slogan, and the sentence after it says the
+same thing again ("instead of disappearing"). Name the thing plainly and keep the claim once.
+- Before: `` **Held, not lost.** Anything that fails lands in `held` with a reason (...) instead of disappearing. ``
+- After: `` **Held facts.** Anything that fails goes to `held` with a reason (...), so nothing is dropped silently. ``
+
+### 7. Passive voice when a component is the one acting
+"are read by Rust", "is projected into" put the actor at the end or hide it. When a named
+component does the work, make it the subject.
+- Before: `CSV, TSV, JSON, JSONL, YAML and Markdown tables are read by Rust.`
+- After: `Rust parses CSV, TSV, JSON, JSONL, YAML and Markdown tables.`
+- Before: `` then the unified `OntologyIR` is projected into the requested output format. ``
+- After: `` then the merged `OntologyIR` is written out in the output format you asked for. ``
+
+### 8. Vague movement verbs and symbol shorthand for data
+"lands in", "becomes", "flows into", and "+" between nouns sound like a slide deck. Say what
+actually happens, and write "and" in a sentence.
+- Before: `then one IR becomes the format you asked for.`
+- After: `then writes the IR in the format you asked for.`
+- Before: `Same bytes + options + strategy return the stored answer`
+- After: `Same bytes, options and strategy return the stored answer`
+
+Diagram captions (HTML figures rendered to PNG) count as prose too. After changing one,
+re-run its render script so the image matches the source.
+
 ## Also watch for
 "stay tuned", "robust", "seamless", "cutting-edge", "leverage", "in order to",
 "it's worth noting that", three-item lists added for rhythm, and bullet lists of one idea.

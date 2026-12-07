@@ -134,12 +134,12 @@ A BLAKE3 cache answers repeat requests with zero AI calls. On a miss, the defaul
 <summary><strong>Stage details</strong></summary>
 
 0. **Preprocess.** Sentence-aware text chunking, aspect-preserving image downscaling, audio windowing, and `ffmpeg` keyframe plus audio-track extraction for video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
-1. **Deterministic rung.** CSV, TSV, JSON, JSONL, YAML, and Markdown tables are parsed in Rust. A model is asked at most once to map headers it can't place; everything else costs zero AI calls.
+1. **Deterministic rung.** Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables. A model is asked at most once to map headers Rust can't place; everything else costs zero AI calls.
 2. **Small-model rung.** Prose, OCR, and speech go to `google/gemini-2.5-flash-lite` (audio uses `google/gemini-3-flash-preview`). Chunks are batched, and the model answers in a compact line format that cites evidence units by id. SimHash skips near-duplicate chunks, pHash skips repeated keyframes, and a BLAKE3 chunk cache reuses answers for unchanged chunks.
 3. **Evidence verifier.** Each cited name must occur in its evidence unit after NFC and case folding: exact first, then a bounded edit distance, then the neighboring unit. Relations must match the schema's `source` and `target` types.
 4. **Agreement, escalation, confidence.** A name typed two ways across chunks is disputed. Only disputed candidates go to the larger model, capped at 10% of the document's candidates. A confidence threshold calibrated on the dev split (`bench/calibration.toml`) drops weak facts.
-5. **Held, not lost.** Anything that fails lands in `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`) instead of disappearing.
-6. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases, then the unified `OntologyIR` is projected into the requested output format.
+5. **Held facts.** Anything that fails goes to `held` with a reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently.
+6. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases, then the merged `OntologyIR` is written out in the output format you asked for.
 
 The previous `map_reduce_v1` strategy (extract every chunk with one large model, then resolve and repair) is still registered as a baseline. Select it with `"extraction_strategy": "map_reduce_v1"`.
 
