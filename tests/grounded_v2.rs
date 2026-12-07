@@ -580,13 +580,14 @@ async fn output_formats_stay_backward_compatible() {
 }
 
 #[test]
-fn grounded_v7_is_the_default_strategy_and_earlier_versions_stay_available() {
+fn grounded_v8_is_the_default_strategy_and_earlier_versions_stay_available() {
     assert_eq!(
         ExtractionOptions::default().extraction_strategy,
-        "grounded_v7"
+        "grounded_v8"
     );
     let reg = ontology_engine::pipeline::StrategyRegistry::default();
-    assert_eq!(reg.get("").unwrap().name(), "grounded_v7");
+    assert_eq!(reg.get("").unwrap().name(), "grounded_v8");
+    assert_eq!(reg.get("grounded_v8").unwrap().name(), "grounded_v8");
     assert_eq!(reg.get("grounded_v7").unwrap().name(), "grounded_v7");
     assert_eq!(reg.get("grounded_v6").unwrap().name(), "grounded_v6");
     assert_eq!(reg.get("grounded_v5").unwrap().name(), "grounded_v5");

@@ -102,6 +102,8 @@ pub struct GroundedV5Config {
     pub asr_near_match: bool,
     /// See `GroundedV3Config::second_hearing_relations`. Off for v5 and v6.
     pub second_hearing_relations: bool,
+    /// See `GroundedV3Config::tie_break_model`. None for v5-v7.
+    pub tie_break_model: Option<String>,
 }
 
 impl Default for GroundedV5Config {
@@ -124,6 +126,7 @@ impl Default for GroundedV5Config {
             source_ordered_headers: false,
             asr_near_match: false,
             second_hearing_relations: false,
+            tie_break_model: None,
         }
     }
 }
@@ -160,6 +163,7 @@ impl GroundedV5Strategy {
             source_ordered_headers: cfg.source_ordered_headers,
             asr_near_match: cfg.asr_near_match,
             second_hearing_relations: cfg.second_hearing_relations,
+            tie_break_model: cfg.tie_break_model.clone(),
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),

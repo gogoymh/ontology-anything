@@ -1,0 +1,13 @@
+{
+  "key": "5e0187238425d2aa9bc1fe076fd74e525e0ecb044542dc83b76a3815c8f6b70b",
+  "model_requested": "google/gemini-3.5-flash",
+  "model_used": "google/gemini-3.5-flash",
+  "prompt_hash": "536dc0e852f5af11393db3769f10ec23aab62e5792ce350ad800dba5b32a8112",
+  "content": "T|t1|0-1500|Morning sync call.\nT|t2|1500-4800|Grace Lee works for Silverline Logistics.\nT|t3|4800-8200|Silverline Logistics is based in Chicago.\nT|t4|8200-11200|Grace Lee leads Project Beacon.\nT|t5|11200-15138|Project Beacon uses Track Flow.\nE|e1|Person|Grace Lee|t2,t4\nE|e2|Organization|Silverline Logistics|t2,t3\nE|e3|Location|Chicago|t3\nE|e4|Project|Project Beacon|t4,t5\nE|e5|Product|Track Flow|t5\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR|USES|e4|e5|t5\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 968,
+  "cached_tokens": 0,
+  "completion_tokens": 1645,
+  "latency_ms": 6744,
+  "reported_cost_usd": 0.0168255,
+  "recorded_at": "2026-12-07T14:32:11.797339+00:00"
+}

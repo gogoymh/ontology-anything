@@ -72,6 +72,10 @@ pub struct GroundedV3Config {
     /// For video, also run the symbolic relation rules over the dedicated audio model's
     /// transcript, linking entities that are already verified. Off for v3-v6.
     pub second_hearing_relations: bool,
+    /// When the two speech hearings spell a Person's name differently, ask this third
+    /// audio model and keep the spelling two of the three hearings agree on. None for
+    /// v3-v7; `grounded_v8` sets it.
+    pub tie_break_model: Option<String>,
 }
 
 impl Default for GroundedV3Config {
@@ -92,6 +96,7 @@ impl Default for GroundedV3Config {
             source_ordered_headers: false,
             asr_near_match: false,
             second_hearing_relations: false,
+            tie_break_model: None,
         }
     }
 }
@@ -124,6 +129,141 @@ pub(crate) fn near_contains(hay: &str, needle: &str) -> bool {
         std::mem::swap(&mut prev, &mut cur);
     }
     best <= k
+}
+
+/// Levenshtein distance between two folded names.
+fn edit_distance(a: &[char], b: &[char]) -> usize {
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    let mut cur = vec![0usize; b.len() + 1];
+    for (i, &ac) in a.iter().enumerate() {
+        cur[0] = i + 1;
+        for (j, &bc) in b.iter().enumerate() {
+            cur[j + 1] = (prev[j] + usize::from(ac != bc))
+                .min(prev[j + 1] + 1)
+                .min(cur[j] + 1);
+        }
+        std::mem::swap(&mut prev, &mut cur);
+    }
+    prev[b.len()]
+}
+
+/// A Person name one speech hearing gave and the other did not.
+struct Dispute {
+    ei: usize,
+    /// Whether each hearing came from a full-size model (not the small one). Only a
+    /// full-size hearing's spelling can win: two small-model mishearings agree too often.
+    mine_strong: bool,
+    other_strong: bool,
+    /// The other hearing's Person names, with the sentence each was heard in.
+    others: Vec<(String, Option<String>)>,
+}
+
+impl Dispute {
+    fn new(ei: usize, mine_strong: bool, other_strong: bool, other: &compact::Parsed) -> Self {
+        let units: HashMap<&str, &str> = other
+            .lines
+            .iter()
+            .filter_map(|l| match l {
+                Line::Unit { id, text, .. } => Some((id.as_str(), text.as_str())),
+                _ => None,
+            })
+            .collect();
+        let others = other
+            .lines
+            .iter()
+            .filter_map(|l| match l {
+                Line::Entity {
+                    ty, name, cites, ..
+                } if verify::normalize(ty) == "person" => {
+                    let ev = cites
+                        .iter()
+                        .find_map(|c| units.get(c.trim()).map(|t| t.to_string()));
+                    Some((name.clone(), ev))
+                }
+                _ => None,
+            })
+            .collect();
+        Self {
+            ei,
+            mine_strong,
+            other_strong,
+            others,
+        }
+    }
+}
+
+enum Settled {
+    Kept,
+    Renamed,
+}
+
+/// Settles one disputed name against the tie-break hearing. The first hearing's spelling
+/// stays when the third hearing has it; otherwise the other hearing's closest Person name
+/// (at most half its letters apart) replaces it when the third hearing has that one. The
+/// winning spelling must come from a full-size hearing. Anything else leaves the name held.
+fn settle_dispute(arena: &mut DocArena, d: &Dispute, third: &str) -> Option<Settled> {
+    if third.is_empty() {
+        return None;
+    }
+    let ent = &arena.ents[d.ei];
+    let mine = fold_hearing(&ent.name);
+    if mine.is_empty() {
+        return None;
+    }
+    if third.contains(&mine) {
+        if !d.mine_strong {
+            return None;
+        }
+        arena.ents[d.ei].status = Status::Ok;
+        info!(name = %arena.ents[d.ei].name, "v3 tie-break keeps the first hearing's name");
+        return Some(Settled::Kept);
+    }
+    if !d.other_strong {
+        return None;
+    }
+    let mine_c: Vec<char> = mine.chars().collect();
+    let (name, ev) = d
+        .others
+        .iter()
+        .filter_map(|(n, ev)| {
+            let f = fold_hearing(n);
+            let fc: Vec<char> = f.chars().collect();
+            let dist = edit_distance(&mine_c, &fc);
+            (!f.is_empty()
+                && dist > 0
+                && dist * 2 <= mine_c.len().max(fc.len())
+                && third.contains(&f))
+            .then_some((dist, n, ev))
+        })
+        .min_by_key(|(dist, _, _)| *dist)
+        .map(|(_, n, ev)| (n.clone(), ev.clone()))?;
+    let ty = ent.ty_id;
+    let folded = fold_hearing(&name);
+    let taken = arena
+        .ents
+        .iter()
+        .any(|e| e.ty_id == ty && e.status == Status::Ok && fold_hearing(&e.name) == folded);
+    if taken {
+        return None;
+    }
+    let e = &mut arena.ents[d.ei];
+    info!(from = %e.name, to = %name, "v3 tie-break takes the other hearing's name");
+    if let Some(ev) = ev {
+        let mut p = std::mem::replace(
+            &mut e.prov,
+            FastProv::TextSpan {
+                char_start: 0,
+                char_end: 0,
+                evidence: String::new(),
+            },
+        )
+        .into_prov();
+        p.evidence = Some(ev);
+        e.prov = FastProv::Full(Box::new(p));
+    }
+    e.name = name;
+    e.status = Status::Ok;
+    Some(Settled::Renamed)
 }
 
 pub struct GroundedV3Strategy {
@@ -627,6 +767,11 @@ impl GroundedV3Strategy {
             info!(name = %e.name, "v3 near-match second hearing keeps entity");
         }
         near
+    }
+
+    /// A hearing from any model but the configured small one.
+    fn is_full_size(&self, model: &str) -> bool {
+        self.cfg.small_model.as_deref() != Some(model)
     }
 
     fn small_model(
@@ -1636,6 +1781,9 @@ impl GroundedV3Strategy {
                 ctx,
             );
 
+            // Person names the two hearings spell differently, for the tie-break hearing.
+            let mut disputes: Vec<Dispute> = Vec::new();
+
             // 1b. Dual-model acoustic consensus for audio: corroborate proper nouns against a
             //     second independent ASR pass (`small_model`) to eliminate single-model phonetic
             //     hallucinations (e.g. "David Grant" misheard as "David Brent").
@@ -1676,6 +1824,17 @@ impl GroundedV3Strategy {
                                         {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
+                                            if self.cfg.tie_break_model.is_some()
+                                                && arena.ent_types.get(arena.ents[ei].ty_id)
+                                                    == "Person"
+                                            {
+                                                disputes.push(Dispute::new(
+                                                    ei,
+                                                    self.is_full_size(&model),
+                                                    self.is_full_size(alt_model),
+                                                    &alt_parsed,
+                                                ));
+                                            }
                                         }
                                     }
                                 }
@@ -1752,6 +1911,17 @@ impl GroundedV3Strategy {
                                         {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
+                                            if self.cfg.tie_break_model.is_some()
+                                                && arena.ent_types.get(arena.ents[ei].ty_id)
+                                                    == "Person"
+                                            {
+                                                disputes.push(Dispute::new(
+                                                    ei,
+                                                    self.is_full_size(&model),
+                                                    self.is_full_size(ac_model),
+                                                    &ac_parsed,
+                                                ));
+                                            }
                                         }
                                     }
                                 }
@@ -1771,6 +1941,74 @@ impl GroundedV3Strategy {
                                         .collect();
                                 }
                             }
+                        }
+                    }
+                }
+            }
+
+            // 1d. Tie-break hearing: a third audio model settles each disputed Person name.
+            //     The spelling two of the three hearings share is kept; with no majority
+            //     the name stays held.
+            if !disputes.is_empty() {
+                if let (Some(tb_model), Some(audio_payload)) =
+                    (self.cfg.tie_break_model.as_ref(), w.audio.as_ref())
+                {
+                    if ctx.provider.capabilities(Some(tb_model)).audio {
+                        let tb_req = CompletionRequest {
+                            modality: Modality::Audio,
+                            system_prompt: compact::system_audio(schema),
+                            user_prompt: format!(
+                                "Transcribe and extract from the attached audio clip ({} ms).",
+                                audio_payload.duration_ms
+                            ),
+                            images: vec![],
+                            audio: Some(audio_payload.clone()),
+                            json_schema: None,
+                            model_override: Some(tb_model.clone()),
+                            temperature: Some(0.0),
+                        };
+                        let tb_resp = self
+                            .call(ctx, ledger, tb_req, Route::Small)
+                            .await
+                            .ok()
+                            .filter(|r| {
+                                // A provider fallback answers with one of the first two
+                                // hearings' models: that is not an independent hearing.
+                                let own = r.model_used.starts_with(tb_model.as_str());
+                                if !own {
+                                    warn!(requested = %tb_model, served = %r.model_used, "v3 tie-break hearing served by another model; names stay held");
+                                }
+                                own
+                            });
+                        if let Some(tb_resp) = tb_resp {
+                            let tb_parsed = compact::parse(&tb_resp.content);
+                            let tb_folded = fold_hearing(
+                                &tb_parsed
+                                    .lines
+                                    .iter()
+                                    .filter_map(|l| match l {
+                                        Line::Unit { text, .. } => Some(text.as_str()),
+                                        Line::Entity { name, .. } => Some(name.as_str()),
+                                        _ => None,
+                                    })
+                                    .collect::<Vec<_>>()
+                                    .join(" "),
+                            );
+                            let (mut kept, mut renamed) = (0usize, 0usize);
+                            for d in &disputes {
+                                match settle_dispute(arena, d, &tb_folded) {
+                                    Some(Settled::Kept) => kept += 1,
+                                    Some(Settled::Renamed) => renamed += 1,
+                                    None => {}
+                                }
+                            }
+                            info!(
+                                doc = %doc_hash,
+                                disputes = disputes.len(),
+                                kept,
+                                renamed,
+                                "v3 tie-break hearing"
+                            );
                         }
                     }
                 }
@@ -3139,4 +3377,76 @@ fn resolve_arena(
     arena.ents = Vec::new();
     arena.rels = Vec::new();
     (entities, relations)
+}
+
+#[cfg(test)]
+mod tie_break_tests {
+    use super::*;
+
+    fn arena_with(name: &str) -> DocArena {
+        let mut a = DocArena::new();
+        let ty_id = a.ent_types.intern("Person");
+        a.ents.push(CompactEnt {
+            ty_id,
+            name: name.to_string(),
+            props: Vec::new(),
+            prov: FastProv::TextSpan {
+                char_start: 0,
+                char_end: 0,
+                evidence: format!("{name} works for Acme."),
+            },
+            more_prov: Vec::new(),
+            quality: 1.0,
+            route: Route::Small,
+            chunk: 0,
+            status: Status::Held(HeldReason::LowAgreement),
+        });
+        a
+    }
+
+    fn dispute(mine_strong: bool, other_strong: bool, other: &str) -> Dispute {
+        let parsed = compact::parse(&format!(
+            "T|t1|0-1000|{other} works for Acme.\nE|e1|Person|{other}|t1\n"
+        ));
+        Dispute::new(0, mine_strong, other_strong, &parsed)
+    }
+
+    #[test]
+    fn edit_distance_counts_letters() {
+        let c = |s: &str| s.chars().collect::<Vec<_>>();
+        assert_eq!(edit_distance(&c("sarahcant"), &c("sarahkent")), 2);
+        assert_eq!(edit_distance(&c("abc"), &c("abc")), 0);
+        assert_eq!(edit_distance(&c(""), &c("ab")), 2);
+    }
+
+    #[test]
+    fn the_third_hearing_picks_a_full_size_spelling() {
+        // The small model heard "Sarah Cant"; the audio model and the third hearing say "Sarah Kent".
+        let mut a = arena_with("Sarah Cant");
+        let d = dispute(false, true, "Sarah Kent");
+        assert!(matches!(
+            settle_dispute(&mut a, &d, &fold_hearing("Sarah Kent works for Acme")),
+            Some(Settled::Renamed)
+        ));
+        assert_eq!(a.ents[0].name, "Sarah Kent");
+        assert_eq!(a.ents[0].status, Status::Ok);
+        assert_eq!(a.ents[0].prov.evidence_str(), "Sarah Kent works for Acme.");
+    }
+
+    #[test]
+    fn no_majority_or_small_model_majority_stays_held() {
+        // Third hearing agrees with nobody.
+        let mut a = arena_with("David Brent");
+        let d = dispute(true, false, "David Brant");
+        assert!(settle_dispute(&mut a, &d, &fold_hearing("David Grant")).is_none());
+        // Third hearing agrees only with the small model's spelling.
+        assert!(settle_dispute(&mut a, &d, &fold_hearing("David Brant")).is_none());
+        assert_ne!(a.ents[0].status, Status::Ok);
+        // Third hearing agrees with the full-size first hearing.
+        assert!(matches!(
+            settle_dispute(&mut a, &d, &fold_hearing("David Brent")),
+            Some(Settled::Kept)
+        ));
+        assert_eq!(a.ents[0].status, Status::Ok);
+    }
 }

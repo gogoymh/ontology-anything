@@ -50,6 +50,9 @@ pub struct GroundedV7Config {
     pub glean_max_entities: usize,
     /// Add Korean title / stacked-name aliases.
     pub enable_boundary_aliases: bool,
+    /// Widest sentence gap for a gleaned relation with a Person endpoint. v7 allows
+    /// [`glean::MAX_SENTENCE_GAP`]; `grounded_v8` asks for the same sentence (0).
+    pub glean_person_gap: usize,
 }
 
 impl Default for GroundedV7Config {
@@ -63,6 +66,7 @@ impl Default for GroundedV7Config {
             enable_glean: true,
             glean_max_entities: 60,
             enable_boundary_aliases: true,
+            glean_person_gap: glean::MAX_SENTENCE_GAP,
         }
     }
 }
@@ -215,7 +219,15 @@ impl GroundedV7Strategy {
         m.tokens_out = Some(m.tokens_out.unwrap_or(0) + r.completion_tokens);
         m.cost_usd = Some(m.cost_usd.unwrap_or(0.0) + cost);
         let proposals = glean::parse(&r.content);
-        let report = glean::apply(ir, &schema, &norm, &raw, &order, &proposals);
+        let report = glean::apply(
+            ir,
+            &schema,
+            &norm,
+            &raw,
+            &order,
+            &proposals,
+            self.cfg.glean_person_gap,
+        );
         info!(
             strategy = NAME,
             file = %ctx.filename,

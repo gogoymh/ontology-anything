@@ -1,0 +1,13 @@
+{
+  "key": "0409a74f2a59822849ae14fbf9433c3dee1d791a86918e8033f900fadea88133",
+  "model_requested": "google/gemini-3.5-flash",
+  "model_used": "google/gemini-3.5-flash",
+  "prompt_hash": "ca28f10a0f8b25a66b42f6154401092710c59551702b2961c6d8a1efcc992ee1",
+  "content": "T|t1|0-2500|Good morning. This is the weekly update.\nT|t2|2500-5800|Nina Brooks works for Silver Lake Bank.\nT|t3|5800-9200|Silver Lake Bank is based in Boston.\nT|t4|9200-12702|Nina Brooks leads Project Anchor.\nE|e1|Person|Nina Brooks|t2,t4\nE|e2|Organization|Silver Lake Bank|t2,t3\nE|e3|Location|Boston|t3\nE|e4|Project|Project Anchor|t4\nR|WORKS_FOR|e1|e2|t2\nR|LOCATED_IN|e2|e3|t3\nR|LEADS|e1|e4|t4\nR?|PART_OF|e4|e2|t2,t4",
+  "prompt_tokens": 907,
+  "cached_tokens": 0,
+  "completion_tokens": 1313,
+  "latency_ms": 5162,
+  "reported_cost_usd": 0.0136545,
+  "recorded_at": "2026-12-07T14:31:59.579719+00:00"
+}
