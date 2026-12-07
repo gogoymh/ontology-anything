@@ -42,21 +42,65 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// Install or print the agent skill for Claude Code and other agents
+    /// Install or print the agent skill (SKILL.md) for coding agents
     #[command(subcommand)]
     Skill(SkillCmd),
 }
 
 #[derive(Subcommand)]
 enum SkillCmd {
-    /// Install SKILL.md so agents know how to call this tool
+    /// Install SKILL.md so coding agents know how to call this tool
     Install {
-        /// Skills folder [default: ~/.claude/skills]
+        /// Target agent [default: ~/.agents/skills plus any detected agents]
+        #[arg(long, value_enum, conflicts_with = "dir")]
+        agent: Option<AgentTarget>,
+        /// Install into the current project's skills folder instead of your home folder
+        #[arg(long, conflicts_with = "dir")]
+        project: bool,
+        /// Custom skills folder (overrides --agent and --project)
         #[arg(long)]
         dir: Option<PathBuf>,
     },
     /// Print SKILL.md to stdout
     Show,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum AgentTarget {
+    /// Cross-agent Agent Skills standard (~/.agents/skills or .agents/skills)
+    Agents,
+    /// Claude Code (~/.claude/skills or .claude/skills)
+    Claude,
+    /// OpenAI Codex (~/.codex/skills or .codex/skills)
+    Codex,
+    /// Cursor (~/.cursor/skills or .cursor/skills)
+    Cursor,
+    /// Gemini CLI (~/.gemini/skills or .gemini/skills)
+    Gemini,
+    /// OpenCode (~/.config/opencode/skills or .opencode/skills)
+    Opencode,
+    /// GitHub Copilot (~/.copilot/skills or .github/skills)
+    Copilot,
+    /// Windsurf (~/.codeium/windsurf/skills or .windsurf/skills)
+    Windsurf,
+    /// Every supported agent folder
+    All,
+}
+
+impl AgentTarget {
+    fn to_skill_agent(self) -> Option<cli::SkillAgent> {
+        match self {
+            AgentTarget::Agents => Some(cli::SkillAgent::Agents),
+            AgentTarget::Claude => Some(cli::SkillAgent::Claude),
+            AgentTarget::Codex => Some(cli::SkillAgent::Codex),
+            AgentTarget::Cursor => Some(cli::SkillAgent::Cursor),
+            AgentTarget::Gemini => Some(cli::SkillAgent::Gemini),
+            AgentTarget::Opencode => Some(cli::SkillAgent::Opencode),
+            AgentTarget::Copilot => Some(cli::SkillAgent::Copilot),
+            AgentTarget::Windsurf => Some(cli::SkillAgent::Windsurf),
+            AgentTarget::All => None,
+        }
+    }
 }
 
 #[derive(clap::Args)]
@@ -365,12 +409,32 @@ fn doctor(json: bool) -> AnyResult<ExitCode> {
 fn skill(cmd: SkillCmd) -> AnyResult<ExitCode> {
     match cmd {
         SkillCmd::Show => print!("{}", cli::SKILL_MD),
-        SkillCmd::Install { dir } => {
-            let dir = dir
-                .or_else(cli::default_skill_dir)
-                .ok_or("cannot find a home folder; pass --dir")?;
-            let path = cli::install_skill(&dir)?;
-            println!("installed {}", path.display());
+        SkillCmd::Install { agent, project, dir } => {
+            let dirs = if let Some(dir) = dir {
+                vec![dir]
+            } else if project {
+                let cwd = std::env::current_dir()?;
+                match agent {
+                    None => vec![cli::SkillAgent::Agents.project_dir(&cwd)],
+                    Some(AgentTarget::All) => {
+                        cli::SkillAgent::ALL.iter().map(|a| a.project_dir(&cwd)).collect()
+                    }
+                    Some(target) => vec![target.to_skill_agent().unwrap().project_dir(&cwd)],
+                }
+            } else {
+                let home = cli::home_dir().ok_or("cannot find a home folder; pass --dir")?;
+                match agent {
+                    None => cli::auto_skill_dirs(&home),
+                    Some(AgentTarget::All) => {
+                        cli::SkillAgent::ALL.iter().map(|a| a.personal_dir(&home)).collect()
+                    }
+                    Some(target) => vec![target.to_skill_agent().unwrap().personal_dir(&home)],
+                }
+            };
+            for dir in dirs {
+                let path = cli::install_skill(&dir)?;
+                println!("installed {}", path.display());
+            }
         }
     }
     Ok(ExitCode::SUCCESS)
