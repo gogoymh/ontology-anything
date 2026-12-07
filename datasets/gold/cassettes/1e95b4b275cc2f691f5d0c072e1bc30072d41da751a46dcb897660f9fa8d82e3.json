@@ -1,0 +1,13 @@
+{
+  "key": "1e95b4b275cc2f691f5d0c072e1bc30072d41da751a46dcb897660f9fa8d82e3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f3bd04e0ab4478669581d90e9737a6878e2c4f20ba9f0e2777239f8c44c58e37",
+  "content": "E|e1|Organization|새벽로보틱스|s3\nE|e2|Location|부산|s3\nE|e3|Product|모션코어|s3\nE|e4|Person|오민재|s4\nE|e5|Project|프로젝트 파도|s4\nR|LOCATED_IN|e1|e2|s3\nR|DEVELOPS|e1|e3|s3\nR|WORKS_FOR|e4|e1|s4\nR|LEADS|e4|e5|s4\nR|USES|e5|e3|s5",
+  "prompt_tokens": 547,
+  "cached_tokens": 0,
+  "completion_tokens": 145,
+  "latency_ms": 1892,
+  "reported_cost_usd": 0.0001127,
+  "recorded_at": "2026-12-07T06:34:18.186481+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "23f1c4eba603ff314d7c4b456757ce59bd1dcbf067ae66fa09ed3e5f40e78879",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2800|Silmurpy Kennedy develops Moldtrack.\nT|t2|2800-5600|Project Comet uses Moldtrack.\nT|t3|5600-8800|Project Comet is part of Silmurpy Kennedy.\nT|t4|8800-11200|Daniel Ross leads Project Comet.\nE|e1|Organization|Silmurpy Kennedy|t1,t3\nE|e2|Product|Moldtrack|t1,t2\nE|e3|Project|Project Comet|t2,t3,t4\nE|e4|Person|Daniel Ross|t4\nR|DEVELOPS|e1|e2|t1\nR|USES|e3|e2|t2\nR|PART_OF|e3|e1|t3\nR|LEADS|e4|e3|t4",
+  "prompt_tokens": 930,
+  "cached_tokens": 0,
+  "completion_tokens": 214,
+  "latency_ms": 2585,
+  "reported_cost_usd": 0.0012775,
+  "recorded_at": "2026-12-07T07:08:15.839434+00:00"
+}

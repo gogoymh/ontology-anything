@@ -1,0 +1,173 @@
+{
+  "ufr": 0.00017775069195805085,
+  "precision": 0.9866940910591402,
+  "recall": 0.8355086331089944,
+  "f1_entities": 0.9382853507237155,
+  "f1_relations": 0.8786280778972719,
+  "cost_usd_per_doc": 0.001621188274336283,
+  "cold_p50_ms": 9989.207208,
+  "cold_p95_ms": 548343.513209,
+  "peak_rss_bytes": 36651008,
+  "peak_heap_bytes": 1236174,
+  "fact_count": 39381,
+  "detail": {
+    "by_category": {
+      "adversarial": {
+        "docs": 31,
+        "entities": {
+          "f1": 0.9768786127167629,
+          "fn": 2,
+          "fp": 6,
+          "precision": 0.9657142857142857,
+          "recall": 0.9883040935672515,
+          "tp": 169
+        },
+        "output_facts": 360,
+        "relations": {
+          "f1": 0.9649595687331537,
+          "fn": 7,
+          "fp": 6,
+          "precision": 0.9675675675675676,
+          "recall": 0.9623655913978495,
+          "tp": 179
+        },
+        "ufr": 0.0,
+        "unsupported": 0
+      },
+      "audio": {
+        "docs": 15,
+        "entities": {
+          "f1": 0.9682539682539683,
+          "fn": 2,
+          "fp": 2,
+          "precision": 0.9682539682539683,
+          "recall": 0.9682539682539683,
+          "tp": 61
+        },
+        "output_facts": 115,
+        "relations": {
+          "f1": 0.9320388349514563,
+          "fn": 3,
+          "fp": 4,
+          "precision": 0.9230769230769231,
+          "recall": 0.9411764705882353,
+          "tp": 48
+        },
+        "ufr": 0.043478260869565216,
+        "unsupported": 5
+      },
+      "image": {
+        "docs": 15,
+        "entities": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 72
+        },
+        "output_facts": 132,
+        "relations": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 60
+        },
+        "ufr": 0.0,
+        "unsupported": 0
+      },
+      "structured": {
+        "docs": 40,
+        "entities": {
+          "f1": 0.9368748758031397,
+          "fn": 953,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8812461059190031,
+          "tp": 7072
+        },
+        "output_facts": 16635,
+        "relations": {
+          "f1": 0.9168035558991208,
+          "fn": 1647,
+          "fp": 75,
+          "precision": 0.9921572728223361,
+          "recall": 0.8520880107768298,
+          "tp": 9488
+        },
+        "ufr": 0.0,
+        "unsupported": 0
+      },
+      "text": {
+        "docs": 110,
+        "entities": {
+          "f1": 0.9379140207410115,
+          "fn": 1193,
+          "fp": 166,
+          "precision": 0.9840858978046209,
+          "recall": 0.8958806074358526,
+          "tp": 10265
+        },
+        "output_facts": 22041,
+        "relations": {
+          "f1": 0.847414597722606,
+          "fn": 3826,
+          "fp": 261,
+          "precision": 0.9775193798449613,
+          "recall": 0.7478747940691928,
+          "tp": 11349
+        },
+        "ufr": 0.0,
+        "unsupported": 0
+      },
+      "video": {
+        "docs": 15,
+        "entities": {
+          "f1": 0.9666666666666667,
+          "fn": 2,
+          "fp": 2,
+          "precision": 0.9666666666666667,
+          "recall": 0.9666666666666667,
+          "tp": 58
+        },
+        "output_facts": 98,
+        "relations": {
+          "f1": 0.8089887640449439,
+          "fn": 15,
+          "fp": 2,
+          "precision": 0.9473684210526315,
+          "recall": 0.7058823529411765,
+          "tp": 36
+        },
+        "ufr": 0.02040816326530612,
+        "unsupported": 2
+      }
+    },
+    "dataset_version": "3.0.0",
+    "docs": 226,
+    "entities": {
+      "f1": 0.9382853507237155,
+      "fn": 2152,
+      "fp": 176,
+      "precision": 0.9901527443630056,
+      "recall": 0.8915814398710262,
+      "tp": 17697
+    },
+    "errors": [],
+    "frozen_at": "2026-12-07T07:05:17.049113+00:00",
+    "price_snapshot": "2026-12-06",
+    "relations": {
+      "f1": 0.8786280778972719,
+      "fn": 5498,
+      "fp": 348,
+      "precision": 0.9838199739631764,
+      "recall": 0.7937579713406857,
+      "tp": 21160
+    },
+    "split": "test",
+    "strategy": "grounded_v2",
+    "unsupported": 7
+  }
+}

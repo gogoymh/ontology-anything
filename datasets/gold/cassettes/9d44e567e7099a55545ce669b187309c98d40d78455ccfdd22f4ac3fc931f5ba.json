@@ -1,0 +1,13 @@
+{
+  "key": "9d44e567e7099a55545ce669b187309c98d40d78455ccfdd22f4ac3fc931f5ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2500|Brightstar Health develops Medflow.\nT|t2|2500-5000|Brightstar Health is located in Chicago.\nT|t3|5000-7500|Peter Young works for Brightstar Health.\nE|e1|Organization|Brightstar Health|t1,t2,t3\nE|e2|Product|Medflow|t1\nE|e3|Location|Chicago|t2\nE|e4|Person|Peter Young|t3\nR|DEVELOPS|e1|e2|t1\nR|LOCATED_IN|e1|e3|t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 839,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 2529,
+  "reported_cost_usd": 0.0010575,
+  "recorded_at": "2026-12-07T07:06:57.690221+00:00"
+}

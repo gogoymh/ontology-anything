@@ -1,0 +1,13 @@
+{
+  "key": "ce68a5a7a967c304102578dc9c85192f2f74628bd936f0b2993ceadf405d620b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "23dd18c9fed44ee932e0242a8339c875e4941c67658ab0a29e64fb249efe2bf9",
+  "content": "E|e1|Organization|Harbor Analytics|s2,s3,s4\nE|e2|Product|QueryBeam|s2,s4\nE|e3|Location|Lisbon|s2\nE|e4|Person|Ines Costa|s3\nE|e5|Person|Tiago Silva|s3,s4\nE|e6|Project|Project Beacon|s4\nR|LOCATED_IN|e1|e3|s2\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e5|e6|s4\nR|PART_OF|e6|e1|s4\nR|USES|e6|e2|s4",
+  "prompt_tokens": 506,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 1618,
+  "reported_cost_usd": 0.0001282,
+  "recorded_at": "2026-12-07T06:34:20.933770+00:00"
+}

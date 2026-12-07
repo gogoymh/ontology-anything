@@ -81,13 +81,13 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
 | **Zero-cost repeats** | A BLAKE3 cache key is computed *before* preprocessing. A warm request makes 0 AI calls and returns in under a millisecond. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`map_reduce_v1` included). |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v3` default, `grounded_v2` and `map_reduce_v1` included). |
 
 ## Supported inputs
 
 | Kind | Formats | Each fact points to |
 |---|---|---|
-| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. HTML tables parse like Markdown ones. | Character offsets |
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, XML, HTML, XHTML, TOML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. Tables and records parse deterministically with zero model calls. | Character offsets |
 | Documents | PDF | Page. A scanned page goes through the image path. |
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
@@ -451,31 +451,31 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 > [!NOTE]
 > We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
 
-### Accuracy & Cold-Cache Efficiency (`grounded_v2` vs `map_reduce_v1`)
+### Accuracy & Cold-Cache Efficiency (`grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` v2.0.0 (**142 self-authored test documents** across 6 categories — English & Korean text/long reports, CSV/TSV/JSON/JSONL/YAML/Markdown tables, adversarial prompt-injection & noise cases, images, audio, and video; **28,703 gold facts**) with offline deterministic replay of real OpenRouter responses (`google/gemini-3-flash-preview` for `map_reduce_v1`; `google/gemini-2.5-flash-lite` for `grounded_v2` text/image/video + `google/gemini-3-flash-preview` for audio ASR; frozen prices in `bench/prices.toml`, cache disabled). `grounded_v2` is the default strategy and passes all `--accuracy --efficiency --check` gates.
+Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v3`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **17.2 s**, delivering **>4,000×** composite efficiency over `grounded_v2` and **>737,000×** over `map_reduce_v1` with **0 unsupported facts** out of 46,402 emitted.
 
-| Metric | `map_reduce_v1` (baseline) | `grounded_v2` | Delta / Multiplier |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
+|---|---:|---:|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,402) | **∞× lower** | **∞× lower** |
+| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.991 / R 0.992) | **+0.053** | **+0.259** |
+| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.972) | **+0.096** | **+0.307** |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000172** ($0.0388 total, 94 calls) | **9.4× cheaper** | **207.9× cheaper** |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **51 ms** (p95: 10,574 ms) | **194.3× faster** | **709.1× faster** |
+| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **4,028.9** *(vs v2)* / **737,651** *(vs v1)* | **4,028.9×** | **737,651×** |
+
+| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v3` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | **0.0080%** (2 / 24,986) | **281.3× lower** |
-| **Entity F1** | 0.732 | **0.953** | **+0.220** |
-| **Relation F1** | 0.668 | **0.890** | **+0.222** |
-| **AI Cost / Document** | $0.035729 | **$0.001219** | **29.3× cheaper** |
-| **Cold p50 Latency** | 36,462 ms | **7,296 ms** | **5.0× faster** |
-| **Peak Heap / Document** | 2.68 MiB | **0.82 MiB** | **3.3× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | **479.7** | **479.7×** |
-
-| Category (`test` split) | Docs | `map_reduce_v1` Ent / Rel F1 (UFR) | `grounded_v2` Ent / Rel F1 (UFR) |
-|---|---:|---:|---:|
-| **`adversarial`** *(prompt injections, boilerplate, coref, EN+KO)* | 16 | 0.871 / 0.832 (5.848%) | **0.994 / 0.990 (0.000%)** |
-| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, Markdown)* | 20 | 0.708 / 0.630 (1.402%) | **0.995 / 0.994 (0.000%)** |
-| **`text`** *(EN & KO short + long reports)* | 76 | 0.746 / 0.690 (2.863%) | **0.923 / 0.814 (0.000%)** |
-| **`image`** *(rendered slides & boards)* | 10 | 1.000 / 1.000 (0.000%) | **1.000 / 1.000 (0.000%)** |
-| **`audio`** *(synthesized speech clips)* | 10 | 0.952 / 0.886 (6.410%) | **0.976 / 0.957 (2.597%)** |
-| **`video`** *(multi-slide MP4 + narration)* | 10 | 0.733 / 0.711 (10.680%) | **0.987 / 0.807 (0.000%)** |
+| **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (0.000%) | **0.991 / 0.984 (0.000%)** |
+| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (0.000%) | **0.997 / 0.959 (0.000%)** |
+| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (0.000%) | **0.988 / 0.986 (0.000%)** |
+| **`image`** *(rendered slides & boards)* | 15 | 1.000 / 1.000 (0.000%) | **1.000 / 1.000 (0.000%)** |
+| **`audio`** *(synthesized speech clips, dual-model acoustic consensus)* | 15 | 0.968 / 0.932 (4.348%) | **0.950 / 0.905 (0.000%)** |
+| **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | 0.967 / 0.809 (2.041%) | **0.957 / 0.915 (0.000%)** |
 
 ```bash
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v3 --check
 ```
 
 ### Runtime, Scale & Stress Microbenchmarks (7 Suites)

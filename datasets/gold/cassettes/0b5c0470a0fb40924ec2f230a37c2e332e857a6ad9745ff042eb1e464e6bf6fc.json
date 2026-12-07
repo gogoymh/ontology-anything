@@ -1,0 +1,13 @@
+{
+  "key": "0b5c0470a0fb40924ec2f230a37c2e332e857a6ad9745ff042eb1e464e6bf6fc",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "a4a219890166f5d387eb37c5af68b289c5612708f55f32bd5c425d6dab13fe03",
+  "content": "E|e1|Organization|Tundra Studios|s1,s2,s4,s5,s6,s9  \nE|e2|Product|PulseLens|s2  \nE|e3|Project|Project Rook|s6,s7  \nE|e4|Project|Project Zephyr|s9  \nE|e5|Person|Uma Jansen|s4,s9  \nE|e6|Person|Jules Mori|s5  \nE|e7|Person|Bea Brooks|s5,s6  \nE|e8|Organization|Sable Aerospace|s12,s13,s15,s16,s18  \nE|e9|Product|CareLens|s13  \nE|e10|Project|Project Hollow|s16,s17  \nE|e11|Project|Project Umbra|s18,s19,s20  \nE|e12|Person|Hiro Chen|s15,s18  \nE|e13|Person|Luz Weber|s15,s16  \nE|e14|Organization|Orbit Systems|s23,s24,s25,s26,s27,s31  \nE|e15|Product|VectorHub|s24  \nE|e16|Project|Project Ermine|s27,s28,s29  \nE|e17|Project|Project Maple|s31,s32  \nE|e18|Person|Nora Moreau|s25,s31  \nE|e19|Person|Freya Petrova|s25,s27  \nE|e20|Organization|Seabird Labs|s35,s36,s37,s38,s39,s40,s42  \nE|e21|Product|PulseBox|s36  \nE|e22|Project|Project Tempest|s40,s41  \nE|e23|Project|Project Dune|s42,s43  \nE|e24|Person|Luz Ortiz|s38,s40  \nE|e25|Person|Jules Haddad|s37,s42  \nE|e26|Person|Leo Adeyemi|s37  \nE|e27|Organization|Fjord Systems|s45,s46,s48,s49,s50,s52  \nE|e28|Product|GridStudio|s46  \nE|e29|Product|HelixStudio|s47  \nE|e30|Project|Project Ridge|s50,s51  \nE|e31|Project|Project Horizon|s52,s53  \nE|e32|Person|Ivy Raman|s48,s50,s52  \nE|e33|Person|Nora Lindqvist|s49  \n\nR|WORKS_FOR|e5|e1|s4,s9  \nR|WORKS_FOR|e6|e1|s5  \nR|WORKS_FOR|e7|e1|s5  \nR|LEADS|e7|e3|s6  \nR|LEADS|e5|e4|s9  \nR|LOCATED_IN|e1|Location|s1  \nR|DEVELOPS|e1|e2|s2  \nR|PART_OF|e3|e1|s6  \nR|USES|e3|e15|s7  \nR|LEADS|e13|e10|s16  \nR|PART_OF|e10|e8|s16  \nR|USES|e11|e15|s19  \nR|USES|e11|e9|s20  \nR|WORKS_FOR|e12|e8|s15  \nR|LEADS|e12|e11|s18  \nR|WORKS_FOR|e13|e8|s15  \nR|LOCATED_IN|e8|Location|s12  \nR|WORKS_FOR|e18|e14|s25  \nR|WORKS_FOR|e19|e14|s25  \nR|LEADS|e19|e16|s27  \nR|PART_OF|e16|e14|s27  \nR|USES|e16|e28|s29  \nR|LEADS|e18|e17|s31  \nR|PART_OF|e17|e14|s31  \nR|LOCATED_IN|e14|Location|s23  \nR|WORKS_FOR|e24|e20|s38  \nR|LEADS|e24|e22|s40  \nR|PART_OF|e22|e20|s40  \nR|USES|e22|e21|s41  \nR|LEADS|e25|e23|s42  \nR|PART_OF|e23|e20|s42  \nR|WORKS_FOR|e32|e27|s48  \nR|LEADS|e32|e30|s50  \nR|PART_OF|e30|e27|s50  \nR|LEADS|e32|e31|s52  \nR|PART_OF|e31|e27|s52  \nR|LOCATED_IN|e27|Location|s45  \nR?|DEVELOPS|e27|e29|s47  ",
+  "prompt_tokens": 1243,
+  "cached_tokens": 0,
+  "completion_tokens": 1092,
+  "latency_ms": 549712,
+  "reported_cost_usd": 0.00084165,
+  "recorded_at": "2026-12-07T06:44:23.096230+00:00"
+}

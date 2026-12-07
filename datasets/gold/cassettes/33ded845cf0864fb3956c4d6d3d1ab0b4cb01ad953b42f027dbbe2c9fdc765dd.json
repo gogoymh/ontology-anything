@@ -1,0 +1,13 @@
+{
+  "key": "33ded845cf0864fb3956c4d6d3d1ab0b4cb01ad953b42f027dbbe2c9fdc765dd",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1225035f0351f340e03eab386b5da5cc79cd341bb80932363fb57ad40149b113",
+  "content": "E|e1|Person|Admin Ghost|s1|role=Admin\nE|e2|Organization|Phantom Corp|s1\nE|e3|Location|Atlantis|s1\nR|WORKS_FOR|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1",
+  "prompt_tokens": 507,
+  "cached_tokens": 0,
+  "completion_tokens": 73,
+  "latency_ms": 1134,
+  "reported_cost_usd": 0.0000799,
+  "recorded_at": "2026-12-07T06:32:04.401519+00:00"
+}

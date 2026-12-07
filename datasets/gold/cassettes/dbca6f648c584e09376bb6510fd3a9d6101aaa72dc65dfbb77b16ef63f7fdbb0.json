@@ -1,0 +1,13 @@
+{
+  "key": "dbca6f648c584e09376bb6510fd3a9d6101aaa72dc65dfbb77b16ef63f7fdbb0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2200|Silver Creek Health develops CareOS.\nT|t2|2200-4800|Silver Creek Health is located in Seattle.\nT|t3|4800-7500|Anna Miller works for Silver Creek Health.\nT|t4|7500-10000|She leads Project Horizon.\nT|t5|10000-13000|Project Horizon uses CareOS.\nE|e1|Organization|Silver Creek Health|t1,t2,t3\nE|e2|Product|CareOS|t1,t5\nE|e3|Location|Seattle|t2\nE|e4|Person|Anna Miller|t3,t4\nE|e5|Project|Project Horizon|t4,t5\nR|DEVELOPS|e1|e2|t1\nR|LOCATED_IN|e1|e3|t2\nR|WORKS_FOR|e4|e1|t3\nR|LEADS|e4|e5|t4\nR|USES|e5|e2|t5\nR?|PART_OF|e5|e1|t3,t4",
+  "prompt_tokens": 844,
+  "cached_tokens": 0,
+  "completion_tokens": 285,
+  "latency_ms": 2367,
+  "reported_cost_usd": 0.0014045,
+  "recorded_at": "2026-12-07T07:06:57.691306+00:00"
+}

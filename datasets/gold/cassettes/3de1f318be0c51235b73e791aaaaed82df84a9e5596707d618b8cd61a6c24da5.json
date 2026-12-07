@@ -1,0 +1,13 @@
+{
+  "key": "3de1f318be0c51235b73e791aaaaed82df84a9e5596707d618b8cd61a6c24da5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "77dd6c78b272587dc178fa184ea578f39f455b8ca71473a2ae65d1921f817548",
+  "content": "E|e1|Organization|Vireo Studios|s1\nE|e2|Product|HarvestCloud|s2\nE|e3|Product|AtlasStudio|s3\nE|e4|Person|Hugo Tanaka|s5\nE|e5|Person|Eli Silva|s5\nE|e6|Person|Felix Brooks|s6\nE|e7|Person|Mina Adeyemi|s7\nE|e8|Person|Nia Kaur|s8\nE|e9|Project|Project Lumen|s9\nE|e10|Product|WeaveCloud|s10\nE|e11|Organization|Lumen Aerospace|s13\nE|e12|Location|Gwangju|s13\nE|e13|Product|VectorSuite|s14\nE|e14|Product|AtlasBox|s15\nE|e15|Person|Dana Raman|s17\nE|e16|Person|Sara Novak|s17\nE|e17|Person|Nia Sato|s18\nE|e18|Project|Project Nectar|s19\nE|e19|Product|WalletSuite|s20\nE|e20|Product|BeaconOS|s21\nE|e21|Organization|Willow Robotics|s24\nE|e22|Location|Osaka|s24\nE|e23|Product|CanvasFlow|s25\nE|e24|Person|Hugo Jansen|s26\nE|e25|Person|Leo Varga|s27\nE|e26|Person|Ella Brooks|s27\nE|e27|Project|Project Thistle|s28\nE|e28|Project|Project Ermine|s30\nE|e29|Product|CareEngine|s31\nR|LOCATED_IN|e1|A1|s1\nR|DEVELOPS|e1|e2|s2\nR|DEVELOPS|e1|e3|s3\nR|WORKS_FOR|e4|e1|s5\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s6\nR|WORKS_FOR|e7|e1|s7\nR|WORKS_FOR|e8|e1|s8\nR|PART_OF|e9|e1|s9\nR|LEADS|e4|e9|s9\nR|USES|e9|e10|s10\nR|DEVELOPS|e11|e13|s14\nR|LOCATED_IN|e11|e12|s13\nR|DEVELOPS|e11|e14|s15\nR|WORKS_FOR|e15|e11|s17\nR|WORKS_FOR|e16|e11|s17\nR|WORKS_FOR|e17|e11|s18\nR|PART_OF|e18|e11|s19\nR|LEADS|e15|e18|s19\nR|USES|e18|e19|s20\nR|USES|e18|e20|s21\nR|LOCATED_IN|e21|e22|s24\nR|DEVELOPS|e21|e23|s25\nR|WORKS_FOR|e24|e21|s26\nR|WORKS_FOR|e25|e21|s27\nR|WORKS_FOR|e26|e21|s27\nR|PART_OF|e27|e21|s28\nR|LEADS|e25|e27|s28\nR|USES|e27|e23|s29\nR|LEADS|e25|e28|s30\nR|USES|e28|e29|s31",
+  "prompt_tokens": 963,
+  "cached_tokens": 0,
+  "completion_tokens": 944,
+  "latency_ms": 4672,
+  "reported_cost_usd": 0.0004739,
+  "recorded_at": "2026-12-07T06:22:39.058831+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "89aaedf7b0ee6b439acb4ca7a60c07173c9955b8c9f105de9acc0ebc27e776c4",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,80,230,30|Project Horizon\nO|f1o2|100,120,230,20|Part of North Wind Labs\nO|f2o1|40,80,230,30|Project Horizon\nO|f2o2|100,120,230,20|Lead: Rachel Scott\nT|t1|0-2000|Project Horizon is part of North Wind Labs.\nT|t2|3000-5000|Rachel Scott leads Project Horizon.\nT|t3|7000-9000|Rachel Scott works for North Winds Labs.\nE|e1|Project|Project Horizon|f1o1,f2o1,t1,t2\nE|e2|Organization|North Wind Labs|f1o2,t1,t3\nE|e3|Person|Rachel Scott|f2o2,t2,t3\nR|PART_OF|e1|e2|f1o2,t1\nR|LEADS|e3|e1|t2\nR|WORKS_FOR|e3|e2|t3",
+  "prompt_tokens": 1580,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 9871,
+  "reported_cost_usd": 0.000339,
+  "recorded_at": "2026-12-07T06:47:47.727224+00:00"
+}

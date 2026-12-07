@@ -49,3 +49,43 @@ pub fn to_vec(ir: &OntologyIR) -> Vec<u8> {
     };
     serde_json::to_vec(&g).unwrap_or_default()
 }
+
+/// Consumes `ir` and writes JSON progressively while dropping `entities` and `relations`
+/// as soon as each section is serialized, avoiding peak heap coexistence of full IR + JSON.
+pub fn to_vec_consuming(mut ir: OntologyIR) -> Vec<u8> {
+    let est = ir.entities.len() * 180 + ir.relations.len() * 160 + 1024;
+    let mut out = Vec::with_capacity(est);
+    out.push(b'{');
+
+    out.extend_from_slice(b"\"entities\":");
+    let ents = std::mem::take(&mut ir.entities);
+    let _ = serde_json::to_writer(&mut out, &ents);
+    drop(ents);
+
+    if !ir.held.is_empty() {
+        out.extend_from_slice(b",\"held\":");
+        let held = std::mem::take(&mut ir.held);
+        let _ = serde_json::to_writer(&mut out, &held);
+        drop(held);
+    }
+
+    out.extend_from_slice(b",\"meta\":");
+    let _ = serde_json::to_writer(&mut out, &ir.meta);
+
+    let show_proposed = ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
+    if show_proposed {
+        out.extend_from_slice(b",\"proposed_extensions\":");
+        let _ = serde_json::to_writer(&mut out, &ir.proposed_extensions);
+    }
+
+    out.extend_from_slice(b",\"relations\":");
+    let rels = std::mem::take(&mut ir.relations);
+    let _ = serde_json::to_writer(&mut out, &rels);
+    drop(rels);
+
+    out.extend_from_slice(b",\"schema\":");
+    let _ = serde_json::to_writer(&mut out, &ir.schema);
+
+    out.push(b'}');
+    out
+}

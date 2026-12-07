@@ -1,0 +1,13 @@
+{
+  "key": "e448ea1d59b273c93f452c0eb1645e44d11f636581fa113f90d2d34ac4adbc6a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1b0e54b403abfc50e74fb716d3612d2799c963755e7de025228ef0db1aa50792",
+  "content": "E|e1|Organization|Riverbend Bio|s2\nE|e2|Location|Basel|s2\nE|e3|Product|GeneTrack|s2\nE|e4|Person|Clara Meyer|s3\nE|e5|Project|Project Helix|s3\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e5|e1|s4\nR|USES|e5|e3|s4",
+  "prompt_tokens": 512,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1354,
+  "reported_cost_usd": 0.000112,
+  "recorded_at": "2026-12-07T06:34:17.779370+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6695964bfbf0e083acffb0b468752d7ed29900919558043756300c5f2b3087b7",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f65ee12caca041df80c4a5cec773dff17f3fba1b0775fe926e2c73bf0e3a64b3",
+  "content": "E|e1|Organization|푸른바다에너지|s2\nE|e2|Location|인천|s2\nE|e3|Product|그리드링크|s2\nE|e4|Person|이도윤|s3\nE|e5|Project|해류|s3\nE|e6|Organization|푸른바다에너지|s4\nE|e7|Project|해류|s4\nE|e8|Product|그리드링크|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e7|e6|s4\nR|USES|e7|e8|s4",
+  "prompt_tokens": 548,
+  "cached_tokens": 0,
+  "completion_tokens": 203,
+  "latency_ms": 1627,
+  "reported_cost_usd": 0.000136,
+  "recorded_at": "2026-12-07T06:34:19.407600+00:00"
+}

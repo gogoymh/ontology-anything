@@ -1,0 +1,13 @@
+{
+  "key": "386b39f08e7290775a0bce7e7ac5a1aa866a9fce1cc0a7f5818a73e7e662348f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6fb53e085c7e6e33f79e2e3a91d3b157c87e4e50db2957818c7332911045f882",
+  "content": "E|e1|Organization|Cobalt Health|s2\nE|e2|Product|CareMesh|s2\nE|e3|Location|Seoul|s2\nE|e4|Person|김서연|s3\nE|e5|Project|Project Pulse|s3\nR|LOCATED_IN|e1|e3|s2\nR|DEVELOPS|e1|e2|s2\nR|WORKS_FOR|e4|e1|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e5|e1|s4\nR|USES|e5|e2|s4",
+  "prompt_tokens": 505,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1469,
+  "reported_cost_usd": 0.0001117,
+  "recorded_at": "2026-12-07T06:34:18.223843+00:00"
+}

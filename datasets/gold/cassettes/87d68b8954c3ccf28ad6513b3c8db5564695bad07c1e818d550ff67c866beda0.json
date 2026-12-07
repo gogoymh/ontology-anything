@@ -1,0 +1,13 @@
+{
+  "key": "87d68b8954c3ccf28ad6513b3c8db5564695bad07c1e818d550ff67c866beda0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "86551800ec546a1972a5c3d727efd947bfb7f0abf5fe16a5d7e05c06a4cdac2a",
+  "content": "E|e1|Person|Victor Alvarez|s2\nE|e2|Organization|Quartz Mobility|s2,s4,s5\nE|e3|Project|Project Drift|s3,s5\nE|e4|Product|FleetCore|s4,s5\nE|e5|Location|Madrid|s4\nR|WORKS_FOR|e1|e2|s2\nR|LEADS|e1|e3|s3\nR|LOCATED_IN|e2|e5|s4\nR|DEVELOPS|e2|e4|s4\nR|PART_OF|e3|e2|s5\nR|USES|e3|e4|s5",
+  "prompt_tokens": 513,
+  "cached_tokens": 0,
+  "completion_tokens": 162,
+  "latency_ms": 1372,
+  "reported_cost_usd": 0.0001161,
+  "recorded_at": "2026-12-07T06:34:20.484650+00:00"
+}

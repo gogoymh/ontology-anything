@@ -403,9 +403,10 @@ async fn output_formats_stay_backward_compatible() {
 }
 
 #[test]
-fn grounded_v2_is_the_default_strategy_and_map_reduce_v1_stays_available() {
-    assert_eq!(ExtractionOptions::default().extraction_strategy, "grounded_v2");
+fn grounded_v3_is_the_default_strategy_and_v1_v2_stay_available() {
+    assert_eq!(ExtractionOptions::default().extraction_strategy, "grounded_v3");
     let reg = ontology_engine::pipeline::StrategyRegistry::default();
-    assert_eq!(reg.get("").unwrap().name(), "grounded_v2");
+    assert_eq!(reg.get("").unwrap().name(), "grounded_v3");
+    assert_eq!(reg.get("grounded_v2").unwrap().name(), "grounded_v2");
     assert_eq!(reg.get("map_reduce_v1").unwrap().name(), "map_reduce_v1");
 }

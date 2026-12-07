@@ -1,0 +1,13 @@
+{
+  "key": "6e9e807cdef18f4cb357d2ae51cf482ce23e39f390741b6cab964cf189be3477",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "61d458fa6897201ef8a8cae2b00f02f682ddb4ea46da4225189f20d4686bccc7",
+  "content": "E|e1|Organization|Kepler Works|s1,s2,s3,s4,s6,s7,s8,s9,s11\nE|e2|Location|Istanbul|s1\nE|e3|Product|LedgerOS|s2,s10\nE|e4|Product|LedgerEngine|s4\nE|e5|Person|Hugo Varga|s6\nE|e6|Person|Lena Mori|s7,s9\nE|e7|Person|Jules Chen|s8\nE|e8|Project|Project Solstice|s9,s10\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s6\nR|WORKS_FOR|e6|e1|s7\nR|WORKS_FOR|e7|e1|s8\nR|LEADS|e6|e8|s9\nR|USES|e8|e3|s10",
+  "prompt_tokens": 628,
+  "cached_tokens": 0,
+  "completion_tokens": 262,
+  "latency_ms": 4250,
+  "reported_cost_usd": 0.0001676,
+  "recorded_at": "2026-12-07T06:34:24.218550+00:00"
+}

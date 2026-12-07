@@ -1,0 +1,13 @@
+{
+  "key": "693072be5edcae04ba39fbb7059dbe9e316462cb8e0a7b39ee308ec7cb95f5eb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e70c535582ddcee354e68cbe948fb43588f5f0bf0386e66950142609a54935b5",
+  "content": "T|t1|0-1200|Product update.\nT|t2|1200-4800|North Peak Software develops Data Bridge.\nT|t3|4800-8200|North Peak Software is located in Seattle.\nT|t4|8200-12494|Kevin Stone works for North Peak Software.\nE|e1|Organization|North Peak Software|t2,t3,t4\nE|e2|Product|Data Bridge|t2\nE|e3|Location|Seattle|t3\nE|e4|Person|Kevin Stone|t4\nR|DEVELOPS|e1|e2|t2\nR|LOCATED_IN|e1|e3|t3\nR|WORKS_FOR|e4|e1|t4",
+  "prompt_tokens": 902,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 2220,
+  "reported_cost_usd": 0.0011805,
+  "recorded_at": "2026-12-07T06:32:05.975096+00:00"
+}

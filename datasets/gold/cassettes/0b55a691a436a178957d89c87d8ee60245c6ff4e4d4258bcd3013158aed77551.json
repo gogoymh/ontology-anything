@@ -1,0 +1,13 @@
+{
+  "key": "0b55a691a436a178957d89c87d8ee60245c6ff4e4d4258bcd3013158aed77551",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d74b3f8b5211ff15eed0e48bc31b440e3fe3a92f41a25db3e08f82069e9d06b3",
+  "content": "E|e1|Organization|Lumen Mobility|s2\nE|e2|Location|Stockholm|s2\nE|e3|Product|DriveOS|s2\nE|e4|Person|Astrid Holm|s3\nE|e5|Project|Project Polar|s3\nE|e6|Organization|Lumen Mobility|s3\nE|e7|Project|Project Polar|s4\nE|e8|Organization|Lumen Mobility|s4\nE|e9|Product|DriveOS|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e6|s3\nR|LEADS|e4|e5|s3\nR|PART_OF|e7|e8|s4\nR|USES|e7|e9|s4",
+  "prompt_tokens": 503,
+  "cached_tokens": 0,
+  "completion_tokens": 208,
+  "latency_ms": 1739,
+  "reported_cost_usd": 0.0001335,
+  "recorded_at": "2026-12-07T06:34:19.966174+00:00"
+}

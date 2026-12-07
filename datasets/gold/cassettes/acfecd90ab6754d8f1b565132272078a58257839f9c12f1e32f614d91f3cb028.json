@@ -1,0 +1,13 @@
+{
+  "key": "acfecd90ab6754d8f1b565132272078a58257839f9c12f1e32f614d91f3cb028",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-3000|Silver Peak Energy demand of Volt track.\nT|t2|4000-6000|Project Comet uses Volt track.\nT|t3|7000-10000|Project Comet is part of Silver Peak Energy.\nT|t4|11000-13000|Manuel Rossi leads Project Comet.\nE|e1|Organization|Silver Peak Energy|t1, t3\nE|e2|Product|Volt track|t1, t2\nE|e3|Project|Project Comet|t2, t3, t4\nR|USES|e3|e2|t2\nR|PART_OF|e3|e1|t3\nE|e4|Person|Manuel Rossi|t4\nR|LEADS|e4|e3|t4",
+  "prompt_tokens": 1029,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 7049,
+  "reported_cost_usd": 0.0002697,
+  "recorded_at": "2026-12-07T07:07:02.234086+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6a7f890405c7a3c58aeac1f8179c16c4a56441c9fb79bb2044ea106749dc1019",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2400|Iron Bridge Tech is based in Boston.\nT|t2|2400-5100|Brace Adams works for Iron Bridge Tech.\nT|t3|5100-7600|Brace Adams leads Project Harbor.\nT|t4|7600-10200|Project Harbor uses Data Mesh.\nE|e1|Organization|Iron Bridge Tech|t1,t2\nE|e2|Location|Boston|t1\nE|e3|Person|Brace Adams|t2,t3|role=leads Project Harbor\nE|e4|Project|Project Harbor|t3,t4\nE|e5|Product|Data Mesh|t4\nR|LOCATED_IN|e1|e2|t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|t3\nR|USES|e4|e5|t4\nR?|PART_OF|e4|e1|t2,t3",
+  "prompt_tokens": 905,
+  "cached_tokens": 0,
+  "completion_tokens": 249,
+  "latency_ms": 2460,
+  "reported_cost_usd": 0.0013575,
+  "recorded_at": "2026-12-07T07:08:16.465087+00:00"
+}

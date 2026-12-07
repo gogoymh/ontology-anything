@@ -4,7 +4,50 @@
 
 ---
 
-## 0. Gold Dataset Accuracy & Efficiency (`grounded_v2` vs `map_reduce_v1`)
+## 0. Gold Dataset Accuracy & Efficiency (`grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
+
+- **Dataset**: `ontology-gold` **v3.0.0** (`datasets/gold/test`, **226 documents** across 6 categories: 110 EN/KO texts & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown tables, 31 adversarial prompt-injection/spoof/boilerplate/coref/bilingual docs, 15 images, 15 audio, 15 video; **46,507 gold facts**; `dev` split has 38 documents, 1,766 gold facts)
+- **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path
+- **Baselines**: `docs/baseline-v2.json` (`grounded_v2` frozen on v3.0.0 test split) and `docs/baseline-v1.json` (`map_reduce_v1`)
+- **Memory**: peak heap per document above the pre-extraction level, measured by a counting allocator in a sequential replay (one document owns the heap at a time)
+
+### 0.1 Summary (`grounded_v3` vs `grounded_v2` & `map_reduce_v1`)
+
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
+|---|---:|---:|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,402) | **∞× lower** | **∞× lower** |
+| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | **0.991 / 0.992 / 0.992** | **+0.053** | **+0.259** |
+| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | 0.984 / 0.794 / 0.879 | **0.977 / 0.972 / 0.975** | **+0.096** | **+0.307** |
+| **AI cost per document** | $0.035729 (578 calls) | $0.001621 (299 calls) | **$0.000172** ($0.0388 total, 94 calls) | **9.4× cheaper** | **207.9× cheaper** |
+| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | 9,989 ms / 548,344 ms | **51 ms** / **10,574 ms** | **194.3× faster** (p50) | **709.1× faster** (p50) |
+| **Peak heap per document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | 479.7 *(v2 vs v1)* | **4,028.9** *(vs v2)* / **737,651** *(vs v1)* | **4,028.9×** | **737,651×** |
+| **Max escalation ratio** | 0.0% | 0.4% | **0.0%** | ≤ 10% | ≤ 10% |
+
+### 0.2 By Modality & Category (`test` split, v3.0.0)
+
+| Category | Docs | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR | **`grounded_v3` Ent F1** | **`grounded_v3` Rel F1** | **`grounded_v3` UFR** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `adversarial` | 31 | 0.977 | 0.965 | 0.000% | **0.991** | **0.984** | **0.000%** |
+| `audio` | 15 | 0.968 | 0.932 | 4.348% | **0.950** | **0.905** | **0.000%** |
+| `image` | 15 | 1.000 | 1.000 | 0.000% | **1.000** | **1.000** | **0.000%** |
+| `structured` | 40 | 0.937 | 0.917 | 0.000% | **0.997** | **0.959** | **0.000%** |
+| `text` | 110 | 0.938 | 0.847 | 0.000% | **0.988** | **0.986** | **0.000%** |
+| `video` | 15 | 0.967 | 0.809 | 2.041% | **0.957** | **0.915** | **0.000%** |
+
+> **Verdict (`--accuracy --efficiency --strategy grounded_v3 --check`)**: **PASS** (0 failed checks, 17.2 s offline deterministic replay). `grounded_v3` emits 46,402 verified facts with **0 unsupported** (0.0000% UFR), achieves **Efficiency Index E = 4,028.9× vs `grounded_v2`** (9.4× cheaper, 194.3× faster p50, 2.2× smaller peak heap) and **E = 737,651× vs `map_reduce_v1`**.
+
+### 0.3 Offline Micro-Benchmark Suites 8–10 (v3 Additions)
+
+| Suite | Metric | Measured (Release) |
+|---|---|---|
+| **Suite 8 · Neuro-Symbolic Fast Path** | 2,000 EN/KO + adversarial sentences | `~20 ms` (**~99K sents/s**), **100.0% covered**, **400/400** injections blocked |
+| **Suite 9 · Extended Structured Parsers** | XML (1k) / HTML (1k) / TOML (1k) / StreamCSV (5k) | **1.84M rows/s** / **2.95M rows/s** / **2.60M rows/s** / **4.51M rows/s** |
+| **Suite 10 · High-Scale 10k & Streaming Heap** | 10,000-entity resolution / 1,000-row CSV peak heap | `~31 ms` (10k → 52 entities) / `FastProv` + streaming JSON direct emission |
+
+---
+
+## 0-legacy. Gold Dataset v2.0.0 Reference (`grounded_v2` vs `map_reduce_v1`)
 
 - **Dataset**: `ontology-gold` v2.0.0 (`datasets/gold/test`, **142 documents** across 6 categories: 76 EN/KO texts & long reports, 20 structured CSV/TSV/JSON/JSONL/YAML/Markdown tables, 16 adversarial prompt-injection/boilerplate/coref/bilingual docs, 10 images, 10 audio, 10 video; **28,703 gold facts**; `dev` split has 23 documents, 504 gold facts)
 - **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path

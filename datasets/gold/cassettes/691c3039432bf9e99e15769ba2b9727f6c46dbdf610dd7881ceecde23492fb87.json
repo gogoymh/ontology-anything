@@ -1,0 +1,13 @@
+{
+  "key": "691c3039432bf9e99e15769ba2b9727f6c46dbdf610dd7881ceecde23492fb87",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e70c535582ddcee354e68cbe948fb43588f5f0bf0386e66950142609a54935b5",
+  "content": "T|t1|0-1|product update\nT|t2|2-4|Northpeak Software develops Statebridge.\nT|t3|5-8|Northpeak Software is located in Seattle.\nT|t4|9-11|Kevin Stone works for Northpeak Software.\nE|e1|Product|Statebridge|t2\nE|e2|Organization|Northpeak Software|t2,t3,t4\nE|e3|Location|Seattle|t3\nE|e4|Person|Kevin Stone|t4\nR|DEVELOPS|e2|e1|t2\nR|LOCATED_IN|e2|e3|t3\nR|WORKS_FOR|e4|e2|t4",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 3930,
+  "reported_cost_usd": 0.0002467,
+  "recorded_at": "2026-12-07T06:33:47.577521+00:00"
+}

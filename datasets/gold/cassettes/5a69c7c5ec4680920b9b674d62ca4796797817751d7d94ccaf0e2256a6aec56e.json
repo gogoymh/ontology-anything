@@ -1,0 +1,13 @@
+{
+  "key": "5a69c7c5ec4680920b9b674d62ca4796797817751d7d94ccaf0e2256a6aec56e",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e4b7b3439160922e41b13cbe9e846cf07cecc57d60f2269c75cd92b08ea072d4",
+  "content": "E|e1|Organization|가람클라우드|s2\nE|e2|Location|판교|s2\nE|e3|Product|StreamBox|s2\nE|e4|Person|Alex Morgan|s3\nE|e5|Person|배지현|s3\nE|e6|Project|프로젝트 아라|s4\nE|e7|Product|StreamBox|s4\nR|LOCATED_IN|e1|e2|s2\nR|DEVELOPS|e1|e3|s2\nR|WORKS_FOR|e4|e1|s3\nR|WORKS_FOR|e5|e1|s3\nR|LEADS|e5|e6|s4\nR|USES|e6|e7|s4",
+  "prompt_tokens": 522,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 1825,
+  "reported_cost_usd": 0.0001254,
+  "recorded_at": "2026-12-07T06:34:21.234285+00:00"
+}

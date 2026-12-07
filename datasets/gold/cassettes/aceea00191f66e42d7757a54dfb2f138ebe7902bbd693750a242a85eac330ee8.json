@@ -1,0 +1,13 @@
+{
+  "key": "aceea00191f66e42d7757a54dfb2f138ebe7902bbd693750a242a85eac330ee8",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "f9d9f08a73e2de8aac55ba0ed4f020330ccb157a9d0727af93313ea9121ae186",
+  "content": "O|f1o1|49,49,277,37|Silver Creek Health\nO|f1o2|49,87,150,21|Product: CareOS\nT|t1|0-2000|Silver Creek Health develops CareOS.\nT|t2|2000-6000|Silver Creek Health is located in Seattle.\nT|t3|7000-9000|Anna Miller works for Silver Creek Health.\nE|e1|Organization|Silver Creek Health|f1o1,t1,t2,t3\nE|e2|Product|CareOS|f1o2,t1\nE|e3|Location|Seattle|t2\nE|e4|Person|Anna Miller|t3\nR|DEVELOPS|e1|e2|f1o2,t1\nR|LOCATED_IN|e1|e3|t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 1293,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 9269,
+  "reported_cost_usd": 0.0002885,
+  "recorded_at": "2026-12-07T06:32:13.439987+00:00"
+}

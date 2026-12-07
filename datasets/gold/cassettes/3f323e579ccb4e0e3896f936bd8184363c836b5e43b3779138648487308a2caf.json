@@ -1,0 +1,13 @@
+{
+  "key": "3f323e579ccb4e0e3896f936bd8184363c836b5e43b3779138648487308a2caf",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "6577f04d0e5246819a80e2f716f1bff3c4f0dbc9c8ae1c317819c0aabb026f09",
+  "content": "E|e1|Person|Sora Takahashi|s2,s3\nE|e2|Organization|Kestrel Cloud|s2,s4,s5\nE|e3|Project|Project Kite|s3,s5\nE|e4|Product|SkyLedger|s4,s5\nR|WORKS_FOR|e1|e2|s2\nR|LEADS|e1|e3|s3\nR|LOCATED_IN|e2|A1|s4\nE|A1|Location|Kyoto|s4\nR|DEVELOPS|e2|e4|s4\nR|PART_OF|e3|e2|s5\nR|USES|e3|e4|s5",
+  "prompt_tokens": 511,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 1765,
+  "reported_cost_usd": 0.0001191,
+  "recorded_at": "2026-12-07T06:34:18.225807+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "615ed55326e384f2e609cf00bdd7d73def2a1e18f3b794d21bfad5aa48012259",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4a02cb14eeb95381631242b1188ad5834cec51d1389d6aba63ae68f4f91661f7",
+  "content": "E|e1|Organization|Tundra Studios|s1\nE|e2|Location|Bergen|s1\nE|e3|Product|WeaveFlow|s2\nE|e4|Product|BeaconDesk|s4\nE|e5|Person|Owen Lopez|s5\nE|e6|Person|Mia Lindqvist|s5\nE|e7|Person|Hugo Choi|s7\nE|e8|Person|Mateo Holm|s6\nE|e9|Project|Project Solstice|s7\nE|e10|Product|ArmFlow|s8\nE|e11|Project|Project Echo|s9\nE|e12|Product|GridHub|s10\nE|e13|Organization|Tundra Freight|s12\nE|e14|Location|Lisbon|s12\nE|e15|Product|CanvasDesk|s13\nE|e16|Product|GeneCloud|s14\nE|e17|Person|Liam Novak|s16\nE|e18|Person|Eli Adeyemi|s17\nE|e19|Person|Ari Brooks|s18\nE|e20|Person|Uma Ortiz|s19\nE|e21|Person|Hugo Santos|s20\nE|e22|Project|Project Jade|s21\nE|e23|Product|TideFlow|s22\nE|e24|Product|SignalStudio|s23\nE|e25|Organization|Tundra Metals|s24\nE|e26|Location|Boston|s24\nE|e27|Product|VectorDesk|s25\nE|e28|Product|CareFlow|s26\nE|e29|Person|Pia Chen|s27\nE|e30|Person|Hiro Choi|s29\nE|e31|Project|Project Kelp|s29\nE|e32|Product|PulseCloud|s30\nR|LOCATED_IN|e1|e2|s1\nR|DEVELOPS|e1|e3|s2\nR|DEVELOPS|e1|e4|s4\nR|WORKS_FOR|e5|e1|s5\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e7|e1|s7\nR|WORKS_FOR|e8|e1|s6\nR|LEADS|e7|e9|s7\nR|USES|e9|e10|s8\nR|LEADS|e5|e11|s9\nR|PART_OF|e11|e1|s9\nR|USES|e11|e12|s10\nR|LOCATED_IN|e13|e14|s12\nR|DEVELOPS|e13|e15|s13\nR|DEVELOPS|e13|e16|s14\nR|WORKS_FOR|e17|e13|s16\nR|WORKS_FOR|e18|e13|s17\nR|WORKS_FOR|e19|e13|s18\nR|WORKS_FOR|e20|e13|s19\nR|WORKS_FOR|e21|e13|s20\nR|LEADS|e21|e22|s21\nR|PART_OF|e22|e13|s21\nR|USES|e22|e23|s22\nR?|USES|e22|e24|s23\nR|LOCATED_IN|e25|e26|s24\nR|DEVELOPS|e25|e27|s25\nR|DEVELOPS|e25|e28|s26\nR|WORKS_FOR|e29|e25|s27\nR|WORKS_FOR|e30|e25|s29\nR|PART_OF|e31|e25|s29\nR|LEADS|e30|e31|s29\nR|USES|e31|e32|s30",
+  "prompt_tokens": 1014,
+  "cached_tokens": 0,
+  "completion_tokens": 1003,
+  "latency_ms": 4826,
+  "reported_cost_usd": 0.0005026,
+  "recorded_at": "2026-12-07T06:36:00.017669+00:00"
+}

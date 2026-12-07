@@ -1,0 +1,13 @@
+{
+  "key": "5b8689e527750fb7f1647c11a35398155a6203a2e9faaa365973d9e8a70437d5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2500|Blue Sky Travel develops Trip Desk.\nT|t2|2500-5500|Blue Sky Travel is located in Seattle.\nT|t3|5500-8500|Sarah Kent works for Blue Sky Travel.\nE|e1|Organization|Blue Sky Travel|t1,t2,t3\nE|e2|Product|Trip Desk|t1\nE|e3|Location|Seattle|t2\nE|e4|Person|Sarah Kent|t3\nR|DEVELOPS|e1|e2|t1\nR|LOCATED_IN|e1|e3|t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 837,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 2754,
+  "reported_cost_usd": 0.0010555,
+  "recorded_at": "2026-12-07T07:06:57.717754+00:00"
+}

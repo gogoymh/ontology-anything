@@ -1,0 +1,13 @@
+{
+  "key": "7e8aaf33cb3f642edcc0e47bad5f60dab041e18afc8e3ed30b8fc92650020f79",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4af15182e520f274edb3a30d5b708105e61e20d86c07542e9aec636622c2fcd2",
+  "content": "E|e1|Person|Lucas Moreau|s1\nE|e2|Person|Zara Ahmed|s1\nE|e3|Organization|Helio Studios|s1\nE|e4|Location|Paris|s1\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e2|e3|s1\nR|LOCATED_IN|e3|e4|s1",
+  "prompt_tokens": 511,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 1256,
+  "reported_cost_usd": 0.0000899,
+  "recorded_at": "2026-12-07T06:32:03.933241+00:00"
+}

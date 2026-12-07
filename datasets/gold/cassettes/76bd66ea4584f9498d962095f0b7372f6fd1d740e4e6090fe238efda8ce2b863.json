@@ -1,0 +1,13 @@
+{
+  "key": "76bd66ea4584f9498d962095f0b7372f6fd1d740e4e6090fe238efda8ce2b863",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "102c94d456cc9d16aa97ec456f648462eb1b03cb35bce58968d6b1ee5014056d",
+  "content": "E|e1|Organization|별빛데이터|s3\nE|e2|Location|대전|s3\nE|e3|Product|클라우드맵|s3, s5\nE|e4|Person|한지우|s4\nE|e5|Organization|별빛데이터|s4\nE|e6|Project|프로젝트 등대|s4, s5\nE|e7|Product|클라우드맵|s5\nR|LOCATED_IN|e1|e2|s3\nR|DEVELOPS|e1|e3|s3\nR|WORKS_FOR|e4|e5|s4\nR|LEADS|e4|e6|s4\nR|USES|e6|e7|s5",
+  "prompt_tokens": 556,
+  "cached_tokens": 0,
+  "completion_tokens": 176,
+  "latency_ms": 1703,
+  "reported_cost_usd": 0.000126,
+  "recorded_at": "2026-12-07T06:22:33.062933+00:00"
+}

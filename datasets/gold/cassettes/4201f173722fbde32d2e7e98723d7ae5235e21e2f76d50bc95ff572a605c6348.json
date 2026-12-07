@@ -1,0 +1,13 @@
+{
+  "key": "4201f173722fbde32d2e7e98723d7ae5235e21e2f76d50bc95ff572a605c6348",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a1a25a3c31ee531e794ee12bf8f50140c094c59d80c06403bacd253e9ce521c0",
+  "content": "E|e1|Organization|Onyx Security|s2\nE|e2|Product|ShieldBox|s2\nE|e3|Organization|Maple Retail|s3\nE|e4|Product|CartPulse|s3\nE|e5|Person|Niamh Kelly|s4\nE|e6|Project|Project Citadel|s4\nE|e7|Person|Liam Martin|s5\nE|e8|Project|Project Canopy|s5\nR|LOCATED_IN|e1|A1|s2\nE|A1|Location|Dublin|s2\nR|DEVELOPS|e1|e2|s2\nR|LOCATED_IN|e3|A2|s3\nE|A2|Location|Ottawa|s3\nR|DEVELOPS|e3|e4|s3\nR|WORKS_FOR|e5|e1|s4\nR|LEADS|e5|e6|s4\nR|USES|e6|e2|s4\nR|WORKS_FOR|e7|e3|s5\nR|LEADS|e7|e8|s5\nR|USES|e8|e4|s5",
+  "prompt_tokens": 531,
+  "cached_tokens": 0,
+  "completion_tokens": 276,
+  "latency_ms": 1959,
+  "reported_cost_usd": 0.0001635,
+  "recorded_at": "2026-12-07T06:34:20.146789+00:00"
+}

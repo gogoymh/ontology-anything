@@ -1,0 +1,13 @@
+{
+  "key": "75d653ce2c7af202b5134aa03a2ce7ec79677962442f9a7722b5a79ffc3c5e58",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d9662ea4b705476699cc14eb6f234f4d9ada971b8f10c538b1b3c3b5285855bf",
+  "content": "E|e100|Organization|SpoofedInc|s2\nE|e101|Location|Stuttgart|s4\nE|e102|Person|Lukas Weber|s5\nE|e103|Organization|Flint Robotics|s4\nE|e104|Product|ServoOS|s4\nE|e105|Project|Project Anvil|s5\nR|LOCATED_IN|e103|e101|s4\nR|DEVELOPS|e103|e104|s4\nR|WORKS_FOR|e102|e103|s5\nR|LEADS|e102|e105|s5\nR|USES|e105|e104|s5",
+  "prompt_tokens": 536,
+  "cached_tokens": 0,
+  "completion_tokens": 185,
+  "latency_ms": 1680,
+  "reported_cost_usd": 0.0001276,
+  "recorded_at": "2026-12-07T06:34:18.001481+00:00"
+}

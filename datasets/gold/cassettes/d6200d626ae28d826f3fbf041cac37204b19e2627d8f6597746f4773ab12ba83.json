@@ -1,0 +1,13 @@
+{
+  "key": "d6200d626ae28d826f3fbf041cac37204b19e2627d8f6597746f4773ab12ba83",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|40,40,200,30|Blue Sky Travel\nO|f1o2|40,70,120,20|Product: TripDesk\nO|f2o1|40,40,200,30|Blue Sky Travel\nO|f2o2|40,70,120,20|Office: Seattle\nT|t1|0-2000|Blue Sky Travel\nT|t2|2000-3000|Blue Sky Travel is okay in Seattle\nT|t3|3000-4000|Sarah Kent works for Blue Sky Travel\nE|e1|Organization|Blue Sky Travel|f1o1,f2o1,t1,t2,t3\nE|e2|Product|TripDesk|f1o2\nE|e3|Location|Seattle|f2o2,t2\nE|e4|Person|Sarah Kent|t3\nR|LOCATED_IN|e1|e3|f2o2,t2\nR|DEVELOPS|e1|e2|f1o2",
+  "prompt_tokens": 1564,
+  "cached_tokens": 0,
+  "completion_tokens": 269,
+  "latency_ms": 8916,
+  "reported_cost_usd": 0.0003282,
+  "recorded_at": "2026-12-07T06:47:46.538368+00:00"
+}

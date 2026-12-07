@@ -1,0 +1,13 @@
+{
+  "key": "aa6b7f30658d08d5351a275e55ebb96d0288cea0f024e20b0deeb47266da17aa",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3c42aa7f8bf33337739ce073739653958b2d1764c76304658514d7992416eaca",
+  "content": "T|t1|0-1|Architecture\nT|t2|2-5|Project Delta is part of Red Rock Media.\nT|t3|6-8|Claire Adams leads Project Delta.\nT|t4|9-11|Project Delta uses Framehub.\nT|t5|12-14|Red Rock Media develops Framehub.\nE|e1|Project|Project Delta|t2,t3,t4\nE|e2|Organization|Red Rock Media|t2,t5\nR|PART_OF|e1|e2|t2\nE|e3|Person|Claire Adams|t3\nR|LEADS|e3|e1|t3\nE|e4|Product|Framehub|t4,t5\nR|USES|e1|e4|t4\nR|DEVELOPS|e2|e4|t5",
+  "prompt_tokens": 1069,
+  "cached_tokens": 0,
+  "completion_tokens": 203,
+  "latency_ms": 5178,
+  "reported_cost_usd": 0.0002837,
+  "recorded_at": "2026-12-07T06:33:48.828701+00:00"
+}

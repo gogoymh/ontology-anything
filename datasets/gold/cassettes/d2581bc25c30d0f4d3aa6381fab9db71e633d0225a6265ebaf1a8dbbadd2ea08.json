@@ -1,0 +1,13 @@
+{
+  "key": "d2581bc25c30d0f4d3aa6381fab9db71e633d0225a6265ebaf1a8dbbadd2ea08",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|47,47,308,67|River Stone Energy\nO|f1o2|80,94,190,27|Based In Houston\nO|f2o1|47,47,190,67|Project Spark\nO|f2o2|80,94,170,27|Uses PowerGrid\nT|t1|0-2500|River Stone Energy is based in Houston.\nT|t2|3500-5500|Daniel Ward works for River Stone Energy.\nT|t3|6500-8500|Daniel Ward leads Project Spark.\nT|t4|9500-11500|Project Spark uses PowerGrid.\nE|e1|Organization|River Stone Energy|f1o1,t1\nE|e2|Location|Houston|f1o2,t1\nR|LOCATED_IN|e1|e2|f1o1,f1o2,t1\nE|e3|Person|Daniel Ward|t2,t3\nR|WORKS_FOR|e3|e1|t2\nE|e4|Project|Project Spark|f2o1,t3,t4\nR|LEADS|e3|e4|t3\nE|e5|Product|PowerGrid|f2o2,t4\nR|USES|e4|e5|f2o1,f2o2,t4",
+  "prompt_tokens": 1649,
+  "cached_tokens": 0,
+  "completion_tokens": 352,
+  "latency_ms": 10558,
+  "reported_cost_usd": 0.0003869,
+  "recorded_at": "2026-12-07T06:47:48.236019+00:00"
+}

@@ -1,4 +1,5 @@
 pub mod grounded_v2;
+pub mod grounded_v3;
 pub mod map_reduce_v1;
 pub mod resolver;
 pub mod validator;
@@ -33,6 +34,18 @@ pub trait ExtractionStrategy: Send + Sync {
         options: &ExtractionOptions,
         ctx: &PipelineContext,
     ) -> Result<OntologyIR>;
+
+    /// Optional fast path that serializes directly to JSON bytes without materializing
+    /// an intermediate `OntologyIR` (`BTreeMap`s + `Vec<Entity>` + `Vec<Relation>`).
+    /// Returns `Ok(None)` to fall back to [`extract`] + serializer.
+    async fn extract_json_direct(
+        &self,
+        _input: &PreprocessedInput,
+        _options: &ExtractionOptions,
+        _ctx: &PipelineContext,
+    ) -> Result<Option<Vec<u8>>> {
+        Ok(None)
+    }
 }
 
 // Modular stage traits for independent stage replacement and benchmarking
@@ -96,10 +109,11 @@ impl Default for StrategyRegistry {
     fn default() -> Self {
         let mut reg = Self {
             strategies: HashMap::new(),
-            default_name: "grounded_v2".to_string(),
+            default_name: "grounded_v3".to_string(),
         };
         reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
         reg.register(Arc::new(grounded_v2::GroundedV2Strategy::default()));
+        reg.register(Arc::new(grounded_v3::GroundedV3Strategy::default()));
         reg
     }
 }
