@@ -87,7 +87,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 | Kind | Formats | Each fact points to |
 |---|---|---|
-| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML | Character offsets |
+| Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, XHTML. UTF-8, UTF-16 and legacy encodings such as CP949 and Shift_JIS. HTML tables parse like Markdown ones. | Character offsets |
 | Documents | PDF | Page. A scanned page goes through the image path. |
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
@@ -96,8 +96,8 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | | EPUB | Chapter |
 | | EML | Header block, body, or attachment list |
 | Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
-| Audio | WAV, MP3, M4A, OGG, FLAC | Timestamps |
-| Video | MP4, MOV, WebM, MKV | Keyframe and timestamps |
+| Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
+| Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
 
 Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
 

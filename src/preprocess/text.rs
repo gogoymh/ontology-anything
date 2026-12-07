@@ -1,7 +1,59 @@
+use std::borrow::Cow;
+
+use tracing::info;
+
 use crate::config::PreprocessingConfig;
 use crate::error::{EngineError, Result};
 use crate::ir::{Modality, Provenance};
 use crate::preprocess::{MultimodalChunk, PreprocessedInput};
+
+/// Legacy encodings tried, in order, when text is not UTF-8. Each must decode the whole
+/// input without a single invalid sequence, which multi-byte CJK encodings rarely do by
+/// accident. `windows-1252` (Western Excel exports) comes last since it accepts almost
+/// any byte; the caller still rejects results full of control characters.
+const LEGACY: [&encoding_rs::Encoding; 5] =
+    [encoding_rs::EUC_KR, encoding_rs::SHIFT_JIS, encoding_rs::GBK, encoding_rs::BIG5, encoding_rs::WINDOWS_1252];
+
+/// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM is decoded, and
+/// other non-UTF-8 input is decoded with the `charset` of `claimed` (if any) or the
+/// first [`LEGACY`] encoding that reads it cleanly. `None` when nothing fits.
+pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, str>> {
+    if let Some((enc, bom)) = encoding_rs::Encoding::for_bom(data) {
+        let body = &data[bom..];
+        if enc == encoding_rs::UTF_8 {
+            return std::str::from_utf8(body).ok().map(Cow::Borrowed);
+        }
+        let text = enc.decode_without_bom_handling_and_without_replacement(body)?;
+        info!(encoding = enc.name(), bytes = data.len(), "text decoded from BOM encoding");
+        return Some(Cow::Owned(text.into_owned()));
+    }
+    if let Ok(s) = std::str::from_utf8(data) {
+        return Some(Cow::Borrowed(s));
+    }
+    if data.contains(&0) {
+        return None;
+    }
+    let label = claimed.and_then(|c| {
+        c.split(';').skip(1).find_map(|p| {
+            let (k, v) = p.split_once('=')?;
+            k.trim().eq_ignore_ascii_case("charset").then(|| v.trim().trim_matches('"').to_string())
+        })
+    });
+    let named = label.and_then(|l| encoding_rs::Encoding::for_label(l.as_bytes()));
+    for enc in named.into_iter().chain(LEGACY) {
+        if let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) {
+            info!(encoding = enc.name(), bytes = data.len(), "text decoded from legacy encoding");
+            return Some(Cow::Owned(text.into_owned()));
+        }
+    }
+    None
+}
+
+/// True for an HTML MIME type (`text/html`, `application/xhtml+xml`).
+pub fn is_html(mime: &str) -> bool {
+    let base = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+    base == "text/html" || base == "application/xhtml+xml"
+}
 
 pub fn preprocess_text(
     data: &[u8],

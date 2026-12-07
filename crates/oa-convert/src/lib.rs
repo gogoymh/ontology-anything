@@ -27,7 +27,7 @@ mod zipx;
 use serde::Serialize;
 use tracing::info;
 
-pub use html::html_to_blocks;
+pub use html::{html_to_blocks, html_to_markdown};
 
 /// Document formats this crate reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
