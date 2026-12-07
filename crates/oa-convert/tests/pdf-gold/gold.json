@@ -242,6 +242,14 @@
       "tables": []
     },
     {
+      "file": "chrome-vertical-rl-tcy-edges-ja.pdf",
+      "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl with text-combine-upright and <ruby>, Arial Unicode MS as CID Identity-H: combined digits as the first and the last cell of a column, a date column where combined digits stand between every other glyph, and ruby longer than its one-glyph base at a column's start and end",
+      "features": ["cid", "japanese", "vertical-rl", "tate-chu-yoko", "ruby"],
+      "order": ["12月に雨が降りました。", "合計回数は100", "令和8年12月3日", "志を胸に12年歩みました。", "長年守り続けた志"],
+      "ruby": ["こころざし"],
+      "tables": []
+    },
+    {
       "file": "chrome-vertical-rl-tcy-ruby-ko.pdf",
       "producer": "Chrome (Skia/PDF), CSS writing-mode: vertical-rl with text-combine-upright and <ruby> (ruby-position: under on the last line), AppleGothic as CID Identity-H: Hangul and Hanja upright, digits combined upright in one cell, Hangul ruby over Hanja on the right and on the left",
       "features": ["cid", "korean", "vertical-rl", "tate-chu-yoko", "ruby"],
