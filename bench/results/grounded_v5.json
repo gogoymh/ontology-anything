@@ -1,0 +1,22 @@
+{
+  "strategy": "grounded_v5",
+  "dataset_version": "3.0.0",
+  "split": "test",
+  "docs": 226,
+  "latency_clock": "virtual: recorded cassette latency on the critical path",
+  "output_facts": 46418,
+  "unsupported": 0,
+  "ufr": 0.0,
+  "f1_entities": 0.9924713584288053,
+  "f1_relations": 0.9750798722044729,
+  "cost_usd_per_doc": 0.00030616504424778757,
+  "ai_calls": 113,
+  "cold_p50_ms": 0.0,
+  "cold_p95_ms": 10501.0,
+  "peak_heap_bytes": 562109,
+  "efficiency_index_vs_v2": 116323.62759989618,
+  "efficiency_index_vs_v1": 21297549.840058792,
+  "quality_index_vs_v2": 109.80347328757703,
+  "quality_index_vs_v1": 164962.6109904057,
+  "passed": true
+}
