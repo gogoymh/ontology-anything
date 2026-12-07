@@ -149,7 +149,7 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         }
         let images = page_images(&pdf, id);
         if images.is_empty() {
-            doc.warn(format!("page {n} has no extractable text and no decodable image; it was skipped"));
+            doc.warn(format!("page {n} skipped: no text and no image that could be decoded"));
             continue;
         }
         image_pages += 1;

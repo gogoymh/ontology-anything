@@ -5,13 +5,13 @@ Turn PDF, DOCX, PPTX, XLSX, EPUB and EML files into **located segments**: text, 
 | Format | Locator |
 |---|---|
 | PDF | `page` (a page with no text layer yields its embedded JPEG or PNG image) |
-| DOCX | `paragraph`, and `section` = the heading above it; headings keep their level |
+| DOCX | `paragraph`, with the heading above it as `section`; headings keep their level |
 | PPTX | `slide`, with speaker notes as `section: "notes"` |
 | XLSX | `sheet` and `cell_range`; rows are rendered as CSV, 50 rows per segment |
-| EPUB | `chapter` (spine order) and `section` = chapter heading |
+| EPUB | `chapter` (spine order), with the chapter heading as `section` |
 | EML | `section`: `headers` (From, To, Cc, Date, Subject), `body` (plain text, else HTML stripped), `attachments` |
 
-Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`, `quick-xml`), so it needs no system libraries and runs anywhere Rust does. It is part of [ontology-anything](https://github.com/gogoymh/ontology-anything), which uses it to keep page, slide and cell locators on every extracted fact.
+Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`, `quick-xml`), so it needs no system libraries and builds wherever Rust does. It is part of [ontology-anything](https://github.com/gogoymh/ontology-anything), which uses it to keep page, slide and cell locators on every extracted fact.
 
 ## CLI
 
@@ -30,7 +30,7 @@ Logs go to stderr; set `RUST_LOG=info` to see progress.
 
 ```rust
 let bytes = std::fs::read("report.pdf")?;
-let doc = oa_convert::convert(&bytes, None)?; // format sniffed from the bytes
+let doc = oa_convert::convert(&bytes, None)?; // format detected from the bytes
 for seg in &doc.segments {
     match &seg.content {
         oa_convert::Content::Text { text } => println!("[{}] {text}", seg.locator.describe()),
@@ -38,7 +38,7 @@ for seg in &doc.segments {
     }
 }
 for w in &doc.warnings {
-    eprintln!("warning: {w}"); // e.g. "page 7 has no extractable text and no decodable image"
+    eprintln!("warning: {w}"); // e.g. "page 7 skipped: no text and no image that could be decoded"
 }
 ```
 

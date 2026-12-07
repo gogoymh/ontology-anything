@@ -75,7 +75,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 |   |   |
 |---|---|
-| **One endpoint, every common format** | Upload text, PDF, Word, PowerPoint, Excel, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces a schema for you in two passes. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Deterministic quality** | Union-Find entity resolution merges duplicates across chunks. An $O(V+E)$ validator checks types and edges, then runs up to 2 targeted self-repair passes. |
@@ -98,7 +98,7 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 | Audio | WAV, MP3, M4A, OGG, FLAC | Timestamps |
 | Video | MP4, MOV, WebM, MKV | Keyframe and timestamps |
 
-The locator is stored on each provenance (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`) and shows up in every output format, including `_locator` for auto-ontology-mcp. Documents go through the [`oa-convert`](crates/oa-convert) crate, which is pure Rust and needs no system libraries.
+Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
 
 ### Use the converter on its own
 
@@ -138,13 +138,13 @@ ontology-anything extract meeting.txt                                    # induc
 ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
 ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
 cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
-ontology-anything extract https://example.com/q4.pdf                      # downloads, then sniffs the format
+ontology-anything extract https://example.com/q4.pdf                      # downloads it, then detects the format
 ontology-anything extract contracts/ -o contracts.jsonl                   # a whole folder, one JSON line per file
 ```
 
 JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
 
-A folder is read recursively in path order. Each supported file adds one line, `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. Hidden files and unknown extensions are skipped with a log line, and the command fails only when no file could be extracted. A URL download is capped at 512 MB; the server's `Content-Type`, the URL's extension and the file's magic bytes decide the format.
+For a folder, the CLI walks every subfolder in path order and writes one line per supported file: `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. It skips hidden files and unknown extensions, logging each one, and the command fails only when it could not extract any file. For a URL, it downloads at most 512 MB and picks the format from the server's `Content-Type`, the URL's extension and the file's magic bytes.
 
 ### Run it as a service
 
