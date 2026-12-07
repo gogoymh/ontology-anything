@@ -66,7 +66,7 @@ fn adv_symbolic_rejects_adverb_and_time_phrase_spans() {
         let names: Vec<&str> = res.entities.iter().map(|e| e.name.as_str()).collect();
         for n in &names {
             assert!(
-                n.split_whitespace().all(|t| t.chars().next().map_or(true, |c| !c.is_lowercase())),
+                n.split_whitespace().all(|t| t.chars().next().is_none_or(|c| !c.is_lowercase())),
                 "garbled span {n:?} emitted for {sent:?}"
             );
         }
