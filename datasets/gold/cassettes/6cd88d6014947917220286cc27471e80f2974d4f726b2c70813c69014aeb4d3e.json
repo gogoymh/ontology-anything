@@ -1,0 +1,13 @@
+{
+  "key": "6cd88d6014947917220286cc27471e80f2974d4f726b2c70813c69014aeb4d3e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c2441c4629d5c6ec835bad8a30a7b3d81d01b89cf4292db4c06d450c5e42d27a",
+  "content": "E|e1|Location|Busia|s1\nE|e2|Person|Mina Park|s1,s2|alias=Park\nE|e3|Project|Project Aurora|s1,s2\nE|e4|Person|Daniel Ortiz|s3\nR|LOCATED_IN|A1|e1|s1\nR|LEADS|e2|e3|s1\nR|WORKS_FOR|e2|A1|s1,s2\nR|PART_OF|e3|A1|s1\nR|USES|e3|A2|s2\nR|WORKS_FOR|e4|A1|s3",
+  "prompt_tokens": 1419,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1977,
+  "reported_cost_usd": 0.0011685,
+  "recorded_at": "2026-12-07T10:29:26.437120+00:00"
+}

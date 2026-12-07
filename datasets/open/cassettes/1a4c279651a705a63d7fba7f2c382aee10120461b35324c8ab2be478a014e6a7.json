@@ -1,0 +1,13 @@
+{
+  "key": "1a4c279651a705a63d7fba7f2c382aee10120461b35324c8ab2be478a014e6a7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "32f271cce9572c67815442fcc0c1a16b0112e98108a84f90a9f2630511051f9f",
+  "content": "+E|n1|Location|한국|s1\n+E|n2|Location|수원시|s2\n+E|n3|Location|팔달구|s2\n+E|n4|Location|매교동|s2\n+E|n5|Location|경기|s2\n+E|n6|Location|수원|s2\n+E|n7|Location|팔달산|s2\n-E|E5\n-E|E8\n+R|WITHIN|n2|n5|s2\n+R|WITHIN|n3|n2|s2\n+R|WITHIN|n4|n3|s2\n+R|WITHIN|n7|n6|s2\n+R|LOCATED_IN|E1|n1|s1\n+R|CITIZEN_OF|E2|n1|s1\n-R|R3",
+  "prompt_tokens": 1401,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 2041,
+  "reported_cost_usd": 0.0013365,
+  "recorded_at": "2026-12-07T10:24:33.900722+00:00"
+}

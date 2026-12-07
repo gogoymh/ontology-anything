@@ -1,0 +1,13 @@
+{
+  "key": "eaab86b3f62f36fafd15ecdb471f06e2ca68b05868ba076d6e096eb6fcb9a348",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fdae8f310a5657a4975115eef87d1690dc7085a60620b56c9d849be42ff2f065",
+  "content": "E|e1|Organization|Museum of Army Flying|s1,s2,s3,s4,s5,s6\nE|e2|Location|British|s1\nE|e3|Organization|British Army|s1\nE|e4|Organization|Army Air Corps Centre|s2\nE|e5|Location|Middle Wallop|s2,s6\nE|e6|Location|Andover|s2\nE|e7|Location|Hampshire|s2\nE|e8|Location|England|s2\nE|e9|Organization|Royal Engineers|s3\nE|e10|Organization|Royal Flying Corps|s3\nE|e11|Organization|Army Air Corps|s4\nE|e12|Organization|Glider Pilot Regiment|s4\nR|LOCATED_IN|e1|e5|s2\nR|LOCATED_IN|e4|e5|s2\nR|WITHIN|e5|e7|s2\nR|WITHIN|e6|e7|s2\nR|WITHIN|e7|e8|s2\nR|SUBSIDIARY_OF|e4|e3|s1,s2\nR|SUBSIDIARY_OF|e9|e3|s1,s3\nR|SUBSIDIARY_OF|e10|e3|s1,s3\nR|SUBSIDIARY_OF|e11|e3|s1,s4\nR|SUBSIDIARY_OF|e12|e3|s1,s4",
+  "prompt_tokens": 1603,
+  "cached_tokens": 0,
+  "completion_tokens": 360,
+  "latency_ms": 3078,
+  "reported_cost_usd": 0.0018815,
+  "recorded_at": "2026-12-07T10:26:57.673558+00:00"
+}

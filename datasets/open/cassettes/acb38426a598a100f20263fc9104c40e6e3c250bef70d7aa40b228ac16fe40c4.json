@@ -1,0 +1,13 @@
+{
+  "key": "acb38426a598a100f20263fc9104c40e6e3c250bef70d7aa40b228ac16fe40c4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0302ddc1d02ae7185b1d68c1e77641340d6ef6ae498509160b2dde7efd991b43",
+  "content": "+E|n1|Organization|방송사|s3\n+E|n2|Person|K기자|s3\n+R|WORKS_FOR|n2|n1|s3\n+R|WORKS_FOR|E8|E10|s4\n+R|WORKS_FOR|E9|E10|s4",
+  "prompt_tokens": 1277,
+  "cached_tokens": 0,
+  "completion_tokens": 78,
+  "latency_ms": 2046,
+  "reported_cost_usd": 0.0008725,
+  "recorded_at": "2026-12-07T10:27:26.221989+00:00"
+}

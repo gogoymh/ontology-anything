@@ -1,0 +1,13 @@
+{
+  "key": "4809c919b806ce2a3aebba893c375810ab8c3e9e9b384bdd1f564f3ce36355fc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5f56369ef5a5963f4c0ccef1c5ff8dec577e0921e510b2279249d8ffd32c7263",
+  "content": "E|e1|Organization|MiST Land South|s2|alias=GFI Russia\nE|e2|Location|Russia|s2\nE|e3|Organization|Microsoft|s2\nE|e4|Location|English|s3\nE|e5|Person|Hacker|s4,s9,s10\nR|LOCATED_IN|e1|e2|s2\nR|WORKS_FOR|e5|e3|s2,s4",
+  "prompt_tokens": 1811,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1596,
+  "reported_cost_usd": 0.0012355,
+  "recorded_at": "2026-12-07T10:26:18.399845+00:00"
+}

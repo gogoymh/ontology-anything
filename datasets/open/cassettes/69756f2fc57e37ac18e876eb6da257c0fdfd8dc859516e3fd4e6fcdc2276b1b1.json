@@ -1,0 +1,13 @@
+{
+  "key": "69756f2fc57e37ac18e876eb6da257c0fdfd8dc859516e3fd4e6fcdc2276b1b1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a3ce47653556f1583b2b39d8425732935354c86ccd84efb939c6260f942d235f",
+  "content": "E|e1|Organization|Portland Golf Club|s1,s2,s3,s5,s7|alias=PGC\nE|e2|Location|United States|s1\nE|e3|Location|Portland|s1,s2\nE|e4|Location|Oregon|s1\nE|e5|Location|Raleigh Hills|s2\nE|e6|Location|Washington County|s2\nE|e7|Location|Beaverton|s2\nE|e8|Organization|Spokane, Portland and Seattle Railway|s4\nE|e9|Person|Ben Hogan|s6,s7\nE|e10|Location|U.S.|s8\nE|e11|Location|Great Britain|s9\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e5|s2\nR|LOCATED_IN|e1|e6|s2\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e6|s2\nR|WITHIN|e6|e4|s1,s2\nR|WITHIN|e7|e4|s1,s2\nR|CITIZEN_OF|e9|e10|s6,s8",
+  "prompt_tokens": 1697,
+  "cached_tokens": 0,
+  "completion_tokens": 320,
+  "latency_ms": 2486,
+  "reported_cost_usd": 0.0018085,
+  "recorded_at": "2026-12-07T10:26:14.936548+00:00"
+}

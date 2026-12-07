@@ -1,0 +1,13 @@
+{
+  "key": "8113965205eafdc0c244611cc145a8a759a96d4170ffb2efdba8ea1ff6e50ecb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6d2107b35226b68dcb35239f8500abdbf639bbb457d90a156fd9511fd1febeae",
+  "content": "-E|E6\n-E|E7\n-E|E11\n+E|n1|Location|Leipzig|s2\n+E|n2|Location|Würzburg|s2\n+E|n3|Organization|University of Leipzig|s2\n+E|n4|Organization|University of Würzburg|s2\n+E|n5|Location|Holy Roman Empire|s5\n+R|WITHIN|E8|E14|s3,s8\n+R|EDUCATED_AT|E1|n3|s2\n+R|EDUCATED_AT|E1|n4|s2\n+R|LOCATED_IN|n3|n1|s2\n+R|LOCATED_IN|n4|n2|s2\n+R|CITIZEN_OF|E10|n5|s5\n-R|R5\n-R|R6\n-R|R9",
+  "prompt_tokens": 1582,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2481,
+  "reported_cost_usd": 0.001445,
+  "recorded_at": "2026-12-07T10:27:10.298685+00:00"
+}

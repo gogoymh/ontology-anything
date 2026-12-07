@@ -1,0 +1,13 @@
+{
+  "key": "4247e1549120fda8abc3f3791f167a683b8245fbf8e911f3409d73346d0e47d4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2810fbc74f24c6751a7177afb4781d67f9a7951af6a90d5d6dcbff45939675a2",
+  "content": "E|e1|Person|Priya Raman|s2,s3\nE|e2|Person|Tom Becker|s2,s4|alias=Tom\nE|e3|Project|Project Falcon|s3\nE|e4|Product|LedgerOne|s3\nR|WORKS_FOR|e1|A1|s2,s3\nR|WORKS_FOR|e2|A1|s2,s4\nR|LEADS|e1|e3|s3\nR|PART_OF|e3|A1|s3\nR|USES|e3|e4|s3",
+  "prompt_tokens": 1407,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 2320,
+  "reported_cost_usd": 0.0011265,
+  "recorded_at": "2026-12-07T10:29:30.460177+00:00"
+}

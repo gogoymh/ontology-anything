@@ -1,0 +1,13 @@
+{
+  "key": "b63f302771d1af8455b1c0d7ee6383a9570d5c8359b7f014f182de7e0a3e1a38",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6cef4e36a831c4e81572f30c64d8eeccbd06e89b489a2acb2cc1dab8105cde99",
+  "content": "E|e1|Person|베아트리체 달|s2\nE|e2|Person|엠마|s4\nE|e3|Person|덱스터|s4\nE|e4|Person|허관걸|s6\nE|e5|Location|이란|s8\nE|e6|Location|한국|s8\nE|e7|Person|양희종|s8\nE|e8|Organization|KGC인삼공사|s8\nE|e9|Person|김종규|s8\nR|CITIZEN_OF|e7|e6|s8\nR|WORKS_FOR|e7|e8|s8\nR|CITIZEN_OF|e9|e6|s8",
+  "prompt_tokens": 1574,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 1782,
+  "reported_cost_usd": 0.001306,
+  "recorded_at": "2026-12-07T10:27:41.762667+00:00"
+}

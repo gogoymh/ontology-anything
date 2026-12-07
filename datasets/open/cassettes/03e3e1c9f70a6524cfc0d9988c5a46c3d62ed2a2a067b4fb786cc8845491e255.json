@@ -1,0 +1,13 @@
+{
+  "key": "03e3e1c9f70a6524cfc0d9988c5a46c3d62ed2a2a067b4fb786cc8845491e255",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d0f1e45616b991930958413b83151574d509c1a8fb3ed0f166facba7e55d3f45",
+  "content": "+E|n1|Location|China|s1\n+R|WITHIN|E11|n1|s1,s15\n+R|WITHIN|E12|n1|s1,s15\n+R|LOCATED_IN|E3|n1|s1\n+R|WORKS_FOR|E5|E3|s5\n+R|WORKS_FOR|E8|E3|s11\n+R|WORKS_FOR|E7|E3|s9\n+R|WORKS_FOR|E5|E4|s5,s9\n-R|R5",
+  "prompt_tokens": 1949,
+  "cached_tokens": 0,
+  "completion_tokens": 143,
+  "latency_ms": 1740,
+  "reported_cost_usd": 0.0014035,
+  "recorded_at": "2026-12-07T10:27:05.234753+00:00"
+}

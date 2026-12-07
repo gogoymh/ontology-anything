@@ -1,0 +1,13 @@
+{
+  "key": "1abd2e9f07ca3312afe8f5af3f30bf59861990f5fe590c4f84be5d5e58b409ca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "accb2518384db1bf01e57dfbe20cf530ca21ecec009436f5be89da0f92586d94",
+  "content": "E|e1|Person|Jonas Weber|s2|role=CEO\nE|e2|Project|Project Loom|s5,s6\nE|e3|Person|Amara Okafor|s5\nR|WORKS_FOR|e1|A1|s2\nR|PART_OF|e2|A1|s5\nR|LEADS|e3|e2|s5\nR|USES|e2|A3|s6",
+  "prompt_tokens": 1442,
+  "cached_tokens": 0,
+  "completion_tokens": 105,
+  "latency_ms": 1881,
+  "reported_cost_usd": 0.001036,
+  "recorded_at": "2026-12-07T10:29:49.614216+00:00"
+}

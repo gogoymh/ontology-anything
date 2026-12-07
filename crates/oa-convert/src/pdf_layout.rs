@@ -330,14 +330,14 @@ fn rows(frags: Vec<Frag>) -> Vec<Vec<Frag>> {
 }
 
 /// A line of running text: wide, with enough characters (CJK lines have few spaces).
-fn is_prose(f: &Frag) -> bool {
+fn is_prose_line(f: &Frag) -> bool {
     f.x1 - f.x0 >= PROSE_WIDTH * f.size && f.text.chars().filter(|c| !c.is_whitespace()).count() >= 12
 }
 
 /// Removes the line numbering of review copies (ACL, NeurIPS): stacks of bare numbers in
 /// the margins, outside every line of running text, counting up the page.
 fn drop_line_numbers(frags: Vec<Frag>) -> Vec<Frag> {
-    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose(f)).collect();
+    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose_line(f)).collect();
     if prose.is_empty() {
         return frags;
     }
@@ -397,7 +397,7 @@ impl Gutter {
 /// inside the text area that only a few lines (title, authors, a wide footnote) cross,
 /// with running text on both sides.
 fn gutters(frags: &[Frag]) -> Vec<Gutter> {
-    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose(f)).collect();
+    let prose: Vec<&Frag> = frags.iter().filter(|f| is_prose_line(f)).collect();
     if prose.len() < 4 {
         return Vec::new();
     }
@@ -475,7 +475,7 @@ fn labels_a_figure(rows: &[Vec<Frag>]) -> bool {
         if is_figure_caption(r) {
             return true;
         }
-        if r.iter().any(is_prose) {
+        if r.iter().any(is_prose_line) {
             return false;
         }
     }
@@ -488,7 +488,28 @@ fn is_table_row(r: &[Frag]) -> bool {
     // label is a bare number (line numbers in a review copy).
     let short = (r.iter().map(|f| f.words).sum::<usize>() as f64) / (r.len() as f64) <= TABLE_WORDS_PER_CELL;
     let labelled = r.len() == 2 && r[0].words <= 2 && !r[0].text.chars().all(|c| c.is_ascii_digit());
-    r.len() >= 2 && (short || labelled) && r.iter().all(|f| f.text.chars().any(char::is_alphanumeric))
+    // A lone dash is an empty-cell placeholder, not stray punctuation.
+    let cell = |f: &Frag| f.text.chars().any(char::is_alphanumeric) || is_placeholder(&f.text);
+    r.len() >= 2
+        && (short || labelled)
+        && r.iter().all(cell)
+        && r.iter().any(|f| f.text.chars().any(char::is_alphanumeric))
+}
+
+fn is_placeholder(t: &str) -> bool {
+    let t = t.trim();
+    !t.is_empty() && t.chars().count() <= 2 && t.chars().all(|c| matches!(c, '-' | '\u{2010}'..='\u{2015}' | '\u{2212}'))
+}
+
+/// Rows of short fragments that are really narrow columns of running prose: most body
+/// cells are several words that continue a sentence (start in lower case).
+fn is_prose(rows: &[Vec<Frag>]) -> bool {
+    let body: Vec<&Frag> = rows.iter().skip(1).flatten().collect();
+    let continues = body
+        .iter()
+        .filter(|f| f.words >= 2 && f.text.chars().next().is_some_and(char::is_lowercase))
+        .count();
+    !body.is_empty() && 2 * continues >= body.len()
 }
 
 fn row_size(r: &[Frag]) -> f64 {
@@ -514,7 +535,9 @@ fn blocks(rows: Vec<Vec<Frag>>) -> Vec<Block> {
             }
             j += 1;
         }
-        if j - i >= MIN_TABLE_ROWS && labels_a_figure(&rows[j..]) {
+        if j - i >= MIN_TABLE_ROWS && is_prose(&rows[i..j]) {
+            debug!(rows = j - i, "aligned rows read as prose columns, not a table");
+        } else if j - i >= MIN_TABLE_ROWS && labels_a_figure(&rows[j..]) {
             debug!(rows = j - i, "aligned rows above a figure caption read as figure labels");
         } else if j - i >= MIN_TABLE_ROWS {
             if let Some(t) = table(&rows[i..j]) {
@@ -629,6 +652,34 @@ fn split_cell(f: &Frag) -> Vec<Frag> {
     out
 }
 
+/// The widest x interval no block covers, at least `GUTTER` font sizes wide. Sorts by x0.
+fn gutter(blocks: &mut [Block], size: f64) -> Option<(f64, f64)> {
+    blocks.sort_by(|a, b| a.x0.total_cmp(&b.x0));
+    let mut best: Option<(f64, f64)> = None;
+    let mut reach = blocks.first()?.x1;
+    for b in &blocks[1..] {
+        if b.x0 > reach && b.x0 - reach >= GUTTER * size && best.is_none_or(|(lo, hi)| b.x0 - reach > hi - lo) {
+            best = Some((reach, b.x0));
+        }
+        reach = reach.max(b.x1);
+    }
+    best
+}
+
+/// The first horizontal band of blocks sorted by top: those overlapping in y.
+fn band_after(blocks: &[Block]) -> Vec<Block> {
+    let mut reach = f64::NEG_INFINITY;
+    blocks
+        .iter()
+        .take_while(|b| {
+            let keep = reach == f64::NEG_INFINITY || b.top <= reach;
+            reach = reach.max(b.bottom);
+            keep
+        })
+        .cloned()
+        .collect()
+}
+
 /// Recursive XY-cut: full-height vertical gutters first (columns), else the widest
 /// horizontal gap. A region with neither is read top to bottom, left to right.
 fn cut(mut blocks: Vec<Block>, out: &mut Vec<Block>) {
@@ -653,37 +704,44 @@ fn cut(mut blocks: Vec<Block>, out: &mut Vec<Block>) {
         out.push(merged);
         return;
     }
-    // Vertical gutter: sweep blocks by x0 and find the widest uncovered interval.
-    blocks.sort_by(|a, b| a.x0.total_cmp(&b.x0));
-    let mut best: Option<(f64, f64)> = None; // (width, split x)
-    let mut reach = blocks[0].x1;
-    for b in &blocks[1..] {
-        if b.x0 > reach {
-            let w = b.x0 - reach;
-            if w >= GUTTER * size && best.is_none_or(|(bw, _)| w > bw) {
-                best = Some((w, (reach + b.x0) / 2.0));
-            }
-        }
-        reach = reach.max(b.x1);
-    }
-    if let Some((_, x)) = best {
+    if let Some((lo, hi)) = gutter(&mut blocks, size) {
+        let x = (lo + hi) / 2.0;
         let (left, right): (Vec<Block>, Vec<Block>) = blocks.into_iter().partition(|b| b.x1 <= x);
         cut(left, out);
         cut(right, out);
         return;
     }
-    // Horizontal: widest uncovered y interval.
+    // Horizontal: widest uncovered y interval. Under a full-width title the gutter does
+    // not run the full height, and a paragraph break aligned across the columns may be
+    // the widest gap; never cut where the lines just above and below share a gutter, so
+    // the title is cut off first and the columns are read whole.
     blocks.sort_by(|a, b| a.top.total_cmp(&b.top));
     let mut best: Option<(f64, f64)> = None;
+    let mut fallback: Option<(f64, f64)> = None;
+    let mut band: Vec<Block> = vec![blocks[0].clone()];
     let mut reach = blocks[0].bottom;
-    for b in &blocks[1..] {
+    for (k, b) in blocks.iter().enumerate().skip(1) {
         if b.top > reach {
             let h = b.top - reach;
-            if best.is_none_or(|(bh, _)| h > bh) {
-                best = Some((h, (reach + b.top) / 2.0));
+            let y = (reach + b.top) / 2.0;
+            let up = gutter(&mut band, size);
+            let down = gutter(&mut band_after(&blocks[k..]), size);
+            let splits_columns = matches!((up, down), (Some(u), Some(d)) if u.1.min(d.1) - u.0.max(d.0) >= GUTTER * size);
+            if fallback.is_none_or(|(fh, _)| h > fh) {
+                fallback = Some((h, y));
             }
+            if !splits_columns && best.is_none_or(|(bh, _)| h > bh) {
+                best = Some((h, y));
+            }
+            band.clear();
         }
+        band.push(b.clone());
         reach = reach.max(b.bottom);
+    }
+    if best.is_none() {
+        best = fallback;
+    } else if best != fallback {
+        debug!("horizontal cut moved off a gap between column lines");
     }
     if let Some((_, y)) = best {
         let (upper, lower): (Vec<Block>, Vec<Block>) = blocks.into_iter().partition(|b| b.bottom <= y);

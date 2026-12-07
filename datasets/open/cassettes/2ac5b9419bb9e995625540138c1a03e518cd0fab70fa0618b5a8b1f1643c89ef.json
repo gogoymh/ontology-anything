@@ -1,0 +1,13 @@
+{
+  "key": "2ac5b9419bb9e995625540138c1a03e518cd0fab70fa0618b5a8b1f1643c89ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8a6b9ba10736d327ffc583078be9f9314de950d2f76bb3148d48f94969db5ff5",
+  "content": "E|e1|Person|한병태|s1\nE|e2|Person|송새벽|s2\nE|e3|Organization|수원지법 평택지원|s4\nE|e4|Location|중국|s5\nE|e5|Location|베이징|s5|alias=北京\nE|e6|Location|한국|s6\nE|e7|Person|사재혁|s6\nE|e8|Location|인천 송도 23호 근린공원|s6\nR|WITHIN|e5|e4|s5\nR|CITIZEN_OF|e7|e6|s6\nR|LOCATED_IN|e3|e4|s4 (Inferred from context of Korean court system, but strictly based on text, no city/country provided for e3 in s4)\nR|WORKS_FOR|e7|e6|s6",
+  "prompt_tokens": 1565,
+  "cached_tokens": 0,
+  "completion_tokens": 215,
+  "latency_ms": 2217,
+  "reported_cost_usd": 0.0014275,
+  "recorded_at": "2026-12-07T10:28:58.000735+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "63ea4072b0b38afdd972cd75fbf8c773752c2acfb41e478351abea3384d45e41",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "da3ed49e4e1b2269926de891b6084e6efbf66edf52d15bf1365190d651c2b6bc",
+  "content": "E|e1|Person|Emiliano Esono Michá|s1,s2,s3,s4,s6,s7,s10,s13,s14|alias=Michá\nE|e2|Location|Equatoguinean|s1\nE|e3|Organization|US State Department|s2,s13\nE|e4|Location|US|s2,s13\nE|e5|Organization|Amnesty International|s2,s10,s14\nE|e6|Organization|Progress Party of Equatorial Guinea|s3,s5,s7,s12|alias=PPGE\nE|e7|Location|Equatorial Guinea|s3\nE|e8|Organization|Democratic Party of Equatorial Guinea|s3\nE|e9|Person|Cruz Obiang Ebele|s5\nE|e10|Person|Gumersindo Ramírez Faustino|s5\nE|e11|Person|Juan Ecomo Ndong|s5\nE|e12|Person|Gerardo Angüe Mangue|s5\nE|e13|Person|Bonifacio Nguema Ndong|s5\nE|e14|Person|Saturnino Ncogo|s7,s8,s10|alias=Ncogo\nE|e15|Person|Simon Mann|s11\nE|e16|Location|UK|s11\nR|CITIZEN_OF|e1|e2|s1\nR|LOCATED_IN|e3|e4|s2,s13\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e9|e6|s5\nR|WORKS_FOR|e10|e6|s5\nR|WORKS_FOR|e11|e6|s5\nR|WORKS_FOR|e12|e6|s5\nR|WORKS_FOR|e13|e6|s5\nR|WORKS_FOR|e14|e6|s7\nR|CITIZEN_OF|e15|e16|s11",
+  "prompt_tokens": 1857,
+  "cached_tokens": 0,
+  "completion_tokens": 496,
+  "latency_ms": 3154,
+  "reported_cost_usd": 0.0024165,
+  "recorded_at": "2026-12-07T10:26:19.176251+00:00"
+}

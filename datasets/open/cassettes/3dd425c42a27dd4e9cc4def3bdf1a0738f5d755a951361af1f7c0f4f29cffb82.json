@@ -1,0 +1,13 @@
+{
+  "key": "3dd425c42a27dd4e9cc4def3bdf1a0738f5d755a951361af1f7c0f4f29cffb82",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "25b9e466ffdba8ab876b6cd26ba1df07b256ee2cd2a60bf649144e5f2cdfddab",
+  "content": "+E|n1|Organization|Canadian skeleton team|s5\n+E|n2|Organization|Russian skeleton team|s6\n+R|WORKS_FOR|E1|n1|s5\n+R|WORKS_FOR|E8|n1|s5\n+R|WORKS_FOR|E9|n1|s5\n+R|WORKS_FOR|E10|n1|s5\n+R|WORKS_FOR|E11|n1|s5\n+R|WORKS_FOR|E1|n2|s6\n+R|LOCATED_IN|n1|E6|s5\n+R|LOCATED_IN|n2|E15|s6\n+R|WITHIN|E12|E14|s5",
+  "prompt_tokens": 1551,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 2076,
+  "reported_cost_usd": 0.0013125,
+  "recorded_at": "2026-12-07T10:24:21.555314+00:00"
+}

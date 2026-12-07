@@ -1,0 +1,13 @@
+{
+  "key": "fae2a3fb3df0b1880d1315aa6cbd4d42850d39aab18551cb1550fbdfc4369b76",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "099c87bba35a84d1850487119435f11244ff281f770fa70133759732b2e43a49",
+  "content": "+E|n1|Location|인천|s6\n+E|n2|Location|송도|s6\n-R|R3\n+R|WITHIN|E5|E4|s5\n+R|WITHIN|n2|n1|s6\n+R|WITHIN|n1|E6|s6\n+R|WITHIN|E8|n2|s6",
+  "prompt_tokens": 1283,
+  "cached_tokens": 0,
+  "completion_tokens": 93,
+  "latency_ms": 1754,
+  "reported_cost_usd": 0.0009205,
+  "recorded_at": "2026-12-07T10:28:59.755607+00:00"
+}

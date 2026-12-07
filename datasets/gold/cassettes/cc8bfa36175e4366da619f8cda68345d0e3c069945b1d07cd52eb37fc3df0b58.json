@@ -1,0 +1,13 @@
+{
+  "key": "cc8bfa36175e4366da619f8cda68345d0e3c069945b1d07cd52eb37fc3df0b58",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6988253b82a060e00995a5cf087ace15b42496d2ac5b4ec6f992c82dfd75205f",
+  "content": "+E|n1|Organization|Kite Payments|s2,s3\n+E|n2|Product|KiteWallet|s3\n-R|R1\n-R|R3\n-R|R4\n+R|WORKS_FOR|E1|n1|s2\n+R|PART_OF|E2|n1|s3\n+R|USES|E2|n2|s3",
+  "prompt_tokens": 1021,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1670,
+  "reported_cost_usd": 0.0007985,
+  "recorded_at": "2026-12-07T10:29:57.440745+00:00"
+}

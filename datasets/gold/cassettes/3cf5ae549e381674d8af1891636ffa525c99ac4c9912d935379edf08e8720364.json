@@ -1,0 +1,13 @@
+{
+  "key": "3cf5ae549e381674d8af1891636ffa525c99ac4c9912d935379edf08e8720364",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9318b7e38e53ecd35badd520ada086db8291fed95a07f6cf293735f11bbe1e6a",
+  "content": "+E|n1|Person|Zara Ahmed|s1\n+E|n2|Project|Project Lantern|s2\n-R|R2\n-R|R4\n-R|R5\n+R|WORKS_FOR|n1|E2|s1\n+R|PART_OF|n2|E2|s2\n+R|USES|n2|E4|s2",
+  "prompt_tokens": 1056,
+  "cached_tokens": 0,
+  "completion_tokens": 91,
+  "latency_ms": 2024,
+  "reported_cost_usd": 0.000801,
+  "recorded_at": "2026-12-07T10:29:58.062070+00:00"
+}

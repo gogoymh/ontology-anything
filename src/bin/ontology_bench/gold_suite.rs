@@ -25,6 +25,7 @@ use ontology_engine::ir::Modality;
 use ontology_engine::pipeline::grounded_v2::{Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers};
 use ontology_engine::pipeline::grounded_v3::{GroundedV3Config, GroundedV3Strategy};
 use ontology_engine::pipeline::grounded_v4::{GroundedV4Config, GroundedV4Strategy};
+use ontology_engine::pipeline::grounded_v5::{GroundedV5Config, GroundedV5Strategy};
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
 use ontology_engine::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
@@ -124,7 +125,7 @@ fn parse(args: &[String]) -> Args {
         gold: PathBuf::from("datasets/gold/manifest.json"),
         cassettes: PathBuf::from("datasets/gold/cassettes"),
         split: "test".into(),
-        strategy: "grounded_v4".into(),
+        strategy: "grounded_v5".into(),
         lever: "full".into(),
         threshold: None,
         out: None,
@@ -338,6 +339,12 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     }
     let v4 = Arc::new(GroundedV4Strategy::new(g4cfg));
     lane.engine.register_strategy(v4.clone());
+    let mut g5cfg = GroundedV5Config::default();
+    if let Some(t) = a.threshold {
+        g5cfg.confidence_threshold = t;
+    }
+    let v5 = Arc::new(GroundedV5Strategy::new(g5cfg));
+    lane.engine.register_strategy(v5.clone());
     let t0 = Instant::now();
     let res = lane.engine.extract_sync_json(&bytes, name, Some(d.content_type.clone()), opts).await;
     let latency_ms = t0.elapsed().as_secs_f64() * 1000.0;
@@ -345,7 +352,9 @@ async fn run_doc(a: &Args, lane: &Lane, split: &LoadedSplit, d: &GoldDoc, levers
     // Scoring happens outside the memory window.
     let res = res.and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string())));
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v4" {
+    let stats = if a.strategy == "grounded_v5" {
+        v5.take_stats().pop()
+    } else if a.strategy == "grounded_v4" {
         v4.take_stats().pop()
     } else if a.strategy == "grounded_v3" {
         v3.take_stats().pop()
@@ -575,6 +584,33 @@ fn ratio(a: f64, b: f64) -> f64 {
     }
 }
 
+/// Conservative composite Quality Index Q vs a baseline:
+///   Q = (UFR_base / max(UFR_cur, 3 / N_cur))
+///       * ((1 - F1_ent_base) / max(1 - F1_ent_cur, 1e-4))
+///       * ((1 - F1_rel_base) / max(1 - F1_rel_cur, 1e-4))
+/// Uses the Rule-of-Three 95% upper confidence bound (3 / N) when observed UFR is 0,
+/// so quality multipliers are statistically grounded and never divide by zero.
+fn quality_index(
+    base_ufr: f64,
+    base_f1_ent: f64,
+    base_f1_rel: f64,
+    cur_ufr: f64,
+    cur_output_facts: usize,
+    cur_f1_ent: f64,
+    cur_f1_rel: f64,
+) -> f64 {
+    let rule_of_three_ub = if cur_output_facts > 0 {
+        3.0 / cur_output_facts as f64
+    } else {
+        1.0
+    };
+    let ufr_ub = cur_ufr.max(rule_of_three_ub);
+    let ufr_gain = if base_ufr > 0.0 { base_ufr / ufr_ub } else { 1.0 };
+    let ent_gain = (1.0 - base_f1_ent).max(1e-4) / (1.0 - cur_f1_ent).max(1e-4);
+    let rel_gain = (1.0 - base_f1_rel).max(1e-4) / (1.0 - cur_f1_rel).max(1e-4);
+    ufr_gain * ent_gain * rel_gain
+}
+
 fn load_baseline() -> Option<Baseline> {
     serde_json::from_slice(&std::fs::read(BASELINE_PATH).ok()?).ok()
 }
@@ -642,6 +678,8 @@ fn record(a: &Args) {
     runs.push(("grounded_v3", "test", "full"));
     runs.push(("grounded_v4", "dev", "full"));
     runs.push(("grounded_v4", "test", "full"));
+    runs.push(("grounded_v5", "dev", "full"));
+    runs.push(("grounded_v5", "test", "full"));
     if a.ablations {
         for l in ABLATIONS {
             runs.push(("grounded_v2", "test", l));
@@ -776,6 +814,8 @@ struct Verdict {
     target_ufr: Option<f64>,
     multipliers: BTreeMap<String, f64>,
     efficiency_index: Option<f64>,
+    quality_index_vs_v1: Option<f64>,
+    quality_index_vs_v2: Option<f64>,
     grounded_v2: RunMetrics,
     calibration_tuned: bool,
 }
@@ -827,9 +867,11 @@ fn verdict(a: &Args) {
 
     let mut multipliers = BTreeMap::new();
     let mut e_index = None;
+    let mut q_vs_v1 = None;
+    let mut q_vs_v2 = None;
     let mut target_ufr = None;
     let baseline_v2 = load_baseline_v2();
-    let active_baseline = if (a.strategy == "grounded_v3" || a.strategy == "grounded_v4") && baseline_v2.is_some() {
+    let active_baseline = if (a.strategy == "grounded_v3" || a.strategy == "grounded_v4" || a.strategy == "grounded_v5") && baseline_v2.is_some() {
         ("v2", baseline_v2.as_ref())
     } else {
         ("v1", baseline.as_ref())
@@ -887,15 +929,31 @@ fn verdict(a: &Args) {
             if e < 100.0 {
                 failures.push(format!("efficiency index E vs {bl_label} = {e:.1} < 100"));
             }
+            let q_active = quality_index(
+                b.ufr,
+                b.f1_entities,
+                b.f1_relations,
+                m.accuracy.ufr,
+                m.accuracy.output_facts,
+                m.accuracy.entities.f1,
+                m.accuracy.relations.f1,
+            );
+            if bl_label == "v2" {
+                q_vs_v2 = Some(q_active);
+            } else {
+                q_vs_v1 = Some(q_active);
+            }
+            multipliers.insert("quality_index".into(), q_active);
             println!(
-                "vs {bl_label} baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
+                "vs {bl_label} baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1} | Q = {:.1}x",
                 ratio(b.ufr, m.accuracy.ufr),
                 m.accuracy.entities.f1 - b.f1_entities,
                 m.accuracy.relations.f1 - b.f1_relations,
                 c,
                 l,
                 mm,
-                e
+                e,
+                q_active
             );
             if bl_label == "v2" {
                 if let Some(b1) = baseline.as_ref() {
@@ -903,15 +961,26 @@ fn verdict(a: &Args) {
                     let l1 = ratio(b1.cold_p50_ms, m.cold_p50_ms);
                     let m1 = ratio(b1.peak_heap_bytes as f64, m.peak_heap_bytes as f64);
                     let e1 = c1 * l1 * m1;
+                    let q1 = quality_index(
+                        b1.ufr,
+                        b1.f1_entities,
+                        b1.f1_relations,
+                        m.accuracy.ufr,
+                        m.accuracy.output_facts,
+                        m.accuracy.entities.f1,
+                        m.accuracy.relations.f1,
+                    );
+                    q_vs_v1 = Some(q1);
                     println!(
-                        "vs v1 baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1}",
+                        "vs v1 baseline: UFR {:.1}x lower | F1 ent {:+.3} | F1 rel {:+.3} | cost {:.1}x | p50 {:.1}x | heap {:.1}x | E = {:.1} | Q = {:.1}x",
                         ratio(b1.ufr, m.accuracy.ufr),
                         m.accuracy.entities.f1 - b1.f1_entities,
                         m.accuracy.relations.f1 - b1.f1_relations,
                         c1,
                         l1,
                         m1,
-                        e1
+                        e1,
+                        q1
                     );
                 }
             }
@@ -932,6 +1001,8 @@ fn verdict(a: &Args) {
         target_ufr,
         multipliers,
         efficiency_index: e_index,
+        quality_index_vs_v1: q_vs_v1,
+        quality_index_vs_v2: q_vs_v2,
         grounded_v2: slim,
         calibration_tuned: Calibration::frozen().tuned,
     };
@@ -974,7 +1045,7 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 4] = ["map_reduce_v1", "grounded_v2", "grounded_v3", "grounded_v4"];
+const COMPARE_STRATEGIES: [&str; 5] = ["map_reduce_v1", "grounded_v2", "grounded_v3", "grounded_v4", "grounded_v5"];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

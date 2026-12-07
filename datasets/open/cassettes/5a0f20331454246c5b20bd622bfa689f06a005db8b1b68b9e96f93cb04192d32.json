@@ -1,0 +1,13 @@
+{
+  "key": "5a0f20331454246c5b20bd622bfa689f06a005db8b1b68b9e96f93cb04192d32",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6753aa0f1b6568e5521f4a2b17f7d0adfde5f2a877439f45c6212facaaa018bf",
+  "content": "+E|n1|Person|J. Elder Wills|s1,s2\n+E|n2|Location|West Africa|s9\n+R|WORKS_FOR|E2|E12|s15,s16\n+R|WITHIN|E14|E9|s16\n+R|WITHIN|E7|E5|s9\n+R|WITHIN|n2|E5|s9\n-R|R1",
+  "prompt_tokens": 1757,
+  "cached_tokens": 0,
+  "completion_tokens": 107,
+  "latency_ms": 1652,
+  "reported_cost_usd": 0.0011995,
+  "recorded_at": "2026-12-07T10:24:25.513321+00:00"
+}
