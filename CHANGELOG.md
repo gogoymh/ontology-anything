@@ -6,6 +6,9 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- PDF conversion leaves out pinyin ruby shorter than its two ideographs (`āyí` over 阿姨) and capitalised pinyin for proper nouns (`Běijīng`, `Àomén`), which used to leak into Chrome-printed Chinese text.
+
 ### Added
 - PDF conversion leaves out Taiwanese bopomofo ruby, pinyin with only neutral tones (`de`, `men`, `le`, no tone marks), and ruby narrower than a heading's ideographs set under it, which still came out after the readings. Three Chrome PDFs join the gold set: bopomofo over Traditional Chinese, pinyin under Chinese with neutral-tone lines, and hangul under hanja.
 - `grounded_v5` is the new default strategy, adding Pass-2 entity-conditioned relation gleaning & adversarial self-critic (`+E`/`+R`/`-E`/`-R`), deterministic Hangul compound-location coalescing, strict grounded relation locality, and demonym–country co-projection closure (`closure_v5`), plus a conservative Rule-of-Three Quality Index (`Q`) in `ontology_bench`. On `datasets/open` (Re-DocRED + KLUE-NER, 100 test docs), `grounded_v5` beats `grounded_v4` on every F1 metric (Re-DocRED Entity F1 `0.866`, Relation F1 `0.512`, KLUE-NER Entity F1 `0.783`) while slashing Re-DocRED UFR 27.8× (`2.530%` → `0.091%`, combined `0.07%` = 162× lower than v1). On `datasets/gold` v3.0.0 (226 docs, 46,507 facts), `grounded_v5` achieves `0.0000%` UFR (0 / 46,418), `0.992` Entity F1, `0.975` Relation F1, `E = 1,278.2×` vs v2 / `234,023.5×` vs v1, and `Q = 109.8×` vs v2 / `164,962.6×` vs v1.

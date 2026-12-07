@@ -733,13 +733,19 @@ fn ruby_script(glyphs: &[Glyph], run: &[usize], pinyin_line: bool) -> Option<Rub
             RubyScript::Cjk
         });
     }
-    if !chars().all(|c| c.is_alphabetic() && !c.is_ascii_uppercase() || c == '\'') {
+    // Pinyin capitalises proper nouns and a sentence's first word (`Běijīng`, `Àomén`),
+    // one capital a word; two capitals in a row spell an acronym, not a reading.
+    let letters = chars().all(|c| c.is_alphabetic() || c == '\'');
+    let acronym = chars()
+        .zip(chars().skip(1))
+        .any(|(a, b)| a.is_uppercase() && b.is_uppercase());
+    if !letters || acronym {
         return None;
     }
     if pinyin_line {
         return Some(RubyScript::Pinyin(None));
     }
-    let word: String = chars().collect();
+    let word: String = chars().flat_map(char::to_lowercase).collect();
     pinyin_syllables(&word).map(|n| RubyScript::Pinyin(Some(n)))
 }
 
@@ -813,7 +819,7 @@ fn is_cjk_punctuation(c: char) -> bool {
 
 /// A vowel with a pinyin tone mark.
 fn is_pinyin_tone(c: char) -> bool {
-    "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ".contains(c)
+    "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛŃŇǸḾ".contains(c)
 }
 
 /// How far a run's middle sits from the middle of the body glyphs it covers, in body
@@ -822,8 +828,9 @@ fn is_pinyin_tone(c: char) -> bool {
 ///
 /// Ruby at least as long as its base covers the base glyphs' middles. Ruby shorter than
 /// its base, such as two-syllable pinyin or two hangul under two 18 pt ideographs of a
-/// heading, lies inside the base and may cover no middle at all: then the base is every
-/// glyph it overlaps. The better centred of the two is the base.
+/// heading, or short pinyin such as `āyí` over two ideographs, lies inside the base and
+/// may cover no middle at all: then the base is every glyph it lies over by a quarter or
+/// more. The better centred of the two is the base.
 fn ruby_fit(
     glyphs: &[Glyph],
     body: &Baseline,
@@ -847,7 +854,7 @@ fn ruby_fit(
         Some((off, han, base.len()))
     };
     let middles = fit(&|g| (x0..=x1).contains(&(g.x + 0.5 * g.w)));
-    let overlaps = fit(&|g| g.x < x1 && x0 < g.x + g.w);
+    let overlaps = fit(&|g| x1.min(g.x + g.w) - x0.max(g.x) >= 0.25 * g.w.max(f64::EPSILON));
     match (middles, overlaps) {
         (Some(a), Some(b)) if b.0 < a.0 => Some(b),
         (None, b) => b,
@@ -2044,6 +2051,17 @@ mod tests {
         let text = page(glyphs).text();
         let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
         assert_eq!(lines, ["志を持って進む。", "これは志"], "{text}");
+    }
+
+    #[test]
+    fn capitalised_pinyin_is_ruby_but_an_acronym_is_not() {
+        // Běijīng over 北京, then a small acronym over 大 on the same pinyin baseline.
+        let mut glyphs = line(42.75, 111.0, 12.0, 12.0, "北京很大。");
+        glyphs.extend(line(45.75, 99.75, 6.0, 3.0, "Běijīng"));
+        glyphs.extend(line(80.25, 99.75, 6.0, 3.0, "USA"));
+        let text = page(glyphs).text();
+        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines, ["USA", "北京很大。"], "{text}");
     }
 
     #[test]
