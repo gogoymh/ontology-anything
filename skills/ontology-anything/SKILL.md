@@ -33,7 +33,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`. Quote it when you cite a fact.
 - `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
-- `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, Markdown tables and XLSX sheets with zero model calls. Anything that needs a model fails with an error that says so.
+- `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Anything that needs a model fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
 
 A schema file is JSON or YAML:

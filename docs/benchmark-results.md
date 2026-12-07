@@ -15,13 +15,13 @@
 
 | Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
 |---|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,402) | **∞× lower** | **∞× lower** |
-| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | **0.991 / 0.992 / 0.992** | **+0.053** | **+0.259** |
-| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | 0.984 / 0.794 / 0.879 | **0.977 / 0.972 / 0.975** | **+0.096** | **+0.307** |
-| **AI cost per document** | $0.035729 (578 calls) | $0.001621 (299 calls) | **$0.000172** ($0.0388 total, 94 calls) | **9.4× cheaper** | **207.9× cheaper** |
-| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | 9,989 ms / 548,344 ms | **51 ms** / **10,574 ms** | **194.3× faster** (p50) | **709.1× faster** (p50) |
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **∞× lower** | **∞× lower** |
+| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | **0.992 / 0.993 / 0.992** | **+0.054** | **+0.260** |
+| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | 0.984 / 0.794 / 0.879 | **0.977 / 0.973 / 0.975** | **+0.097** | **+0.307** |
+| **AI cost per document** | $0.035729 (578 calls) | $0.001621 (299 calls) | **$0.000173** ($0.0392 total, 95 calls) | **9.3× cheaper** | **206.0× cheaper** |
+| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | 9,989 ms / 548,344 ms | **52 ms** / **10,580 ms** | **192.7× faster** (p50) | **703.2× faster** (p50) |
 | **Peak heap per document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
-| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | 479.7 *(v2 vs v1)* | **4,028.9** *(vs v2)* / **737,651** *(vs v1)* | **4,028.9×** | **737,651×** |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | 479.7 *(v2 vs v1)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | **3,959.0×** | **724,854×** |
 | **Max escalation ratio** | 0.0% | 0.4% | **0.0%** | ≤ 10% | ≤ 10% |
 
 ### 0.2 By Modality & Category (`test` split, v3.0.0)
@@ -35,15 +35,15 @@
 | `text` | 110 | 0.938 | 0.847 | 0.000% | **0.988** | **0.986** | **0.000%** |
 | `video` | 15 | 0.967 | 0.809 | 2.041% | **0.957** | **0.915** | **0.000%** |
 
-> **Verdict (`--accuracy --efficiency --strategy grounded_v3 --check`)**: **PASS** (0 failed checks, 17.2 s offline deterministic replay). `grounded_v3` emits 46,402 verified facts with **0 unsupported** (0.0000% UFR), achieves **Efficiency Index E = 4,028.9× vs `grounded_v2`** (9.4× cheaper, 194.3× faster p50, 2.2× smaller peak heap) and **E = 737,651× vs `map_reduce_v1`**.
+> **Verdict (`--accuracy --efficiency --strategy grounded_v3 --check`)**: **PASS** (0 failed checks, 20.4 s offline deterministic replay). `grounded_v3` emits 46,420 verified facts with **0 unsupported** (0.0000% UFR), achieves **Efficiency Index E = 3,959.0× vs `grounded_v2`** (9.3× cheaper, 192.7× faster p50, 2.2× smaller peak heap) and **E = 724,854× vs `map_reduce_v1`**.
 
 ### 0.3 Offline Micro-Benchmark Suites 8–10 (v3 Additions)
 
 | Suite | Metric | Measured (Release) |
 |---|---|---|
-| **Suite 8 · Neuro-Symbolic Fast Path** | 2,000 EN/KO + adversarial sentences | `~20 ms` (**~99K sents/s**), **100.0% covered**, **400/400** injections blocked |
-| **Suite 9 · Extended Structured Parsers** | XML (1k) / HTML (1k) / TOML (1k) / StreamCSV (5k) | **1.84M rows/s** / **2.95M rows/s** / **2.60M rows/s** / **4.51M rows/s** |
-| **Suite 10 · High-Scale 10k & Streaming Heap** | 10,000-entity resolution / 1,000-row CSV peak heap | `~31 ms` (10k → 52 entities) / `FastProv` + streaming JSON direct emission |
+| **Suite 8 · Neuro-Symbolic Fast Path** | 2,000 EN/KO + adversarial sentences | `20.02 ms` (**99.9K sents/s**), **100.0% covered**, **400** injections blocked |
+| **Suite 9 · Extended Structured Parsers** | XML (1k) / HTML (1k) / TOML (1k) / StreamCSV (5k) | **2.03M rows/s** / **2.92M rows/s** / **2.65M rows/s** / **4.68M rows/s** |
+| **Suite 10 · High-Scale 10k & Streaming Heap** | 10,000-entity resolution / 1,000-row CSV peak heap | `34.17 ms` (10k → 52 entities) / v2 `2,853 KiB` → v3 **`1,757 KiB`** (**1.62×** smaller) |
 
 ---
 
@@ -235,7 +235,7 @@ We submitted 24 distinct payloads (forced cold cache, `SchemaMode::Auto` two-pas
 ### 8.1 Offline Benchmark Provider (`DatasetBenchmarkProvider`)
 
 Offline benchmarks and CI integration tests use **`DatasetBenchmarkProvider`** in `src/dataset.rs` so that performance is reproducible without depending on an external OpenRouter API key or network variability.
-- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → 6-stage `map_reduce_v1` strategy → Union-Find merge → schema validation → format serialization) runs exactly as it does in production.
+- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v3` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
 - It returns deterministic, schema-conforming JSON based on the request's system prompt (`SCHEMA_INDUCTION`, schema type keywords) and modality, and waits asynchronously (`tokio::time::sleep`) for `--simulated-ai-ms` to measure concurrency and cache effects precisely.
 
 ### 8.2 7-Sample Dataset Input Matrix (`datasets/sample/manifest.json`)
