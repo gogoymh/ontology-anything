@@ -7,6 +7,7 @@
 //! 3. Classifies each sentence as `Covered` (handled deterministically in Rust with 0 LLM
 //!    calls and 0% hallucination) or `Residual` (routed to the compact LLM path).
 
+use std::cell::Cell;
 use std::collections::HashMap;
 
 use crate::pipeline::grounded_v2::verify;
@@ -47,6 +48,15 @@ pub struct SymbolicResult {
     pub covered_sentences: usize,
     pub residual_sentences: usize,
     pub filtered_injections: usize,
+    /// Sentences routed Residual because a rule span failed the entity-boundary check.
+    pub boundary_rejected: usize,
+}
+
+thread_local! {
+    /// Set when a rule matched but one of its spans failed the entity-boundary check
+    /// (e.g. "Clara quietly"). The whole sentence is then low-confidence and goes Residual,
+    /// so a partial match never silently drops the rest of the sentence's facts.
+    static BOUNDARY_REJECTED: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Active schema capabilities compiled once per document.
@@ -327,13 +337,16 @@ pub fn extract_sentences(sentences: &[(&str, usize)], schema: &OntologySchema) -
         // Strip known leading prefixes like "Actual status: ", "Verified facts: ", "실제 현황: ", "실제 내용: ", "혼합 보고서: "
         let clean = strip_lead_prefix(trimmed);
 
+        BOUNDARY_REJECTED.with(|f| f.set(false));
         let matched = if has_hangul(clean) {
             extract_korean_sentence(clean, &cs, &symbols, &mut last_org, &mut last_proj, &mut last_person, &mut sent_ents, &mut sent_rels)
         } else {
             extract_english_sentence(clean, &cs, &symbols, &mut last_org, &mut last_proj, &mut last_person, &mut sent_ents, &mut sent_rels)
         };
 
-        if matched && (!sent_ents.is_empty() || !sent_rels.is_empty()) {
+        if BOUNDARY_REJECTED.with(|f| f.get()) {
+            res.boundary_rejected += 1;
+        } else if matched && (!sent_ents.is_empty() || !sent_rels.is_empty()) {
             // Verify every extracted entity is grounded verbatim in `sent` (or resolves via symbol table to a grounded entity)
             let mut all_grounded = true;
             let mut verified_ents: Vec<SymEntity> = Vec::new();
@@ -491,7 +504,48 @@ fn valid_entity_name(s: &str) -> bool {
     if lower.contains(" is ") || lower.contains(" are ") || lower.contains(" works ") || lower.contains(" leads ") || lower.contains(" uses ") {
         return false;
     }
-    t.chars().any(|c| c.is_alphanumeric())
+    if !t.chars().any(|c| c.is_alphanumeric()) {
+        return false;
+    }
+    if !latin_name_boundary_ok(t) {
+        BOUNDARY_REJECTED.with(|f| f.set(true));
+        return false;
+    }
+    true
+}
+
+/// Lowercase connectors allowed *inside* a Latin-script proper name
+/// ("Bram de Vries", "Bank of Korea", "Center for Robotics").
+const NAME_PARTICLES: &[&str] = &[
+    "de", "da", "di", "du", "del", "della", "der", "den", "van", "von", "la", "le", "bin", "al", "of", "for", "the", "&",
+];
+
+/// Entity-boundary check for Latin-script names on the deterministic path.
+///
+/// A rule split like "Clara quietly joined Zephyr Dynamics last spring" yields spans
+/// "Clara quietly" / "Zephyr Dynamics last spring": adverbs and time phrases glued to the
+/// name. Proper names here start every token with an uppercase letter or a digit, except
+/// a few known inner particles; anything else is a low-confidence match and the sentence
+/// must go to the residual LLM path instead of being emitted as a verified fact.
+fn latin_name_boundary_ok(name: &str) -> bool {
+    if has_hangul(name) {
+        return true;
+    }
+    let tokens: Vec<&str> = name.split_whitespace().collect();
+    let last = tokens.len().saturating_sub(1);
+    tokens.iter().enumerate().all(|(i, tok)| {
+        let Some(first) = tok.chars().find(|c| c.is_alphanumeric()) else {
+            return true;
+        };
+        if first.is_uppercase() || first.is_numeric() || !first.is_alphabetic() {
+            return true;
+        }
+        // Mixed-case brand tokens like "iPhone" / "eBay" are names, not prose words.
+        if tok.chars().skip(1).any(|c| c.is_uppercase()) {
+            return true;
+        }
+        i > 0 && i < last && NAME_PARTICLES.contains(&tok.to_ascii_lowercase().as_str())
+    })
 }
 
 fn push_rel(

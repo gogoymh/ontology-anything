@@ -1007,6 +1007,7 @@ impl GroundedV3Strategy {
                     covered = sym.covered_sentences,
                     residual = residual_sents.len(),
                     filtered_injections = sym.filtered_injections,
+                    boundary_rejected = sym.boundary_rejected,
                     "v3 symbolic triage completed"
                 );
             }

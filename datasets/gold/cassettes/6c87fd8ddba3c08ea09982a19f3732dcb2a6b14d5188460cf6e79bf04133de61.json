@@ -1,0 +1,13 @@
+{
+  "key": "6c87fd8ddba3c08ea09982a19f3732dcb2a6b14d5188460cf6e79bf04133de61",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b469f026af97c1c4cc1de30d4f8bc606b0be70b69e464b9305c8576e4e67dca3",
+  "content": "T|t1|0-2500|Granite Cloud is based in Denver.\nT|t2|2500-5000|Sarah Fox works for Granite Cloud.\nT|t3|5000-7500|Sarah Fox leads Project Summit.\nE|e1|Organization|Granite Cloud|t1,t2\nE|e2|Location|Denver|t1\nE|e3|Person|Sarah Fox|t2,t3\nE|e4|Project|Project Summit|t3\nR|LOCATED_IN|e1|e2|t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|t3\nR?|PART_OF|e4|e1|t2,t3",
+  "prompt_tokens": 817,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 2517,
+  "reported_cost_usd": 0.0010835,
+  "recorded_at": "2026-12-07T07:28:42.382658+00:00"
+}
