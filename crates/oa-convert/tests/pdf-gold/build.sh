@@ -1,6 +1,7 @@
 #!/bin/sh
 # Rebuilds the PDF gold set from the sources in src/ with real producers:
-# Google Chrome (Skia/PDF, TrueType fonts as CID Identity-H), macOS Quartz (cupsfilter
+# Google Chrome (Skia/PDF, TrueType fonts as CID Identity-H, also for writing-mode:
+# vertical-rl, where it stacks upright glyphs instead of using a vertical CMap), macOS Quartz (cupsfilter
 # and CGPDFContext: CFF CID fonts on Adobe-Korea1/Japan1/GB1 without ToUnicode, and
 # STHeiti, whose ToUnicode maps some ideographs to radicals) and ReportLab (non-embedded
 # CID fonts on the predefined Uni*-UCS2-H and vertical Uni*-UCS2-V CMaps). Run on macOS
