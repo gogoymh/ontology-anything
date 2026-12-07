@@ -669,7 +669,12 @@ fn spawn_worker(
     tuning: bool,
     no_latency: bool,
 ) -> WorkerResult {
-    let out = PathBuf::from(OUT_DIR).join(format!("run-{strategy}-{lever}-{split}.json"));
+    // One file per call: concurrent benchmark processes (and the two suites of `--gate`)
+    // run the same strategy/lever/split and must not share a result file.
+    let out = PathBuf::from(OUT_DIR).join(format!(
+        "run-{strategy}-{lever}-{split}-{}.json",
+        unique_suffix()
+    ));
     let _ = std::fs::remove_file(&out);
     let exe = std::env::current_exe().unwrap_or_else(|e| die(&e.to_string()));
     let mut cmd = Command::new(exe);
@@ -711,10 +716,9 @@ fn spawn_worker(
             "worker for {strategy}/{lever}/{split} failed with {status}"
         ));
     }
-    serde_json::from_slice(
-        &std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}"))),
-    )
-    .unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
+    let bytes = std::fs::read(&out).unwrap_or_else(|e| die(&format!("read worker result: {e}")));
+    let _ = std::fs::remove_file(&out);
+    serde_json::from_slice(&bytes).unwrap_or_else(|e| die(&format!("parse worker result: {e}")))
 }
 
 // ---------------------------------------------------------------------------
@@ -961,8 +965,22 @@ fn write_json(path: &Path, v: &impl Serialize) {
     if let Some(p) = path.parent() {
         let _ = std::fs::create_dir_all(p);
     }
-    std::fs::write(path, serde_json::to_vec_pretty(v).unwrap())
+    // Write then rename: two benchmark runs at once (parallel checks) each leave a whole
+    // file instead of interleaving their bytes into one.
+    let tmp = path.with_extension(format!("{}.tmp", unique_suffix()));
+    std::fs::write(&tmp, serde_json::to_vec_pretty(v).unwrap())
+        .and_then(|_| std::fs::rename(&tmp, path))
         .unwrap_or_else(|e| die(&format!("write {}: {e}", path.display())));
+}
+
+/// `<pid>-<n>`: unique per process and per call, for scratch files under target/bench.
+fn unique_suffix() -> String {
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    format!(
+        "{}-{}",
+        std::process::id(),
+        N.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+    )
 }
 
 fn print_run(label: &str, m: &RunMetrics) {
