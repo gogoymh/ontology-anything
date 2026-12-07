@@ -18,3 +18,24 @@ for key, (font, lines) in docs.items():
         c.drawString(60, y, line)
         y -= 22
     c.save()
+
+# Vertical writing on the -V CMaps (registered last: they replace the -H fonts by name): an English title above, columns right to left, a
+# page number below.
+vertical = {
+    "ja": ("HeiseiMin-W3", "Quarterly Report", ["縦書きの報告書です。", "東京と大阪の売上を比べました。", "合計は1,250台でした。", "来期も同じ方法で調べます。"]),
+    "zh": ("STSong-Light", "Quarterly Report", ["这是竖排的季度报告。", "我们比较了北京和上海的销售数据。", "长期走势见下一页。"]),
+}
+for key, (font, title, columns) in vertical.items():
+    cid = UnicodeCIDFont(font, isVertical=True)
+    pdfmetrics.registerFont(cid)
+    c = canvas.Canvas(f"{out}/reportlab-vertical-{key}.pdf", invariant=1)
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(60, 790, title)
+    c.setFont(font, 14)
+    x = 520
+    for line in columns:
+        c.drawString(x, 760, line)
+        x -= 28
+    c.setFont("Helvetica", 10)
+    c.drawString(290, 60, "- 1 -")
+    c.save()

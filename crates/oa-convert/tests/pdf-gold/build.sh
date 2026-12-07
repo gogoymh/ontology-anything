@@ -1,8 +1,9 @@
 #!/bin/sh
 # Rebuilds the PDF gold set from the sources in src/ with real producers:
 # Google Chrome (Skia/PDF, TrueType fonts as CID Identity-H), macOS Quartz (cupsfilter
-# and CGPDFContext: CFF CID fonts on Adobe-Korea1/Japan1/GB1 without ToUnicode) and
-# ReportLab (non-embedded CID fonts on the predefined Uni*-UCS2-H CMaps). Run on macOS
+# and CGPDFContext: CFF CID fonts on Adobe-Korea1/Japan1/GB1 without ToUnicode, and
+# STHeiti, whose ToUnicode maps some ideographs to radicals) and ReportLab (non-embedded
+# CID fonts on the predefined Uni*-UCS2-H and vertical Uni*-UCS2-V CMaps). Run on macOS
 # with a Python that has reportlab (REPORTLAB_PYTHON); the PDFs are committed, so
 # tests never need these tools. gold.json holds the expected text by hand.
 set -eu
