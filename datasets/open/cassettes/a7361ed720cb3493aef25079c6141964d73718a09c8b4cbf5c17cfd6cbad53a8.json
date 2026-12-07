@@ -1,0 +1,13 @@
+{
+  "key": "a7361ed720cb3493aef25079c6141964d73718a09c8b4cbf5c17cfd6cbad53a8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e84c247203639e06104e6936d34a9ae9a11ae0266e914a5e9f4d15af03f8332e",
+  "content": "E|e1|Person|Nick Kamen|s1,s2,s3,s4\nE|e2|Location|British|s1\nE|e3|Organization|Sire Records|s2,s3|alias=Sire\nE|e4|Organization|Levi's|s3\nE|e5|Person|Madonna|s4,s5,s6\nE|e6|Person|Stephen Bray|s4\nE|e7|Person|Jean-Baptiste Mondino|s7\nE|e8|Organization|Billboard|s8\nE|e9|Organization|Bee Gees|s8\nE|e10|Location|France|s9,s10\nE|e11|Location|Germany|s9\nE|e12|Location|Ireland|s9\nE|e13|Location|Italy|s9\nE|e14|Location|Netherlands|s9\nE|e15|Location|Sweden|s9\nE|e16|Location|Switzerland|s9\nE|e17|Location|United Kingdom|s9,s10\nE|e18|Location|United States|s10\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1,s2,s3\nR|WORKS_FOR|e1|e4|s3",
+  "prompt_tokens": 1567,
+  "cached_tokens": 0,
+  "completion_tokens": 321,
+  "latency_ms": 2482,
+  "reported_cost_usd": 0.0017465,
+  "recorded_at": "2026-12-07T09:38:29.062498+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bed6d241ffd3b8a892bf8eb75170daa5c3e48705ed7cd6078bbdcc5730c4e4df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "38a8c05f2b2f6eb588b54278652e1afc8fef27d1eefa542dc84934d65df820a8",
+  "content": "E|e1|Person|Consort Mei|s1,s2,s3,s4,s5,s6,s7,s13,s16|alias=Mei fei;Jiang Caipin;Consort Jiang\nE|e2|Location|Chinese|s1,s4\nE|e3|Organization|Tang Dynasty|s1\nE|e4|Person|Xuanzong|s1,s2,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s15|alias=Emperor Xuanzong of Tang;Emperor Xuanzong\nE|e5|Person|Gao Lishi|s5,s9\nE|e6|Person|Zhao Feiyan|s8\nE|e7|Person|Consort Wu|s9,s12\nE|e8|Person|Yang Yuhuan|s9,s10,s11,s12,s15|alias=Yang Guifei;Yuhuan\nE|e9|Person|Li Mao|s9,s11\nE|e10|Person|An Lushan|s14\nE|e11|Location|Chang'an|s15\nE|e12|Location|Chengdu|s15\nR|CITIZEN_OF|e1|e2|s1,s3\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e4|e3|s1\nR|WORKS_FOR|e5|e3|s5\nR|WORKS_FOR|e7|e3|s9\nR|WORKS_FOR|e8|e3|s11\nR|DIED_IN|e1|e11|s1,s15,s16\nR|LOCATED_IN|e3|e11|s1,s15",
+  "prompt_tokens": 1862,
+  "cached_tokens": 0,
+  "completion_tokens": 452,
+  "latency_ms": 2964,
+  "reported_cost_usd": 0.002287,
+  "recorded_at": "2026-12-07T09:38:40.336842+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7c0b14ed11b124cc58d75bb9aa3f853a0929735f6f73a191cd25e48d6b2b6fb1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "383a7fb75c9f130066ac34ad903d123035cd2a7101b47f0e508f1c2c60ac673f",
+  "content": "E|e1|Organization|한국팀|s1\nE|e2|Person|안정환|s1\nE|e3|Location|이탈리아|s1\nE|e4|Person|박|s2|alias=박씨\nE|e5|Location|경기 수원시 팔달구 매교동|s2\nE|e6|Location|수원시|s2\nE|e7|Location|경기|s2\nE|e8|Person|김|s2|alias=김모\nE|e9|Location|중국|s2\nE|e10|Location|수원|s2\nE|e11|Location|팔달산|s2\nE|e12|Organization|SBS|s3,s4\nE|e13|Person|장윤주|s4|alias=장 씨\nR|WORKS_FOR|e2|e1|s1\nR|WITHIN|e5|e6|s2\nR|WITHIN|e6|e7|s2\nR|CITIZEN_OF|e8|e9|s2\nR|WITHIN|e11|e10|s2\nR|WITHIN|e10|e7|s2\nR|WORKS_FOR|e13|e12|s4",
+  "prompt_tokens": 1497,
+  "cached_tokens": 0,
+  "completion_tokens": 306,
+  "latency_ms": 3136,
+  "reported_cost_usd": 0.0016665,
+  "recorded_at": "2026-12-07T09:38:04.657123+00:00"
+}

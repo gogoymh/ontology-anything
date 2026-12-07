@@ -1,0 +1,13 @@
+{
+  "key": "c48a6ef3072d46d5ac60e3ea2583771a935b522c1d69e4bb7e51ae925c5ede32",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7071cd97aea56aad89938cd5e1dc636d283c5aea5f017034c03dba204fd6aa43",
+  "content": "E|e1|Location|Indian|s1\nE|e2|Person|Vijay Bhatt|s1,s5\nE|e3|Organization|Prakash Pictures|s2\nE|e4|Person|Shankar Rao Vyas|s2\nE|e5|Person|Mohanlal Dave|s3\nE|e6|Person|Pandit Girish|s3\nE|e7|Person|Shobhana Samarth|s4,s5,s7\nE|e8|Person|Prem Adib|s4,s5,s7\nE|e9|Person|Chandra Mohan|s4,s9\nE|e10|Person|Umakant|s4\nE|e11|Person|Amirbai Karnataki|s4\nE|e12|Person|Raj Adib|s4\nR|CITIZEN_OF|e2|e1|s1\nR|WORKS_FOR|e2|e3|s1,s2\nR|WORKS_FOR|e4|e3|s2\nR|WORKS_FOR|e5|e3|s2,s3\nR|WORKS_FOR|e6|e3|s2,s3\nR|WORKS_FOR|e7|e3|s2,s4\nR|WORKS_FOR|e8|e3|s2,s4\nR|WORKS_FOR|e9|e3|s2,s4\nR|WORKS_FOR|e10|e3|s2,s4\nR|WORKS_FOR|e11|e3|s2,s4\nR|WORKS_FOR|e12|e3|s2,s4",
+  "prompt_tokens": 1474,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 2715,
+  "reported_cost_usd": 0.00191,
+  "recorded_at": "2026-12-07T09:38:21.848695+00:00"
+}

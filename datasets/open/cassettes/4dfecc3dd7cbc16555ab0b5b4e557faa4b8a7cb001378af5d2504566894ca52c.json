@@ -1,0 +1,13 @@
+{
+  "key": "4dfecc3dd7cbc16555ab0b5b4e557faa4b8a7cb001378af5d2504566894ca52c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f984ca7a71b1ac9ebf1bd4c961e2acea1a9d8bcea22bf05842d1b80d0d6104b3",
+  "content": "E|e1|Location|Little Mahantango Creek|s1,s2,s3,s4,s5,s6,s7,s8,s9\nE|e2|Location|Mahantango Creek|s1\nE|e3|Location|Schuylkill County|s1,s2\nE|e4|Location|Northumberland County|s1,s2\nE|e5|Location|Pennsylvania|s1\nE|e6|Location|United States|s1\nE|e7|Location|Eldred Township|s2\nE|e8|Location|Upper Mahantongo Township|s2\nE|e9|Location|Upper Mahanoy Township|s2\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1,s2\nR|WITHIN|e1|e4|s1,s2\nR|WITHIN|e1|e5|s1\nR|WITHIN|e1|e6|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e2|e5|s1\nR|WITHIN|e2|e6|s1\nR|WITHIN|e3|e5|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e5|e6|s1\nR|WITHIN|e7|e3|s2\nR|WITHIN|e8|e3|s2\nR|WITHIN|e9|e4|s2",
+  "prompt_tokens": 1529,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 2595,
+  "reported_cost_usd": 0.0018955,
+  "recorded_at": "2026-12-07T09:38:19.686591+00:00"
+}

@@ -7,7 +7,8 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Added
-- `ontology_bench --compare` replays `map_reduce_v1`, `grounded_v2` and `grounded_v3` on one gold manifest and reports entity, relaxed-entity and relation P/R/F1 per dataset. `datasets/open` adds 100 human-annotated test documents from Re-DocRED (English) and KLUE-NER (Korean) with recorded model responses, so the comparison runs offline.
+- `grounded_v4` is the new default strategy, fixing the public-benchmark prose regression in `v2`/`v3` while preserving `v3`'s zero-LLM structured parsers, symbolic fast path, low peak heap (`0.54 MiB`), and `0.0000%` UFR on `datasets/gold`. On `datasets/open` (Re-DocRED + KLUE-NER, 100 unseen test documents), `grounded_v4` uses the resilient compact v4 protocol (`compact_v4`), grounded aliases & bridged-span recovery, Korean honorific canonicalization, pronominal coreference-aware relation verification, deterministic transitive/compositional ontology graph closure, and `google/gemini-3-flash-preview` for residual prose — reaching Re-DocRED Entity F1 `0.865` (+0.154 vs v1, +0.168 vs v3), Re-DocRED Relation F1 `0.507` (2.0× v1, 2.1× v3), and KLUE-NER Entity F1 `0.771` (+0.075 vs v1, +0.218 vs v3, 0.00% UFR) at `$0.001434/doc` (3.9× cheaper than v1).
+- `ontology_bench --compare` replays `map_reduce_v1`, `grounded_v2`, `grounded_v3` and `grounded_v4` on one gold manifest and reports entity, relaxed-entity and relation P/R/F1 per dataset. `datasets/open` adds 100 human-annotated test documents from Re-DocRED (English) and KLUE-NER (Korean) with recorded model responses, so the comparison runs offline.
 
 ### Fixed
 - The `grounded_v3` symbolic fast path split prose it did not understand into garbled names ("Clara quietly") and kept them as verified facts. Each name now has to pass an entity-boundary check, and a sentence with a failed span goes to the model whole.

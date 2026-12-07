@@ -1,0 +1,13 @@
+{
+  "key": "3c6f7e35a50fa7ddfdd4422f9ace3cb754c58814d52c1a3807a98b27b63847f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "18ff7e7c64f01915cd98747a44e1be0f7c86dc8b04eb7effaf3633ccc5df72cd",
+  "content": "E|e1|Person|최운정|s1\nE|e2|Person|장하나|s1\nE|e3|Organization|LPGA|s1\nE|e4|Person|신|s2|alias=신 총괄회장\nE|e5|Person|신동빈|s2|alias=신 회장\nE|e6|Organization|롯데그룹|s2\nE|e7|Organization|시네마테크|s3\nE|e8|Person|저우쉰|s5\nE|e9|Person|탕웨이|s5\nE|e10|Location|오리엔트|s6\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e2|e3|s1\nR|WORKS_FOR|e5|e6|s2",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 1968,
+  "reported_cost_usd": 0.001325,
+  "recorded_at": "2026-12-07T09:38:42.706895+00:00"
+}

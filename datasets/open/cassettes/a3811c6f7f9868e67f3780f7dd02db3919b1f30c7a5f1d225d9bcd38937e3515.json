@@ -1,0 +1,13 @@
+{
+  "key": "a3811c6f7f9868e67f3780f7dd02db3919b1f30c7a5f1d225d9bcd38937e3515",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a93f7d45c25ce5ba53ea6ac503d8fc6908e1248c12e458ff8d33c3bf885cc99e",
+  "content": "E|e1|Person|Johannes Cuspinianus|s1,s2,s3,s4,s5,s6,s7,s8|alias=Johan Spießhaymer;Speißheimer;Cuspinianus\nE|e2|Location|Austrian|s1\nE|e3|Location|Spießheim|s2\nE|e4|Location|Schweinfurt|s2\nE|e5|Location|Franconia|s2\nE|e6|Organization|Leipzig|s2\nE|e7|Organization|Würzburg|s2\nE|e8|Location|Vienna|s3\nE|e9|Organization|University of Vienna|s3,s4\nE|e10|Person|Maximilian I|s5\nE|e11|Location|Holy Roman Emperor|s5\nE|e12|Person|Joachim Vadianus|s6\nE|e13|Person|Stiborius|s6\nE|e14|Location|Lower Austria|s8\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s1,s2\nR|WITHIN|e3|e4|s2\nR|WITHIN|e4|e5|s2\nR|EDUCATED_AT|e1|e6|s1,s2\nR|EDUCATED_AT|e1|e7|s1,s2\nR|WORKS_FOR|e1|e9|s1,s3,s4\nR|LOCATED_IN|e9|e8|s3\nR|CITIZEN_OF|e10|e11|s5",
+  "prompt_tokens": 1503,
+  "cached_tokens": 0,
+  "completion_tokens": 398,
+  "latency_ms": 2705,
+  "reported_cost_usd": 0.0019455,
+  "recorded_at": "2026-12-07T09:38:43.040010+00:00"
+}

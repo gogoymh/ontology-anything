@@ -1,0 +1,13 @@
+{
+  "key": "ae33dbc2d3e87d568d3b3c0003241e794d3579c0ead8238a2aeecbf34dd18b36",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "5c7a8d686e572663f040ab0ef806c7bdd945b966e155f656bdb3a10c066d3d95",
+  "content": "E|e1|Organization|Tessellate AI|s1,s2,s3,s5\nE|e2|Person|Jonas Weber|s2\nE|e3|Project|Project Loom|s5\nE|e4|Person|Amara Okafor|s5\nE|e5|Product|WeaveML|s6\nR|WORKS_FOR|e2|e1|s2\nR|LEADS|e4|e3|s5\nR|PART_OF|e3|e1|s5\nR|USES|e3|e5|s6\nR|LOCATED_IN|e1|A2|s1,s2,s3,s5",
+  "prompt_tokens": 1249,
+  "cached_tokens": 1024,
+  "completion_tokens": 155,
+  "latency_ms": 2365,
+  "reported_cost_usd": 0.00020355,
+  "recorded_at": "2026-12-07T09:39:26.841159+00:00"
+}

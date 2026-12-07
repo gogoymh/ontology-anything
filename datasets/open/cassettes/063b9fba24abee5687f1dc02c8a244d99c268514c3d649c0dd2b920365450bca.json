@@ -1,0 +1,13 @@
+{
+  "key": "063b9fba24abee5687f1dc02c8a244d99c268514c3d649c0dd2b920365450bca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1542b72f7759de87a8d22105b927dd55e6be596cebaa1267369380fb81d0b134",
+  "content": "E|e1|Organization|보수대연합|s1\nE|e2|Organization|미디어워치|s1\nE|e3|Organization|USA투데이|s3\nE|e4|Location|미국|s3\nE|e5|Location|뉴욕주|s3\nE|e6|Location|부산시|s4\nE|e7|Location|사하구|s4\nE|e8|Location|하단동|s4\nE|e9|Person|김모|s4\nE|e10|Location|산타바바라|s6\nR|LOCATED_IN|e3|e4|s3\nR|WITHIN|e5|e4|s3\nR|WITHIN|e7|e6|s4\nR|WITHIN|e8|e7|s4\nR|WITHIN|e8|e6|s4",
+  "prompt_tokens": 1491,
+  "cached_tokens": 0,
+  "completion_tokens": 214,
+  "latency_ms": 2098,
+  "reported_cost_usd": 0.0013875,
+  "recorded_at": "2026-12-07T09:38:50.043286+00:00"
+}

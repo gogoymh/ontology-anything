@@ -1,0 +1,13 @@
+{
+  "key": "d2db3d9d356a6faa019c3591222532875a7483c363665845c4724e62684e81ea",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d382b09f311128bbdcf13eef5575016160c12aa8cee7aac793c5a2e37bc8815d",
+  "content": "E|e1|Person|한병태|s1\nE|e2|Person|송새벽|s2\nE|e3|Person|A|s4|alias=A씨\nE|e4|Organization|수원지법 평택지원|s4\nE|e5|Location|중국|s5\nE|e6|Location|베이징|s5|alias=北京\nE|e7|Organization|공산당|s5\nE|e8|Location|한국|s6\nE|e9|Person|사재혁|s6\nE|e10|Location|인천|s6\nE|e11|Location|송도 23호 근린공원|s6\nR|WITHIN|e6|e5|s5\nR|LOCATED_IN|e7|e6|s5\nR|LOCATED_IN|e7|e5|s5\nR|CITIZEN_OF|e9|e8|s6\nR|WITHIN|e11|e10|s6",
+  "prompt_tokens": 1409,
+  "cached_tokens": 0,
+  "completion_tokens": 248,
+  "latency_ms": 2646,
+  "reported_cost_usd": 0.0014485,
+  "recorded_at": "2026-12-07T09:38:54.091989+00:00"
+}

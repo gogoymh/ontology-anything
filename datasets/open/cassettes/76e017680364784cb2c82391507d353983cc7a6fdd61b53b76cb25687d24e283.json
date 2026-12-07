@@ -1,0 +1,13 @@
+{
+  "key": "76e017680364784cb2c82391507d353983cc7a6fdd61b53b76cb25687d24e283",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "62191538edbae2c1b9ac0f9d29a65af6df2454c6c8c489d7a2ee779904c70b13",
+  "content": "E|e1|Location|New Zealand|s1\nE|e2|Person|Lorde|s1,s3\nE|e3|Organization|Lava Records|s2\nE|e4|Organization|Republic Records|s2\nE|e5|Person|Joel Little|s3\nE|e6|Location|United States|s6\nR|CITIZEN_OF|e2|e1|s1\nR|WORKS_FOR|e2|e3|s1,s2\nR|WORKS_FOR|e2|e4|s1,s2",
+  "prompt_tokens": 1453,
+  "cached_tokens": 0,
+  "completion_tokens": 134,
+  "latency_ms": 1514,
+  "reported_cost_usd": 0.0011285,
+  "recorded_at": "2026-12-07T09:38:23.842265+00:00"
+}

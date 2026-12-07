@@ -1,0 +1,13 @@
+{
+  "key": "861fce578fa1da224909bb2b8a69ef93cc558c75a035ef402b071b4b115df47f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7cf65eee4977c1bed8a893821b9d6d8e1063b4d999f2513cb42acdaa4532d239",
+  "content": "E|e1|Organization|Ecuadorian Constituent Assembly|s1,s2,s3,s5,s6|alias=assembly\nE|e2|Location|Ecuador|s1,s2,s3,s6\nE|e3|Location|Ecuadorian|s1\nE|e4|Person|Rafael Correa|s4|alias=Correa\nE|e5|Organization|PAIS Alliance|s4|alias=party\nE|e6|Location|Montecristi|s5\nR|LOCATED_IN|e1|e2|s1,s2\nR|WORKS_FOR|e4|e5|s4\nR|LOCATED_IN|e1|e6|s5\nR|WITHIN|e6|e2|s5",
+  "prompt_tokens": 1537,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 2810,
+  "reported_cost_usd": 0.0013175,
+  "recorded_at": "2026-12-07T09:38:07.477717+00:00"
+}

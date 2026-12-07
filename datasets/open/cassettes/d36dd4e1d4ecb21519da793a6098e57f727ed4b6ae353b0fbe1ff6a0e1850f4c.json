@@ -1,0 +1,13 @@
+{
+  "key": "d36dd4e1d4ecb21519da793a6098e57f727ed4b6ae353b0fbe1ff6a0e1850f4c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f1a744d66f61adf60ae9d15daa3d7097dd0d0aaf7b002eb4c31cd2ef0b7c0dbd",
+  "content": "E|e1|Person|Jon A. Lund|s1,s2,s3,s4,s5,s6,s7,s9|alias=Lund\nE|e2|Location|American|s2\nE|e3|Location|Maine|s2,s3,s4,s5,s6,s7\nE|e4|Organization|Republican|s3\nE|e5|Location|Kennebec County|s4\nE|e6|Location|Augusta|s4\nE|e7|Organization|Augusta City Council|s4\nE|e8|Organization|Maine House of Representatives|s5\nE|e9|Organization|Maine Senate|s5\nE|e10|Location|Northern Maine|s7\nE|e11|Organization|Bowdoin College|s9\nE|e12|Organization|Harvard Law School|s9\nR|CITIZEN_OF|e1|e2|s2\nR|WORKS_FOR|e1|e4|s3\nR|WORKS_FOR|e1|e7|s4\nR|WORKS_FOR|e1|e8|s5\nR|WORKS_FOR|e1|e9|s5\nR|EDUCATED_AT|e1|e11|s9\nR|EDUCATED_AT|e1|e12|s9\nR|WITHIN|e6|e3|s4\nR|WITHIN|e5|e3|s4\nR|WITHIN|e10|e3|s7\nR|LOCATED_IN|e7|e6|s4\nR|LOCATED_IN|e8|e3|s5\nR|LOCATED_IN|e9|e3|s5",
+  "prompt_tokens": 1518,
+  "cached_tokens": 0,
+  "completion_tokens": 409,
+  "latency_ms": 2712,
+  "reported_cost_usd": 0.001986,
+  "recorded_at": "2026-12-07T09:38:35.463041+00:00"
+}

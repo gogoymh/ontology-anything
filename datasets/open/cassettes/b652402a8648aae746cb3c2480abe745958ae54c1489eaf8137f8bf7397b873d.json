@@ -1,0 +1,13 @@
+{
+  "key": "b652402a8648aae746cb3c2480abe745958ae54c1489eaf8137f8bf7397b873d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "764e906a780401e6747f2ceed1f3aad82192306e9e61f576ead66da9739cac05",
+  "content": "E|e1|Location|Hutchinson Commons|s1|alias=Hutchinson Hall\nE|e2|Organization|University of Chicago|s1,s2,s3,s5\nE|e3|Organization|Christ Church|s1,s4\nE|e4|Organization|Oxford University|s1\nE|e5|Location|Chicago|s3\nE|e6|Location|Hyde Park|s3\nE|e7|Person|Charles L. Hutchinson|s5,s6\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e2|e5|s1,s3\nR|LOCATED_IN|e2|e6|s3\nR|WITHIN|e6|e5|s3\nR|SUBSIDIARY_OF|e3|e4|s1\nR|WORKS_FOR|e7|e2|s5,s6",
+  "prompt_tokens": 1453,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 2243,
+  "reported_cost_usd": 0.0013775,
+  "recorded_at": "2026-12-07T09:38:37.408471+00:00"
+}

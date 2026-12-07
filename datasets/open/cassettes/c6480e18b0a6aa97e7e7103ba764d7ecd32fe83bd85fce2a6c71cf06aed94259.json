@@ -1,0 +1,13 @@
+{
+  "key": "c6480e18b0a6aa97e7e7103ba764d7ecd32fe83bd85fce2a6c71cf06aed94259",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5c8eed7f7044f74966506d19e653b8a17ac57dd7bdfeb9a228ed602355d055dd",
+  "content": "E|e1|Location|American|s1\nE|e2|Organization|Marilyn Manson|s1,s2,s5,s6,s7,s8,s10|alias=Manson\nE|e3|Location|British|s1\nE|e4|Organization|Sneaker Pimps|s1,s4,s5\nE|e5|Person|Marilyn Manson|s2\nE|e6|Person|Twiggy Ramirez|s2\nE|e7|Person|Sean Beavan|s2\nE|e8|Person|John Milton|s3\nE|e9|Person|Kelli Ali|s4\nE|e10|Person|Jonathan Glazer|s8\nE|e11|Organization|Radiohead|s8\nE|e12|Person|Matthew Rolston|s9\nR|LOCATED_IN|e2|e1|s1\nR|LOCATED_IN|e4|e3|s1\nR|WORKS_FOR|e5|e2|s1,s2\nR|WORKS_FOR|e6|e2|s2\nR|WORKS_FOR|e9|e4|s4\nR|WORKS_FOR|e10|e11|s8",
+  "prompt_tokens": 1657,
+  "cached_tokens": 0,
+  "completion_tokens": 294,
+  "latency_ms": 2506,
+  "reported_cost_usd": 0.0017105,
+  "recorded_at": "2026-12-07T09:38:09.197696+00:00"
+}

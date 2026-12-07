@@ -1,0 +1,13 @@
+{
+  "key": "761ac4ead7d6ce47e81d9957f4f39e68764ea610126940ad0fc0e820a4b766ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "5816a1d6bcc158e8845a869de1a32439ef78db5a5c283681e67122ecac76e784",
+  "content": "E|e1|Organization|Ubisoft|s1,s12\nE|e2|Organization|Ubisoft Montreal|s1\nE|e3|Location|Paris|s6\nE|e4|Location|French|s6\nE|e5|Person|Arno Victor Dorian|s6\nE|e6|Organization|Assassin's Creed|s1,s3,s4,s8,s9,s13\nE|e7|Organization|Assassin's Creed Rogue|s4\nE|e8|Organization|Assassin's Creed Syndicate|s13\nE|e9|Location|Victorian England|s13\nE|e10|Location|Microsoft Windows|s2\nE|e11|Location|PlayStation 4|s2\nE|e12|Location|Xbox One|s2\nE|e13|Location|PlayStation 3|s4\nE|e14|Location|Xbox 360|s4\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1\nR|CITIZEN_OF|e5|e4|s6\nR|WITHIN|e3|e4|s6\nR|WORKS_FOR|e5|e6|s6\nR|WITHIN|e6|e3|s6\nR|SUBSIDIARY_OF|e2|e1|s1\nR|WITHIN|e8|e9|s13\nR|WITHIN|e6|e10|s2\nR|WITHIN|e6|e11|s2\nR|WITHIN|e6|e12|s2\nR|WITHIN|e7|e13|s4\nR|WITHIN|e7|e14|s4\nR|FOLLOWED_BY|e6|e8|s13",
+  "prompt_tokens": 1594,
+  "cached_tokens": 0,
+  "completion_tokens": 416,
+  "latency_ms": 4499,
+  "reported_cost_usd": 0.0004887,
+  "recorded_at": "2026-12-07T09:38:32.749037+00:00"
+}

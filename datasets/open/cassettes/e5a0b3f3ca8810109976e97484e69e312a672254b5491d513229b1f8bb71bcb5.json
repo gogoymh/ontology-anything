@@ -1,0 +1,13 @@
+{
+  "key": "e5a0b3f3ca8810109976e97484e69e312a672254b5491d513229b1f8bb71bcb5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d250020a53743cacded783e112f194f217b9492c9f6679eeea08565d04301bb1",
+  "content": "E|e1|Location|한국|s1\nE|e2|Location|우즈베키스탄|s1\nE|e3|Location|멕시코|s1\nE|e4|Location|가나|s1\nE|e5|Person|존 메이어|s2\nE|e6|Location|잠실 보조경기장|s2\nE|e7|Organization|오릭스|s3\nE|e8|Person|이대호|s3\nE|e9|Person|가네코 지히로|s3\nE|e10|Person|마크 월버그|s4\nE|e11|Organization|네이버|s5\nR|WORKS_FOR|e8|e7|s3\nR|WORKS_FOR|e9|e7|s3",
+  "prompt_tokens": 1489,
+  "cached_tokens": 0,
+  "completion_tokens": 192,
+  "latency_ms": 2463,
+  "reported_cost_usd": 0.0013205,
+  "recorded_at": "2026-12-07T09:38:45.754230+00:00"
+}

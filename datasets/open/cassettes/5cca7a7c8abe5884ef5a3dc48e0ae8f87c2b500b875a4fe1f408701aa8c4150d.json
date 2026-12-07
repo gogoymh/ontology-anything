@@ -1,0 +1,13 @@
+{
+  "key": "5cca7a7c8abe5884ef5a3dc48e0ae8f87c2b500b875a4fe1f408701aa8c4150d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "567bb2209ea1fb0771b3fe602eff4a40bc6d4a82fa0d6ba26032bea6f512bed3",
+  "content": "E|e1|Location|미국|s1\nE|e2|Person|김|s1|alias=김씨\nE|e3|Person|홍경민|s2\nE|e4|Person|김성동|s4\nE|e5|Organization|부평근린장애인자립생활센터|s4\nE|e6|Location|인천|s4\nE|e7|Location|부평역 광장 오거리|s4\nE|e8|Organization|민주당|s5\nR|WORKS_FOR|e4|e5|s4\nR|LOCATED_IN|e5|e7|s4\nR|WITHIN|e7|e6|s4",
+  "prompt_tokens": 1431,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 3091,
+  "reported_cost_usd": 0.0012225,
+  "recorded_at": "2026-12-07T09:38:56.657090+00:00"
+}

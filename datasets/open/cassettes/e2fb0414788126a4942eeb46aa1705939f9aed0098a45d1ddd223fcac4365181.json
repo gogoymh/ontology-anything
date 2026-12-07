@@ -1,0 +1,13 @@
+{
+  "key": "e2fb0414788126a4942eeb46aa1705939f9aed0098a45d1ddd223fcac4365181",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d0fbfafae3a69511b81605e93db77b347e62c37f79a2a0cea9fa6d3c29fbdc3e",
+  "content": "E|e1|Location|강원|s1\nE|e2|Location|동해안|s1\nE|e3|Location|산간|s1\nE|e4|Person|장백지|s4\nR|WITHIN|e2|e1|s1\nR|WITHIN|e3|e1|s1",
+  "prompt_tokens": 1481,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1540,
+  "reported_cost_usd": 0.0009835,
+  "recorded_at": "2026-12-07T09:38:51.899521+00:00"
+}

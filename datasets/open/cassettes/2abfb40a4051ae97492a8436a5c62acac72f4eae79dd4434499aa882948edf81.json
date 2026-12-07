@@ -1,0 +1,13 @@
+{
+  "key": "2abfb40a4051ae97492a8436a5c62acac72f4eae79dd4434499aa882948edf81",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "72c9eadc3f57f394eeb3581674e4e503ec64a2ae4ae4400c0c926c5475d765d8",
+  "content": "E|e1|Organization|Museum of Army Flying|s1,s2,s3,s4,s5,s6\nE|e2|Location|British|s1\nE|e3|Organization|British Army|s1\nE|e4|Organization|Army Air Corps Centre|s2\nE|e5|Location|Middle Wallop|s2,s6\nE|e6|Location|Andover|s2\nE|e7|Location|Hampshire|s2\nE|e8|Location|England|s2\nE|e9|Organization|Royal Engineers|s3\nE|e10|Organization|Royal Flying Corps|s3\nE|e11|Organization|Air Observation Post Squadrons|s3,s4|alias=AOP Squadrons\nE|e12|Organization|Army Air Corps|s4\nE|e13|Organization|Glider Pilot Regiment|s4\nR|LOCATED_IN|e1|e5|s1,s2\nR|LOCATED_IN|e4|e5|s2\nR|WITHIN|e5|e7|s2\nR|WITHIN|e5|e8|s2\nR|WITHIN|e6|e7|s2\nR|WITHIN|e7|e8|s2\nR|SUBSIDIARY_OF|e12|e3|s1,s4",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 322,
+  "latency_ms": 2299,
+  "reported_cost_usd": 0.0016895,
+  "recorded_at": "2026-12-07T09:38:37.224986+00:00"
+}

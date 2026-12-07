@@ -1,0 +1,13 @@
+{
+  "key": "5637f5a15abb7faf5efff0477272b1e6c77c3e7b29ce49114ff3fc17fe0a22c3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "414d4c2f25aaa749a3a4906282a13b31aec13f5b5f2ffffe9fb1bc92055421ef",
+  "content": "E|e1|Location|경남|s1\nE|e2|Location|진해|s1\nE|e3|Organization|국악예술단|s1\nE|e4|Person|최씨|s1|alias=최모;최\nE|e5|Person|오언조|s5\nE|e6|Person|강리나|s7\nR|WITHIN|e2|e1|s1\nR|WORKS_FOR|e4|e3|s1\nR|LOCATED_IN|e3|e2|s1\nR|LOCATED_IN|e3|e1|s1",
+  "prompt_tokens": 1470,
+  "cached_tokens": 0,
+  "completion_tokens": 150,
+  "latency_ms": 1591,
+  "reported_cost_usd": 0.001185,
+  "recorded_at": "2026-12-07T09:38:43.287146+00:00"
+}

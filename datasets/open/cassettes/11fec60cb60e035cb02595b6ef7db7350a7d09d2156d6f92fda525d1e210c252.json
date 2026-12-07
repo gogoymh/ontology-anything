@@ -1,0 +1,13 @@
+{
+  "key": "11fec60cb60e035cb02595b6ef7db7350a7d09d2156d6f92fda525d1e210c252",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "76291570f3dbdd8f930f0aa1d4c90fa458e4e204e26c335b88a3e86ba5266f35",
+  "content": "E|e1|Organization|Overbrook High School|s1,s2,s3,s4,s5|alias=Overbrook\nE|e2|Location|Pine Hill|s1\nE|e3|Location|Camden County|s1\nE|e4|Location|New Jersey|s1\nE|e5|Location|United States|s1\nE|e6|Organization|Pine Hill Schools|s1\nE|e7|Location|Berlin Township|s2\nE|e8|Location|Clementon|s2\nE|e9|Person|Adam Lee|s4\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e5|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1\nR|SUBSIDIARY_OF|e1|e6|s1\nR|WORKS_FOR|e9|e1|s4",
+  "prompt_tokens": 1458,
+  "cached_tokens": 0,
+  "completion_tokens": 276,
+  "latency_ms": 2258,
+  "reported_cost_usd": 0.001557,
+  "recorded_at": "2026-12-07T09:38:17.140623+00:00"
+}

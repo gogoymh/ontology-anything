@@ -1,0 +1,13 @@
+{
+  "key": "bd16f0e35502addc0696d95340141ed846a1deeb83da7c75b3ac5c319aca56c8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "edfb2ece504729297fbb20f2ba0f89847114a54007bbeebed91981bcb2a17a86",
+  "content": "E|e1|Location|Bear Valley Springs|s1,s2,s6\nE|e2|Location|Kern County|s1\nE|e3|Location|California|s1\nE|e4|Location|United States|s1,s6\nE|e5|Location|Tehachapi Mountains|s2\nE|e6|Location|Tehachapi|s2\nE|e7|Location|Bear Mountain|s3\nE|e8|Organization|United States Census Bureau|s6\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e1|e4|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e1|e5|s2\nR|WITHIN|e1|e6|s2\nR|WITHIN|e7|e1|s3\nR|LOCATED_IN|e8|e4|s6",
+  "prompt_tokens": 1446,
+  "cached_tokens": 0,
+  "completion_tokens": 247,
+  "latency_ms": 2059,
+  "reported_cost_usd": 0.001464,
+  "recorded_at": "2026-12-07T09:38:19.201547+00:00"
+}

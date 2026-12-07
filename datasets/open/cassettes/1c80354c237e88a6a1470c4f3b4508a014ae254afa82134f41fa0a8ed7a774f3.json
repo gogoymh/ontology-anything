@@ -1,0 +1,13 @@
+{
+  "key": "1c80354c237e88a6a1470c4f3b4508a014ae254afa82134f41fa0a8ed7a774f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "81f9816e8a660d014b00bdd34f7c7d9649995d6c96d55ffaa2ee6ae0be9e721c",
+  "content": "E|e1|Location|Metacomet Ridge|s1,s2,s3,s4,s5,s7|alias=Metacomet Ridge Mountains;Metacomet Range\nE|e2|Location|New England|s1\nE|e3|Location|New Haven|s4\nE|e4|Location|Branford|s4\nE|e5|Location|Connecticut|s4\nE|e6|Location|Long Island Sound|s4\nE|e7|Location|Connecticut River Valley|s4\nE|e8|Location|Massachusetts|s4\nE|e9|Location|Franklin County|s4\nE|e10|Location|Vermont|s4\nE|e11|Location|New Hampshire|s4\nE|e12|Location|Appalachian Mountains|s5\nR|WITHIN|e1|e2|s1\nR|WITHIN|e3|e5|s4\nR|WITHIN|e4|e5|s4\nR|WITHIN|e7|e8|s4\nR|WITHIN|e9|e8|s4",
+  "prompt_tokens": 1541,
+  "cached_tokens": 0,
+  "completion_tokens": 259,
+  "latency_ms": 2094,
+  "reported_cost_usd": 0.0015475,
+  "recorded_at": "2026-12-07T09:38:30.477011+00:00"
+}
