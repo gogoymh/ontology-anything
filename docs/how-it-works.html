@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Source of the README "How It Works" figure (default strategy: grounded_v3).
+  Source of the README "How It Works" figure (default strategy: grounded_v4).
   Render with scripts/render_how_it_works.sh, which screenshots this page in light and
   dark themes into docs/assets/how-it-works-{light,dark}.png.
   Open it with #dark to preview the dark theme.
@@ -127,7 +127,7 @@
 
 <header>
   <div class="eyebrow">How it works</div>
-  <h1>grounded_v3 <span>· each fact takes the cheapest path that can prove it</span></h1>
+  <h1>grounded_v4 <span>· each fact takes the cheapest path that can prove it</span></h1>
 </header>
 
 <!-- ───────── Request path (top row) ───────── -->
@@ -180,17 +180,17 @@
 </div>
 
 <div class="card tinted blue" style="left:338px; top:676px; width:330px; height:178px">
-  <h3><span class="num">3</span>Small model</h3>
-  <p>Only residual sentences, OCR and speech reach <span class="mono">gemini-2.5-flash-lite</span>, with known entities as anchors. It cites evidence units <span class="mono">[s3]</span>.</p>
-  <p>SimHash, pHash and a chunk cache skip repeats.</p>
+  <h3><span class="num">3</span>Tiered compact model</h3>
+  <p>Residual prose goes to <span class="mono">gemini-3-flash-preview</span> via <span class="mono">compact_v4</span>: aliases, tight spans and coreference in 1 call.</p>
+  <p>Media: <span class="mono">2.5-flash-lite</span>, audio <span class="mono">3-flash</span>. SimHash, pHash, chunk cache skip repeats.</p>
 </div>
 
 <div class="edge blue" style="left:516px; top:647px; color:var(--blue)">residual</div>
 
 <div class="card tinted violet" style="left:728px; top:406px; width:250px; height:240px">
-  <h3>Evidence verifier</h3>
-  <p>Every model-named fact must appear in its cited unit: exact, then fuzzy, then the next unit. Relations must fit the schema.</p>
-  <p>Audio names must be heard by a second model. Video relations are recovered from verified OCR and speech.</p>
+  <h3>Verifier &amp; graph closure</h3>
+  <p>Names are grounded exact, fuzzy, by bridged span or alias. Korean honorifics are canonicalized. Relations pass coreference-aware checks.</p>
+  <p>Media needs model consensus. Transitive and compositional closure adds implied links.</p>
 </div>
 
 <div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
