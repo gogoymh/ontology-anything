@@ -14,7 +14,8 @@ use crate::preprocess::{MultimodalChunk, PreprocessedInput};
 const LEGACY: [&encoding_rs::Encoding; 5] =
     [encoding_rs::EUC_KR, encoding_rs::SHIFT_JIS, encoding_rs::GBK, encoding_rs::BIG5, encoding_rs::WINDOWS_1252];
 
-/// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM is decoded, and
+/// Text bytes as a string: a UTF-8 BOM is dropped, UTF-16 with a BOM, a declared UTF-16
+/// charset or a NUL pattern of BOM-less UTF-16 is decoded, and
 /// other non-UTF-8 input is decoded with the `charset` of `claimed` (if any) or the
 /// first [`LEGACY`] encoding that reads it cleanly. `None` when nothing fits.
 pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, str>> {
@@ -27,12 +28,6 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         info!(encoding = enc.name(), bytes = data.len(), "text decoded from BOM encoding");
         return Some(Cow::Owned(text.into_owned()));
     }
-    if let Ok(s) = std::str::from_utf8(data) {
-        return Some(Cow::Borrowed(s));
-    }
-    if data.contains(&0) {
-        return None;
-    }
     let label = claimed.and_then(|c| {
         c.split(';').skip(1).find_map(|p| {
             let (k, v) = p.split_once('=')?;
@@ -40,6 +35,17 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         })
     });
     let named = label.and_then(|l| encoding_rs::Encoding::for_label(l.as_bytes()));
+    if data.contains(&0) {
+        // NUL bytes only occur in text as UTF-16 without a BOM: decode it with the
+        // declared charset, or with the byte order its NUL pattern points to.
+        let enc = named.filter(|e| *e == encoding_rs::UTF_16LE || *e == encoding_rs::UTF_16BE).or_else(|| utf16_by_nuls(data))?;
+        let text = enc.decode_without_bom_handling_and_without_replacement(data)?;
+        info!(encoding = enc.name(), bytes = data.len(), declared = named.is_some(), "text decoded as BOM-less UTF-16");
+        return Some(Cow::Owned(text.into_owned()));
+    }
+    if let Ok(s) = std::str::from_utf8(data) {
+        return Some(Cow::Borrowed(s));
+    }
     for enc in named.into_iter().chain(LEGACY) {
         if let Some(text) = enc.decode_without_bom_handling_and_without_replacement(data) {
             info!(encoding = enc.name(), bytes = data.len(), "text decoded from legacy encoding");
@@ -47,6 +53,28 @@ pub fn decode_text<'a>(data: &'a [u8], claimed: Option<&str>) -> Option<Cow<'a, 
         }
     }
     None
+}
+
+/// UTF-16 byte order guessed from where NULs fall: mostly-ASCII UTF-16 has a NUL in
+/// the high byte of most code units, so one parity carries nearly all of them.
+fn utf16_by_nuls(data: &[u8]) -> Option<&'static encoding_rs::Encoding> {
+    if data.len() < 4 || !data.len().is_multiple_of(2) {
+        return None;
+    }
+    let (mut even, mut odd) = (0usize, 0usize);
+    for (i, b) in data.iter().enumerate() {
+        if *b == 0 {
+            if i % 2 == 0 { even += 1 } else { odd += 1 }
+        }
+    }
+    let units = data.len() / 2;
+    if odd * 2 >= units && even * 10 <= odd {
+        Some(encoding_rs::UTF_16LE)
+    } else if even * 2 >= units && odd * 10 <= even {
+        Some(encoding_rs::UTF_16BE)
+    } else {
+        None
+    }
 }
 
 /// True for an HTML MIME type (`text/html`, `application/xhtml+xml`).

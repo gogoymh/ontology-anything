@@ -15,6 +15,8 @@ const BLOCK_TAGS: &[&str] = &[
     "dt", "dd", "hr", "figure", "figcaption", "aside", "nav", "main", "body", "title",
 ];
 const SKIP_TAGS: &[&str] = &["script", "style", "head", "noscript", "template", "svg"];
+/// Elements whose body is raw text: a `<` inside them never opens a tag.
+const RAW_TEXT_TAGS: &[&str] = &["script", "style"];
 
 /// Splits HTML into text blocks with heading levels. Whitespace is collapsed.
 pub fn html_to_blocks(html: &str) -> Vec<Block> {
@@ -23,6 +25,9 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
     let mut cur_heading: Option<u8> = None;
     let mut skip_depth = 0usize;
     let mut cur_row = false;
+    // Open `<td>`/`<th>` cells: block tags inside a cell only separate words, so a
+    // `<td><p>Alice</p></td>` row stays one row.
+    let mut cell_depth = 0usize;
     let bytes = html.as_bytes();
     let mut i = 0usize;
 
@@ -40,6 +45,14 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
             // Comments and doctype.
             if html[i..].starts_with("<!--") {
                 i = html[i..].find("-->").map(|e| i + e + 3).unwrap_or(bytes.len());
+                continue;
+            }
+            // A `<` not followed by a tag name, `/`, `!` or `?` is plain text (`a < b`).
+            if !matches!(bytes.get(i + 1), Some(c) if c.is_ascii_alphabetic() || matches!(c, b'/' | b'!' | b'?')) {
+                if skip_depth == 0 {
+                    cur.push('<');
+                }
+                i += 1;
                 continue;
             }
             let Some(end) = html[i..].find('>').map(|e| i + e) else { break };
@@ -61,6 +74,15 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
                 if closing {
                     skip_depth = skip_depth.saturating_sub(1);
                 } else if !self_closing {
+                    if RAW_TEXT_TAGS.contains(&name.as_str()) {
+                        // Jump to the matching close tag; the body is not markup.
+                        let close = format!("</{name}");
+                        match find_ascii_ci(&html[i..], &close) {
+                            Some(e) => i = html[i + e..].find('>').map(|g| i + e + g + 1).unwrap_or(bytes.len()),
+                            None => i = bytes.len(),
+                        }
+                        continue;
+                    }
                     skip_depth += 1;
                 }
                 continue;
@@ -75,11 +97,23 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
             if let Some(level) = heading {
                 flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
                 cur_heading = if closing { None } else { Some(level) };
-            } else if BLOCK_TAGS.contains(&name.as_str()) {
+            } else if matches!(name.as_str(), "tr" | "table") {
+                cell_depth = 0;
                 flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
-            } else if matches!(name.as_str(), "td" | "th") && closing {
-                cur.push_str(" | ");
-                cur_row = true;
+            } else if BLOCK_TAGS.contains(&name.as_str()) {
+                if cell_depth > 0 {
+                    cur.push(' ');
+                } else {
+                    flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
+                }
+            } else if matches!(name.as_str(), "td" | "th") {
+                if closing {
+                    cell_depth = cell_depth.saturating_sub(1);
+                    cur.push_str(" | ");
+                    cur_row = true;
+                } else {
+                    cell_depth += 1;
+                }
             } else {
                 // Inline elements do not add text, but keep words apart across tags.
                 if matches!(name.as_str(), "img" | "input") {
@@ -138,6 +172,12 @@ pub fn html_to_markdown(html: &str) -> String {
         prev_row = b.row;
     }
     out
+}
+
+/// Byte offset of `needle` (ASCII) in `hay`, ignoring ASCII case.
+fn find_ascii_ci(hay: &str, needle: &str) -> Option<usize> {
+    let (h, n) = (hay.as_bytes(), needle.as_bytes());
+    (0..=h.len().checked_sub(n.len())?).find(|&i| h[i..i + n.len()].eq_ignore_ascii_case(n))
 }
 
 fn collapse(s: &str) -> String {
