@@ -173,6 +173,7 @@ impl MapReduceV1Strategy {
         Ok((schema, resp.model_used))
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn extract_single_chunk(
         &self,
         chunk: &MultimodalChunk,

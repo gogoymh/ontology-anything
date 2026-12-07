@@ -175,9 +175,7 @@ pub fn try_stream_yaml(
             if has_data {
                 on_row(&row_buf);
                 rows_emitted += 1;
-                for slot in &mut row_buf {
-                    *slot = None;
-                }
+                row_buf.fill(None);
             }
             has_data = true;
             rest
@@ -326,7 +324,7 @@ pub fn try_stream_csv(
 
 fn detect_delim(first_line: &str) -> u8 {
     let mut best = (b',', 0usize);
-    for d in [b',', b';', b'\t', b'|'] {
+    for d in *b",;\t|" {
         let mut n = 0;
         let mut in_q = false;
         for b in first_line.bytes() {

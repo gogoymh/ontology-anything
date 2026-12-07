@@ -131,7 +131,7 @@ struct ExtractArgs {
     /// Source author (used by auto_ontology_mcp)
     #[arg(long)]
     author: Option<String>,
-    /// Parse tables only and never call a model
+    /// Parse tables only and never call a model; prose beside a table is skipped with a warning
     #[arg(long)]
     offline: bool,
     /// Write to this file instead of stdout

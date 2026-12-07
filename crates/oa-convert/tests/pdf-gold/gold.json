@@ -1,0 +1,109 @@
+{
+  "about": "Expected text of the PDF gold set, written by hand from the sources in src/. `order` lists passages in reading order (whitespace-insensitive), `tables` lists table rows as cells.",
+  "documents": [
+    {
+      "file": "chrome-columns-en.pdf",
+      "producer": "Chrome (Skia/PDF), CSS two-column layout",
+      "features": ["columns"],
+      "order": [
+        "Field Notes on River Ecology",
+        "The northern tributary carries silt from the upper valley into the main channel during the spring melt, and those deposits shape the gravel bars further downstream.",
+        "Mayfly larvae dominate the riffles where oxygen is high, while caddisfly cases cluster on the undersides of larger stones close to the bank.",
+        "During the second survey the team counted trout redds along a three kilometre reach and compared them with the records kept over the previous decade.",
+        "Water temperature rose by almost two degrees in late summer, which matches the loss of shade after the riverside willows were cut back.",
+        "Volunteers from the village school measured turbidity every Friday, and their notebooks fill most of the gaps in the official record.",
+        "The working group recommends replanting the east bank first, because that stretch receives the strongest afternoon sun.",
+        "Prepared by the Upper Valley Monitoring Group."
+      ],
+      "tables": []
+    },
+    {
+      "file": "chrome-newsletter-3col.pdf",
+      "producer": "Chrome (Skia/PDF), three positioned columns painted in the order 3, 1, title, 2",
+      "features": ["columns"],
+      "order": [
+        "Harbour Town Weekly",
+        "The harbour council approved the new sea wall after three public meetings and a long debate about its height.",
+        "Construction starts in April and should finish before the autumn storms arrive.",
+        "Fishing boats landed a record catch of mackerel this week, and the market stayed open late on Thursday to sell it.",
+        "Prices fell sharply by Saturday morning as the cold stores filled up.",
+        "Ferry timetables change on the first Monday of the month, and the early boat to the island will leave twenty minutes later.",
+        "Tickets bought before the change remain valid for the whole season."
+      ],
+      "tables": []
+    },
+    {
+      "file": "chrome-columns-ko-interleaved.pdf",
+      "producer": "Chrome (Skia/PDF), Korean text in Type3 fonts, two columns painted line by line across both",
+      "features": ["columns", "interleaved", "korean"],
+      "order": [
+        "하천 조사 보고",
+        "강 하류의 수온이 지난 십 년 동안 꾸준히 올라갔습니다. 여름철에는 하천 둔치의 버드나무를 베어 낸 뒤로 그늘이 사라졌습니다.",
+        "주민 조사단은 매주 금요일마다 탁도를 재어 기록했습니다. 그 공책이 공식 기록의 빈칸을 대부분 메워 주었습니다."
+      ],
+      "tables": []
+    },
+    {
+      "file": "chrome-table-ko.pdf",
+      "producer": "Chrome (Skia/PDF), Korean CID TrueType font, ruled table",
+      "features": ["table", "cid", "korean"],
+      "order": [
+        "지점별 분기 실적",
+        "아래 표는 올해 3분기 지점별 판매 실적을 정리한 것입니다.",
+        "부산 지점은 전 분기보다 판매 수량이 크게 늘었습니다."
+      ],
+      "tables": [[
+        ["지점", "담당자", "판매 수량", "매출(만 원)"],
+        ["서울 본사", "김하늘", "1,250", "48,700"],
+        ["부산 지점", "이도윤", "830", "31,020"],
+        ["대전 지점", "박서연", "415", "15,880"],
+        ["광주 지점", "최민준", "392", "14,560"]
+      ]]
+    },
+    {
+      "file": "chrome-table-en-borderless.pdf",
+      "producer": "Chrome (Skia/PDF), borderless table with right-aligned numbers",
+      "features": ["table"],
+      "order": [
+        "Operating Summary",
+        "Revenue grew in every region except the north, where two stores were closed for renovation.",
+        "Figures are in millions of dollars and exclude discontinued operations."
+      ],
+      "tables": [[
+        ["Region", "2024", "2025", "Change"],
+        ["North America", "412.5", "398.1", "-3.5%"],
+        ["Western Europe", "288.0", "301.7", "4.8%"],
+        ["East Asia", "190.2", "221.9", "16.7%"],
+        ["Latin America", "75.4", "80.3", "6.5%"],
+        ["Total", "966.1", "1,002.0", "3.7%"]
+      ]]
+    },
+    {
+      "file": "quartz-report-ko.pdf",
+      "producer": "macOS Quartz PDFContext (cupsfilter), Korean CFF CID font without ToUnicode, space-aligned table",
+      "features": ["table", "cid", "korean"],
+      "order": [
+        "Quarterly field report",
+        "현장 점검은 모두 예정대로 끝났습니다. 다음 점검은 시월 첫 주에 합니다.",
+        "Notes are kept with the regional offices."
+      ],
+      "tables": [[
+        ["Region", "Units", "Revenue"],
+        ["North", "120", "4,800"],
+        ["South", "95", "3,610"],
+        ["East", "47", "1,905"]
+      ]]
+    },
+    {
+      "file": "quartz-columns-text.pdf",
+      "producer": "macOS Quartz PDFContext (cupsfilter), two text columns sharing each line",
+      "features": ["columns", "interleaved"],
+      "order": [
+        "PLAIN TEXT TWO COLUMNS",
+        "The left column talks about the morning shift and the loading dock schedule.",
+        "The right column covers the evening shift and the late deliveries to the warehouse."
+      ],
+      "tables": []
+    }
+  ]
+}

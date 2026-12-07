@@ -50,6 +50,25 @@ pub trait ExtractionStrategy: Send + Sync {
     }
 }
 
+impl PipelineContext {
+    /// `--offline` parses tables only. When a document mixes tables with prose (a title,
+    /// a caption, a paragraph), the prose would need a model: skip it with a warning and
+    /// keep the table facts instead of failing the whole file. `prose_chars` is the
+    /// residual prose length; a document with no tables still fails on the model call.
+    pub fn skip_prose_offline(&self, strategy: &str, prose_chars: usize) -> bool {
+        let offline = self.provider.name() == crate::provider::offline::OFFLINE_PROVIDER;
+        if offline && prose_chars > 0 {
+            tracing::warn!(
+                strategy,
+                file = %self.filename,
+                prose_chars,
+                "offline: skipped prose next to tables; returning table facts only"
+            );
+        }
+        offline
+    }
+}
+
 // Modular stage traits for independent stage replacement and benchmarking
 #[async_trait]
 pub trait SchemaInducer: Send + Sync {

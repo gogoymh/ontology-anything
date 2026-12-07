@@ -119,6 +119,55 @@ fn writes_to_a_file_with_output_flag() {
     assert!(doc["@graph"].as_array().unwrap().len() >= 11);
 }
 
+/// The team table under a title and a paragraph, as Markdown and as HTML.
+fn titled_team_docs() -> [(&'static str, String); 2] {
+    let csv = std::fs::read_to_string("examples/team.csv").unwrap();
+    let rows: Vec<Vec<&str>> = csv.lines().map(|l| l.split(',').collect()).collect();
+    let mut md = String::from("# Team\n\nThe people behind the engine, one row per person.\n\n");
+    for (i, r) in rows.iter().enumerate() {
+        md.push_str(&format!("| {} |\n", r.join(" | ")));
+        if i == 0 {
+            md.push_str(&format!("|{}\n", "---|".repeat(r.len())));
+        }
+    }
+    let mut html = String::from("<html><body><h1>Team</h1><p>The people behind the engine, one row per person.</p><table>");
+    for (i, r) in rows.iter().enumerate() {
+        let tag = if i == 0 { "th" } else { "td" };
+        html.push_str("<tr>");
+        for c in r {
+            html.push_str(&format!("<{tag}>{c}</{tag}>"));
+        }
+        html.push_str("</tr>");
+    }
+    html.push_str("</table></body></html>");
+    [("team.md", md), ("team.html", html)]
+}
+
+#[test]
+fn offline_skips_prose_beside_a_table_and_keeps_the_table() {
+    let dir = tempfile::tempdir().unwrap();
+    for (name, body) in titled_team_docs() {
+        let path = dir.path().join(name);
+        std::fs::write(&path, body).unwrap();
+        for strategy in ["grounded_v4", "grounded_v3", "grounded_v2"] {
+            let out = bin()
+                .env("NO_COLOR", "1")
+                .args([
+                    "extract", path.to_str().unwrap(), "--offline", "--schema", "examples/team.schema.yaml",
+                    "-m", "strict", "--strategy", strategy,
+                ])
+                .output()
+                .unwrap();
+            let doc = json(&out);
+            assert_eq!(doc["meta"]["ai_calls"], 0, "{name} {strategy}");
+            assert_eq!(doc["entities"].as_array().unwrap().len(), 11, "{name} {strategy}");
+            assert!(!doc["relations"].as_array().unwrap().is_empty(), "{name} {strategy}");
+            let stderr = String::from_utf8_lossy(&out.stderr);
+            assert!(stderr.contains("skipped prose"), "{name} {strategy}: {stderr}");
+        }
+    }
+}
+
 #[test]
 fn offline_prose_fails_with_a_clear_message() {
     let out = run(&["extract", "datasets/sample/files/architecture_meeting.txt", "--offline"]);

@@ -8,6 +8,7 @@ repository = "https://github.com/gogoymh/ontology-anything"
 readme = "README.md"
 keywords = ["pdf", "docx", "hwp", "hwpx", "rag"]
 categories = ["parser-implementations", "text-processing"]
+exclude = ["tests/pdf-gold/"]
 
 [lib]
 name = "oa_convert"
@@ -19,6 +20,7 @@ path = "src/main.rs"
 
 [dependencies]
 base64 = "0.22"
+encoding_rs = "0.8"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 pdf-extract = "0.12"
 png = "0.18"
@@ -31,5 +33,6 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [dev-dependencies]
+serde_json = "1"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

@@ -21,6 +21,7 @@ mod html;
 mod hwp;
 mod ooxml;
 mod pdf;
+mod pdf_layout;
 mod xml;
 mod zipx;
 
@@ -28,6 +29,8 @@ use serde::Serialize;
 use tracing::info;
 
 pub use html::{html_to_blocks, html_to_markdown};
+#[doc(hidden)]
+pub use pdf::baseline_pages as pdf_baseline_pages;
 
 /// Document formats this crate reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]

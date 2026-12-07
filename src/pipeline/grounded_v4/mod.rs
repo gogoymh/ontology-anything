@@ -316,7 +316,7 @@ fn markdown_prose_sentences<'a>(text: &'a str, prose: &[(usize, usize)]) -> Vec<
     sents
 }
 
-fn split_sentences_slices<'a>(text: &'a str, base_char: usize) -> Vec<(&'a str, usize)> {
+fn split_sentences_slices(text: &str, base_char: usize) -> Vec<(&str, usize)> {
     let mut out = Vec::new();
     let bytes = text.as_bytes();
     let mut start_b = 0usize;
@@ -681,7 +681,12 @@ impl GroundedV4Strategy {
                         });
                     }
                     ledger.lock().unwrap().deterministic_units += total_rows as u64;
-                    markdown_prose_sentences(&text, &prose_ranges)
+                    let chars = prose_ranges.iter().map(|(a, b)| b - a).sum();
+                    if ctx.skip_prose_offline("grounded_v4", chars) {
+                        Vec::new()
+                    } else {
+                        markdown_prose_sentences(&text, &prose_ranges)
+                    }
                 } else {
                     collect_prose_sentences(&text)
                 }
