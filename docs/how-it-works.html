@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Source of the README "How It Works" figure (default strategy: grounded_v6).
+  Source of the README "How It Works" figure (default strategy: grounded_v7).
   Render with scripts/render_how_it_works.sh, which screenshots this page in light and
   dark themes into docs/assets/how-it-works-{light,dark}.png.
   Open it with #dark to preview the dark theme.
@@ -127,7 +127,7 @@
 
 <header>
   <div class="eyebrow">How it works</div>
-  <h1>grounded_v6 <span>· each fact takes the cheapest path that can prove it</span></h1>
+  <h1>grounded_v7 <span>· each fact takes the cheapest path that can prove it</span></h1>
 </header>
 
 <!-- ───────── Request path (top row) ───────── -->
@@ -181,8 +181,8 @@
 
 <div class="card tinted blue" style="left:338px; top:676px; width:330px; height:142px">
   <h3><span class="num">3a</span>Pass 1 · extract</h3>
-  <p>Residual prose goes to <span class="mono">gemini-3-flash-preview</span>: tight spans, aliases and coreference in 1 call.</p>
-  <p>Media: <span class="mono">2.5-flash-lite</span>, audio <span class="mono">3-flash</span>.</p>
+  <p>Residual prose goes to <span class="mono">gemini-3-flash-preview</span> in 1 call.</p>
+  <p>Media: <span class="mono">2.5-flash-lite</span>, audio <span class="mono">3-flash</span>; spoken names need a second hearing.</p>
 </div>
 
 <div class="card tinted blue" style="left:338px; top:840px; width:330px; height:112px">
@@ -213,10 +213,15 @@
   <p>Union-Find merges names and aliases. A property graph streams straight from the arena.</p>
 </div>
 
-<div class="card tinted green" style="left:1334px; top:690px; width:218px; height:164px">
+<div class="card tinted blue" style="left:1334px; top:664px; width:218px; height:124px">
+  <h3><span class="num">6</span>Relation gleaning</h3>
+  <p>1 call lists missed links. Kept only when both ends sit within 2 sentences.</p>
+</div>
+
+<div class="card tinted green" style="left:1334px; top:808px; width:218px; height:148px">
   <h3><span class="num">5</span>Graph hygiene</h3>
-  <p>Article and acronym variants of a name merge. <span class="mono">A 씨</span> keeps only <span class="mono">A</span>.</p>
-  <p>Self-loops and pronoun people go to held.</p>
+  <p>Name variants merge.<br><span class="mono">김</span> also answers to <span class="mono">김 선수</span>.</p>
+  <p>Self-loops go to held.</p>
 </div>
 
 <div class="card dashed" style="left:728px; top:690px; width:250px; height:164px">
@@ -273,9 +278,10 @@
   <path class="esc" d="M1130 618 V686" marker-end="url(#y)"/>
   <path class="esc" d="M1182 686 V622" marker-end="url(#y)"/>
 
-  <!-- agreement through graph hygiene, then up into resolve -->
-  <path d="M1276 555 H1296 Q1304 555 1304 563 V764 Q1304 772 1312 772 H1330" marker-end="url(#a)"/>
-  <path d="M1443 688 V620" marker-end="url(#a)"/>
+  <!-- agreement down into graph hygiene, up through relation gleaning into resolve -->
+  <path d="M1276 555 H1296 Q1304 555 1304 563 V874 Q1304 882 1312 882 H1330" marker-end="url(#a)"/>
+  <path d="M1443 806 V792" marker-end="url(#a)"/>
+  <path d="M1443 662 V620" marker-end="url(#a)"/>
 
   <!-- resolve up to output -->
   <path d="M1443 448 V254" marker-end="url(#a)"/>

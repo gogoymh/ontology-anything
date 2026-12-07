@@ -387,6 +387,70 @@
           "ufr": 0.000914
         }
       }
+    },
+    {
+      "strategy": "grounded_v7",
+      "ai_calls": 300,
+      "cost_usd_per_doc": 0.002893,
+      "by_category": {
+        "klue_ner": {
+          "docs": 40,
+          "gold_entities": 331,
+          "gold_relations": 0,
+          "entities": {
+            "tp": 264,
+            "fp": 56,
+            "fn": 67,
+            "precision": 0.825,
+            "recall": 0.797583,
+            "f1": 0.81106
+          },
+          "entities_relaxed": {
+            "tp": 276,
+            "fp": 44,
+            "fn": 55,
+            "precision": 0.8625,
+            "recall": 0.833837,
+            "f1": 0.847926
+          },
+          "relations": null,
+          "output_facts": 438,
+          "unsupported": 0,
+          "ufr": 0.0
+        },
+        "redocred": {
+          "docs": 60,
+          "gold_entities": 666,
+          "gold_relations": 641,
+          "entities": {
+            "tp": 553,
+            "fp": 56,
+            "fn": 113,
+            "precision": 0.908046,
+            "recall": 0.83033,
+            "f1": 0.867451
+          },
+          "entities_relaxed": {
+            "tp": 562,
+            "fp": 47,
+            "fn": 104,
+            "precision": 0.922824,
+            "recall": 0.843844,
+            "f1": 0.881569
+          },
+          "relations": {
+            "tp": 338,
+            "fp": 264,
+            "fn": 303,
+            "precision": 0.561462,
+            "recall": 0.527301,
+            "f1": 0.543846
+          },
+          "output_facts": 1211,
+          "unsupported": 1,
+          "ufr": 0.000826
+        }
+      }
     }
   ]
 }
