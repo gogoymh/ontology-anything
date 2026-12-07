@@ -1,4 +1,4 @@
-//! HWP 5.0 and HWPX, built in memory, converted back into located segments.
+//! HWP 5.0 and HWPX documents built in memory and read into located segments.
 
 mod fixtures;
 

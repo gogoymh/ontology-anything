@@ -230,10 +230,10 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
     let compressed = flags & 1 != 0;
     debug!(version = format!("{}.{}.{}.{}", version >> 24, (version >> 16) & 0xFF, (version >> 8) & 0xFF, version & 0xFF), compressed, flags, "hwp header");
     if flags & 2 != 0 {
-        return Err(Error::Protected { format: "hwp", reason: "it is password-protected; save a copy without the password" });
+        return Err(Error::Protected { format: "hwp", reason: "password-protected; save a copy without the password" });
     }
     if flags & 4 != 0 || !cfb.has("BodyText/Section0") {
-        return Err(Error::Protected { format: "hwp", reason: "it is a distribution (copy-protected) document; save it as a normal document" });
+        return Err(Error::Protected { format: "hwp", reason: "distribution (copy-protected) document; save it as a normal document" });
     }
     let stream = |name: &str| -> crate::Result<Vec<u8>> {
         let raw = cfb.read(name)?;
@@ -249,7 +249,7 @@ pub(crate) fn hwp5(data: &[u8]) -> crate::Result<Document> {
     let (styles, shapes) = match stream("DocInfo") {
         Ok(b) => doc_info_levels(&records(&b).0),
         Err(e) => {
-            doc.warn(format!("DocInfo unreadable, headings are not detected: {e}"));
+            doc.warn(format!("cannot read DocInfo, so no paragraph is marked as a heading: {e}"));
             (Vec::new(), Vec::new())
         }
     };
@@ -413,7 +413,7 @@ pub(crate) fn hwpx(data: &[u8]) -> crate::Result<Document> {
         return Err(crate::malformed("hwpx", "no Contents/section*.xml part"));
     }
     if zip.has("META-INF/manifest.xml") && zip.text("META-INF/manifest.xml").is_ok_and(|m| m.contains("encryption-data")) {
-        return Err(Error::Protected { format: "hwpx", reason: "it is password-protected; save a copy without the password" });
+        return Err(Error::Protected { format: "hwpx", reason: "password-protected; save a copy without the password" });
     }
     let (styles, shapes) = zip.text("Contents/header.xml").map(|h| hwpx_levels(&h)).unwrap_or_default();
 

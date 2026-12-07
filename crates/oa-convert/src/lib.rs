@@ -239,7 +239,7 @@ impl Document {
 pub enum Error {
     #[error("not a PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB or EML file")]
     Unsupported,
-    #[error("cannot read this {format}: {reason}")]
+    #[error("cannot read this {format} file: {reason}")]
     Protected { format: &'static str, reason: &'static str },
     #[error("malformed {format}: {detail}")]
     Malformed { format: &'static str, detail: String },
