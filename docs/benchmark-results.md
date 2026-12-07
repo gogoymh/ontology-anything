@@ -285,7 +285,7 @@ We submitted 24 distinct payloads (forced cold cache, `SchemaMode::Auto` two-pas
 ### 8.1 Offline Benchmark Provider (`DatasetBenchmarkProvider`)
 
 Offline benchmarks and CI integration tests use **`DatasetBenchmarkProvider`** in `src/dataset.rs` so that performance is reproducible without depending on an external OpenRouter API key or network variability.
-- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v3` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
+- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v5` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
 - It returns deterministic, schema-conforming JSON based on the request's system prompt (`SCHEMA_INDUCTION`, schema type keywords) and modality, and waits asynchronously (`tokio::time::sleep`) for `--simulated-ai-ms` to measure concurrency and cache effects precisely.
 
 ### 8.2 7-Sample Dataset Input Matrix (`datasets/sample/manifest.json`)

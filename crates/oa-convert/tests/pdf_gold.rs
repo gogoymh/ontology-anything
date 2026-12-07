@@ -427,3 +427,82 @@ fn cjk_cid_fonts_and_predefined_cmaps_decode() {
         );
     }
 }
+
+/// Every character of the text in one of the blocks that fold into unified ideographs.
+fn unfolded(text: &str) -> Vec<char> {
+    text.chars().filter(|c| matches!(c, '\u{2E80}'..='\u{2EFF}' | '\u{2F00}'..='\u{2FDF}' | '\u{F900}'..='\u{FAFF}' | '\u{2F800}'..='\u{2FA1F}')).collect()
+}
+
+#[test]
+fn vertical_cmaps_read_columns_right_to_left() {
+    let docs = gold();
+    let vertical: Vec<&Doc> = docs.iter().filter(|d| d.has("vertical")).collect();
+    assert!(
+        vertical.len() >= 2,
+        "only {} vertical documents",
+        vertical.len()
+    );
+    let all = vertical
+        .iter()
+        .map(|d| searchable(&d.bytes))
+        .collect::<Vec<_>>()
+        .concat();
+    for needle in [&b"/UniJIS-UCS2-V"[..], b"/UniGB-UCS2-V"] {
+        assert!(
+            all.windows(needle.len()).any(|w| w == needle),
+            "gold set has no font with {}",
+            String::from_utf8_lossy(needle)
+        );
+    }
+    for d in vertical {
+        let text = ours(d);
+        let s = score(d, &text);
+        assert!(
+            s.text == 1.0 && s.order == 1.0,
+            "{} read out of column order (text {:.2}, order {:.2}):\n{text}",
+            d.file,
+            s.text,
+            s.order
+        );
+        // Each column is its own line: no column runs into the next one.
+        for p in &d.order {
+            assert!(
+                text.lines().any(|l| squeeze(l) == squeeze(p)),
+                "{}: {p:?} is not a line of its own:\n{text}",
+                d.file
+            );
+        }
+    }
+}
+
+#[test]
+fn radicals_fold_to_unified_ideographs() {
+    let docs = gold();
+    let radicals: Vec<&Doc> = docs.iter().filter(|d| d.has("radicals")).collect();
+    assert!(!radicals.is_empty());
+    for d in &radicals {
+        // The font really maps glyphs to radicals: its ToUnicode holds U+2F50 (⽐).
+        let raw = searchable(&d.bytes);
+        assert!(
+            raw.windows(6).any(|w| w == b"<2F50>" || w == b"<2f50>"),
+            "{}: no radical in the ToUnicode",
+            d.file
+        );
+        let text = ours(d);
+        assert!(
+            text.contains('比') && text.contains('长'),
+            "{}: '比' or '长' not found:\n{text}",
+            d.file
+        );
+        assert_eq!(score(d, &text).text, 1.0, "{}: text lost:\n{text}", d.file);
+    }
+    for d in &docs {
+        let text = ours(d);
+        assert!(
+            unfolded(&text).is_empty(),
+            "{}: radicals left in: {:?}",
+            d.file,
+            unfolded(&text)
+        );
+    }
+}

@@ -24,6 +24,7 @@ mod ooxml;
 mod pdf;
 mod pdf_cjk;
 mod pdf_layout;
+mod pdf_vertical;
 mod xml;
 mod zipx;
 
