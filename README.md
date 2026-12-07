@@ -477,15 +477,15 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 
 Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v3`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **20.4 s**, delivering **3,959×** composite efficiency over `grounded_v2` and **724,854×** over `map_reduce_v1` with **0 unsupported facts** out of 46,420 emitted.
 
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
-|---|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **∞× lower** | **∞× lower** |
-| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) | **+0.054** | **+0.260** |
-| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) | **+0.097** | **+0.307** |
-| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | **9.3× cheaper** | **206.0× cheaper** |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) | **192.7× faster** | **703.2× faster** |
-| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | **3,959.0×** | **724,854×** |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** |
+|---|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) |
+| **Entity F1** | 0.732 | 0.938 | **0.992** (P 0.992 / R 0.993) |
+| **Relation F1** | 0.668 | 0.879 | **0.975** (P 0.977 / R 0.973) |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **52 ms** (p95: 10,580 ms) |
+| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* |
 
 | Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v3` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
