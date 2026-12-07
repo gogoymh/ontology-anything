@@ -6,12 +6,21 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- OGG audio was rejected as a corrupted header. The engine now detects Ogg files and tells audio (Opus, Vorbis, FLAC) from video (Theora, VP8).
+- Text that is not UTF-8 failed. UTF-16 with a byte-order mark is decoded, as is legacy text such as CP949 (EUC-KR), Shift_JIS, GBK, Big5 and Windows-1252, picked from the `charset` in the content type or by the first encoding that reads the whole file cleanly.
+- A JSON file starting with a UTF-8 byte-order mark (common in Excel and Windows exports) went to the model instead of the offline table parser.
+- HTML reached the model with its tags, styles and scripts. It is now read as Markdown text, and its tables are parsed offline like Markdown tables.
+- MKV files were reported as `video/webm`.
+
 ### Added
 - HWP 5.0 and HWPX input. Both readers are written from Hancom's public format documents, with no third-party HWP code: a small compound-file reader for HWP and the OWPML XML parts for HWPX. Paragraphs keep their index and outline heading, tables come out row by row, page headers and footers are skipped, and a password-protected or distribution-only file fails with a message that says so.
 - Document input: PDF, DOCX, PPTX, XLSX, EPUB and EML, through the new `oa-convert` workspace crate (pure Rust, usable on its own as a library or the `oa-convert` CLI). It is behind the default-on `documents` cargo feature.
 - Provenance can carry `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` and `section`. Unset fields stay out of the JSON, so earlier outputs are byte-identical. auto-ontology-mcp `_locator` uses them too.
 - The engine sends a PDF page with no text layer through the image path, using the page's embedded image. Rust parses each XLSX sheet as a CSV table, so `--offline` works on spreadsheets.
 - GIF, BMP and TIFF images.
+- `.opus`, `.oga`, `.ogv` and `.xhtml` input.
+- `tests/every_extension.rs` runs a real sample of every extension the CLI accepts through the engine. An extension added without a sample fails the test.
 - `extract <folder>` writes one JSON line per supported file. `extract <https://...>` downloads the input first.
 - `ontology-anything` command line: `extract` a file to JSON without running a server, `serve` the HTTP and gRPC API, `doctor` to check config, API key and `ffmpeg`, and `skill install` to set up the agent skill.
 - `extract --offline` parses CSV, TSV, JSON, JSONL, YAML and Markdown tables with zero model calls and no network.

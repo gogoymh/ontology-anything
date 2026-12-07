@@ -6,6 +6,8 @@
 pub struct Block {
     pub heading: Option<u8>,
     pub text: String,
+    /// A table row; its cells are joined with ` | `.
+    pub row: bool,
 }
 
 const BLOCK_TAGS: &[&str] = &[
@@ -20,15 +22,17 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
     let mut cur = String::new();
     let mut cur_heading: Option<u8> = None;
     let mut skip_depth = 0usize;
+    let mut cur_row = false;
     let bytes = html.as_bytes();
     let mut i = 0usize;
 
-    let flush = |cur: &mut String, heading: Option<u8>, blocks: &mut Vec<Block>| {
+    let flush = |cur: &mut String, heading: Option<u8>, row: &mut bool, blocks: &mut Vec<Block>| {
         let text = collapse(&decode_entities(cur));
         if !text.is_empty() {
-            blocks.push(Block { heading, text });
+            blocks.push(Block { heading, text, row: *row });
         }
         cur.clear();
+        *row = false;
     };
 
     while i < bytes.len() {
@@ -69,12 +73,13 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
                 _ => None,
             };
             if let Some(level) = heading {
-                flush(&mut cur, cur_heading, &mut blocks);
+                flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
                 cur_heading = if closing { None } else { Some(level) };
             } else if BLOCK_TAGS.contains(&name.as_str()) {
-                flush(&mut cur, cur_heading, &mut blocks);
+                flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
             } else if matches!(name.as_str(), "td" | "th") && closing {
                 cur.push_str(" | ");
+                cur_row = true;
             } else {
                 // Inline elements do not add text, but keep words apart across tags.
                 if matches!(name.as_str(), "img" | "input") {
@@ -89,13 +94,50 @@ pub fn html_to_blocks(html: &str) -> Vec<Block> {
         }
         i = next;
     }
-    flush(&mut cur, cur_heading, &mut blocks);
+    flush(&mut cur, cur_heading, &mut cur_row, &mut blocks);
     for b in &mut blocks {
         let t = b.text.trim_end_matches(" |").trim().to_string();
         b.text = t;
     }
     blocks.retain(|b| !b.text.is_empty());
     blocks
+}
+
+/// Renders HTML as Markdown: `#` headings, paragraphs split by blank lines, and each
+/// run of table rows as a pipe table whose first row is the header. Downstream table
+/// parsing then reads HTML tables the same way it reads Markdown ones.
+pub fn html_to_markdown(html: &str) -> String {
+    let blocks = html_to_blocks(html);
+    let mut out = String::with_capacity(html.len() / 2);
+    let mut prev_row = false;
+    for b in &blocks {
+        if b.row {
+            if prev_row {
+                out.push('\n');
+            } else if !out.is_empty() {
+                out.push_str("\n\n");
+            }
+            out.push_str("| ");
+            out.push_str(&b.text);
+            out.push_str(" |");
+            if !prev_row {
+                let cols = b.text.matches(" | ").count() + 1;
+                out.push_str("\n|");
+                out.push_str(&"---|".repeat(cols));
+            }
+        } else {
+            if !out.is_empty() {
+                out.push_str("\n\n");
+            }
+            if let Some(l) = b.heading {
+                out.push_str(&"#".repeat(l as usize));
+                out.push(' ');
+            }
+            out.push_str(&b.text);
+        }
+        prev_row = b.row;
+    }
+    out
 }
 
 fn collapse(s: &str) -> String {
@@ -193,9 +235,15 @@ mod tests {
     fn keeps_headings_and_drops_scripts() {
         let html = "<html><head><title>x</title><style>p{}</style></head><body><h2>Intro</h2><p>Hello &amp; <b>welcome</b></p><script>bad()</script><p>Bye&nbsp;now</p></body></html>";
         let b = html_to_blocks(html);
-        assert_eq!(b[0], Block { heading: Some(2), text: "Intro".into() });
+        assert_eq!(b[0], Block { heading: Some(2), text: "Intro".into(), row: false });
         assert_eq!(b[1].text, "Hello & welcome");
         assert_eq!(b[2].text, "Bye now");
         assert_eq!(b.len(), 3);
+    }
+
+    #[test]
+    fn markdown_keeps_headings_and_tables() {
+        let html = "<h1>Team</h1><p>Our people.</p><table><tr><th>name</th><th>role</th></tr><tr><td>Alice</td><td>Lead</td></tr></table><p>End.</p>";
+        assert_eq!(html_to_markdown(html), "# Team\n\nOur people.\n\n| name | role |\n|---|---|\n| Alice | Lead |\n\nEnd.");
     }
 }
