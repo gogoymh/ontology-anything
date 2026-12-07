@@ -89,7 +89,7 @@ cargo install --git https://github.com/gogoymh/ontology-anything   # or download
 ontology-anything doctor                                           # shows anything your machine is missing
 ```
 
-**No API key yet?** From a clone, run it offline. Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
+You can try it without an API key. From a clone, run it offline and Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
 
 ```bash
 ontology-anything extract examples/team.csv --schema examples/team.schema.yaml --offline
@@ -106,7 +106,7 @@ ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready
 cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
 ```
 
-JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` for every flag.
+JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
 
 ### Run it as a service
 
@@ -151,7 +151,7 @@ curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final
 
 ## Use it from your agent
 
-Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Give them the skill and they know the flags, the schema format, and how to read `held` facts and provenance:
+Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Install the skill and they learn the flags, the schema format, and how to read `held` facts and provenance:
 
 ```bash
 ontology-anything skill install          # writes ~/.claude/skills/ontology-anything/SKILL.md
@@ -579,7 +579,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 ├── .github/workflows/       # CI (Linux, macOS, Windows), benchmark gates, release binaries
 ├── config.example.toml      # Reference config
 ├── Dockerfile               # Server image with ffmpeg
-├── examples/                # Table and YAML schema that run with --offline
+├── examples/                # Sample table and YAML schema to try --offline
 ├── skills/ontology-anything # Agent skill, embedded in the binary
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
@@ -605,11 +605,11 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 
 ## Scope
 
-v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
+v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. Inputs arrive as direct uploads, not remote URLs or live streams. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
 
 ## License
 
-Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it. See [CONTRIBUTING.md](CONTRIBUTING.md) to help and [CHANGELOG.md](CHANGELOG.md) for what changed.
+Released under the [Apache License 2.0](LICENSE). Commercial use is allowed. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 <div align="center">
 <br>
