@@ -4,38 +4,42 @@
 
 ---
 
-## 0. Gold Dataset Accuracy & Efficiency (`grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
+## 0. Gold Dataset Accuracy & Efficiency (`grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
 - **Dataset**: `ontology-gold` **v3.0.0** (`datasets/gold/test`, **226 documents** across 6 categories: 110 EN/KO texts & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown tables, 31 adversarial prompt-injection/spoof/boilerplate/coref/bilingual docs, 15 images, 15 audio, 15 video; **46,507 gold facts**; `dev` split has 38 documents, 1,766 gold facts)
 - **Method**: real OpenRouter responses recorded in `datasets/gold/cassettes/` and replayed offline and deterministically, cache disabled (`max_entries = 0`), cold path
 - **Baselines**: `docs/baseline-v2.json` (`grounded_v2` frozen on v3.0.0 test split) and `docs/baseline-v1.json` (`map_reduce_v1`)
 - **Memory**: peak heap per document above the pre-extraction level, measured by a counting allocator in a sequential replay (one document owns the heap at a time)
+- **Quality Index**: $Q = \frac{UFR_0}{\max(UFR_1,\,3/N_1)} \cdot \frac{1-F1^{ent}_0}{1-F1^{ent}_1} \cdot \frac{1-F1^{rel}_0}{1-F1^{rel}_1}$, where $3/N_1$ is the 95% Rule-of-Three upper bound on UFR for $N_1$ emitted facts, so a run with zero unsupported facts never divides by zero (`src/bin/ontology_bench/gold_suite.rs`)
 
-### 0.1 Summary (`grounded_v3` vs `grounded_v2` & `map_reduce_v1`)
+### 0.1 Summary (`grounded_v5` vs earlier strategies)
 
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | **`grounded_v3` (default)** | v3 vs v2 | v3 vs v1 |
-|---|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **∞× lower** | **∞× lower** |
-| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | **0.992 / 0.993 / 0.992** | **+0.054** | **+0.260** |
-| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | 0.984 / 0.794 / 0.879 | **0.977 / 0.973 / 0.975** | **+0.097** | **+0.307** |
-| **AI cost per document** | $0.035729 (578 calls) | $0.001621 (299 calls) | **$0.000173** ($0.0392 total, 95 calls) | **9.3× cheaper** | **206.0× cheaper** |
-| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | 9,989 ms / 548,344 ms | **52 ms** / **10,580 ms** | **192.7× faster** (p50) | **703.2× faster** (p50) |
-| **Peak heap per document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
-| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | 479.7 *(v2 vs v1)* | **3,959.0** *(vs v2)* / **724,854** *(vs v1)* | **3,959.0×** | **724,854×** |
-| **Max escalation ratio** | 0.0% | 0.4% | **0.0%** | ≤ 10% | ≤ 10% |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | **`grounded_v5` (default)** | v5 vs v2 | v5 vs v1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | 0.0000% (0 / 46,420) | 0.0000% (0 / 46,427) | **0.0000%** (0 / 46,418) | **∞× lower** | **∞× lower** |
+| **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | 0.992 / 0.993 / 0.992 | 0.992 / 0.993 / 0.992 | **0.992 / 0.993 / 0.992** | **+0.054** | **+0.260** |
+| **Relation Precision / Recall / F1** | 0.817 / 0.565 / 0.668 | 0.984 / 0.794 / 0.879 | 0.977 / 0.973 / 0.975 | 0.977 / 0.974 / 0.975 | **0.977 / 0.973 / 0.975** | **+0.096** | **+0.307** |
+| **AI cost per document** | $0.035729 (578 calls) | $0.001621 (299 calls) | $0.000173 ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | **$0.000306** ($0.0692 total, 113 calls) | **5.3× cheaper** | **116.7× cheaper** |
+| **Cold p50 / p95 latency** | 36,462 ms / 129,391 ms | 9,989 ms / 548,344 ms | 52 ms / 10,580 ms | 79 ms / 10,590 ms | **91 ms** / **10,627 ms** | **109.8× faster** (p50) | **400.7× faster** (p50) |
+| **Peak heap per document** | 2.68 MiB | 1.18 MiB | 0.54 MiB | 0.54 MiB | **0.54 MiB** | **2.2× smaller** | **5.0× smaller** |
+| **Quality Index $Q$** | 1.0× | 2,003× *(vs v1)* | 164,962× *(vs v1)* | 165,000× *(vs v1)* | **109.8×** *(vs v2)* / **164,962.6×** *(vs v1)* | **109.8×** | **164,962.6×** |
+| **Efficiency index $E = \frac{C_0}{C_1}\frac{L_0}{L_1}\frac{M_0}{M_1}$** | 1.0 | 479.7 *(v2 vs v1, on v2.0)* | 3,959.0 *(vs v2)* / 724,854 *(vs v1)* | 1,923.0 *(vs v2)* / 352,072 *(vs v1)* | **1,278.2** *(vs v2)* / **234,023.5** *(vs v1)* | **1,278.2×** | **234,023.5×** |
+| **Max escalation ratio** | 0.0% | 0.4% | 0.0% | 0.0% | **0.0%** | ≤ 10% | ≤ 10% |
+
+UFR, F1, cost, heap and $Q$ are deterministic. Cold latency is wall-clock and moves a little between runs (a 2026-12-07 rerun measured `grounded_v5` at 77 ms p50 / 10,568 ms p95), so $E$ moves with it. The table keeps the numbers the README quotes.
 
 ### 0.2 By Modality & Category (`test` split, v3.0.0)
 
-| Category | Docs | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR | **`grounded_v3` Ent F1** | **`grounded_v3` Rel F1** | **`grounded_v3` UFR** |
+| Category | Docs | `grounded_v2` Ent F1 | `grounded_v2` Rel F1 | `grounded_v2` UFR | **`grounded_v5` Ent F1** | **`grounded_v5` Rel F1** | **`grounded_v5` UFR** |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `adversarial` | 31 | 0.977 | 0.965 | **0.000%** | **0.991** | **0.984** | **0.000%** |
 | `audio` | 15 | **0.968** | **0.932** | 4.348% | 0.950 | 0.905 | **0.000%** |
 | `image` | 15 | **1.000** | **1.000** | **0.000%** | **1.000** | **1.000** | **0.000%** |
 | `structured` | 40 | 0.937 | 0.917 | **0.000%** | **0.997** | **0.959** | **0.000%** |
-| `text` | 110 | 0.938 | 0.847 | **0.000%** | **0.988** | **0.986** | **0.000%** |
+| `text` | 110 | 0.938 | 0.847 | **0.000%** | **0.990** | **0.987** | **0.000%** |
 | `video` | 15 | **0.967** | 0.809 | 2.041% | 0.957 | **0.915** | **0.000%** |
 
-> **Verdict (`--accuracy --efficiency --strategy grounded_v3 --check`)**: **PASS** (0 failed checks, 20.4 s offline deterministic replay). `grounded_v3` emits 46,420 verified facts with **0 unsupported** (0.0000% UFR), achieves **Efficiency Index E = 3,959.0× vs `grounded_v2`** (9.3× cheaper, 192.7× faster p50, 2.2× smaller peak heap) and **E = 724,854× vs `map_reduce_v1`**.
+> **Verdict (`--accuracy --efficiency --strategy grounded_v5 --check`)**: **PASS** (0 failed checks, 18–20 s offline deterministic replay). `grounded_v5` emits 46,418 verified facts with **0 unsupported** (0.0000% UFR), keeps entity F1 **0.992** and relation F1 **0.975**, and reaches **Quality Index Q = 109.8× vs `grounded_v2`** / **164,962.6× vs `map_reduce_v1`** and **Efficiency Index E = 1,278.2× vs `grounded_v2`** (5.3× cheaper, 109.8× faster p50, 2.2× smaller peak heap) / **234,023.5× vs `map_reduce_v1`**. Pass 2 costs 18 more calls than `grounded_v3` on this set; the gold set is saturated, so its gains show on `datasets/open` (section 0-open).
 
 ### 0.3 Offline Micro-Benchmark Suites 8–10 (v3 Additions)
 
@@ -119,6 +123,8 @@ The test split has 100 documents (997 gold entities, 641 gold relations). Select
   - **Re-DocRED UFR**: `14.467%` (v1) / `2.530%` (v4) → **`0.091%`** (only **1** unsupported fact out of 1,103 — **27.8× lower than v4, 159× lower than v1**; combined open UFR `0.07%` = **162× lower than v1**).
   - **KLUE-NER Entity F1**: `0.696` (v1) / `0.771` (v4) → **`0.783`** (+0.087 vs v1, +0.012 vs v4), with **0.000% UFR** (0 / 406).
   - On `datasets/gold` v3.0.0 (226 docs, 46,507 gold facts), `grounded_v5` achieves **0.0000% UFR** (0 / 46,418 facts), **0.992 Entity F1**, **0.975 Relation F1**, **0.54 MiB peak heap**, **Efficiency Index `E = 1,278.2×` vs v2 / `234,023.5×` vs v1**, and conservative **Quality Index `Q = 109.8×` vs v2 / `164,962.6×` vs v1** (`--accuracy --efficiency --strategy grounded_v5 --check` PASS).
+
+> **Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS** (0 failed checks, under 1 s offline replay of 100 test documents). `grounded_v5` is the best strategy on every F1 metric: Re-DocRED entity F1 **0.866**, relation F1 **0.512**, KLUE-NER entity F1 **0.783**, with **1** unsupported fact out of 1,103 on Re-DocRED (0.091%) and **0** out of 406 on KLUE-NER, at $0.002437 per document.
 
 ```bash
 # Replay offline and fail on cassette misses, errors or drift from docs/open-benchmark.json
@@ -598,7 +604,7 @@ cargo run --release --bin ontology_bench -- --check
 cargo run --release --bin ontology_bench -- --check --json-out /tmp/bench_report.json
 ```
 
-## 10. Gold Set Accuracy & Efficiency Benchmark (`grounded_v2` vs `map_reduce_v1`)
+## 10. Gold Set Construction & Run Order
 
 `datasets/gold` is built only from self-authored text, seeded tables, English and Korean long reports written from our own templates, and images, audio and video we rendered or synthesized ourselves. Sources and licenses are listed in `datasets/gold/manifest.json`, and `python3 scripts/build_gold.py` rebuilds it identically at any time (it also runs `scripts/build_gold_long.py` and `scripts/build_gold_ko.py`).
 
@@ -614,8 +620,8 @@ export OPENROUTER_API_KEY=...                                   # never written 
 cargo run --release --bin ontology_bench -- --live --budget-usd 5   # record real responses as cassettes
 cargo run --release --bin ontology_bench -- --freeze-baseline       # freeze docs/baseline-v1.json
 cargo run --release --bin ontology_bench -- --tune                  # pick the confidence threshold on dev only
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --check
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v5 --check
 cargo run --release --bin ontology_bench -- --ablations             # lever-by-lever ablations
 ```
 
-The replay runs offline and deterministically in about 4.7 minutes. Results are in section 0.
+The `grounded_v5` replay runs offline and deterministically in about 20 seconds. Results are in section 0.
