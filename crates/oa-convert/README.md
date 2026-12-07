@@ -4,7 +4,7 @@ Turn PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML files into **located segment
 
 | Format | Locator |
 |---|---|
-| PDF | `page` (a page with no text layer yields its embedded JPEG or PNG image) |
+| PDF | `page`, read in column order, with table rows as `cell \| cell` (a page with no text layer yields its embedded JPEG or PNG image) |
 | DOCX | `paragraph`, with the heading above it as `section`; headings keep their level |
 | PPTX | `slide`, with speaker notes as `section: "notes"` |
 | XLSX | `sheet` and `cell_range`; rows are rendered as CSV, 50 rows per segment |
@@ -13,6 +13,27 @@ Turn PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML files into **located segment
 | EML | `section`: `headers` (From, To, Cc, Date, Subject), `body` (plain text, else HTML stripped), `attachments` |
 
 Pure Rust with permissively licensed dependencies (`pdf-extract`, `lopdf`, `zip`, `quick-xml`, `flate2`), so it needs no system libraries and builds wherever Rust does. We wrote the HWP and HWPX readers, and the compound-file (OLE2) reader that opens HWP files, from Hancom's public format documents, with no third-party HWP code. It is part of [ontology-anything](https://github.com/gogoymh/ontology-anything), which uses it to keep page, slide and cell locators on every extracted fact.
+
+## PDF layout
+
+`pdf-extract` decodes the glyphs; oa-convert places them. It rebuilds words from glyph gaps, so Korean text in CID fonts keeps its spaces, then reads columns left to right and turns aligned rows into `cell | cell` lines. It moves sideways margin stamps (arXiv IDs) to the end of the page so they no longer split body lines, and it decodes Korean CID fonts that have no `ToUnicode` map (macOS Quartz writes them) through the Adobe-Korea1 collection.
+
+The gold set in [`tests/pdf-gold`](tests/pdf-gold) has seven PDFs from real producers, Chrome's Skia/PDF and macOS Quartz: CSS and plain-text columns, columns painted line by line across the page, ruled and borderless tables, and Korean in CID and Type3 fonts. The benchmark scores each one against text we wrote by hand. In each cell, the left number is `pdf-extract` alone, in content-stream order:
+
+| Document | Text | Reading order | Table rows |
+|---|---|---|---|
+| Two CSS columns (Chrome) | 1.00 → 1.00 | 1.00 → 1.00 | – |
+| Three positioned columns, painted 3-1-2 (Chrome) | 0.43 → **1.00** | 0.29 → **1.00** | – |
+| Korean columns, painted line by line (Chrome, Type3) | 0.00 → **1.00** | 0.00 → **1.00** | – |
+| Korean ruled table (Chrome, CID TrueType) | 1.00 → 1.00 | 1.00 → 1.00 | 0.00 → **1.00** |
+| Borderless table, right-aligned numbers (Chrome) | 1.00 → 1.00 | 1.00 → 1.00 | 0.00 → **1.00** |
+| Korean report with a space-aligned table (Quartz, CID without ToUnicode) | 0.67 → **1.00** | 0.67 → **1.00** | 0.00 → **1.00** |
+| Plain-text columns sharing each line (Quartz) | 0.33 → **1.00** | 0.33 → **1.00** | – |
+
+```bash
+cargo test -p oa-convert --test pdf_gold -- --nocapture   # prints this table
+crates/oa-convert/tests/pdf-gold/build.sh                  # rebuilds the PDFs (macOS, Chrome)
+```
 
 ## CLI
 
