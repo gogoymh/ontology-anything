@@ -116,7 +116,9 @@ fn benchmark_results_match_the_default_strategy_and_readme() {
         "Verdict (`--accuracy --efficiency --strategy {d} --check`)**: **PASS**"
     )));
     assert!(doc.contains(&format!("**`{d}` (default)** | redocred")));
-    assert!(doc.contains("Verdict (`--compare --gold datasets/open/manifest.json"));
+    assert!(doc.contains(
+        "Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS**"
+    ));
     for (i, line) in doc.lines().enumerate() {
         if line.contains("` (default)") {
             assert!(
@@ -124,6 +126,18 @@ fn benchmark_results_match_the_default_strategy_and_readme() {
                 "docs/benchmark-results.md:{} marks another default",
                 i + 1
             );
+        }
+        // Prose such as "default `grounded_v3` strategy" must name the current default too.
+        for rest in line.split("default `").skip(1) {
+            let named = rest.split('`').next().unwrap();
+            if named.starts_with("grounded_v") || named.starts_with("map_reduce_v") {
+                assert_eq!(
+                    named,
+                    d,
+                    "docs/benchmark-results.md:{} names a stale default strategy",
+                    i + 1
+                );
+            }
         }
     }
 
