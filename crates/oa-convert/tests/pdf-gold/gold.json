@@ -266,6 +266,30 @@
       "tables": []
     },
     {
+      "file": "chrome-horizontal-ruby-under-ja.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Japanese with <ruby> and ruby-position: under, Arial Unicode MS as CID Identity-H: furigana at half the body size hung just below the body's descent; a 7pt note set close under a paragraph is real text",
+      "features": ["cid", "japanese", "ruby", "horizontal-ruby", "ruby-under"],
+      "order": ["湖沼の水質記録", "葦の茂る入り江で水を汲みました。", "職員は朝に透明度を測り、台帳に残しました。", "秋の水温は前の年より二度低くなりました。", "注一：測定は午前九時に行いました。", "渚には菖蒲が咲き、鳥が戻りました。"],
+      "ruby": ["こしょう", "すいしつ", "あし", "とうめいど", "だいちょう", "なぎさ", "しょうぶ"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-ko.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Korean with hangul <ruby> over hanja, Arial Unicode MS as CID Identity-H: readings at half the body size just above the body line; a small source note at the end is real text",
+      "features": ["cid", "korean", "ruby", "horizontal-ruby"],
+      "order": ["漢江 水質 보고", "조사단은 上流에서 물을 떠 왔습니다.", "오전에는 濁度를 재고 帳簿에 적었습니다.", "겨울 수온은 지난해보다 이 도 낮았습니다.", "강가의 柳은 봄마다 새잎을 냅니다.", "출처: 강 감시 모임의 기록."],
+      "ruby": ["한강", "수질", "상류", "탁도", "장부", "버들"],
+      "tables": []
+    },
+    {
+      "file": "chrome-horizontal-ruby-zh.pdf",
+      "producer": "Chrome (Skia/PDF), horizontal Chinese with pinyin <ruby> (Latin letters with tone marks), Arial Unicode MS as CID Identity-H: pinyin at half the body size centred over the ideographs, which Chrome spreads under long readings; a small source note at the end is real text",
+      "features": ["cid", "chinese", "ruby", "horizontal-ruby", "pinyin"],
+      "order": ["河流调查报告", "岸边有二十五棵柳树。", "调查组在周五测量了浑浊度，写进了账本。", "十二月的水温下降了三度。", "夏天岸边的树被砍了，树荫没有了。", "来源：上游监测小组的记录。"],
+      "ruby": ["héliú", "liǔshù", "húnzhuódù", "zhàngběn", "ànbiān", "shùyīn"],
+      "tables": []
+    },
+    {
       "file": "quartz-radicals-zh.pdf",
       "producer": "macOS Quartz (CGPDFContext), STHeiti SC as a subset TrueType font: its ToUnicode maps 比 to the Kangxi radical U+2F50 and 长, 走, 见 to radicals",
       "features": ["chinese", "radicals"],
