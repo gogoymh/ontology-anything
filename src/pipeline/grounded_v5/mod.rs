@@ -98,6 +98,10 @@ pub struct GroundedV5Config {
     /// Keep JSONL columns in source order (see `GroundedV3Config::source_ordered_headers`).
     /// Off here so v5's recorded results stay reproducible; `grounded_v6` turns it on.
     pub source_ordered_headers: bool,
+    /// See `GroundedV3Config::asr_near_match`. Off for v5 and v6.
+    pub asr_near_match: bool,
+    /// See `GroundedV3Config::second_hearing_relations`. Off for v5 and v6.
+    pub second_hearing_relations: bool,
 }
 
 impl Default for GroundedV5Config {
@@ -118,6 +122,8 @@ impl Default for GroundedV5Config {
             strict_relation_locality: true,
             enable_chunk_cache: true,
             source_ordered_headers: false,
+            asr_near_match: false,
+            second_hearing_relations: false,
         }
     }
 }
@@ -152,6 +158,8 @@ impl GroundedV5Strategy {
             enable_cross_modal_recovery: true,
             enable_chunk_cache: cfg.enable_chunk_cache,
             source_ordered_headers: cfg.source_ordered_headers,
+            asr_near_match: cfg.asr_near_match,
+            second_hearing_relations: cfg.second_hearing_relations,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
@@ -277,7 +285,7 @@ struct VerifiedRel {
     removed: bool,
 }
 
-fn borrow_full_text(input: &PreprocessedInput) -> Cow<'_, str> {
+pub(crate) fn borrow_full_text(input: &PreprocessedInput) -> Cow<'_, str> {
     if input.chunks.len() == 1 {
         if let Some(ref t) = input.chunks[0].text {
             return Cow::Borrowed(t.as_str());

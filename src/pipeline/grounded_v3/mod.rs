@@ -66,6 +66,12 @@ pub struct GroundedV3Config {
     /// Keep JSONL columns in the order the author wrote them instead of `serde_json`'s
     /// alphabetical order. Off for v3-v5 so their recorded results stay reproducible.
     pub source_ordered_headers: bool,
+    /// When two speech hearings disagree on a non-Person name, keep it if the second
+    /// hearing holds a near match (a few edits apart). Off for v3-v6; `grounded_v7` turns it on.
+    pub asr_near_match: bool,
+    /// For video, also run the symbolic relation rules over the dedicated audio model's
+    /// transcript, linking entities that are already verified. Off for v3-v6.
+    pub second_hearing_relations: bool,
 }
 
 impl Default for GroundedV3Config {
@@ -84,8 +90,40 @@ impl Default for GroundedV3Config {
             enable_cross_modal_recovery: true,
             enable_chunk_cache: true,
             source_ordered_headers: false,
+            asr_near_match: false,
+            second_hearing_relations: false,
         }
     }
+}
+
+/// Folded form used to compare speech hearings: normalized, spaces removed.
+fn fold_hearing(s: &str) -> String {
+    verify::normalize(s).replace(' ', "")
+}
+
+/// True when `hay` holds a substring within `needle_len / 3` edits of `needle` (both
+/// folded). Names shorter than 6 characters never match approximately.
+pub(crate) fn near_contains(hay: &str, needle: &str) -> bool {
+    let n: Vec<char> = needle.chars().collect();
+    if n.len() < 6 {
+        return false;
+    }
+    let h: Vec<char> = hay.chars().collect();
+    let k = n.len() / 3;
+    // Semi-global edit distance: the match may start and end anywhere in `hay`.
+    let mut prev: Vec<usize> = (0..=n.len()).collect();
+    let mut cur = vec![0usize; n.len() + 1];
+    let mut best = prev[n.len()];
+    for &hc in &h {
+        cur[0] = 0;
+        for j in 1..=n.len() {
+            let sub = prev[j - 1] + usize::from(n[j - 1] != hc);
+            cur[j] = sub.min(prev[j] + 1).min(cur[j - 1] + 1);
+        }
+        best = best.min(cur[n.len()]);
+        std::mem::swap(&mut prev, &mut cur);
+    }
+    best <= k
 }
 
 pub struct GroundedV3Strategy {
@@ -573,6 +611,24 @@ fn provenance_for(
 }
 
 impl GroundedV3Strategy {
+    /// With `asr_near_match`, a non-Person name the second hearing spells a few edits
+    /// apart (`ClaimDesk` / `claim task`) counts as heard. A Person name still needs the
+    /// same spelling from both hearings: a misheard name points at a different person.
+    fn near_hearing(&self, arena: &DocArena, ei: usize, hearing: &str, needle: &str) -> bool {
+        if !self.cfg.asr_near_match {
+            return false;
+        }
+        let e = &arena.ents[ei];
+        if arena.ent_types.get(e.ty_id) == "Person" {
+            return false;
+        }
+        let near = near_contains(hearing, needle);
+        if near {
+            info!(name = %e.name, "v3 near-match second hearing keeps entity");
+        }
+        near
+    }
+
     fn small_model(
         &self,
         options: &ExtractionOptions,
@@ -1614,7 +1670,10 @@ impl GroundedV3Strategy {
                                     if arena.ents[ei].status == Status::Ok {
                                         let needle = verify::normalize(&arena.ents[ei].name)
                                             .replace(' ', "");
-                                        if !needle.is_empty() && !alt_folded.contains(&needle) {
+                                        if !needle.is_empty()
+                                            && !alt_folded.contains(&needle)
+                                            && !self.near_hearing(arena, ei, &alt_folded, &needle)
+                                        {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
                                         }
@@ -1631,6 +1690,7 @@ impl GroundedV3Strategy {
             //     standalone audio. Canonicalize near-exact OCR spellings (e.g. "North Winds Labs"
             //     -> "North Wind Labs") and corroborate remaining T-only entities against the
             //     acoustic model (`audio_model`).
+            let mut second_hearing: Vec<(String, Option<u64>, Option<u64>)> = Vec::new();
             if modality == Modality::Video && ctx.provider.name() == "openrouter" {
                 let ocr_text: String = cu
                     .ids
@@ -1687,11 +1747,28 @@ impl GroundedV3Strategy {
                                     for ei in t_only {
                                         let needle = verify::normalize(&arena.ents[ei].name)
                                             .replace(' ', "");
-                                        if !ac_folded.contains(&needle) {
+                                        if !ac_folded.contains(&needle)
+                                            && !self.near_hearing(arena, ei, &ac_folded, &needle)
+                                        {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
                                         }
                                     }
+                                }
+                                if self.cfg.second_hearing_relations {
+                                    second_hearing = ac_parsed
+                                        .lines
+                                        .iter()
+                                        .filter_map(|l| match l {
+                                            Line::Unit {
+                                                text,
+                                                start_ms,
+                                                end_ms,
+                                                ..
+                                            } => Some((text.clone(), *start_ms, *end_ms)),
+                                            _ => None,
+                                        })
+                                        .collect();
                                 }
                             }
                         }
@@ -1730,6 +1807,51 @@ impl GroundedV3Strategy {
                         let prov = provenance_for(modality, i, &cu, orig_idx, None);
                         arena.upsert_relation(&sr.ty, si, di, Route::Small, 0.95, prov);
                     }
+                }
+                // 2b. The dedicated audio model's transcript is a second hearing of the same
+                //     speech: its sentences link verified entities too. Names compare
+                //     space-folded (`Grid Track` is the `GridTrack` on the slide).
+                if !second_hearing.is_empty() {
+                    let mut folded: HashMap<(String, String), usize> = HashMap::new();
+                    for (ei, e) in arena.ents.iter().enumerate() {
+                        if e.status == Status::Ok {
+                            let ty = arena.ent_types.get(e.ty_id).to_string();
+                            folded.insert((ty, fold_hearing(&e.name)), ei);
+                        }
+                    }
+                    let pairs: Vec<(&str, usize)> = second_hearing
+                        .iter()
+                        .enumerate()
+                        .map(|(idx, (t, _, _))| (t.as_str(), idx))
+                        .collect();
+                    let sym2 = symbolic::extract_sentences(&pairs, schema);
+                    let mut added = 0usize;
+                    for sr in sym2.relations {
+                        let sk = (sr.src_ty.clone(), fold_hearing(&sr.src_name));
+                        let dk = (sr.dst_ty.clone(), fold_hearing(&sr.dst_name));
+                        if let (Some(&si), Some(&di)) = (folded.get(&sk), folded.get(&dk)) {
+                            if si == di {
+                                continue;
+                            }
+                            let (text, s_ms, e_ms) = &second_hearing[sr.sent_idx];
+                            let prov = Provenance {
+                                modality: Modality::Audio,
+                                chunk_id: Some(i),
+                                char_start: None,
+                                char_end: None,
+                                frame_index: None,
+                                start_ms: s_ms.map(|v| w.ms_offset + v),
+                                end_ms: e_ms.map(|v| w.ms_offset + v),
+                                evidence: Some(text.clone()),
+                                bbox: None,
+                                verified: Some(true),
+                                doc: Default::default(),
+                            };
+                            arena.upsert_relation(&sr.ty, si, di, Route::Small, 0.95, prov);
+                            added += 1;
+                        }
+                    }
+                    info!(doc = %doc_hash, added, "v3 second-hearing relation recovery");
                 }
             }
         }

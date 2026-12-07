@@ -140,6 +140,8 @@ impl GroundedV4Strategy {
             enable_cross_modal_recovery: true,
             enable_chunk_cache: cfg.enable_chunk_cache,
             source_ordered_headers: false,
+            asr_near_match: false,
+            second_hearing_relations: false,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),

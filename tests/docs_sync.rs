@@ -29,10 +29,12 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v6" {
+    if d == "grounded_v7" {
         assert!(readme.contains("**Pass 2: glean and critique.**"));
         assert!(readme.contains("`closure_v5`"));
+        assert!(readme.contains("**Media consensus.**"));
         assert!(readme.contains("**Graph hygiene.**"));
+        assert!(readme.contains("**Relation gleaning.**"));
         assert!(readme.contains("scripts/next_version.sh"));
     }
 }
@@ -43,10 +45,12 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v6" {
+    if d == "grounded_v7" {
         assert!(skill.contains("Pass 2"));
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
+        assert!(skill.contains("relation-gleaning"));
+        assert!(skill.contains("speech hearings"));
     }
 }
 
@@ -56,13 +60,15 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v6" {
+    if d == "grounded_v7" {
         for stage in [
             "Pass 1 · extract",
             "Pass 2 · glean &amp; critic",
             "closure_v5",
             "Graph hygiene",
             "source-ordered",
+            "second hearing",
+            "Relation gleaning",
         ] {
             assert!(html.contains(stage), "figure lacks {stage}");
         }

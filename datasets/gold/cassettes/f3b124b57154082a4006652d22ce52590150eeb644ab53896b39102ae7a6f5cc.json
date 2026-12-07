@@ -1,0 +1,13 @@
+{
+  "key": "f3b124b57154082a4006652d22ce52590150eeb644ab53896b39102ae7a6f5cc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "43ea249982048f2f750dd9b19dafdb731da2bf753ff6d2d897ee043602a25c86",
+  "content": "E7|Location|Perth\nE8|Location|Osaka\nE9|Location|Boston\nR|LOCATED_IN|E1|E7|S5,S8,S11,S14,S17,S20,S23,S26,S29\nR|LOCATED_IN|E3|E8|S6,S9,S12,S15,S18,S21,S24,S27\nR|LOCATED_IN|E5|E9|S7,S10,S13,S16,S19,S22,S25,S28",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 155,
+  "latency_ms": 1743,
+  "reported_cost_usd": 0.000954,
+  "recorded_at": "2026-12-07T13:17:16.275969+00:00"
+}
