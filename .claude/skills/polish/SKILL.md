@@ -61,9 +61,62 @@ actually happens, and write "and" in a sentence.
 - Before: `Same bytes + options + strategy return the stored answer`
 - After: `Same bytes, options and strategy return the stored answer`
 
+### 9. Bold rhetorical question as a lead-in
+"**No API key yet?**" is pattern 1 dressed as a question. State the condition in the sentence.
+- Before: `**No API key yet?** From a clone, run it offline. Rust parses ... tables with zero model calls:`
+- After: `You can try it without an API key. From a clone, run it offline and Rust parses ... tables with zero model calls:`
+
+### 10. One verb stretched over two objects
+"See A to help and B for what changed" makes one "see" do two jobs with mismatched
+complements. Give each link its own verb.
+- Before: `See [CONTRIBUTING.md](CONTRIBUTING.md) to help and [CHANGELOG.md](CHANGELOG.md) for what changed.`
+- After: `[CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.`
+
+### 11. Three-beat slogans and stock taglines
+"Use it, ship it, sell it." and "does one job well" are rhythm, not information. Say the fact.
+- Before: `Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it.`
+- After: `Released under the [Apache License 2.0](LICENSE). Commercial use is allowed.`
+- Before: `v1 does one job well: stateless, high-throughput extraction.`
+- After: `v1 does extraction and nothing else, statelessly and at high throughput.`
+
+### 12. "must be fixed", "is found", "are parsed" in instructions
+Docs written for an agent or user should tell them what to do, or name who acts.
+- Before: `` A `✗` line must be fixed; a `!` line only disables part of the engine ``
+- After: `` Fix every `✗` line. A `!` line only turns off part of the engine ``
+- Before: `a fact is kept only when its evidence is found in the source.`
+- After: `the engine keeps a fact only when it finds the evidence in the source.`
+
+### 13. Empty quality adjectives on errors and results
+"a clear error", "a helpful message", "a clean output" promise a quality without saying what
+the reader gets. Say what the message tells them.
+- Before: `Steps that need a model fail with a clear error.`
+- After: `Anything that needs a model fails with an error that says so.`
+
+### 14. Vague umbrella verbs in CLI help
+"Manage", "Handle", "Process" hide what a command does. List the actions it really has.
+- Before: `/// Manage the agent skill for Claude Code and other agents`
+- After: `/// Install or print the agent skill for Claude Code and other agents`
+- Before: `/// Never call a model: only deterministic table parsing runs`
+- After: `/// Parse tables only and never call a model`
+
+### 15. Noun-pile CI step names and names that hide a condition
+A step name is read in a log list, so start with a verb, and put an `if:` condition in the
+name when it decides where the step runs.
+- Before: `name: Accuracy and efficiency gates (offline replay)`
+- After: `name: Check accuracy and efficiency against recorded model answers`
+- Before: `name: Test CLI` (runs only on Windows)
+- After: `name: Test CLI only (Windows)`
+
+### 16. Something that cannot do the verb
+"a table and a YAML schema that run with --offline": a schema does not run. Pick a verb that
+fits every subject, or rephrase around the purpose.
+- Before: `# Table and YAML schema that run with --offline`
+- After: `# Sample table and YAML schema to try --offline`
+
 Diagram captions (HTML figures rendered to PNG) count as prose too. After changing one,
 re-run its render script so the image matches the source.
 
 ## Also watch for
 "stay tuned", "robust", "seamless", "cutting-edge", "leverage", "in order to",
-"it's worth noting that", three-item lists added for rhythm, and bullet lists of one idea.
+"it's worth noting that", "out of the box", "under the hood", three-item lists added for rhythm,
+and bullet lists of one idea.

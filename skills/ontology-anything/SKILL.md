@@ -7,13 +7,13 @@ description: Turn a document, table, image, audio clip or video into a verified 
 
 `ontology-anything extract` reads a file, folder or URL and prints an ontology as JSON.
 Every entity and relation carries provenance (character offsets, PDF page, slide, sheet
-and cell range, frame index or timestamp), and a fact is kept only when its evidence is
-found in the source.
+and cell range, frame index or timestamp), and the engine keeps a fact only when it
+finds the evidence in the source.
 
 ## Before you start
 
-Run `ontology-anything doctor`. A `✗` line must be fixed; a `!` line only disables part
-of the engine (no API key means tables only, no `ffmpeg` means no video).
+Run `ontology-anything doctor`. Fix every `✗` line. A `!` line only turns off part of
+the engine (no API key means tables only, no `ffmpeg` means no video).
 
 ## Extract
 
@@ -33,7 +33,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`. Quote it when you cite a fact.
 - `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
-- `--offline`: CSV, TSV, JSON, JSONL, YAML, Markdown tables and XLSX sheets are parsed in Rust with zero model calls. Steps that need a model fail with a clear error.
+- `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, Markdown tables and XLSX sheets with zero model calls. Anything that needs a model fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
 
 A schema file is JSON or YAML:

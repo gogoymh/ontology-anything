@@ -123,7 +123,7 @@ cargo install --git https://github.com/gogoymh/ontology-anything   # or download
 ontology-anything doctor                                           # shows anything your machine is missing
 ```
 
-**No API key yet?** From a clone, run it offline. Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
+You can try it without an API key. From a clone, run it offline and Rust parses CSV, TSV, JSON, JSONL, YAML, and Markdown tables with zero model calls:
 
 ```bash
 ontology-anything extract examples/team.csv --schema examples/team.schema.yaml --offline
@@ -142,7 +142,7 @@ ontology-anything extract https://example.com/q4.pdf                      # down
 ontology-anything extract contracts/ -o contracts.jsonl                   # a whole folder, one JSON line per file
 ```
 
-JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` for every flag.
+JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
 
 A folder is read recursively in path order. Each supported file adds one line, `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. Hidden files and unknown extensions are skipped with a log line, and the command fails only when no file could be extracted. A URL download is capped at 512 MB; the server's `Content-Type`, the URL's extension and the file's magic bytes decide the format.
 
@@ -189,7 +189,7 @@ curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final
 
 ## Use it from your agent
 
-Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Give them the skill and they know the flags, the schema format, and how to read `held` facts and provenance:
+Claude Code, Codex, Cursor, and other coding agents can call the CLI directly. Install the skill and they learn the flags, the schema format, and how to read `held` facts and provenance:
 
 ```bash
 ontology-anything skill install          # writes ~/.claude/skills/ontology-anything/SKILL.md
@@ -618,7 +618,7 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 ├── config.example.toml      # Reference config
 ├── crates/oa-convert/       # PDF, DOCX, PPTX, XLSX, EPUB and EML to located segments (lib + CLI)
 ├── Dockerfile               # Server image with ffmpeg
-├── examples/                # Table and YAML schema that run with --offline
+├── examples/                # Sample table and YAML schema to try --offline
 ├── skills/ontology-anything # Agent skill, embedded in the binary
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
@@ -644,11 +644,11 @@ cargo run --release --bin ontology_bench -- --check      # 7-suite runtime & sca
 
 ## Scope
 
-v1 does one job well: stateless, high-throughput extraction. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
+v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
 
 ## License
 
-Released under the [Apache License 2.0](LICENSE). Use it, ship it, sell it. See [CONTRIBUTING.md](CONTRIBUTING.md) to help and [CHANGELOG.md](CHANGELOG.md) for what changed.
+Released under the [Apache License 2.0](LICENSE). Commercial use is allowed. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 <div align="center">
 <br>

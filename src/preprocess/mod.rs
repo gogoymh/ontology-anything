@@ -99,7 +99,10 @@ pub fn detect_modality(
                 ));
             }
             let mime = claimed_content_type
-                .filter(|ct| ct.starts_with("text/") || ct.contains("json") || ct.contains("csv"))
+                .filter(|ct| {
+                    let ct = ct.to_ascii_lowercase();
+                    ct.starts_with("text/") || ct.contains("json") || ct.contains("csv") || ct.contains("yaml")
+                })
                 .unwrap_or("text/plain")
                 .to_string();
             Ok((Modality::Text, mime))

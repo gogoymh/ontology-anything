@@ -42,7 +42,7 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// Manage the agent skill for Claude Code and other agents
+    /// Install or print the agent skill for Claude Code and other agents
     #[command(subcommand)]
     Skill(SkillCmd),
 }
@@ -87,7 +87,7 @@ struct ExtractArgs {
     /// Source author (used by auto_ontology_mcp)
     #[arg(long)]
     author: Option<String>,
-    /// Never call a model: only deterministic table parsing runs
+    /// Parse tables only and never call a model
     #[arg(long)]
     offline: bool,
     /// Write to this file instead of stdout
