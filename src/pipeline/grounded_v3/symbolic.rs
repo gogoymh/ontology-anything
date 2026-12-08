@@ -328,6 +328,16 @@ pub fn extract_sentences_with_flags(
     preserve_ko_stems: bool,
     v11_symbolic_fixes: bool,
 ) -> SymbolicResult {
+    extract_sentences_with_v12_flags(sentences, schema, preserve_ko_stems, v11_symbolic_fixes, false)
+}
+
+pub fn extract_sentences_with_v12_flags(
+    sentences: &[(&str, usize)],
+    schema: &OntologySchema,
+    preserve_ko_stems: bool,
+    v11_symbolic_fixes: bool,
+    v12_symbolic_fixes: bool,
+) -> SymbolicResult {
     let cs = CompiledSchema::compile(schema);
     let mut res = SymbolicResult {
         outcomes: vec![SentenceOutcome::Residual; sentences.len()],
@@ -383,6 +393,7 @@ pub fn extract_sentences_with_flags(
                 &mut sent_rels,
                 preserve_ko_stems,
                 v11_symbolic_fixes,
+                v12_symbolic_fixes,
             )
         } else {
             extract_english_sentence(
@@ -1377,6 +1388,7 @@ fn extract_korean_sentence(
     rels: &mut Vec<(String, String, String, String, String)>,
     preserve_ko_stems: bool,
     v11_symbolic_fixes: bool,
+    v12_symbolic_fixes: bool,
 ) -> bool {
     let noun = |raw| {
         if preserve_ko_stems {
@@ -1975,18 +1987,20 @@ fn extract_korean_sentence(
         }
     }
     if let Some((proj_raw, rest)) = split_ko_topic(s) {
-        let rest = rest.strip_prefix("핵심 도구로 ").unwrap_or(rest);
-        if let Some(prod_raw) = strip_ko_use_verb(rest) {
-            if push_rel(
-                ents,
-                rels,
-                &cs.rel_uses,
-                &cs.ty_proj,
-                noun(proj_raw),
-                &cs.ty_prod,
-                strip_ko_particle(prod_raw),
-            ) {
-                return true;
+        if !v12_symbolic_fixes || !rest.contains(',') {
+            let rest = rest.strip_prefix("핵심 도구로 ").unwrap_or(rest);
+            if let Some(prod_raw) = strip_ko_use_verb(rest) {
+                if push_rel(
+                    ents,
+                    rels,
+                    &cs.rel_uses,
+                    &cs.ty_proj,
+                    noun(proj_raw),
+                    &cs.ty_prod,
+                    strip_ko_particle(prod_raw),
+                ) {
+                    return true;
+                }
             }
         }
     }

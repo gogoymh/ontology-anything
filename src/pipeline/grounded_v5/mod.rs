@@ -112,6 +112,10 @@ pub struct GroundedV5Config {
     pub v11_symbolic_fixes: bool,
     /// See `GroundedV3Config::tie_break_transcript_only`. Off for v5-v10.
     pub tie_break_transcript_only: bool,
+    /// See `GroundedV3Config::v12_symbolic_fixes`. Off for v5-v11.
+    pub v12_symbolic_fixes: bool,
+    /// See `GroundedV3Config::v12_structured_headers`. Off for v5-v11.
+    pub v12_structured_headers: bool,
 }
 
 impl Default for GroundedV5Config {
@@ -139,6 +143,8 @@ impl Default for GroundedV5Config {
             tie_break_all_types: false,
             v11_symbolic_fixes: false,
             tie_break_transcript_only: false,
+            v12_symbolic_fixes: false,
+            v12_structured_headers: false,
         }
     }
 }
@@ -180,6 +186,8 @@ impl GroundedV5Strategy {
             tie_break_all_types: cfg.tie_break_all_types,
             v11_symbolic_fixes: cfg.v11_symbolic_fixes,
             tie_break_transcript_only: cfg.tie_break_transcript_only,
+            v12_symbolic_fixes: cfg.v12_symbolic_fixes,
+            v12_structured_headers: cfg.v12_structured_headers,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
@@ -254,11 +262,12 @@ impl GroundedV5Strategy {
             }
             return self.cfg.enable_symbolic_fast_path
                 && options.schema_mode == SchemaMode::Strict
-                && symbolic::extract_sentences_with_flags(
+                && symbolic::extract_sentences_with_v12_flags(
                     &sents,
                     schema,
                     self.cfg.fix_ko_particle_strip,
                     self.cfg.v11_symbolic_fixes,
+                    self.cfg.v12_symbolic_fixes,
                 )
                     .outcomes
                     .iter()
@@ -267,11 +276,12 @@ impl GroundedV5Strategy {
         if self.cfg.enable_symbolic_fast_path && options.schema_mode == SchemaMode::Strict {
             let sents = collect_prose_sentences(&text);
             if !sents.is_empty() {
-                let sym = symbolic::extract_sentences_with_flags(
+                let sym = symbolic::extract_sentences_with_v12_flags(
                     &sents,
                     schema,
                     self.cfg.fix_ko_particle_strip,
                     self.cfg.v11_symbolic_fixes,
+                    self.cfg.v12_symbolic_fixes,
                 );
                 if sym.outcomes.iter().all(|o| *o != SentenceOutcome::Residual) {
                     return true;
@@ -712,7 +722,13 @@ impl GroundedV5Strategy {
     ) -> Vec<structured::HeaderMapping> {
         let mut mappings: Vec<structured::HeaderMapping> = tables
             .iter()
-            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .map(|t| {
+                if self.cfg.v12_structured_headers {
+                    structured::deterministic_mapping_v12(&t.headers, schema)
+                } else {
+                    structured::deterministic_mapping(&t.headers, schema)
+                }
+            })
             .collect();
         let ask = structured::mapping_question(tables, &mappings, schema);
         if ask.is_empty() {
@@ -921,11 +937,12 @@ impl GroundedV5Strategy {
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
         if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict && !all_sents.is_empty()
         {
-            let sym = symbolic::extract_sentences_with_flags(
+            let sym = symbolic::extract_sentences_with_v12_flags(
                 &all_sents,
                 &schema,
                 self.cfg.fix_ko_particle_strip,
                 self.cfg.v11_symbolic_fixes,
+                self.cfg.v12_symbolic_fixes,
             );
             let mut sym_map: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {

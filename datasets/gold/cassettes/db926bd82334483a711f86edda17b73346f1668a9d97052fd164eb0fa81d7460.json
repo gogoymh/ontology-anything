@@ -1,0 +1,13 @@
+{
+  "key": "db926bd82334483a711f86edda17b73346f1668a9d97052fd164eb0fa81d7460",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "006296c93f721e5626d8c0d1b9b56866fa6ac96e88a9bd4d52e88efc8cc982c9",
+  "content": "+E|n1|Project|등대|s1\n+E|n2|Organization|한결소프트웨어|s1,s2\n-R|R1\n-R|R2\n-R|R3\n+R|PART_OF|n1|n2|s1\n+R|USES|n1|E1|s1\n+R|DEVELOPS|n2|E1|s2",
+  "prompt_tokens": 983,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 1437,
+  "reported_cost_usd": 0.0007825,
+  "recorded_at": "2026-12-08T06:54:11.955931+00:00"
+}

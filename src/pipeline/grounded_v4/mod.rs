@@ -147,6 +147,8 @@ impl GroundedV4Strategy {
             tie_break_all_types: false,
             v11_symbolic_fixes: false,
             tie_break_transcript_only: false,
+            v12_symbolic_fixes: false,
+            v12_structured_headers: false,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
