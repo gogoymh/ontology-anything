@@ -54,6 +54,42 @@ pub struct CompletionResponse {
     pub reported_cost_usd: Option<f64>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TopTokenLogprob {
+    pub token: String,
+    pub logprob: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TokenLogprob {
+    pub token: String,
+    pub logprob: f64,
+    #[serde(default)]
+    pub top_logprobs: Vec<TopTokenLogprob>,
+}
+
+#[derive(Debug, Clone)]
+pub struct DecisionRequest {
+    pub system_prompt: String,
+    pub user_prompt: String,
+    pub model: String,
+    pub max_tokens: u32,
+    pub logprobs: bool,
+    pub top_logprobs: Option<u8>,
+    pub temperature: Option<f32>,
+}
+
+#[derive(Debug, Clone)]
+pub struct DecisionResponse {
+    pub content: String,
+    pub model_used: String,
+    pub token_logprobs: Vec<TokenLogprob>,
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub cached_tokens: u64,
+    pub reported_cost_usd: Option<f64>,
+}
+
 #[async_trait]
 pub trait ModelProvider: Send + Sync {
     fn name(&self) -> &str;
@@ -65,6 +101,33 @@ pub trait ModelProvider: Send + Sync {
     fn default_model_for(&self, modality: Modality) -> String;
 
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
+
+    /// Closed-set decision / verification / calibrated logprob scoring call.
+    /// Providers that natively support token logprobs (e.g. OpenRouter, Cassette)
+    /// override this to populate `token_logprobs`.
+    async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
+        let resp = self
+            .complete(CompletionRequest {
+                modality: Modality::Text,
+                system_prompt: request.system_prompt,
+                user_prompt: request.user_prompt,
+                images: vec![],
+                audio: None,
+                json_schema: None,
+                model_override: Some(request.model),
+                temperature: request.temperature,
+            })
+            .await?;
+        Ok(DecisionResponse {
+            content: resp.content,
+            model_used: resp.model_used,
+            token_logprobs: Vec::new(),
+            prompt_tokens: resp.prompt_tokens,
+            completion_tokens: resp.completion_tokens,
+            cached_tokens: resp.cached_tokens,
+            reported_cost_usd: resp.reported_cost_usd,
+        })
+    }
 }
 
 #[derive(Default)]

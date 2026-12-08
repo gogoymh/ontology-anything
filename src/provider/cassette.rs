@@ -17,10 +17,14 @@ use tracing::{info, warn};
 use crate::bench::prices::PriceTable;
 use crate::error::{EngineError, Result};
 use crate::ir::Modality;
-use crate::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use crate::provider::{
+    CompletionRequest, CompletionResponse, DecisionRequest, DecisionResponse, ModelProvider,
+    ProviderCapabilities, TokenLogprob,
+};
 
 /// Bump when the hashing scheme changes; old cassettes then miss loudly.
 const KEY_VERSION: &str = "cassette-v1";
+const DECISION_KEY_VERSION: &str = "decision-v1";
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum CassetteMode {
@@ -36,6 +40,8 @@ pub struct Cassette {
     /// BLAKE3 of system + user prompt, to tell a prompt change from a model change.
     pub prompt_hash: String,
     pub content: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub token_logprobs: Vec<TokenLogprob>,
     pub prompt_tokens: u64,
     #[serde(default)]
     pub cached_tokens: u64,
@@ -137,6 +143,31 @@ impl CassetteProvider {
     }
 
     fn prompt_hash(req: &CompletionRequest) -> String {
+        let mut h = blake3::Hasher::new();
+        h.update(req.system_prompt.as_bytes());
+        h.update(&[0]);
+        h.update(req.user_prompt.as_bytes());
+        h.finalize().to_hex().to_string()
+    }
+
+    pub fn decision_request_key(req: &DecisionRequest) -> String {
+        let mut h = blake3::Hasher::new();
+        let mut field = |bytes: &[u8]| {
+            h.update(&(bytes.len() as u64).to_le_bytes());
+            h.update(bytes);
+        };
+        field(DECISION_KEY_VERSION.as_bytes());
+        field(req.model.as_bytes());
+        field(&req.max_tokens.to_le_bytes());
+        field(&[u8::from(req.logprobs)]);
+        field(format!("{:?}", req.top_logprobs).as_bytes());
+        field(format!("{:?}", req.temperature).as_bytes());
+        field(req.system_prompt.as_bytes());
+        field(req.user_prompt.as_bytes());
+        h.finalize().to_hex().to_string()
+    }
+
+    fn decision_prompt_hash(req: &DecisionRequest) -> String {
         let mut h = blake3::Hasher::new();
         h.update(req.system_prompt.as_bytes());
         h.update(&[0]);
@@ -255,6 +286,7 @@ impl ModelProvider for CassetteProvider {
             model_used: resp.model_used.clone(),
             prompt_hash,
             content: resp.content.clone(),
+            token_logprobs: Vec::new(),
             prompt_tokens: resp.prompt_tokens,
             cached_tokens: resp.cached_tokens,
             completion_tokens: resp.completion_tokens,
@@ -272,6 +304,82 @@ impl ModelProvider for CassetteProvider {
             latency_ms,
             cost_usd = charged,
             "cassette recorded from live provider"
+        );
+        Ok(resp)
+    }
+
+    async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
+        let key = Self::decision_request_key(&request);
+
+        if let Some(c) = Self::load(&self.dir, &key) {
+            self.account(&c.model_used, &c);
+            info!(cassette = %key, model = %c.model_used, "decision cassette replay hit");
+            if self.simulate_latency && c.latency_ms > 0 {
+                tokio::time::sleep(Duration::from_millis(c.latency_ms)).await;
+            }
+            return Ok(DecisionResponse {
+                content: c.content,
+                model_used: c.model_used,
+                token_logprobs: c.token_logprobs,
+                prompt_tokens: c.prompt_tokens,
+                completion_tokens: c.completion_tokens,
+                cached_tokens: c.cached_tokens,
+                reported_cost_usd: c.reported_cost_usd,
+            });
+        }
+
+        let budget = match self.mode {
+            CassetteMode::Replay => {
+                self.usage.lock().unwrap().misses.push(key.clone());
+                warn!(cassette = %key, model = %request.model, "decision cassette miss in replay mode");
+                return Err(EngineError::Provider(format!(
+                    "cassette miss: no recorded decision response for request {key} (model {}, prompt {}); \
+                     re-record with `ontology_bench --live --budget-usd 5`",
+                    request.model,
+                    &Self::decision_prompt_hash(&request)[..16]
+                )));
+            }
+            CassetteMode::Record { budget_usd } => budget_usd,
+        };
+
+        let spent = self.live_spent_usd();
+        if spent >= budget {
+            return Err(EngineError::Provider(format!(
+                "live recording budget exhausted: spent ${spent:.4} of ${budget:.2}"
+            )));
+        }
+
+        let prompt_hash = Self::decision_prompt_hash(&request);
+        let model_requested = request.model.clone();
+        let started = Instant::now();
+        let resp = self.inner.decide(request).await?;
+        let latency_ms = started.elapsed().as_millis() as u64;
+
+        let cassette = Cassette {
+            key: key.clone(),
+            model_requested,
+            model_used: resp.model_used.clone(),
+            prompt_hash,
+            content: resp.content.clone(),
+            token_logprobs: resp.token_logprobs.clone(),
+            prompt_tokens: resp.prompt_tokens,
+            cached_tokens: resp.cached_tokens,
+            completion_tokens: resp.completion_tokens,
+            latency_ms,
+            reported_cost_usd: resp.reported_cost_usd,
+            recorded_at: chrono::Utc::now().to_rfc3339(),
+        };
+        self.write_cassette(&cassette)?;
+        let table_cost = self.account(&cassette.model_used, &cassette);
+        let charged = resp.reported_cost_usd.unwrap_or(0.0).max(table_cost);
+        *self.live_spent_usd.lock().unwrap() += charged;
+        info!(
+            cassette = %key,
+            model = %cassette.model_used,
+            latency_ms,
+            cost_usd = charged,
+            logprobs = cassette.token_logprobs.len(),
+            "decision cassette recorded from live provider"
         );
         Ok(resp)
     }

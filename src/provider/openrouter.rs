@@ -9,7 +9,10 @@ use tracing::{debug, warn};
 use crate::config::OpenRouterConfig;
 use crate::error::{EngineError, Result};
 use crate::ir::Modality;
-use crate::provider::{CompletionRequest, CompletionResponse, ModelProvider, ProviderCapabilities};
+use crate::provider::{
+    CompletionRequest, CompletionResponse, DecisionRequest, DecisionResponse, ModelProvider,
+    ProviderCapabilities, TokenLogprob, TopTokenLogprob,
+};
 
 pub struct OpenRouterProvider {
     config: OpenRouterConfig,
@@ -177,6 +180,134 @@ impl OpenRouterProvider {
             reported_cost_usd,
         })
     }
+
+    async fn decide_once(
+        &self,
+        model: &str,
+        api_key: &str,
+        req: &DecisionRequest,
+    ) -> std::result::Result<DecisionResponse, CallFailure> {
+        let url = format!(
+            "{}/chat/completions",
+            self.config.base_url.trim_end_matches('/')
+        );
+        let mut payload = json!({
+            "model": model,
+            "temperature": req.temperature.unwrap_or(0.0),
+            "max_tokens": req.max_tokens,
+            "messages": [
+                { "role": "system", "content": req.system_prompt },
+                { "role": "user", "content": req.user_prompt }
+            ],
+            "usage": { "include": true }
+        });
+        if req.logprobs {
+            payload["logprobs"] = json!(true);
+            if let Some(top_k) = req.top_logprobs {
+                payload["top_logprobs"] = json!(top_k);
+            }
+        }
+
+        let resp = self
+            .client
+            .post(&url)
+            .bearer_auth(api_key)
+            .header("HTTP-Referer", "https://ontology-anything.local")
+            .header("X-Title", "ontology-engine")
+            .json(&payload)
+            .send()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("network/timeout error: {e}")))?;
+
+        let status = resp.status();
+        let text = resp
+            .text()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
+
+        if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
+            return Err(CallFailure::Retryable(format!(
+                "OpenRouter HTTP {} for decision model '{}'",
+                status.as_u16(),
+                model
+            )));
+        }
+
+        if !status.is_success() {
+            return Err(CallFailure::Fatal(format!(
+                "OpenRouter HTTP {} for decision model '{}': {}",
+                status.as_u16(),
+                model,
+                truncate(&text, 300)
+            )));
+        }
+
+        let parsed: Value = serde_json::from_str(&text)
+            .map_err(|e| CallFailure::Fatal(format!("invalid JSON from OpenRouter: {e}")))?;
+
+        let choice = &parsed["choices"][0];
+        let message = &choice["message"];
+        if !message.is_object() {
+            return Err(CallFailure::Fatal(
+                "OpenRouter decision response missing choices[0].message".to_string(),
+            ));
+        }
+        let content = match &message["content"] {
+            Value::String(s) => s.clone(),
+            Value::Null => String::new(),
+            _ => {
+                return Err(CallFailure::Fatal(
+                    "OpenRouter decision response missing choices[0].message.content".to_string(),
+                ))
+            }
+        };
+
+        let mut token_logprobs = Vec::new();
+        if let Some(arr) = choice["logprobs"]["content"].as_array() {
+            for item in arr {
+                let Some(tok) = item["token"].as_str() else {
+                    continue;
+                };
+                let lp = item["logprob"].as_f64().unwrap_or(0.0);
+                let top = item["top_logprobs"]
+                    .as_array()
+                    .map(|tops| {
+                        tops.iter()
+                            .filter_map(|t| {
+                                Some(TopTokenLogprob {
+                                    token: t["token"].as_str()?.to_string(),
+                                    logprob: t["logprob"].as_f64()?,
+                                })
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                token_logprobs.push(TokenLogprob {
+                    token: tok.to_string(),
+                    logprob: lp,
+                    top_logprobs: top,
+                });
+            }
+        }
+
+        let prompt_tokens = parsed["usage"]["prompt_tokens"].as_u64().unwrap_or(0);
+        let completion_tokens = parsed["usage"]["completion_tokens"].as_u64().unwrap_or(0);
+        let cached_tokens = parsed["usage"]["prompt_tokens_details"]["cached_tokens"]
+            .as_u64()
+            .unwrap_or(0);
+        let reported_cost_usd = parsed["usage"]["cost"].as_f64();
+        let model_used = parsed["model"].as_str().unwrap_or(model).to_string();
+
+        Ok(DecisionResponse {
+            content,
+            model_used,
+            token_logprobs,
+            prompt_tokens,
+            completion_tokens,
+            cached_tokens,
+            reported_cost_usd,
+        })
+    }
 }
 
 enum CallFailure {
@@ -263,6 +394,43 @@ impl ModelProvider for OpenRouterProvider {
         Err(EngineError::Provider(format!(
             "all OpenRouter models failed: {}",
             errors.join(" | ")
+        )))
+    }
+
+    async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
+        let api_key = self.config.resolve_api_key().ok_or_else(|| {
+            EngineError::Provider(format!(
+                "OpenRouter API key not configured (set {} env var)",
+                self.config.api_key_env
+            ))
+        })?;
+
+        let max_retries = self.config.max_retries.max(1);
+        let base_ms = self.config.base_backoff_ms.max(10);
+        let mut last_err = String::new();
+
+        for attempt in 0..max_retries {
+            debug!(model = %request.model, attempt = attempt + 1, "calling OpenRouter decision model");
+            match self.decide_once(&request.model, &api_key, &request).await {
+                Ok(resp) => return Ok(resp),
+                Err(CallFailure::Retryable(msg)) => {
+                    last_err = msg.clone();
+                    warn!(model = %request.model, attempt = attempt + 1, error = %msg, "retryable OpenRouter decision error");
+                    if attempt + 1 < max_retries {
+                        let exp = base_ms.saturating_mul(1u64 << attempt.min(6));
+                        let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
+                        tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                    }
+                }
+                Err(CallFailure::Fatal(msg)) => {
+                    return Err(EngineError::Provider(msg));
+                }
+            }
+        }
+
+        Err(EngineError::Provider(format!(
+            "OpenRouter decision model '{}' failed: {last_err}",
+            request.model
         )))
     }
 }
