@@ -29,7 +29,7 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v12" {
+    if d == "grounded_v13" {
         assert!(readme.contains("**Pass 2: glean and critique.**"));
         assert!(readme.contains("`closure_v5`"));
         assert!(readme.contains("**Media consensus.**"));
@@ -44,6 +44,7 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("`Canada` inside `Liberal Party of Canada`"));
         assert!(readme.contains("`Engineer Ingrid Holm`"));
         assert!(readme.contains("**Stage-4 adversarial evidence adjudication.**"));
+        assert!(readme.contains("**Stage-5 cross-family adjudication & calibrated logprob Decision Model.**"));
         assert!(readme.contains("scripts/next_version.sh"));
     }
 }
@@ -54,7 +55,7 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v12" {
+    if d == "grounded_v13" {
         assert!(skill.contains("Pass 2"));
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
@@ -67,6 +68,8 @@ fn skill_names_the_default_strategy() {
         assert!(skill.contains("leading title"));
         assert!(skill.contains("three consecutive sentences"));
         assert!(skill.contains("Stage-4 adversarial evidence adjudicator"));
+        assert!(skill.contains("Stage-5 cross-family decision stage"));
+        assert!(skill.contains("calibrated logprob Decision Model"));
     }
 }
 
@@ -76,7 +79,7 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v12" {
+    if d == "grounded_v13" {
         for stage in [
             "Pass 1 · extract",
             "Pass 2 · glean &amp; critic",
@@ -85,8 +88,8 @@ fn how_it_works_figure_shows_the_default_strategy() {
             "source-ordered",
             "second hearing",
             "transcript-only 3rd hearing settles disputes",
-            "Glean &amp; adjudicate",
-            "Stage-4 adversarial critic",
+            "Glean &amp; decide",
+            "Stage-4/5 + logprob Decision Model",
             "Pronouns, nested &amp; ungrounded go to held",
         ] {
             assert!(html.contains(stage), "figure lacks {stage}");

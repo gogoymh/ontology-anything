@@ -1,0 +1,197 @@
+{
+  "key": "11b96556e25a5cb0654c5e4417900d167fb40e96bf08b9d5621d4814f0981223",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "8971e677e11d28efc6335dd991b9b25ec40570136ea9d2009c7146b9763cb672",
+  "content": "R1=N  \nR2=N",
+  "token_logprobs": [
+    {
+      "token": "R",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "R",
+          "logprob": 0.0
+        },
+        {
+          "token": " R",
+          "logprob": -19.75
+        },
+        {
+          "token": "``",
+          "logprob": -25.0
+        },
+        {
+          "token": "N",
+          "logprob": -25.0
+        },
+        {
+          "token": "H",
+          "logprob": -27.375
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -22.0
+        },
+        {
+          "token": "01",
+          "logprob": -24.25
+        },
+        {
+          "token": "0",
+          "logprob": -27.125
+        },
+        {
+          "token": "11",
+          "logprob": -27.375
+        }
+      ]
+    },
+    {
+      "token": "=N",
+      "logprob": -0.00193023681640625,
+      "top_logprobs": [
+        {
+          "token": "=N",
+          "logprob": -0.00193023681640625
+        },
+        {
+          "token": "=",
+          "logprob": -6.251930236816406
+        },
+        {
+          "token": "=W",
+          "logprob": -17.626930236816406
+        },
+        {
+          "token": ":N",
+          "logprob": -17.751930236816406
+        },
+        {
+          "token": "=M",
+          "logprob": -18.126930236816406
+        }
+      ]
+    },
+    {
+      "token": "  \n",
+      "logprob": -0.011077880859375,
+      "top_logprobs": [
+        {
+          "token": "  \n",
+          "logprob": -0.011077880859375
+        },
+        {
+          "token": "\n",
+          "logprob": -4.511077880859375
+        },
+        {
+          "token": "   \n",
+          "logprob": -10.511077880859377
+        },
+        {
+          "token": " \n",
+          "logprob": -12.636077880859377
+        },
+        {
+          "token": "    \n",
+          "logprob": -13.886077880859377
+        }
+      ]
+    },
+    {
+      "token": "R",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "R",
+          "logprob": 0.0
+        },
+        {
+          "token": " R",
+          "logprob": -21.5
+        },
+        {
+          "token": "W",
+          "logprob": -32.0
+        },
+        {
+          "token": "\tR",
+          "logprob": -32.125
+        },
+        {
+          "token": "Ｒ",
+          "logprob": -32.5
+        }
+      ]
+    },
+    {
+      "token": "2",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "2",
+          "logprob": 0.0
+        },
+        {
+          "token": "1",
+          "logprob": -17.25
+        },
+        {
+          "token": "₂",
+          "logprob": -22.625
+        },
+        {
+          "token": "²",
+          "logprob": -24.5
+        },
+        {
+          "token": "<",
+          "logprob": -25.25
+        }
+      ]
+    },
+    {
+      "token": "=N",
+      "logprob": -0.5759620666503906,
+      "top_logprobs": [
+        {
+          "token": "=N",
+          "logprob": -0.5759620666503906
+        },
+        {
+          "token": "=",
+          "logprob": -0.8259620666503906
+        },
+        {
+          "token": "=W",
+          "logprob": -11.95096206665039
+        },
+        {
+          "token": "=M",
+          "logprob": -12.95096206665039
+        },
+        {
+          "token": "=A",
+          "logprob": -13.20096206665039
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 583,
+  "cached_tokens": 0,
+  "completion_tokens": 7,
+  "latency_ms": 848,
+  "reported_cost_usd": 0.00009165,
+  "recorded_at": "2026-12-08T08:21:38.407522+00:00"
+}

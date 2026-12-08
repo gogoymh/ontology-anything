@@ -14,7 +14,7 @@
 
 ### 0.1 Summary (`grounded_v12` vs earlier strategies)
 
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | `grounded_v5` (v5) | `grounded_v6` (v6) | `grounded_v7` (v7) | `grounded_v8` (v8) | `grounded_v9` (v9) | `grounded_v10` (v10) | `grounded_v11` (v11) | **`grounded_v12` (default)** | v12 vs v2 | v12 vs v1 |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | `grounded_v5` (v5) | `grounded_v6` (v6) | `grounded_v7` (v7) | `grounded_v8` (v8) | `grounded_v9` (v9) | `grounded_v10` (v10) | `grounded_v11` (v11) | `grounded_v12` (v12) | v12 vs v2 | v12 vs v1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | 0.0000% (0 / 46,420) | 0.0000% (0 / 46,427) | 0.0000% (0 / 46,418) | 0.0000% (0 / 46,434) | 0.0000% (0 / 46,454) | 0.0000% (0 / 46,465) | 0.0000% (0 / 46,462) | 0.0000% (0 / 46,401) | 0.0000% (0 / 46,388) | **0.0000%** (0 / 46,503) | **∞× lower** | **∞× lower** |
 | **Entity Precision / Recall / F1** | 0.777 / 0.693 / 0.732 | 0.990 / 0.892 / 0.938 | 0.992 / 0.993 / 0.992 | 0.992 / 0.993 / 0.992 | 0.992 / 0.993 / 0.992 | 0.992 / 0.993 / 0.992 | 0.992 / 0.993 / 0.993 | 0.992 / 0.993 / 0.993 | 0.992 / 0.993 / 0.993 | 0.999 / 0.997 / 0.998 | 1.000 / 0.997 / 0.999 | **1.000 / 1.000 / 1.000** | **+0.062** | **+0.268** |
@@ -88,7 +88,7 @@ Every number in this table is deterministic, cold latency and $E$ included. Time
 
 ---
 
-## 0-open. Public Benchmarks: Re-DocRED, KLUE-NER, CrossRE and RED-FM (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3` vs `grounded_v4` vs `grounded_v5` vs `grounded_v6` vs `grounded_v7` vs `grounded_v8` vs `grounded_v9` vs `grounded_v10` vs `grounded_v11` vs `grounded_v12`)
+## 0-open. Public Benchmarks: Re-DocRED, KLUE-NER, CrossRE and RED-FM (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3` vs `grounded_v4` vs `grounded_v5` vs `grounded_v6` vs `grounded_v7` vs `grounded_v8` vs `grounded_v9` vs `grounded_v10` vs `grounded_v11` vs `grounded_v12` vs `grounded_v13`)
 
 `datasets/gold` is self-authored. `datasets/open` holds documents and labels from four established, human-annotated public benchmarks across seven languages, so anyone can reproduce and compare the scores.
 
@@ -99,7 +99,7 @@ Every number in this table is deterministic, cold latency and $E$ included. Time
 | [CrossRE](https://github.com/mainlp/CrossRE) (Bassignana & Plank, 2022; added in `datasets/open` v1.1.0) | GPL-3.0 (annotations; CrossNER entity labels MIT), English Wikipedia text (CC BY-SA); commercial use allowed | `crossre_data/{politics,science,music,literature,ai}-test.json` in file order, 5 sentences per doc, first 10 docs of each domain: 50 test docs (250 sentences, 790 entities, 145 relations); first 2 docs of each `*-dev.json`: 10 dev docs. The news domain is left out because its text is CoNLL-2003 Reuters | person, researcher, scientist, writer, musicalartist, politician → Person; organisation, university, band, politicalparty → Organization; location, country → Location (misc, award, election, album, field and the other domain types dropped). Relations between them: `physical` and `part-of` Location→Location → `WITHIN`, `physical` Organization→Location → `LOCATED_IN`, `role` and `part-of` Person→Organization → `WORKS_FOR`, `part-of` Organization→Organization → `SUBSIDIARY_OF`; every other label dropped |
 | [RED-FM](https://huggingface.co/datasets/Babelscape/REDFM) (Huguet Cabot et al., 2023; added in `datasets/open` v1.2.0) | CC BY-SA 4.0; commercial use allowed | `data/{test,dev}.{de,es,fr,it,zh}.jsonl` in file order: first 10 docs of each language's test split (50 test docs, 155 entities, 36 relations) and first 2 of each dev split (10 dev docs) | PER/ORG/LOC entities grouped by Wikidata URI → Person/Organization/Location; Wikidata relations between them mapped to the 9 schema relations (plus P276 Location→Location → `WITHIN`); every other label dropped |
 
-The test split has 200 documents (1,942 gold entities, 822 gold relations). CrossRE covers five English domains at the sentence level, and RED-FM adds five non-English languages (German, Spanish, French, Italian, Chinese) with Wikidata relations. Selection is fixed by file order. No document was added or dropped based on any strategy's output. `scripts/build_open_bench.py` rebuilds the split from the downloaded source files. Real OpenRouter responses are stored in `datasets/open/cassettes` so the comparison replays offline and gives the same numbers every time (`map_reduce_v1`, `grounded_v4`, `grounded_v5`, `grounded_v6`, `grounded_v7`, `grounded_v8`, `grounded_v9`, `grounded_v10`, `grounded_v11` and `grounded_v12` all use `google/gemini-3-flash-preview`; `grounded_v2` and `grounded_v3` use `google/gemini-2.5-flash-lite`).
+The test split has 200 documents (1,942 gold entities, 822 gold relations). CrossRE covers five English domains at the sentence level, and RED-FM adds five non-English languages (German, Spanish, French, Italian, Chinese) with Wikidata relations. Selection is fixed by file order. No document was added or dropped based on any strategy's output. `scripts/build_open_bench.py` rebuilds the split from the downloaded source files. Real OpenRouter responses are stored in `datasets/open/cassettes` so the comparison replays offline and gives the same numbers every time (`map_reduce_v1`, `grounded_v4`–`grounded_v12` use `google/gemini-3-flash-preview`; `grounded_v13` adds a Stage-5 cross-family adjudicator `openai/gpt-5.6-luna` and a confidence-routed calibrated logprob Decision Model `openai/gpt-4o-mini` via `ModelProvider::decide()`; `grounded_v2` and `grounded_v3` use `google/gemini-2.5-flash-lite`).
 
 **Scoring.** Entity and relation F1 use the same exact matcher as the gold suite (`src/bench/accuracy.rs`): same type and a normalized name or alias in common. *Relaxed* entity F1 also accepts a predicted name that contains the gold name or sits inside it, which separates boundary differences (`박씨` vs gold `박`, `유시진 대위` vs `유시진`) from real misses. UFR counts output facts with no gold match that the source text does not mention either.
 
@@ -149,10 +149,14 @@ The test split has 200 documents (1,942 gold entities, 822 gold relations). Cros
 | `grounded_v11` | klue_ner | 0.863 / 0.798 / 0.829 | 0.851 | — | **0.000%** (0 / 388) |
 | `grounded_v11` | crossre | 0.756 / 0.810 / 0.782 | 0.809 | 0.224 / 0.600 / 0.326 | **0.000%** (0 / 1,235) |
 | `grounded_v11` | redfm | 0.570 / 0.845 / 0.681 | 0.722 | 0.110 / 0.528 / 0.182 | **0.000%** (0 / 403) |
-| **`grounded_v12` (default)** | redocred | **0.932 / 0.826 / 0.876** | **0.887** | **0.674 / 0.484 / 0.563** | **0.000%** (0 / 1,050) |
-| **`grounded_v12` (default)** | klue_ner | **0.889 / 0.776 / 0.829** | **0.852** | — | **0.000%** (0 / 352) |
-| **`grounded_v12` (default)** | crossre | **0.811 / 0.794 / 0.802** | **0.830** | **0.246 / 0.531 / 0.336** | **0.000%** (0 / 1,086) |
-| **`grounded_v12` (default)** | redfm | **0.585 / 0.845 / 0.691** | **0.734** | **0.136 / 0.528 / 0.216** | **0.000%** (0 / 364) |
+| `grounded_v12` | redocred | 0.932 / 0.826 / 0.876 | 0.887 | 0.674 / 0.484 / 0.563 | **0.000%** (0 / 1,050) |
+| `grounded_v12` | klue_ner | 0.889 / 0.776 / 0.829 | 0.852 | — | **0.000%** (0 / 352) |
+| `grounded_v12` | crossre | 0.811 / 0.794 / 0.802 | 0.830 | 0.246 / 0.531 / 0.336 | **0.000%** (0 / 1,086) |
+| `grounded_v12` | redfm | 0.585 / 0.845 / 0.691 | 0.734 | 0.136 / 0.528 / 0.216 | **0.000%** (0 / 364) |
+| **`grounded_v13` (default)** | redocred | **0.932 / 0.826 / 0.876** | **0.887** | **0.677 / 0.484 / 0.564** | **0.000%** (0 / 1,048) |
+| **`grounded_v13` (default)** | klue_ner | **0.895 / 0.773 / 0.830** | **0.853** | — | **0.000%** (0 / 348) |
+| **`grounded_v13` (default)** | crossre | **0.815 / 0.794 / 0.804** | **0.833** | **0.248 / 0.531 / 0.338** | **0.000%** (0 / 1,079) |
+| **`grounded_v13` (default)** | redfm | **0.587 / 0.845 / 0.693** | **0.735** | **0.138 / 0.528 / 0.218** | **0.000%** (0 / 361) |
 
 **Findings.**
 - `grounded_v2` and `grounded_v3` kept 0% UFR on open data, but regressed on recognition (`0.697` vs `0.711` on Re-DocRED entities; `0.553` vs `0.696` on KLUE-NER) because of under-powered lite-model prose routing, strict span-3 literal relation filtering that dropped pronominal coreference, unparsed merged-id lines (`E1|...`), and missing entity-boundary guidance.
@@ -207,6 +211,13 @@ The test split has 200 documents (1,942 gold entities, 822 gold relations). Cros
   - **RED-FM**: entity F1 `0.681` → **`0.691`** (+1.1pp; precision `0.570` → **`0.585`**), relation F1 `0.182` → **`0.216`** (+3.4pp; precision `0.110` → **`0.136`**), **0.000% UFR** (0 / 364).
   - On `datasets/gold` v3.0.0, `structured` rises from `0.997` / `0.997` to **`1.000` / `1.000`** and `text` from `1.000` / `0.999` to **`1.000` / `1.000`**, with **0** unsupported facts (0 / 46,503). Overall: **1.000 Entity F1** (`0.9998`), **1.000 Relation F1** (`0.9996`), **0.55 MiB peak heap**, **Efficiency Index `E = 19,066.3×` vs v2 / `3,490,818.5×` vs v1**, and conservative **Quality Index `Q = 330,891.8×` vs v2 / `497,113,375.7×` vs v1** (`--accuracy --efficiency --strategy grounded_v12 --check` PASS).
   - Cost on open documents is `$0.003621` (**1.7× cheaper** than `map_reduce_v1`); gold cost is `$0.000471` per document (**3.4× cheaper** than `grounded_v2`, **75.9× cheaper** than `map_reduce_v1`).
+
+- **`grounded_v13`** evolves the pipeline into a **VLM + LLM + Decision Model** hybrid by extending `ModelProvider` / `OpenRouterProvider` / `CassetteProvider` with native `decide()` token-logprob support and adding Stage-5 (`grounded_v13::decision`) over the `grounded_v12` graph: Stage-5A runs an independent cross-family adjudicator (`openai/gpt-5.6-luna`) to flag unsupported relations (`-R`), unmistakable non-entity `Organization` false positives (`-E`), and recover missed `SUBSIDIARY_OF` and `EDUCATED_AT` relations (`+R`) within the 3-sentence grounding window; Stage-5B uses confidence-based routing to invoke a closed-set calibrated logprob Decision Model (`openai/gpt-4o-mini`, `logprobs=true, top_logprobs=5`) **only** when Stage-5A raises disputed prunable relations, computing `P(KEEP | text, R_k) = sigmoid(logprob("Y") - logprob("N"))` and pruning cross-sentence `LOCATED_IN`/`WORKS_FOR`/`FOUNDED_BY` disputes into `held` only when both models agree (`P(KEEP) < 0.10`), followed by a final zero-UFR grounding check. It passed `scripts/next_version.sh gate grounded_v13 grounded_v12` on `datasets/open` v1.2.0 (200 docs, 4 sources) with zero regressions:
+  - **Re-DocRED**: entity F1 **`0.876`** (relaxed **`0.887`**), relation F1 `0.563` → **`0.564`** (precision `0.674` → **`0.677`**), **0.000% UFR** (0 / 1,048).
+  - **KLUE-NER**: entity F1 `0.829` → **`0.830`** (precision `0.889` → **`0.895`**, relaxed `0.852` → **`0.853`**), **0.000% UFR** (0 / 348).
+  - **CrossRE**: entity F1 `0.802` → **`0.804`** (precision `0.811` → **`0.815`**, relaxed `0.830` → **`0.833`**), relation F1 `0.336` → **`0.338`** (precision `0.246` → **`0.248`**), **0.000% UFR** (0 / 1,079).
+  - **RED-FM**: entity F1 `0.691` → **`0.693`** (precision `0.585` → **`0.587`**, relaxed `0.734` → **`0.735`**), relation F1 `0.216` → **`0.218`** (precision `0.136` → **`0.138`**), **0.000% UFR** (0 / 361).
+  - Overall public benchmark mean score rises `0.6162` → **`0.6177`** (+0.0015) with **0 / 2,836 = `0.000%` UFR** at `$0.004208/doc` (**1.4× cheaper** than `map_reduce_v1`).
 
 > **Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS** (0 failed checks, about 3 s offline replay of 200 test documents). `grounded_v12` is the best strategy on Re-DocRED entity F1 (**0.876**) and relation F1 (**0.563**), KLUE-NER entity F1 (**0.829**, relaxed **0.852**), CrossRE entity F1 (**0.802**), and RED-FM entity F1 (**0.691**), while lifting CrossRE relation F1 to **0.336** and RED-FM relation F1 to **0.216** with **0** unsupported facts out of 2,852 (**0.000% UFR**) across all four public benchmarks at $0.003621 per document.
 
@@ -369,7 +380,7 @@ We submitted 24 distinct payloads (forced cold cache, `SchemaMode::Auto` two-pas
 ### 8.1 Offline Benchmark Provider (`DatasetBenchmarkProvider`)
 
 Offline benchmarks and CI integration tests use **`DatasetBenchmarkProvider`** in `src/dataset.rs` so that performance is reproducible without depending on an external OpenRouter API key or network variability.
-- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v12` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
+- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v13` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
 - It returns deterministic, schema-conforming JSON based on the request's system prompt (`SCHEMA_INDUCTION`, schema type keywords) and modality, and waits asynchronously (`tokio::time::sleep`) for `--simulated-ai-ms` to measure concurrency and cache effects precisely.
 
 ### 8.2 7-Sample Dataset Input Matrix (`datasets/sample/manifest.json`)

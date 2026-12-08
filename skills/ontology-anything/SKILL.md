@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v12` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v13` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,7 +51,7 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v12`. Rust parses tables (including qualified `<qualifier> <alias>`
+The default strategy is `grounded_v13`. Rust parses tables (including qualified `<qualifier> <alias>`
 headers like `office city` and `hq city`) and plain declarative sentences itself (preserving exact
 Korean stems, conjunction clauses, and clause boundaries without greedy cross-comma capture).
 Other prose gets two model passes: Pass 1 extracts, then Pass 2
@@ -83,8 +83,12 @@ audits the post-glean prose graph: graph-degree-guarded `-E` pruning moves unanc
 `Organization` false positives (works, journals, events, TV shows, or lowercase descriptive phrases) to
 `held`, while targeted `-R` adjudication prunes unsupported biographical relations, cross-sentence
 `LOCATED_IN`/`WORKS_FOR` co-occurrence guesses, and distant `WITHIN` links before a final zero-UFR check.
+On top of Stage-4, `grounded_v13` adds a Stage-5 cross-family decision stage: an independent adjudicator
+(`openai/gpt-5.6-luna`) audits the graph and recovers missed `SUBSIDIARY_OF` and `EDUCATED_AT` relations,
+while a confidence-routed calibrated logprob Decision Model (`openai/gpt-4o-mini` via `ModelProvider::decide()`)
+scores disputed cross-sentence relations (`P(KEEP)`) before moving low-agreement links to `held`.
 
-Older strategies (`grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+Older strategies (`grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v4`, or with
 `"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
 
