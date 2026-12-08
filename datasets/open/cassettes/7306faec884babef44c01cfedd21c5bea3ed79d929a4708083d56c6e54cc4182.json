@@ -1,0 +1,13 @@
+{
+  "key": "7306faec884babef44c01cfedd21c5bea3ed79d929a4708083d56c6e54cc4182",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d180c564cf7148c31c3c4581832cf2881bb3d6f3bec6f636f14dc335e8c5a49d",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"FC Lahti\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"FC Lahti\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 264,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Der FC Lahti ist ein Fußballverein\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Lahti\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Lahti\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 264,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"südfinnischen Großstadt Lahti\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Lahden Reipas\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Lahden Reipas\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 264,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Fusion von Lahden Reipas\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"FC Kuusysi\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"FC Kuusysi\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 264,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"dem FC Kuusysi\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1014,
+  "cached_tokens": 0,
+  "completion_tokens": 559,
+  "latency_ms": 3203,
+  "reported_cost_usd": 0.002184,
+  "recorded_at": "2026-12-08T04:22:04.876509+00:00"
+}

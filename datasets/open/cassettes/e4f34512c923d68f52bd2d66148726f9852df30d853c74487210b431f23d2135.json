@@ -1,0 +1,13 @@
+{
+  "key": "e4f34512c923d68f52bd2d66148726f9852df30d853c74487210b431f23d2135",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3788d76d6444fd584e220a293a61fbb8a27a1e4a7b3b01bec0a32c039fd85ae2",
+  "content": "{\"entities\":[{\"id\":\"Microsoft\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"la société américaine Microsoft\"},{\"id\":\"américaine\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"américaine\"},{\"id\":\"Windows\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Windows\"},{\"id\":\"MacOS\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"MacOS\"},{\"id\":\"Android\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Android\"},{\"id\":\"IOS\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"IOS\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Microsoft\",\"target_id\":\"américaine\",\"evidence\":\"la société américaine Microsoft\",\"id\":\"rel_0\",\"properties\":{}}]}",
+  "prompt_tokens": 1191,
+  "cached_tokens": 0,
+  "completion_tokens": 166,
+  "latency_ms": 2071,
+  "reported_cost_usd": 0.0010935,
+  "recorded_at": "2026-12-08T04:22:28.628746+00:00"
+}

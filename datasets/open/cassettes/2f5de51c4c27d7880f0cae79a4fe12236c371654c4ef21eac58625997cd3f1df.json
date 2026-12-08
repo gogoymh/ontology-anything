@@ -1,0 +1,13 @@
+{
+  "key": "2f5de51c4c27d7880f0cae79a4fe12236c371654c4ef21eac58625997cd3f1df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "67c6fc23d52323bb751894db81fd5c464bdf7fd03f1708fa17fefee080ce5450",
+  "content": "+E|n1|Location|Finnland|s1;s2\n-R|R2\n+R|WITHIN|E3|n1|s1\n+R|WITHIN|E2|n1|s1\n+R|LOCATED_IN|E1|n1|s1;s2\n+R|LOCATED_IN|E4|n1|s1\n+R|LOCATED_IN|E5|n1|s1\n+R|WITHIN|E6|n1|s2",
+  "prompt_tokens": 1187,
+  "cached_tokens": 0,
+  "completion_tokens": 121,
+  "latency_ms": 1643,
+  "reported_cost_usd": 0.0009565,
+  "recorded_at": "2026-12-08T04:33:15.963555+00:00"
+}

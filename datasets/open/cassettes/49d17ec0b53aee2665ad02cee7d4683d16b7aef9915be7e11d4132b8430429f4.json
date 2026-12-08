@@ -1,0 +1,13 @@
+{
+  "key": "49d17ec0b53aee2665ad02cee7d4683d16b7aef9915be7e11d4132b8430429f4",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e03c831d4d1fbd5fb13a16985354be0e5658e347676f6107253df525083c1ba9",
+  "content": "E|e1|Location|Les Hauts-de-France|s1\nE|e2|Location|France|s1\nR|WITHIN|e1|e2|s1\nE|e3|Location|Nord-Pas-de-Calais|s2\nE|e4|Location|Picardie|s2\nR|WITHIN|e3|e1|s2\nR|WITHIN|e4|e1|s2",
+  "prompt_tokens": 626,
+  "cached_tokens": 0,
+  "completion_tokens": 104,
+  "latency_ms": 1322,
+  "reported_cost_usd": 0.0001042,
+  "recorded_at": "2026-12-08T04:23:37.077442+00:00"
+}

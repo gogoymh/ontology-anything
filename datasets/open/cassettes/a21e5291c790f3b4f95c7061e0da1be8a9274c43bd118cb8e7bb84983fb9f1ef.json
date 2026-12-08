@@ -1,0 +1,13 @@
+{
+  "key": "a21e5291c790f3b4f95c7061e0da1be8a9274c43bd118cb8e7bb84983fb9f1ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e7e092b2bb7e77839e4fa806d32a7477556b9bdc583a80ca2aa505658d9713f3",
+  "content": "{\"entities\":[{\"id\":\"愛倫·坡\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"愛倫·坡\"],\"evidence\":\"愛倫·坡於1833年所著的短篇小說\"},{\"id\":\"Baltimore Saturday Visiter\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"Baltimore Saturday Visiter\",\"星期六游客报\"],\"evidence\":\"發佈在雜誌 Baltimore Saturday Visiter上\"},{\"id\":\"巴尔的摩\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"巴尔的摩\"],\"evidence\":\"巴尔的摩《星期六游客报》\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Baltimore Saturday Visiter\",\"target_id\":\"巴尔的摩\",\"evidence\":\"巴尔的摩《星期六游客报》\",\"id\":\"rel_0\",\"properties\":{  }}]}",
+  "prompt_tokens": 1231,
+  "cached_tokens": 0,
+  "completion_tokens": 178,
+  "latency_ms": 2261,
+  "reported_cost_usd": 0.0011495,
+  "recorded_at": "2026-12-08T04:21:55.874260+00:00"
+}

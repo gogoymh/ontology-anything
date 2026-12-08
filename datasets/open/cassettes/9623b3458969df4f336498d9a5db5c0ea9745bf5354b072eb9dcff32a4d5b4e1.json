@@ -1,0 +1,13 @@
+{
+  "key": "9623b3458969df4f336498d9a5db5c0ea9745bf5354b072eb9dcff32a4d5b4e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "67a4f1b317ab9102ae0892855820ee62fac81caef348c3758c07277f725d9424",
+  "content": "{\"entities\":[{\"id\":\"INXS\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"INXS\"],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"Australia\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"australiano\"],\"evidence\":\"australiano\"},{\"id\":\"Michael Hutchence\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Michael Hutchence\"],\"evidence\":\"Michael Hutchence\"},{\"id\":\"Andrew Farriss\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Andrew Farriss\"],\"evidence\":\"Andrew Farriss\"},{\"id\":\"Nick Launay\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Nick Launay\"],\"evidence\":\"Nick Launay\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"INXS\",\"target_id\":\"Australia\",\"evidence\":\"grupo australiano de rock INXS\",\"id\":\"INXS_LOCATED_IN_Australia\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Michael Hutchence\",\"target_id\":\"INXS\",\"evidence\":\"La canción fue escrita por Michael Hutchence\",\"id\":\"Michael_Hutchence_WORKS_FOR_INXS\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Andrew Farriss\",\"target_id\":\"INXS\",\"evidence\":\"La canción fue escrita por... Andrew Farriss\",\"id\":\"Andrew_Farriss_WORKS_FOR_INXS\",\"properties\":{}}]}",
+  "prompt_tokens": 1196,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 2691,
+  "reported_cost_usd": 0.001474,
+  "recorded_at": "2026-12-08T04:22:18.558920+00:00"
+}

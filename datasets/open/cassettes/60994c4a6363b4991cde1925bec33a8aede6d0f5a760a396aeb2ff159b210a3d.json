@@ -1,0 +1,13 @@
+{
+  "key": "60994c4a6363b4991cde1925bec33a8aede6d0f5a760a396aeb2ff159b210a3d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "096d44f36bad1caeab5dceeb3eb83ddc0277bc02077536635b561d91f9a5d191",
+  "content": "E|e1|Person|Niall Matter|s1\nE|e2|Location|canadien|s1\nE|e3|Location|Edmonton|s1\nE|e4|Location|Alberta|s1\nE|e5|Location|Canada|s1\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1",
+  "prompt_tokens": 1424,
+  "cached_tokens": 0,
+  "completion_tokens": 124,
+  "latency_ms": 1883,
+  "reported_cost_usd": 0.001084,
+  "recorded_at": "2026-12-08T04:33:07.876140+00:00"
+}

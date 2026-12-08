@@ -1,0 +1,13 @@
+{
+  "key": "1d6e0cf6a732d3432d6617a1d16a93657a8e1bb6c7a422b27e29604f182ae59b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "96f1fe06060c40cf7c69526dd094b35d9e771a03c94484f6c94645e4e6c072fd",
+  "content": "E|e1|Person|Delfim Moreira da Costa Ribeiro|s1,s2,s3,s4,s5,s6,s7,s8,s9|alias=Delfim Moreira\nE|e2|Location|Cristina|s2\nE|e3|Location|Minas Gerais|s2,s3\nE|e4|Location|Santa Rita do Sapucaí|s3\nE|e5|Location|brasilianischer|s3|alias=Brasilien\nE|e6|Person|Epitácio Pessoa|s8\nE|e7|Organization|Partido Republicano Mineiro|s9|alias=PRM\nR|BORN_IN|e1|e2|s1,s2\nR|WITHIN|e2|e3|s2\nR|DIED_IN|e1|e4|s1,s3\nR|WITHIN|e4|e3|s3\nR|CITIZEN_OF|e1|e5|s3\nR|WORKS_FOR|e1|e7|s9",
+  "prompt_tokens": 1423,
+  "cached_tokens": 0,
+  "completion_tokens": 248,
+  "latency_ms": 1924,
+  "reported_cost_usd": 0.0014555,
+  "recorded_at": "2026-12-08T04:32:36.872086+00:00"
+}

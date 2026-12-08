@@ -1,0 +1,13 @@
+{
+  "key": "4fd399a3f1206f44e09f89f8ff87a2afa3015a700670c39de8c11900d5c761bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a34cb98c81b4f05886ca1f7bf7fd912ec2e3de2edbf69cb647a096d310020a3f",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Nikon\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Nikon\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 186,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"japanischen Herstellers Nikon\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"japanischen\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Japan\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 186,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"japanischen\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 800,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 2213,
+  "reported_cost_usd": 0.001261,
+  "recorded_at": "2026-12-08T04:22:04.229655+00:00"
+}

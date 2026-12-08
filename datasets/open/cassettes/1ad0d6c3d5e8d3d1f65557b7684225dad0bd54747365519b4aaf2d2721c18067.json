@@ -1,0 +1,13 @@
+{
+  "key": "1ad0d6c3d5e8d3d1f65557b7684225dad0bd54747365519b4aaf2d2721c18067",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8b9dd1f3917d28d913a9029c5726e5418120ad20d1585e0c5a1b0e162c7b44fa",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Lune\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Lune\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 434,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"la face cachée de la Lune\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"cratère Von Kármán\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"cratère Von Kármán\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 434,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"dans le cratère Von Kármán\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Terre\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Terre\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 434,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"système Terre-Lune\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Chang'e 4\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Chang'e 4\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 434,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"communications entre Chang'e 4 et la Terre\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 570,
+  "latency_ms": 2946,
+  "reported_cost_usd": 0.002221,
+  "recorded_at": "2026-12-08T04:21:55.588110+00:00"
+}

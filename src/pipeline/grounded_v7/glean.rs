@@ -147,9 +147,103 @@ pub struct GleanReport {
     pub duplicates: usize,
 }
 
+/// True when sentence `s` begins with an anaphoric or discourse-continuation cue linking
+/// it to the immediately preceding sentence.
+fn continues_discourse(s: &str) -> bool {
+    let t = s.trim_start();
+    let lower = t.to_lowercase();
+    const CUES: &[&str] = &[
+        "he ",
+        "she ",
+        "it ",
+        "they ",
+        "his ",
+        "her ",
+        "its ",
+        "their ",
+        "this ",
+        "that ",
+        "these ",
+        "those ",
+        "there ",
+        "however",
+        "later ",
+        "earlier ",
+        "meanwhile",
+        "subsequently",
+        "born ",
+        "educated ",
+        "founded ",
+        "located ",
+        "situated ",
+        "based ",
+        "il ",
+        "elle ",
+        "ils ",
+        "elles ",
+        "ce ",
+        "cette ",
+        "er ",
+        "sie ",
+        "es ",
+        "sein ",
+        "ihr ",
+        "él ",
+        "ella ",
+        "su ",
+        "sus ",
+        "esto ",
+        "그",
+        "이 ",
+        "他",
+        "她",
+        "它",
+    ];
+    CUES.iter().any(|c| lower.starts_with(c))
+}
+
+/// Builds connected components over sentences `0..n_sents`: two sentences are linked when
+/// they share an extracted entity or when sentence `i + 1` opens with an anaphoric cue.
+fn discourse_components(n_sents: usize, mentions: &[Vec<usize>], sents_raw: &[String]) -> Vec<usize> {
+    let mut parent: Vec<usize> = (0..n_sents).collect();
+    fn find(p: &mut [usize], mut x: usize) -> usize {
+        while p[x] != x {
+            p[x] = p[p[x]];
+            x = p[x];
+        }
+        x
+    }
+    fn union(p: &mut [usize], a: usize, b: usize) {
+        let (ra, rb) = (find(p, a), find(p, b));
+        if ra != rb {
+            p[rb] = ra;
+        }
+    }
+    for m in mentions {
+        if let Some(&first) = m.first() {
+            for &other in &m[1..] {
+                if first < n_sents && other < n_sents {
+                    union(&mut parent, first, other);
+                }
+            }
+        }
+    }
+    for i in 1..n_sents {
+        if sents_raw.get(i).is_some_and(|s| continues_discourse(s)) {
+            union(&mut parent, i - 1, i);
+        }
+    }
+    (0..n_sents).map(|i| find(&mut parent, i)).collect()
+}
+
 /// Adds the verified answer lines to `ir`. `order[i]` is the IR index of prompt entity `E{i+1}`.
 /// `person_gap` is the widest sentence gap allowed when one endpoint is a Person
 /// ([`MAX_SENTENCE_GAP`] in v7; `grounded_v8` asks for the same sentence).
+/// `other_gap` is the widest sentence gap allowed for non-Person relations
+/// ([`MAX_SENTENCE_GAP`] in v7-v9).
+/// `require_bridge`: when true, a cross-sentence gleaned relation (`a != b`) is only
+/// accepted when sentences `a` and `b` belong to the same discourse component.
+#[allow(clippy::too_many_arguments)]
 pub fn apply(
     ir: &mut OntologyIR,
     schema: &OntologySchema,
@@ -158,6 +252,8 @@ pub fn apply(
     order: &[usize],
     proposals: &[(String, usize, usize)],
     person_gap: usize,
+    other_gap: usize,
+    require_bridge: bool,
 ) -> GleanReport {
     let mut report = GleanReport {
         proposed: proposals.len(),
@@ -167,6 +263,11 @@ pub fn apply(
         .iter()
         .map(|&i| mention_sentences(sents_norm, &ir.entities[i]))
         .collect();
+    let comp = if require_bridge {
+        discourse_components(sents_norm.len(), &mentions, sents_raw)
+    } else {
+        Vec::new()
+    };
     let mut existing: HashSet<(String, String, String)> = ir
         .relations
         .iter()
@@ -200,12 +301,15 @@ pub fn apply(
         let gap = if def.source == "Person" || def.target == "Person" {
             person_gap.min(MAX_SENTENCE_GAP)
         } else {
-            MAX_SENTENCE_GAP
+            other_gap.min(MAX_SENTENCE_GAP)
         };
+        let need_bridge = require_bridge && def.name != "WITHIN";
         let near = mentions[*s].iter().find_map(|&a| {
             mentions[*t]
                 .iter()
-                .find(|&&b| a.abs_diff(b) <= gap)
+                .find(|&&b| {
+                    a.abs_diff(b) <= gap && (!need_bridge || a == b || comp[a] == comp[b])
+                })
                 .map(|&b| (a.min(b), a.max(b)))
         });
         let Some((lo, hi)) = near else {
@@ -333,6 +437,8 @@ mod tests {
             &order,
             &props,
             MAX_SENTENCE_GAP,
+            MAX_SENTENCE_GAP,
+            false,
         );
         assert_eq!(r.added, 1);
         assert_eq!(r.duplicates, 1);
@@ -341,5 +447,52 @@ mod tests {
         assert_eq!(ir.relations.len(), 1);
         assert_eq!(ir.relations[0].source_id, "a");
         assert_eq!(ir.relations[0].target_id, "b");
+    }
+
+    #[test]
+    fn bridge_blocks_disconnected_cross_sentence_glean_but_keeps_within_and_bridged() {
+        let mut ir: OntologyIR = serde_json::from_value(serde_json::json!({
+            "meta": {"input_modality": "text", "schema_mode": "strict",
+                     "extraction_strategy": "grounded_v10", "cache_hit": false,
+                     "provider": "", "model_used": "", "elapsed_ms": 0},
+            "schema": {}, "entities": [], "relations": []
+        }))
+        .unwrap();
+        ir.entities = vec![
+            ent("o", "Organization", "Acme"),
+            ent("l", "Location", "Italy"),
+            ent("c", "Location", "Rome"),
+        ];
+        // S0 and S1 share no entity and S1 has no anaphoric cue -> disconnected.
+        let text = "Italy is a country. Acme makes widgets. Rome is a city.";
+        let (raw, norm) = sentences(text);
+        let order = vec![0, 1, 2];
+        let props = vec![
+            ("LOCATED_IN".to_string(), 0, 1), // disconnected cross-sentence -> blocked
+            ("WITHIN".to_string(), 2, 1),     // WITHIN keeps 2-sentence window -> kept
+        ];
+        let mut sc = schema();
+        sc.relation_types.push(RelationTypeDef {
+            name: "LOCATED_IN".into(),
+            description: None,
+            source: "Organization".into(),
+            target: "Location".into(),
+            properties: Default::default(),
+            cardinality: None,
+        });
+        let r = apply(
+            &mut ir,
+            &sc,
+            &norm,
+            &raw,
+            &order,
+            &props,
+            0,
+            MAX_SENTENCE_GAP,
+            true,
+        );
+        assert_eq!(r.rejected_locality, 1);
+        assert_eq!(r.added, 1);
+        assert_eq!(ir.relations[0].relation_type, "WITHIN");
     }
 }

@@ -53,6 +53,12 @@ pub struct GroundedV7Config {
     /// Widest sentence gap for a gleaned relation with a Person endpoint. v7 allows
     /// [`glean::MAX_SENTENCE_GAP`]; `grounded_v8` asks for the same sentence (0).
     pub glean_person_gap: usize,
+    /// Widest sentence gap for a gleaned relation with no Person endpoint. v7-v9 allow
+    /// [`glean::MAX_SENTENCE_GAP`].
+    pub glean_other_gap: usize,
+    /// Require cross-sentence gleaned relations to share a bridge entity between the two
+    /// sentences (discourse continuity). Off for v7-v9; `grounded_v10` turns it on.
+    pub glean_require_bridge: bool,
 }
 
 impl Default for GroundedV7Config {
@@ -67,6 +73,8 @@ impl Default for GroundedV7Config {
             glean_max_entities: 60,
             enable_boundary_aliases: true,
             glean_person_gap: glean::MAX_SENTENCE_GAP,
+            glean_other_gap: glean::MAX_SENTENCE_GAP,
+            glean_require_bridge: false,
         }
     }
 }
@@ -227,6 +235,8 @@ impl GroundedV7Strategy {
             &order,
             &proposals,
             self.cfg.glean_person_gap,
+            self.cfg.glean_other_gap,
+            self.cfg.glean_require_bridge,
         );
         info!(
             strategy = NAME,

@@ -1,0 +1,13 @@
+{
+  "key": "dcf322586e12ed9ffb3bdcc23ee1619423b06cc284c8e458f1aab75eecbf7c34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "900535c1e277e9cb8c65c034436c4ebaa014b782a4be7ec312c545c5cfe2cbc5",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Hauts-de-France\"\n      },\n      \"aliases\": [\n        \"Nord-Pas-de-Calais-Picardie\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 286,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Les Hauts-de-France () sont une région administrative du nord de la France\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"France\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 286,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"nord de la France\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Nord-Pas-de-Calais\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 286,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"fusion du Nord-Pas-de-Calais\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Picardie\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 286,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"fusion du Nord-Pas-de-Calais et de la Picardie\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1023,
+  "cached_tokens": 0,
+  "completion_tokens": 543,
+  "latency_ms": 4407,
+  "reported_cost_usd": 0.0021405,
+  "recorded_at": "2026-12-08T04:22:40.067409+00:00"
+}

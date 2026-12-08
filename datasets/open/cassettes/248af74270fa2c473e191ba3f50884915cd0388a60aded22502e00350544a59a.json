@@ -1,0 +1,13 @@
+{
+  "key": "248af74270fa2c473e191ba3f50884915cd0388a60aded22502e00350544a59a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ee97f790ef728c90324fb31b90ffd4abaf0140438dcc2d85c685baad8044a510",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Achimelech\"\n      },\n      \"aliases\": [\n        \"Ahimelech\",\n        \"'Ăḥîmeleḵ\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 254,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Achimelech, o Ahimelech (ebraico: אֲחִימֶ֫לֶך 'Ăḥîmeleḵ\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Ahitub\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 254,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"figlio di Ahitub\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Abiathar\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 254,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"padre di Abiathar\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 927,
+  "cached_tokens": 0,
+  "completion_tokens": 425,
+  "latency_ms": 2666,
+  "reported_cost_usd": 0.0017385,
+  "recorded_at": "2026-12-08T04:21:55.882309+00:00"
+}

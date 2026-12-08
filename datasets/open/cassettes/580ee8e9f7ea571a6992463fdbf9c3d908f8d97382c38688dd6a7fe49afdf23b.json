@@ -1,0 +1,13 @@
+{
+  "key": "580ee8e9f7ea571a6992463fdbf9c3d908f8d97382c38688dd6a7fe49afdf23b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "366fe1568a96d5f5c4184053db47a975c93ce69f042e792decffc442059b0e31",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"第二國際\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"第二國際瓦解\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"共产国际\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"建立了共产国际\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"维也纳国际\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"维也纳国际\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"伯尔尼国际\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"伯尔尼国际\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"社会主义工人国际\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"社会主义工人国际\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"社會黨國際\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 128,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"社會黨國際\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1163,
+  "cached_tokens": 0,
+  "completion_tokens": 706,
+  "latency_ms": 4118,
+  "reported_cost_usd": 0.0026995,
+  "recorded_at": "2026-12-08T04:23:10.552471+00:00"
+}

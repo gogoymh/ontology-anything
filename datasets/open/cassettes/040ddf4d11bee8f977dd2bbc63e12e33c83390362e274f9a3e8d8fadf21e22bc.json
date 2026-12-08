@@ -1,0 +1,13 @@
+{
+  "key": "040ddf4d11bee8f977dd2bbc63e12e33c83390362e274f9a3e8d8fadf21e22bc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e2ba4d178d8d11bc7d1d84b6942d6f0eac26d44762bedad387994c5bb850e283",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Chang'e\"\n      },\n      \"aliases\": [\n        \"déesse de la Lune\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 678,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Chang'e, déesse de la Lune dans la mythologie chinoise\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Lune\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 678,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"déesse de la Lune\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 812,
+  "cached_tokens": 0,
+  "completion_tokens": 291,
+  "latency_ms": 2407,
+  "reported_cost_usd": 0.001279,
+  "recorded_at": "2026-12-08T04:22:31.042934+00:00"
+}

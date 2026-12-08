@@ -1,0 +1,13 @@
+{
+  "key": "46e44f888fe86cd49845f1c1132bc38b18b78b67459929c2bb6d8feb1dabb23d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a434176f97f0e313bb911768d793fbeca356e1e56f7ab68f272b7c30010e0609",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"INXS\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"INXS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"grupo australiano de rock INXS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"australiano\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Australia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"australiano\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Michael Hutchence\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Michael Hutchence\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Michael Hutchence\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Andrew Farriss\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Andrew Farriss\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Andrew Farriss\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Nick Launay\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Nick Launay\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 282,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nick Launay\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1100,
+  "cached_tokens": 0,
+  "completion_tokens": 669,
+  "latency_ms": 4031,
+  "reported_cost_usd": 0.002557,
+  "recorded_at": "2026-12-08T04:22:22.590511+00:00"
+}

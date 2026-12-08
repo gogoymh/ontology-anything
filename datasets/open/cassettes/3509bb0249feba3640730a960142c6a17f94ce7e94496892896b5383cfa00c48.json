@@ -1,0 +1,13 @@
+{
+  "key": "3509bb0249feba3640730a960142c6a17f94ce7e94496892896b5383cfa00c48",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7edd1eced51a4ac81b812a30de52769518b4238378ea411dfd172f167c45ae25",
+  "content": "E|e1|Organization|Partido Conservador Colombiano|s1\nE|e2|Location|Bogotá|s1\nE|e3|Organization|Biblioteca y el Museo Nacional|s1\nE|e4|Organization|Academia Colombiana de Historia|s2\nE|e5|Organization|Sociedad de Americanistas de París|s2\nE|e6|Location|París|s2\nE|e7|Organization|Academia Nacional de la Historia de Venezuela|s2\nE|e8|Location|Venezuela|s2\nE|e9|Person|Enrique Otero d'Costa|s3\nE|e10|Location|Colombia|s3\nE|e11|Person|Jesús María Henao|s3\nR|LOCATED_IN|e5|e6|s2\nR|LOCATED_IN|e7|e8|s2",
+  "prompt_tokens": 1601,
+  "cached_tokens": 0,
+  "completion_tokens": 204,
+  "latency_ms": 1511,
+  "reported_cost_usd": 0.0014125,
+  "recorded_at": "2026-12-08T04:33:24.482731+00:00"
+}

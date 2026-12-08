@@ -76,6 +76,8 @@ pub struct GroundedV3Config {
     /// audio model and keep the spelling two of the three hearings agree on. None for
     /// v3-v7; `grounded_v8` sets it.
     pub tie_break_model: Option<String>,
+    /// Avoid double-stripping Korean particles in the symbolic fast path. Off for v3-v9.
+    pub fix_ko_particle_strip: bool,
 }
 
 impl Default for GroundedV3Config {
@@ -97,6 +99,7 @@ impl Default for GroundedV3Config {
             asr_near_match: false,
             second_hearing_relations: false,
             tie_break_model: None,
+            fix_ko_particle_strip: false,
         }
     }
 }
@@ -1262,7 +1265,11 @@ impl GroundedV3Strategy {
         // Step 1: Schema-compiled neuro-symbolic fast path
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
         if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict {
-            let sym = symbolic::extract_sentences(&all_sents, schema);
+            let sym = symbolic::extract_sentences_with_opts(
+                &all_sents,
+                schema,
+                self.cfg.fix_ko_particle_strip,
+            );
             let mut sym_ent_idx: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {
                 let sent_text = all_sents[se.sent_idx].0;
@@ -2026,7 +2033,11 @@ impl GroundedV3Strategy {
                     .enumerate()
                     .map(|(idx, u)| (u.text.as_str(), idx))
                     .collect();
-                let sym = symbolic::extract_sentences(&unit_pairs, schema);
+                let sym = symbolic::extract_sentences_with_opts(
+                    &unit_pairs,
+                    schema,
+                    self.cfg.fix_ko_particle_strip,
+                );
                 let mut sym_map: HashMap<(String, String), usize> = HashMap::new();
                 // Pre-populate with existing verified entities in arena (only Ok entities!)
                 for (ei, e) in arena.ents.iter().enumerate() {
@@ -2062,7 +2073,11 @@ impl GroundedV3Strategy {
                         .enumerate()
                         .map(|(idx, (t, _, _))| (t.as_str(), idx))
                         .collect();
-                    let sym2 = symbolic::extract_sentences(&pairs, schema);
+                    let sym2 = symbolic::extract_sentences_with_opts(
+                        &pairs,
+                        schema,
+                        self.cfg.fix_ko_particle_strip,
+                    );
                     let mut added = 0usize;
                     for sr in sym2.relations {
                         let sk = (sr.src_ty.clone(), fold_hearing(&sr.src_name));

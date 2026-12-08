@@ -1,0 +1,13 @@
+{
+  "key": "bd56e737435b0000ea6faef1770d2f754b2ef322f769b74d251fe471648b342d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9b0573874b2a98d3ca29e5f8af8ab1177549c5606c7a5e1343315a62e0f5e64c",
+  "content": "{\"entities\":[{\"id\":\"Niall Matter\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Niall Matter\"],\"evidence\":\"Niall Matter est un acteur canadien\"},{\"id\":\"Edmonton\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Edmonton\"],\"evidence\":\"né le à Edmonton\"},{\"id\":\"Alberta\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Alberta\"],\"evidence\":\"Alberta\"},{\"id\":\"Canada\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Canada\"],\"evidence\":\"Canada\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"Niall Matter\",\"target_id\":\"Edmonton\",\"evidence\":\"Niall Matter... né le à Edmonton\",\"id\":\"Niall Matter-BORN_IN-Edmonton\",\"properties\":{  }},{\"type\":\"CITIZEN_OF\",\"source_id\":\"Niall Matter\",\"target_id\":\"Canada\",\"evidence\":\"Niall Matter est un acteur canadien\",\"id\":\"Niall Matter-CITIZEN_OF-Canada\",\"properties\":{  }},{\"type\":\"WITHIN\",\"source_id\":\"Edmonton\",\"target_id\":\"Alberta\",\"evidence\":\"Edmonton (Alberta\",\"id\":\"Edmonton-WITHIN-Alberta\",\"properties\":{  }},{\"type\":\"WITHIN\",\"source_id\":\"Alberta\",\"target_id\":\"Canada\",\"evidence\":\"Alberta, Canada\",\"id\":\"Alberta-WITHIN-Canada\",\"properties\":{  }}]}",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 293,
+  "latency_ms": 2751,
+  "reported_cost_usd": 0.001439,
+  "recorded_at": "2026-12-08T04:21:51.716088+00:00"
+}

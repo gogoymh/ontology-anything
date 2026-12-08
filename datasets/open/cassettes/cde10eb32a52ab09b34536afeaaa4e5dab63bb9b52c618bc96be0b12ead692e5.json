@@ -1,0 +1,13 @@
+{
+  "key": "cde10eb32a52ab09b34536afeaaa4e5dab63bb9b52c618bc96be0b12ead692e5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "978d39a8d5d5810ea69176e141423e8d5f7036cb1abd23a46dd63d692a393b19",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"2K Marin\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 156,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"由2K Marin开发\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Feral Interactive\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 156,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Feral Interactive於2012年3月30日發售遊戲的OS X版\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 808,
+  "cached_tokens": 0,
+  "completion_tokens": 278,
+  "latency_ms": 2387,
+  "reported_cost_usd": 0.001238,
+  "recorded_at": "2026-12-08T04:21:59.421952+00:00"
+}

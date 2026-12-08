@@ -1,0 +1,13 @@
+{
+  "key": "fe56dc4ff631f866a4a13f2c239d08d0e87fc62493407244ca2b1b9b6c8398b2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cfb41732b03f745225e64320bd6891a0791e0c2b2aa6ed7f853923dcf69c9f8",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Niall Matter\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Edmonton\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Alberta\"\n      }\n    },\n    {\n      \"id\": \"ent_4\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Canada\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 990,
+  "cached_tokens": 0,
+  "completion_tokens": 205,
+  "latency_ms": 1893,
+  "reported_cost_usd": 0.00111,
+  "recorded_at": "2026-12-08T04:21:53.609659+00:00"
+}

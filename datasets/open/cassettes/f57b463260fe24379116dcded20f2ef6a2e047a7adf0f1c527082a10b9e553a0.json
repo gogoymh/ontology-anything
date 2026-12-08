@@ -1,0 +1,13 @@
+{
+  "key": "f57b463260fe24379116dcded20f2ef6a2e047a7adf0f1c527082a10b9e553a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45d62f0141e05a127c0840ea39375af57e63516add19a1f1e4f33b20f6cf122f",
+  "content": "E|e1|Person|Ozuna|s1\nE|e2|Location|portoricani|s1,s2|alias=portoricani\nE|e3|Person|Wisin|s1\nE|e4|Person|Myke Towers|s1\nE|e5|Location|statunitense|s2\nE|e6|Person|Arcángel|s2\nE|e7|Person|Cosculluela|s2\nE|e8|Person|Juanka|s2\nR|CITIZEN_OF|e1|e2|s1\nR|CITIZEN_OF|e3|e2|s1\nR|CITIZEN_OF|e4|e2|s1\nR|CITIZEN_OF|e6|e5|s2\nR|CITIZEN_OF|e7|e2|s2\nR|CITIZEN_OF|e8|e2|s2",
+  "prompt_tokens": 1308,
+  "cached_tokens": 0,
+  "completion_tokens": 222,
+  "latency_ms": 1978,
+  "reported_cost_usd": 0.00132,
+  "recorded_at": "2026-12-08T04:32:52.722738+00:00"
+}

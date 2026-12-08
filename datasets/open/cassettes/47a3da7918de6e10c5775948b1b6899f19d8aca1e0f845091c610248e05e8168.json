@@ -1,0 +1,13 @@
+{
+  "key": "47a3da7918de6e10c5775948b1b6899f19d8aca1e0f845091c610248e05e8168",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b002517c2015931bf2ad69d6eed6629236441454852836d968dda9edabd2efba",
+  "content": "+E|n1|Location|Medellín|s1\n+R|CITIZEN_OF|E3|E9|s1,s2,s3,s4\n+R|WORKS_FOR|E3|E12|s4\n+R|WITHIN|E4|E9|s1\n+R|WITHIN|E6|E9|s1,s3\n+R|WITHIN|E11|E9|s3\n-R|R4\n-R|R5",
+  "prompt_tokens": 1373,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1605,
+  "reported_cost_usd": 0.0010435,
+  "recorded_at": "2026-12-08T04:33:26.229121+00:00"
+}

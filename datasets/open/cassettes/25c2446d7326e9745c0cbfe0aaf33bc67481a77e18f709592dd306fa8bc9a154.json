@@ -1,0 +1,13 @@
+{
+  "key": "25c2446d7326e9745c0cbfe0aaf33bc67481a77e18f709592dd306fa8bc9a154",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "500888d0018ff43f1464a1db05059885e8379622f3114e1567d3db39c67e2347",
+  "content": "E|e1|Person|Arlex Hurtado|s1,s2\nE|e2|Location|Tumaco|s1\nE|e3|Location|Nariño|s1\nE|e4|Location|Colombia|s1\nE|e5|Location|colombiano|s1|alias=colombiana\nE|e6|Organization|Deportivo Pasto|s2\nR|BORN_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e2|e4|s1\nR|CITIZEN_OF|e1|e5|s1\nR|WORKS_FOR|e1|e6|s1,s2",
+  "prompt_tokens": 1313,
+  "cached_tokens": 0,
+  "completion_tokens": 184,
+  "latency_ms": 1806,
+  "reported_cost_usd": 0.0012085,
+  "recorded_at": "2026-12-08T04:32:46.670645+00:00"
+}

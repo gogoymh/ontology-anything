@@ -1,0 +1,13 @@
+{
+  "key": "bd0fb7aeb59af291521c3db5f411a524aa0176285547faa103b25c4a5f1a8a60",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "05d5057dda5dd4781bb0aeb85d9d65be3a6b2ee06df16514ada8cf7b55aa7d63",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Duki\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Duki\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 78,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Duki\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"argentino\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Argentina\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 78,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"argentino\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 794,
+  "cached_tokens": 0,
+  "completion_tokens": 281,
+  "latency_ms": 2178,
+  "reported_cost_usd": 0.00124,
+  "recorded_at": "2026-12-08T04:22:56.066107+00:00"
+}

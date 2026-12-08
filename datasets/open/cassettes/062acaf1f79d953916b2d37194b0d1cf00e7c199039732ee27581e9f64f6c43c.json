@@ -1,0 +1,13 @@
+{
+  "key": "062acaf1f79d953916b2d37194b0d1cf00e7c199039732ee27581e9f64f6c43c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "54b67434231471e9abf068c934db58830010b7196619ee3b4a97b842e279756e",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 268,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Unknown Location\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 268,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 776,
+  "cached_tokens": 0,
+  "completion_tokens": 236,
+  "latency_ms": 2409,
+  "reported_cost_usd": 0.001096,
+  "recorded_at": "2026-12-08T04:22:40.183101+00:00"
+}

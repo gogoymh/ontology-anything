@@ -1,0 +1,13 @@
+{
+  "key": "26e8b500ca3b3eab3ef2b654f95d969c4b3a5b5ea63637ea41abc4f279db73a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "085f5b8e3caf10df478928f0b0bdc117966a39062a007c32c4b2ed6f8a473fcd",
+  "content": "E|e1|Organization|黑眼豆豆|s1\nE|e2|Location|美国|s1\nE|e3|Location|洛杉矶|s1\nE|e4|Person|will.i.am|s1\nE|e5|Person|apl.de.ap|s1\nE|e6|Person|Taboo|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|WORKS_FOR|e4|e1|s1\nR|WORKS_FOR|e5|e1|s1\nR|WORKS_FOR|e6|e1|s1",
+  "prompt_tokens": 1485,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1686,
+  "reported_cost_usd": 0.0012225,
+  "recorded_at": "2026-12-08T04:33:46.561728+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "42ac0e38dc9378e0e97524a639515516df86bfe2aafafcfb06916dda8ab4d2d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c01eaac86a7568f3c68d367ce81e59736c81149c7ab13c7383337bc762796ff8",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"CNSA\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Nationalen Raumfahrtbehörde Chinas\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 484,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nationalen Raumfahrtbehörde Chinas (CNSA)\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Chinas\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"China\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 484,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nationalen Raumfahrtbehörde Chinas (CNSA)\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 816,
+  "cached_tokens": 0,
+  "completion_tokens": 307,
+  "latency_ms": 2582,
+  "reported_cost_usd": 0.001329,
+  "recorded_at": "2026-12-08T04:22:08.069223+00:00"
+}

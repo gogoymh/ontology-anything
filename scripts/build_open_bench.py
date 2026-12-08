@@ -15,6 +15,9 @@ Sources (downloaded once, then committed with attribution):
     (politics, natural science, music, literature, AI). Every named entity of a sentence
     is labelled (CrossNER), and every relation between them. The news domain is left out:
     its text is CoNLL-2003 Reuters, which may not be redistributed.
+  * RED-FM (CC BY-SA 4.0, Huguet Cabot et al. 2023): human-filtered multilingual
+    entity + relation extraction on Wikipedia across five non-English languages
+    (German, Spanish, French, Italian, Chinese) with Wikidata relations.
 
 Selection is deterministic and unfiltered: the first N documents of each source file
 in file order. No document is picked or dropped by how well any strategy does on it.
@@ -43,12 +46,16 @@ CROSSRE_DOMAINS = ["politics", "science", "music", "literature", "ai"]
 CROSSRE_SENTS_PER_DOC = 5
 CROSSRE_TEST_DOCS_PER_DOMAIN = 10
 CROSSRE_DEV_DOCS_PER_DOMAIN = 2
+REDFM_LANGS = ["de", "es", "fr", "it", "zh"]
+REDFM_TEST_DOCS_PER_LANG = 10
+REDFM_DEV_DOCS_PER_LANG = 2
 CACHE = Path(".cache/open-bench")
 DOWNLOADS = {
     "test_revised.json": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/main/data/test_revised.json",
     "dev_revised.json": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/main/data/dev_revised.json",
     "klue-ner-v1.1_dev.tsv": "https://raw.githubusercontent.com/KLUE-benchmark/KLUE/main/klue_benchmark/klue-ner-v1.1/klue-ner-v1.1_dev.tsv",
     **{f"crossre_data/{d}-{s}.json": f"https://raw.githubusercontent.com/mainlp/CrossRE/main/crossre_data/{d}-{s}.json" for d in CROSSRE_DOMAINS for s in ("dev", "test")},
+    **{f"redfm_data/{s}.{lang}.jsonl": f"https://huggingface.co/datasets/Babelscape/REDFM/resolve/main/data/{s}.{lang}.jsonl" for lang in REDFM_LANGS for s in ("dev", "test")},
 }
 
 # CrossRE (fine-grained CrossNER) entity types that are schema types; the rest (misc,
@@ -104,6 +111,11 @@ REL_MAP = {
     ("P361", "Organization", "Organization"): ("SUBSIDIARY_OF", False),
     ("P355", "Organization", "Organization"): ("SUBSIDIARY_OF", True),
     ("P112", "Organization", "Person"): ("FOUNDED_BY", False),
+}
+
+REDFM_REL_MAP = {
+    **REL_MAP,
+    ("P276", "Location", "Location"): ("WITHIN", False),
 }
 
 SCHEMA = {
@@ -286,6 +298,71 @@ def crossre_docs(data_dir, split_file, start, count, split):
     return docs
 
 
+def redfm_docs(data_dir, split_file, count, split):
+    """First `count` documents of each non-English RED-FM language file, in file order."""
+    docs = []
+    for lang in REDFM_LANGS:
+        rows = [json.loads(l) for l in open(Path(data_dir) / f"{split_file}.{lang}.jsonl", encoding="utf-8") if l.strip()]
+        for i, x in enumerate(rows[:count]):
+            text = x["text"].rstrip("\n") + "\n"
+            ents, by_uri, by_key = [], {}, {}
+            for e in x["entities"]:
+                ty = TYPE_MAP.get(e.get("type"))
+                name = (e.get("surfaceform") or "").strip()
+                if not ty or not name or name not in text:
+                    continue
+                uri = e.get("uri") or ""
+                k = (ty, normalize(name))
+                idx = by_uri.get((ty, uri)) if uri else None
+                if idx is None:
+                    idx = by_key.get(k)
+                if idx is not None:
+                    ent = ents[idx]
+                    if name != ent["name"] and name not in ent["aliases"]:
+                        ent["aliases"].append(name)
+                    if uri:
+                        by_uri[(ty, uri)] = idx
+                    by_key[k] = idx
+                    continue
+                start = e.get("start")
+                end = e.get("end")
+                if not (isinstance(start, int) and isinstance(end, int) and 0 <= start < end <= len(text) and text[start:end] == name):
+                    start = text.find(name)
+                    end = start + len(name)
+                idx = len(ents)
+                ents.append({"type": ty, "name": name, "key": normalize(name), "aliases": [], "evidence": {"char_start": start, "char_end": end}})
+                if uri:
+                    by_uri[(ty, uri)] = idx
+                by_key[k] = idx
+            rels, seen = [], set()
+            for r in x["relations"]:
+                subj, obj = r["subject"], r["object"]
+                st, ot = TYPE_MAP.get(subj.get("type")), TYPE_MAP.get(obj.get("type"))
+                if not st or not ot:
+                    continue
+                pred_uri = r["predicate"]["uri"]
+                mapped = REDFM_REL_MAP.get((pred_uri, st, ot))
+                if not mapped:
+                    continue
+                s_idx = by_uri.get((st, subj.get("uri") or "")) if subj.get("uri") else None
+                if s_idx is None:
+                    s_idx = by_key.get((st, normalize(subj.get("surfaceform") or "")))
+                o_idx = by_uri.get((ot, obj.get("uri") or "")) if obj.get("uri") else None
+                if o_idx is None:
+                    o_idx = by_key.get((ot, normalize(obj.get("surfaceform") or "")))
+                if s_idx is None or o_idx is None:
+                    continue
+                ty, rev = mapped
+                src, tgt = (ents[o_idx]["name"], ents[s_idx]["name"]) if rev else (ents[s_idx]["name"], ents[o_idx]["name"])
+                if src == tgt or (ty, src, tgt) in seen:
+                    continue
+                seen.add((ty, src, tgt))
+                rels.append({"type": ty, "source": src, "target": tgt, "evidence": {}})
+            doc_id = f"{split}_redfm_{lang}_{i:03d}"
+            docs.append(({"id": doc_id, "category": "redfm", "file": f"files/{doc_id}.txt", "content_type": "text/plain", "source": "redfm", "entities": ents, "relations": rels}, text))
+    return docs
+
+
 def download():
     for name, url in DOWNLOADS.items():
         dest = CACHE / name
@@ -316,23 +393,31 @@ def main():
     ap.add_argument("--redocred-dev", default=str(CACHE / "dev_revised.json"))
     ap.add_argument("--klue-dev", default=str(CACHE / "klue-ner-v1.1_dev.tsv"), help="klue-ner-v1.1_dev.tsv (the public split KLUE scores on)")
     ap.add_argument("--crossre-dir", default=str(CACHE / "crossre_data"), help="CrossRE crossre_data/ folder")
+    ap.add_argument("--redfm-dir", default=str(CACHE / "redfm_data"), help="RED-FM redfm_data/ folder")
     a = ap.parse_args()
     if a.download:
         download()
     OUT.mkdir(parents=True, exist_ok=True)
     json.dump(SCHEMA, open(OUT / "schema.json", "w"), indent=1)
     test = redocred_docs(a.redocred_test, REDOCRED_TEST_N, "test") + klue_docs(a.klue_dev, 0, KLUE_TEST_DOCS, "test") \
-        + crossre_docs(a.crossre_dir, "test", 0, CROSSRE_TEST_DOCS_PER_DOMAIN, "test")
+        + crossre_docs(a.crossre_dir, "test", 0, CROSSRE_TEST_DOCS_PER_DOMAIN, "test") \
+        + redfm_docs(a.redfm_dir, "test", REDFM_TEST_DOCS_PER_LANG, "test")
     dev = redocred_docs(a.redocred_dev, REDOCRED_DEV_N, "dev") + klue_docs(a.klue_dev, KLUE_TEST_DOCS, KLUE_DEV_DOCS, "dev") \
-        + crossre_docs(a.crossre_dir, "dev", 0, CROSSRE_DEV_DOCS_PER_DOMAIN, "dev")
+        + crossre_docs(a.crossre_dir, "dev", 0, CROSSRE_DEV_DOCS_PER_DOMAIN, "dev") \
+        + redfm_docs(a.redfm_dir, "dev", REDFM_DEV_DOCS_PER_LANG, "dev")
     write_split("test", test)
     write_split("dev", dev)
     manifest = {
         "dataset_name": "ontology-open",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "schema": "schema.json",
         "splits": {"dev": "dev/gold.json", "test": "test/gold.json"},
-        "test_minimums": {"redocred": REDOCRED_TEST_N, "klue_ner": KLUE_TEST_DOCS, "crossre": CROSSRE_TEST_DOCS_PER_DOMAIN * len(CROSSRE_DOMAINS)},
+        "test_minimums": {
+            "redocred": REDOCRED_TEST_N,
+            "klue_ner": KLUE_TEST_DOCS,
+            "crossre": CROSSRE_TEST_DOCS_PER_DOMAIN * len(CROSSRE_DOMAINS),
+            "redfm": REDFM_TEST_DOCS_PER_LANG * len(REDFM_LANGS),
+        },
         "sources": [
             {"id": "re-docred", "kind": "public benchmark (human-annotated)", "license": "MIT (labels); text from English Wikipedia, CC BY-SA", "commercial_use": True, "tool": "https://github.com/tonytan48/Re-DocRED",
              "notes": f"First {REDOCRED_TEST_N} documents of test_revised.json (test) and first {REDOCRED_DEV_N} of dev_revised.json (dev). PER/ORG/LOC entities; Wikidata relations between them mapped to 9 schema relations by scripts/build_open_bench.py."},
@@ -340,6 +425,8 @@ def main():
              "notes": f"klue-ner-v1.1_dev.tsv sentences in file order, {KLUE_SENTS_PER_DOC} per document: documents 0-{KLUE_TEST_DOCS - 1} are test, the next {KLUE_DEV_DOCS} dev. PS/OG/LC tags mapped to Person/Organization/Location; entities only."},
             {"id": "crossre", "kind": "public benchmark (human-annotated)", "license": "GPL-3.0 (annotations, mainlp/CrossRE; CrossNER entity labels MIT); text from English Wikipedia, CC BY-SA", "commercial_use": True, "tool": "https://github.com/mainlp/CrossRE",
              "notes": f"Multi-domain English Wikipedia sentences ({', '.join(CROSSRE_DOMAINS)}; news left out as Reuters text). {CROSSRE_SENTS_PER_DOC} sentences per document in file order: the first {CROSSRE_TEST_DOCS_PER_DOMAIN} documents of each domain's test file are test, the first {CROSSRE_DEV_DOCS_PER_DOMAIN} of each dev file dev. Person/Organization/Location fine-grained types mapped; physical/part-of/role relations between them mapped to WITHIN, LOCATED_IN, WORKS_FOR, SUBSIDIARY_OF; other labels dropped."},
+            {"id": "redfm", "kind": "public benchmark (human-filtered)", "license": "CC BY-SA 4.0", "commercial_use": True, "tool": "https://huggingface.co/datasets/Babelscape/REDFM",
+             "notes": f"Multilingual Wikipedia paragraphs ({', '.join(REDFM_LANGS)}). First {REDFM_TEST_DOCS_PER_LANG} documents of each language's test split are test, first {REDFM_DEV_DOCS_PER_LANG} of each dev split dev. PER/ORG/LOC entities grouped by Wikidata URI; Wikidata relations between them mapped to the schema relations; other labels dropped."},
         ],
     }
     json.dump(manifest, open(OUT / "manifest.json", "w"), indent=1)

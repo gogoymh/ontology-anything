@@ -1,0 +1,13 @@
+{
+  "key": "ed486b7a216c7d2bafe120d2fc40bf1fc5c57726d4771b9af49c85b37c881975",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ef98fb0a9ca52c35e42152dca65af67f13590161ceb873eae426f59154c75c25",
+  "content": "E|e1|Location|australiano|s1\nE|e2|Organization|INXS|s1\nE|e3|Person|Michael Hutchence|s2\nE|e4|Person|Andrew Farriss|s2\nE|e5|Person|Nick Launay|s2\nR|LOCATED_IN|e2|e1|s1\nR|WORKS_FOR|e3|e2|s1,s2\nR|WORKS_FOR|e4|e2|s1,s2",
+  "prompt_tokens": 1482,
+  "cached_tokens": 0,
+  "completion_tokens": 120,
+  "latency_ms": 1183,
+  "reported_cost_usd": 0.001101,
+  "recorded_at": "2026-12-08T04:33:23.060534+00:00"
+}

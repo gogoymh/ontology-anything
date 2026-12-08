@@ -1,0 +1,13 @@
+{
+  "key": "09071180022f0be4d4a7b2e4e8f51a3cd2704029a3a8c1b763ed04e20e32ee57",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8afd6d9de86de9421725dbd45c9ca235d35bb761bdeedd534502e21efce458c7",
+  "content": "{\"entities\":[{\"id\":\"Emiliano Henao\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"Cristina Melguizo\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"Medellín\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"Universidad Nacional de Colombia\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"Bogotá\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"Colombia\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"Venezuela\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"Cundinamarca\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"Academia Colombiana de Historia\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Universidad Nacional de Colombia\",\"target_id\":\"Bogotá\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Bogotá\",\"target_id\":\"Colombia\",\"evidence\":\"capital colombiana\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Cundinamarca\",\"target_id\":\"Colombia\",\"evidence\":\"secretario de gobierno en Cundinamarca\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1273,
+  "cached_tokens": 0,
+  "completion_tokens": 343,
+  "latency_ms": 3050,
+  "reported_cost_usd": 0.0016655,
+  "recorded_at": "2026-12-08T04:22:21.509971+00:00"
+}

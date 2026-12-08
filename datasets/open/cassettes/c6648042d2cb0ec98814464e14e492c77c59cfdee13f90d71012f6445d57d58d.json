@@ -1,0 +1,13 @@
+{
+  "key": "c6648042d2cb0ec98814464e14e492c77c59cfdee13f90d71012f6445d57d58d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4dfc913600c778954338a46d905ad1a200ffaeda17b6125b640d39559489d3b7",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Adobe Inc.\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 253,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Adobe Inc.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 695,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 1636,
+  "reported_cost_usd": 0.0007855,
+  "recorded_at": "2026-12-08T04:22:08.080454+00:00"
+}

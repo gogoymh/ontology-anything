@@ -1,0 +1,13 @@
+{
+  "key": "26cd28e47ba99b26206b5bac8b3a3ad4ab40e04ff45945cf458ed9ff6676e235",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2faeaee80b4f9b41e17163f34222b33a9d1f57073bc5e2db1f3b973df27d6c36",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"美國\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 60,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"美國\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"朗·晏打活\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 60,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"由朗·晏打活執導\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"比利·基斯度\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 60,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"比利·基斯度\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"布魯諾·科比\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 60,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"布魯諾·科比\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"丹尼爾·斯特恩\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 60,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"丹尼爾·斯特恩\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1073,
+  "cached_tokens": 0,
+  "completion_tokens": 602,
+  "latency_ms": 3402,
+  "reported_cost_usd": 0.0023425,
+  "recorded_at": "2026-12-08T04:23:00.196019+00:00"
+}

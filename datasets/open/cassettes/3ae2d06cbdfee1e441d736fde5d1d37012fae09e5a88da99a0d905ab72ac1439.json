@@ -1,0 +1,13 @@
+{
+  "key": "3ae2d06cbdfee1e441d736fde5d1d37012fae09e5a88da99a0d905ab72ac1439",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3dbf97242788c5e9b50e3320984eed39b49041caf4a950293ef30347aa5c923",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"瑞典皇家学院\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"瑞典学院\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 122,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"瑞典学院（瑞典语：）由瑞典国王古斯塔夫三世于1786年创立，是瑞典皇家学院之一。\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"瑞典国王\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"古斯塔夫三世\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 122,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"由瑞典国王古斯塔夫三世于1786年创立\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"法兰西学术院\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 122,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"瑞典学院参照法兰西学术院模式\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 946,
+  "cached_tokens": 0,
+  "completion_tokens": 457,
+  "latency_ms": 3036,
+  "reported_cost_usd": 0.001844,
+  "recorded_at": "2026-12-08T04:23:04.522776+00:00"
+}

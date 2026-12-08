@@ -1,0 +1,13 @@
+{
+  "key": "5e01a3f1b6fbbd4e5d9b5ba0348268fa790ba5596a58df3f49c5b21d45092081",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8728fa4fb992ccb403e5ddf4a2113611dcb4be2c87d865392f1d0e282f886957",
+  "content": "E|e1|Organization|Microsoft Edge|s1\nE|e2|Organization|Microsoft|s1\nE|e3|Location|États-Unis|s1\nE|e4|Organization|Internet Explorer|s2\nE|e5|Organization|Chromium|s1\nE|e6|Organization|MacOS|s3\nE|e7|Organization|Android|s3\nE|e8|Organization|IOS|s3\nR|LOCATED_IN|e1|e3|s1\nR|WORKS_FOR|e1|e2|s1\nR|SUBSIDIARY_OF|e1|e5|s1\nR?|SUBSIDIARY_OF|e1|e4|s2\nR?|WORKS_FOR|e1|e6|s3\nR?|WORKS_FOR|e1|e7|s3\nR?|WORKS_FOR|e1|e8|s3",
+  "prompt_tokens": 606,
+  "cached_tokens": 0,
+  "completion_tokens": 214,
+  "latency_ms": 1842,
+  "reported_cost_usd": 0.0001462,
+  "recorded_at": "2026-12-08T04:23:34.725742+00:00"
+}

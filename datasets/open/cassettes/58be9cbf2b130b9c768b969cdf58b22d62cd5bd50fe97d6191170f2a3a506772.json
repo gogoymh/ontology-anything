@@ -1,0 +1,13 @@
+{
+  "key": "58be9cbf2b130b9c768b969cdf58b22d62cd5bd50fe97d6191170f2a3a506772",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "80a46d133882892cb36e3f75589fec6cd42be553271f3d77a5c136207836ddd1",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"美国\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"美国\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"吉姆·贾木许\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"吉姆·贾木许\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"约翰·卢瑞尔\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"约翰·卢瑞尔\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"理查德·埃德森\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"理查德·埃德森\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"艾斯特·巴林特\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"艾斯特·巴林特\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"匈牙利\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 92,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"匈牙利\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1164,
+  "cached_tokens": 0,
+  "completion_tokens": 712,
+  "latency_ms": 3836,
+  "reported_cost_usd": 0.002718,
+  "recorded_at": "2026-12-08T04:22:59.610818+00:00"
+}

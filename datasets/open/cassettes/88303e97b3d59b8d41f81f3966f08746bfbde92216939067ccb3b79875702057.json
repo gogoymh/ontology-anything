@@ -1,0 +1,13 @@
+{
+  "key": "88303e97b3d59b8d41f81f3966f08746bfbde92216939067ccb3b79875702057",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "47c60bc39409a971a2a0a92af6d338b856c9907b349562102e47677d23fcc5a9",
+  "content": "E|e1|Organization|Sport Huancayo|s1,s2|alias=El Rojo Matador\nE|e2|Location|péruvien|s1\nE|e3|Location|Huancayo|s1\nE|e4|Location|Pérou|s2\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1,s2\nR|WITHIN|e3|e4|s1,s2",
+  "prompt_tokens": 1300,
+  "cached_tokens": 0,
+  "completion_tokens": 118,
+  "latency_ms": 2111,
+  "reported_cost_usd": 0.001004,
+  "recorded_at": "2026-12-08T04:32:52.083642+00:00"
+}

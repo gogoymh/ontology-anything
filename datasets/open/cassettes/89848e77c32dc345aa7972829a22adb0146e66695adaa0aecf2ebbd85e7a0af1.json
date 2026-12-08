@@ -1,0 +1,13 @@
+{
+  "key": "89848e77c32dc345aa7972829a22adb0146e66695adaa0aecf2ebbd85e7a0af1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b4c43f9366ea2216efc2a1da205d4b48cf18c9364882a2eb595d09aab17beaa6",
+  "content": "E|e1|Person|Achimelech|s1\nE|e2|Person|Ahimelech|s1\nE|e3|Person|Ahitub|s1\nE|e4|Person|Abiathar|s1\nR|FOUNDED_BY|e1|e3|s1\nR|FOUNDED_BY|e1|e4|s1\nR?|FOUNDED_BY|e1|e4|s1",
+  "prompt_tokens": 627,
+  "cached_tokens": 0,
+  "completion_tokens": 103,
+  "latency_ms": 1392,
+  "reported_cost_usd": 0.0001039,
+  "recorded_at": "2026-12-08T04:23:25.505505+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "37f77a372a5688c7607f6a51b24137fed8c1ac93066227fb303601372c75ef7f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3c8f9feb67636a1676d6d3ceecfba2b6d61e5b5ee936b28dc35878e131a033bf",
+  "content": "E|e1|Organization|YouTube FanFest|s1\nE|e2|Organization|YouTube|s1\nE|e3|Person|yutuberos|s1\nE|e4|Person|artistas|s2\nE|e5|Person|músicos|s2\nE|e6|Person|personalidades|s2\nR|WORKS_FOR|e3|e2|s1\nR|WORKS_FOR|e4|e2|s2\nR|WORKS_FOR|e5|e2|s2\nR|WORKS_FOR|e6|e2|s2",
+  "prompt_tokens": 608,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1422,
+  "reported_cost_usd": 0.0001164,
+  "recorded_at": "2026-12-08T04:23:30.728+00:00"
+}

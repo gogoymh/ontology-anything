@@ -1,0 +1,13 @@
+{
+  "key": "770d004711a3ed4d5666e5a8c91654c2aec12eb3a35b784f1999ce0c4f042f37",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b6d2477b9bc8610d4ebeb35954183880c1bbe8557168e15b9b907de68e8cd584",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Electronic Arts\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Electronic Arts\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"développé par Electronic Arts\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"EA Sports\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"EA Sports\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"édité par EA Sports\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Lionel Messi\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Lionel Messi\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"met en vedette Lionel Messi\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"Premier League\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Premier League\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 393,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"licence complète de la Premier League\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1006,
+  "cached_tokens": 0,
+  "completion_tokens": 546,
+  "latency_ms": 3235,
+  "reported_cost_usd": 0.002141,
+  "recorded_at": "2026-12-08T04:22:36.078941+00:00"
+}

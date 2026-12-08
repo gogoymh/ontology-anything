@@ -1,0 +1,13 @@
+{
+  "key": "73e975eed1efd19b56f30781fe252f7f5615c3c3c693e201e029278d62b12661",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0d15593ec7edc5bf39986cbff87e881f9a683d4e00f2374b7592d6f128908949",
+  "content": "E|e1|Location|Les Hauts-de-France|s1|alias=Nord-Pas-de-Calais-Picardie\nE|e2|Location|France|s1\nE|e3|Location|Nord-Pas-de-Calais|s2\nE|e4|Location|Picardie|s2\nR|WITHIN|e1|e2|s1\nR|WITHIN|e3|e1|s2\nR|WITHIN|e4|e1|s2",
+  "prompt_tokens": 1503,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1556,
+  "reported_cost_usd": 0.0011085,
+  "recorded_at": "2026-12-08T04:33:32.532786+00:00"
+}

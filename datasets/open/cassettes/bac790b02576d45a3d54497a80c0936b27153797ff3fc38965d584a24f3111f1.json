@@ -1,0 +1,13 @@
+{
+  "key": "bac790b02576d45a3d54497a80c0936b27153797ff3fc38965d584a24f3111f1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2f4a9772930cc874e3df8ea4f72c1a1d91903ea7a8632878e833442cd18977ed",
+  "content": "E|e1|Organization|Sport Huancayo|s1\nE|e2|Location|Pérou|s1\nE|e3|Location|Huancayo|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1",
+  "prompt_tokens": 579,
+  "cached_tokens": 0,
+  "completion_tokens": 72,
+  "latency_ms": 2243,
+  "reported_cost_usd": 0.0000867,
+  "recorded_at": "2026-12-08T04:23:39.339394+00:00"
+}

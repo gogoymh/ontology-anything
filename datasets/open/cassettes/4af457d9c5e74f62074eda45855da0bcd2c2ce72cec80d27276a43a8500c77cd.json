@@ -1,0 +1,13 @@
+{
+  "key": "4af457d9c5e74f62074eda45855da0bcd2c2ce72cec80d27276a43a8500c77cd",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1cea38d42c4431e98e3e6221c296bdb07d8e19a966ec041ebd7014ffe2fae96b",
+  "content": "E|e1|Person|Javier Cetarti|s2\nE|e2|Person|Duarte|s2\nE|e3|Person|Daniel Molina|s2\nE|e4|Person|Jorge Herralde|s1\nE|e5|Organization|Premio Herralde de Novela|s1\nE|e6|Organization|editorial|s1\nE|e7|Location|Lapachito|s2\nE|e8|Location|Chaco|s2\nE|e9|Location|Argentina|s2\nR|FOUNDED_BY|e5|e4|s1\nR|WORKS_FOR|e4|e6|s1\nR|WITHIN|e7|e8|s2\nR|WITHIN|e8|e9|s2",
+  "prompt_tokens": 695,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 1734,
+  "reported_cost_usd": 0.0001427,
+  "recorded_at": "2026-12-08T04:23:31.159405+00:00"
+}

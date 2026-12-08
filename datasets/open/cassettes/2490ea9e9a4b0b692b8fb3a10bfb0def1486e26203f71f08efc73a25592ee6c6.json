@@ -1,0 +1,13 @@
+{
+  "key": "2490ea9e9a4b0b692b8fb3a10bfb0def1486e26203f71f08efc73a25592ee6c6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "089651349f42a652b98c36cb2002b1c7ea5f6072e7c072dc69cce70dc1d0be6f",
+  "content": "{\"entities\":[{\"id\":\"FK Sluzk\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"FK Sluzk\"],\"evidence\":\"Der FK Sluzk () ist ein Fußballverein\"},{\"id\":\"Sluzk\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"Sluzk\"],\"evidence\":\"aus der weißrussischen Stadt Sluzk\"},{\"id\":\"Weißrussland\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"Weißrussland\"],\"evidence\":\"höchsten Spielklasse Weißrusslands\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"FK Sluzk\",\"target_id\":\"Sluzk\",\"evidence\":\"Der FK Sluzk () ist ein Fußballverein aus der weißrussischen Stadt Sluzk\",\"id\":\"FK_Sluzk_LOCATED_IN_Sluzk\",\"properties\":{\n  }},{\"type\":\"WITHIN\",\"source_id\":\"Sluzk\",\"target_id\":\"Weißrussland\",\"evidence\":\"weißrussischen Stadt Sluzk\",\"id\":\"Sluzk_WITHIN_Weißrussland\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1183,
+  "cached_tokens": 0,
+  "completion_tokens": 244,
+  "latency_ms": 2590,
+  "reported_cost_usd": 0.0013235,
+  "recorded_at": "2026-12-08T04:22:02.224991+00:00"
+}

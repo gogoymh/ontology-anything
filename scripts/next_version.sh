@@ -3,7 +3,7 @@
 #
 # A candidate (say grounded_v7) becomes the default only when it beats the current default
 # on BOTH benchmarks: the synthetic gold set (datasets/gold) and the public set
-# (datasets/open: Re-DocRED + KLUE-NER + CrossRE). Winning a benchmark means a strictly higher mean
+# (datasets/open: Re-DocRED + KLUE-NER + CrossRE + RED-FM). Winning a benchmark means a strictly higher mean
 # per-category F1, no category F1 lower, and no more unsupported facts. See `gate` in
 # src/bin/ontology_bench/gold_suite.rs.
 #
