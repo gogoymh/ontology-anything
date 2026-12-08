@@ -255,6 +255,33 @@ pub fn apply(
     other_gap: usize,
     require_bridge: bool,
 ) -> GleanReport {
+    apply_with_bridge_all(
+        ir,
+        schema,
+        sents_norm,
+        sents_raw,
+        order,
+        proposals,
+        person_gap,
+        other_gap,
+        require_bridge,
+        false,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn apply_with_bridge_all(
+    ir: &mut OntologyIR,
+    schema: &OntologySchema,
+    sents_norm: &[Vec<char>],
+    sents_raw: &[String],
+    order: &[usize],
+    proposals: &[(String, usize, usize)],
+    person_gap: usize,
+    other_gap: usize,
+    require_bridge: bool,
+    bridge_all: bool,
+) -> GleanReport {
     let mut report = GleanReport {
         proposed: proposals.len(),
         ..Default::default()
@@ -303,7 +330,7 @@ pub fn apply(
         } else {
             other_gap.min(MAX_SENTENCE_GAP)
         };
-        let need_bridge = require_bridge && def.name != "WITHIN";
+        let need_bridge = require_bridge && (bridge_all || def.name != "WITHIN");
         let near = mentions[*s].iter().find_map(|&a| {
             mentions[*t]
                 .iter()

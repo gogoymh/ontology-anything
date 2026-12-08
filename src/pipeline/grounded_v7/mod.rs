@@ -59,6 +59,9 @@ pub struct GroundedV7Config {
     /// Require cross-sentence gleaned relations to share a bridge entity between the two
     /// sentences (discourse continuity). Off for v7-v9; `grounded_v10` turns it on.
     pub glean_require_bridge: bool,
+    /// Extend discourse-component connectivity to `WITHIN` cross-sentence gleaned relations
+    /// as well. Off for v7-v10; `grounded_v11` turns it on.
+    pub glean_bridge_all: bool,
 }
 
 impl Default for GroundedV7Config {
@@ -75,6 +78,7 @@ impl Default for GroundedV7Config {
             glean_person_gap: glean::MAX_SENTENCE_GAP,
             glean_other_gap: glean::MAX_SENTENCE_GAP,
             glean_require_bridge: false,
+            glean_bridge_all: false,
         }
     }
 }
@@ -227,7 +231,7 @@ impl GroundedV7Strategy {
         m.tokens_out = Some(m.tokens_out.unwrap_or(0) + r.completion_tokens);
         m.cost_usd = Some(m.cost_usd.unwrap_or(0.0) + cost);
         let proposals = glean::parse(&r.content);
-        let report = glean::apply(
+        let report = glean::apply_with_bridge_all(
             ir,
             &schema,
             &norm,
@@ -237,6 +241,7 @@ impl GroundedV7Strategy {
             self.cfg.glean_person_gap,
             self.cfg.glean_other_gap,
             self.cfg.glean_require_bridge,
+            self.cfg.glean_bridge_all,
         );
         info!(
             strategy = NAME,

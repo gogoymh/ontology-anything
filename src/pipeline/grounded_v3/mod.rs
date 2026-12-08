@@ -78,6 +78,15 @@ pub struct GroundedV3Config {
     pub tie_break_model: Option<String>,
     /// Avoid double-stripping Korean particles in the symbolic fast path. Off for v3-v9.
     pub fix_ko_particle_strip: bool,
+    /// Allow the third tie-break hearing to settle disputed speech names of ANY entity
+    /// type (not only Person). Off for v3-v10; `grounded_v11` turns it on.
+    pub tie_break_all_types: bool,
+    /// Additional Korean conjunction stem preservation in the symbolic fast path.
+    /// Off for v3-v10; `grounded_v11` turns it on.
+    pub v11_symbolic_fixes: bool,
+    /// Use a lightweight verbatim-transcript-only prompt for the third tie-break hearing
+    /// (avoids full ontology reasoning tokens on `gemini-3.5-flash`). Off for v3-v10.
+    pub tie_break_transcript_only: bool,
 }
 
 impl Default for GroundedV3Config {
@@ -100,6 +109,9 @@ impl Default for GroundedV3Config {
             second_hearing_relations: false,
             tie_break_model: None,
             fix_ko_particle_strip: false,
+            tie_break_all_types: false,
+            v11_symbolic_fixes: false,
+            tie_break_transcript_only: false,
         }
     }
 }
@@ -162,7 +174,14 @@ struct Dispute {
 }
 
 impl Dispute {
-    fn new(ei: usize, mine_strong: bool, other_strong: bool, other: &compact::Parsed) -> Self {
+    fn new(
+        ei: usize,
+        entity_type: &str,
+        mine_strong: bool,
+        other_strong: bool,
+        other: &compact::Parsed,
+    ) -> Self {
+        let target_ty = verify::normalize(entity_type);
         let units: HashMap<&str, &str> = other
             .lines
             .iter()
@@ -177,7 +196,7 @@ impl Dispute {
             .filter_map(|l| match l {
                 Line::Entity {
                     ty, name, cites, ..
-                } if verify::normalize(ty) == "person" => {
+                } if verify::normalize(ty) == target_ty => {
                     let ev = cites
                         .iter()
                         .find_map(|c| units.get(c.trim()).map(|t| t.to_string()));
@@ -1265,10 +1284,11 @@ impl GroundedV3Strategy {
         // Step 1: Schema-compiled neuro-symbolic fast path
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
         if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict {
-            let sym = symbolic::extract_sentences_with_opts(
+            let sym = symbolic::extract_sentences_with_flags(
                 &all_sents,
                 schema,
                 self.cfg.fix_ko_particle_strip,
+                self.cfg.v11_symbolic_fixes,
             );
             let mut sym_ent_idx: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {
@@ -1832,11 +1852,15 @@ impl GroundedV3Strategy {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
                                             if self.cfg.tie_break_model.is_some()
-                                                && arena.ent_types.get(arena.ents[ei].ty_id)
-                                                    == "Person"
+                                                && (self.cfg.tie_break_all_types
+                                                    || arena.ent_types.get(arena.ents[ei].ty_id)
+                                                        == "Person")
                                             {
+                                                let ent_ty =
+                                                    arena.ent_types.get(arena.ents[ei].ty_id);
                                                 disputes.push(Dispute::new(
                                                     ei,
+                                                    ent_ty,
                                                     self.is_full_size(&model),
                                                     self.is_full_size(alt_model),
                                                     &alt_parsed,
@@ -1919,11 +1943,15 @@ impl GroundedV3Strategy {
                                             arena.ents[ei].status =
                                                 Status::Held(HeldReason::LowAgreement);
                                             if self.cfg.tie_break_model.is_some()
-                                                && arena.ent_types.get(arena.ents[ei].ty_id)
-                                                    == "Person"
+                                                && (self.cfg.tie_break_all_types
+                                                    || arena.ent_types.get(arena.ents[ei].ty_id)
+                                                        == "Person")
                                             {
+                                                let ent_ty =
+                                                    arena.ent_types.get(arena.ents[ei].ty_id);
                                                 disputes.push(Dispute::new(
                                                     ei,
+                                                    ent_ty,
                                                     self.is_full_size(&model),
                                                     self.is_full_size(ac_model),
                                                     &ac_parsed,
@@ -1961,13 +1989,24 @@ impl GroundedV3Strategy {
                     (self.cfg.tie_break_model.as_ref(), w.audio.as_ref())
                 {
                     if ctx.provider.capabilities(Some(tb_model)).audio {
+                        let (tb_sys, tb_usr) = if self.cfg.tie_break_transcript_only {
+                            (
+                                "Transcribe the attached audio verbatim as plain text. Pay close attention to the exact spelling of proper names (people, organizations, projects, products, places). Output only the transcript, no formatting or commentary.".to_string(),
+                                format!("Transcribe this audio clip ({} ms).", audio_payload.duration_ms),
+                            )
+                        } else {
+                            (
+                                compact::system_audio(schema),
+                                format!(
+                                    "Transcribe and extract from the attached audio clip ({} ms).",
+                                    audio_payload.duration_ms
+                                ),
+                            )
+                        };
                         let tb_req = CompletionRequest {
                             modality: Modality::Audio,
-                            system_prompt: compact::system_audio(schema),
-                            user_prompt: format!(
-                                "Transcribe and extract from the attached audio clip ({} ms).",
-                                audio_payload.duration_ms
-                            ),
+                            system_prompt: tb_sys,
+                            user_prompt: tb_usr,
                             images: vec![],
                             audio: Some(audio_payload.clone()),
                             json_schema: None,
@@ -1988,19 +2027,23 @@ impl GroundedV3Strategy {
                                 own
                             });
                         if let Some(tb_resp) = tb_resp {
-                            let tb_parsed = compact::parse(&tb_resp.content);
-                            let tb_folded = fold_hearing(
-                                &tb_parsed
-                                    .lines
-                                    .iter()
-                                    .filter_map(|l| match l {
-                                        Line::Unit { text, .. } => Some(text.as_str()),
-                                        Line::Entity { name, .. } => Some(name.as_str()),
-                                        _ => None,
-                                    })
-                                    .collect::<Vec<_>>()
-                                    .join(" "),
-                            );
+                            let tb_folded = if self.cfg.tie_break_transcript_only {
+                                fold_hearing(&tb_resp.content)
+                            } else {
+                                let tb_parsed = compact::parse(&tb_resp.content);
+                                fold_hearing(
+                                    &tb_parsed
+                                        .lines
+                                        .iter()
+                                        .filter_map(|l| match l {
+                                            Line::Unit { text, .. } => Some(text.as_str()),
+                                            Line::Entity { name, .. } => Some(name.as_str()),
+                                            _ => None,
+                                        })
+                                        .collect::<Vec<_>>()
+                                        .join(" "),
+                                )
+                            };
                             let (mut kept, mut renamed) = (0usize, 0usize);
                             for d in &disputes {
                                 match settle_dispute(arena, d, &tb_folded) {
@@ -2033,10 +2076,11 @@ impl GroundedV3Strategy {
                     .enumerate()
                     .map(|(idx, u)| (u.text.as_str(), idx))
                     .collect();
-                let sym = symbolic::extract_sentences_with_opts(
+                let sym = symbolic::extract_sentences_with_flags(
                     &unit_pairs,
                     schema,
                     self.cfg.fix_ko_particle_strip,
+                    self.cfg.v11_symbolic_fixes,
                 );
                 let mut sym_map: HashMap<(String, String), usize> = HashMap::new();
                 // Pre-populate with existing verified entities in arena (only Ok entities!)
@@ -2073,10 +2117,11 @@ impl GroundedV3Strategy {
                         .enumerate()
                         .map(|(idx, (t, _, _))| (t.as_str(), idx))
                         .collect();
-                    let sym2 = symbolic::extract_sentences_with_opts(
+                    let sym2 = symbolic::extract_sentences_with_flags(
                         &pairs,
                         schema,
                         self.cfg.fix_ko_particle_strip,
+                        self.cfg.v11_symbolic_fixes,
                     );
                     let mut added = 0usize;
                     for sr in sym2.relations {
@@ -3423,7 +3468,7 @@ mod tie_break_tests {
         let parsed = compact::parse(&format!(
             "T|t1|0-1000|{other} works for Acme.\nE|e1|Person|{other}|t1\n"
         ));
-        Dispute::new(0, mine_strong, other_strong, &parsed)
+        Dispute::new(0, "Person", mine_strong, other_strong, &parsed)
     }
 
     #[test]
