@@ -1,0 +1,13 @@
+{
+  "key": "fa51f8f06b7919ae6bc738ec366bef322c1908fa68bca348a3d4eaf356fd5f53",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a8e783500c93f0e2cb1d694de05d44587f6d9b10b8150bc6d7214d2327ce4b87",
+  "content": "E|e1|Person|Cory|s1\nE|e2|Organization|Blood (journal)|s1\nE|e3|Organization|The EMBO Journal|s1\nE|e4|Organization|Nature (journal)|s1\nE|e5|Organization|Cell Death & amp; Differentiation|s1\nE|e6|Organization|Proceedings of the National Academy of Sciences of the United States of America|s1\nE|e7|Person|Albarn|s2\nE|e8|Person|Robert 3D Del Naja|s2\nE|e9|Organization|Massive Attack|s2\nE|e10|Organization|Stop the War Coalition|s2\nE|e11|Organization|CND|s2\nE|e12|Organization|Muslim Association of Britain|s2\nE|e13|Organization|Nature Neuroscience|s3\nE|e14|Organization|Neuron|s3\nE|e15|Organization|Brain and Cognition|s3\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e1|e4|s1\nR|WORKS_FOR|e1|e5|s1\nR|WORKS_FOR|e1|e6|s1\nR|WORKS_FOR|e7|e10|s2\nR|WORKS_FOR|e7|e11|s2\nR|WORKS_FOR|e7|e12|s2\nR|WORKS_FOR|e8|e9|s2\nR|WORKS_FOR|e13|e1|s3\nR|WORKS_FOR|e14|e1|s3\nR|WORKS_FOR|e15|e1|s3",
+  "prompt_tokens": 791,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 2525,
+  "reported_cost_usd": 0.0002439,
+  "recorded_at": "2026-12-08T00:45:25.614551+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1ee3643d2a42e7d91838e94136aafa38eef35febe5f9b2f4d880cc2d08020ce0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c57a3adf94561d6c9b9222313b56fd9cefe9fa12d45b602ef8fc955162aa708b",
+  "content": "E|e1|Person|John Galsworthy|s1\nE|e2|Organization|The Forsyte Saga|s1\nE|e3|Person|Ansgar|s2\nE|e4|Location|Sweden|s2\nE|e5|Location|Nordic countries|s2\nE|e6|Location|Scandinavia|s2\nE|e7|Person|Dickens|s3\nE|e8|Location|Tavistock House|s3\nE|e9|Person|Truffaut|s5\nE|e10|Person|Haruki Murakami|s5\nR|WORKS_FOR|e1|e2|s1\nR|FOUNDED_BY|e2|e1|s1\nR|LOCATED_IN|e3|e4|s2\nR|LOCATED_IN|e3|e5|s2\nR|FOUNDED_BY|e3|e3|s2\nR|LOCATED_IN|e3|e6|s2\nR|LOCATED_IN|e7|e8|s3\nR?|WORKS_FOR|e7|e8|s3\nR?|WORKS_FOR|e9|e10|s5",
+  "prompt_tokens": 748,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 2033,
+  "reported_cost_usd": 0.0001876,
+  "recorded_at": "2026-12-08T00:54:31.084516+00:00"
+}

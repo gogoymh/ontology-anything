@@ -1,0 +1,13 @@
+{
+  "key": "e364de62f3c2ad8465ccc430ae34c608313047e15f4a6630e756ff5ac43b7cdb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a1f9acce10babc5d770225f0f0e0bda48240c8e2867d0e8692de71a8437d1806",
+  "content": "E|e1|Location|English|s1\nE|e2|Person|John Galsworthy|s1\nE|e3|Location|Sweden|s2\nE|e4|Location|Nordic countries|s2\nE|e5|Organization|Catholic church|s2\nE|e6|Person|Ansgar|s2\nE|e7|Location|Scandinavia|s2\nE|e8|Person|Dickens|s3|alias=Charles Dickens\nE|e9|Location|Tavistock House|s3\nE|e10|Location|Abu Dhabi|s4\nE|e11|Person|Truffaut|s5|alias=François Truffaut\nE|e12|Person|Haruki Murakami|s5\nR|CITIZEN_OF|e2|e1|s1\nR|LOCATED_IN|e5|e3|s2\nR|LOCATED_IN|e5|e4|s2\nR|WITHIN|e3|e4|s2\nR|WITHIN|e3|e7|s2\nR|WITHIN|e4|e7|s2",
+  "prompt_tokens": 1625,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2183,
+  "reported_cost_usd": 0.0016135,
+  "recorded_at": "2026-12-08T00:36:52.480878+00:00"
+}

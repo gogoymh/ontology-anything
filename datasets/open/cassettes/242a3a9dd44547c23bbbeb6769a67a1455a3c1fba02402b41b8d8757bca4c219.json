@@ -1,0 +1,13 @@
+{
+  "key": "242a3a9dd44547c23bbbeb6769a67a1455a3c1fba02402b41b8d8757bca4c219",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6e915ca509bd664f77fc77e27c50d5931bc9e8bffadc0ab283ffda9c817735fb",
+  "content": "{\"entities\": [{\"id\": \"ent_1\", \"properties\": {\"name\": \"Unknown Organization\"}, \"provenance\": [{\"char_end\": 841, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Unknown Person\"}, \"provenance\": [{\"char_end\": 841, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Person\"}, {\"id\": \"ent_3\", \"properties\": {\"name\": \"Unknown Organization\"}, \"provenance\": [{\"char_end\": 841, \"char_start\": 0, \"chunk_id\": 0, \"modality\": \"text\"}], \"type\": \"Organization\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}",
+  "prompt_tokens": 863,
+  "cached_tokens": 0,
+  "completion_tokens": 211,
+  "latency_ms": 1833,
+  "reported_cost_usd": 0.0010645,
+  "recorded_at": "2026-12-08T00:39:55.777936+00:00"
+}

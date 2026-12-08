@@ -1,0 +1,13 @@
+{
+  "key": "1d454cb334086661de81d56771b715616f2217eff1556fc72a7a20a1702306f9",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3b784aebefbc40a9daf9ec3d9237b6ac1432ff52cdeba0b94a20af820575305b",
+  "content": "E|e1|Person|Elwyn Brooks White|s6\nE|e2|Organization|The New Yorker|s6\nE|e3|Person|Tennessee Williams|s5\nE|e4|Location|France|s4\nE|e5|Location|Republic of the Congo|s4\nE|e6|Location|Central African Republic|s4\nE|e7|Location|Chad|s4\nE|e8|Location|Cameroon|s4\nR|WORKS_FOR|e1|e2|s6\nR?|WITHIN|e5|e4|s4\nR?|WITHIN|e6|e4|s4\nR?|WITHIN|e7|e4|s4\nR?|WITHIN|e8|e4|s4",
+  "prompt_tokens": 807,
+  "cached_tokens": 0,
+  "completion_tokens": 181,
+  "latency_ms": 1563,
+  "reported_cost_usd": 0.0001531,
+  "recorded_at": "2026-12-08T00:54:31.957185+00:00"
+}

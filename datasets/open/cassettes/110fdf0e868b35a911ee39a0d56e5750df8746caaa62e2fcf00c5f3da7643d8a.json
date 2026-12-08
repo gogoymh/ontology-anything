@@ -1,0 +1,13 @@
+{
+  "key": "110fdf0e868b35a911ee39a0d56e5750df8746caaa62e2fcf00c5f3da7643d8a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4f9708643faff0f28291474dae93890b37574341126f306411c38dd4a1a99a8f",
+  "content": "E|e1|Organization|ESA|s1\nE|e2|Person|Jack Yardley|s3\nE|e3|Organization|Johns Hopkins University|s3\nE|e4|Person|Henry Appelman|s3\nE|e5|Organization|University of Michigan|s3\nE|e6|Person|Harvey Goldman|s3\nE|e7|Organization|Beth Israel Deaconess Medical Center|s3\nE|e8|Organization|Harvard Medical School|s3\nE|e9|Person|Bill Hawk|s3\nE|e10|Organization|The Cleveland Clinic|s3\nE|e11|Person|Tom Kent|s3\nE|e12|Organization|University of Iowa|s3\nE|e13|Person|Si-Chun Ming|s3\nE|e14|Organization|Temple University|s3\nE|e15|Person|Tom Norris|s3\nE|e16|Organization|University of Washington|s3\nE|e17|Person|Robert Riddell|s3\nE|e18|Organization|University of Chicago|s3\nR|WORKS_FOR|e2|e3|s3\nR|WORKS_FOR|e4|e5|s3\nR|WORKS_FOR|e6|e7|s3\nR|WORKS_FOR|e6|e8|s3\nR|WORKS_FOR|e9|e10|s3\nR|WORKS_FOR|e11|e12|s3\nR|WORKS_FOR|e13|e14|s3\nR|WORKS_FOR|e15|e16|s3\nR|WORKS_FOR|e17|e18|s3",
+  "prompt_tokens": 817,
+  "cached_tokens": 0,
+  "completion_tokens": 403,
+  "latency_ms": 2460,
+  "reported_cost_usd": 0.0002429,
+  "recorded_at": "2026-12-08T00:45:20.979064+00:00"
+}

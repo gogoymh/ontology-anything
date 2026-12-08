@@ -1,0 +1,13 @@
+{
+  "key": "9f28ad04788dc3e0fd516da9a52fb3e5a91e6e50744e1832eebdfe579147c193",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4dca1049af7f3d65e4bed47a4d1a4de9231afb6ff90876132ea00fc6a5a9e734",
+  "content": "E|e1|Organization|Plaid|s1\nE|e2|Person|Bob Jaroc|s1\nE|e3|Person|Ludacris|s2\nE|e4|Person|T.I.|s2\nE|e5|Person|DJ Drama|s2\nE|e6|Location|Jackson|s3\nE|e7|Organization|Malaco|s3\nE|e8|Person|Z. Z. Hill|s3,s4,s5|alias=Z.;Hill\nE|e9|Person|Little Milton|s5\nE|e10|Location|Belgium|s6\nE|e11|Organization|Technotronic|s6\nE|e12|Person|Connie Francis|s7|alias=Francis\nE|e13|Location|Jewish|s7\nE|e14|Location|German|s7\nE|e15|Location|Irish|s7\nR|LOCATED_IN|e7|e6|s3\nR|WORKS_FOR|e8|e7|s3,s4,s5\nR|WORKS_FOR|e9|e7|s3,s5\nR|LOCATED_IN|e11|e10|s6\nR|CITIZEN_OF|e12|e14|s7\nR|CITIZEN_OF|e12|e15|s7",
+  "prompt_tokens": 1558,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 2682,
+  "reported_cost_usd": 0.001769,
+  "recorded_at": "2026-12-08T00:36:30.813420+00:00"
+}

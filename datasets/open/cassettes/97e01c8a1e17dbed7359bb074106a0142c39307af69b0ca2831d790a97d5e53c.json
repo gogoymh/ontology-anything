@@ -1,0 +1,13 @@
+{
+  "key": "97e01c8a1e17dbed7359bb074106a0142c39307af69b0ca2831d790a97d5e53c",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "3a4a27b3d692f455b815f099a34848afb379567e5d5f2757e841888f5c6a8aeb",
+  "content": "E|e1|Person|Ernest Rutherford|s1  \nE|e2|Person|Henry Moseley|s1  \nE|e3|Person|James Franck|s1  \nE|e4|Person|Gustav Ludwig Hertz|s1  \nE|e5|Organization|Joint Working Party|s2  \nE|e6|Organization|International Union of Pure and Applied Chemistry|s2  \nE|e7|Organization|International Union of Pure and Applied Physics|s2  \nE|e8|Organization|Royal Society|s3  \nE|e9|Organization|Royal Swedish Academy of Sciences|s3  \nE|e10|Person|Addison Montgomery-Shepherd|s4  \nE|e11|Person|Derek Shepherd|s4  \nE|e12|Person|Izzie Stevens|s4  \nE|e13|Person|Denny Duquette|s4  \nE|e14|Person|Meredith Grey|s4  \nE|e15|Person|Finn Dandridge|s4  \nE|e16|Organization|International Planned Parenthood Federation|s5  \nE|e17|Organization|Marie Stopes International|s5  \nR|LOCATED_IN|e5|e6|s2  \nR|LOCATED_IN|e5|e7|s2  \nR|WORKS_FOR|e1|e8|s1  \nR|WORKS_FOR|e2|e8|s1  \nR|WORKS_FOR|e3|e8|s1  \nR|WORKS_FOR|e4|e8|s1  \nR|WORKS_FOR|e10|e8|s4  \nR|WORKS_FOR|e12|e8|s4  \nR|WORKS_FOR|e16|e5|s5  \nR|WORKS_FOR|e17|e5|s5  \nR?|CITIZEN_OF|e1|A1|s1  \nR?|CITIZEN_OF|e2|A1|s1  \nR?|CITIZEN_OF|e3|A1|s1  \nR?|CITIZEN_OF|e4|A1|s1  \nR?|CITIZEN_OF|e10|A1|s4  \nR?|CITIZEN_OF|e11|A1|s4  \nR?|CITIZEN_OF|e12|A1|s4  \nR?|CITIZEN_OF|e13|A1|s4  \nR?|CITIZEN_OF|e14|A1|s4  \nR?|CITIZEN_OF|e15|A1|s4  ",
+  "prompt_tokens": 788,
+  "cached_tokens": 0,
+  "completion_tokens": 577,
+  "latency_ms": 546345,
+  "reported_cost_usd": 0.0004644,
+  "recorded_at": "2026-12-08T00:54:31.834234+00:00"
+}

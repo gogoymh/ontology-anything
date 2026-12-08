@@ -1,0 +1,13 @@
+{
+  "key": "1d467ee2d8bd9ebb30047d33b75710c33564dc2e0498dd6c184b41284976ee31",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e0b80b83e249bccb8cbe95e9fcd89efbd8da414de41d4b2623b530cc78982bed",
+  "content": "E|e1|Person|Chipp|s1\nE|e2|Organization|Liberal Party of Australia|s1\nE|e3|Location|Australia|s1\nE|e4|Organization|Democratic Socialist Perspective|s1\nE|e5|Organization|United Tasmania Group|s1\nE|e6|Organization|ACLU|s2,s3,s4,s5,s8|alias=American Civil Liberties Union\nE|e7|Person|Helen Keller|s2\nE|e8|Person|Roger Baldwin|s2\nE|e9|Person|Crystal Eastman|s2\nE|e10|Person|Walter Nelles|s2\nE|e11|Person|Morris Ernst|s2,s4\nE|e12|Person|Albert DeSilver|s2\nE|e13|Person|Arthur Garfield Hays|s2\nE|e14|Person|Jane Addams|s2\nE|e15|Person|Felix Frankfurter|s2\nE|e16|Person|Elizabeth Gurley Flynn|s2,s5\nE|e17|Person|Rose Schneiderman|s2\nE|e18|Organization|National Association for the Advancement of Colored People|s3\nE|e19|Organization|American Jewish Congress|s3\nE|e20|Organization|People For the American Way|s3\nE|e21|Organization|National Rifle Association|s3\nE|e22|Organization|Electronic Frontier Foundation|s3\nE|e23|Organization|Americans United for Separation of Church and State|s3\nE|e24|Organization|National Organization for Women|s3\nE|e25|Person|Norman Thomas|s4\nE|e26|Person|John Haynes Holmes|s4\nE|e27|Person|Harry F. Ward|s4,s5\nE|e28|Person|Corliss Lamont|s5\nE|e29|Location|United States|s6\nE|e30|Person|George H. W. Bush|s6,s7,s8\nE|e31|Location|Massachusetts|s8\nE|e32|Person|Michael Dukakis|s8\nR|WORKS_FOR|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|FOUNDED_BY|e6|e7|s2\nR|FOUNDED_BY|e6|e8|s2\nR|FOUNDED_BY|e6|e9|s2\nR|FOUNDED_BY|e6|e10|s2\nR|FOUNDED_BY|e6|e11|s2\nR|FOUNDED_BY|e6|e12|s2\nR|FOUNDED_BY|e6|e13|s2\nR|FOUNDED_BY|e6|e14|s2\nR|FOUNDED_BY|e6|e15|s2\nR|FOUNDED_BY|e6|e16|s2\nR|FOUNDED_BY|e6|e17|s2\nR|WORKS_FOR|e11|e6|s2,s4\nR|WORKS_FOR|e16|e6|s2,s5\nR|WORKS_FOR|e25|e6|s4\nR|WORKS_FOR|e26|e6|s4\nR|WORKS_FOR|e27|e6|s4,s5\nR|WORKS_FOR|e28|e6|s5\nR|WORKS_FOR|e32|e6|s8",
+  "prompt_tokens": 1704,
+  "cached_tokens": 0,
+  "completion_tokens": 844,
+  "latency_ms": 4415,
+  "reported_cost_usd": 0.003384,
+  "recorded_at": "2026-12-08T00:36:27.735057+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1c7e9aa225a6afd88a32649075a01d7ea24dc98a3686c365e3bb85856e4856d7",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "09abdb60e576e60efaa3e50dc2e8cf863413671372029cec415d7c414689ac21",
+  "content": "E|e1|Location|Middle Congo|s1\nE|e2|Location|Republic of the Congo|s1\nE|e3|Location|Ubangi-Shari|s1\nE|e4|Location|Central African Republic|s1\nE|e5|Location|Chad|s1\nE|e6|Location|Cameroon|s1\nE|e7|Location|France|s1\nE|e8|Person|Andranik Margaryan|s2\nE|e9|Person|Aram Sargsyan|s2\nE|e10|Person|Vazgen Sargsyan|s2\nE|e11|Location|Solomon Islands|s3\nE|e12|Location|Vanuatu|s3\nE|e13|Location|Papua New Guinea|s3\nE|e14|Location|Pataliputra|s4\nE|e15|Location|Magadha|s4\nE|e16|Location|Patna|s4\nE|e17|Location|Taxila|s4\nE|e18|Location|Ujjain|s4\nE|e19|Location|Hispania|s5\nE|e20|Location|Gaul|s5\nE|e21|Location|Syria|s5\nE|e22|Location|Cilicia|s5\nE|e23|Location|Cyprus|s5\nE|e24|Location|Egypt|s5\nE|e25|Location|Roman world|s5\nR|WITHIN|e1|e2|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e14|e15|s4\nR|WITHIN|e15|e16|s4\nR|WITHIN|e19|e25|s5\nR|WITHIN|e20|e25|s5\nR|WITHIN|e21|e25|s5\nR|WITHIN|e22|e25|s5\nR|WITHIN|e23|e25|s5\nR|WITHIN|e24|e25|s5",
+  "prompt_tokens": 714,
+  "cached_tokens": 0,
+  "completion_tokens": 518,
+  "latency_ms": 2668,
+  "reported_cost_usd": 0.0002786,
+  "recorded_at": "2026-12-08T00:45:11.618835+00:00"
+}

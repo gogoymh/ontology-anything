@@ -1,0 +1,13 @@
+{
+  "key": "8b004fb8ad653a39c11ccd416166c9d9604bd23f96838f815bebfa56c77f4f06",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2933305612609ba199ce534a0fc603b016c15d6244eb4c56ebe051f438c30dfd",
+  "content": "E|e1|Person|Hildy|s2\nE|e2|Location|New York Hippodrome|s2\nE|e3|Organization|Forrest Theatre|s2\nE|e4|Location|New York City Aquarium|s2\nE|e5|Location|Woolworth Building|s2\nE|e6|Organization|Recording Industry Association of America|s3,s4|alias=RIAA\nE|e7|Location|America|s3|alias=US\nE|e8|Location|UK|s3,s4\nE|e9|Location|Australia|s4\nE|e10|Organization|Australian Recording Industry Association|s4|alias=ARIA\nE|e11|Organization|British Phonographic Industry|s4|alias=BPI\nE|e12|Person|Ernest Jennings Ford|s5|alias=Tennessee Ernie Ford\nE|e13|Location|American|s5\nR|LOCATED_IN|e10|e9|s4\nR|LOCATED_IN|e11|e8|s4\nR|LOCATED_IN|e6|e7|s3,s4\nR|CITIZEN_OF|e12|e13|s5",
+  "prompt_tokens": 1677,
+  "cached_tokens": 0,
+  "completion_tokens": 285,
+  "latency_ms": 2373,
+  "reported_cost_usd": 0.0016935,
+  "recorded_at": "2026-12-08T00:36:11.373710+00:00"
+}

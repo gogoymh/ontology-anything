@@ -1,0 +1,13 @@
+{
+  "key": "7f27a1755b8fddce40a7b8f8e958449176b6e6b626fe020b4150e52b975e8b05",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6d481b359da1c4af6c463495c0605750570a661df3d8b0121beeb0d6171b263e",
+  "content": "{\"entities\":[{\"id\":\"LIGO Scientific Collaboration\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"LIGO Scientific Collaboration\"],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"Virgo interferometer collaboration\",\"type\":\"Organization\",\"properties\":{\n  }, \"aliases\":[\"Virgo interferometer collaboration\"],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"Frederika Theodora Ernestina Camper\",\"type\":\"Person\",\"properties\":{\n    }, \"aliases\":[\"Frederika Theodora Ernestina Camper\"],\"evidence\":\"Frederika Theodora Ernestina Camper\"},{\"id\":\"Georges Cuvier\",\"type\":\"Person\",\"properties\":{\n    }, \"aliases\":[\"Georges Cuvier\"],\"evidence\":\"Georges Cuvier\"},{\"id\":\"France\",\"type\":\"Location\",\"properties\":{\n    }, \"aliases\":[\"France\"],\"evidence\":\"France\"},{\"id\":\"Humphry Davy\",\"type\":\"Person\",\"properties\":{\n    }, \"aliases\":[\"Humphry Davy\"],\"evidence\":\"Humphry Davy\"},{\"id\":\"England\",\"type\":\"Location\",\"properties\":{\n    }, \"aliases\":[\"England\"],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"Georges Cuvier\",\"target_id\":\"France\",\"evidence\":\"Georges Cuvier in France\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"LOCATED_IN\",\"source_id\":\"Humphry Davy\",\"target_id\":\"England\",\"evidence\":\"Humphry Davy in England\",\"id\":\"rel_2\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1411,
+  "cached_tokens": 0,
+  "completion_tokens": 307,
+  "latency_ms": 3350,
+  "reported_cost_usd": 0.0016265,
+  "recorded_at": "2026-12-08T00:37:23.144833+00:00"
+}

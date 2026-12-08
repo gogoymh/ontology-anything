@@ -1,0 +1,13 @@
+{
+  "key": "3bace663a06093949f2658913e468432099d396b048c2786031176704dbc0b96",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "eed526804354e26633964e93db793b8f05afaff4b59a1422635edb4a7f29274c",
+  "content": "E|e1|Organization|CVPR|s2\nE|e2|Organization|International Conference on Computer Vision|s2,s4\nE|e3|Organization|Unimation|s5\nE|e4|Organization|General Motors|s5\nE|e5|Person|Mikolov|s1\nE|e6|Person|Scheinman|s5\nR|FOUNDED_BY|e3|e6|s5\nR|WORKS_FOR|e6|e3|s5\nR|WORKS_FOR|e6|e3|s5\nR|SUBSIDIARY_OF|e3|e4|s5",
+  "prompt_tokens": 707,
+  "cached_tokens": 0,
+  "completion_tokens": 147,
+  "latency_ms": 1491,
+  "reported_cost_usd": 0.0001295,
+  "recorded_at": "2026-12-08T00:54:38.214598+00:00"
+}

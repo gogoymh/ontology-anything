@@ -1,0 +1,13 @@
+{
+  "key": "5954b9ead4f865d7b84cb84e54b3f1128c514721baa687c84382aa35577fcb6e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6bd881e32b470e77a278401088c3fed73545b945d922dfeebbd1a3fe764deadd",
+  "content": "+E|n1|Location|Hellenistic world|s4\n+E|n2|Location|Greco-Buddhist|s6\n+R|LOCATED_IN|E13|E14\n+R|WITHIN|E12|E15\n+R|WITHIN|E27|E15\n+R|WITHIN|E14|E27\n-R|R4",
+  "prompt_tokens": 1897,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 2548,
+  "reported_cost_usd": 0.0012335,
+  "recorded_at": "2026-12-08T00:36:24.885639+00:00"
+}

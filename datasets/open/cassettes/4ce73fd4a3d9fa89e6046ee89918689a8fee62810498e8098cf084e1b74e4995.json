@@ -1,0 +1,13 @@
+{
+  "key": "4ce73fd4a3d9fa89e6046ee89918689a8fee62810498e8098cf084e1b74e4995",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d30b859cdcf3014de75c34be92d0034d81a31fbfa18e95cd6e7290db408c190a",
+  "content": "{\"entities\":[{\"id\":\"ICRANet\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"ICRANet\"} , {\"id\":\"Physical Review\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Physical Review\"} , {\"id\":\"The Astrophysical Journal\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"The Astrophysical Journal\"} , {\"id\":\"Astronomy and Astrophysics\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Astronomy and Astrophysics\"} , {\"id\":\"Scheele\",\"type\":\"Person\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Scheele\"} , {\"id\":\"Richard Myers\",\"type\":\"Person\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Richard Myers\"} , {\"id\":\"U.S. Air Force Institute of Technology\",\"type\":\"Organization\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"U.S. Air Force Institute of Technology\"} , {\"id\":\"Edwards Air Force Base\",\"type\":\"Location\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Edwards Air Force Base\"} , {\"id\":\"California\",\"type\":\"Location\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"California\"} , {\"id\":\"Wright-Patterson Air Force Base\",\"type\":\"Location\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Wright-Patterson Air Force Base\"} , {\"id\":\"Ohio\",\"type\":\"Location\",\"properties\" : {  } , \"aliases\" : [  ] , \"evidence\" : \"Ohio\"} ] , \"relations\" : [ {\"type\":\"EDUCATED_AT\",\"source_id\":\"He\",\"target_id\":\"U.S. Air Force Institute of Technology\",\"evidence\":\"He attended the U.S. Air Force Institute of Technology for a year, earning a bachelor's degree\"} , {\"type\":\"WITHIN\",\"source_id\":\"Edwards Air Force Base\",\"target_id\":\"California\",\"evidence\":\"Edwards Air Force Base in California\"} , {\"type\":\"WITHIN\",\"source_id\":\"Wright-Patterson Air Force Base\",\"target_id\":\"Ohio\",\"evidence\":\"Wright-Patterson Air Force Base in Ohio\"} ] }",
+  "prompt_tokens": 1379,
+  "cached_tokens": 0,
+  "completion_tokens": 537,
+  "latency_ms": 4236,
+  "reported_cost_usd": 0.0023005,
+  "recorded_at": "2026-12-08T00:36:06.818970+00:00"
+}

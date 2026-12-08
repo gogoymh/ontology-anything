@@ -1,0 +1,13 @@
+{
+  "key": "32ba60d9d34dd260ace58b1fc471d0559aa75f04c4e2cd4115de4a4e41af21be",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c2246dd1e00045f9c0f5fe806e0c644a951d1f2c39a1cf03dfc43bd1d4c95f7b",
+  "content": "E|e1|Person|Lowell|s1\nE|e2|Person|Alan Furst|s2,s3\nE|e3|Organization|The Book of Spies|s2,s3\nE|e4|Person|Graham Greene|s2\nE|e5|Person|John le Carré|s2\nE|e6|Person|Somerset Maugham|s2\nE|e7|Person|McCarry|s2\nE|e8|Person|Rudyard Kipling|s5\nE|e9|Location|Bombay|s5\nE|e10|Location|Bombay Presidency|s5\nE|e11|Location|British Raj|s5\nE|e12|Person|Alice Kipling|s5\nE|e13|Person|John Lockwood Kipling|s5\nE|e14|Person|Jack Vance|s6\nE|e15|Person|Schuyler Miller|s7,s8\nE|e16|Person|John Drury Clark|s8\nE|e17|Person|Howard|s8\nR|BORN_IN|e8|e9|s5\nR|WITHIN|e9|e10|s5\nR|WITHIN|e10|e11|s5\nR|WORKS_FOR|e12|e13|s5\nR|WORKS_FOR|e13|e12|s5",
+  "prompt_tokens": 884,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 2081,
+  "reported_cost_usd": 0.0002204,
+  "recorded_at": "2026-12-08T00:54:32.011012+00:00"
+}

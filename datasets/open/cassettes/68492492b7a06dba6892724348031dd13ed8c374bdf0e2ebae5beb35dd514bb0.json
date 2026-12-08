@@ -1,0 +1,13 @@
+{
+  "key": "68492492b7a06dba6892724348031dd13ed8c374bdf0e2ebae5beb35dd514bb0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bbb9b8631f944ad804ac797b7bbf5c7fc0bd903cd9acf214cd05930d9c4053ee",
+  "content": "+E|n1|Organization|Deauville American Film Festival|s3\n+E|n2|Organization|Sundance Film Festival|s3\n-R|R2\n+R|WITHIN|E13|E12|s4\n+R|CITIZEN_OF|E15|E12|s4\n+R|CITIZEN_OF|E16|E12|s4\n+R|CITIZEN_OF|E17|E12|s4",
+  "prompt_tokens": 1615,
+  "cached_tokens": 0,
+  "completion_tokens": 116,
+  "latency_ms": 1620,
+  "reported_cost_usd": 0.0011555,
+  "recorded_at": "2026-12-08T00:36:14.275024+00:00"
+}

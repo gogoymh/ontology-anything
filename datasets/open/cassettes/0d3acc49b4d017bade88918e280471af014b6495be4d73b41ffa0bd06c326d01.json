@@ -1,0 +1,13 @@
+{
+  "key": "0d3acc49b4d017bade88918e280471af014b6495be4d73b41ffa0bd06c326d01",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9509378d4f07a29742a93ca97e122455939ad5de423e40bfe6d75d61a01a9cec",
+  "content": "E|e1|Person|Hamilton|s1\nE|e2|Organization|Harvard University|s1\nE|e3|Organization|Royal Society|s1\nE|e4|Organization|Royal Geographical Society|s1\nE|e5|Organization|University of São Paulo|s1\nE|e6|Person|Rose Nadler|s2,s3|alias=she\nE|e7|Person|L. Scott Caldwell|s2,s3\nE|e8|Person|Bernard Nadler|s2,s3|alias=he\nE|e9|Person|Sam Anderson|s3\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e1|e4|s1\nR|WORKS_FOR|e1|e5|s1",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 199,
+  "latency_ms": 2231,
+  "reported_cost_usd": 0.001331,
+  "recorded_at": "2026-12-08T00:36:26.029419+00:00"
+}

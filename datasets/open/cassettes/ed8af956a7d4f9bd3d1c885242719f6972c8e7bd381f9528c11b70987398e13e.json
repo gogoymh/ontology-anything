@@ -1,0 +1,13 @@
+{
+  "key": "ed8af956a7d4f9bd3d1c885242719f6972c8e7bd381f9528c11b70987398e13e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8bd56c466a00233add02b0d1fc4737436d2c8ed10c74710cce2a8c30a2c57233",
+  "content": "E|e1|Person|Cory|s1\nE|e2|Organization|National Academy of Sciences of the United States of America|s1\nE|e3|Location|United States of America|s1\nE|e4|Person|Albarn|s2\nE|e5|Person|Robert 3D Del Naja|s2\nE|e6|Organization|Massive Attack|s2\nE|e7|Organization|Stop the War Coalition|s2\nE|e8|Organization|CND|s2\nE|e9|Organization|Muslim Association of Britain|s2\nE|e10|Location|Britain|s2\nE|e11|Location|UK|s2\nR|WITHIN|e2|e3|s1\nR|WORKS_FOR|e5|e6|s2\nR|LOCATED_IN|e9|e10|s2",
+  "prompt_tokens": 1668,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 1906,
+  "reported_cost_usd": 0.001452,
+  "recorded_at": "2026-12-08T00:36:34.380696+00:00"
+}

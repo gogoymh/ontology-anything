@@ -1,0 +1,13 @@
+{
+  "key": "e9fe00a5937cf38c25a0ad2be86d38b2f5b2e4f7ad5405c791352da6a6ea2587",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c6fab23160d0f30586eb904614d72942a2330f590cee516418e0cb3557bb72c4",
+  "content": "E|e1|Person|Mikhail Rabinovich|s3\nE|e2|Organization|Science|s3\nE|e3|Organization|Neuron|s3\nE|e4|Organization|Journal of Neuroscience|s3\nE|e5|Organization|PLoS Computational Biology|s3\nE|e6|Organization|Reviews of Modern Physics|s3\nE|e7|Organization|Physics of Fluids|s3\nE|e8|Organization|Physical Review Letters|s3\nR|WORKS_FOR|e1|e2|s3\nR|WORKS_FOR|e1|e3|s3\nR|WORKS_FOR|e1|e4|s3\nR|WORKS_FOR|e1|e5|s3\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e1|e7|s3\nR|WORKS_FOR|e1|e8|s3\nE|e9|Person|she|s5\nE|e10|Organization|Academy Award for Best Supporting Actress|s5\nE|e11|Organization|Julia|s5\nR|WORKS_FOR|e9|e10|s5\nR|WORKS_FOR|e9|e11|s5",
+  "prompt_tokens": 761,
+  "cached_tokens": 0,
+  "completion_tokens": 290,
+  "latency_ms": 1928,
+  "reported_cost_usd": 0.0001921,
+  "recorded_at": "2026-12-08T00:45:28.716465+00:00"
+}

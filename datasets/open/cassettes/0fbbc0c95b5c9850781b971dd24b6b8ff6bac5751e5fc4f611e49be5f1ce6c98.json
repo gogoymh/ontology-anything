@@ -1,0 +1,13 @@
+{
+  "key": "0fbbc0c95b5c9850781b971dd24b6b8ff6bac5751e5fc4f611e49be5f1ce6c98",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "47011c574569f6bd6d1018b7b094e7f2f6574b3971e0c6655e6d21135d9736ed",
+  "content": "+E|n1|Location|Western|s1\n+E|n2|Location|Sydney|s3\n+E|n3|Location|Leipzig|s3\n+E|n4|Location|Southampton|s5\n+E|n5|Location|Leeds|s5\n+E|n6|Location|Southend|s5\n+E|n7|Location|Bristol|s5\n+E|n8|Location|Bournemouth|s5\n+E|n9|Location|Milton Keynes|s5\n+R|CITIZEN_OF|E1|n1\n+R|CITIZEN_OF|E2|n1\n+R|LOCATED_IN|E16|E19\n+R|LOCATED_IN|E17|E19\n+R|LOCATED_IN|E20|n2\n+R|LOCATED_IN|E23|n3\n+R|LOCATED_IN|E39|n4\n+R|LOCATED_IN|E40|n5\n+R|LOCATED_IN|E41|n6\n+R|LOCATED_IN|E42|n7\n+R|LOCATED_IN|E43|n8\n+R|LOCATED_IN|E44|n9",
+  "prompt_tokens": 2035,
+  "cached_tokens": 0,
+  "completion_tokens": 305,
+  "latency_ms": 2401,
+  "reported_cost_usd": 0.0019325,
+  "recorded_at": "2026-12-08T00:36:48.638793+00:00"
+}

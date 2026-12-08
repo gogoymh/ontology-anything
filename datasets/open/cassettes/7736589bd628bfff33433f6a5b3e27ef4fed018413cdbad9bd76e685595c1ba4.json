@@ -1,0 +1,13 @@
+{
+  "key": "7736589bd628bfff33433f6a5b3e27ef4fed018413cdbad9bd76e685595c1ba4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4172d0652dbea210910c36f89b9569b3c12ef29117d79e3459cf1ac9ffd21163",
+  "content": "{\"entities\":[{\"id\":\"Hamilton\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Hamilton\"],\"evidence\":\"Hamilton was a visiting professor at Harvard University\"},{\"id\":\"Harvard University\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"Harvard University\"],\"evidence\":\"Hamilton was a visiting professor at Harvard University\"},{\"id\":\"Royal Society\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"Royal Society\"],\"evidence\":\"the Royal Society' s and the Royal Geographical Society' s Xavantina-Cachimbo Expedition\"},{\"id\":\"Royal Geographical Society\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"Royal Geographical Society\"],\"evidence\":\"the Royal Society' s and the Royal Geographical Society' s Xavantina-Cachimbo Expedition\"},{\"id\":\"University of São Paulo\",\"type\":\"Organization\",\"properties\":{  }, \"aliases\":[\"University of São Paulo\"],\"evidence\":\"visiting professor at the University of São Paulo\"},{\"id\":\"Rose Nadler\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Rose Nadler\"],\"evidence\":\"married couple Rose Nadler (L. Scott Caldwell)\"},{\"id\":\"L. Scott Caldwell\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"L. Scott Caldwell\"],\"evidence\":\"Rose Nadler (L. Scott Caldwell)\"},{\"id\":\"Bernard Nadler\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Bernard Nadler\"],\"evidence\":\"Bernard Nadler (Sam Anderson)\"},{\"id\":\"Sam Anderson\",\"type\":\"Person\",\"properties\":{  }, \"aliases\":[\"Sam Anderson\"],\"evidence\":\"Bernard Nadler (Sam Anderson)\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Hamilton\",\"target_id\":\"Harvard University\",\"evidence\":\"Hamilton was a visiting professor at Harvard University\",\"id\":\"rel_1\",\"properties\":{  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Hamilton\",\"target_id\":\"University of São Paulo\",\"evidence\":\"visiting professor at the University of São Paulo\",\"id\":\"rel_2\",\"properties\":{  }}]}",
+  "prompt_tokens": 1317,
+  "cached_tokens": 0,
+  "completion_tokens": 411,
+  "latency_ms": 3290,
+  "reported_cost_usd": 0.0018915,
+  "recorded_at": "2026-12-08T00:37:33.608384+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7eb5f2d689579f296554106ade4d50bfd4973d7c5a2ff8efb6f76dd9ccc2f3f6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f6d57299ee970daf452bdaa6720c6e4b0ac0e107b5d435df10c779199681ffe7",
+  "content": "-E|E11\n-E|E22\n-E|E28\n-E|E29\n+E|n1|Person|Osama bin Laden|s3,s5|alias=bin Laden\n+E|n2|Person|Ayman al-Zawahiri|s5|alias=Zawahiri\n+E|n3|Location|Philippines|s3\n-R|R1\n-R|R2\n-R|R3\n-R|R9\n-R|R11\n-R|R12\n+R|WITHIN|E1|E4|s1\n+R|WITHIN|E2|E4|s1\n+R|WITHIN|E3|E4|s1\n+R|WITHIN|E14|n3|s3\n+R|WORKS_FOR|n1|E20|s5\n+R|WORKS_FOR|n2|E20|s5\n+R|WORKS_FOR|E23|E25|s5\n+R|WORKS_FOR|E27|E25|s5\n+R|LOCATED_IN|E30|E24|s5",
+  "prompt_tokens": 1924,
+  "cached_tokens": 0,
+  "completion_tokens": 277,
+  "latency_ms": 2193,
+  "reported_cost_usd": 0.001793,
+  "recorded_at": "2026-12-08T00:36:33.752560+00:00"
+}

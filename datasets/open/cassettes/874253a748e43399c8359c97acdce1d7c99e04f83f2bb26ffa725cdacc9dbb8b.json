@@ -1,0 +1,13 @@
+{
+  "key": "874253a748e43399c8359c97acdce1d7c99e04f83f2bb26ffa725cdacc9dbb8b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "208c59b6219446cbb4abedefea4e34265c9f194041eca289911179bbfe6a4149",
+  "content": "-R|R1\n-R|R2\n-R|R3\n-R|R4\n-R|R5\n-R|R6\n+E|n1|Organization|Old Assyrian Empire|s2,s5\n+E|n2|Organization|Middle Assyrian Empire|s2,s5\n+E|n3|Organization|Neo-Assyrian Empire|s2,s3,s5\n+E|n4|Organization|Median Empire|s4\n+E|n5|Organization|Achaemenid Empire|s4\n+E|n6|Organization|Macedonian Empire|s4\n+E|n7|Organization|Seleucid Empire|s4\n+E|n8|Organization|Parthian Empire|s4\n+E|n9|Organization|Roman Empire|s4\n+E|n10|Organization|Sasanian Empire|s4\n+R|WITHIN|E9|E11\n+R|LOCATED_IN|n3|E8\n+R|LOCATED_IN|n3|E9\n+R|LOCATED_IN|n3|E10\n+R|LOCATED_IN|n3|E12\n+R|LOCATED_IN|n3|E13\n+R|LOCATED_IN|n3|E14\n+R|LOCATED_IN|n3|E16",
+  "prompt_tokens": 1711,
+  "cached_tokens": 0,
+  "completion_tokens": 322,
+  "latency_ms": 2984,
+  "reported_cost_usd": 0.0018215,
+  "recorded_at": "2026-12-08T00:36:31.837446+00:00"
+}

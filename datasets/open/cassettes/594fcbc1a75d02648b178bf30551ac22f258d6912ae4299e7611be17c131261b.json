@@ -1,0 +1,13 @@
+{
+  "key": "594fcbc1a75d02648b178bf30551ac22f258d6912ae4299e7611be17c131261b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ecdcdb111bd71c91ff6866558448c2f94746ded1d3736250896bd9d1d4b1165a",
+  "content": "E|e1|Location|Sweden|s2\nE|e2|Location|Nordic countries|s2\nE|e3|Person|Ansgar|s2\nE|e4|Location|Scandinavia|s2\nE|e5|Person|Dickens|s3|alias=Charles Dickens\nE|e6|Location|Tavistock House|s3\nE|e7|Location|Abu Dhabi|s4\nE|e8|Person|Truffaut|s5|alias=François Truffaut\nE|e9|Person|Haruki Murakami|s5\nE|e10|Location|English|s1\nE|e11|Person|John Galsworthy|s1\nR|CITIZEN_OF|e11|e10|s1\nR|WITHIN|e1|e2|s2\nR|WITHIN|e1|e4|s2\nR|WITHIN|e2|e4|s2",
+  "prompt_tokens": 1469,
+  "cached_tokens": 0,
+  "completion_tokens": 223,
+  "latency_ms": 1947,
+  "reported_cost_usd": 0.0014035,
+  "recorded_at": "2026-12-08T00:36:38.090578+00:00"
+}

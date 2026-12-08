@@ -1,0 +1,13 @@
+{
+  "key": "e819d617ae8c0c4d90d5aea13b9f3010ac487ca904609a97bd2cc284661c3b02",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6eb4f7b18616c9fefa9646502b11f4d09e46e66aa0a0aa375e3c646278b96d82",
+  "content": "{\"entities\":[{\"id\":\"Google Translate\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Google Translate is a free multilingual statistical machine translation and neural machine translation service\"},{\"id\":\"Google\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"developed by Google\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"Google Translate\",\"target_id\":\"Google\",\"evidence\":\"Google Translate is a free multilingual statistical machine translation and neural machine translation service developed by Google\",\"id\":\"rel_1\",\"properties\":{}}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 112,
+  "latency_ms": 1744,
+  "reported_cost_usd": 0.0009695,
+  "recorded_at": "2026-12-08T00:40:12.675659+00:00"
+}

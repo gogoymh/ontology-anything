@@ -1,0 +1,13 @@
+{
+  "key": "7cdbd6b5cdfc074b2986063f83cfd4f9ef722d9d445504d4b94e46e8f5a18828",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d179fcb073b61605c5468127b448d9f065e29bb8f654bb389fa725ba38486db5",
+  "content": "-E|E12\n-E|E13\n-E|E14\n-E|E15\n-E|E16\n+E|n1|Organization|Blood|s1\n+E|n2|Organization|The EMBO Journal|s1\n+E|n3|Organization|Nature|s1\n+E|n4|Organization|Cell Death & Differentiation|s1\n+E|n5|Organization|Nature Neuroscience|s3\n+E|n6|Organization|Neuron|s3\n+E|n7|Organization|Brain and Cognition|s3\n+R|WORKS_FOR|E1|n1|s1\n+R|WORKS_FOR|E1|n2|s1\n+R|WORKS_FOR|E1|n3|s1\n+R|WORKS_FOR|E1|n4|s1\n+R|WORKS_FOR|E1|E2|s1\n+R|WORKS_FOR|E4|E7|s2\n+R|WORKS_FOR|E4|E8|s2\n+R|WORKS_FOR|E4|E9|s2\n+R|WORKS_FOR|E5|E7|s2\n+R|WORKS_FOR|E5|E8|s2\n+R|WORKS_FOR|E5|E9|s2\n+R|LOCATED_IN|E9|E11|s2\n+R|WITHIN|E10|E11|s2",
+  "prompt_tokens": 1507,
+  "cached_tokens": 0,
+  "completion_tokens": 346,
+  "latency_ms": 2671,
+  "reported_cost_usd": 0.0017915,
+  "recorded_at": "2026-12-08T00:36:36.019043+00:00"
+}

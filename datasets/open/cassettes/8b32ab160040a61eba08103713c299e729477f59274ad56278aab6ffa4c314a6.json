@@ -1,0 +1,13 @@
+{
+  "key": "8b32ab160040a61eba08103713c299e729477f59274ad56278aab6ffa4c314a6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f791f62fe1dda481799b09df6cc06844307e720c84c6a0fadc12e4b5a5483608",
+  "content": "{\"entities\":[{\"id\":\"Jupiter\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Jupiter\"],\"evidence\":\"gas giants like Jupiter\"},{\"id\":\"Saturn\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Saturn\"],\"evidence\":\"gas giants like Jupiter and Saturn\"},{\"id\":\"International Resource Panel\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"International Resource Panel\"],\"evidence\":\"International Resource Panel' s Metal Stocks in Society report\"},{\"id\":\"Brisbane\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Brisbane\"],\"evidence\":\"1982 Commonwealth Games in Brisbane\"},{\"id\":\"Tasmania\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Tasmania\"],\"evidence\":\"left Tasmania off the map of Australia\"},{\"id\":\"Australia\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Australia\"],\"evidence\":\"map of Australia\"},{\"id\":\"Australian Swim Team\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"Australian Swim Team\"],\"evidence\":\"Australian Swim Team uniform\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"Brisbane\",\"target_id\":\"Australia\",\"evidence\":\"1982 Commonwealth Games in Brisbane left Tasmania off the map of Australia\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Tasmania\",\"target_id\":\"Australia\",\"evidence\":\"left Tasmania off the map of Australia\",\"id\":\"rel_2\",\"properties\":{}}]}",
+  "prompt_tokens": 1292,
+  "cached_tokens": 0,
+  "completion_tokens": 281,
+  "latency_ms": 3326,
+  "reported_cost_usd": 0.001489,
+  "recorded_at": "2026-12-08T00:36:05.908722+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b874dc2c1a8ea55bf6ff5303d4e857d158d161b99f5672f29fe22eee1c56180f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d852ce2eb96edf0d587fcca693f1cb07fbdb6980b55f91048a496979df259e05",
+  "content": "E|e1|Person|Mikolov|s1\nE|e2|Organization|CVPR|s2\nE|e3|Organization|International Conference on Computer Vision|s2,s4|alias=ICCV\nE|e4|Person|Scheinman|s5\nE|e5|Organization|Unimation|s5\nE|e6|Organization|General Motors|s5\nR|WORKS_FOR|e4|e5|s5\nR|WORKS_FOR|e1|e1|s1",
+  "prompt_tokens": 1428,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1603,
+  "reported_cost_usd": 0.001071,
+  "recorded_at": "2026-12-08T00:36:45.271608+00:00"
+}

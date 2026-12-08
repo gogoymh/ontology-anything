@@ -1,0 +1,13 @@
+{
+  "key": "a4b0a3cecc3aac7b1773d8ef20f7ab946a509d22caa179e612e92c4be0de08f9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "54f92d97acb8a976b040c11e774897698dd81b0461bf6208919c336fe7a7bbca",
+  "content": "+E|n1|Location|U.S.|s5\n+E|n2|Organization|U.S. Air Force Institute of Technology|s5,s6\n-E|E9\n+R|LOCATED_IN|E10|n1|s5,s6\n+R|LOCATED_IN|E12|n1|s5,s6\n+R|LOCATED_IN|n2|n1|s5,s6\n+R|WORKS_FOR|E6|n2|s5,s6\n-R|R1\n-R|R2",
+  "prompt_tokens": 1476,
+  "cached_tokens": 0,
+  "completion_tokens": 137,
+  "latency_ms": 2085,
+  "reported_cost_usd": 0.001149,
+  "recorded_at": "2026-12-08T00:36:07.838920+00:00"
+}

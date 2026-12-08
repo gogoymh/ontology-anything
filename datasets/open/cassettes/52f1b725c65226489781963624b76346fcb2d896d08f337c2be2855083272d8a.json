@@ -1,0 +1,13 @@
+{
+  "key": "52f1b725c65226489781963624b76346fcb2d896d08f337c2be2855083272d8a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2fe6c603117e0182c8bb20da464d83b6d29db93260175ac02946823d468e0e84",
+  "content": "+E|n1|Person|Barbara Pym|s3\n+E|n2|Location|English|s6\n+R|WORKS_FOR|n1|E2|s3\n+R|WORKS_FOR|E13|n2|s6\n+R|CITIZEN_OF|E3|E10|s4\nOK",
+  "prompt_tokens": 1462,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1399,
+  "reported_cost_usd": 0.000974,
+  "recorded_at": "2026-12-08T00:36:56.436557+00:00"
+}

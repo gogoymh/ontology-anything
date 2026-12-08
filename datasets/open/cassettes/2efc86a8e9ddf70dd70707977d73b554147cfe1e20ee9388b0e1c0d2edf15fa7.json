@@ -1,0 +1,13 @@
+{
+  "key": "2efc86a8e9ddf70dd70707977d73b554147cfe1e20ee9388b0e1c0d2edf15fa7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d1be20acacc16b551a3f66a74b2ebad8d91e9a44ccbf705619c86f54f3c88b64",
+  "content": "E|e1|Person|Tiglath-Pileser III|s1\nE|e2|Location|East Mediterranean|s1\nE|e3|Location|Greeks|s1\nE|e4|Location|Cyprus|s1\nE|e5|Location|Phoenicia|s1,s2\nE|e6|Organization|Kingdom of Judah|s1,s2,s4\nE|e7|Location|Philistia|s1\nE|e8|Location|Samaria|s1\nE|e9|Location|Aramea|s1,s2\nE|e10|Organization|Assyrian|s1\nE|e11|Organization|Assyria|s2\nE|e12|Location|Babylonia|s2\nE|e13|Location|Chaldea|s2\nE|e14|Location|Elam|s2\nE|e15|Location|Media|s2\nE|e16|Location|Persia|s2\nE|e17|Location|Urartu|s2,s3|alias=Armenia\nE|e18|Location|Syria|s2\nE|e19|Location|Phrygia|s2\nE|e20|Location|Neo-Hittite States|s2\nE|e21|Location|Hurrian lands|s2\nE|e22|Location|Arabia|s2\nE|e23|Location|Gutium|s2\nE|e24|Location|Israel|s2,s4\nE|e25|Location|Scythians|s3,s4\nE|e26|Location|Cimmerians|s3\nE|e27|Organization|Assyrians|s3\nE|e28|Organization|Neo-Assyrian Empire|s3,s5\nE|e29|Location|Asia Minor|s3\nE|e30|Location|Caucasus|s3\nE|e31|Location|Lydia|s3\nE|e32|Location|Levant|s4\nE|e33|Location|Ashkelon|s4\nE|e34|Location|Egypt|s4\nE|e35|Location|Iranic|s5\nE|e36|Location|Medes|s5\nE|e37|Location|Elamites|s5\nE|e38|Location|Ancient Iran|s5\nR|LOCATED_IN|e6|e32|s4\nR|WITHIN|e33|e6|s4\nR|WITHIN|e17|e30|s3\nR|WITHIN|e31|e29|s3\nR|WITHIN|e37|e38|s5\nR|WITHIN|e14|e38|s5\nR|WITHIN|e15|e38|s5\nR|WITHIN|e16|e38|s5\nR|WITHIN|e8|e24|s1,s2\nR|WITHIN|e4|e2|s1\nR|WITHIN|e5|e2|s1\nR|WITHIN|e7|e2|s1\nR|WITHIN|e9|e2|s1\nR|WITHIN|e24|e32|s2,s4",
+  "prompt_tokens": 1551,
+  "cached_tokens": 0,
+  "completion_tokens": 800,
+  "latency_ms": 4381,
+  "reported_cost_usd": 0.0031755,
+  "recorded_at": "2026-12-08T00:36:23.016490+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "025f38cdf8c1f6516f7cd5201ad376f0879595e32a8aad2e4646997cbc2e3706",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0ee63733cf2149e83c7001fd807319aa648d9353dd60c2a04d73e76ae7a15f4d",
+  "content": "+E|n1|Location|Italian|s2\n+E|n2|Location|Canadian|s3\n+E|n3|Location|Australian|s5\n+R|WITHIN|E1|E5|s1,s2\n+R|WITHIN|n1|E5|s2\n+R|LOCATED_IN|E6|E5|s2\n+R|LOCATED_IN|E8|E5|s2\n+R|LOCATED_IN|E11|E5|s2\n+R|WITHIN|E14|E13|s3\n+R|WITHIN|n2|E13|s3\n+R|LOCATED_IN|E16|E13|s3\n+R|WITHIN|n3|E26|s5\n+R|LOCATED_IN|E18|E1|s4\n+R|LOCATED_IN|E20|E1|s4\n+R|LOCATED_IN|E21|E1|s4\n+R|LOCATED_IN|E22|E26|s5\n+R|LOCATED_IN|E24|E26|s5",
+  "prompt_tokens": 2138,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 2395,
+  "reported_cost_usd": 0.001918,
+  "recorded_at": "2026-12-08T00:36:09.947696+00:00"
+}

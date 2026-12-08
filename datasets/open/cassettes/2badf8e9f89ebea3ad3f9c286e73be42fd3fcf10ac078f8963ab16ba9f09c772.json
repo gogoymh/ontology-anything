@@ -1,0 +1,13 @@
+{
+  "key": "2badf8e9f89ebea3ad3f9c286e73be42fd3fcf10ac078f8963ab16ba9f09c772",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3103e6faba445e958e7c9d94510f1701eca1a4ea7c06705f8580f835a93d90",
+  "content": "+E|n1|Person|Kevin J. Anderson|s1,s2\n+E|n2|Organization|St. Michan's Church|s5,s6\n+E|n3|Location|Cannes|s7\n+R|WORKS_FOR|E3|E4|s3\n+R|CITIZEN_OF|E12|E16|s5,s6\n+R|LOCATED_IN|n2|E16|s5,s6\n+R|WITHIN|E16|E8|s4,s6\n-R|R2\n+R|LOCATED_IN|E10|E11|s4\n+R|WITHIN|E11|E10|s4",
+  "prompt_tokens": 1557,
+  "cached_tokens": 0,
+  "completion_tokens": 175,
+  "latency_ms": 2029,
+  "reported_cost_usd": 0.0013035,
+  "recorded_at": "2026-12-08T00:36:53.938775+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f4157b8d8c300e1bf8b301381f68cba58ec0925845e94f9890d64a5b845ae32f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2d97fbe73eb21664415f2fc779f93a8e459278269d440a8b6a1b014ba1e90a68",
+  "content": "E|e1|Location|United States|s4\nE|e2|Organization|National Park Service|s4|alias=NPS\nE|e3|Location|United Kingdom|s4\nE|e4|Organization|Historic Scotland|s4|alias=HS\nE|e5|Organization|World Monuments Fund|s4\nE|e6|Location|Mexico|s4\nE|e7|Organization|Instituto Nacional de Antropología y Historia|s4|alias=INAH\nE|e8|Organization|CyArk|s4\nE|e9|Organization|LIBSVM|s5\nE|e10|Organization|MATLAB|s5\nE|e11|Location|Brighton Centre|s6\nE|e12|Location|Brighton|s6\nE|e13|Location|UK|s6\nR|LOCATED_IN|e2|e1|s4\nR|LOCATED_IN|e4|e3|s4\nR|LOCATED_IN|e7|e6|s4\nR|WITHIN|e11|e12|s6\nR|WITHIN|e12|e13|s6\nR|WITHIN|e11|e13|s6",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 290,
+  "latency_ms": 2807,
+  "reported_cost_usd": 0.001604,
+  "recorded_at": "2026-12-08T00:36:46.896313+00:00"
+}

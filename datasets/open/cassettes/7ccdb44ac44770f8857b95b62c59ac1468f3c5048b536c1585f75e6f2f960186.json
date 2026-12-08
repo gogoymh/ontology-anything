@@ -1,0 +1,13 @@
+{
+  "key": "7ccdb44ac44770f8857b95b62c59ac1468f3c5048b536c1585f75e6f2f960186",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2557a486ea5ad43dc3bb49f71402b6ff30c672c385fcfff4a61e0806af68675c",
+  "content": "E|e1|Person|Chris Sacca|s1\nE|e2|Person|Rosie 'Donnell|s1\nE|e3|Person|Judd Apatow|s1\nE|e4|Person|Sia|s1\nE|e5|Person|John Legend|s1\nE|e6|Person|Adele Stelter|s1\nE|e7|Organization|ACLU|s1\nE|e8|Location|Assyria|s2,s4,s5\nE|e9|Location|Libya|s3\nE|e10|Location|Cyprus|s3\nE|e11|Location|East Mediterranean|s3\nE|e12|Location|Iran|s3\nE|e13|Location|Armenia|s3\nE|e14|Location|Azerbaijan|s3\nE|e15|Location|Transcaucasia|s3\nE|e16|Location|Arabian Peninsula|s3\nR|WORKS_FOR|e1|e7|s1\nR|WORKS_FOR|e2|e7|s1\nR|WORKS_FOR|e3|e7|s1\nR|WORKS_FOR|e4|e7|s1\nR|WORKS_FOR|e5|e7|s1\nR|WORKS_FOR|e6|e7|s1\nR|WITHIN|e10|e11|s3\nR|WITHIN|e13|e15|s3\nR|WITHIN|e14|e15|s3",
+  "prompt_tokens": 1795,
+  "cached_tokens": 0,
+  "completion_tokens": 370,
+  "latency_ms": 3807,
+  "reported_cost_usd": 0.0020075,
+  "recorded_at": "2026-12-08T00:36:30.656089+00:00"
+}

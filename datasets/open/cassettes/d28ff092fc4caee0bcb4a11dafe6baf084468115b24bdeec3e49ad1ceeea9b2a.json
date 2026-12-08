@@ -1,0 +1,13 @@
+{
+  "key": "d28ff092fc4caee0bcb4a11dafe6baf084468115b24bdeec3e49ad1ceeea9b2a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26bdadcea6ecfb5c078129c87665da32c4f6ac9b53e479e48058887e51ba6fb1",
+  "content": "+E|n1|Location|Mughal Empire|s2\n+E|n2|Location|Maratha Empire|s2\n+E|n3|Location|Afsharid Empire|s2\n+E|n4|Location|Khanate of Bukhara|s2\n-E|E4\n-E|E6\n-E|E7\n-E|E9\n-R|R2\n-R|R3\n-R|R4\n+R|WITHIN|n1|E5|s2\n+R|WITHIN|n2|E5|s2\n+R|WITHIN|n3|E8|s2\n+R|WORKS_FOR|E21|E24|s4,s5\n+R|LOCATED_IN|E24|E23|s6",
+  "prompt_tokens": 1774,
+  "cached_tokens": 0,
+  "completion_tokens": 190,
+  "latency_ms": 1817,
+  "reported_cost_usd": 0.001457,
+  "recorded_at": "2026-12-08T00:36:25.350788+00:00"
+}

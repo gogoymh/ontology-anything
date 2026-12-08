@@ -1,0 +1,13 @@
+{
+  "key": "4135094515276c74a6f9e4dcc90a8d306e5fb622300fd01f2cde7810c062894f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "670fc6061b03e7058f620955b0ba0fdd0f937607795e5803851da5f622dda475",
+  "content": "E|e1|Person|Huxley|s1\nE|e2|Organization|Metro-Goldwyn-Mayer (MGM)|s1\nE|e3|Person|Anita Loos|s1\nE|e4|Person|Greta Garbo|s1\nE|e5|Person|George Cukor|s1\nE|e6|Person|Jonathan Lethem|s2\nE|e7|Organization|Village Voice|s2\nE|e8|Person|Thomas Pynchon|s2\nE|e9|Person|Clarke|s2\nE|e10|Person|Graham Greene|s3\nE|e11|Organization|The Spectator|s3\nE|e12|Person|A. Milne|s4,s5,s6\nE|e13|Organization|Royal Literary Fund|s6\nE|e14|Organization|Westminster School|s6\nE|e15|Organization|Garrick Club|s6\nE|e16|Person|Nora|s7\nE|e17|Person|Henrik Ibsen|s7\nE|e18|Organization|Donmar Warehouse|s7\nE|e19|Location|London|s7\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e3|e2|s1\nR|WORKS_FOR|e4|e2|s1\nR|WORKS_FOR|e5|e2|s1\nR|WORKS_FOR|e6|e7|s2\nR|WORKS_FOR|e8|e2|s2\nR|WORKS_FOR|e9|e2|s2\nR|WORKS_FOR|e10|e11|s3\nR|WORKS_FOR|e12|e13|s6\nR|WORKS_FOR|e12|e14|s6\nR|WORKS_FOR|e12|e15|s6\nR|WORKS_FOR|e16|e18|s7\nR|WORKS_FOR|e17|e18|s7\nR|LOCATED_IN|e18|e19|s7",
+  "prompt_tokens": 901,
+  "cached_tokens": 0,
+  "completion_tokens": 510,
+  "latency_ms": 2839,
+  "reported_cost_usd": 0.0002941,
+  "recorded_at": "2026-12-08T00:54:34.851769+00:00"
+}

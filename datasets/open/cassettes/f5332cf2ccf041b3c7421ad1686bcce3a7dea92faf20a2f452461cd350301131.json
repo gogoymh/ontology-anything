@@ -1,0 +1,13 @@
+{
+  "key": "f5332cf2ccf041b3c7421ad1686bcce3a7dea92faf20a2f452461cd350301131",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5bbdab5cd6ea79193ff203d3505cb515bea352a191ae61124ea3747195c3b9ba",
+  "content": "E|e1|Organization|ICRANet|s1\nE|e2|Organization|Physical Review|s1\nE|e3|Organization|The Astrophysical Journal|s1\nE|e4|Organization|Astronomy and Astrophysics|s1\nE|e5|Person|Scheele|s2\nE|e6|Person|Richard Myers|s3\nE|e7|Location|U.S.|s5\nE|e8|Organization|Air Force Institute of Technology|s6\nE|e9|Location|Edwards Air Force Base|s6\nE|e10|Location|California|s6\nE|e11|Location|Wright-Patterson Air Force Base|s6\nE|e12|Location|Ohio|s6\nR|WORKS_FOR|e5|e2|s2\nR|WORKS_FOR|e5|e3|s2\nR|WORKS_FOR|e5|e4|s2\nR|WORKS_FOR|e6|e2|s3\nR|WORKS_FOR|e6|e3|s3\nR|WORKS_FOR|e6|e4|s3\nR|EDUCATED_AT|e6|e8|s6\nR|LOCATED_IN|e8|e7|s6\nR|LOCATED_IN|e9|e10|s6\nR|LOCATED_IN|e11|e12|s6\nR|WITHIN|e10|e7|s6\nR|WITHIN|e12|e7|s6",
+  "prompt_tokens": 806,
+  "cached_tokens": 0,
+  "completion_tokens": 357,
+  "latency_ms": 2859,
+  "reported_cost_usd": 0.0002234,
+  "recorded_at": "2026-12-08T00:36:05.441749+00:00"
+}

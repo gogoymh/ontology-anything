@@ -1,0 +1,13 @@
+{
+  "key": "9d828b29838d8f94f646a72b7051068bba6654f1cf5f5941c130da82902d9bef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "673d5deefd156ea5f2ec447ea738c6cc4c9c5ee1ff543177dd22946629ff478e",
+  "content": "{\"entities\":[{\"id\":\"L. Sprague de Camp\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"L. Sprague de Camp\"},{\"id\":\"Edgar Allan Poe\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edgar Allan Poe\"},{\"id\":\"Atwood\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Atwood\"},{\"id\":\"Graeme Gibson\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Graeme Gibson\"},{\"id\":\"Rare Bird Club\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rare Bird Club\"},{\"id\":\"BirdLife International\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"BirdLife International\"},{\"id\":\"Oldman\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oldman\"},{\"id\":\"Norway\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"Norway\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Atwood\",\"target_id\":\"Rare Bird Club\",\"evidence\":\"Atwood has strong views on environmental issues, and she and Graeme Gibson were the joint honorary presidents of the Rare Bird Club\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"Graeme Gibson\",\"target_id\":\"Rare Bird Club\",\"evidence\":\"she and Graeme Gibson were the joint honorary presidents of the Rare Bird Club\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"Rare Bird Club\",\"target_id\":\"BirdLife International\",\"evidence\":\"Rare Bird Club within BirdLife International\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 342,
+  "latency_ms": 3420,
+  "reported_cost_usd": 0.0016855,
+  "recorded_at": "2026-12-08T00:36:18.361529+00:00"
+}

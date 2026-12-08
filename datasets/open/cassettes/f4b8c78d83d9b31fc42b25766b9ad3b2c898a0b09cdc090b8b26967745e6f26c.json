@@ -1,0 +1,13 @@
+{
+  "key": "f4b8c78d83d9b31fc42b25766b9ad3b2c898a0b09cdc090b8b26967745e6f26c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5814a4c48b39abb838e23203247693294e68b7fe798371c6e1d7aab7f08898b7",
+  "content": "+E|n1|Person|L. Sprague de Camp|s3;s4\n+E|n2|Location|northern Norway|s2\n+R|WITHIN|n2|E8|s2\n+R|WORKS_FOR|E1|E4|s5\n+R|WORKS_FOR|E2|E4|s5\n-E|E5\n+R|WORKS_FOR|n1|E3|s3;s4\n-R|R1\n-R|R2",
+  "prompt_tokens": 1327,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 1605,
+  "reported_cost_usd": 0.0010145,
+  "recorded_at": "2026-12-08T00:36:12.234695+00:00"
+}

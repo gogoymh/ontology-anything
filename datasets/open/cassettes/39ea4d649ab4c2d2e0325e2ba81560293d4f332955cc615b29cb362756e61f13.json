@@ -1,0 +1,13 @@
+{
+  "key": "39ea4d649ab4c2d2e0325e2ba81560293d4f332955cc615b29cb362756e61f13",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5ed4a5eda7e7cbfaad1741a3e70e3a2ee6c7a49ef1209116b498a2caf58961b1",
+  "content": "E|e1|Person|Fredriksson|s1\nE|e2|Person|Phair|s2\nE|e3|Person|Brad Wood|s2\nE|e4|Person|Diane Keaton|s3\nE|e5|Person|Woody Allen|s3\nE|e6|Person|DJ Hurricane|s4\nE|e7|Organization|Red Hot Organization|s4\nE|e8|Person|Timberlake|s5\nE|e9|Organization|Songwriters Hall of Fame|s5\nE|e10|Organization|Berklee College of Music|s5\nR|WORKS_FOR|e2|e3|s2\nR|WORKS_FOR|e6|e7|s4\nR|EDUCATED_AT|e8|e10|s5",
+  "prompt_tokens": 1528,
+  "cached_tokens": 0,
+  "completion_tokens": 186,
+  "latency_ms": 2110,
+  "reported_cost_usd": 0.001322,
+  "recorded_at": "2026-12-08T00:36:30.672474+00:00"
+}

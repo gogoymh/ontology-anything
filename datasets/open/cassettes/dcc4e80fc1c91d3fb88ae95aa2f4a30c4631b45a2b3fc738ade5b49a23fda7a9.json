@@ -1,0 +1,13 @@
+{
+  "key": "dcc4e80fc1c91d3fb88ae95aa2f4a30c4631b45a2b3fc738ade5b49a23fda7a9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1cde7ce34bd77ced50e0c3a7cd4c55fa4fee2ce81422e416af073b4e076d06e1",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"ELRA\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"ELRA\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 765,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"ELRA organizes a major conference LREC\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"International Language Resources and Evaluation Conference\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"LREC\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 765,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"ELRA organizes a major conference LREC, the International Language Resources and Evaluation Conference.\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 821,
+  "cached_tokens": 0,
+  "completion_tokens": 308,
+  "latency_ms": 2260,
+  "reported_cost_usd": 0.0013345,
+  "recorded_at": "2026-12-08T00:39:47.086498+00:00"
+}

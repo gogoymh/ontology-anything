@@ -1,0 +1,13 @@
+{
+  "key": "5eb931b61d95b27f57cba6a5092d2b4aa91fc5d0a3119fb5474e9c2a3410ec71",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "91367f6283745ccf77a8496d11ff7e53c36129843fa6f916a99d92f84be78374",
+  "content": "E|e1|Location|Cyprus|s1\nE|e2|Location|Phoenicia|s1,s2\nE|e3|Location|Kingdom of Judah|s1,s2,s4\nE|e4|Location|Philistia|s1\nE|e5|Location|Samaria|s1\nE|e6|Location|Aramea|s1,s2\nE|e7|Location|Assyrian|s1\nE|e8|Location|Babylonia|s2\nE|e9|Location|Chaldea|s2\nE|e10|Location|Elam|s2\nE|e11|Location|Media|s2\nE|e12|Location|Persia|s2\nE|e13|Location|Urartu|s2\nE|e14|Location|Armenia|s2\nE|e15|Location|Syria|s2\nE|e16|Location|Phrygia|s2\nE|e17|Location|Neo-Hittite States|s2\nE|e18|Location|Hurrian lands|s2\nE|e19|Location|Arabia|s2\nE|e20|Location|Gutium|s2\nE|e21|Location|Israel|s2,s4\nE|e22|Location|Scythians|s3,s4\nE|e23|Location|Cimmerians|s3\nE|e24|Location|Neo-Assyrian Empire|s3,s5\nE|e25|Location|Asia Minor|s3\nE|e26|Location|Caucasus|s3\nE|e27|Location|Urartu|s3\nE|e28|Location|Lydia|s3\nE|e29|Location|Levant|s4\nE|e30|Location|Ashkelon|s4\nE|e31|Location|Egypt|s4\nE|e32|Location|Iran|s5\nE|e33|Location|Median|s5\nR|LOCATED_IN|e1|e7|s1\nR|LOCATED_IN|e2|e7|s1\nR|LOCATED_IN|e3|e7|s1\nR|LOCATED_IN|e4|e7|s1\nR|LOCATED_IN|e5|e7|s1\nR|LOCATED_IN|e6|e7|s1\nR|LOCATED_IN|e2|e7|s2\nR|LOCATED_IN|e3|e7|s2\nR|LOCATED_IN|e8|e7|s2\nR|LOCATED_IN|e9|e7|s2\nR|LOCATED_IN|e10|e7|s2\nR|LOCATED_IN|e11|e7|s2\nR|LOCATED_IN|e12|e7|s2\nR|LOCATED_IN|e13|e7|s2\nR|LOCATED_IN|e14|e7|s2\nR|LOCATED_IN|e15|e7|s2\nR|LOCATED_IN|e16|e7|s2\nR|LOCATED_IN|e17|e7|s2\nR|LOCATED_IN|e18|e7|s2\nR|LOCATED_IN|e19|e7|s2\nR|LOCATED_IN|e20|e7|s2\nR|LOCATED_IN|e21|e7|s2\nR|LOCATED_IN|e3|e7|s4\nR|LOCATED_IN|e21|e7|s4\nR|LOCATED_IN|e29|e7|s4\nR|LOCATED_IN|e30|e29|s4\nR|LOCATED_IN|e31|e7|s4\nR|LOCATED_IN|e25|e7|s3\nR|LOCATED_IN|e26|e7|s3\nR|LOCATED_IN|e27|e7|s3\nR|LOCATED_IN|e28|e7|s3\nR|LOCATED_IN|e32|e11|s5\nR|LOCATED_IN|e11|e32|s5\nR|LOCATED_IN|e24|e7|s3\nR|LOCATED_IN|e24|e7|s5\nR|LOCATED_IN|e10|e32|s5\nR|LOCATED_IN|e11|e5|s5",
+  "prompt_tokens": 830,
+  "cached_tokens": 0,
+  "completion_tokens": 1109,
+  "latency_ms": 5249,
+  "reported_cost_usd": 0.0005266,
+  "recorded_at": "2026-12-08T00:45:23.087411+00:00"
+}

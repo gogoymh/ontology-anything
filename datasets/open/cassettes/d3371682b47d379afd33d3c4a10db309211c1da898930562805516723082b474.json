@@ -1,0 +1,13 @@
+{
+  "key": "d3371682b47d379afd33d3c4a10db309211c1da898930562805516723082b474",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b6b7bcbd959cfe10187016d25a66e2ff22e44be215384f055502b94f080726a2",
+  "content": "E|e1|Person|Locker-Lampson|s1\nE|e2|Person|Einstein|s1\nE|e3|Person|Winston Churchill|s1\nE|e4|Person|Austen Chamberlain|s1\nE|e5|Person|David Lloyd George|s1\nE|e6|Location|Gandhara|s2\nE|e7|Location|Afghanistan|s2, s5\nE|e8|Location|Pakistan|s2, s5\nE|e9|Location|India|s3, s5\nE|e10|Location|Ganges River|s3\nE|e11|Location|Magadha|s3\nE|e12|Location|Bengal region|s3\nE|e13|Location|Indian subcontinent|s3\nE|e14|Person|Perdiccas|s4\nE|e15|Location|Egypt|s4\nE|e16|Location|Mesopotamia|s4\nE|e17|Location|Central Asia|s4\nE|e18|Location|Anatolia|s4\nE|e19|Location|Macedon|s4\nE|e20|Location|Tajikistan|s5\nE|e21|Organization|Ptolemaic Kingdom|s4\nE|e22|Organization|Seleucid Empire|s4\nE|e23|Organization|Attalid dynasty|s4\nE|e24|Organization|Antigonid dynasty|s4\nE|e25|Organization|Greco-Bactrian Kingdom|s5\nE|e26|Organization|Indo-Greek Kingdom|s5\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e1|e4|s1\nR|WORKS_FOR|e1|e5|s1\nR|WITHIN|e7|e8|s2\nR|WITHIN|e8|e7|s2\nR|WITHIN|e11|e13|s3\nR|WITHIN|e12|e13|s3\nR|WITHIN|e12|e9|s3\nR|WITHIN|e10|e13|s3\nR|WITHIN|e15|e4|s4\nR|WITHIN|e16|e4|s4\nR|WITHIN|e17|e4|s4\nR|WITHIN|e18|e4|s4\nR|WITHIN|e19|e4|s4\nR|WITHIN|e7|e25|s5\nR|WITHIN|e9|e25|s5\nR|WITHIN|e7|e26|s5\nR|WITHIN|e9|e26|s5\nR|WITHIN|e20|e7|s5\nR|WITHIN|e8|e25|s5\nR|WITHIN|e8|e26|s5\nR|LOCATED_IN|e21|e15|s4\nR|LOCATED_IN|e22|e16|s4\nR|LOCATED_IN|e22|e17|s4\nR|LOCATED_IN|e23|e18|s4\nR|LOCATED_IN|e24|e19|s4\nR|LOCATED_IN|e25|e7|s5\nR|LOCATED_IN|e25|e8|s5\nR|LOCATED_IN|e25|e20|s5\nR|LOCATED_IN|e26|e7|s5\nR|LOCATED_IN|e26|e9|s5",
+  "prompt_tokens": 816,
+  "cached_tokens": 0,
+  "completion_tokens": 892,
+  "latency_ms": 4405,
+  "reported_cost_usd": 0.0004384,
+  "recorded_at": "2026-12-08T00:45:13.355422+00:00"
+}

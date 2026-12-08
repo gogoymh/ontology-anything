@@ -15015,6 +15015,9302 @@
     }
    ],
    "relations": []
+  },
+  {
+   "id": "test_crossre_politics_000",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_000.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Canada",
+     "key": "canada",
+     "aliases": [],
+     "evidence": {
+      "char_start": 107,
+      "char_end": 113
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Mexico",
+     "key": "mexico",
+     "aliases": [],
+     "evidence": {
+      "char_start": 115,
+      "char_end": 121
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Greece",
+     "key": "greece",
+     "aliases": [],
+     "evidence": {
+      "char_start": 125,
+      "char_end": 131
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lincoln",
+     "key": "lincoln",
+     "aliases": [],
+     "evidence": {
+      "char_start": 133,
+      "char_end": 140
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Buell",
+     "key": "buell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 150,
+      "char_end": 155
+     }
+    },
+    {
+     "type": "Person",
+     "name": "William Rosecrans",
+     "key": "william rosecrans",
+     "aliases": [],
+     "evidence": {
+      "char_start": 161,
+      "char_end": 178
+     }
+    },
+    {
+     "type": "Person",
+     "name": "McClellan",
+     "key": "mcclellan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 269,
+      "char_end": 278
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ambrose Burnside",
+     "key": "ambrose burnside",
+     "aliases": [],
+     "evidence": {
+      "char_start": 284,
+      "char_end": 300
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tamsin Greig",
+     "key": "tamsin greig",
+     "aliases": [],
+     "evidence": {
+      "char_start": 302,
+      "char_end": 314
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Nicky Henson",
+     "key": "nicky henson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 347,
+      "char_end": 359
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Napoleon",
+     "key": "napoleon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 363,
+      "char_end": 371
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Toby Jones",
+     "key": "toby jones",
+     "aliases": [],
+     "evidence": {
+      "char_start": 373,
+      "char_end": 383
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Squealer",
+     "key": "squealer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 404,
+      "char_end": 412
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ralph Ineson",
+     "key": "ralph ineson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 418,
+      "char_end": 430
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Boxer",
+     "key": "boxer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 434,
+      "char_end": 439
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Washington",
+     "key": "washington",
+     "aliases": [],
+     "evidence": {
+      "char_start": 494,
+      "char_end": 504
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Adams",
+     "key": "john adams",
+     "aliases": [],
+     "evidence": {
+      "char_start": 506,
+      "char_end": 516
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Hancock",
+     "key": "john hancock",
+     "aliases": [],
+     "evidence": {
+      "char_start": 518,
+      "char_end": 530
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Benjamin Franklin",
+     "key": "benjamin franklin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 536,
+      "char_end": 553
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Einstein",
+     "key": "einstein",
+     "aliases": [],
+     "evidence": {
+      "char_start": 733,
+      "char_end": 741
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Charles-Ferdinand University",
+     "key": "charles-ferdinand university",
+     "aliases": [],
+     "evidence": {
+      "char_start": 780,
+      "char_end": 808
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Prague",
+     "key": "prague",
+     "aliases": [],
+     "evidence": {
+      "char_start": 812,
+      "char_end": 818
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Austria-Hungary",
+     "key": "austria-hungary",
+     "aliases": [],
+     "evidence": {
+      "char_start": 873,
+      "char_end": 888
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Einstein",
+     "target": "Charles-Ferdinand University",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Charles-Ferdinand University",
+     "target": "Prague",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_001",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_001.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Locker-Lampson",
+     "key": "locker-lampson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 14
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Einstein",
+     "key": "einstein",
+     "aliases": [],
+     "evidence": {
+      "char_start": 20,
+      "char_end": 28
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Winston Churchill",
+     "key": "winston churchill",
+     "aliases": [],
+     "evidence": {
+      "char_start": 37,
+      "char_end": 54
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Austen Chamberlain",
+     "key": "austen chamberlain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 79,
+      "char_end": 97
+     }
+    },
+    {
+     "type": "Person",
+     "name": "David Lloyd George",
+     "key": "david lloyd george",
+     "aliases": [],
+     "evidence": {
+      "char_start": 124,
+      "char_end": 142
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Gandhara",
+     "key": "gandhara",
+     "aliases": [],
+     "evidence": {
+      "char_start": 195,
+      "char_end": 203
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Afghanistan",
+     "key": "afghanistan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 243,
+      "char_end": 254
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Pakistan",
+     "key": "pakistan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 268,
+      "char_end": 276
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Porus",
+     "key": "porus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 331,
+      "char_end": 336
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ganges River",
+     "key": "ganges river",
+     "aliases": [],
+     "evidence": {
+      "char_start": 356,
+      "char_end": 368
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Nanda Empire",
+     "key": "nanda empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 378,
+      "char_end": 390
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Magadha",
+     "key": "magadha",
+     "aliases": [],
+     "evidence": {
+      "char_start": 394,
+      "char_end": 401
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Gangaridai",
+     "key": "gangaridai",
+     "aliases": [],
+     "evidence": {
+      "char_start": 425,
+      "char_end": 435
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bengal",
+     "key": "bengal",
+     "aliases": [],
+     "evidence": {
+      "char_start": 439,
+      "char_end": 445
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Indian subcontinent",
+     "key": "indian subcontinent",
+     "aliases": [],
+     "evidence": {
+      "char_start": 460,
+      "char_end": 479
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Perdiccas",
+     "key": "perdiccas",
+     "aliases": [],
+     "evidence": {
+      "char_start": 508,
+      "char_end": 517
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Macedonian unity",
+     "key": "macedonian unity",
+     "aliases": [],
+     "evidence": {
+      "char_start": 529,
+      "char_end": 545
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ptolemaic Kingdom",
+     "key": "ptolemaic kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 685,
+      "char_end": 702
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Egypt",
+     "key": "egypt",
+     "aliases": [],
+     "evidence": {
+      "char_start": 703,
+      "char_end": 708
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seleucid Empire",
+     "key": "seleucid empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 710,
+      "char_end": 725
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Mesopotamia",
+     "key": "mesopotamia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 726,
+      "char_end": 737
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Central Asia",
+     "key": "central asia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 742,
+      "char_end": 754
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Anatolia",
+     "key": "anatolia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 772,
+      "char_end": 780
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Macedon",
+     "key": "macedon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 529,
+      "char_end": 536
+     }
+    },
+    {
+     "type": "Location",
+     "name": "India",
+     "key": "india",
+     "aliases": [],
+     "evidence": {
+      "char_start": 897,
+      "char_end": 902
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Greco-Bactrian Kingdom",
+     "key": "greco-bactrian kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 948,
+      "char_end": 970
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Tajikistan",
+     "key": "tajikistan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1022,
+      "char_end": 1032
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Indo-Greek Kingdom",
+     "key": "indo-greek kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1042,
+      "char_end": 1060
+     }
+    },
+    {
+     "type": "Location",
+     "name": "India.",
+     "key": "india.",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1102,
+      "char_end": 1108
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Gandhara",
+     "target": "Afghanistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Gandhara",
+     "target": "Pakistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Nanda Empire",
+     "target": "Ganges River",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Nanda Empire",
+     "target": "Magadha",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Gangaridai",
+     "target": "Nanda Empire",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Gangaridai",
+     "target": "Bengal",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Bengal",
+     "target": "Indian subcontinent",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Greco-Bactrian Kingdom",
+     "target": "Afghanistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Greco-Bactrian Kingdom",
+     "target": "Pakistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Greco-Bactrian Kingdom",
+     "target": "Tajikistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Indo-Greek Kingdom",
+     "target": "Afghanistan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Indo-Greek Kingdom",
+     "target": "India.",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_002",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_002.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Gide",
+     "key": "gide",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 4
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Middle Congo",
+     "key": "middle congo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 26,
+      "char_end": 38
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Republic of the Congo",
+     "key": "republic of the congo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 48,
+      "char_end": 69
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ubangi-Shari",
+     "key": "ubangi-shari",
+     "aliases": [],
+     "evidence": {
+      "char_start": 72,
+      "char_end": 84
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Central African Republic",
+     "key": "central african republic",
+     "aliases": [],
+     "evidence": {
+      "char_start": 94,
+      "char_end": 118
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Chad",
+     "key": "chad",
+     "aliases": [],
+     "evidence": {
+      "char_start": 132,
+      "char_end": 136
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cameroon",
+     "key": "cameroon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 149,
+      "char_end": 157
+     }
+    },
+    {
+     "type": "Location",
+     "name": "France",
+     "key": "france",
+     "aliases": [],
+     "evidence": {
+      "char_start": 178,
+      "char_end": 184
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Andranik Margaryan",
+     "key": "andranik margaryan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 199,
+      "char_end": 217
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Aram Sargsyan",
+     "key": "aram sargsyan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 227,
+      "char_end": 240
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Vazgen Sargsyan",
+     "key": "vazgen sargsyan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 268,
+      "char_end": 283
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Melanesian countries",
+     "key": "melanesian countries",
+     "aliases": [],
+     "evidence": {
+      "char_start": 348,
+      "char_end": 368
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Solomon Islands",
+     "key": "solomon islands",
+     "aliases": [],
+     "evidence": {
+      "char_start": 376,
+      "char_end": 391
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Vanuatu",
+     "key": "vanuatu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 393,
+      "char_end": 400
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Papua New Guinea",
+     "key": "papua new guinea",
+     "aliases": [],
+     "evidence": {
+      "char_start": 406,
+      "char_end": 422
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Pataliputra",
+     "key": "pataliputra",
+     "aliases": [],
+     "evidence": {
+      "char_start": 449,
+      "char_end": 460
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Magadha",
+     "key": "magadha",
+     "aliases": [],
+     "evidence": {
+      "char_start": 465,
+      "char_end": 472
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Patna",
+     "key": "patna",
+     "aliases": [],
+     "evidence": {
+      "char_start": 486,
+      "char_end": 491
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Taxila",
+     "key": "taxila",
+     "aliases": [],
+     "evidence": {
+      "char_start": 522,
+      "char_end": 528
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ujjain",
+     "key": "ujjain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 533,
+      "char_end": 539
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Augustus",
+     "key": "augustus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 564,
+      "char_end": 572
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Hispania",
+     "key": "hispania",
+     "aliases": [],
+     "evidence": {
+      "char_start": 660,
+      "char_end": 668
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Gaul",
+     "key": "gaul",
+     "aliases": [],
+     "evidence": {
+      "char_start": 673,
+      "char_end": 677
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Syria",
+     "key": "syria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 679,
+      "char_end": 684
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cilicia",
+     "key": "cilicia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 686,
+      "char_end": 693
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cyprus",
+     "key": "cyprus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 695,
+      "char_end": 701
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Egypt",
+     "key": "egypt",
+     "aliases": [],
+     "evidence": {
+      "char_start": 707,
+      "char_end": 712
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Solomon Islands",
+     "target": "Melanesian countries",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Vanuatu",
+     "target": "Melanesian countries",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Papua New Guinea",
+     "target": "Melanesian countries",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Pataliputra",
+     "target": "Magadha",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_003",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_003.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Bibb Graves",
+     "key": "bibb graves",
+     "aliases": [],
+     "evidence": {
+      "char_start": 59,
+      "char_end": 70
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jim Folsom",
+     "key": "jim folsom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 72,
+      "char_end": 82
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Fob James",
+     "key": "fob james",
+     "aliases": [],
+     "evidence": {
+      "char_start": 88,
+      "char_end": 97
+     }
+    },
+    {
+     "type": "Person",
+     "name": "George Wallace",
+     "key": "george wallace",
+     "aliases": [],
+     "evidence": {
+      "char_start": 119,
+      "char_end": 133
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Antarctica",
+     "key": "antarctica",
+     "aliases": [],
+     "evidence": {
+      "char_start": 227,
+      "char_end": 237
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Argentina",
+     "key": "argentina",
+     "aliases": [],
+     "evidence": {
+      "char_start": 256,
+      "char_end": 265
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Australia",
+     "key": "australia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 267,
+      "char_end": 276
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Belgium",
+     "key": "belgium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 278,
+      "char_end": 285
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Chile",
+     "key": "chile",
+     "aliases": [],
+     "evidence": {
+      "char_start": 287,
+      "char_end": 292
+     }
+    },
+    {
+     "type": "Location",
+     "name": "France",
+     "key": "france",
+     "aliases": [],
+     "evidence": {
+      "char_start": 294,
+      "char_end": 300
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Japan",
+     "key": "japan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 302,
+      "char_end": 307
+     }
+    },
+    {
+     "type": "Location",
+     "name": "New Zealand",
+     "key": "new zealand",
+     "aliases": [],
+     "evidence": {
+      "char_start": 309,
+      "char_end": 320
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Norway",
+     "key": "norway",
+     "aliases": [],
+     "evidence": {
+      "char_start": 322,
+      "char_end": 328
+     }
+    },
+    {
+     "type": "Location",
+     "name": "South Africa",
+     "key": "south africa",
+     "aliases": [],
+     "evidence": {
+      "char_start": 330,
+      "char_end": 342
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Soviet Union",
+     "key": "soviet union",
+     "aliases": [],
+     "evidence": {
+      "char_start": 348,
+      "char_end": 360
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United Kingdom",
+     "key": "united kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 366,
+      "char_end": 380
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United States",
+     "key": "united states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 390,
+      "char_end": 403
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Apamea",
+     "key": "apamea",
+     "aliases": [],
+     "evidence": {
+      "char_start": 485,
+      "char_end": 491
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Shalmaneser III",
+     "key": "shalmaneser iii",
+     "aliases": [],
+     "evidence": {
+      "char_start": 499,
+      "char_end": 514
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Assyria",
+     "key": "assyria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 518,
+      "char_end": 525
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cilicia",
+     "key": "cilicia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 571,
+      "char_end": 578
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Syria",
+     "key": "syria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 589,
+      "char_end": 594
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Israel",
+     "key": "israel",
+     "aliases": [],
+     "evidence": {
+      "char_start": 596,
+      "char_end": 602
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ammon",
+     "key": "ammon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 604,
+      "char_end": 609
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ahab the Israelite",
+     "key": "ahab the israelite",
+     "aliases": [],
+     "evidence": {
+      "char_start": 667,
+      "char_end": 685
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ALP",
+     "key": "alp",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1033,
+      "char_end": 1036
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gough Whitlam",
+     "key": "gough whitlam",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1043,
+      "char_end": 1056
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Labor Left",
+     "key": "labor left",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1096,
+      "char_end": 1106
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Labor Right",
+     "key": "labor right",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1207,
+      "char_end": 1218
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Gough Whitlam",
+     "target": "ALP",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_004",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_004.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Kim Beazley",
+     "key": "kim beazley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 11
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Mughal Empire",
+     "key": "mughal empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 269,
+      "char_end": 282
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Maratha Empire",
+     "key": "maratha empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 291,
+      "char_end": 305
+     }
+    },
+    {
+     "type": "Location",
+     "name": "India",
+     "key": "india",
+     "aliases": [],
+     "evidence": {
+      "char_start": 317,
+      "char_end": 322
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Afsharid Empire of Persia",
+     "key": "afsharid empire of persia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 356,
+      "char_end": 381
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Khanate of Bukhara",
+     "key": "khanate of bukhara",
+     "aliases": [],
+     "evidence": {
+      "char_start": 404,
+      "char_end": 422
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Greece",
+     "key": "greece",
+     "aliases": [],
+     "evidence": {
+      "char_start": 453,
+      "char_end": 459
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Piraeus",
+     "key": "piraeus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 477,
+      "char_end": 484
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Athens",
+     "key": "athens",
+     "aliases": [],
+     "evidence": {
+      "char_start": 498,
+      "char_end": 504
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Corinth",
+     "key": "corinth",
+     "aliases": [],
+     "evidence": {
+      "char_start": 520,
+      "char_end": 527
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Megara",
+     "key": "megara",
+     "aliases": [],
+     "evidence": {
+      "char_start": 529,
+      "char_end": 535
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Argos",
+     "key": "argos",
+     "aliases": [],
+     "evidence": {
+      "char_start": 537,
+      "char_end": 542
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Sparta",
+     "key": "sparta",
+     "aliases": [],
+     "evidence": {
+      "char_start": 547,
+      "char_end": 553
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alexander",
+     "key": "alexander",
+     "aliases": [],
+     "evidence": {
+      "char_start": 587,
+      "char_end": 596
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Karlovy Vary",
+     "key": "karlovy vary",
+     "aliases": [],
+     "evidence": {
+      "char_start": 658,
+      "char_end": 670
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Germany",
+     "key": "germany",
+     "aliases": [],
+     "evidence": {
+      "char_start": 717,
+      "char_end": 724
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alexandra zu Schaumburg-Lippe",
+     "key": "alexandra zu schaumburg-lippe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 734,
+      "char_end": 763
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Vladan Đorđević",
+     "key": "vladan đorđević",
+     "aliases": [],
+     "evidence": {
+      "char_start": 803,
+      "char_end": 818
+     }
+    },
+    {
+     "type": "Location",
+     "name": "France",
+     "key": "france",
+     "aliases": [],
+     "evidence": {
+      "char_start": 916,
+      "char_end": 922
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jackson",
+     "key": "jackson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 928,
+      "char_end": 935
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Denmark",
+     "key": "denmark",
+     "aliases": [],
+     "evidence": {
+      "char_start": 995,
+      "char_end": 1002
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Portugal",
+     "key": "portugal",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1004,
+      "char_end": 1012
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Spain",
+     "key": "spain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1018,
+      "char_end": 1023
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Mughal Empire",
+     "target": "India",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Maratha Empire",
+     "target": "India",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Piraeus",
+     "target": "Athens",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_005",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_005.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Jackson",
+     "key": "jackson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 7
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Russia",
+     "key": "russia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 85,
+      "char_end": 91
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Spain",
+     "key": "spain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 93,
+      "char_end": 98
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Turkey",
+     "key": "turkey",
+     "aliases": [],
+     "evidence": {
+      "char_start": 100,
+      "char_end": 106
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United Kingdom",
+     "key": "united kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 108,
+      "char_end": 122
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Komsomolskaya Pravda",
+     "key": "komsomolskaya pravda",
+     "aliases": [],
+     "evidence": {
+      "char_start": 182,
+      "char_end": 202
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Solzhenitsyn",
+     "key": "solzhenitsyn",
+     "aliases": [],
+     "evidence": {
+      "char_start": 204,
+      "char_end": 216
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Soviet Union",
+     "key": "soviet union",
+     "aliases": [],
+     "evidence": {
+      "char_start": 227,
+      "char_end": 239
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "non-Slav republics",
+     "key": "non-slav republics",
+     "aliases": [],
+     "evidence": {
+      "char_start": 273,
+      "char_end": 291
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ukraine",
+     "key": "ukraine",
+     "aliases": [],
+     "evidence": {
+      "char_start": 421,
+      "char_end": 428
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Belarus",
+     "key": "belarus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 430,
+      "char_end": 437
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kazakhstan",
+     "key": "kazakhstan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 452,
+      "char_end": 462
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Netherlands",
+     "key": "netherlands",
+     "aliases": [],
+     "evidence": {
+      "char_start": 524,
+      "char_end": 535
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Jaffna patam",
+     "key": "jaffna patam",
+     "aliases": [],
+     "evidence": {
+      "char_start": 548,
+      "char_end": 560
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Portugal",
+     "key": "portugal",
+     "aliases": [],
+     "evidence": {
+      "char_start": 562,
+      "char_end": 570
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Portuguese Ceylon",
+     "key": "portuguese ceylon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 588,
+      "char_end": 605
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bombay",
+     "key": "bombay",
+     "aliases": [],
+     "evidence": {
+      "char_start": 632,
+      "char_end": 638
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Tangier",
+     "key": "tangier",
+     "aliases": [],
+     "evidence": {
+      "char_start": 643,
+      "char_end": 650
+     }
+    },
+    {
+     "type": "Location",
+     "name": "England",
+     "key": "england",
+     "aliases": [],
+     "evidence": {
+      "char_start": 654,
+      "char_end": 661
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Afonso",
+     "key": "afonso",
+     "aliases": [],
+     "evidence": {
+      "char_start": 690,
+      "char_end": 696
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Catherine of Braganza",
+     "key": "catherine of braganza",
+     "aliases": [],
+     "evidence": {
+      "char_start": 707,
+      "char_end": 728
+     }
+    },
+    {
+     "type": "Person",
+     "name": "King Charles II of England",
+     "key": "king charles ii of england",
+     "aliases": [],
+     "evidence": {
+      "char_start": 746,
+      "char_end": 772
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alfonso XII",
+     "key": "alfonso xii",
+     "aliases": [],
+     "evidence": {
+      "char_start": 794,
+      "char_end": 805
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alfonso XI",
+     "key": "alfonso xi",
+     "aliases": [],
+     "evidence": {
+      "char_start": 794,
+      "char_end": 804
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kingdom of Asturias",
+     "key": "kingdom of asturias",
+     "aliases": [],
+     "evidence": {
+      "char_start": 985,
+      "char_end": 1004
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kingdom of León",
+     "key": "kingdom of león",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1006,
+      "char_end": 1021
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kingdom of Castile",
+     "key": "kingdom of castile",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1026,
+      "char_end": 1044
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alfonso",
+     "key": "alfonso",
+     "aliases": [],
+     "evidence": {
+      "char_start": 794,
+      "char_end": 801
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Urraca",
+     "key": "urraca",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1086,
+      "char_end": 1092
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kingdom of Galicia",
+     "key": "kingdom of galicia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1151,
+      "char_end": 1169
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alfonso VI",
+     "key": "alfonso vi",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1300,
+      "char_end": 1310
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_politics_006",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_006.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "County of Urgell",
+     "key": "county of urgell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 39,
+      "char_end": 55
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Duchy of Athens",
+     "key": "duchy of athens",
+     "aliases": [],
+     "evidence": {
+      "char_start": 57,
+      "char_end": 72
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Duchy of Neopatria",
+     "key": "duchy of neopatria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 78,
+      "char_end": 96
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Crown of Aragon",
+     "key": "crown of aragon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 106,
+      "char_end": 121
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Schwarzenegger",
+     "key": "schwarzenegger",
+     "aliases": [],
+     "evidence": {
+      "char_start": 123,
+      "char_end": 137
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Planet Hollywood",
+     "key": "planet hollywood",
+     "aliases": [],
+     "evidence": {
+      "char_start": 179,
+      "char_end": 195
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bruce Willis",
+     "key": "bruce willis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 283,
+      "char_end": 295
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sylvester Stallone",
+     "key": "sylvester stallone",
+     "aliases": [],
+     "evidence": {
+      "char_start": 297,
+      "char_end": 315
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Demi Moore",
+     "key": "demi moore",
+     "aliases": [],
+     "evidence": {
+      "char_start": 320,
+      "char_end": 330
+     }
+    },
+    {
+     "type": "Person",
+     "name": "bin Laden",
+     "key": "bin laden",
+     "aliases": [],
+     "evidence": {
+      "char_start": 341,
+      "char_end": 350
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United States",
+     "key": "united states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 395,
+      "char_end": 408
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bill Clinton",
+     "key": "bill clinton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 419,
+      "char_end": 431
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Manila",
+     "key": "manila",
+     "aliases": [],
+     "evidence": {
+      "char_start": 459,
+      "char_end": 465
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "CNN",
+     "key": "cnn",
+     "aliases": [],
+     "evidence": {
+      "char_start": 509,
+      "char_end": 512
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Saudi Arabia",
+     "key": "saudi arabia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 538,
+      "char_end": 550
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United Arab Emirates",
+     "key": "united arab emirates",
+     "aliases": [],
+     "evidence": {
+      "char_start": 559,
+      "char_end": 579
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UAE",
+     "key": "uae",
+     "aliases": [],
+     "evidence": {
+      "char_start": 581,
+      "char_end": 584
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "al-Qaeda-linked fighters",
+     "key": "al-qaeda-linked fighters",
+     "aliases": [],
+     "evidence": {
+      "char_start": 647,
+      "char_end": 671
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Yemen",
+     "key": "yemen",
+     "aliases": [],
+     "evidence": {
+      "char_start": 675,
+      "char_end": 680
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Osama bin Laden",
+     "key": "osama bin laden",
+     "aliases": [],
+     "evidence": {
+      "char_start": 724,
+      "char_end": 739
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "al-Qaeda",
+     "key": "al-qaeda",
+     "aliases": [],
+     "evidence": {
+      "char_start": 750,
+      "char_end": 758
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Abu Omar al-Baghdadi",
+     "key": "abu omar al-baghdadi",
+     "aliases": [],
+     "evidence": {
+      "char_start": 804,
+      "char_end": 824
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Iraq",
+     "key": "iraq",
+     "aliases": [],
+     "evidence": {
+      "char_start": 870,
+      "char_end": 874
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Islamic State of Iraq",
+     "key": "islamic state of iraq",
+     "aliases": [],
+     "evidence": {
+      "char_start": 883,
+      "char_end": 904
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ayman al-Zawahiri",
+     "key": "ayman al-zawahiri",
+     "aliases": [],
+     "evidence": {
+      "char_start": 920,
+      "char_end": 937
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Abu Bakr al-Baghdadi",
+     "key": "abu bakr al-baghdadi",
+     "aliases": [],
+     "evidence": {
+      "char_start": 973,
+      "char_end": 993
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zawahiri",
+     "key": "zawahiri",
+     "aliases": [],
+     "evidence": {
+      "char_start": 929,
+      "char_end": 937
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ISIL",
+     "key": "isil",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1080,
+      "char_end": 1084
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "al-Nusra Front",
+     "key": "al-nusra front",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1097,
+      "char_end": 1111
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "County of Urgell",
+     "target": "Crown of Aragon",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Duchy of Athens",
+     "target": "Crown of Aragon",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Duchy of Neopatria",
+     "target": "Crown of Aragon",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Schwarzenegger",
+     "target": "Planet Hollywood",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Bruce Willis",
+     "target": "Planet Hollywood",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Sylvester Stallone",
+     "target": "Planet Hollywood",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Demi Moore",
+     "target": "Planet Hollywood",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "al-Qaeda-linked fighters",
+     "target": "Yemen",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Osama bin Laden",
+     "target": "al-Qaeda",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "al-Qaeda",
+     "target": "Iraq",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_007",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_007.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Chipp",
+     "key": "chipp",
+     "aliases": [],
+     "evidence": {
+      "char_start": 15,
+      "char_end": 20
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Liberal Party of Australia",
+     "key": "liberal party of australia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 30,
+      "char_end": 56
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Democratic Socialist Perspective",
+     "key": "democratic socialist perspective",
+     "aliases": [],
+     "evidence": {
+      "char_start": 124,
+      "char_end": 156
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "United Tasmania Group",
+     "key": "united tasmania group",
+     "aliases": [],
+     "evidence": {
+      "char_start": 198,
+      "char_end": 219
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ACLU",
+     "key": "aclu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 225,
+      "char_end": 229
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Helen Keller",
+     "key": "helen keller",
+     "aliases": [],
+     "evidence": {
+      "char_start": 275,
+      "char_end": 287
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Roger Baldwin",
+     "key": "roger baldwin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 289,
+      "char_end": 302
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Crystal Eastman",
+     "key": "crystal eastman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 304,
+      "char_end": 319
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Walter Nelles",
+     "key": "walter nelles",
+     "aliases": [],
+     "evidence": {
+      "char_start": 321,
+      "char_end": 334
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Morris Ernst",
+     "key": "morris ernst",
+     "aliases": [],
+     "evidence": {
+      "char_start": 336,
+      "char_end": 348
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Albert DeSilver",
+     "key": "albert desilver",
+     "aliases": [],
+     "evidence": {
+      "char_start": 350,
+      "char_end": 365
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Arthur Garfield Hays",
+     "key": "arthur garfield hays",
+     "aliases": [],
+     "evidence": {
+      "char_start": 367,
+      "char_end": 387
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jane Addams",
+     "key": "jane addams",
+     "aliases": [],
+     "evidence": {
+      "char_start": 389,
+      "char_end": 400
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Felix Frankfurter",
+     "key": "felix frankfurter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 402,
+      "char_end": 419
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Elizabeth Gurley Flynn",
+     "key": "elizabeth gurley flynn",
+     "aliases": [],
+     "evidence": {
+      "char_start": 421,
+      "char_end": 443
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rose Schneiderman",
+     "key": "rose schneiderman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 449,
+      "char_end": 466
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "National Association for the Advancement of Colored People",
+     "key": "national association for the advancement of colored people",
+     "aliases": [],
+     "evidence": {
+      "char_start": 522,
+      "char_end": 580
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "American Jewish Congress",
+     "key": "american jewish congress",
+     "aliases": [],
+     "evidence": {
+      "char_start": 586,
+      "char_end": 610
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "People For the American Way",
+     "key": "people for the american way",
+     "aliases": [],
+     "evidence": {
+      "char_start": 612,
+      "char_end": 639
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "National Rifle Association",
+     "key": "national rifle association",
+     "aliases": [],
+     "evidence": {
+      "char_start": 645,
+      "char_end": 671
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Electronic Frontier Foundation",
+     "key": "electronic frontier foundation",
+     "aliases": [],
+     "evidence": {
+      "char_start": 677,
+      "char_end": 707
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Americans United for Separation of Church and State",
+     "key": "americans united for separation of church and state",
+     "aliases": [],
+     "evidence": {
+      "char_start": 709,
+      "char_end": 760
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "National Organization for Women",
+     "key": "national organization for women",
+     "aliases": [],
+     "evidence": {
+      "char_start": 770,
+      "char_end": 801
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Norman Thomas",
+     "key": "norman thomas",
+     "aliases": [],
+     "evidence": {
+      "char_start": 803,
+      "char_end": 816
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Haynes Holmes",
+     "key": "john haynes holmes",
+     "aliases": [],
+     "evidence": {
+      "char_start": 818,
+      "char_end": 836
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Harry F. Ward",
+     "key": "harry f. ward",
+     "aliases": [],
+     "evidence": {
+      "char_start": 943,
+      "char_end": 956
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Corliss Lamont",
+     "key": "corliss lamont",
+     "aliases": [],
+     "evidence": {
+      "char_start": 958,
+      "char_end": 972
+     }
+    },
+    {
+     "type": "Person",
+     "name": "George H. W. Bush",
+     "key": "george h. w. bush",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1123,
+      "char_end": 1140
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Michael Dukakis",
+     "key": "michael dukakis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1188,
+      "char_end": 1203
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dukakis",
+     "key": "dukakis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1196,
+      "char_end": 1203
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Chipp",
+     "target": "Liberal Party of Australia",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Helen Keller",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Roger Baldwin",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Crystal Eastman",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Walter Nelles",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Morris Ernst",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Albert DeSilver",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Arthur Garfield Hays",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jane Addams",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Felix Frankfurter",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Elizabeth Gurley Flynn",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Rose Schneiderman",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Norman Thomas",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "John Haynes Holmes",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Harry F. Ward",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Corliss Lamont",
+     "target": "ACLU",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Michael Dukakis",
+     "target": "ACLU",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_008",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_008.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Chris Sacca",
+     "key": "chris sacca",
+     "aliases": [],
+     "evidence": {
+      "char_start": 30,
+      "char_end": 41
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rosie 'Donnell",
+     "key": "rosie 'donnell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 120,
+      "char_end": 134
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Judd Apatow",
+     "key": "judd apatow",
+     "aliases": [],
+     "evidence": {
+      "char_start": 136,
+      "char_end": 147
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sia",
+     "key": "sia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 149,
+      "char_end": 152
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Legend",
+     "key": "john legend",
+     "aliases": [],
+     "evidence": {
+      "char_start": 154,
+      "char_end": 165
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Adele Stelter",
+     "key": "adele stelter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 171,
+      "char_end": 184
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ACLU",
+     "key": "aclu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 214,
+      "char_end": 218
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Assyria",
+     "key": "assyria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 289,
+      "char_end": 296
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Old Assyrian Empire",
+     "key": "old assyrian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 369,
+      "char_end": 388
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Middle Assyrian Empire",
+     "key": "middle assyrian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 410,
+      "char_end": 432
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Neo-Assyrian Empire",
+     "key": "neo-assyrian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 456,
+      "char_end": 475
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Libya",
+     "key": "libya",
+     "aliases": [],
+     "evidence": {
+      "char_start": 572,
+      "char_end": 577
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cyprus",
+     "key": "cyprus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 582,
+      "char_end": 588
+     }
+    },
+    {
+     "type": "Location",
+     "name": "East Mediterranean",
+     "key": "east mediterranean",
+     "aliases": [],
+     "evidence": {
+      "char_start": 596,
+      "char_end": 614
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Iran",
+     "key": "iran",
+     "aliases": [],
+     "evidence": {
+      "char_start": 618,
+      "char_end": 622
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Armenia",
+     "key": "armenia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 645,
+      "char_end": 652
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Azerbaijan",
+     "key": "azerbaijan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 657,
+      "char_end": 667
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Transcaucasia",
+     "key": "transcaucasia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 675,
+      "char_end": 688
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Arabian Peninsula",
+     "key": "arabian peninsula",
+     "aliases": [],
+     "evidence": {
+      "char_start": 696,
+      "char_end": 713
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Median Empire",
+     "key": "median empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 778,
+      "char_end": 791
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Achaemenid Empire",
+     "key": "achaemenid empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 814,
+      "char_end": 831
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Macedonian Empire",
+     "key": "macedonian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 854,
+      "char_end": 871
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Seleucid Empire",
+     "key": "seleucid empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 899,
+      "char_end": 914
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Parthian Empire",
+     "key": "parthian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 936,
+      "char_end": 951
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Roman Empire",
+     "key": "roman empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 977,
+      "char_end": 989
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Sasanian Empire",
+     "key": "sasanian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1019,
+      "char_end": 1034
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Old Assyrian Empire",
+     "target": "Assyria",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Middle Assyrian Empire",
+     "target": "Assyria",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Assyria",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Libya",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Cyprus",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Iran",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Armenia",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Azerbaijan",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Neo-Assyrian Empire",
+     "target": "Arabian Peninsula",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Cyprus",
+     "target": "East Mediterranean",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Azerbaijan",
+     "target": "Transcaucasia",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_politics_009",
+   "category": "crossre",
+   "file": "files/test_crossre_politics_009.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Tiglath-Pileser III",
+     "key": "tiglath-pileser iii",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 19
+     }
+    },
+    {
+     "type": "Location",
+     "name": "East Mediterranean",
+     "key": "east mediterranean",
+     "aliases": [],
+     "evidence": {
+      "char_start": 44,
+      "char_end": 62
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Greeks of Cyprus",
+     "key": "greeks of cyprus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 77,
+      "char_end": 93
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Phoenicia",
+     "key": "phoenicia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 95,
+      "char_end": 104
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Kingdom of Judah",
+     "key": "kingdom of judah",
+     "aliases": [],
+     "evidence": {
+      "char_start": 106,
+      "char_end": 122
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Philistia",
+     "key": "philistia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 124,
+      "char_end": 133
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Samaria",
+     "key": "samaria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 135,
+      "char_end": 142
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Aramea",
+     "key": "aramea",
+     "aliases": [],
+     "evidence": {
+      "char_start": 160,
+      "char_end": 166
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Assyria",
+     "key": "assyria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 203,
+      "char_end": 210
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Babylonia",
+     "key": "babylonia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 221,
+      "char_end": 230
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Chaldea",
+     "key": "chaldea",
+     "aliases": [],
+     "evidence": {
+      "char_start": 232,
+      "char_end": 239
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Elam",
+     "key": "elam",
+     "aliases": [],
+     "evidence": {
+      "char_start": 241,
+      "char_end": 245
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Media",
+     "key": "media",
+     "aliases": [],
+     "evidence": {
+      "char_start": 247,
+      "char_end": 252
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Persia",
+     "key": "persia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 254,
+      "char_end": 260
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Urartu",
+     "key": "urartu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 262,
+      "char_end": 268
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Armenia",
+     "key": "armenia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 270,
+      "char_end": 277
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Syria",
+     "key": "syria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 300,
+      "char_end": 305
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Phrygia",
+     "key": "phrygia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 307,
+      "char_end": 314
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Neo-Hittite States",
+     "key": "neo-hittite states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 320,
+      "char_end": 338
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Hurrian lands",
+     "key": "hurrian lands",
+     "aliases": [],
+     "evidence": {
+      "char_start": 344,
+      "char_end": 357
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Arabia",
+     "key": "arabia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 359,
+      "char_end": 365
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Gutium",
+     "key": "gutium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 367,
+      "char_end": 373
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Israel",
+     "key": "israel",
+     "aliases": [],
+     "evidence": {
+      "char_start": 375,
+      "char_end": 381
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Neo-Assyrian Empire",
+     "key": "neo-assyrian empire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 508,
+      "char_end": 527
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Asia Minor",
+     "key": "asia minor",
+     "aliases": [],
+     "evidence": {
+      "char_start": 593,
+      "char_end": 603
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Caucasus",
+     "key": "caucasus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 612,
+      "char_end": 620
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lydia",
+     "key": "lydia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 659,
+      "char_end": 664
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Levant",
+     "key": "levant",
+     "aliases": [],
+     "evidence": {
+      "char_start": 746,
+      "char_end": 752
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ashkelon",
+     "key": "ashkelon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 789,
+      "char_end": 797
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Egypt",
+     "key": "egypt",
+     "aliases": [],
+     "evidence": {
+      "char_start": 848,
+      "char_end": 853
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Medes",
+     "key": "medes",
+     "aliases": [],
+     "evidence": {
+      "char_start": 935,
+      "char_end": 940
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ancient Iran",
+     "key": "ancient iran",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1033,
+      "char_end": 1045
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Aramea",
+     "target": "Syria",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Urartu",
+     "target": "Caucasus",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Lydia",
+     "target": "Caucasus",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Ashkelon",
+     "target": "Kingdom of Judah",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_science_000",
+   "category": "crossre",
+   "file": "files/test_crossre_science_000.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "ESA",
+     "key": "esa",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 3
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Advanced Concepts Team",
+     "key": "advanced concepts team",
+     "aliases": [],
+     "evidence": {
+      "char_start": 6,
+      "char_end": 28
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jack Yardley",
+     "key": "jack yardley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 555,
+      "char_end": 567
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Johns Hopkins University",
+     "key": "johns hopkins university",
+     "aliases": [],
+     "evidence": {
+      "char_start": 573,
+      "char_end": 597
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Henry Appelman",
+     "key": "henry appelman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 612,
+      "char_end": 626
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "University of Michigan",
+     "key": "university of michigan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 628,
+      "char_end": 650
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Harvey Goldman",
+     "key": "harvey goldman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 653,
+      "char_end": 667
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Beth Israel Deaconess Medical Center",
+     "key": "beth israel deaconess medical center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 669,
+      "char_end": 705
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Harvard Medical School",
+     "key": "harvard medical school",
+     "aliases": [],
+     "evidence": {
+      "char_start": 710,
+      "char_end": 732
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bill Hawk",
+     "key": "bill hawk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 735,
+      "char_end": 744
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Cleveland Clinic",
+     "key": "cleveland clinic",
+     "aliases": [],
+     "evidence": {
+      "char_start": 750,
+      "char_end": 766
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tom Kent",
+     "key": "tom kent",
+     "aliases": [],
+     "evidence": {
+      "char_start": 769,
+      "char_end": 777
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "University of Iowa",
+     "key": "university of iowa",
+     "aliases": [],
+     "evidence": {
+      "char_start": 779,
+      "char_end": 797
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Si-Chun Ming",
+     "key": "si-chun ming",
+     "aliases": [],
+     "evidence": {
+      "char_start": 800,
+      "char_end": 812
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Temple University",
+     "key": "temple university",
+     "aliases": [],
+     "evidence": {
+      "char_start": 814,
+      "char_end": 831
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tom Norris",
+     "key": "tom norris",
+     "aliases": [],
+     "evidence": {
+      "char_start": 834,
+      "char_end": 844
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "University of Washington",
+     "key": "university of washington",
+     "aliases": [],
+     "evidence": {
+      "char_start": 846,
+      "char_end": 870
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Robert Riddell",
+     "key": "robert riddell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 877,
+      "char_end": 891
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "University of Chicago",
+     "key": "university of chicago",
+     "aliases": [],
+     "evidence": {
+      "char_start": 893,
+      "char_end": 914
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "SUBSIDIARY_OF",
+     "source": "Advanced Concepts Team",
+     "target": "ESA",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Jack Yardley",
+     "target": "Johns Hopkins University",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Henry Appelman",
+     "target": "University of Michigan",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Harvey Goldman",
+     "target": "Beth Israel Deaconess Medical Center",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Harvey Goldman",
+     "target": "Harvard Medical School",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Bill Hawk",
+     "target": "Cleveland Clinic",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Tom Kent",
+     "target": "University of Iowa",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Si-Chun Ming",
+     "target": "Temple University",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Tom Norris",
+     "target": "University of Washington",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Robert Riddell",
+     "target": "University of Chicago",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_science_001",
+   "category": "crossre",
+   "file": "files/test_crossre_science_001.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "LIGO Scientific Collaboration",
+     "key": "ligo scientific collaboration",
+     "aliases": [],
+     "evidence": {
+      "char_start": 188,
+      "char_end": 217
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Virgo interferometer",
+     "key": "virgo interferometer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 220,
+      "char_end": 240
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Klein Lankum",
+     "key": "klein lankum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 706,
+      "char_end": 718
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Camper",
+     "key": "camper",
+     "aliases": [],
+     "evidence": {
+      "char_start": 724,
+      "char_end": 730
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Frederika Theodora Ernestina Camper",
+     "key": "frederika theodora ernestina camper",
+     "aliases": [],
+     "evidence": {
+      "char_start": 765,
+      "char_end": 800
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Georges Cuvier",
+     "key": "georges cuvier",
+     "aliases": [],
+     "evidence": {
+      "char_start": 885,
+      "char_end": 899
+     }
+    },
+    {
+     "type": "Location",
+     "name": "France",
+     "key": "france",
+     "aliases": [],
+     "evidence": {
+      "char_start": 903,
+      "char_end": 909
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Humphry Davy",
+     "key": "humphry davy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 914,
+      "char_end": 926
+     }
+    },
+    {
+     "type": "Location",
+     "name": "England",
+     "key": "england",
+     "aliases": [],
+     "evidence": {
+      "char_start": 930,
+      "char_end": 937
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_002",
+   "category": "crossre",
+   "file": "files/test_crossre_science_002.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Saifur Rahman Stadium",
+     "key": "saifur rahman stadium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 50,
+      "char_end": 71
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Netaji Subhas Chandra Bose Stadium",
+     "key": "netaji subhas chandra bose stadium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 76,
+      "char_end": 110
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Khan",
+     "key": "khan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 149,
+      "char_end": 153
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_003",
+   "category": "crossre",
+   "file": "files/test_crossre_science_003.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Cory",
+     "key": "cory",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 4
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Albarn",
+     "key": "albarn",
+     "aliases": [],
+     "evidence": {
+      "char_start": 235,
+      "char_end": 241
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Robert 3D Del Naja",
+     "key": "robert 3d del naja",
+     "aliases": [],
+     "evidence": {
+      "char_start": 257,
+      "char_end": 275
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Massive Attack",
+     "key": "massive attack",
+     "aliases": [],
+     "evidence": {
+      "char_start": 279,
+      "char_end": 293
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Stop the War Coalition",
+     "key": "stop the war coalition",
+     "aliases": [],
+     "evidence": {
+      "char_start": 310,
+      "char_end": 332
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "CND",
+     "key": "cnd",
+     "aliases": [],
+     "evidence": {
+      "char_start": 334,
+      "char_end": 337
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Muslim Association of Britain",
+     "key": "muslim association of britain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 346,
+      "char_end": 375
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 449,
+      "char_end": 451
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Albarn",
+     "target": "Stop the War Coalition",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Albarn",
+     "target": "CND",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Albarn",
+     "target": "Muslim Association of Britain",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Robert 3D Del Naja",
+     "target": "Massive Attack",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_science_004",
+   "category": "crossre",
+   "file": "files/test_crossre_science_004.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Hamilton",
+     "key": "hamilton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 8
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Harvard University",
+     "key": "harvard university",
+     "aliases": [],
+     "evidence": {
+      "char_start": 37,
+      "char_end": 55
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Society",
+     "key": "royal society",
+     "aliases": [],
+     "evidence": {
+      "char_start": 93,
+      "char_end": 106
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Geographical Society",
+     "key": "royal geographical society",
+     "aliases": [],
+     "evidence": {
+      "char_start": 118,
+      "char_end": 144
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "University of São Paulo",
+     "key": "university of são paulo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 209,
+      "char_end": 232
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rose Nadler",
+     "key": "rose nadler",
+     "aliases": [],
+     "evidence": {
+      "char_start": 271,
+      "char_end": 282
+     }
+    },
+    {
+     "type": "Person",
+     "name": "L. Scott Caldwell",
+     "key": "l. scott caldwell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 284,
+      "char_end": 301
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bernard Nadler",
+     "key": "bernard nadler",
+     "aliases": [],
+     "evidence": {
+      "char_start": 307,
+      "char_end": 321
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sam Anderson",
+     "key": "sam anderson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 323,
+      "char_end": 335
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Hamilton",
+     "target": "Harvard University",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Hamilton",
+     "target": "University of São Paulo",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_science_005",
+   "category": "crossre",
+   "file": "files/test_crossre_science_005.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Alferov",
+     "key": "alferov",
+     "aliases": [],
+     "evidence": {
+      "char_start": 612,
+      "char_end": 619
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Christina Aguilera",
+     "key": "christina aguilera",
+     "aliases": [],
+     "evidence": {
+      "char_start": 723,
+      "char_end": 741
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jessica Simpson",
+     "key": "jessica simpson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 743,
+      "char_end": 758
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bobbie Gentry",
+     "key": "bobbie gentry",
+     "aliases": [],
+     "evidence": {
+      "char_start": 760,
+      "char_end": 773
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Janis Joplin",
+     "key": "janis joplin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 775,
+      "char_end": 787
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Shelby Lynne",
+     "key": "shelby lynne",
+     "aliases": [],
+     "evidence": {
+      "char_start": 789,
+      "char_end": 801
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Shania Twain",
+     "key": "shania twain",
+     "aliases": [],
+     "evidence": {
+      "char_start": 807,
+      "char_end": 819
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_006",
+   "category": "crossre",
+   "file": "files/test_crossre_science_006.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Max Planck Institute",
+     "key": "max planck institute",
+     "aliases": [],
+     "evidence": {
+      "char_start": 105,
+      "char_end": 125
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Klaus Clusius",
+     "key": "klaus clusius",
+     "aliases": [],
+     "evidence": {
+      "char_start": 309,
+      "char_end": 322
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Robert Döpel",
+     "key": "robert döpel",
+     "aliases": [],
+     "evidence": {
+      "char_start": 324,
+      "char_end": 336
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Werner Heisenberg",
+     "key": "werner heisenberg",
+     "aliases": [],
+     "evidence": {
+      "char_start": 338,
+      "char_end": 355
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Carl Friedrich von Weizsäcker",
+     "key": "carl friedrich von weizsäcker",
+     "aliases": [],
+     "evidence": {
+      "char_start": 361,
+      "char_end": 390
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Southern Growth Policies Board",
+     "key": "southern growth policies board",
+     "aliases": [],
+     "evidence": {
+      "char_start": 816,
+      "char_end": 846
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Southern Regional Education Board",
+     "key": "southern regional education board",
+     "aliases": [],
+     "evidence": {
+      "char_start": 852,
+      "char_end": 885
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "the Southern Technology Council",
+     "key": "the southern technology council",
+     "aliases": [],
+     "evidence": {
+      "char_start": 887,
+      "char_end": 918
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Interstate Oil and Gas Compact Commission",
+     "key": "interstate oil and gas compact commission",
+     "aliases": [],
+     "evidence": {
+      "char_start": 924,
+      "char_end": 965
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Education Commission of the States",
+     "key": "education commission of the states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 975,
+      "char_end": 1009
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_007",
+   "category": "crossre",
+   "file": "files/test_crossre_science_007.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Mikhail Rabinovich",
+     "key": "mikhail rabinovich",
+     "aliases": [],
+     "evidence": {
+      "char_start": 269,
+      "char_end": 287
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_008",
+   "category": "crossre",
+   "file": "files/test_crossre_science_008.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Ernest Rutherford",
+     "key": "ernest rutherford",
+     "aliases": [],
+     "evidence": {
+      "char_start": 35,
+      "char_end": 52
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Henry Moseley",
+     "key": "henry moseley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 54,
+      "char_end": 67
+     }
+    },
+    {
+     "type": "Person",
+     "name": "James Franck",
+     "key": "james franck",
+     "aliases": [],
+     "evidence": {
+      "char_start": 69,
+      "char_end": 81
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gustav Ludwig Hertz",
+     "key": "gustav ludwig hertz",
+     "aliases": [],
+     "evidence": {
+      "char_start": 86,
+      "char_end": 105
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Joint Working Party",
+     "key": "joint working party",
+     "aliases": [],
+     "evidence": {
+      "char_start": 281,
+      "char_end": 300
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "JWP",
+     "key": "jwp",
+     "aliases": [],
+     "evidence": {
+      "char_start": 302,
+      "char_end": 305
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "International Union of Pure and Applied Chemistry",
+     "key": "international union of pure and applied chemistry",
+     "aliases": [],
+     "evidence": {
+      "char_start": 314,
+      "char_end": 363
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "IUPAC",
+     "key": "iupac",
+     "aliases": [],
+     "evidence": {
+      "char_start": 365,
+      "char_end": 370
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "International Union of Pure and Applied Physics",
+     "key": "international union of pure and applied physics",
+     "aliases": [],
+     "evidence": {
+      "char_start": 380,
+      "char_end": 427
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "IUPAP",
+     "key": "iupap",
+     "aliases": [],
+     "evidence": {
+      "char_start": 429,
+      "char_end": 434
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Swedish Academy of Sciences",
+     "key": "royal swedish academy of sciences",
+     "aliases": [],
+     "evidence": {
+      "char_start": 665,
+      "char_end": 698
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Addison Montgomery-Shepherd",
+     "key": "addison montgomery-shepherd",
+     "aliases": [],
+     "evidence": {
+      "char_start": 786,
+      "char_end": 813
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kate Walsh",
+     "key": "kate walsh",
+     "aliases": [],
+     "evidence": {
+      "char_start": 815,
+      "char_end": 825
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Derek Shepherd",
+     "key": "derek shepherd",
+     "aliases": [],
+     "evidence": {
+      "char_start": 834,
+      "char_end": 848
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Patrick Dempsey",
+     "key": "patrick dempsey",
+     "aliases": [],
+     "evidence": {
+      "char_start": 853,
+      "char_end": 868
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Izzie Stevens",
+     "key": "izzie stevens",
+     "aliases": [],
+     "evidence": {
+      "char_start": 893,
+      "char_end": 906
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Katherine Heigl",
+     "key": "katherine heigl",
+     "aliases": [],
+     "evidence": {
+      "char_start": 908,
+      "char_end": 923
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Denny Duquette",
+     "key": "denny duquette",
+     "aliases": [],
+     "evidence": {
+      "char_start": 937,
+      "char_end": 951
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jeffrey Dean Morgan",
+     "key": "jeffrey dean morgan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 956,
+      "char_end": 975
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Meredith Grey",
+     "key": "meredith grey",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1055,
+      "char_end": 1068
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ellen Pompeo",
+     "key": "ellen pompeo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1070,
+      "char_end": 1082
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Shepherd",
+     "key": "shepherd",
+     "aliases": [],
+     "evidence": {
+      "char_start": 805,
+      "char_end": 813
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Finn Dandridge",
+     "key": "finn dandridge",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1132,
+      "char_end": 1146
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Chris O 'Donnell",
+     "key": "chris o 'donnell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1148,
+      "char_end": 1164
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "International Planned Parenthood Federation",
+     "key": "international planned parenthood federation",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1205,
+      "char_end": 1248
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Marie Stopes International",
+     "key": "marie stopes international",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1253,
+      "char_end": 1279
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_science_009",
+   "category": "crossre",
+   "file": "files/test_crossre_science_009.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Young",
+     "key": "young",
+     "aliases": [],
+     "evidence": {
+      "char_start": 401,
+      "char_end": 406
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Andrew Huxley",
+     "key": "andrew huxley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 451,
+      "char_end": 464
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alan Hodgkin",
+     "key": "alan hodgkin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 469,
+      "char_end": 481
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Walther Bothe",
+     "key": "walther bothe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 627,
+      "char_end": 640
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Robert Döpel",
+     "key": "robert döpel",
+     "aliases": [],
+     "evidence": {
+      "char_start": 642,
+      "char_end": 654
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hans Geiger",
+     "key": "hans geiger",
+     "aliases": [],
+     "evidence": {
+      "char_start": 656,
+      "char_end": 667
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Wolfgang Gentner",
+     "key": "wolfgang gentner",
+     "aliases": [],
+     "evidence": {
+      "char_start": 669,
+      "char_end": 685
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Wilhelm Hanle",
+     "key": "wilhelm hanle",
+     "aliases": [],
+     "evidence": {
+      "char_start": 720,
+      "char_end": 733
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gerhard Hoffmann",
+     "key": "gerhard hoffmann",
+     "aliases": [],
+     "evidence": {
+      "char_start": 735,
+      "char_end": 751
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Georg Joos",
+     "key": "georg joos",
+     "aliases": [],
+     "evidence": {
+      "char_start": 757,
+      "char_end": 767
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Peter Debye",
+     "key": "peter debye",
+     "aliases": [],
+     "evidence": {
+      "char_start": 769,
+      "char_end": 780
+     }
+    },
+    {
+     "type": "Person",
+     "name": "L. Rosenhead",
+     "key": "l. rosenhead",
+     "aliases": [],
+     "evidence": {
+      "char_start": 876,
+      "char_end": 888
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Goldstein",
+     "key": "goldstein",
+     "aliases": [],
+     "evidence": {
+      "char_start": 903,
+      "char_end": 912
+     }
+    },
+    {
+     "type": "Person",
+     "name": "E. T. Whittaker",
+     "key": "e. t. whittaker",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1082,
+      "char_end": 1097
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Arnold Sommerfeld",
+     "key": "arnold sommerfeld",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1125,
+      "char_end": 1142
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_music_000",
+   "category": "crossre",
+   "file": "files/test_crossre_music_000.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "The Clash",
+     "key": "the clash",
+     "aliases": [],
+     "evidence": {
+      "char_start": 55,
+      "char_end": 64
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Linda",
+     "key": "linda",
+     "aliases": [],
+     "evidence": {
+      "char_start": 180,
+      "char_end": 185
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "People for the Ethical Treatment of Animals",
+     "key": "people for the ethical treatment of animals",
+     "aliases": [],
+     "evidence": {
+      "char_start": 233,
+      "char_end": 276
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "PETA",
+     "key": "peta",
+     "aliases": [],
+     "evidence": {
+      "char_start": 278,
+      "char_end": 282
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Campaign to Protect Rural England",
+     "key": "campaign to protect rural england",
+     "aliases": [],
+     "evidence": {
+      "char_start": 289,
+      "char_end": 322
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Friends of the Earth",
+     "key": "friends of the earth",
+     "aliases": [],
+     "evidence": {
+      "char_start": 328,
+      "char_end": 348
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Poland",
+     "key": "poland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 458,
+      "char_end": 464
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Latvia",
+     "key": "latvia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 466,
+      "char_end": 472
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lithuania",
+     "key": "lithuania",
+     "aliases": [],
+     "evidence": {
+      "char_start": 474,
+      "char_end": 483
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Czech Republic",
+     "key": "czech republic",
+     "aliases": [],
+     "evidence": {
+      "char_start": 485,
+      "char_end": 499
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Netherlands",
+     "key": "netherlands",
+     "aliases": [],
+     "evidence": {
+      "char_start": 501,
+      "char_end": 512
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Croatia",
+     "key": "croatia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 514,
+      "char_end": 521
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Slovenia",
+     "key": "slovenia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 523,
+      "char_end": 531
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Germany",
+     "key": "germany",
+     "aliases": [],
+     "evidence": {
+      "char_start": 533,
+      "char_end": 540
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Hungary",
+     "key": "hungary",
+     "aliases": [],
+     "evidence": {
+      "char_start": 542,
+      "char_end": 549
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Austria",
+     "key": "austria",
+     "aliases": [],
+     "evidence": {
+      "char_start": 551,
+      "char_end": 558
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Switzerland",
+     "key": "switzerland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 560,
+      "char_end": 571
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Italy",
+     "key": "italy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 573,
+      "char_end": 578
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ukraine",
+     "key": "ukraine",
+     "aliases": [],
+     "evidence": {
+      "char_start": 580,
+      "char_end": 587
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Belarus",
+     "key": "belarus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 589,
+      "char_end": 596
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Russia",
+     "key": "russia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 598,
+      "char_end": 604
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Slovakia",
+     "key": "slovakia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 609,
+      "char_end": 617
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United States",
+     "key": "united states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 647,
+      "char_end": 660
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Steve Bach",
+     "key": "steve bach",
+     "aliases": [],
+     "evidence": {
+      "char_start": 669,
+      "char_end": 679
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Milton DeLugg",
+     "key": "milton delugg",
+     "aliases": [],
+     "evidence": {
+      "char_start": 681,
+      "char_end": 694
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Orlando DiGirolamo",
+     "key": "orlando digirolamo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 696,
+      "char_end": 714
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dominic Frontiere",
+     "key": "dominic frontiere",
+     "aliases": [],
+     "evidence": {
+      "char_start": 716,
+      "char_end": 733
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Guy Klucevsek",
+     "key": "guy klucevsek",
+     "aliases": [],
+     "evidence": {
+      "char_start": 735,
+      "char_end": 748
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Yuri Lemeshev",
+     "key": "yuri lemeshev",
+     "aliases": [],
+     "evidence": {
+      "char_start": 750,
+      "char_end": 763
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Frank Marocco",
+     "key": "frank marocco",
+     "aliases": [],
+     "evidence": {
+      "char_start": 765,
+      "char_end": 778
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Serry Sr.",
+     "key": "john serry sr.",
+     "aliases": [],
+     "evidence": {
+      "char_start": 780,
+      "char_end": 794
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lee Tomboulian",
+     "key": "lee tomboulian",
+     "aliases": [],
+     "evidence": {
+      "char_start": 796,
+      "char_end": 810
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Art Van Damme",
+     "key": "art van damme",
+     "aliases": [],
+     "evidence": {
+      "char_start": 816,
+      "char_end": 829
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 892,
+      "char_end": 894
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Linda",
+     "target": "People for the Ethical Treatment of Animals",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Linda",
+     "target": "Campaign to Protect Rural England",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Linda",
+     "target": "Friends of the Earth",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_001",
+   "category": "crossre",
+   "file": "files/test_crossre_music_001.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Plaid",
+     "key": "plaid",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 5
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bob Jaroc",
+     "key": "bob jaroc",
+     "aliases": [],
+     "evidence": {
+      "char_start": 266,
+      "char_end": 275
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ludacris",
+     "key": "ludacris",
+     "aliases": [],
+     "evidence": {
+      "char_start": 432,
+      "char_end": 440
+     }
+    },
+    {
+     "type": "Person",
+     "name": "T.I.",
+     "key": "t.i.",
+     "aliases": [],
+     "evidence": {
+      "char_start": 508,
+      "char_end": 512
+     }
+    },
+    {
+     "type": "Person",
+     "name": "DJ Drama",
+     "key": "dj drama",
+     "aliases": [],
+     "evidence": {
+      "char_start": 573,
+      "char_end": 581
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Malaco",
+     "key": "malaco",
+     "aliases": [],
+     "evidence": {
+      "char_start": 790,
+      "char_end": 796
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Z. Z. Hill",
+     "key": "z. z. hill",
+     "aliases": [],
+     "evidence": {
+      "char_start": 804,
+      "char_end": 814
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Little Milton",
+     "key": "little milton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 845,
+      "char_end": 858
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Belgium",
+     "key": "belgium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 895,
+      "char_end": 902
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Technotronic",
+     "key": "technotronic",
+     "aliases": [],
+     "evidence": {
+      "char_start": 909,
+      "char_end": 921
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Francis",
+     "key": "francis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1005,
+      "char_end": 1012
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_music_002",
+   "category": "crossre",
+   "file": "files/test_crossre_music_002.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Fredriksson",
+     "key": "fredriksson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 5,
+      "char_end": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Phair",
+     "key": "phair",
+     "aliases": [],
+     "evidence": {
+      "char_start": 183,
+      "char_end": 188
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Brad Wood",
+     "key": "brad wood",
+     "aliases": [],
+     "evidence": {
+      "char_start": 271,
+      "char_end": 280
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Diane Keaton",
+     "key": "diane keaton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 483,
+      "char_end": 495
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Woody Allen",
+     "key": "woody allen",
+     "aliases": [],
+     "evidence": {
+      "char_start": 580,
+      "char_end": 591
+     }
+    },
+    {
+     "type": "Person",
+     "name": "DJ Hurricane",
+     "key": "dj hurricane",
+     "aliases": [],
+     "evidence": {
+      "char_start": 663,
+      "char_end": 675
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Red Hot Organization",
+     "key": "red hot organization",
+     "aliases": [],
+     "evidence": {
+      "char_start": 735,
+      "char_end": 755
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Timberlake",
+     "key": "timberlake",
+     "aliases": [],
+     "evidence": {
+      "char_start": 784,
+      "char_end": 794
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Songwriters Hall of Fame",
+     "key": "songwriters hall of fame",
+     "aliases": [],
+     "evidence": {
+      "char_start": 978,
+      "char_end": 1002
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Berklee College of Music",
+     "key": "berklee college of music",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1048,
+      "char_end": 1072
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_music_003",
+   "category": "crossre",
+   "file": "files/test_crossre_music_003.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Big Time Rush",
+     "key": "big time rush",
+     "aliases": [],
+     "evidence": {
+      "char_start": 551,
+      "char_end": 564
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Wanted",
+     "key": "the wanted",
+     "aliases": [],
+     "evidence": {
+      "char_start": 566,
+      "char_end": 576
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "One Direction",
+     "key": "one direction",
+     "aliases": [],
+     "evidence": {
+      "char_start": 582,
+      "char_end": 595
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "NKOTBSB",
+     "key": "nkotbsb",
+     "aliases": [],
+     "evidence": {
+      "char_start": 628,
+      "char_end": 635
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "New Kids on the Block",
+     "key": "new kids on the block",
+     "aliases": [],
+     "evidence": {
+      "char_start": 663,
+      "char_end": 684
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Backstreet Boys",
+     "key": "backstreet boys",
+     "aliases": [],
+     "evidence": {
+      "char_start": 689,
+      "char_end": 704
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Europe",
+     "key": "europe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 747,
+      "char_end": 753
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United Kingdom",
+     "key": "united kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 793,
+      "char_end": 807
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Venom",
+     "key": "venom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 810,
+      "char_end": 815
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Denmark",
+     "key": "denmark",
+     "aliases": [],
+     "evidence": {
+      "char_start": 817,
+      "char_end": 824
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Mercyful Fate",
+     "key": "mercyful fate",
+     "aliases": [],
+     "evidence": {
+      "char_start": 827,
+      "char_end": 840
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Switzerland",
+     "key": "switzerland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 842,
+      "char_end": 853
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Hellhammer",
+     "key": "hellhammer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 856,
+      "char_end": 866
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Celtic Frost",
+     "key": "celtic frost",
+     "aliases": [],
+     "evidence": {
+      "char_start": 871,
+      "char_end": 883
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Sweden",
+     "key": "sweden",
+     "aliases": [],
+     "evidence": {
+      "char_start": 889,
+      "char_end": 895
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Bathory",
+     "key": "bathory",
+     "aliases": [],
+     "evidence": {
+      "char_start": 898,
+      "char_end": 905
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Righteous Babe Records",
+     "key": "righteous babe records",
+     "aliases": [],
+     "evidence": {
+      "char_start": 926,
+      "char_end": 948
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sara Lee",
+     "key": "sara lee",
+     "aliases": [],
+     "evidence": {
+      "char_start": 999,
+      "char_end": 1007
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sekou Sundiata",
+     "key": "sekou sundiata",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1009,
+      "char_end": 1023
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Michael Meldrum",
+     "key": "michael meldrum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1025,
+      "char_end": 1040
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Arto Lindsay",
+     "key": "arto lindsay",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1042,
+      "char_end": 1054
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Bitch and Animal",
+     "key": "bitch and animal",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1056,
+      "char_end": 1072
+     }
+    },
+    {
+     "type": "Person",
+     "name": "That One Guy",
+     "key": "that one guy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1074,
+      "char_end": 1086
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Utah Phillips",
+     "key": "utah phillips",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1088,
+      "char_end": 1101
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Hamell on Trial",
+     "key": "hamell on trial",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1103,
+      "char_end": 1118
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Andrew Bird",
+     "key": "andrew bird",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1120,
+      "char_end": 1131
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kurt Swinghammer",
+     "key": "kurt swinghammer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1133,
+      "char_end": 1149
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Buddy Wakefield",
+     "key": "buddy wakefield",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1151,
+      "char_end": 1166
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anaïs Mitchell",
+     "key": "anaïs mitchell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1168,
+      "char_end": 1182
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Nona Hendryx",
+     "key": "nona hendryx",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1187,
+      "char_end": 1199
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "SUBSIDIARY_OF",
+     "source": "New Kids on the Block",
+     "target": "NKOTBSB",
+     "evidence": {}
+    },
+    {
+     "type": "SUBSIDIARY_OF",
+     "source": "Backstreet Boys",
+     "target": "NKOTBSB",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "United Kingdom",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Venom",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Venom",
+     "target": "United Kingdom",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Denmark",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Mercyful Fate",
+     "target": "Denmark",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Switzerland",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Hellhammer",
+     "target": "Switzerland",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Celtic Frost",
+     "target": "Switzerland",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Sweden",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Bathory",
+     "target": "Sweden",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_004",
+   "category": "crossre",
+   "file": "files/test_crossre_music_004.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Michael Martin Murphey",
+     "key": "michael martin murphey",
+     "aliases": [],
+     "evidence": {
+      "char_start": 90,
+      "char_end": 112
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Marty Robbins",
+     "key": "marty robbins",
+     "aliases": [],
+     "evidence": {
+      "char_start": 117,
+      "char_end": 130
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Al Hurricane",
+     "key": "al hurricane",
+     "aliases": [],
+     "evidence": {
+      "char_start": 227,
+      "char_end": 239
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Chet Atkins",
+     "key": "chet atkins",
+     "aliases": [],
+     "evidence": {
+      "char_start": 282,
+      "char_end": 293
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bill Porter",
+     "key": "bill porter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 295,
+      "char_end": 306
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Paul Cohen",
+     "key": "paul cohen",
+     "aliases": [],
+     "evidence": {
+      "char_start": 308,
+      "char_end": 318
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Bradley",
+     "key": "owen bradley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 320,
+      "char_end": 332
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bob Ferguson",
+     "key": "bob ferguson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 334,
+      "char_end": 346
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Billy Sherrill",
+     "key": "billy sherrill",
+     "aliases": [],
+     "evidence": {
+      "char_start": 358,
+      "char_end": 372
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Pierre Boulez",
+     "key": "pierre boulez",
+     "aliases": [],
+     "evidence": {
+      "char_start": 551,
+      "char_end": 564
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Simon Rattle",
+     "key": "simon rattle",
+     "aliases": [],
+     "evidence": {
+      "char_start": 570,
+      "char_end": 582
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Colin Davis",
+     "key": "colin davis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 588,
+      "char_end": 599
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Michael Tilson Thomas",
+     "key": "michael tilson thomas",
+     "aliases": [],
+     "evidence": {
+      "char_start": 601,
+      "char_end": 622
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Valery Gergiev",
+     "key": "valery gergiev",
+     "aliases": [],
+     "evidence": {
+      "char_start": 628,
+      "char_end": 642
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Wigmore Hall",
+     "key": "wigmore hall",
+     "aliases": [],
+     "evidence": {
+      "char_start": 719,
+      "char_end": 731
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Southbank Centre",
+     "key": "southbank centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 733,
+      "char_end": 749
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Barbican Centre",
+     "key": "barbican centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 758,
+      "char_end": 773
+     }
+    },
+    {
+     "type": "Location",
+     "name": "London",
+     "key": "london",
+     "aliases": [],
+     "evidence": {
+      "char_start": 777,
+      "char_end": 783
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Sydney Opera House",
+     "key": "sydney opera house",
+     "aliases": [],
+     "evidence": {
+      "char_start": 785,
+      "char_end": 803
+     }
+    },
+    {
+     "type": "Location",
+     "name": "New York",
+     "key": "new york",
+     "aliases": [],
+     "evidence": {
+      "char_start": 805,
+      "char_end": 813
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Lincoln Center",
+     "key": "lincoln center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 816,
+      "char_end": 830
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Leipzig Gewandhaus",
+     "key": "leipzig gewandhaus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 832,
+      "char_end": 850
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Concertgebouw",
+     "key": "concertgebouw",
+     "aliases": [],
+     "evidence": {
+      "char_start": 856,
+      "char_end": 869
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Amsterdam",
+     "key": "amsterdam",
+     "aliases": [],
+     "evidence": {
+      "char_start": 873,
+      "char_end": 882
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Mozarteum",
+     "key": "mozarteum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 891,
+      "char_end": 900
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Salzburg",
+     "key": "salzburg",
+     "aliases": [],
+     "evidence": {
+      "char_start": 904,
+      "char_end": 912
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Grohl",
+     "key": "grohl",
+     "aliases": [],
+     "evidence": {
+      "char_start": 923,
+      "char_end": 928
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Beatles",
+     "key": "the beatles",
+     "aliases": [],
+     "evidence": {
+      "char_start": 973,
+      "char_end": 984
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Greg Dull",
+     "key": "greg dull",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1074,
+      "char_end": 1083
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "the Afghan Whigs",
+     "key": "the afghan whigs",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1087,
+      "char_end": 1103
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Don Fleming",
+     "key": "don fleming",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1120,
+      "char_end": 1131
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mike Mills",
+     "key": "mike mills",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1133,
+      "char_end": 1143
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "R.E.M.",
+     "key": "r.e.m.",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1147,
+      "char_end": 1153
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Thurston Moore",
+     "key": "thurston moore",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1155,
+      "char_end": 1169
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Sonic Youth",
+     "key": "sonic youth",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1173,
+      "char_end": 1184
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dave Pirner",
+     "key": "dave pirner",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1190,
+      "char_end": 1201
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Soul Asylum",
+     "key": "soul asylum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1205,
+      "char_end": 1216
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Southampton Mayflower Theatre",
+     "key": "southampton mayflower theatre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1273,
+      "char_end": 1302
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Leeds Grand Theatre",
+     "key": "leeds grand theatre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1304,
+      "char_end": 1323
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Southend Cliffs Pavilion",
+     "key": "southend cliffs pavilion",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1325,
+      "char_end": 1349
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bristol Hippodrome",
+     "key": "bristol hippodrome",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1351,
+      "char_end": 1369
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bournemouth International Centre",
+     "key": "bournemouth international centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1371,
+      "char_end": 1403
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Milton Keynes Theatre",
+     "key": "milton keynes theatre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1409,
+      "char_end": 1430
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Wigmore Hall",
+     "target": "London",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Southbank Centre",
+     "target": "London",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Barbican Centre",
+     "target": "London",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Lincoln Center",
+     "target": "New York",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Concertgebouw",
+     "target": "Amsterdam",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Mozarteum",
+     "target": "Salzburg",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Greg Dull",
+     "target": "the Afghan Whigs",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Mike Mills",
+     "target": "R.E.M.",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Thurston Moore",
+     "target": "Sonic Youth",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Dave Pirner",
+     "target": "Soul Asylum",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_005",
+   "category": "crossre",
+   "file": "files/test_crossre_music_005.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Convention Centre",
+     "key": "convention centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 4,
+      "char_end": 21
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Queensland's Gold Coast",
+     "key": "queensland's gold coast",
+     "aliases": [],
+     "evidence": {
+      "char_start": 129,
+      "char_end": 152
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Baez",
+     "key": "baez",
+     "aliases": [],
+     "evidence": {
+      "char_start": 304,
+      "char_end": 308
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "CBS Records",
+     "key": "cbs records",
+     "aliases": [],
+     "evidence": {
+      "char_start": 419,
+      "char_end": 430
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Fillmore East",
+     "key": "fillmore east",
+     "aliases": [],
+     "evidence": {
+      "char_start": 585,
+      "char_end": 598
+     }
+    },
+    {
+     "type": "Location",
+     "name": "New York",
+     "key": "new york",
+     "aliases": [],
+     "evidence": {
+      "char_start": 602,
+      "char_end": 610
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Fillmore West",
+     "key": "fillmore west",
+     "aliases": [],
+     "evidence": {
+      "char_start": 615,
+      "char_end": 628
+     }
+    },
+    {
+     "type": "Location",
+     "name": "San Francisco",
+     "key": "san francisco",
+     "aliases": [],
+     "evidence": {
+      "char_start": 632,
+      "char_end": 645
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Angel Orensanz Center",
+     "key": "angel orensanz center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 726,
+      "char_end": 747
+     }
+    },
+    {
+     "type": "Location",
+     "name": "St. Nicholas of Myra church basement",
+     "key": "st. nicholas of myra church basement",
+     "aliases": [],
+     "evidence": {
+      "char_start": 766,
+      "char_end": 802
+     }
+    },
+    {
+     "type": "Location",
+     "name": "New Age Cabaret",
+     "key": "new age cabaret",
+     "aliases": [],
+     "evidence": {
+      "char_start": 808,
+      "char_end": 823
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Electric Circus",
+     "key": "electric circus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 847,
+      "char_end": 862
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Knitting Factory",
+     "key": "knitting factory",
+     "aliases": [],
+     "evidence": {
+      "char_start": 869,
+      "char_end": 885
+     }
+    },
+    {
+     "type": "Location",
+     "name": "St. Patrick's youth center",
+     "key": "st. patrick's youth center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 887,
+      "char_end": 913
+     }
+    },
+    {
+     "type": "Location",
+     "name": "CBGB",
+     "key": "cbgb",
+     "aliases": [],
+     "evidence": {
+      "char_start": 915,
+      "char_end": 919
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Clemente Soto Vélez Cultural Center",
+     "key": "clemente soto vélez cultural center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 921,
+      "char_end": 956
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Abrons Arts Center",
+     "key": "abrons arts center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 962,
+      "char_end": 980
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Roulette Intermedium",
+     "key": "roulette intermedium",
+     "aliases": [],
+     "evidence": {
+      "char_start": 982,
+      "char_end": 1002
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Judson Memorial Church",
+     "key": "judson memorial church",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1007,
+      "char_end": 1029
+     }
+    },
+    {
+     "type": "Location",
+     "name": "U.S.",
+     "key": "u.s.",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1253,
+      "char_end": 1257
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Baez",
+     "target": "CBS Records",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Fillmore East",
+     "target": "New York",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Fillmore West",
+     "target": "San Francisco",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_006",
+   "category": "crossre",
+   "file": "files/test_crossre_music_006.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Nuclear Blast",
+     "key": "nuclear blast",
+     "aliases": [],
+     "evidence": {
+      "char_start": 157,
+      "char_end": 170
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Metal Mind Productions",
+     "key": "metal mind productions",
+     "aliases": [],
+     "evidence": {
+      "char_start": 189,
+      "char_end": 211
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 257,
+      "char_end": 259
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Animals",
+     "key": "the animals",
+     "aliases": [],
+     "evidence": {
+      "char_start": 284,
+      "char_end": 295
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Fleetwood Mac",
+     "key": "fleetwood mac",
+     "aliases": [],
+     "evidence": {
+      "char_start": 297,
+      "char_end": 310
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "John Mayall & the Bluesbreakers",
+     "key": "john mayall & the bluesbreakers",
+     "aliases": [],
+     "evidence": {
+      "char_start": 312,
+      "char_end": 343
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Rolling Stones",
+     "key": "the rolling stones",
+     "aliases": [],
+     "evidence": {
+      "char_start": 349,
+      "char_end": 367
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Yardbirds",
+     "key": "the yardbirds",
+     "aliases": [],
+     "evidence": {
+      "char_start": 373,
+      "char_end": 386
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "supergroup Cream",
+     "key": "supergroup cream",
+     "aliases": [],
+     "evidence": {
+      "char_start": 392,
+      "char_end": 408
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rory Gallagher",
+     "key": "rory gallagher",
+     "aliases": [],
+     "evidence": {
+      "char_start": 432,
+      "char_end": 446
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Righteous Babe",
+     "key": "righteous babe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 747,
+      "char_end": 761
+     }
+    },
+    {
+     "type": "Person",
+     "name": "DiFranco",
+     "key": "difranco",
+     "aliases": [],
+     "evidence": {
+      "char_start": 823,
+      "char_end": 831
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Billy Bragg",
+     "key": "billy bragg",
+     "aliases": [],
+     "evidence": {
+      "char_start": 833,
+      "char_end": 844
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ramblin' Jack Elliott",
+     "key": "ramblin' jack elliott",
+     "aliases": [],
+     "evidence": {
+      "char_start": 846,
+      "char_end": 867
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Arlo Guthrie",
+     "key": "arlo guthrie",
+     "aliases": [],
+     "evidence": {
+      "char_start": 869,
+      "char_end": 881
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Indigo Girls",
+     "key": "indigo girls",
+     "aliases": [],
+     "evidence": {
+      "char_start": 883,
+      "char_end": 895
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dave Pirner",
+     "key": "dave pirner",
+     "aliases": [],
+     "evidence": {
+      "char_start": 897,
+      "char_end": 908
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tim Robbins",
+     "key": "tim robbins",
+     "aliases": [],
+     "evidence": {
+      "char_start": 910,
+      "char_end": 921
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bruce Springsteen",
+     "key": "bruce springsteen",
+     "aliases": [],
+     "evidence": {
+      "char_start": 927,
+      "char_end": 944
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Woody Guthrie Foundation",
+     "key": "woody guthrie foundation",
+     "aliases": [],
+     "evidence": {
+      "char_start": 987,
+      "char_end": 1011
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Archives",
+     "key": "archives",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1016,
+      "char_end": 1024
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Rock and Roll Hall of Fame Museum",
+     "key": "rock and roll hall of fame museum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1033,
+      "char_end": 1066
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Michael Jackson",
+     "key": "michael jackson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1134,
+      "char_end": 1149
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Barry White",
+     "key": "barry white",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1151,
+      "char_end": 1162
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Al Green",
+     "key": "al green",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1164,
+      "char_end": 1172
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tina Turner",
+     "key": "tina turner",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1174,
+      "char_end": 1185
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Macy Gray",
+     "key": "macy gray",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1187,
+      "char_end": 1196
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gloria Gaynor",
+     "key": "gloria gaynor",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1198,
+      "char_end": 1211
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Chayanne",
+     "key": "chayanne",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1213,
+      "char_end": 1221
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Barry Manilow",
+     "key": "barry manilow",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1223,
+      "char_end": 1236
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anastacia",
+     "key": "anastacia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1238,
+      "char_end": 1247
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Elton John",
+     "key": "elton john",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1249,
+      "char_end": 1259
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sting",
+     "key": "sting",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1261,
+      "char_end": 1266
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mariah Carey",
+     "key": "mariah carey",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1271,
+      "char_end": 1283
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_music_007",
+   "category": "crossre",
+   "file": "files/test_crossre_music_007.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Duke",
+     "key": "duke",
+     "aliases": [],
+     "evidence": {
+      "char_start": 110,
+      "char_end": 114
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Prince",
+     "key": "prince",
+     "aliases": [],
+     "evidence": {
+      "char_start": 409,
+      "char_end": 415
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "the Time",
+     "key": "the time",
+     "aliases": [],
+     "evidence": {
+      "char_start": 423,
+      "char_end": 431
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Europe",
+     "key": "europe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 611,
+      "char_end": 617
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "New Kids on the Block",
+     "key": "new kids on the block",
+     "aliases": [],
+     "evidence": {
+      "char_start": 670,
+      "char_end": 691
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Nigel Martin-Smith",
+     "key": "nigel martin-smith",
+     "aliases": [],
+     "evidence": {
+      "char_start": 708,
+      "char_end": 726
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Take That",
+     "key": "take that",
+     "aliases": [],
+     "evidence": {
+      "char_start": 730,
+      "char_end": 739
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 747,
+      "char_end": 749
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tom Watkins",
+     "key": "tom watkins",
+     "aliases": [],
+     "evidence": {
+      "char_start": 783,
+      "char_end": 794
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Bros",
+     "key": "bros",
+     "aliases": [],
+     "evidence": {
+      "char_start": 817,
+      "char_end": 821
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "East 17",
+     "key": "east 17",
+     "aliases": [],
+     "evidence": {
+      "char_start": 851,
+      "char_end": 858
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Brooks",
+     "key": "brooks",
+     "aliases": [],
+     "evidence": {
+      "char_start": 899,
+      "char_end": 905
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Prince",
+     "target": "the Time",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Nigel Martin-Smith",
+     "target": "Take That",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Take That",
+     "target": "UK",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "UK",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Tom Watkins",
+     "target": "Bros",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Tom Watkins",
+     "target": "East 17",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Bros",
+     "target": "Europe",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "East 17",
+     "target": "Europe",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_008",
+   "category": "crossre",
+   "file": "files/test_crossre_music_008.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Mexico",
+     "key": "mexico",
+     "aliases": [],
+     "evidence": {
+      "char_start": 211,
+      "char_end": 217
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Andean",
+     "key": "andean",
+     "aliases": [],
+     "evidence": {
+      "char_start": 223,
+      "char_end": 229
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Venezuela",
+     "key": "venezuela",
+     "aliases": [],
+     "evidence": {
+      "char_start": 238,
+      "char_end": 247
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Paraguay",
+     "key": "paraguay",
+     "aliases": [],
+     "evidence": {
+      "char_start": 253,
+      "char_end": 261
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Underwood",
+     "key": "underwood",
+     "aliases": [],
+     "evidence": {
+      "char_start": 289,
+      "char_end": 298
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Billboard",
+     "key": "billboard",
+     "aliases": [],
+     "evidence": {
+      "char_start": 336,
+      "char_end": 345
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Country Music Association",
+     "key": "country music association",
+     "aliases": [],
+     "evidence": {
+      "char_start": 407,
+      "char_end": 432
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Academy of Country Music",
+     "key": "academy of country music",
+     "aliases": [],
+     "evidence": {
+      "char_start": 434,
+      "char_end": 458
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Backstreet Boys",
+     "key": "backstreet boys",
+     "aliases": [],
+     "evidence": {
+      "char_start": 539,
+      "char_end": 554
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "98 Degrees",
+     "key": "98 degrees",
+     "aliases": [],
+     "evidence": {
+      "char_start": 556,
+      "char_end": 566
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "NSYNC",
+     "key": "nsync",
+     "aliases": [],
+     "evidence": {
+      "char_start": 568,
+      "char_end": 573
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "The Moffatts",
+     "key": "the moffatts",
+     "aliases": [],
+     "evidence": {
+      "char_start": 575,
+      "char_end": 587
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Hanson",
+     "key": "hanson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 593,
+      "char_end": 599
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United States",
+     "key": "united states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 669,
+      "char_end": 682
+     }
+    },
+    {
+     "type": "Location",
+     "name": "National Squash Centre",
+     "key": "national squash centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 688,
+      "char_end": 710
+     }
+    },
+    {
+     "type": "Location",
+     "name": "National Cycling Centre",
+     "key": "national cycling centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 719,
+      "char_end": 742
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Manchester Velodrome",
+     "key": "manchester velodrome",
+     "aliases": [],
+     "evidence": {
+      "char_start": 768,
+      "char_end": 788
+     }
+    },
+    {
+     "type": "Location",
+     "name": "National Indoor BMX Arena",
+     "key": "national indoor bmx arena",
+     "aliases": [],
+     "evidence": {
+      "char_start": 797,
+      "char_end": 822
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "Backstreet Boys",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "98 Degrees",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "NSYNC",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "The Moffatts",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Hanson",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Manchester Velodrome",
+     "target": "National Cycling Centre",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "National Indoor BMX Arena",
+     "target": "National Cycling Centre",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_music_009",
+   "category": "crossre",
+   "file": "files/test_crossre_music_009.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Lemmon",
+     "key": "lemmon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 184,
+      "char_end": 190
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lucian K. Truscott IV",
+     "key": "lucian k. truscott iv",
+     "aliases": [],
+     "evidence": {
+      "char_start": 217,
+      "char_end": 238
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Blue Cheer",
+     "key": "blue cheer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 342,
+      "char_end": 352
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Vanilla Fudge",
+     "key": "vanilla fudge",
+     "aliases": [],
+     "evidence": {
+      "char_start": 357,
+      "char_end": 370
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Edmonton",
+     "key": "edmonton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 457,
+      "char_end": 465
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Academy of Country Music",
+     "key": "academy of country music",
+     "aliases": [],
+     "evidence": {
+      "char_start": 588,
+      "char_end": 612
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ACM",
+     "key": "acm",
+     "aliases": [],
+     "evidence": {
+      "char_start": 614,
+      "char_end": 617
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Country Music Association",
+     "key": "country music association",
+     "aliases": [],
+     "evidence": {
+      "char_start": 664,
+      "char_end": 689
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "CMA",
+     "key": "cma",
+     "aliases": [],
+     "evidence": {
+      "char_start": 691,
+      "char_end": 694
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Marc Almond",
+     "key": "marc almond",
+     "aliases": [],
+     "evidence": {
+      "char_start": 844,
+      "char_end": 855
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Donna Summer",
+     "key": "donna summer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 879,
+      "char_end": 891
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_literature_000",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_000.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Frank Herbert",
+     "key": "frank herbert",
+     "aliases": [],
+     "evidence": {
+      "char_start": 18,
+      "char_end": 31
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Brian Herbert",
+     "key": "brian herbert",
+     "aliases": [],
+     "evidence": {
+      "char_start": 49,
+      "char_end": 62
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kevin J. Anderson",
+     "key": "kevin j. anderson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 75,
+      "char_end": 92
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ellis",
+     "key": "ellis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 316,
+      "char_end": 321
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Zarelli",
+     "key": "zarelli",
+     "aliases": [],
+     "evidence": {
+      "char_start": 349,
+      "char_end": 356
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Seriés Aphōnos label",
+     "key": "seriés aphōnos label",
+     "aliases": [],
+     "evidence": {
+      "char_start": 376,
+      "char_end": 396
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Leonard Nimoy",
+     "key": "leonard nimoy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 462,
+      "char_end": 475
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ray Bradbury",
+     "key": "ray bradbury",
+     "aliases": [],
+     "evidence": {
+      "char_start": 488,
+      "char_end": 500
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Karel Čapek",
+     "key": "karel čapek",
+     "aliases": [],
+     "evidence": {
+      "char_start": 682,
+      "char_end": 693
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "BBC",
+     "key": "bbc",
+     "aliases": [],
+     "evidence": {
+      "char_start": 719,
+      "char_end": 722
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Alexandra Palace",
+     "key": "alexandra palace",
+     "aliases": [],
+     "evidence": {
+      "char_start": 725,
+      "char_end": 741
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Stoker",
+     "key": "stoker",
+     "aliases": [],
+     "evidence": {
+      "char_start": 771,
+      "char_end": 777
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Whitby",
+     "key": "whitby",
+     "aliases": [],
+     "evidence": {
+      "char_start": 823,
+      "char_end": 829
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Slains Castle",
+     "key": "slains castle",
+     "aliases": [],
+     "evidence": {
+      "char_start": 860,
+      "char_end": 873
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Aberdeenshire",
+     "key": "aberdeenshire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 877,
+      "char_end": 890
+     }
+    },
+    {
+     "type": "Location",
+     "name": "St. Michan's Church",
+     "key": "st. michan's church",
+     "aliases": [],
+     "evidence": {
+      "char_start": 917,
+      "char_end": 936
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Dublin",
+     "key": "dublin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 940,
+      "char_end": 946
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sheridan Le Fanu",
+     "key": "sheridan le fanu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 976,
+      "char_end": 992
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Slains Castle",
+     "target": "Aberdeenshire",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "St. Michan's Church",
+     "target": "Dublin",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_001",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_001.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "John Galsworthy",
+     "key": "john galsworthy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 192,
+      "char_end": 207
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Sweden",
+     "key": "sweden",
+     "aliases": [],
+     "evidence": {
+      "char_start": 240,
+      "char_end": 246
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Nordic countries",
+     "key": "nordic countries",
+     "aliases": [],
+     "evidence": {
+      "char_start": 255,
+      "char_end": 271
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ansgar",
+     "key": "ansgar",
+     "aliases": [],
+     "evidence": {
+      "char_start": 320,
+      "char_end": 326
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Scandinavia",
+     "key": "scandinavia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 356,
+      "char_end": 367
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dickens",
+     "key": "dickens",
+     "aliases": [],
+     "evidence": {
+      "char_start": 392,
+      "char_end": 399
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Tavistock House",
+     "key": "tavistock house",
+     "aliases": [],
+     "evidence": {
+      "char_start": 411,
+      "char_end": 426
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Truffaut",
+     "key": "truffaut",
+     "aliases": [],
+     "evidence": {
+      "char_start": 596,
+      "char_end": 604
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Haruki Murakami",
+     "key": "haruki murakami",
+     "aliases": [],
+     "evidence": {
+      "char_start": 788,
+      "char_end": 803
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Sweden",
+     "target": "Nordic countries",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_002",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_002.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Lowell",
+     "key": "lowell",
+     "aliases": [],
+     "evidence": {
+      "char_start": 52,
+      "char_end": 58
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alan Furst",
+     "key": "alan furst",
+     "aliases": [],
+     "evidence": {
+      "char_start": 192,
+      "char_end": 202
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Graham Greene",
+     "key": "graham greene",
+     "aliases": [],
+     "evidence": {
+      "char_start": 241,
+      "char_end": 254
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John le Carré",
+     "key": "john le carré",
+     "aliases": [],
+     "evidence": {
+      "char_start": 270,
+      "char_end": 283
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Somerset Maugham",
+     "key": "somerset maugham",
+     "aliases": [],
+     "evidence": {
+      "char_start": 285,
+      "char_end": 301
+     }
+    },
+    {
+     "type": "Person",
+     "name": "McCarry",
+     "key": "mccarry",
+     "aliases": [],
+     "evidence": {
+      "char_start": 307,
+      "char_end": 314
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rudyard Kipling",
+     "key": "rudyard kipling",
+     "aliases": [],
+     "evidence": {
+      "char_start": 496,
+      "char_end": 511
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bombay",
+     "key": "bombay",
+     "aliases": [],
+     "evidence": {
+      "char_start": 544,
+      "char_end": 550
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bombay Presidency",
+     "key": "bombay presidency",
+     "aliases": [],
+     "evidence": {
+      "char_start": 559,
+      "char_end": 576
+     }
+    },
+    {
+     "type": "Location",
+     "name": "British Raj",
+     "key": "british raj",
+     "aliases": [],
+     "evidence": {
+      "char_start": 580,
+      "char_end": 591
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Alice Kipling (née MacDonald)",
+     "key": "alice kipling (née macdonald)",
+     "aliases": [],
+     "evidence": {
+      "char_start": 596,
+      "char_end": 625
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Lockwood Kipling",
+     "key": "john lockwood kipling",
+     "aliases": [],
+     "evidence": {
+      "char_start": 630,
+      "char_end": 651
+     }
+    },
+    {
+     "type": "Person",
+     "name": "P. Schuyler Miller",
+     "key": "p. schuyler miller",
+     "aliases": [],
+     "evidence": {
+      "char_start": 970,
+      "char_end": 988
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Drury Clark",
+     "key": "john drury clark",
+     "aliases": [],
+     "evidence": {
+      "char_start": 993,
+      "char_end": 1009
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Howard",
+     "key": "howard",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1044,
+      "char_end": 1050
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Conan",
+     "key": "conan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1060,
+      "char_end": 1065
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Bombay",
+     "target": "Bombay Presidency",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_003",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_003.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "BBC",
+     "key": "bbc",
+     "aliases": [],
+     "evidence": {
+      "char_start": 134,
+      "char_end": 137
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Society of Literature",
+     "key": "royal society of literature",
+     "aliases": [],
+     "evidence": {
+      "char_start": 259,
+      "char_end": 286
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gide",
+     "key": "gide",
+     "aliases": [],
+     "evidence": {
+      "char_start": 288,
+      "char_end": 292
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Middle Congo",
+     "key": "middle congo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 314,
+      "char_end": 326
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Republic of the Congo",
+     "key": "republic of the congo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 336,
+      "char_end": 357
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Ubangi-Shari",
+     "key": "ubangi-shari",
+     "aliases": [],
+     "evidence": {
+      "char_start": 360,
+      "char_end": 372
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Central African Republic",
+     "key": "central african republic",
+     "aliases": [],
+     "evidence": {
+      "char_start": 382,
+      "char_end": 406
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Chad",
+     "key": "chad",
+     "aliases": [],
+     "evidence": {
+      "char_start": 420,
+      "char_end": 424
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Cameroon",
+     "key": "cameroon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 437,
+      "char_end": 445
+     }
+    },
+    {
+     "type": "Location",
+     "name": "France",
+     "key": "france",
+     "aliases": [],
+     "evidence": {
+      "char_start": 466,
+      "char_end": 472
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Margaret Laurence",
+     "key": "margaret laurence",
+     "aliases": [],
+     "evidence": {
+      "char_start": 516,
+      "char_end": 533
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Tennessee Williams",
+     "key": "tennessee williams",
+     "aliases": [],
+     "evidence": {
+      "char_start": 781,
+      "char_end": 799
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Elwyn Brooks White",
+     "key": "elwyn brooks white",
+     "aliases": [],
+     "evidence": {
+      "char_start": 829,
+      "char_end": 847
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_literature_004",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_004.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Katha Pollitt",
+     "key": "katha pollitt",
+     "aliases": [],
+     "evidence": {
+      "char_start": 390,
+      "char_end": 403
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gibson",
+     "key": "gibson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 410,
+      "char_end": 416
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "United States Conference of Catholic Bishops",
+     "key": "united states conference of catholic bishops",
+     "aliases": [],
+     "evidence": {
+      "char_start": 463,
+      "char_end": 507
+     }
+    },
+    {
+     "type": "Person",
+     "name": "H. Rider Haggard",
+     "key": "h. rider haggard",
+     "aliases": [],
+     "evidence": {
+      "char_start": 761,
+      "char_end": 777
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Iceland",
+     "key": "iceland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 860,
+      "char_end": 867
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Donald Spoto",
+     "key": "donald spoto",
+     "aliases": [],
+     "evidence": {
+      "char_start": 893,
+      "char_end": 905
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Roger Ebert",
+     "key": "roger ebert",
+     "aliases": [],
+     "evidence": {
+      "char_start": 910,
+      "char_end": 921
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Gibson",
+     "target": "United States Conference of Catholic Bishops",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_005",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_005.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Kim Stanley Robinson",
+     "key": "kim stanley robinson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 127,
+      "char_end": 147
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Timur",
+     "key": "timur",
+     "aliases": [],
+     "evidence": {
+      "char_start": 232,
+      "char_end": 237
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Europe",
+     "key": "europe",
+     "aliases": [],
+     "evidence": {
+      "char_start": 265,
+      "char_end": 271
+     }
+    },
+    {
+     "type": "Person",
+     "name": "H. G. Wells",
+     "key": "h. g. wells",
+     "aliases": [],
+     "evidence": {
+      "char_start": 357,
+      "char_end": 368
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Hamsun",
+     "key": "hamsun",
+     "aliases": [],
+     "evidence": {
+      "char_start": 413,
+      "char_end": 419
+     }
+    },
+    {
+     "type": "Person",
+     "name": "C. S. Lewis",
+     "key": "c. s. lewis",
+     "aliases": [],
+     "evidence": {
+      "char_start": 483,
+      "char_end": 494
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_literature_006",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_006.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Pagan Babies",
+     "key": "pagan babies",
+     "aliases": [],
+     "evidence": {
+      "char_start": 21,
+      "char_end": 33
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Kat Bjelland",
+     "key": "kat bjelland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 46,
+      "char_end": 58
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Satyricon club",
+     "key": "satyricon club",
+     "aliases": [],
+     "evidence": {
+      "char_start": 80,
+      "char_end": 94
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Portland",
+     "key": "portland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 98,
+      "char_end": 106
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Edmund Spenser",
+     "key": "edmund spenser",
+     "aliases": [],
+     "evidence": {
+      "char_start": 137,
+      "char_end": 151
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Pauline Kael",
+     "key": "pauline kael",
+     "aliases": [],
+     "evidence": {
+      "char_start": 443,
+      "char_end": 455
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Smith",
+     "key": "smith",
+     "aliases": [],
+     "evidence": {
+      "char_start": 539,
+      "char_end": 544
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Gérard de Nerval",
+     "key": "gérard de nerval",
+     "aliases": [],
+     "evidence": {
+      "char_start": 647,
+      "char_end": 663
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Paul Verlaine",
+     "key": "paul verlaine",
+     "aliases": [],
+     "evidence": {
+      "char_start": 665,
+      "char_end": 678
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Charles Baudelaire",
+     "key": "charles baudelaire",
+     "aliases": [],
+     "evidence": {
+      "char_start": 697,
+      "char_end": 715
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Andersson",
+     "key": "andersson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 765,
+      "char_end": 774
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ulvaeus",
+     "key": "ulvaeus",
+     "aliases": [],
+     "evidence": {
+      "char_start": 776,
+      "char_end": 783
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Kat Bjelland",
+     "target": "Pagan Babies",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Satyricon club",
+     "target": "Portland",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_007",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_007.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Huxley",
+     "key": "huxley",
+     "aliases": [],
+     "evidence": {
+      "char_start": 15,
+      "char_end": 21
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anita Loos",
+     "key": "anita loos",
+     "aliases": [],
+     "evidence": {
+      "char_start": 31,
+      "char_end": 41
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Metro-Goldwyn-Mayer",
+     "key": "metro-goldwyn-mayer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 94,
+      "char_end": 113
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "MGM",
+     "key": "mgm",
+     "aliases": [],
+     "evidence": {
+      "char_start": 115,
+      "char_end": 118
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Greta Garbo",
+     "key": "greta garbo",
+     "aliases": [],
+     "evidence": {
+      "char_start": 183,
+      "char_end": 194
+     }
+    },
+    {
+     "type": "Person",
+     "name": "George Cukor",
+     "key": "george cukor",
+     "aliases": [],
+     "evidence": {
+      "char_start": 214,
+      "char_end": 226
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Jonathan Lethem",
+     "key": "jonathan lethem",
+     "aliases": [],
+     "evidence": {
+      "char_start": 228,
+      "char_end": 243
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Thomas Pynchon",
+     "key": "thomas pynchon",
+     "aliases": [],
+     "evidence": {
+      "char_start": 390,
+      "char_end": 404
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Clarke",
+     "key": "clarke",
+     "aliases": [],
+     "evidence": {
+      "char_start": 490,
+      "char_end": 496
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 661,
+      "char_end": 663
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Graham Greene",
+     "key": "graham greene",
+     "aliases": [],
+     "evidence": {
+      "char_start": 665,
+      "char_end": 678
+     }
+    },
+    {
+     "type": "Person",
+     "name": "A. A. Milne",
+     "key": "a. a. milne",
+     "aliases": [],
+     "evidence": {
+      "char_start": 931,
+      "char_end": 942
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Literary Fund",
+     "key": "royal literary fund",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1005,
+      "char_end": 1024
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Westminster School",
+     "key": "westminster school",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1026,
+      "char_end": 1044
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Garrick Club",
+     "key": "garrick club",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1053,
+      "char_end": 1065
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Nora",
+     "key": "nora",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1232,
+      "char_end": 1236
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Henrik Ibsen",
+     "key": "henrik ibsen",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1240,
+      "char_end": 1252
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Donmar Warehouse",
+     "key": "donmar warehouse",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1278,
+      "char_end": 1294
+     }
+    },
+    {
+     "type": "Location",
+     "name": "London's West End",
+     "key": "london's west end",
+     "aliases": [],
+     "evidence": {
+      "char_start": 1298,
+      "char_end": 1315
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Huxley",
+     "target": "Metro-Goldwyn-Mayer",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Donmar Warehouse",
+     "target": "London's West End",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_literature_008",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_008.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Sheridan Le Fanu",
+     "key": "sheridan le fanu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 52,
+      "char_end": 68
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bram Stoker",
+     "key": "bram stoker",
+     "aliases": [],
+     "evidence": {
+      "char_start": 126,
+      "char_end": 137
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Catherine Cookson",
+     "key": "catherine cookson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 185,
+      "char_end": 202
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sean Bean",
+     "key": "sean bean",
+     "aliases": [],
+     "evidence": {
+      "char_start": 237,
+      "char_end": 246
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Owen Teale",
+     "key": "owen teale",
+     "aliases": [],
+     "evidence": {
+      "char_start": 251,
+      "char_end": 261
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Bush",
+     "key": "bush",
+     "aliases": [],
+     "evidence": {
+      "char_start": 285,
+      "char_end": 289
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Fletcher",
+     "key": "fletcher",
+     "aliases": [],
+     "evidence": {
+      "char_start": 313,
+      "char_end": 321
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Donmar Warehouse",
+     "key": "donmar warehouse",
+     "aliases": [],
+     "evidence": {
+      "char_start": 339,
+      "char_end": 355
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Greenwich Theatre",
+     "key": "greenwich theatre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 372,
+      "char_end": 389
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Garrick Theatre",
+     "key": "garrick theatre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 426,
+      "char_end": 441
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Truffaut",
+     "key": "truffaut",
+     "aliases": [],
+     "evidence": {
+      "char_start": 465,
+      "char_end": 473
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Henri-Pierre Roché",
+     "key": "henri-pierre roché",
+     "aliases": [],
+     "evidence": {
+      "char_start": 527,
+      "char_end": 545
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Ray Bradbury",
+     "key": "ray bradbury",
+     "aliases": [],
+     "evidence": {
+      "char_start": 547,
+      "char_end": 559
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Henry James",
+     "key": "henry james",
+     "aliases": [],
+     "evidence": {
+      "char_start": 579,
+      "char_end": 590
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Charlotte Brontë",
+     "key": "charlotte brontë",
+     "aliases": [],
+     "evidence": {
+      "char_start": 876,
+      "char_end": 892
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Branwell Brontë",
+     "key": "branwell brontë",
+     "aliases": [],
+     "evidence": {
+      "char_start": 907,
+      "char_end": 922
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Emily Brontë",
+     "key": "emily brontë",
+     "aliases": [],
+     "evidence": {
+      "char_start": 936,
+      "char_end": 948
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Anne",
+     "key": "anne",
+     "aliases": [],
+     "evidence": {
+      "char_start": 966,
+      "char_end": 970
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_literature_009",
+   "category": "crossre",
+   "file": "files/test_crossre_literature_009.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "William of Rennes",
+     "key": "william of rennes",
+     "aliases": [],
+     "evidence": {
+      "char_start": 113,
+      "char_end": 130
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Conan",
+     "key": "conan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 291,
+      "char_end": 296
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Poul Anderson",
+     "key": "poul anderson",
+     "aliases": [],
+     "evidence": {
+      "char_start": 377,
+      "char_end": 390
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Leonard Carpenter",
+     "key": "leonard carpenter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 392,
+      "char_end": 409
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Lin Carter",
+     "key": "lin carter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 411,
+      "char_end": 421
+     }
+    },
+    {
+     "type": "Person",
+     "name": "L. Sprague de Camp",
+     "key": "l. sprague de camp",
+     "aliases": [],
+     "evidence": {
+      "char_start": 423,
+      "char_end": 441
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Roland J. Green",
+     "key": "roland j. green",
+     "aliases": [],
+     "evidence": {
+      "char_start": 443,
+      "char_end": 458
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John C. Hocking",
+     "key": "john c. hocking",
+     "aliases": [],
+     "evidence": {
+      "char_start": 460,
+      "char_end": 475
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Robert Jordan",
+     "key": "robert jordan",
+     "aliases": [],
+     "evidence": {
+      "char_start": 477,
+      "char_end": 490
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Sean A. Moore",
+     "key": "sean a. moore",
+     "aliases": [],
+     "evidence": {
+      "char_start": 492,
+      "char_end": 505
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Björn Nyberg",
+     "key": "björn nyberg",
+     "aliases": [],
+     "evidence": {
+      "char_start": 507,
+      "char_end": 519
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Andrew J. Offutt",
+     "key": "andrew j. offutt",
+     "aliases": [],
+     "evidence": {
+      "char_start": 521,
+      "char_end": 537
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Steve Perry",
+     "key": "steve perry",
+     "aliases": [],
+     "evidence": {
+      "char_start": 539,
+      "char_end": 550
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Maddox Roberts",
+     "key": "john maddox roberts",
+     "aliases": [],
+     "evidence": {
+      "char_start": 552,
+      "char_end": 571
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Harry Turtledove",
+     "key": "harry turtledove",
+     "aliases": [],
+     "evidence": {
+      "char_start": 573,
+      "char_end": 589
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Karl Edward Wagner",
+     "key": "karl edward wagner",
+     "aliases": [],
+     "evidence": {
+      "char_start": 595,
+      "char_end": 613
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Union Pacific",
+     "key": "union pacific",
+     "aliases": [],
+     "evidence": {
+      "char_start": 917,
+      "char_end": 930
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_ai_000",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_000.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "ELRA",
+     "key": "elra",
+     "aliases": [],
+     "evidence": {
+      "char_start": 160,
+      "char_end": 164
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_ai_001",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_001.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_ai_002",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_002.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Rethink Robotics",
+     "key": "rethink robotics",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 16
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rodney Brooks",
+     "key": "rodney brooks",
+     "aliases": [],
+     "evidence": {
+      "char_start": 28,
+      "char_end": 41
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "iRobot",
+     "key": "irobot",
+     "aliases": [],
+     "evidence": {
+      "char_start": 59,
+      "char_end": 65
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Rodney Brooks",
+     "target": "iRobot",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_ai_003",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_003.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "Tocibai Machine",
+     "key": "tocibai machine",
+     "aliases": [],
+     "evidence": {
+      "char_start": 9,
+      "char_end": 24
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Toshiba",
+     "key": "toshiba",
+     "aliases": [],
+     "evidence": {
+      "char_start": 42,
+      "char_end": 49
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Soviet Union",
+     "key": "soviet union",
+     "aliases": [],
+     "evidence": {
+      "char_start": 153,
+      "char_end": 165
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "CoCom",
+     "key": "cocom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 186,
+      "char_end": 191
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Engelberger",
+     "key": "engelberger",
+     "aliases": [],
+     "evidence": {
+      "char_start": 271,
+      "char_end": 282
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Robot Hall of Fame",
+     "key": "robot hall of fame",
+     "aliases": [],
+     "evidence": {
+      "char_start": 386,
+      "char_end": 404
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Dalton",
+     "key": "dalton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 481,
+      "char_end": 487
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "ISO",
+     "key": "iso",
+     "aliases": [],
+     "evidence": {
+      "char_start": 663,
+      "char_end": 666
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "SUBSIDIARY_OF",
+     "source": "Tocibai Machine",
+     "target": "Toshiba",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_ai_004",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_004.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_ai_005",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_005.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Mikolov",
+     "key": "mikolov",
+     "aliases": [],
+     "evidence": {
+      "char_start": 60,
+      "char_end": 67
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Scheinman",
+     "key": "scheinman",
+     "aliases": [],
+     "evidence": {
+      "char_start": 558,
+      "char_end": 567
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Unimation",
+     "key": "unimation",
+     "aliases": [],
+     "evidence": {
+      "char_start": 603,
+      "char_end": 612
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "General Motors",
+     "key": "general motors",
+     "aliases": [],
+     "evidence": {
+      "char_start": 714,
+      "char_end": 728
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Scheinman",
+     "target": "Unimation",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_ai_006",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_006.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Gebel",
+     "key": "gebel",
+     "aliases": [],
+     "evidence": {
+      "char_start": 124,
+      "char_end": 129
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Johnson-Laird",
+     "key": "johnson-laird",
+     "aliases": [],
+     "evidence": {
+      "char_start": 369,
+      "char_end": 382
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "American Philosophical Society",
+     "key": "american philosophical society",
+     "aliases": [],
+     "evidence": {
+      "char_start": 402,
+      "char_end": 432
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Royal Society",
+     "key": "royal society",
+     "aliases": [],
+     "evidence": {
+      "char_start": 450,
+      "char_end": 463
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "British Academy",
+     "key": "british academy",
+     "aliases": [],
+     "evidence": {
+      "char_start": 481,
+      "char_end": 496
+     }
+    },
+    {
+     "type": "Person",
+     "name": "William James",
+     "key": "william james",
+     "aliases": [],
+     "evidence": {
+      "char_start": 500,
+      "char_end": 513
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Association for Psychological Science",
+     "key": "association for psychological science",
+     "aliases": [],
+     "evidence": {
+      "char_start": 528,
+      "char_end": 565
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Cognitive Science Society",
+     "key": "cognitive science society",
+     "aliases": [],
+     "evidence": {
+      "char_start": 587,
+      "char_end": 612
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Rui Hu",
+     "key": "rui hu",
+     "aliases": [],
+     "evidence": {
+      "char_start": 680,
+      "char_end": 686
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Mark Banard",
+     "key": "mark banard",
+     "aliases": [],
+     "evidence": {
+      "char_start": 688,
+      "char_end": 699
+     }
+    },
+    {
+     "type": "Person",
+     "name": "John Collomosse",
+     "key": "john collomosse",
+     "aliases": [],
+     "evidence": {
+      "char_start": 705,
+      "char_end": 720
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WORKS_FOR",
+     "source": "Johnson-Laird",
+     "target": "American Philosophical Society",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Johnson-Laird",
+     "target": "Royal Society",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Johnson-Laird",
+     "target": "British Academy",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Johnson-Laird",
+     "target": "Association for Psychological Science",
+     "evidence": {}
+    },
+    {
+     "type": "WORKS_FOR",
+     "source": "Johnson-Laird",
+     "target": "Cognitive Science Society",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_ai_007",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_007.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "United States",
+     "key": "united states",
+     "aliases": [],
+     "evidence": {
+      "char_start": 342,
+      "char_end": 355
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "National Park Service",
+     "key": "national park service",
+     "aliases": [],
+     "evidence": {
+      "char_start": 357,
+      "char_end": 378
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "NPS",
+     "key": "nps",
+     "aliases": [],
+     "evidence": {
+      "char_start": 380,
+      "char_end": 383
+     }
+    },
+    {
+     "type": "Location",
+     "name": "United Kingdom",
+     "key": "united kingdom",
+     "aliases": [],
+     "evidence": {
+      "char_start": 390,
+      "char_end": 404
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Historic Scotland",
+     "key": "historic scotland",
+     "aliases": [],
+     "evidence": {
+      "char_start": 407,
+      "char_end": 424
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "HS",
+     "key": "hs",
+     "aliases": [],
+     "evidence": {
+      "char_start": 426,
+      "char_end": 428
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "World Monuments Fund",
+     "key": "world monuments fund",
+     "aliases": [],
+     "evidence": {
+      "char_start": 431,
+      "char_end": 451
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Mexico",
+     "key": "mexico",
+     "aliases": [],
+     "evidence": {
+      "char_start": 457,
+      "char_end": 463
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Instituto Nacional de Antropología y Historia",
+     "key": "instituto nacional de antropología y historia",
+     "aliases": [],
+     "evidence": {
+      "char_start": 466,
+      "char_end": 511
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "INAH",
+     "key": "inah",
+     "aliases": [],
+     "evidence": {
+      "char_start": 513,
+      "char_end": 517
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Brighton Centre",
+     "key": "brighton centre",
+     "aliases": [],
+     "evidence": {
+      "char_start": 729,
+      "char_end": 744
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Brighton",
+     "key": "brighton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 729,
+      "char_end": 737
+     }
+    },
+    {
+     "type": "Location",
+     "name": "UK",
+     "key": "uk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 755,
+      "char_end": 757
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "LOCATED_IN",
+     "source": "National Park Service",
+     "target": "United States",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Historic Scotland",
+     "target": "United Kingdom",
+     "evidence": {}
+    },
+    {
+     "type": "LOCATED_IN",
+     "source": "Instituto Nacional de Antropología y Historia",
+     "target": "Mexico",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Brighton Centre",
+     "target": "Brighton",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Brighton",
+     "target": "UK",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "test_crossre_ai_008",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_008.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "id": "test_crossre_ai_009",
+   "category": "crossre",
+   "file": "files/test_crossre_ai_009.txt",
+   "content_type": "text/plain",
+   "source": "crossre",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Bengio",
+     "key": "bengio",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 6
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Geoffrey Hinton",
+     "key": "geoffrey hinton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 22,
+      "char_end": 37
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Yann LeCun",
+     "key": "yann lecun",
+     "aliases": [],
+     "evidence": {
+      "char_start": 42,
+      "char_end": 52
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "IEEE",
+     "key": "ieee",
+     "aliases": [],
+     "evidence": {
+      "char_start": 158,
+      "char_end": 162
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "NSA Bethesda",
+     "key": "nsa bethesda",
+     "aliases": [],
+     "evidence": {
+      "char_start": 164,
+      "char_end": 176
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Walter Reed National Military Medical Center",
+     "key": "walter reed national military medical center",
+     "aliases": [],
+     "evidence": {
+      "char_start": 247,
+      "char_end": 291
+     }
+    }
+   ],
+   "relations": []
   }
  ]
 }

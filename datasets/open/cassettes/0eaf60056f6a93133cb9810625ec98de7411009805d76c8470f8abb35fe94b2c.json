@@ -1,0 +1,13 @@
+{
+  "key": "0eaf60056f6a93133cb9810625ec98de7411009805d76c8470f8abb35fe94b2c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c23b51e9470d43678aecb0641e6fecba27eb73df2f1c70d7aadf8fd75247d9cc",
+  "content": "E|e1|Location|Queensland|s1\nE|e2|Location|Gold Coast|s1\nE|e3|Person|Baez|s2|alias=Joan Baez\nE|e4|Organization|CBS Records|s2\nE|e5|Location|Fillmore East|s3\nE|e6|Location|New York|s3\nE|e7|Location|Fillmore West|s3\nE|e8|Location|San Francisco|s3\nE|e9|Organization|Angel Orensanz Center for the Arts|s4\nE|e10|Organization|St. Nicholas of Myra church|s4,s5\nE|e11|Organization|New Age Cabaret|s5|alias=Electric Circus\nE|e12|Organization|Knitting Factory|s5\nE|e13|Organization|St. Patrick's youth center|s5,s6\nE|e14|Organization|CBGB|s6\nE|e15|Organization|Clemente Soto Vélez Cultural Center|s6\nE|e16|Organization|Abrons Arts Center|s6\nE|e17|Organization|Roulette Intermedium|s6\nE|e18|Organization|Judson Memorial Church|s6\nE|e19|Location|U.S.|s7\nR|WITHIN|e2|e1|s1\nR|WORKS_FOR|e3|e4|s2\nR|LOCATED_IN|e5|e6|s3\nR|LOCATED_IN|e7|e8|s3",
+  "prompt_tokens": 1582,
+  "cached_tokens": 0,
+  "completion_tokens": 366,
+  "latency_ms": 2561,
+  "reported_cost_usd": 0.001889,
+  "recorded_at": "2026-12-08T00:36:33.376228+00:00"
+}
