@@ -311,6 +311,14 @@ pub fn is_filler_or_heading(sent: &str) -> bool {
 
 /// Runs schema-compiled symbolic extraction over a sequence of `(sentence_text, doc_char_start)` pairs.
 pub fn extract_sentences(sentences: &[(&str, usize)], schema: &OntologySchema) -> SymbolicResult {
+    extract_sentences_with_opts(sentences, schema, false)
+}
+
+pub fn extract_sentences_with_opts(
+    sentences: &[(&str, usize)],
+    schema: &OntologySchema,
+    preserve_ko_stems: bool,
+) -> SymbolicResult {
     let cs = CompiledSchema::compile(schema);
     let mut res = SymbolicResult {
         outcomes: vec![SentenceOutcome::Residual; sentences.len()],
@@ -364,6 +372,7 @@ pub fn extract_sentences(sentences: &[(&str, usize)], schema: &OntologySchema) -
                 &mut last_person,
                 &mut sent_ents,
                 &mut sent_rels,
+                preserve_ko_stems,
             )
         } else {
             extract_english_sentence(
@@ -1310,9 +1319,19 @@ fn strip_ko_particle(s: &str) -> &str {
     t
 }
 
-/// Strips a trailing Korean role title (e.g. "박준호 박사" -> "박준호", "최수빈 엔지니어" -> "최수빈").
-fn strip_ko_role(s: &str) -> &str {
-    let t = strip_ko_particle(s);
+/// Trims whitespace and surrounding punctuation without stripping Korean particles.
+fn clean_ko_noun(s: &str) -> &str {
+    s.trim()
+        .trim_matches(|c: char| matches!(c, '.' | ',' | ';' | ':' | '!' | '?' | '"' | '\''))
+        .trim()
+}
+
+fn strip_ko_role_opt(s: &str, preserve_ko_stems: bool, has_particle: bool) -> &str {
+    let t = if preserve_ko_stems && !has_particle {
+        clean_ko_noun(s)
+    } else {
+        strip_ko_particle(s)
+    };
     for role in [
         "팀장",
         "연구원",
@@ -1346,7 +1365,23 @@ fn extract_korean_sentence(
     last_person: &mut Option<String>,
     ents: &mut Vec<(String, String)>,
     rels: &mut Vec<(String, String, String, String, String)>,
+    preserve_ko_stems: bool,
 ) -> bool {
+    let noun = |raw| {
+        if preserve_ko_stems {
+            clean_ko_noun(raw)
+        } else {
+            strip_ko_particle(raw)
+        }
+    };
+    let role = |raw, has_particle: bool| strip_ko_role_opt(raw, preserve_ko_stems, has_particle);
+    let topic = |raw| {
+        if preserve_ko_stems {
+            split_ko_topic_exact(raw)
+        } else {
+            split_ko_topic(raw)
+        }
+    };
     let s = sent.trim().trim_end_matches(['.', '!', '?']).trim();
     let mut hit = false;
 
@@ -1362,8 +1397,8 @@ fn extract_korean_sentence(
     ] {
         if let Some((left, right)) = s.split_once(loc_mid) {
             if let Some((org_raw, loc_raw)) = split_ko_org_loc_left(left) {
-                let org = strip_ko_particle(org_raw);
-                let loc = strip_ko_particle(loc_raw);
+                let org = noun(org_raw);
+                let loc = noun(loc_raw);
                 if let Some(prod_raw) = strip_ko_dev_verb(right) {
                     let prod = strip_ko_particle(prod_raw);
                     hit |= push_rel(
@@ -1399,8 +1434,8 @@ fn extract_korean_sentence(
     // "<Org>는 <Loc>에 주요 사무소를 두고 <sector> 사업을 운영한다"
     if let Some((loc_raw, rest)) = s.split_once("에 자리한 ") {
         if let Some((org_raw, _)) = rest.split_once("는 ").or_else(|| rest.split_once("은 ")) {
-            let org = strip_ko_particle(org_raw);
-            let loc = strip_ko_particle(loc_raw);
+            let org = noun(org_raw);
+            let loc = noun(loc_raw);
             if push_rel(
                 ents,
                 rels,
@@ -1418,8 +1453,8 @@ fn extract_korean_sentence(
     for kw in ["에 본사를 둔 ", "에 주요 사무소를 두고 "] {
         if let Some((left, _)) = s.split_once(kw) {
             if let Some((org_raw, loc_raw)) = split_ko_org_loc_left(left) {
-                let org = strip_ko_particle(org_raw);
-                let loc = strip_ko_particle(loc_raw);
+                let org = noun(org_raw);
+                let loc = noun(loc_raw);
                 if push_rel(
                     ents,
                     rels,
@@ -1451,7 +1486,7 @@ fn extract_korean_sentence(
                 rels,
                 &cs.rel_develops,
                 &cs.ty_org,
-                strip_ko_particle(org_raw),
+                noun(org_raw),
                 &cs.ty_prod,
                 strip_ko_particle(prod_raw),
             ) {
@@ -1471,9 +1506,9 @@ fn extract_korean_sentence(
                     rels,
                     &cs.rel_develops,
                     &cs.ty_org,
-                    strip_ko_particle(org_raw),
+                    noun(org_raw),
                     &cs.ty_prod,
-                    strip_ko_particle(prod_raw),
+                    noun(prod_raw),
                 ) {
                     return true;
                 }
@@ -1490,7 +1525,7 @@ fn extract_korean_sentence(
                     &cs.ty_org,
                     strip_ko_particle(org_raw),
                     &cs.ty_prod,
-                    strip_ko_particle(prod_raw),
+                    noun(prod_raw),
                 ) {
                     return true;
                 }
@@ -1505,9 +1540,9 @@ fn extract_korean_sentence(
                 rels,
                 &cs.rel_develops,
                 &cs.ty_org,
-                strip_ko_particle(org_raw),
+                noun(org_raw),
                 &cs.ty_prod,
-                strip_ko_particle(prod_raw),
+                noun(prod_raw),
             ) {
                 return true;
             }
@@ -1525,9 +1560,9 @@ fn extract_korean_sentence(
                     rels,
                     &cs.rel_works_for,
                     &cs.ty_person,
-                    strip_ko_particle(p1),
+                    noun(p1),
                     &cs.ty_org,
-                    strip_ko_particle(org_raw),
+                    noun(org_raw),
                 );
                 hit |= push_rel(
                     ents,
@@ -1536,7 +1571,7 @@ fn extract_korean_sentence(
                     &cs.ty_person,
                     strip_ko_particle(p2),
                     &cs.ty_org,
-                    strip_ko_particle(org_raw),
+                    noun(org_raw),
                 );
                 if hit {
                     return true;
@@ -1581,9 +1616,9 @@ fn extract_korean_sentence(
     // "<Per> [role]은/는 <Org>에서 일하며 <Proj>를 이끈다/총괄한다"
     for mid in [" 소속이며 ", "에서 일하며 "] {
         if let Some((left, right)) = s.split_once(mid) {
-            if let Some((per_raw, org_raw)) = split_ko_topic(left) {
-                let per = strip_ko_role(per_raw);
-                let org = strip_ko_particle(org_raw);
+            if let Some((per_raw, org_raw)) = topic(left) {
+                let per = role(per_raw, false);
+                let org = noun(org_raw);
                 if let Some(proj_raw) = strip_ko_lead_verb(right) {
                     let proj = strip_ko_particle(proj_raw);
                     hit |= push_rel(
@@ -1621,10 +1656,10 @@ fn extract_korean_sentence(
     // "<Per>은/는 <Proj>를 이끌며 <Proj>는 <Prod>를 사용한다"
     for sep in [" 이끌고 있으며, ", " 이끌며, ", " 이끌며 "] {
         if let Some((left, right)) = s.split_once(sep) {
-            if let Some((per_raw, proj_part)) = split_ko_topic(left) {
-                let per = strip_ko_role(per_raw);
+            if let Some((per_raw, proj_part)) = topic(left) {
+                let per = role(per_raw, false);
                 let (org_opt, proj) = if let Some((o, j)) = proj_part.split_once("의 ") {
-                    (Some(strip_ko_particle(o)), strip_ko_particle(j))
+                    (Some(noun(o)), strip_ko_particle(j))
                 } else {
                     (None, strip_ko_particle(proj_part))
                 };
@@ -1680,8 +1715,8 @@ fn extract_korean_sentence(
             .or_else(|| rest.split_once("이 개발한 "))
         {
             if let Some(prod_raw) = strip_ko_use_verb(after) {
-                let proj = strip_ko_particle(proj_raw);
-                let org = strip_ko_particle(org_raw);
+                let proj = noun(proj_raw);
+                let org = noun(org_raw);
                 let prod = strip_ko_particle(prod_raw);
                 hit |= push_rel(
                     ents,
@@ -1713,31 +1748,31 @@ fn extract_korean_sentence(
     // "<Per>는 <Org>에서 <role>으로 일한다"
     // "<Org>의 <Per> <role>이 실무를 담당한다"
     if let Some(left) = s.strip_suffix(" 소속이다") {
-        if let Some((per_raw, org_raw)) = split_ko_topic(left) {
+        if let Some((per_raw, org_raw)) = topic(left) {
             if push_rel(
                 ents,
                 rels,
                 &cs.rel_works_for,
                 &cs.ty_person,
-                strip_ko_role(per_raw),
+                role(per_raw, false),
                 &cs.ty_org,
-                strip_ko_particle(org_raw),
+                noun(org_raw),
             ) {
                 return true;
             }
         }
     }
     if let Some(left) = s.strip_suffix(" 일한다") {
-        if let Some((per_raw, rest)) = split_ko_topic(left) {
+        if let Some((per_raw, rest)) = topic(left) {
             if let Some((org_raw, _)) = rest.split_once("에서 ") {
                 if push_rel(
                     ents,
                     rels,
                     &cs.rel_works_for,
                     &cs.ty_person,
-                    strip_ko_role(per_raw),
+                    role(per_raw, false),
                     &cs.ty_org,
-                    strip_ko_particle(org_raw),
+                    noun(org_raw),
                 ) {
                     return true;
                 }
@@ -1751,9 +1786,9 @@ fn extract_korean_sentence(
                 rels,
                 &cs.rel_works_for,
                 &cs.ty_person,
-                strip_ko_role(per_raw),
+                role(per_raw, true),
                 &cs.ty_org,
-                strip_ko_particle(org_raw),
+                noun(org_raw),
             ) {
                 return true;
             }
@@ -1765,10 +1800,10 @@ fn extract_korean_sentence(
     // "<Proj>는 <Org>의 핵심 과제이며 <Per>가 총괄한다"
     // "<Org>에서 <Per>는 <Proj>를 책임진다"
     if let Some((left, right)) = s.split_once("의 사내 과제인 ") {
-        if let Some((per_raw, org_raw)) = split_ko_topic(left) {
+        if let Some((per_raw, org_raw)) = topic(left) {
             if let Some(proj_raw) = strip_ko_lead_verb(right) {
-                let per = strip_ko_role(per_raw);
-                let org = strip_ko_particle(org_raw);
+                let per = role(per_raw, false);
+                let org = noun(org_raw);
                 let proj = strip_ko_particle(proj_raw);
                 hit |= push_rel(
                     ents,
@@ -1801,9 +1836,9 @@ fn extract_korean_sentence(
                 .strip_suffix(" 총괄한다")
                 .or_else(|| right.strip_suffix(" 이끈다"))
             {
-                let proj = strip_ko_particle(proj_raw);
-                let org = strip_ko_particle(org_raw);
-                let per = strip_ko_role(per_raw);
+                let proj = noun(proj_raw);
+                let org = noun(org_raw);
+                let per = role(per_raw, true);
                 hit |= push_rel(
                     ents,
                     rels,
@@ -1831,10 +1866,10 @@ fn extract_korean_sentence(
     }
     if let Some((org_raw, rest)) = s.split_once("에서 ") {
         if !org_raw.contains("는 ") && !org_raw.contains("은 ") {
-            if let Some((per_raw, after)) = split_ko_topic(rest) {
+            if let Some((per_raw, after)) = topic(rest) {
                 if let Some(proj_raw) = strip_ko_lead_verb(after) {
-                    let org = strip_ko_particle(org_raw);
-                    let per = strip_ko_role(per_raw);
+                    let org = noun(org_raw);
+                    let per = role(per_raw, false);
                     let proj = strip_ko_particle(proj_raw);
                     hit |= push_rel(
                         ents,
@@ -1868,8 +1903,8 @@ fn extract_korean_sentence(
     if let Some((left, right)) = s.split_once("의 과제이며 ") {
         if let Some((proj_raw, org_raw)) = split_ko_topic(left) {
             if let Some(prod_raw) = strip_ko_use_verb(right) {
-                let proj = strip_ko_particle(proj_raw);
-                let org = strip_ko_particle(org_raw);
+                let proj = noun(proj_raw);
+                let org = noun(org_raw);
                 let prod = strip_ko_particle(prod_raw);
                 hit |= push_rel(
                     ents,
@@ -1905,7 +1940,7 @@ fn extract_korean_sentence(
                 rels,
                 &cs.rel_uses,
                 &cs.ty_proj,
-                strip_ko_particle(proj_raw),
+                noun(proj_raw),
                 &cs.ty_prod,
                 strip_ko_particle(prod_raw),
             ) {
@@ -1921,7 +1956,7 @@ fn extract_korean_sentence(
                 rels,
                 &cs.rel_uses,
                 &cs.ty_proj,
-                strip_ko_particle(proj_raw),
+                noun(proj_raw),
                 &cs.ty_prod,
                 strip_ko_particle(prod_raw),
             ) {
@@ -1946,6 +1981,36 @@ fn split_ko_topic(s: &str) -> Option<(&str, &str)> {
     };
     let pat_len = "는 ".len(); // both "는 " and "은 " are 4 UTF-8 bytes
     Some((&s[..pos], s[pos + pat_len..].trim()))
+}
+
+/// Like `split_ko_topic`, but avoids splitting inside a person's name ending in `은`/`는`
+/// when followed by `<role>은/는 ` (e.g. `정다은 팀장은 한결테크`).
+fn split_ko_topic_exact(s: &str) -> Option<(&str, &str)> {
+    const ROLES: [&str; 11] = [
+        "팀장",
+        "연구원",
+        "대표",
+        "이사",
+        "엔지니어",
+        "총괄",
+        "아키텍트",
+        "매니저",
+        "분석가",
+        "디자이너",
+        "박사",
+    ];
+    let pat_len = "는 ".len();
+    let (head, rest) = split_ko_topic(s)?;
+    for role in ROLES {
+        for p in ["은 ", "는 "] {
+            let pat = format!("{role}{p}");
+            if let Some(after_role) = rest.strip_prefix(&pat) {
+                let end = head.len() + pat_len + role.len();
+                return Some((&s[..end], after_role.trim()));
+            }
+        }
+    }
+    Some((head, rest))
 }
 
 fn split_ko_org_loc_left(left: &str) -> Option<(&str, &str)> {
