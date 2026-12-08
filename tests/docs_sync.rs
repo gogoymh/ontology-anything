@@ -104,47 +104,10 @@ fn how_it_works_figure_shows_the_default_strategy() {
     assert!(script.contains(&format!("--window-size=1600,{size}")));
 }
 
-/// Number tokens in a table cell: "**0.0000%** (0 / 46,418)" -> ["0.0000", "0", "46,418"].
-fn numbers(cell: &str) -> Vec<String> {
-    cell.split(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
-        .map(|t| t.trim_matches(|c| c == '.' || c == ','))
-        .filter(|t| t.chars().any(|c| c.is_ascii_digit()))
-        .map(str::to_owned)
-        .collect()
-}
-
-/// The cells of the column whose header names the default strategy, in the README
-/// table whose header starts with `header`.
-fn readme_default_column(readme: &str, header: &str, d: &str) -> Vec<(String, String)> {
-    let mut lines = readme.lines().skip_while(|l| !l.starts_with(header));
-    let head: Vec<&str> = lines.next().expect(header).split('|').collect();
-    let col = head
-        .iter()
-        .position(|c| c.contains(&format!("`{d}`")))
-        .unwrap_or_else(|| panic!("README table {header} has no {d} column"));
-    lines
-        .skip(1)
-        .take_while(|l| l.starts_with('|'))
-        .map(|l| {
-            let cells: Vec<&str> = l.split('|').collect();
-            (cells[1].trim().to_owned(), cells[col].trim().to_owned())
-        })
-        .collect()
-}
-
 #[test]
 fn benchmark_results_match_the_default_strategy_and_readme() {
     let d = default_strategy();
     let doc = read("docs/benchmark-results.md");
-    let gold = doc
-        .split("## 0. Gold Dataset")
-        .nth(1)
-        .and_then(|s| s.split("### 0.3").next())
-        .expect("gold section 0");
-    assert!(gold.contains(&format!("**`{d}` (default)**")));
-    assert!(gold.contains(&format!(
-        "Verdict (`--accuracy --efficiency --strategy {d} --check`)**: **PASS**"
-    )));
     assert!(doc.contains(&format!("**`{d}` (default)** | redocred")));
     assert!(doc.contains(
         "Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS**"
@@ -172,16 +135,10 @@ fn benchmark_results_match_the_default_strategy_and_readme() {
     }
 
     let readme = read("README.md");
-    for header in ["| Metric | `map_reduce_v1`", "| Category (`test` split"] {
-        for (row, cell) in readme_default_column(&readme, header, &d) {
-            for n in numbers(&cell) {
-                assert!(
-                    gold.contains(&n),
-                    "README {row} says {d} = {cell}, but {n} is missing from docs/benchmark-results.md section 0"
-                );
-            }
-        }
-    }
+    assert!(
+        !readme.contains("### Accuracy, Quality Index & Cold-Cache Efficiency"),
+        "README.md should not include the synthetic gold benchmark section"
+    );
 }
 
 /// `1234567.86` with 1 decimal -> "1,234,567.9"; with 0 decimals -> "1,234,568".
@@ -211,96 +168,159 @@ fn grouped_formats_like_the_docs() {
     assert_eq!(grouped(0.0, 0), "0");
 }
 
-/// The README row whose first cell starts with `row`, in the table whose header starts
-/// with `header`: the default strategy's cell.
-fn readme_cell(readme: &str, header: &str, row: &str, d: &str) -> String {
-    readme_default_column(readme, header, d)
-        .into_iter()
-        .find(|(r, _)| r.starts_with(row))
-        .unwrap_or_else(|| panic!("README table {header} has no row {row}"))
-        .1
-}
-
-/// The verdict writes its deterministic numbers (cold latency on the virtual clock, the
-/// efficiency and quality indices) to `bench/results/<strategy>.json`; the README and the
-/// results page must quote exactly those numbers for the default strategy.
+/// `docs/open-benchmark.json` records the deterministic public-benchmark metrics; both
+/// `README.md` (`### Public Benchmarks`) and `docs/benchmark-results.md` (`## 0-open. Public
+/// Benchmarks`) must quote those exact numbers for the default strategy.
 #[test]
-fn docs_quote_the_recorded_gold_results() {
+fn docs_quote_the_recorded_open_benchmark_results() {
     let d = default_strategy();
-    let r: serde_json::Value = serde_json::from_str(&read(&format!("bench/results/{d}.json")))
-        .unwrap_or_else(|e| panic!("bench/results/{d}.json: {e}"));
-    assert_eq!(r["strategy"], d.as_str());
-    assert_eq!(r["passed"], true, "the recorded {d} verdict did not pass");
-    assert!(r["latency_clock"].as_str().unwrap().starts_with("virtual"));
-    let num = |k: &str| r[k].as_f64().unwrap_or_else(|| panic!("results lack {k}"));
-    let p50 = format!("{} ms", grouped(num("cold_p50_ms"), 0));
-    let p95 = format!("{} ms", grouped(num("cold_p95_ms"), 0));
-    let e2 = grouped(num("efficiency_index_vs_v2"), 1);
-    let e1 = grouped(num("efficiency_index_vs_v1"), 1);
-    let q2 = grouped(num("quality_index_vs_v2"), 1);
-    let q1 = grouped(num("quality_index_vs_v1"), 1);
-    let facts = grouped(num("output_facts"), 0);
+    let report: serde_json::Value = serde_json::from_str(&read("docs/open-benchmark.json"))
+        .unwrap_or_else(|e| panic!("docs/open-benchmark.json: {e}"));
+    let row = report["rows"]
+        .as_array()
+        .expect("rows array")
+        .iter()
+        .find(|r| r["strategy"].as_str() == Some(d.as_str()))
+        .unwrap_or_else(|| panic!("docs/open-benchmark.json has no row for {d}"));
+    let by_cat = &row["by_category"];
+    let f3 = |v: &serde_json::Value| format!("{:.3}", v.as_f64().expect("f64 metric"));
 
+    // Verify README.md `### Public Benchmarks` table row for the default strategy.
     let readme = read("README.md");
-    let table = "| Metric | `map_reduce_v1`";
-    let lat = readme_cell(&readme, table, "**Cold p50 Latency**", &d);
-    assert!(
-        lat.starts_with(&format!("**{p50}**")) || lat.starts_with(&p50),
-        "README cold p50 for {d} is {lat}, results say {p50}"
-    );
-    assert!(
-        lat.contains(&format!("p95: {p95}")),
-        "README cold p95 for {d} is {lat}, results say {p95}"
-    );
-    let e = readme_cell(&readme, table, "**Efficiency Index", &d);
-    assert!(
-        e.contains(&format!("{e2}** *(vs v2)*")) || e.contains(&format!("{e2} *(vs v2)*")),
-        "README E vs v2 for {d} is {e}, results say {e2}"
-    );
-    assert!(
-        e.contains(&format!("{e1}** *(vs v1)*")) || e.contains(&format!("{e1} *(vs v1)*")),
-        "README E vs v1 for {d} is {e}, results say {e1}"
-    );
-    let q = readme_cell(&readme, table, "**Quality Index", &d);
-    assert!(
-        q.contains(&q1) && q.contains(&q2),
-        "README Q for {d} is {q}, results say {q1} / {q2}"
-    );
-    for claim in [
-        format!("`E = {e2}×` over `grounded_v2` / `{e1}×` over `map_reduce_v1`"),
-        format!("`Q = {q1}×` over `map_reduce_v1`"),
-        format!("out of {facts} emitted"),
-    ] {
-        assert!(readme.contains(&claim), "README lacks \"{claim}\"");
-    }
-
-    let doc = read("docs/benchmark-results.md");
-    let row = doc
+    let readme_open = readme
+        .split("### Public Benchmarks")
+        .nth(1)
+        .and_then(|s| s.split("\n### ").next())
+        .expect("README.md ### Public Benchmarks section");
+    let readme_row = readme_open
         .lines()
-        .find(|l| l.starts_with("| **Cold p50 / p95 latency** | 36,462 ms"))
-        .expect("gold latency row");
+        .find(|l| l.starts_with('|') && l.contains(&format!("**`{d}` (default)**")))
+        .unwrap_or_else(|| panic!("README.md public benchmark table has no default row for {d}"));
+    let cells: Vec<&str> = readme_row.split('|').map(str::trim).collect();
     assert!(
-        row.contains(&format!("**{p50}** / **{p95}**")),
-        "results page latency row: {row}"
+        cells.len() >= 12,
+        "unexpected README public benchmark row layout: {readme_row}"
     );
-    let row = doc
-        .lines()
-        .find(|l| l.starts_with("| **Efficiency index $E"))
-        .expect("gold efficiency row");
-    assert!(
-        row.contains(&format!(
-            "**{e2}** *(vs v2)* / **{e1}** *(vs v1)* | **{e2}×** | **{e1}×** |"
-        )),
-        "results page E row: {row}"
-    );
-    for claim in [
-        format!("**Efficiency Index E = {e2}× vs `grounded_v2`**"),
-        format!("/ **{e1}× vs `map_reduce_v1`**"),
-        format!("**Efficiency Index `E = {e2}×` vs v2 / `{e1}×` vs v1**"),
-    ] {
+    let expected_cols = [
+        (2, "Re-DocRED Ent F1", f3(&by_cat["redocred"]["entities"]["f1"])),
+        (3, "Re-DocRED Rel F1", f3(&by_cat["redocred"]["relations"]["f1"])),
+        (4, "KLUE-NER Ent F1", f3(&by_cat["klue_ner"]["entities"]["f1"])),
+        (5, "CrossRE Ent F1", f3(&by_cat["crossre"]["entities"]["f1"])),
+        (6, "CrossRE Rel F1", f3(&by_cat["crossre"]["relations"]["f1"])),
+        (7, "RED-FM Ent F1", f3(&by_cat["redfm"]["entities"]["f1"])),
+        (8, "RED-FM Rel F1", f3(&by_cat["redfm"]["relations"]["f1"])),
+    ];
+    for (idx, label, want) in expected_cols {
         assert!(
-            doc.contains(&claim),
-            "docs/benchmark-results.md lacks \"{claim}\""
+            cells[idx].contains(&want),
+            "README {label} for {d} is `{}`, docs/open-benchmark.json says `{want}`",
+            cells[idx]
+        );
+    }
+    let want_relaxed = format!(
+        "{} / {} / {} / {}",
+        f3(&by_cat["redocred"]["entities_relaxed"]["f1"]),
+        f3(&by_cat["klue_ner"]["entities_relaxed"]["f1"]),
+        f3(&by_cat["crossre"]["entities_relaxed"]["f1"]),
+        f3(&by_cat["redfm"]["entities_relaxed"]["f1"]),
+    );
+    assert!(
+        cells[9].contains(&want_relaxed),
+        "README Relaxed Ent F1 for {d} is `{}`, docs/open-benchmark.json says `{want_relaxed}`",
+        cells[9]
+    );
+    let mut total_unsupported = 0u64;
+    let mut total_facts = 0u64;
+    for cat in ["redocred", "klue_ner", "crossre", "redfm"] {
+        total_unsupported += by_cat[cat]["unsupported"].as_u64().expect("unsupported");
+        total_facts += by_cat[cat]["output_facts"].as_u64().expect("output_facts");
+    }
+    let combined_ufr = format!(
+        "{:.2}%",
+        (total_unsupported as f64 / total_facts.max(1) as f64) * 100.0
+    );
+    let ko_ufr = format!(
+        "{:.2}% KO",
+        by_cat["klue_ner"]["ufr"].as_f64().expect("klue ufr") * 100.0
+    );
+    assert!(
+        cells[10].contains(&combined_ufr) && cells[10].contains(&ko_ufr),
+        "README Unsupported facts for {d} is `{}`, expected `{combined_ufr}` and `{ko_ufr}`",
+        cells[10]
+    );
+    let want_cost = format!("${:.6}", row["cost_usd_per_doc"].as_f64().expect("cost"));
+    assert!(
+        cells[11].contains(&want_cost),
+        "README AI cost / doc for {d} is `{}`, docs/open-benchmark.json says `{want_cost}`",
+        cells[11]
+    );
+
+    // Verify docs/benchmark-results.md `## 0-open. Public Benchmarks` table rows for the default strategy.
+    let doc = read("docs/benchmark-results.md");
+    let open_section = doc
+        .split("## 0-open. Public Benchmarks")
+        .nth(1)
+        .and_then(|s| s.split("\n## 1. ").next())
+        .expect("docs/benchmark-results.md ## 0-open. Public Benchmarks section");
+    for cat in ["redocred", "klue_ner", "crossre", "redfm"] {
+        let cell = &by_cat[cat];
+        let line = open_section
+            .lines()
+            .find(|l| {
+                l.starts_with('|')
+                    && l.contains(&format!("**`{d}` (default)**"))
+                    && l.contains(&format!("| {cat} |"))
+            })
+            .unwrap_or_else(|| {
+                panic!("docs/benchmark-results.md section 0-open lacks row for {d} / {cat}")
+            });
+        let cols: Vec<&str> = line.split('|').map(str::trim).collect();
+        assert!(
+            cols.len() >= 7,
+            "unexpected section 0-open row layout for {cat}: {line}"
+        );
+        let want_ent = format!(
+            "{} / {} / {}",
+            f3(&cell["entities"]["precision"]),
+            f3(&cell["entities"]["recall"]),
+            f3(&cell["entities"]["f1"]),
+        );
+        assert!(
+            cols[3].contains(&want_ent),
+            "section 0-open {cat} Entity P/R/F1 is `{}`, expected `{want_ent}`",
+            cols[3]
+        );
+        let want_rel_ent = f3(&cell["entities_relaxed"]["f1"]);
+        assert!(
+            cols[4].contains(&want_rel_ent),
+            "section 0-open {cat} Relaxed Entity F1 is `{}`, expected `{want_rel_ent}`",
+            cols[4]
+        );
+        if cell["relations"].is_null() {
+            assert_eq!(cols[5], "—", "section 0-open {cat} Relation P/R/F1 should be —");
+        } else {
+            let want_rel = format!(
+                "{} / {} / {}",
+                f3(&cell["relations"]["precision"]),
+                f3(&cell["relations"]["recall"]),
+                f3(&cell["relations"]["f1"]),
+            );
+            assert!(
+                cols[5].contains(&want_rel),
+                "section 0-open {cat} Relation P/R/F1 is `{}`, expected `{want_rel}`",
+                cols[5]
+            );
+        }
+        let want_ufr_pct = format!("{:.3}%", cell["ufr"].as_f64().expect("ufr") * 100.0);
+        let want_ufr_frac = format!(
+            "({} / {})",
+            cell["unsupported"].as_u64().expect("unsupported"),
+            grouped(cell["output_facts"].as_f64().expect("output_facts"), 0),
+        );
+        assert!(
+            cols[6].contains(&want_ufr_pct) && cols[6].contains(&want_ufr_frac),
+            "section 0-open {cat} UFR is `{}`, expected `{want_ufr_pct}` and `{want_ufr_frac}`",
+            cols[6]
         );
     }
 }
