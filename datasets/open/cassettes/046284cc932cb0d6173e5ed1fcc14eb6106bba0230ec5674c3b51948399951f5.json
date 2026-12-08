@@ -1,0 +1,13 @@
+{
+  "key": "046284cc932cb0d6173e5ed1fcc14eb6106bba0230ec5674c3b51948399951f5",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d45da9ec8dcf06c5fc5063aa88f5d73b1c9a9d0900caf6734195881b0848e496",
+  "content": "E|e1|Location|法屬印度支那|s1\nE|e2|Location|交趾支那|s1\nE|e3|Location|越南|s1\nE|e4|Location|柬埔寨|s1\nE|e5|Location|东京|s1\nE|e6|Location|安南|s1\nE|e7|Location|老挝|s1\nE|e8|Location|广州湾|s1\nE|e9|Location|西贡|s1\nE|e10|Location|胡志明市|s1\nE|e11|Location|河内|s1\nE|e12|Location|大叻|s1\nE|e13|Organization|法属“印度支那联邦”|s1\nE|e14|Organization|维希法国|s1\nE|e15|Organization|法兰西第三共和国|s1\nE|e16|Organization|日本|s1\nE|e17|Person|胡志明|s1\nE|e18|Organization|越南獨立同盟會|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e1|s1\nR|WITHIN|e4|e1|s1\nR|WITHIN|e5|e1|s1\nR|WITHIN|e6|e1|s1\nR|WITHIN|e7|e1|s1\nR|WITHIN|e8|e1|s1\nR|LOCATED_IN|e9|e2|s1\nR|LOCATED_IN|e10|e2|s1\nR|LOCATED_IN|e11|e5|s1\nR|LOCATED_IN|e12|e6|s1\nR|SUBSIDIARY_OF|e13|e1|s1\nR|LOCATED_IN|e1|e11|s1\nR|LOCATED_IN|e1|e12|s1\nR|LOCATED_IN|e1|e9|s1\nR|LOCATED_IN|e1|e10|s1\nR|WORKS_FOR|e1|e15|s1\nR|WORKS_FOR|e1|e14|s1\nR|WORKS_FOR|e1|e16|s1\nR|WORKS_FOR|e17|e18|s1\nR?|WORKS_FOR|e17|e1|s1",
+  "prompt_tokens": 846,
+  "cached_tokens": 0,
+  "completion_tokens": 592,
+  "latency_ms": 3274,
+  "reported_cost_usd": 0.0003214,
+  "recorded_at": "2026-12-08T04:23:47.754764+00:00"
+}

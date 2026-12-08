@@ -1,0 +1,13 @@
+{
+  "key": "58e4794b6419a882605b40578c9863b8447a39da546b44c0c4abce89d32fef53",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "91e46c1e3f4b24e7ac5b0371130b231a6f96915103b2fa4602a313001c3fa176",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Jagex\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 966,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Unternehmens Jagex\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 699,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1632,
+  "reported_cost_usd": 0.0008055,
+  "recorded_at": "2026-12-08T04:22:11.140965+00:00"
+}

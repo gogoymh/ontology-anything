@@ -1,0 +1,13 @@
+{
+  "key": "5bfc519ea065a3851f7494bd985ad4bece273c9827322d767728a47f84d85c20",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a0ab40d5f30268c3b9a5fd78fb646e364c5c100bb97556f191e6e71a3fd4ade",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Project Runway\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"USA\",\n      \"type\": \"Location\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Heidi Klum\",\n      \"type\": \"Person\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Karlie Kloss\",\n      \"type\": \"Person\",\n      \"properties\": {\n        }\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"LOCATED_IN\",\n      \"source_id\": \"Project Runway\",\n      \"target_id\": \"USA\",\n      \"evidence\": \"Project Runway (Projekt Laufsteg) ist eine US-amerikanische Castingshow\",\n      \"id\": \"rel_1\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Heidi Klum\",\n      \"target_id\": \"Project Runway\",\n      \"evidence\": \"Die Sendung wurde in den ersten sechzehn Staffeln von Heidi Klum moderiert.\",\n      \"id\": \"rel_2\",\n      \"properties\": {}\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Karlie Kloss\",\n      \"target_id\": \"Project Runway\",\n      \"evidence\": \"Mit der siebzehnten Staffel wird Karlie Kloss die Moderation übernehmen.\",\n      \"id\": \"rel_3\",\n      \"properties\": {}\n    }\n  ]\n}",
+  "prompt_tokens": 1194,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 3654,
+  "reported_cost_usd": 0.00177,
+  "recorded_at": "2026-12-08T04:21:47.696121+00:00"
+}

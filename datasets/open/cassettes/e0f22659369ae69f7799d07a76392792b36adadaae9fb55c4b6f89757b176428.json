@@ -1,0 +1,13 @@
+{
+  "key": "e0f22659369ae69f7799d07a76392792b36adadaae9fb55c4b6f89757b176428",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8accc569fc323b2ed3b9f6020a2b46cf1e980c5776c19388210cd856d48ef934",
+  "content": "E|e1|Organization|FK Sluzk|s1,s2\nE|e2|Location|weißrussischen|s1|alias=Weißrusslands\nE|e3|Location|Sluzk|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1",
+  "prompt_tokens": 1305,
+  "cached_tokens": 0,
+  "completion_tokens": 82,
+  "latency_ms": 1598,
+  "reported_cost_usd": 0.0008985,
+  "recorded_at": "2026-12-08T04:32:40.800548+00:00"
+}

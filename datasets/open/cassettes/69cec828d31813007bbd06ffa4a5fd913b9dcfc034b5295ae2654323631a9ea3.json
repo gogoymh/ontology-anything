@@ -1,0 +1,13 @@
+{
+  "key": "69cec828d31813007bbd06ffa4a5fd913b9dcfc034b5295ae2654323631a9ea3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddd6ed3c90aaece8ea51a1ea2df13cd1ac53ca18fd6e7e003c490170880d570c",
+  "content": "E|e1|Organization|LG|s1\nE|e2|Organization|LG G3|s1\nE|e3|Organization|LG G2|s2\nE|e4|Organization|LG G4|s2\nE|e5|Organization|LG G3 Beat|s2|alias=G3 S;G3 Mini\nE|e6|Organization|LG G3 Stylus|s2\nR|SUBSIDIARY_OF|e2|e1|s1\nR|SUBSIDIARY_OF|e3|e1|s2\nR|SUBSIDIARY_OF|e4|e1|s2\nR|SUBSIDIARY_OF|e5|e1|s2\nR|SUBSIDIARY_OF|e6|e1|s2",
+  "prompt_tokens": 1472,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 1969,
+  "reported_cost_usd": 0.001273,
+  "recorded_at": "2026-12-08T04:33:28.919941+00:00"
+}

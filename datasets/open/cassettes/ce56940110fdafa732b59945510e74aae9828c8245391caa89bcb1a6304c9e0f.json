@@ -1,0 +1,13 @@
+{
+  "key": "ce56940110fdafa732b59945510e74aae9828c8245391caa89bcb1a6304c9e0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d303362cdad629e807a6ca740a7f2c8c4350618d37216791460b65383681b6e3",
+  "content": "E|e1|Organization|FC Lahti|s1,s2\nE|e2|Location|südfinnischen|s1\nE|e3|Location|Lahti|s1\nE|e4|Organization|Lahden Reipas|s1\nE|e5|Organization|FC Kuusysi|s1\nE|e6|Location|finnischen|s2\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|LOCATED_IN|e4|e3|s1\nR|LOCATED_IN|e5|e3|s1",
+  "prompt_tokens": 1493,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 1370,
+  "reported_cost_usd": 0.0011935,
+  "recorded_at": "2026-12-08T04:33:14.320123+00:00"
+}

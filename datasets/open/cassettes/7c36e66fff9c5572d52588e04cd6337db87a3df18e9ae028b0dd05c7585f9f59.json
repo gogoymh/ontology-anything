@@ -1,0 +1,13 @@
+{
+  "key": "7c36e66fff9c5572d52588e04cd6337db87a3df18e9ae028b0dd05c7585f9f59",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "81b8442877f793dcc9d90d3ea3c5e3f16ad2b81b0139b76f0ef9662b5e549cbe",
+  "content": "E|e1|Organization|Digital Extremes|s1\nE|e2|Location|Windows|s1\nE|e3|Location|PlayStation 4|s1\nE|e4|Location|PlayStation 5|s1\nE|e5|Location|Xbox One|s1\nE|e6|Location|Nintendo Switch|s1\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e5|s1\nR|LOCATED_IN|e1|e6|s1",
+  "prompt_tokens": 571,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 1637,
+  "reported_cost_usd": 0.0001215,
+  "recorded_at": "2026-12-08T04:23:37.672752+00:00"
+}

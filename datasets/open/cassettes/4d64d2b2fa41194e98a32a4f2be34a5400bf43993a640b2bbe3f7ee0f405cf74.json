@@ -1,0 +1,13 @@
+{
+  "key": "4d64d2b2fa41194e98a32a4f2be34a5400bf43993a640b2bbe3f7ee0f405cf74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6b46a0a68d2cd33543bc911e8a18087cbd5b70ba0ac024e2e89856bc29f54e3c",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_23\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Benjamin Asher\"\n      }\n    },\n    {\n      \"id\": \"ent_24\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"États-Unis\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_1\",\n      \"type\": \"CITIZEN_OF\",\n      \"source_id\": \"ent_23\",\n      \"target_id\": \"ent_24\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"char_end\": 904,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"président américain Benjamin Asher\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 724,
+  "cached_tokens": 0,
+  "completion_tokens": 258,
+  "latency_ms": 2046,
+  "reported_cost_usd": 0.001136,
+  "recorded_at": "2026-12-08T04:22:47.758607+00:00"
+}

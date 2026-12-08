@@ -1,0 +1,13 @@
+{
+  "key": "04b09102a8cb94df28d337d9f799ca9171879293bc7b28ee340b3425c5c21282",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9c572e2458fb1c7d60088624e596979acb7b13b613e40e40a9d90803284cc678",
+  "content": "E|e1|Event|Tour de Taiwan|s1\nE|e2|Location|Taiwan|s1\nE|e3|Location|Republik China|s1\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1",
+  "prompt_tokens": 566,
+  "cached_tokens": 0,
+  "completion_tokens": 67,
+  "latency_ms": 987,
+  "reported_cost_usd": 0.0000834,
+  "recorded_at": "2026-12-08T04:23:28.319755+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "858c84a8a54dafdded033667842bade6b3073ca6149363d5f3abbaddcd86c0db",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "29501e36ae68d935cd73a6f44748f67cbb0d9364c4e40ffaee6f839430e9da4a",
+  "content": "{\"entities\":[{\"id\":\"YouTube FanFest\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"YTFF\"],\"evidence\":\"YouTube FanFest (abreviado como YTFF)\"},{\"id\":\"YouTube\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[],\"evidence\":\"plataforma digital YouTube\"},{\"id\":\"Asia-Pacífico\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[],\"evidence\":\"Asia-Pacífico\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"YouTube FanFest\",\"target_id\":\"YouTube\",\"evidence\":\"YouTube FanFest (abreviado como YTFF) es un evento a gran escala organizado por la plataforma digital YouTube\"}]}",
+  "prompt_tokens": 1193,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 1913,
+  "reported_cost_usd": 0.0010495,
+  "recorded_at": "2026-12-08T04:22:13.055114+00:00"
+}

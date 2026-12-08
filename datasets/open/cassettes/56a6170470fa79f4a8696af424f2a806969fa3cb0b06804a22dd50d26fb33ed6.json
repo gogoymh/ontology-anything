@@ -1,0 +1,13 @@
+{
+  "key": "56a6170470fa79f4a8696af424f2a806969fa3cb0b06804a22dd50d26fb33ed6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "448b69a58e792e321e47829f77b5c6a9bb6e891f8e34df12883c01184af08f87",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Mondkrater Von Kármán\"\n      },\n      \"aliases\": [\n        \"Mondkrater Von Kármán\"\n      ],\n      \"provenance\": [\n        {\n          \"char_end\": 136,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Mondkrater Von Kármán\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Südpol-Aitken-Becken\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 136,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Südpol-Aitken-Becken\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Mondrückseite\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 136,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Mondrückseite\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 905,
+  "cached_tokens": 0,
+  "completion_tokens": 415,
+  "latency_ms": 3061,
+  "reported_cost_usd": 0.0016975,
+  "recorded_at": "2026-12-08T04:22:09.653707+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f25a76dae1c37ce0994b767061772927fdf4892f5cec68e6113f71e0e048bc7c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6a5153bdd7934ca75f4e40281d056dd799b590b1f2754a1e9fb737d56f211baa",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"瑞典学院\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 38,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"瑞典学院\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"阿尔弗雷德·诺贝尔\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 38,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"阿尔弗雷德·诺贝尔\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 790,
+  "cached_tokens": 0,
+  "completion_tokens": 264,
+  "latency_ms": 2212,
+  "reported_cost_usd": 0.001187,
+  "recorded_at": "2026-12-08T04:23:04.068587+00:00"
+}

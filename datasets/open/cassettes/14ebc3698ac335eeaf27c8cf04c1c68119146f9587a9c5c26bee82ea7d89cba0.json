@@ -1,0 +1,13 @@
+{
+  "key": "14ebc3698ac335eeaf27c8cf04c1c68119146f9587a9c5c26bee82ea7d89cba0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "94701f9a96abac4c22a8d09fb09111a1eb42403149cf97719d8535deabb38acf",
+  "content": "E|e1|Organization|FK Sluzk|s1\nE|e2|Location|Sluzk|s1\nE|e3|Location|Weißrussland|s1\nE|e4|Location|Wyschejschaja Liha|s2\nE|e5|Location|Weißrussland|s2\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e5|s2",
+  "prompt_tokens": 584,
+  "cached_tokens": 0,
+  "completion_tokens": 121,
+  "latency_ms": 1423,
+  "reported_cost_usd": 0.0001068,
+  "recorded_at": "2026-12-08T04:23:27.324163+00:00"
+}

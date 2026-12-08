@@ -1,0 +1,13 @@
+{
+  "key": "7243f22a1c123d94eae1851ce70de4cd725362c3cb2576cb8827542113713452",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a5168960f4d09f05627f923cd215db911a3585359bd6501c89ce8ba0bb3154ab",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"DICE\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Digital Illusions CE\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 171,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Digital Illusions CE\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 701,
+  "cached_tokens": 0,
+  "completion_tokens": 165,
+  "latency_ms": 1766,
+  "reported_cost_usd": 0.0008455,
+  "recorded_at": "2026-12-08T04:22:03.319644+00:00"
+}

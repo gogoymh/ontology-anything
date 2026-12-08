@@ -3966,6 +3966,444 @@
     }
    ],
    "relations": []
+  },
+  {
+   "id": "dev_redfm_de_000",
+   "category": "redfm",
+   "file": "files/dev_redfm_de_000.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Delfim Moreira da Costa Ribeiro",
+     "key": "delfim moreira da costa ribeiro",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 31
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Minas Gerais",
+     "key": "minas gerais",
+     "aliases": [],
+     "evidence": {
+      "char_start": 65,
+      "char_end": 77
+     }
+    },
+    {
+     "type": "Location",
+     "name": "brasilianischer",
+     "key": "brasilianischer",
+     "aliases": [],
+     "evidence": {
+      "char_start": 142,
+      "char_end": 157
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Epitácio Pessoa",
+     "key": "epitácio pessoa",
+     "aliases": [],
+     "evidence": {
+      "char_start": 317,
+      "char_end": 332
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Partido Republicano Mineiro",
+     "key": "partido republicano mineiro",
+     "aliases": [],
+     "evidence": {
+      "char_start": 361,
+      "char_end": 388
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "CITIZEN_OF",
+     "source": "Delfim Moreira da Costa Ribeiro",
+     "target": "brasilianischer",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "dev_redfm_de_001",
+   "category": "redfm",
+   "file": "files/dev_redfm_de_001.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Heidi Klum",
+     "key": "heidi klum",
+     "aliases": [],
+     "evidence": {
+      "char_start": 154,
+      "char_end": 164
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Karlie Kloss",
+     "key": "karlie kloss",
+     "aliases": [],
+     "evidence": {
+      "char_start": 209,
+      "char_end": 221
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "dev_redfm_es_000",
+   "category": "redfm",
+   "file": "files/dev_redfm_es_000.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Trebinje",
+     "key": "trebinje",
+     "aliases": [],
+     "evidence": {
+      "char_start": 17,
+      "char_end": 25
+     }
+    },
+    {
+     "type": "Location",
+     "name": "República Srpska",
+     "key": "república srpska",
+     "aliases": [],
+     "evidence": {
+      "char_start": 27,
+      "char_end": 43
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Bosnia y Herzegovina",
+     "key": "bosnia y herzegovina",
+     "aliases": [],
+     "evidence": {
+      "char_start": 45,
+      "char_end": 65
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Göztepe SK",
+     "key": "göztepe sk",
+     "aliases": [],
+     "evidence": {
+      "char_start": 159,
+      "char_end": 169
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "WITHIN",
+     "source": "Trebinje",
+     "target": "Bosnia y Herzegovina",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "República Srpska",
+     "target": "Bosnia y Herzegovina",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "dev_redfm_es_001",
+   "category": "redfm",
+   "file": "files/dev_redfm_es_001.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "argentino",
+     "key": "argentino",
+     "aliases": [],
+     "evidence": {
+      "char_start": 57,
+      "char_end": 66
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Carlos Busqued",
+     "key": "carlos busqued",
+     "aliases": [],
+     "evidence": {
+      "char_start": 67,
+      "char_end": 81
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Anagrama",
+     "key": "anagrama",
+     "aliases": [],
+     "evidence": {
+      "char_start": 118,
+      "char_end": 126
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "dev_redfm_fr_000",
+   "category": "redfm",
+   "file": "files/dev_redfm_fr_000.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Niall Matter",
+     "key": "niall matter",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 12
+     }
+    },
+    {
+     "type": "Location",
+     "name": "canadien",
+     "key": "canadien",
+     "aliases": [],
+     "evidence": {
+      "char_start": 27,
+      "char_end": 35
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Edmonton",
+     "key": "edmonton",
+     "aliases": [],
+     "evidence": {
+      "char_start": 45,
+      "char_end": 53
+     }
+    },
+    {
+     "type": "Location",
+     "name": "Alberta",
+     "key": "alberta",
+     "aliases": [],
+     "evidence": {
+      "char_start": 55,
+      "char_end": 62
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "CITIZEN_OF",
+     "source": "Niall Matter",
+     "target": "canadien",
+     "evidence": {}
+    },
+    {
+     "type": "BORN_IN",
+     "source": "Niall Matter",
+     "target": "Edmonton",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Edmonton",
+     "target": "canadien",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Edmonton",
+     "target": "Alberta",
+     "evidence": {}
+    },
+    {
+     "type": "WITHIN",
+     "source": "Alberta",
+     "target": "canadien",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "dev_redfm_fr_001",
+   "category": "redfm",
+   "file": "files/dev_redfm_fr_001.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "Von Kármán",
+     "key": "von kármán",
+     "aliases": [],
+     "evidence": {
+      "char_start": 129,
+      "char_end": 139
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "dev_redfm_it_000",
+   "category": "redfm",
+   "file": "files/dev_redfm_it_000.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Location",
+     "name": "argentino",
+     "key": "argentino",
+     "aliases": [],
+     "evidence": {
+      "char_start": 38,
+      "char_end": 47
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Duki",
+     "key": "duki",
+     "aliases": [],
+     "evidence": {
+      "char_start": 48,
+      "char_end": 52
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "CITIZEN_OF",
+     "source": "Duki",
+     "target": "argentino",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "id": "dev_redfm_it_001",
+   "category": "redfm",
+   "file": "files/dev_redfm_it_001.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "Achimelech",
+     "key": "achimelech",
+     "aliases": [],
+     "evidence": {
+      "char_start": 0,
+      "char_end": 10
+     }
+    },
+    {
+     "type": "Person",
+     "name": "Abiathar",
+     "key": "abiathar",
+     "aliases": [],
+     "evidence": {
+      "char_start": 107,
+      "char_end": 115
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "dev_redfm_zh_000",
+   "category": "redfm",
+   "file": "files/dev_redfm_zh_000.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Person",
+     "name": "愛倫·坡",
+     "key": "愛倫·坡",
+     "aliases": [],
+     "evidence": {
+      "char_start": 9,
+      "char_end": 13
+     }
+    }
+   ],
+   "relations": []
+  },
+  {
+   "id": "dev_redfm_zh_001",
+   "category": "redfm",
+   "file": "files/dev_redfm_zh_001.txt",
+   "content_type": "text/plain",
+   "source": "redfm",
+   "entities": [
+    {
+     "type": "Organization",
+     "name": "2K Marin",
+     "key": "2k marin",
+     "aliases": [],
+     "evidence": {
+      "char_start": 34,
+      "char_end": 42
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Xbox 360",
+     "key": "xbox 360",
+     "aliases": [],
+     "evidence": {
+      "char_start": 47,
+      "char_end": 55
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "PlayStation 3",
+     "key": "playstation 3",
+     "aliases": [],
+     "evidence": {
+      "char_start": 56,
+      "char_end": 69
+     }
+    },
+    {
+     "type": "Organization",
+     "name": "Feral Interactive",
+     "key": "feral interactive",
+     "aliases": [],
+     "evidence": {
+      "char_start": 116,
+      "char_end": 133
+     }
+    }
+   ],
+   "relations": []
   }
  ]
 }

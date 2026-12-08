@@ -1,0 +1,13 @@
+{
+  "key": "809a8bd2fabc2a4bfc83e9abdaae75a074e39ce374e05f4f556715da7b54b953",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e1f4a19650efea627c1232db2f3de504d2d774da611c328640935f936975d11a",
+  "content": "{\"entities\": [{\"aliases\": [\"Taiwan-Rundfahrt\"], \"id\": \"ent_1\", \"properties\": {\"name\": \"Taiwan-Rundfahrt\"}, \"provenance\": [{\"char_end\": 153, \"char_start\": 0, \"chunk_id\": 0, \"evidence\": \"Etappenrennen im Stra\\u00dfenradsport auf Taiwan\", \"modality\": \"text\"}], \"type\": \"Location\"}, {\"id\": \"ent_2\", \"properties\": {\"name\": \"Republik China\"}, \"provenance\": [{\"char_end\": 153, \"char_start\": 0, \"chunk_id\": 0, \"evidence\": \"Republik China\", \"modality\": \"text\"}], \"type\": \"Location\"}], \"relations\": [], \"drop_entity_ids\": [], \"drop_relation_ids\": []}",
+  "prompt_tokens": 802,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 2044,
+  "reported_cost_usd": 0.000974,
+  "recorded_at": "2026-12-08T04:22:09.861815+00:00"
+}

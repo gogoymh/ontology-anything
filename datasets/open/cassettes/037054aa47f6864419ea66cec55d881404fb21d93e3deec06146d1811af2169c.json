@@ -1,0 +1,13 @@
+{
+  "key": "037054aa47f6864419ea66cec55d881404fb21d93e3deec06146d1811af2169c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1b51a77fd14562c674d39a2c1cc87e7342d239cc39e4b0e7e2a3d499a1ec2e37",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Microsoft\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"la société américaine Microsoft\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"américaine\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"américaine\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Windows\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Windows\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"MacOS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"MacOS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Android\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Android\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"IOS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 328,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"IOS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1153,
+  "cached_tokens": 0,
+  "completion_tokens": 681,
+  "latency_ms": 4142,
+  "reported_cost_usd": 0.0026195,
+  "recorded_at": "2026-12-08T04:22:32.772053+00:00"
+}

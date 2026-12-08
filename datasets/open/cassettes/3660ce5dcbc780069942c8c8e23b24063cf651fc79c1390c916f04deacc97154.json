@@ -1,0 +1,13 @@
+{
+  "key": "3660ce5dcbc780069942c8c8e23b24063cf651fc79c1390c916f04deacc97154",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "25745c98d2673c057150546c2bbf1dcf009e1e174f9c991815b7d6323c040784",
+  "content": "{\"entities\":[{\"id\":\"Delfim Moreira da Costa Ribeiro\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"德尔芬·莫雷拉·达科斯塔·里贝罗\",\"莫雷拉\"],\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，）\"},{\"id\":\"Brazil\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"巴西\"],\"evidence\":\"巴西政治家\"},{\"id\":\"Minas Gerais\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"米纳斯吉拉斯州\"],\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"id\":\"Rodrigues Alves\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"罗德里格斯·阿尔维斯\"],\"evidence\":\"当选总统罗德里格斯·阿尔维斯\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"Delfim Moreira da Costa Ribeiro\",\"target_id\":\"Brazil\",\"evidence\":\"巴西政治家\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"BORN_IN\",\"source_id\":\"Delfim Moreira da Costa Ribeiro\",\"target_id\":\"Minas Gerais\",\"evidence\":\"他出生于米纳斯吉拉斯州\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"Minas Gerais\",\"target_id\":\"Brazil\",\"evidence\":\"他出生于米纳斯吉拉斯州\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1334,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 2869,
+  "reported_cost_usd": 0.001594,
+  "recorded_at": "2026-12-08T04:23:00.311979+00:00"
+}

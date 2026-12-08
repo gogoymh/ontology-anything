@@ -1,0 +1,13 @@
+{
+  "key": "52427ccdfee6ecffe9fa6506f26b30fdc6bc9f4981479454aeb165f2fe7b1c4e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd2319f1c052ed0023f097720d791d2140d9b649f27746050292784b4fd9b686",
+  "content": "{\"entities\":[{\"id\":\"Horacio Salinas\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Horacio Salinas\"},{\"id\":\"Inti-Illimani\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"gruppo cileno Inti-Illimani\"},{\"id\":\"Chile\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"cileno\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Horacio Salinas\",\"target_id\":\"Inti-Illimani\",\"evidence\":\"Horacio Salinas, uno dei fondatori del gruppo cileno Inti-Illimani e per molti anni loro direttore artistico\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"FOUNDED_BY\",\"source_id\":\"Inti-Illimani\",\"target_id\":\"Horacio Salinas\",\"evidence\":\"Horacio Salinas, uno dei fondatori del gruppo cileno Inti-Illimani\",\"id\":\"rel_2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"Inti-Illimani\",\"target_id\":\"Chile\",\"evidence\":\"gruppo cileno Inti-Illimani\",\"id\":\"rel_3\",\"properties\":{}}]}",
+  "prompt_tokens": 1165,
+  "cached_tokens": 0,
+  "completion_tokens": 245,
+  "latency_ms": 2304,
+  "reported_cost_usd": 0.0013175,
+  "recorded_at": "2026-12-08T04:22:52.239184+00:00"
+}

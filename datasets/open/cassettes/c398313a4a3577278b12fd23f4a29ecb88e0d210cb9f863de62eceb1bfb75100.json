@@ -1,0 +1,13 @@
+{
+  "key": "c398313a4a3577278b12fd23f4a29ecb88e0d210cb9f863de62eceb1bfb75100",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2b2d4580c36b37646fd4c8c979c9f36a1b42d9bd388159a0043a25f47899bb2a",
+  "content": "{\"entities\":[{\"id\":\"Lune\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Lune\"],\"evidence\":\"la face cachée de la Lune\"},{\"id\":\"cratère Von Kármán\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"cratère Von Kármán\"],\"evidence\":\"dans le cratère Von Kármán\"},{\"id\":\"Terre\",\"type\":\"Location\",\"properties\":{},\"aliases\":[\"Terre\"],\"evidence\":\"système Terre-Lune\"},{\"id\":\"Chang'e 4\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"Chang'e 4\"],\"evidence\":\"communications entre Chang'e 4 et la Terre\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"cratère Von Kármán\",\"target_id\":\"Lune\",\"evidence\":\"posé sur la face cachée de la Lune le dans le cratère Von Kármán\",\"id\":\"rel_1\",\"properties\":{}}]}",
+  "prompt_tokens": 1259,
+  "cached_tokens": 0,
+  "completion_tokens": 196,
+  "latency_ms": 2190,
+  "reported_cost_usd": 0.0012175,
+  "recorded_at": "2026-12-08T04:21:52.641456+00:00"
+}

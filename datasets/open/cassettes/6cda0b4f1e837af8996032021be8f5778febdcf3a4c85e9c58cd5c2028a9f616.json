@@ -1,0 +1,13 @@
+{
+  "key": "6cda0b4f1e837af8996032021be8f5778febdcf3a4c85e9c58cd5c2028a9f616",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "812ff64fde857aeace87d804d88af6bad384e338ce9f54076e0e4b1e02ff6fa0",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Digital Extremes\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 190,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"développé par Digital Extremes\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 699,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 1493,
+  "reported_cost_usd": 0.0008055,
+  "recorded_at": "2026-12-08T04:22:41.262619+00:00"
+}

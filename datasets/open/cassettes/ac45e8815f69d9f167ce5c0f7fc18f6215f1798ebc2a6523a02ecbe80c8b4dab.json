@@ -1,0 +1,13 @@
+{
+  "key": "ac45e8815f69d9f167ce5c0f7fc18f6215f1798ebc2a6523a02ecbe80c8b4dab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bbf2dd50566c0f383e651b10b4ed87ffeb19ddbcba2ca466d18f70623438290c",
+  "content": "{\"entities\":[{\"id\":\"C. Tangana\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"C. Tangana\"},{\"id\":\"Duki\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duki\"},{\"id\":\"Neo Pistea\",\"type\":\"Person\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neo Pistea\"},{\"id\":\"Colombia\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"colombiano\"},{\"id\":\"Argentina\",\"type\":\"Location\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"C. Tangana\",\"target_id\":\"Colombia\",\"evidence\":\"rapper colombiano C. Tangana\",\"id\":\"rel_1\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"Duki\",\"target_id\":\"Argentina\",\"evidence\":\"rapper argentino Duki\",\"id\":\"rel_2\",\"properties\":{}}]}",
+  "prompt_tokens": 1162,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2371,
+  "reported_cost_usd": 0.001181,
+  "recorded_at": "2026-12-08T04:22:50.131384+00:00"
+}

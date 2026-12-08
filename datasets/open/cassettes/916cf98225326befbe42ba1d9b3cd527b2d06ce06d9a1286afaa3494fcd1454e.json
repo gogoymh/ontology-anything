@@ -1,0 +1,13 @@
+{
+  "key": "916cf98225326befbe42ba1d9b3cd527b2d06ce06d9a1286afaa3494fcd1454e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a7230fbb8173103c9689648e417ed438342115be09523e8698ff7f129f71d591",
+  "content": "E|e1|Person|德尔芬·莫雷拉·达科斯塔·里贝罗|s1|alias=Delfim Moreira da Costa Ribeiro;莫雷拉\nE|e2|Location|巴西|s1\nE|e3|Location|米纳斯吉拉斯州|s1\nE|e4|Person|罗德里格斯·阿尔维斯|s1\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|CITIZEN_OF|e4|e2|s1",
+  "prompt_tokens": 1532,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1608,
+  "reported_cost_usd": 0.001225,
+  "recorded_at": "2026-12-08T04:33:43.492745+00:00"
+}

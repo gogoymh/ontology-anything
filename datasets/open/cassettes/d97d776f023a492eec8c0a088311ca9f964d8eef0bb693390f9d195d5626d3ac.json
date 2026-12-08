@@ -1,0 +1,13 @@
+{
+  "key": "d97d776f023a492eec8c0a088311ca9f964d8eef0bb693390f9d195d5626d3ac",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "be567de336896ded043a11852046d39ba0660a2458e768be97774cf437cb7b68",
+  "content": "E|e1|Person|él|s1\nE|e2|Organization|Partido Conservador Colombiano|s1\nE|e3|Location|Bogotá|s1\nE|e4|Organization|Biblioteca y el Museo Nacional|s1\nE|e5|Organization|Instrucción Pública|s1\nE|e6|Organization|Academia Colombiana de Historia|s2\nE|e7|Organization|Sociedad de Americanistas de París|s2\nE|e8|Organization|Academia Nacional de la Historia de Venezuela|s2\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e4|s1\nR|WORKS_FOR|e1|e5|s1\nR|WORKS_FOR|e1|e6|s2\nR|WORKS_FOR|e1|e7|s2\nR|WORKS_FOR|e1|e8|s2\nR|WITHIN|e3|A1|s1\nR|FOUNDED_BY|e4|e1|s1\nR|FOUNDED_BY|e5|e1|s1\nR|FOUNDED_BY|e6|e1|s2\nR|FOUNDED_BY|e8|e1|s2",
+  "prompt_tokens": 724,
+  "cached_tokens": 0,
+  "completion_tokens": 293,
+  "latency_ms": 2153,
+  "reported_cost_usd": 0.0001896,
+  "recorded_at": "2026-12-08T04:23:32.882392+00:00"
+}

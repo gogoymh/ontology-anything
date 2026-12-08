@@ -1,0 +1,13 @@
+{
+  "key": "a13f6721b9bc35c9a2e1ca1a1e17c001c8c450efd2744566d1ac982cc423bdd1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ed6d197ba8287398d12bf0b0389aee7d174f4924b5eccdc747cac5971c2e3a34",
+  "content": "E|e1|Person|Emiliano Henao|\nE|e2|Person|Cristina Melguizo|\nE|e3|Person|Emiliano Henao|\nE|e4|Location|Bogotá|\nE|e5|Organization|Universidad Nacional de Colombia|\nE|e6|Location|Medellín|\nE|e7|Location|Colombia|\nE|e8|Location|Cundinamarca|\nE|e9|Location|Venezuela|\nE|e10|Organization|Academia Colombiana de Historia|\nR|BORN_IN|e3|e4|s1\nR|WORKS_FOR|e3|e5|s1\nR|WORKS_FOR|e3|e6|s1\nR|WORKS_FOR|e3|e4|s2\nR|WORKS_FOR|e3|e8|s3\nR|WORKS_FOR|e3|e10|s4\nR|LOCATED_IN|e5|e4|s1\nR|WITHIN|e4|e7|s1\nR|WITHIN|e6|e7|s1\nR|WITHIN|e8|e7|s3\nR|WITHIN|e7|e7|s3\nR|WITHIN|e9|e7|s3",
+  "prompt_tokens": 692,
+  "cached_tokens": 0,
+  "completion_tokens": 303,
+  "latency_ms": 2185,
+  "reported_cost_usd": 0.0001904,
+  "recorded_at": "2026-12-08T04:23:32.899876+00:00"
+}

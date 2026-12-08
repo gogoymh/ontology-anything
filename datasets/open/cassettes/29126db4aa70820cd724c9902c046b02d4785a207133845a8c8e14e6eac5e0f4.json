@@ -1,0 +1,13 @@
+{
+  "key": "29126db4aa70820cd724c9902c046b02d4785a207133845a8c8e14e6eac5e0f4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a0866132ae50e728e7397ec00b2b444e76776668182fda243e230996c3977e6",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"薩爾曼·魯西迪\"\n      }\n    },\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"印度\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"撒利姆·撒奈伊\"\n      }\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 921,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 2231,
+  "reported_cost_usd": 0.0009795,
+  "recorded_at": "2026-12-08T04:23:00.024253+00:00"
+}

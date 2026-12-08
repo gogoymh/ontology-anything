@@ -1,0 +1,13 @@
+{
+  "key": "3644846bd33ff709b54609596a82c19602ecd654e2f8959ce3259ba5ea6d4355",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "58fac9cdd2e5a2cdb8bd9c8daf5da56f5c64cb986e08aedb32010bca99124188",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Duki\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 117,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"rapper argentino Duki\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Argentina\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 117,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"argentino\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Ysy A\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 117,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Ysy A\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 881,
+  "cached_tokens": 0,
+  "completion_tokens": 365,
+  "latency_ms": 2477,
+  "reported_cost_usd": 0.0015355,
+  "recorded_at": "2026-12-08T04:22:52.173149+00:00"
+}

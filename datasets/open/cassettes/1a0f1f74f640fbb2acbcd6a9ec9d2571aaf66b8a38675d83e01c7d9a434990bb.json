@@ -1,0 +1,13 @@
+{
+  "key": "1a0f1f74f640fbb2acbcd6a9ec9d2571aaf66b8a38675d83e01c7d9a434990bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0b36025d6d58c131d88dfb75d74f83062803f9c36f8a90c0dff8bf0055cc212a",
+  "content": "+E|n1|Person|Gerardo Arrubla|s1;s2;s3\n+E|n2|Location|Colombiano|s1|alias=Colombia\n+R|WORKS_FOR|n1|E1|s1\n+R|WORKS_FOR|n1|E3|s1\n+R|WORKS_FOR|n1|E4|s2\n+R|WORKS_FOR|n1|E5|s2\n+R|WORKS_FOR|n1|E7|s2\n+R|CITIZEN_OF|n1|n2|s1\n+R|CITIZEN_OF|E9|E10|s3\n+R|CITIZEN_OF|E11|E10|s3\n+R|WITHIN|E2|n2|s1\n+R|LOCATED_IN|E4|n2|s2\n+R|LOCATED_IN|E1|n2|s1\n+R|LOCATED_IN|E3|E2|s1",
+  "prompt_tokens": 1347,
+  "cached_tokens": 0,
+  "completion_tokens": 243,
+  "latency_ms": 2466,
+  "reported_cost_usd": 0.0014025,
+  "recorded_at": "2026-12-08T04:33:26.949953+00:00"
+}

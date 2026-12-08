@@ -1,0 +1,13 @@
+{
+  "key": "ebdc035fcd7d82d295246732c87cdedd4282218ee99f75492c7d8f898e8afe4a",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "757a2799944c8c045808848f194c7130ec7dc8e8f8aa00e2575bdc50e4d3a0c4",
+  "content": "E|e1|Organization|Chang'e 4|s1\nE|e2|Organization|Chang'e 3|s2\nE|e3|Organization|atterrisseur|s4\nE|e4|Organization|rover|s4\nE|e5|Organization|sonde spatiale lunaire chinoise|s1\nE|e6|Organization|engin spatial chinois|s3\nE|e7|Organization|sonde lunaire|s2\nE|e8|Organization|instruments|s5\nE|e9|Organization|caméras|s5\nE|e10|Organization|spectromètre infrarouge|s5\nE|e11|Organization|spectromètre radio|s5\nE|e12|Organization|mission primaire|s6\nR|SUBSIDIARY_OF|e1|e5|s1\nR|SUBSIDIARY_OF|e2|e7|s2\nR|SUBSIDIARY_OF|e1|e6|s3\nR|SUBSIDIARY_OF|e3|e1|s4\nR|SUBSIDIARY_OF|e4|e1|s4\nR|SUBSIDIARY_OF|e8|e1|s5\nR|SUBSIDIARY_OF|e9|e8|s5\nR|SUBSIDIARY_OF|e10|e8|s5\nR|SUBSIDIARY_OF|e11|e8|s5\nR|SUBSIDIARY_OF|e12|e1|s6",
+  "prompt_tokens": 737,
+  "cached_tokens": 0,
+  "completion_tokens": 352,
+  "latency_ms": 2119,
+  "reported_cost_usd": 0.0002145,
+  "recorded_at": "2026-12-08T04:23:35.020324+00:00"
+}

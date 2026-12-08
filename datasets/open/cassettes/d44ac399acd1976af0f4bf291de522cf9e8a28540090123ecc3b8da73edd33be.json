@@ -1,0 +1,13 @@
+{
+  "key": "d44ac399acd1976af0f4bf291de522cf9e8a28540090123ecc3b8da73edd33be",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b345b504ee4b1d85b5b255a3b1a3aa21d0b69527dbab4f689ad4c81a45b3ac2a",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"C. Tangana\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 130,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"C. Tangana\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Duki\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 130,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Duki\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Neo Pistea\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 130,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Neo Pistea\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Colombia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 130,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"colombiano\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Argentina\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 130,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"argentino\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1067,
+  "cached_tokens": 0,
+  "completion_tokens": 585,
+  "latency_ms": 3301,
+  "reported_cost_usd": 0.0022885,
+  "recorded_at": "2026-12-08T04:22:53.433644+00:00"
+}

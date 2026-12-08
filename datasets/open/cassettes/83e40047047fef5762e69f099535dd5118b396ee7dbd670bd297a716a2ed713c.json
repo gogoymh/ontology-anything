@@ -1,0 +1,13 @@
+{
+  "key": "83e40047047fef5762e69f099535dd5118b396ee7dbd670bd297a716a2ed713c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c2e1c4827fa2057ada1f028553109c1aa6cad2c31714444203a7815310ff589",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"INXS\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 160,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"grupo australiano de rock INXS\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 699,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 1660,
+  "reported_cost_usd": 0.0008025,
+  "recorded_at": "2026-12-08T04:22:14.063165+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "55a0696f92217dc53b147fa9cd2e1f2bcd54827d7f43e906e43a32d24b6d89dd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b235c8cc8cebbf0bbb93415fca3c897d422ae684a8d34c28f23ab635c911c69d",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Duki\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 82,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"rapper argentino Duki\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Argentina\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 82,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"argentino\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 786,
+  "cached_tokens": 0,
+  "completion_tokens": 253,
+  "latency_ms": 2121,
+  "reported_cost_usd": 0.001152,
+  "recorded_at": "2026-12-08T04:22:57.440047+00:00"
+}

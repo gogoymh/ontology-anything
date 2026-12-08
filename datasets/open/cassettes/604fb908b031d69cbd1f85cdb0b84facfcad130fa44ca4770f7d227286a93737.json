@@ -1,0 +1,13 @@
+{
+  "key": "604fb908b031d69cbd1f85cdb0b84facfcad130fa44ca4770f7d227286a93737",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2a7f8db2f6b57fe608b8b217d055e0de8af47ee2c3d1a98da62f30ca1f06042b",
+  "content": "E|e1|Organization|第二國際|s1\nE|e2|Organization|共产国际|s1\nE|e3|Organization|维也纳国际|s1\nE|e4|Organization|伯尔尼国际|s1\nE|e5|Organization|社会主义工人国际|s1\nE|e6|Organization|社會黨國際|s1\nR|SUBSIDIARY_OF|e3|e1|s1\nR|SUBSIDIARY_OF|e4|e1|s1\nR|SUBSIDIARY_OF|e2|e1|s1\nR|SUBSIDIARY_OF|e5|e3|s1\nR|SUBSIDIARY_OF|e5|e4|s1\nR|SUBSIDIARY_OF|e6|e5|s1",
+  "prompt_tokens": 622,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 1678,
+  "reported_cost_usd": 0.0001354,
+  "recorded_at": "2026-12-08T04:23:47.472022+00:00"
+}

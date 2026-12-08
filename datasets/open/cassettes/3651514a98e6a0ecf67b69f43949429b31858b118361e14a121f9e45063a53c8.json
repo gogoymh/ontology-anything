@@ -1,0 +1,13 @@
+{
+  "key": "3651514a98e6a0ecf67b69f43949429b31858b118361e14a121f9e45063a53c8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "223981c250ef8897df42a4b5bc7b4aa916fbdc7ea1472559b02bf41c63a0a5a7",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"LG\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"LG\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 198,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"conçu par LG\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 700,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 1635,
+  "reported_cost_usd": 0.000833,
+  "recorded_at": "2026-12-08T04:22:32.168715+00:00"
+}

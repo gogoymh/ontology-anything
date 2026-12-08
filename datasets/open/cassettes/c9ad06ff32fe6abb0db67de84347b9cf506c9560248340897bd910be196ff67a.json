@@ -1,0 +1,13 @@
+{
+  "key": "c9ad06ff32fe6abb0db67de84347b9cf506c9560248340897bd910be196ff67a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b02f62b423c7fd38ae37658e5ef58565d1b9f1acfe7610483a94732572f2403",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Arlex Hurtado\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Arlex Hurtado\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Tumaco\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Tumaco\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Nariño\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nariño\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Colombia\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Colombia\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Deportivo Pasto\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 200,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Deportivo Pasto\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1066,
+  "cached_tokens": 0,
+  "completion_tokens": 586,
+  "latency_ms": 3293,
+  "reported_cost_usd": 0.002291,
+  "recorded_at": "2026-12-08T04:22:26.556470+00:00"
+}

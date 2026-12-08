@@ -1,0 +1,13 @@
+{
+  "key": "939dfb73260d828e9b4973e6c369a0441a3198eb792bd804e1220e06e365b162",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b40756927cfe65063a077aba54cb1836ddb766489aca461e38133a6b869282db",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"FK Sluzk\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"FK Sluzk\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 172,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Der FK Sluzk () ist ein Fußballverein\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"aliases\": [\n        \"Sluzk\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Sluzk\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 172,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"aus der weißrussischen Stadt Sluzk\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Weißrussland\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Weißrussland\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 172,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"höchsten Spielklasse Weißrusslands\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 919,
+  "cached_tokens": 0,
+  "completion_tokens": 438,
+  "latency_ms": 2880,
+  "reported_cost_usd": 0.0017735,
+  "recorded_at": "2026-12-08T04:22:05.105596+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "baecb4eda70db2b02efbd3e6e392ebb70da95a49a8daa2515c2d03e09df785ee",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "e77c2001ed0bd3021ff5377ee86ec50828ca001840d60bb6c76fe25e8857e80d",
+  "content": "E|e1|Location|Ticino|s1\nE|e2|Location|Monte Ceneri|s1\nE|e3|Location|Sopraceneri|s1\nE|e4|Location|Bellinzona|s1\nE|e5|Location|Locarno|s1\nE|e6|Location|Lugano|s2\nE|e7|Location|Mendrisio|s2\nE|e8|Location|Chiasso|s2\nE|e9|Location|Sottoceneri|s2\nR|WITHIN|e1|e2|s1\nR|WITHIN|e4|e1|s1\nR|WITHIN|e5|e1|s1\nR|WITHIN|e6|e1|s2\nR|WITHIN|e7|e1|s2\nR|WITHIN|e8|e1|s2\nR|WITHIN|e3|e1|s1\nR|WITHIN|e9|e1|s2",
+  "prompt_tokens": 625,
+  "cached_tokens": 0,
+  "completion_tokens": 239,
+  "latency_ms": 1832,
+  "reported_cost_usd": 0.0001581,
+  "recorded_at": "2026-12-08T04:23:30.152493+00:00"
+}

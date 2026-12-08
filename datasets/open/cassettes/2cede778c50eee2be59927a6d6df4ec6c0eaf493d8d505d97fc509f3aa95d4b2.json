@@ -1,0 +1,13 @@
+{
+  "key": "2cede778c50eee2be59927a6d6df4ec6c0eaf493d8d505d97fc509f3aa95d4b2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab9591f84bdb87f06b1a424707ad8f009c81ed9d85293c690129cb7a6ba3d865",
+  "content": "E|e1|Person|Horacio Salinas|s1\nE|e2|Organization|Inti-Illimani|s1\nE|e3|Location|cileno|s1\nR|FOUNDED_BY|e2|e1|s1\nR|WORKS_FOR|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1\nR|CITIZEN_OF|e1|e3|s1",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 106,
+  "latency_ms": 1503,
+  "reported_cost_usd": 0.0010415,
+  "recorded_at": "2026-12-08T04:33:40.136420+00:00"
+}

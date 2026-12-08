@@ -1,0 +1,13 @@
+{
+  "key": "ec617e8f074aa015051834190d34fadca6c3911d94b42c5dfdce13af70671e39",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f03d92bac0685e40633229f528bf75a3627c686f3fce7e721bcc3a97de3a06e0",
+  "content": "{\n  \"entities\": [\n    {\n      \"aliases\": [\n        \"Cristian Godoy\"\n      ],\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Cristian Godoy\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 196,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Cristian Godoy\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"aliases\": [\n        \"San Nicolás\"\n      ],\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"San Nicolás\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 196,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"San Nicolás\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Buenos Aires\"\n      ],\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Buenos Aires\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 196,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Buenos Aires\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Argentina\"\n      ],\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Argentina\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 196,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Argentina\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Location\"\n    },\n    {\n      \"aliases\": [\n        \"Talleres (RdE)\"\n      ],\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Talleres (RdE)\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 196,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Talleres (RdE)\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 1097,
+  "cached_tokens": 0,
+  "completion_tokens": 665,
+  "latency_ms": 3587,
+  "reported_cost_usd": 0.0025435,
+  "recorded_at": "2026-12-08T04:22:28.701103+00:00"
+}

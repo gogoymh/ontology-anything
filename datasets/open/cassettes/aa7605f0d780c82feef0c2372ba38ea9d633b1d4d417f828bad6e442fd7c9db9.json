@@ -1,0 +1,13 @@
+{
+  "key": "aa7605f0d780c82feef0c2372ba38ea9d633b1d4d417f828bad6e442fd7c9db9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37659d4e990e382c2c2f256f0c1cc7c570fa349885cba4fddc4fc524328805a7",
+  "content": "{\"entities\":[{\"id\":\"奧得河\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[\"Oder\"],\"evidence\":\"奧得河（，，）是一條位於中歐的河流。\"},{\"id\":\"中歐\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"位於中歐的河流\"},{\"id\":\"捷克\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"发源於捷克\"},{\"id\":\"波蘭\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"流經波蘭西部\"},{\"id\":\"德國\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"構成波蘭與德國之間長187公里的北部國界\"},{\"id\":\"什切青\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"流到什切青以北\"},{\"id\":\"什切青潟湖\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"什切青以北的什切青潟湖\"},{\"id\":\"濟夫納河\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"三條分枝（濟夫納河\"},{\"id\":\"斯維納河\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"斯維納河\"},{\"id\":\"佩內河\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"佩內河\"},{\"id\":\"波羅的海\",\"type\":\"Location\",\"properties\":{  }, \"aliases\":[],\"evidence\":\"流向波羅的海\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"奧得河\",\"target_id\":\"中歐\",\"evidence\":\"奧得河...是一條位於中歐的河流\"},{\"type\":\"WITHIN\",\"source_id\":\"什切青潟湖\",\"target_id\":\"什切青\",\"evidence\":\"什切青以北的什切青潟湖\"}]}",
+  "prompt_tokens": 1288,
+  "cached_tokens": 0,
+  "completion_tokens": 405,
+  "latency_ms": 3163,
+  "reported_cost_usd": 0.001859,
+  "recorded_at": "2026-12-08T04:23:03.360683+00:00"
+}

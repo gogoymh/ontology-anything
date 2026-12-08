@@ -1,0 +1,13 @@
+{
+  "key": "856b2e5e78aa9c9c004bf34f609a77adb20c8ca39f996be89d937b0bf92c4bea",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2b0d4fbaefc1d701f2267af861c086ca57c8726a8cdc3316849ec5142e8dcd55",
+  "content": "E|e1|Organization|Nationale Raumfahrtbehörde Chinas (CNSA)|s1\nE|e2|Organization|Chang’e 4|s1,s3,s4\nR|LOCATED_IN|e1|A2|s1\nE|e3|Location|China|s1\nR|WITHIN|e3|A1|s1\nE|e4|Location|Mond|s3,s5\nR|LOCATED_IN|e2|e4|s3",
+  "prompt_tokens": 679,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 1364,
+  "reported_cost_usd": 0.0001147,
+  "recorded_at": "2026-12-08T04:23:28.286278+00:00"
+}

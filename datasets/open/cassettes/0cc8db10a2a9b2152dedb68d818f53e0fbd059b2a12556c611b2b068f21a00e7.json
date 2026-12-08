@@ -1,0 +1,13 @@
+{
+  "key": "0cc8db10a2a9b2152dedb68d818f53e0fbd059b2a12556c611b2b068f21a00e7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "615b4cd2d9a21f652861a963eaf874b6f88819a9b7e768c7db3491be1239e6b9",
+  "content": "E|e1|Location|US-amerikanische|s1\nE|e2|Person|Heidi Klum|s2\nE|e3|Person|Karlie Kloss|s3\nR|CITIZEN_OF|e2|e1|s1,s2\nR|CITIZEN_OF|e3|e1|s1,s3",
+  "prompt_tokens": 1323,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 1222,
+  "reported_cost_usd": 0.0009135,
+  "recorded_at": "2026-12-08T04:32:36.170017+00:00"
+}

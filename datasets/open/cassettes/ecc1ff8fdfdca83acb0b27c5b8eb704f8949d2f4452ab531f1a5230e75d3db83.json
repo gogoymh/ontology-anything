@@ -1,0 +1,13 @@
+{
+  "key": "ecc1ff8fdfdca83acb0b27c5b8eb704f8949d2f4452ab531f1a5230e75d3db83",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a847505367cb221f09a10a92a88649911edc511f22e224b9ebfa00b4a227e5e3",
+  "content": "E|e1|Location|奧得河|s1\nE|e2|Location|中歐|s1\nE|e3|Location|捷克|s1\nE|e4|Location|波蘭|s1\nE|e5|Location|德國|s1\nE|e6|Location|什切青|s1\nE|e7|Location|什切青潟湖|s1\nE|e8|Location|波羅的海|s1\nR|WITHIN|e1|e2|s1\nR|WITHIN|e3|e2|s1\nR|WITHIN|e4|e2|s1\nR|WITHIN|e5|e2|s1\nR|WITHIN|e1|e4|s1\nR|WITHIN|e1|e5|s1\nR|WITHIN|e6|e4|s1\nR|WITHIN|e7|e4|s1\nR|WITHIN|e8|e2|s1\nR|WITHIN|e7|e1|s1\nR|WITHIN|e6|e7|s1",
+  "prompt_tokens": 632,
+  "cached_tokens": 0,
+  "completion_tokens": 261,
+  "latency_ms": 1860,
+  "reported_cost_usd": 0.0001676,
+  "recorded_at": "2026-12-08T04:23:46.093220+00:00"
+}
