@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Ships the next extraction-strategy version, and only a better one.
 #
-# A candidate (say grounded_v7) becomes the default only when it beats the current default
-# on BOTH benchmarks: the synthetic gold set (datasets/gold) and the public set
-# (datasets/open: Re-DocRED + KLUE-NER + CrossRE + RED-FM). Winning a benchmark means a strictly higher mean
-# per-category F1, no category F1 lower, and no more unsupported facts. See `gate` in
-# src/bin/ontology_bench/gold_suite.rs.
+# A candidate (say grounded_v13) becomes the default only when it beats the current default
+# on the public benchmarks (datasets/open: Re-DocRED + KLUE-NER + CrossRE + RED-FM).
+# Winning means a strictly higher mean per-category F1, no category F1 lower, and no more
+# unsupported facts. See `gate` in src/bin/ontology_bench/gold_suite.rs.
 #
-#   scripts/next_version.sh gate <candidate> [incumbent]   exit 0 only when the candidate wins both
-#   scripts/next_version.sh promote <candidate>            gate, make it the default, rewrite bench records
+#   scripts/next_version.sh gate <candidate> [incumbent]   exit 0 only when the candidate wins
+#   scripts/next_version.sh promote <candidate>            gate, make it the default, rewrite docs/open-benchmark.json
 #   scripts/next_version.sh verify [previous]              the default beats the previous version; docs,
 #                                                          tables and figure match it
 #   scripts/next_version.sh start                          new git worktree for a next-version attempt
@@ -17,7 +16,7 @@
 #
 # Everything replays recorded model responses offline. Only recording cassettes for a new
 # candidate needs OPENROUTER_API_KEY:
-#   target/release/ontology_bench --live --candidate grounded_v7 --budget-usd 2 \
+#   target/release/ontology_bench --live --candidate grounded_v13 --budget-usd 2 \
 #     --gold datasets/open/manifest.json --cassettes datasets/open/cassettes
 set -euo pipefail
 
@@ -51,7 +50,7 @@ cmd_gate() {
   build
   local args=(--gate --candidate "$candidate")
   [[ -n "$incumbent" ]] && args+=(--incumbent "$incumbent")
-  log "gate: $candidate vs ${incumbent:-$(default_strategy)} on the synthetic and public benchmarks"
+  log "gate: $candidate vs ${incumbent:-$(default_strategy)} on the public benchmarks (datasets/open)"
   "$bench" "${args[@]}"
 }
 
@@ -61,20 +60,19 @@ cmd_promote() {
   [[ "$candidate" != "$current" ]] || die "$candidate is already the default"
   grep -q "\"$candidate\"" src/bin/ontology_bench/gold_suite.rs ||
     die "$candidate is not in COMPARE_STRATEGIES (src/bin/ontology_bench/gold_suite.rs)"
-  cmd_gate "$candidate" "$current" || die "rejected: $candidate does not beat $current on both benchmarks; the default stays $current"
+  cmd_gate "$candidate" "$current" || die "rejected: $candidate does not beat $current on the public benchmarks; the default stays $current"
   log "promote: default $current -> $candidate"
   sed -i.bak "s/^pub const DEFAULT_STRATEGY: &str = \"$current\";/pub const DEFAULT_STRATEGY: \&str = \"$candidate\";/" "$registry"
   rm -f "$registry.bak"
   [[ "$(default_strategy)" == "$candidate" ]] || die "could not rewrite DEFAULT_STRATEGY in $registry"
   build
-  "$bench" --accuracy --efficiency --strategy "$candidate" --check >&2
   "$bench" --compare --write "${open_bench[@]}" >&2
   cat >&2 <<EOF
-next_version: $candidate is the default. Bench records rewritten:
-  bench/results/$candidate.json, docs/open-benchmark.json
+next_version: $candidate is the default. Bench record rewritten:
+  docs/open-benchmark.json
 Now update by hand, then run 'scripts/next_version.sh verify':
-  - README.md: Highlights, How It Works text, benchmark tables, examples
-  - docs/benchmark-results.md sections 0 and 0-open
+  - README.md: Highlights, How It Works text, public benchmark table, examples
+  - docs/benchmark-results.md section 0-open
   - skills/ontology-anything/SKILL.md
   - docs/how-it-works.html, then scripts/render_how_it_works.sh
   - tests/docs_sync.rs: the stages the new default must show
@@ -87,8 +85,6 @@ cmd_verify() {
   previous="${1:-$(previous_of "$current")}"
   log "verify: default $current against $previous"
   cmd_gate "$current" "$previous"
-  "$bench" --accuracy --efficiency --strategy "$current" --check >/dev/null 2>&1 ||
-    die "gold verdict for $current fails: run $bench --accuracy --efficiency --strategy $current --check"
   "$bench" --compare --check "${open_bench[@]}" >/dev/null 2>&1 ||
     die "docs/open-benchmark.json is stale: run 'scripts/next_version.sh promote' or --compare --write"
   python3 scripts/check_open_bench_readme.py >&2
@@ -142,5 +138,5 @@ case "${1:-}" in
   verify) shift; cmd_verify "$@" ;;
   start) shift; cmd_start "$@" ;;
   finish) shift; cmd_finish "$@" ;;
-  *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

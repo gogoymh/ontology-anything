@@ -478,37 +478,9 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 > [!NOTE]
 > We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
 
-### Accuracy, Quality Index & Cold-Cache Efficiency (`grounded_v12` vs `grounded_v11` vs `grounded_v10` vs `grounded_v9` vs `grounded_v8` vs `grounded_v7` vs `grounded_v6` vs `grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
-
-Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v12`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **under 6 s**, achieving a conservative **Quality Index `Q = 497,113,375.7×` over `map_reduce_v1`** (`330,891.8×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 19,066.3×` over `grounded_v2` / `3,490,818.5×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,503 emitted. Every number below, cold latency included, comes out the same on every rerun: replays run on a virtual clock that counts the recorded model latency plus local compute charged from each document's allocation count and ffmpeg work.
-
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | `grounded_v5` (v5) | `grounded_v6` (v6) | `grounded_v7` (v7) | `grounded_v8` (v8) | `grounded_v9` (v9) | `grounded_v10` (v10) | `grounded_v11` (v11) | **`grounded_v12` (default)** |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) | **0.0000%** (0 / 46,418) | **0.0000%** (0 / 46,434) | **0.0000%** (0 / 46,454) | **0.0000%** (0 / 46,465) | **0.0000%** (0 / 46,462) | **0.0000%** (0 / 46,401) | **0.0000%** (0 / 46,388) | **0.0000%** (0 / 46,503) |
-| **Entity F1** | 0.732 | 0.938 | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.993 (P 0.992 / R 0.993) | 0.993 (P 0.992 / R 0.993) | 0.993 (P 0.992 / R 0.993) | 0.998 (P 0.999 / R 0.997) | 0.999 (P 1.000 / R 0.997) | **1.000** (P **1.000** / R **1.000**) |
-| **Relation F1** | 0.668 | 0.879 | 0.975 (P 0.977 / R 0.973) | 0.975 (P 0.977 / R 0.974) | 0.975 (P 0.977 / R 0.973) | 0.991 (P 0.992 / R 0.989) | 0.991 (P 0.992 / R 0.990) | 0.991 (P 0.992 / R 0.990) | 0.991 (P 0.992 / R 0.990) | 0.998 (P 0.999 / R 0.996) | 0.998 (P 1.000 / R 0.997) | **1.000** (P **1.000** / R **1.000**) |
-| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000326 ($0.0737 total, 129 calls) | $0.000762 ($0.1723 total, 137 calls) | $0.000762 ($0.1723 total, 137 calls) | $0.000762 ($0.1723 total, 137 calls) | $0.000434 ($0.0981 total, 137 calls) | **$0.000471** ($0.1064 total, 152 calls) |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **2 ms** (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,968 ms) | 4 ms (p95: 10,968 ms) | 4 ms (p95: 10,968 ms) | 4 ms (p95: 10,772 ms) | **4 ms** (p95: 10,772 ms) |
-| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** | **0.54 MiB** | 0.55 MiB | 0.55 MiB | 0.55 MiB | 0.55 MiB | 0.55 MiB | 0.55 MiB | 0.55 MiB |
-| **Quality Index (`Q` vs v1)** | 1.0× | 2,003× | 164,962× | 165,000× | 164,962.6× *(109.8× vs v2)* | 441,293.6× *(293.7× vs v2)* | 456,252.8× *(303.7× vs v2)* | 470,128.9× *(312.9× vs v2)* | 473,667.7× *(315.3× vs v2)* | 6,064,785.8× *(4,036.9× vs v2)* | 13,002,035.7× *(8,654.5× vs v2)* | **497,113,375.7×** *(330,891.8× vs v2)* |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **86,131.4** *(vs v2)* / **15,769,701.1** *(vs v1)* | 38,834.1 *(vs v2)* / 7,110,081.4 *(vs v1)* | 30,536.7 *(vs v2)* / 5,590,935.3 *(vs v1)* | 29,886.7 *(vs v2)* / 5,471,919.1 *(vs v1)* | 28,012.4 *(vs v2)* / 5,128,757.0 *(vs v1)* | 11,919.2 *(vs v2)* / 2,182,279.6 *(vs v1)* | 11,917.3 *(vs v2)* / 2,181,923.0 *(vs v1)* | 11,658.2 *(vs v2)* / 2,134,492.7 *(vs v1)* | 20,477.0 *(vs v2)* / 3,749,108.6 *(vs v1)* | **19,066.3** *(vs v2)* / **3,490,818.5** *(vs v1)* |
-
-| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v12` Ent / Rel F1 (UFR)** |
-|---|---:|---:|---:|
-| **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (**0.000%**) | **1.000** / **1.000** (**0.000%**) |
-| **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (**0.000%**) | **1.000** / **1.000** (**0.000%**) |
-| **`text`** *(EN & KO short + long reports)* | 110 | 0.938 / 0.847 (**0.000%**) | **1.000** / **1.000** (**0.000%**) |
-| **`image`** *(rendered slides & boards)* | 15 | **1.000** / **1.000** (**0.000%**) | **1.000** / **1.000** (**0.000%**) |
-| **`audio`** *(synthesized speech clips, dual-model acoustic consensus)* | 15 | 0.968 / 0.932 (4.348%) | **0.984** / **0.960** (**0.000%**) |
-| **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | 0.967 / 0.809 (2.041%) | **0.992** / **0.970** (**0.000%**) |
-
-```bash
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v12 --check
-```
-
 ### Public Benchmarks (Re-DocRED · KLUE-NER · CrossRE · RED-FM)
 
-The gold set above was written for this project. To test generalization on real-world prose nobody here authored, we score every strategy on **200 human-annotated documents from four established public benchmarks across seven languages**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations), 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities), 250 English Wikipedia sentences from [CrossRE](https://github.com/mainlp/CrossRE) test across politics, natural science, music, literature and AI, five per document (790 entities, 145 relations), and 50 multilingual Wikipedia paragraphs from [RED-FM](https://huggingface.co/datasets/Babelscape/REDFM) test across German, Spanish, French, Italian and Chinese (155 entities, 36 relations). Documents are taken in file order, never cherry-picked. Real OpenRouter responses are recorded once into `datasets/open/cassettes` and replayed offline.
+To test generalization on real-world prose nobody here authored, we score every strategy on **200 human-annotated documents from four established public benchmarks across seven languages**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations), 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities), 250 English Wikipedia sentences from [CrossRE](https://github.com/mainlp/CrossRE) test across politics, natural science, music, literature and AI, five per document (790 entities, 145 relations), and 50 multilingual Wikipedia paragraphs from [RED-FM](https://huggingface.co/datasets/Babelscape/REDFM) test across German, Spanish, French, Italian and Chinese (155 entities, 36 relations). Documents are taken in file order, never cherry-picked. Real OpenRouter responses are recorded once into `datasets/open/cassettes` and replayed offline.
 
 | Strategy | Re-DocRED Ent F1 | Re-DocRED Rel F1 | KLUE-NER Ent F1 | CrossRE Ent F1 | CrossRE Rel F1 | RED-FM Ent F1 | RED-FM Rel F1 | Relaxed Ent F1 (Re-DocRED / KLUE / CrossRE / RED-FM) | Unsupported facts | AI cost / doc |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -667,15 +639,15 @@ cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & sc
 
 ### Shipping a new version
 
-A new extraction strategy becomes the default only when it beats the current one on **both** the synthetic gold set and the public set. `scripts/next_version.sh` enforces that:
+A new extraction strategy becomes the default only when it beats the current one on the public benchmarks (`datasets/open`: Re-DocRED, KLUE-NER, CrossRE, RED-FM). `scripts/next_version.sh` enforces that:
 
 ```bash
-scripts/next_version.sh gate grounded_v10    # replays both benchmarks; exits 1 unless the candidate wins both
-scripts/next_version.sh promote grounded_v10 # gate, then make it the default and rewrite the benchmark records
+scripts/next_version.sh gate grounded_v12    # replays datasets/open; exits 1 unless the candidate wins
+scripts/next_version.sh promote grounded_v12 # gate, then make it the default and rewrite docs/open-benchmark.json
 scripts/next_version.sh verify               # the default beats the previous version, docs and figure match
 ```
 
-A strategy wins a benchmark when its mean per-category F1 is strictly higher, no category F1 drops, and it emits no more unsupported facts. Anything else is rejected, and the default stays where it is.
+A strategy wins when its mean per-category F1 is strictly higher, no category F1 drops, and it emits no more unsupported facts. Anything else is rejected, and the default stays where it is.
 
 <details>
 <summary><strong>Repository layout</strong></summary>

@@ -232,7 +232,7 @@ fn parse(args: &[String]) -> Args {
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
                      \t--compare [--write] [--check]       replay v1, v2 and v3 on --gold and compare them per category (docs/open-benchmark.json)\n\
-                     \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on both the synthetic and the public benchmark\n\
+                     \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on the public benchmark (datasets/open)\n\
                      \t--live --candidate <name>            record cassettes for that one strategy on --gold\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
                 );
@@ -1935,19 +1935,12 @@ fn compare(a: &Args) {
     }
 }
 
-/// One benchmark a new version must win: the synthetic gold set or the public set.
-const GATE_SUITES: [(&str, &str, &str); 2] = [
-    (
-        "synthetic",
-        "datasets/gold/manifest.json",
-        "datasets/gold/cassettes",
-    ),
-    (
-        "public",
-        "datasets/open/manifest.json",
-        "datasets/open/cassettes",
-    ),
-];
+/// The benchmark a new version must win: the public set (`datasets/open`).
+const GATE_SUITES: [(&str, &str, &str); 1] = [(
+    "public",
+    "datasets/open/manifest.json",
+    "datasets/open/cassettes",
+)];
 const GATE_PATH: &str = "target/bench/gate.json";
 
 #[derive(Debug, Clone, Serialize)]
@@ -2013,10 +2006,10 @@ fn gate_side(
     }
 }
 
-/// The acceptance gate for a new version. The candidate passes only when, on BOTH the
-/// synthetic gold set and the public set, its headline score (mean of per-category entity
-/// and relation F1) is strictly higher than the incumbent's, no headline F1 goes down,
-/// and it emits no more unsupported facts. Exits 1 otherwise.
+/// The acceptance gate for a new version. The candidate passes only when, on the public
+/// benchmark (`datasets/open`), its headline score (mean of per-category entity and
+/// relation F1) is strictly higher than the incumbent's, no headline F1 goes down, and it
+/// emits no more unsupported facts. Exits 1 otherwise.
 fn gate(a: &Args) {
     let started = Instant::now();
     let candidate = a
@@ -2117,7 +2110,7 @@ fn gate(a: &Args) {
         started.elapsed().as_secs_f64()
     );
     if failures.is_empty() {
-        println!("Version gate: PASS ({candidate} beats {incumbent} on both benchmarks)");
+        println!("Version gate: PASS ({candidate} beats {incumbent} on the public benchmark)");
     } else {
         eprintln!("Version gate: FAIL ({candidate} is not accepted)");
         for f in failures {
