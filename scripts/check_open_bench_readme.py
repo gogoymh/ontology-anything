@@ -2,7 +2,8 @@
 """Fails when the README open-benchmark table drifts from docs/open-benchmark.json.
 
 Each strategy row must show, in order: Re-DocRED entity F1, Re-DocRED relation F1,
-KLUE-NER entity F1 (three decimals), as `ontology_bench --compare --write` stored them.
+KLUE-NER entity F1, CrossRE entity F1, CrossRE relation F1 (three decimals), as
+`ontology_bench --compare --write` stored them.
 """
 
 import json
@@ -25,8 +26,9 @@ for row in report["rows"]:
         continue
     doc = row["by_category"]["redocred"]
     ko = row["by_category"]["klue_ner"]
-    want = [doc["entities"]["f1"], doc["relations"]["f1"], ko["entities"]["f1"]]
-    got = [float(x) for x in re.findall(r"\b[01]\.\d{3}\b", line)][:3]
+    cross = row["by_category"]["crossre"]
+    want = [doc["entities"]["f1"], doc["relations"]["f1"], ko["entities"]["f1"], cross["entities"]["f1"], cross["relations"]["f1"]]
+    got = [float(x) for x in re.findall(r"\b[01]\.\d{3}\b", line)][:5]
     want = [float(f"{w:.3f}") for w in want]
     if got != want:
         problems.append(f"{s}: README shows {got}, docs/open-benchmark.json has {want}")

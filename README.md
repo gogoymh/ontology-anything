@@ -48,9 +48,9 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you from the first chunk. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
-| **Accurate on public data, cold** | With the cache off, on documents nobody here wrote: Re-DocRED entity F1 `0.867` and relation F1 `0.549` (2.1× the naive baseline on the same model), KLUE-NER entity F1 `0.817`, with **0.06%** combined unsupported facts (**175×** lower than v1, **30×** lower than v4) at 1.9× lower AI cost. |
+| **Accurate on public data, cold** | With the cache off, on 150 human-annotated documents nobody here wrote: Re-DocRED entity F1 `0.872` and relation F1 `0.558` (2.2× the naive baseline on the same model), KLUE-NER entity F1 `0.829`, CrossRE entity F1 `0.782` and relation F1 `0.323`, with **0.04%** combined unsupported facts (**302×** lower than v1, **36×** lower than v4) at 2.2× lower AI cost. |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v8` default; `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included) and pipelines with `ExtractionStrategy` (`grounded_v9` default; `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
 
 ## Quick Start
 
@@ -103,7 +103,7 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
   -F 'options={
     "schema_mode": "hybrid",
     "output_format": "property_graph",
-    "extraction_strategy": "grounded_v8",
+    "extraction_strategy": "grounded_v9",
     "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash-lite" }
   }'
 ```
@@ -193,11 +193,11 @@ for seg in &doc.segments {
 
 ## How It Works
 
-Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v8` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose gets two model passes: Pass 1 extracts, and Pass 2 gleans what it missed and critiques what it got wrong. Every fact from either pass is then checked against its evidence before `closure_v5` adds the links the schema implies, and a zero-call hygiene pass merges name variants and drops self-loops. Short prose gets one last call that lists the relations still missing, and Rust keeps only those whose two ends sit close together: the same sentence when a person is involved, two sentences otherwise. When two speech hearings spell a person's name differently, a third hearing breaks the tie.
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v9` strategy sends each part of the input down the cheapest path that can prove it. Rust handles tables and declarative sentences on its own. Residual prose gets two model passes: Pass 1 extracts, and Pass 2 gleans what it missed and critiques what it got wrong. Every fact from either pass is then checked against its evidence before `closure_v5` adds the links the schema implies, and a zero-call hygiene pass merges name variants and drops self-loops. Short prose gets one last call that lists the relations still missing, and Rust keeps only those whose two ends sit close together: the same sentence when a person is involved, two sentences otherwise. When two speech hearings spell a person's name differently, a third hearing breaks the tie. Last, a name the text only writes inside a longer name (`Canada` in `Liberal Party of Canada`) is folded back into it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
-  <img src="docs/assets/how-it-works-light.png" alt="grounded_v8 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers, a symbolic fast path, Pass 1 prose/media extraction checked by a second hearing for speech, with a third hearing for disputed person names, and a Pass 2 gleaning and self-critic delta call; facts pass evidence verification with strict relation locality, closure_v5 graph closure, held facts with reasons, Union-Find resolution, a graph hygiene pass that merges name variants and holds self-loops and pronoun people, and a relation gleaning call kept only for nearby mentions (same sentence for people), into the output format" width="100%">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v9 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers, a symbolic fast path, Pass 1 prose/media extraction checked by a second hearing for speech, with a third hearing for disputed person names, and a Pass 2 gleaning and self-critic delta call; facts pass evidence verification with strict relation locality, closure_v5 graph closure, held facts with reasons, Union-Find resolution, a graph hygiene pass that merges name variants and holds self-loops and pronoun people, and a relation gleaning call kept only for nearby mentions (same sentence for people), and a nested-name check that holds names written only inside a longer name, into the output format" width="100%">
 </picture>
 
 <details>
@@ -215,8 +215,9 @@ Identical requests are served from a BLAKE3 result cache. On a miss, the default
 9. **Resolve & serialize.** Union-Find merges same-type names and short-form aliases. When every fact was proven by Rust, `property_graph` JSON is written straight from the arena with no intermediate copy. Otherwise the merged `OntologyIR` is written in the format you asked for.
 10. **Graph hygiene.** Before a model-assisted graph is written, Rust cleans it with zero AI calls. Anonymized initials keep only the initial (`A 씨` → `A`, `K기자` → `K`). A Person named only by a pronoun (`He`) goes to `held` with its relations. Same-type names that differ by a leading article or an initialism merge (`the United States`, `U.S.` → `United States`) and keep every surface form as an alias. Relations are re-pointed to the merged entity, self-loops go to `held`, and repeated relations collapse into one. Korean titles and stacked place names that the text writes next to a name become aliases copied from the source (`김` also answers to `김 선수`, `연방 하원` to `미국 연방 하원`). A possessive phrase gives the person it names (`박씨의 딸` → `박`), and `전`/`현` (former/current) before a title is not part of the name (`전 전 청장` → `전`).
 11. **Relation gleaning.** A prose document that fits one batch gets one more call. The model sees the numbered sentences and the verified graph and lists only the relations that are still missing, mostly document-level facts such as a city's state or country, an organization's country, or a nationality. Rust keeps a line only when its types fit the schema, both entities are already in the graph, and they are mentioned close together: in the same sentence when one end is a person (born in, works for, studied at), at most two sentences apart for places and organizations.
+12. **Nested names.** Named-entity annotation is flat: the longest name wins. A name the text only ever writes inside a longer extracted name is part of that name, not a mention of its own, so it goes to `held` with the relations that need it (`Canada` inside `Liberal Party of Canada`, `인천` inside `인천국제공항`). A name the text also writes on its own anywhere is kept. Zero AI calls.
 
-Earlier strategies stay registered as baselines: `grounded_v7` (the same pipeline with a two-sentence window for every gleaned relation, no tie-break hearing and no possessive or former/current aliases), `grounded_v6` (no relation gleaning, Korean boundary aliases or near-match second hearing), `grounded_v5` (no graph hygiene, alphabetical JSONL columns), `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
+Earlier strategies stay registered as baselines: `grounded_v8` (the same pipeline without the nested-name check), `grounded_v7` (the same pipeline with a two-sentence window for every gleaned relation, no tie-break hearing and no possessive or former/current aliases), `grounded_v6` (no relation gleaning, Korean boundary aliases or near-match second hearing), `grounded_v5` (no graph hygiene, alphabetical JSONL columns), `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
 
 Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`. New versions ship through `scripts/next_version.sh` (see [Development](#development)).
 
@@ -247,7 +248,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v8",
+    "extraction_strategy": "grounded_v9",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -337,7 +338,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v8",
+    "extraction_strategy": "grounded_v9",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -381,7 +382,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v8",
+    "extraction_strategy": "grounded_v9",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -476,22 +477,22 @@ Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"
 > [!NOTE]
 > We're still improving the extraction algorithms, and we update the scores below whenever a release moves them, so expect them to keep going up. Full results and methodology are in [docs/benchmark-results.md](docs/benchmark-results.md).
 
-### Accuracy, Quality Index & Cold-Cache Efficiency (`grounded_v8` vs `grounded_v7` vs `grounded_v6` vs `grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
+### Accuracy, Quality Index & Cold-Cache Efficiency (`grounded_v9` vs `grounded_v8` vs `grounded_v7` vs `grounded_v6` vs `grounded_v5` vs `grounded_v4` vs `grounded_v3` vs `grounded_v2` vs `map_reduce_v1`)
 
-Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v8`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **under 6 s**, achieving a conservative **Quality Index `Q = 470,128.9×` over `map_reduce_v1`** (`312.9×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 11,919.2×` over `grounded_v2` / `2,182,279.6×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,465 emitted. Every number below, cold latency included, comes out the same on every rerun: replays run on a virtual clock that counts the recorded model latency plus local compute charged from each document's allocation count and ffmpeg work.
+Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** across 6 categories — 110 EN/KO prose & long reports, 40 structured CSV/TSV/JSON/JSONL/YAML/XML/HTML/TOML/Markdown docs, 31 adversarial prompt-injection/spoof/coref/bilingual docs, 15 images, 15 audio, and 15 video; **46,507 gold facts**; `dev` split has 38 docs) with offline deterministic replay of real OpenRouter responses (frozen prices in `bench/prices.toml`, cache disabled). **`grounded_v9`** is the default strategy and passes all `--accuracy --efficiency --check` gates in **under 6 s**, achieving a conservative **Quality Index `Q = 473,667.7×` over `map_reduce_v1`** (`315.3×` over `grounded_v2`, using the 95% Rule-of-Three UFR upper bound so zero-hallucination runs never divide by zero) and **Efficiency Index `E = 11,917.3×` over `grounded_v2` / `2,181,923.0×` over `map_reduce_v1`** with **0 unsupported facts** out of 46,462 emitted. Every number below, cold latency included, comes out the same on every rerun: replays run on a virtual clock that counts the recorded model latency plus local compute charged from each document's allocation count and ffmpeg work.
 
-| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | `grounded_v5` (v5) | `grounded_v6` (v6) | `grounded_v7` (v7) | **`grounded_v8` (default)** |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) | **0.0000%** (0 / 46,418) | **0.0000%** (0 / 46,434) | **0.0000%** (0 / 46,454) | **0.0000%** (0 / 46,465) |
-| **Entity F1** | 0.732 | 0.938 | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | **0.993** (P 0.992 / R 0.993) | **0.993** (P 0.992 / R 0.993) |
-| **Relation F1** | 0.668 | 0.879 | 0.975 (P 0.977 / R 0.973) | 0.975 (P 0.977 / R 0.974) | 0.975 (P 0.977 / R 0.973) | **0.991** (P 0.992 / R 0.989) | **0.991** (P **0.992** / R **0.990**) | **0.991** (P **0.992** / R **0.990**) |
-| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000326 ($0.0737 total, 129 calls) | $0.000762 ($0.1723 total, 137 calls) |
-| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **2 ms** (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,968 ms) |
-| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** | **0.54 MiB** | 0.55 MiB | 0.55 MiB | 0.55 MiB |
-| **Quality Index (`Q` vs v1)** | 1.0× | 2,003× | 164,962× | 165,000× | 164,962.6× *(109.8× vs v2)* | 441,293.6× *(293.7× vs v2)* | 456,252.8× *(303.7× vs v2)* | **470,128.9×** *(312.9× vs v2)* |
-| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **86,131.4** *(vs v2)* / **15,769,701.1** *(vs v1)* | 38,834.1 *(vs v2)* / 7,110,081.4 *(vs v1)* | 30,536.7 *(vs v2)* / 5,590,935.3 *(vs v1)* | 29,886.7 *(vs v2)* / 5,471,919.1 *(vs v1)* | 28,012.4 *(vs v2)* / 5,128,757.0 *(vs v1)* | 11,919.2 *(vs v2)* / 2,182,279.6 *(vs v1)* |
+| Metric | `map_reduce_v1` (v1) | `grounded_v2` (v2 baseline) | `grounded_v3` (v3) | `grounded_v4` (v4) | `grounded_v5` (v5) | `grounded_v6` (v6) | `grounded_v7` (v7) | `grounded_v8` (v8) | **`grounded_v9` (default)** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Unsupported Fact Rate (UFR)** | 2.2513% (503 / 22,343) | 0.0178% (7 / 39,381) | **0.0000%** (0 / 46,420) | **0.0000%** (0 / 46,427) | **0.0000%** (0 / 46,418) | **0.0000%** (0 / 46,434) | **0.0000%** (0 / 46,454) | **0.0000%** (0 / 46,465) | **0.0000%** (0 / 46,462) |
+| **Entity F1** | 0.732 | 0.938 | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | 0.992 (P 0.992 / R 0.993) | **0.993** (P 0.992 / R 0.993) | **0.993** (P 0.992 / R 0.993) | **0.993** (P 0.992 / R 0.993) |
+| **Relation F1** | 0.668 | 0.879 | 0.975 (P 0.977 / R 0.973) | 0.975 (P 0.977 / R 0.974) | 0.975 (P 0.977 / R 0.973) | **0.991** (P 0.992 / R 0.989) | **0.991** (P **0.992** / R **0.990**) | **0.991** (P **0.992** / R **0.990**) | **0.991** (P **0.992** / R **0.990**) |
+| **AI Cost / Document** | $0.035729 | $0.001621 | **$0.000173** ($0.0392 total, 95 calls) | $0.000234 ($0.0528 total, 95 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000306 ($0.0692 total, 113 calls) | $0.000326 ($0.0737 total, 129 calls) | $0.000762 ($0.1723 total, 137 calls) | $0.000762 ($0.1723 total, 137 calls) |
+| **Cold p50 Latency** | 36,462 ms | 9,989 ms | **2 ms** (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,541 ms) | 4 ms (p95: 10,968 ms) | 4 ms (p95: 10,968 ms) |
+| **Peak Heap / Document** | 2.68 MiB | 1.18 MiB | **0.54 MiB** | **0.54 MiB** | **0.54 MiB** | 0.55 MiB | 0.55 MiB | 0.55 MiB | 0.55 MiB |
+| **Quality Index (`Q` vs v1)** | 1.0× | 2,003× | 164,962× | 165,000× | 164,962.6× *(109.8× vs v2)* | 441,293.6× *(293.7× vs v2)* | 456,252.8× *(303.7× vs v2)* | 470,128.9× *(312.9× vs v2)* | **473,667.7×** *(315.3× vs v2)* |
+| **Efficiency Index (`E`)** | 1.0 | 479.7 *(on v2.0)* | **86,131.4** *(vs v2)* / **15,769,701.1** *(vs v1)* | 38,834.1 *(vs v2)* / 7,110,081.4 *(vs v1)* | 30,536.7 *(vs v2)* / 5,590,935.3 *(vs v1)* | 29,886.7 *(vs v2)* / 5,471,919.1 *(vs v1)* | 28,012.4 *(vs v2)* / 5,128,757.0 *(vs v1)* | 11,919.2 *(vs v2)* / 2,182,279.6 *(vs v1)* | 11,917.3 *(vs v2)* / 2,181,923.0 *(vs v1)* |
 
-| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v8` Ent / Rel F1 (UFR)** |
+| Category (`test` split, v3.0.0) | Docs | `grounded_v2` Ent / Rel F1 (UFR) | **`grounded_v9` Ent / Rel F1 (UFR)** |
 |---|---:|---:|---:|
 | **`adversarial`** *(prompt injections, spoofs, boilerplate, coref, EN+KO)* | 31 | 0.977 / 0.965 (**0.000%**) | **0.991** / **0.984** (**0.000%**) |
 | **`structured`** *(CSV, TSV, JSON, JSONL, YAML, XML, HTML, TOML, MD)* | 40 | 0.937 / 0.917 (**0.000%**) | **0.997** / **0.997** (**0.000%**) |
@@ -501,25 +502,26 @@ Measured on `datasets/gold` **v3.0.0** (**226 self-authored test documents** acr
 | **`video`** *(multi-slide MP4 + narration, cross-modal recovery)* | 15 | 0.967 / 0.809 (2.041%) | **0.992** / **0.970** (**0.000%**) |
 
 ```bash
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v8 --check
+cargo run --release --bin ontology_bench -- --accuracy --efficiency --strategy grounded_v9 --check
 ```
 
-### Public Benchmarks (Re-DocRED · KLUE-NER)
+### Public Benchmarks (Re-DocRED · KLUE-NER · CrossRE)
 
-The gold set above was written for this project. To test generalization on real-world prose nobody here authored, we score every strategy on **100 human-annotated documents from two established public benchmarks**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations) and 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities). Documents are taken in file order, never cherry-picked. Real OpenRouter responses are recorded once into `datasets/open/cassettes` and replayed offline.
+The gold set above was written for this project. To test generalization on real-world prose nobody here authored, we score every strategy on **150 human-annotated documents from three established public benchmarks**: the first 60 English Wikipedia documents of the [Re-DocRED](https://github.com/tonytan48/Re-DocRED) test set (666 entities, 641 relations), 200 Korean sentences from [KLUE-NER](https://github.com/KLUE-benchmark/KLUE) dev, five per document (331 entities), and 250 English Wikipedia sentences from [CrossRE](https://github.com/mainlp/CrossRE) test across politics, natural science, music, literature and AI, five per document (790 entities, 145 relations). Documents are taken in file order, never cherry-picked. Real OpenRouter responses are recorded once into `datasets/open/cassettes` and replayed offline.
 
-| Strategy | Re-DocRED Entity F1 | Re-DocRED Relation F1 | KLUE-NER Entity F1 | Relaxed Entity F1 (EN / KO) | Unsupported facts | AI cost / doc |
-|---|---:|---:|---:|---:|---:|---:|
-| `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.756 / 0.814 | 10.73% | $0.005606 |
-| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.752 / 0.691 | **0.00%** | **$0.000177** |
-| `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.754 / 0.691 | **0.00%** | **$0.000177** |
-| `grounded_v4` (v4) | 0.865 | 0.507 | 0.771 | 0.877 / 0.847 | 1.82% *(0.00% KO)* | $0.001434 |
-| `grounded_v5` (v5) | 0.866 | 0.512 | 0.783 | 0.880 / 0.848 | 0.07% *(0.00% KO)* | $0.002437 |
-| `grounded_v6` (v6) | **0.867** | 0.515 | 0.793 | **0.882 / 0.848** | 0.07% *(0.00% KO)* | $0.002437 |
-| `grounded_v7` (v7) | **0.867** | 0.544 | 0.811 | **0.882 / 0.848** | 0.06% *(0.00% KO)* | $0.002893 |
-| **`grounded_v8` (default)** | **0.867** | **0.549** | **0.817** | **0.882 / 0.848** | 0.06% *(0.00% KO)* | $0.002893 |
+| Strategy | Re-DocRED Entity F1 | Re-DocRED Relation F1 | KLUE-NER Entity F1 | CrossRE Entity F1 | CrossRE Relation F1 | Relaxed Entity F1 (Re-DocRED / KLUE / CrossRE) | Unsupported facts | AI cost / doc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `map_reduce_v1` (v1) | 0.711 | 0.256 | 0.696 | 0.748 | 0.303 | 0.756 / 0.814 / 0.769 | 10.78% | $0.006825 |
+| `grounded_v2` (v2) | 0.695 | 0.241 | 0.553 | 0.685 | 0.214 | 0.752 / 0.691 / 0.735 | **0.00%** | $0.000199 |
+| `grounded_v3` (v3) | 0.697 | 0.240 | 0.553 | 0.685 | 0.214 | 0.754 / 0.691 / 0.735 | **0.00%** | **$0.000198** |
+| `grounded_v4` (v4) | 0.865 | 0.507 | 0.771 | 0.780 | 0.329 | 0.877 / 0.847 / **0.810** | 1.27% *(0.00% KO)* | $0.001561 |
+| `grounded_v5` (v5) | 0.866 | 0.512 | 0.783 | 0.777 | **0.338** | 0.880 / 0.848 / 0.804 | 0.04% *(0.00% KO)* | $0.002595 |
+| `grounded_v6` (v6) | 0.867 | 0.515 | 0.793 | 0.776 | 0.337 | 0.882 / 0.848 / 0.803 | 0.04% *(0.00% KO)* | $0.002595 |
+| `grounded_v7` (v7) | 0.867 | 0.544 | 0.811 | 0.776 | 0.303 | 0.882 / 0.848 / 0.803 | 0.03% *(0.00% KO)* | $0.003128 |
+| `grounded_v8` (v8) | 0.867 | 0.549 | 0.817 | 0.776 | 0.312 | 0.882 / 0.848 / 0.803 | 0.03% *(0.00% KO)* | $0.003128 |
+| **`grounded_v9` (default)** | **0.872** | **0.558** | **0.829** | **0.782** | 0.323 | **0.885 / 0.851** / 0.809 | 0.04% *(0.00% KO)* | $0.003128 |
 
-Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). Using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`), **`grounded_v8`** makes the same calls as `grounded_v7` on text and filters what they return more strictly: a gleaned relation with a person at one end must sit inside one sentence, and Korean possessive and former/current phrases give the bare name as an alias. Against `grounded_v7` it lifts **Re-DocRED Relation F1 `0.544` → `0.549` (2.1× v1)** (precision `0.561` → `0.574`, recall `0.527` → `0.526`) and **KLUE-NER Entity F1 `0.811` → `0.817` (+0.121 vs v1)**, keeps **Re-DocRED Entity F1 `0.867`**, and still emits a single unsupported fact, now out of 1,628 (**175× below `map_reduce_v1`**, `0.00%` on KLUE-NER), at the same cost, **1.9× lower** than `map_reduce_v1`.
+Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). CrossRE labels are mapped onto the same nine-relation schema: its `physical`, `part-of` and `role` links between people, organizations and places become `WITHIN`, `LOCATED_IN`, `WORKS_FOR` and `SUBSIDIARY_OF`, and every other label is dropped, so a correct birthplace or nationality there still counts against precision. Using the **exact same text model as `map_reduce_v1`** (`google/gemini-3-flash-preview`), **`grounded_v9`** makes the same calls as `grounded_v8` and adds one zero-call check: a name the text only writes inside a longer name (`Canada` in `Liberal Party of Canada`) is held with its relations. Against `grounded_v8` it lifts every public score: **Re-DocRED Relation F1 `0.549` → `0.558` (2.2× v1)** (precision `0.574` → `0.594`), Re-DocRED Entity F1 `0.867` → `0.872`, **KLUE-NER Entity F1 `0.817` → `0.829` (+0.133 vs v1)**, and CrossRE Entity / Relation F1 `0.776` / `0.312` → `0.782` / `0.323`. It still emits a single unsupported fact, out of 2,801 (**302× below `map_reduce_v1`**, `0.00%` on KLUE-NER and CrossRE), at **2.2× lower cost** than `map_reduce_v1`.
 
 ```bash
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
@@ -664,8 +666,8 @@ cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & sc
 A new extraction strategy becomes the default only when it beats the current one on **both** the synthetic gold set and the public set. `scripts/next_version.sh` enforces that:
 
 ```bash
-scripts/next_version.sh gate grounded_v8     # replays both benchmarks; exits 1 unless the candidate wins both
-scripts/next_version.sh promote grounded_v8  # gate, then make it the default and rewrite the benchmark records
+scripts/next_version.sh gate grounded_v9     # replays both benchmarks; exits 1 unless the candidate wins both
+scripts/next_version.sh promote grounded_v9  # gate, then make it the default and rewrite the benchmark records
 scripts/next_version.sh verify               # the default beats the previous version, docs and figure match
 ```
 
@@ -692,7 +694,7 @@ A strategy wins a benchmark when its mean per-category F1 is strictly higher, no
 │   ├── cache/               # BLAKE3-keyed LRU cache
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
-│   ├── pipeline/            # grounded_v8 (default), grounded_v7, grounded_v6, grounded_v5, grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
+│   ├── pipeline/            # grounded_v9 (default), grounded_v8, grounded_v7, grounded_v6, grounded_v5, grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
 │   ├── preprocess/          # Modality detection, media and document preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser

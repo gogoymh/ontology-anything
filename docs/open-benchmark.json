@@ -771,6 +771,102 @@
           "ufr": 0.000836
         }
       }
+    },
+    {
+      "strategy": "grounded_v9",
+      "ai_calls": 449,
+      "cost_usd_per_doc": 0.003128,
+      "by_category": {
+        "crossre": {
+          "docs": 50,
+          "gold_entities": 790,
+          "gold_relations": 145,
+          "entities": {
+            "tp": 640,
+            "fp": 207,
+            "fn": 150,
+            "precision": 0.755608,
+            "recall": 0.810127,
+            "f1": 0.781918
+          },
+          "entities_relaxed": {
+            "tp": 662,
+            "fp": 185,
+            "fn": 128,
+            "precision": 0.781582,
+            "recall": 0.837975,
+            "f1": 0.808797
+          },
+          "relations": {
+            "tp": 87,
+            "fp": 307,
+            "fn": 58,
+            "precision": 0.220812,
+            "recall": 0.6,
+            "f1": 0.32282
+          },
+          "output_facts": 1241,
+          "unsupported": 0,
+          "ufr": 0.0
+        },
+        "klue_ner": {
+          "docs": 40,
+          "gold_entities": 331,
+          "gold_relations": 0,
+          "entities": {
+            "tp": 264,
+            "fp": 42,
+            "fn": 67,
+            "precision": 0.862745,
+            "recall": 0.797583,
+            "f1": 0.828885
+          },
+          "entities_relaxed": {
+            "tp": 271,
+            "fp": 35,
+            "fn": 60,
+            "precision": 0.885621,
+            "recall": 0.818731,
+            "f1": 0.850863
+          },
+          "relations": null,
+          "output_facts": 391,
+          "unsupported": 0,
+          "ufr": 0.0
+        },
+        "redocred": {
+          "docs": 60,
+          "gold_entities": 666,
+          "gold_relations": 641,
+          "entities": {
+            "tp": 553,
+            "fp": 49,
+            "fn": 113,
+            "precision": 0.918605,
+            "recall": 0.83033,
+            "f1": 0.87224
+          },
+          "entities_relaxed": {
+            "tp": 561,
+            "fp": 41,
+            "fn": 105,
+            "precision": 0.931894,
+            "recall": 0.842342,
+            "f1": 0.884858
+          },
+          "relations": {
+            "tp": 337,
+            "fp": 230,
+            "fn": 304,
+            "precision": 0.594356,
+            "recall": 0.525741,
+            "f1": 0.557947
+          },
+          "output_facts": 1169,
+          "unsupported": 1,
+          "ufr": 0.000855
+        }
+      }
     }
   ]
 }
