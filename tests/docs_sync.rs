@@ -29,7 +29,7 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v11" {
+    if d == "grounded_v12" {
         assert!(readme.contains("**Pass 2: glean and critique.**"));
         assert!(readme.contains("`closure_v5`"));
         assert!(readme.contains("**Media consensus.**"));
@@ -43,6 +43,7 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("**Nested names, mention review & zero-UFR grounding gate.**"));
         assert!(readme.contains("`Canada` inside `Liberal Party of Canada`"));
         assert!(readme.contains("`Engineer Ingrid Holm`"));
+        assert!(readme.contains("**Stage-4 adversarial evidence adjudication.**"));
         assert!(readme.contains("scripts/next_version.sh"));
     }
 }
@@ -53,7 +54,7 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v11" {
+    if d == "grounded_v12" {
         assert!(skill.contains("Pass 2"));
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
@@ -65,6 +66,7 @@ fn skill_names_the_default_strategy() {
         assert!(skill.contains("inside a longer extracted name"));
         assert!(skill.contains("leading title"));
         assert!(skill.contains("three consecutive sentences"));
+        assert!(skill.contains("Stage-4 adversarial evidence adjudicator"));
     }
 }
 
@@ -74,7 +76,7 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v11" {
+    if d == "grounded_v12" {
         for stage in [
             "Pass 1 · extract",
             "Pass 2 · glean &amp; critic",
@@ -83,9 +85,8 @@ fn how_it_works_figure_shows_the_default_strategy() {
             "source-ordered",
             "second hearing",
             "transcript-only 3rd hearing settles disputes",
-            "Relation gleaning",
-            "share a sentence (people)",
-            "same discourse component",
+            "Glean &amp; adjudicate",
+            "Stage-4 adversarial critic",
             "Pronouns, nested &amp; ungrounded go to held",
         ] {
             assert!(html.contains(stage), "figure lacks {stage}");

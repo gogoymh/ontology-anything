@@ -781,6 +781,46 @@ pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> Hea
     }
 }
 
+/// v12 extension of [`deterministic_mapping`]: resolves `<qualifier> <entity_alias>` headers
+/// (e.g. `office city`, `hq city`, `headquarters location`, `branch city`) deterministically
+/// to the matching entity type when no exact or property rule claimed the column.
+pub fn deterministic_mapping_v12(headers: &[String], schema: &OntologySchema) -> HeaderMapping {
+    let mut mapping = deterministic_mapping(headers, schema);
+    const QUALIFIERS: &[&str] = &[
+        "office",
+        "hq",
+        "headquarters",
+        "branch",
+        "home",
+        "work",
+        "base",
+        "main",
+        "primary",
+        "site",
+        "hub",
+        "regional",
+        "local",
+    ];
+    let aliases = type_aliases(schema);
+    for (i, h) in headers.iter().enumerate() {
+        if mapping.columns[i].is_some() {
+            continue;
+        }
+        let n = normalize(h);
+        if let Some((prefix, suffix)) = n.split_once(' ') {
+            if QUALIFIERS.contains(&prefix) {
+                for (ty, names) in &aliases {
+                    if names.iter().any(|a| a == suffix) {
+                        mapping.columns[i] = Some(ColumnRole::EntityName(ty.clone()));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    mapping
+}
+
 fn header_prop(schema: &OntologySchema, ty: &str, norm: &str) -> String {
     schema
         .entity_types

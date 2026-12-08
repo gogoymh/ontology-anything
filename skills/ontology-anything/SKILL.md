@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v11` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v12` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,8 +51,9 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v11`. Rust parses tables and plain declarative
-sentences itself (preserving exact Korean stems, including conjunction clauses, without double-stripping particles).
+The default strategy is `grounded_v12`. Rust parses tables (including qualified `<qualifier> <alias>`
+headers like `office city` and `hq city`) and plain declarative sentences itself (preserving exact
+Korean stems, conjunction clauses, and clause boundaries without greedy cross-comma capture).
 Other prose gets two model passes: Pass 1 extracts, then Pass 2
 gleans what was missed (`+E`, `+R`) and rejects wrong facts (`-E`, `-R`) in one
 delta call. Every fact, Pass 2 additions included, must appear in the source, and
@@ -65,21 +66,25 @@ type to `held`. Korean titles and stacked place/org prefixes across scripts beco
 copied from the text (`김` also answers to `김 선수`, `Air Force Institute of Technology` to `U.S. Air Force Institute of Technology`),
 a leading title on a person's name gives the bare name (`Engineer Ingrid Holm` -> `Ingrid Holm`),
 a possessive phrase gives the person it names (`박씨의 딸` -> `박`), and `전`/`현` before a title
-is not part of the name. A short prose document then gets one relation-gleaning call that lists
+is not part of the name. A short prose document then gets a relation-gleaning call that lists
 missing relations; one with a person at either end is kept only when both names share a sentence,
 `WITHIN` keeps a two-sentence window, and other cross-sentence links require both sentences to belong
 to the same discourse component (shared entity chain or anaphoric continuation). For audio and video,
 a non-person name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`).
 Any disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
-it shares with a full-size model wins, and with no such majority the name stays in `held`. Last, a name
+it shares with a full-size model wins, and with no such majority the name stays in `held`. Next, a name
 the text only writes inside a longer extracted name (`Canada` in `Liberal Party of
 Canada`) is part of that name, not an entity of its own: it moves to `held` with its
 relations, while a name written on its own is kept; multilingual boundary aliases (geographic descriptors,
 possessive facilities, Korean address/regional/jurisdictional forms, parenthetical acronyms) are copied
 verbatim, reflexive demonym `WITHIN` loops are dropped, and any relation whose endpoints do not co-occur
-within three consecutive sentences moves to `held`.
+within three consecutive sentences moves to `held`. Finally, a Stage-4 adversarial evidence adjudicator
+audits the post-glean prose graph: graph-degree-guarded `-E` pruning moves unanchored non-entity
+`Organization` false positives (works, journals, events, TV shows, or lowercase descriptive phrases) to
+`held`, while targeted `-R` adjudication prunes unsupported biographical relations, cross-sentence
+`LOCATED_IN`/`WORKS_FOR` co-occurrence guesses, and distant `WITHIN` links before a final zero-UFR check.
 
-Older strategies (`grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+Older strategies (`grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v4`, or with
 `"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
 

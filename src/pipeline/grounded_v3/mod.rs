@@ -87,6 +87,11 @@ pub struct GroundedV3Config {
     /// Use a lightweight verbatim-transcript-only prompt for the third tie-break hearing
     /// (avoids full ontology reasoning tokens on `gemini-3.5-flash`). Off for v3-v10.
     pub tie_break_transcript_only: bool,
+    /// Prevent greedy cross-comma object capture in Korean symbolic templates. Off for v3-v11.
+    pub v12_symbolic_fixes: bool,
+    /// Deterministically map `<qualifier> <entity_alias>` table headers (e.g. `office city`,
+    /// `hq city`). Off for v3-v11; `grounded_v12` turns it on.
+    pub v12_structured_headers: bool,
 }
 
 impl Default for GroundedV3Config {
@@ -112,6 +117,8 @@ impl Default for GroundedV3Config {
             tie_break_all_types: false,
             v11_symbolic_fixes: false,
             tie_break_transcript_only: false,
+            v12_symbolic_fixes: false,
+            v12_structured_headers: false,
         }
     }
 }
@@ -1068,7 +1075,13 @@ impl GroundedV3Strategy {
         let mut mappings: Vec<structured::HeaderMapping> = parsed
             .tables
             .iter()
-            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .map(|t| {
+                if self.cfg.v12_structured_headers {
+                    structured::deterministic_mapping_v12(&t.headers, schema)
+                } else {
+                    structured::deterministic_mapping(&t.headers, schema)
+                }
+            })
             .collect();
 
         // Optional single LLM header-mapping call only if unresolved headers or ambiguous pairs exist
@@ -1284,11 +1297,12 @@ impl GroundedV3Strategy {
         // Step 1: Schema-compiled neuro-symbolic fast path
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
         if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict {
-            let sym = symbolic::extract_sentences_with_flags(
+            let sym = symbolic::extract_sentences_with_v12_flags(
                 &all_sents,
                 schema,
                 self.cfg.fix_ko_particle_strip,
                 self.cfg.v11_symbolic_fixes,
+                self.cfg.v12_symbolic_fixes,
             );
             let mut sym_ent_idx: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {
