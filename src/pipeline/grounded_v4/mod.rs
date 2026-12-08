@@ -144,6 +144,9 @@ impl GroundedV4Strategy {
             second_hearing_relations: false,
             tie_break_model: None,
             fix_ko_particle_strip: false,
+            tie_break_all_types: false,
+            v11_symbolic_fixes: false,
+            tie_break_transcript_only: false,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),

@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v10` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v11` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,8 +51,8 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v10`. Rust parses tables and plain declarative
-sentences itself (preserving exact Korean stems without double-stripping particles).
+The default strategy is `grounded_v11`. Rust parses tables and plain declarative
+sentences itself (preserving exact Korean stems, including conjunction clauses, without double-stripping particles).
 Other prose gets two model passes: Pass 1 extracts, then Pass 2
 gleans what was missed (`+E`, `+R`) and rejects wrong facts (`-E`, `-R`) in one
 delta call. Every fact, Pass 2 additions included, must appear in the source, and
@@ -70,13 +70,16 @@ missing relations; one with a person at either end is kept only when both names 
 `WITHIN` keeps a two-sentence window, and other cross-sentence links require both sentences to belong
 to the same discourse component (shared entity chain or anaphoric continuation). For audio and video,
 a non-person name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`).
-A person's name they spell differently goes to a third hearing: the spelling it shares with a
-full-size model wins, and with no such majority the name stays in `held`. Last, a name
+Any disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
+it shares with a full-size model wins, and with no such majority the name stays in `held`. Last, a name
 the text only writes inside a longer extracted name (`Canada` in `Liberal Party of
 Canada`) is part of that name, not an entity of its own: it moves to `held` with its
-relations. A name the text also writes on its own is kept.
+relations, while a name written on its own is kept; multilingual boundary aliases (geographic descriptors,
+possessive facilities, Korean address/regional/jurisdictional forms, parenthetical acronyms) are copied
+verbatim, reflexive demonym `WITHIN` loops are dropped, and any relation whose endpoints do not co-occur
+within three consecutive sentences moves to `held`.
 
-Older strategies (`grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+Older strategies (`grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v4`, or with
 `"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
 

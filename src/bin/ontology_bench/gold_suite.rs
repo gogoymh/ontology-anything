@@ -33,6 +33,7 @@ use ontology_engine::pipeline::grounded_v7::{GroundedV7Config, GroundedV7Strateg
 use ontology_engine::pipeline::grounded_v8::{GroundedV8Config, GroundedV8Strategy};
 use ontology_engine::pipeline::grounded_v9::{GroundedV9Config, GroundedV9Strategy};
 use ontology_engine::pipeline::grounded_v10::{GroundedV10Config, GroundedV10Strategy};
+use ontology_engine::pipeline::grounded_v11::{GroundedV11Config, GroundedV11Strategy};
 use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
@@ -463,6 +464,12 @@ async fn run_doc(
     }
     let v10 = Arc::new(GroundedV10Strategy::new(g10cfg));
     lane.engine.register_strategy(v10.clone());
+    let mut g11cfg = GroundedV11Config::default();
+    if let Some(t) = a.threshold {
+        g11cfg.v10.v9.v8.v7.v6.v5.confidence_threshold = t;
+    }
+    let v11 = Arc::new(GroundedV11Strategy::new(g11cfg));
+    lane.engine.register_strategy(v11.clone());
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     let allocs_base = heap::allocs();
@@ -517,7 +524,9 @@ async fn run_doc(
         serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string()))
     });
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v10" {
+    let stats = if a.strategy == "grounded_v11" {
+        v11.take_stats().pop()
+    } else if a.strategy == "grounded_v10" {
         v10.take_stats().pop()
     } else if a.strategy == "grounded_v9" {
         v9.take_stats().pop()
@@ -1372,7 +1381,8 @@ fn verdict(a: &Args) {
         || a.strategy == "grounded_v7"
         || a.strategy == "grounded_v8"
         || a.strategy == "grounded_v9"
-        || a.strategy == "grounded_v10")
+        || a.strategy == "grounded_v10"
+        || a.strategy == "grounded_v11")
         && baseline_v2.is_some()
     {
         ("v2", baseline_v2.as_ref())
@@ -1622,7 +1632,7 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 10] = [
+const COMPARE_STRATEGIES: [&str; 11] = [
     "map_reduce_v1",
     "grounded_v2",
     "grounded_v3",
@@ -1633,6 +1643,7 @@ const COMPARE_STRATEGIES: [&str; 10] = [
     "grounded_v8",
     "grounded_v9",
     "grounded_v10",
+    "grounded_v11",
 ];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 

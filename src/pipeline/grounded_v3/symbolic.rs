@@ -319,6 +319,15 @@ pub fn extract_sentences_with_opts(
     schema: &OntologySchema,
     preserve_ko_stems: bool,
 ) -> SymbolicResult {
+    extract_sentences_with_flags(sentences, schema, preserve_ko_stems, false)
+}
+
+pub fn extract_sentences_with_flags(
+    sentences: &[(&str, usize)],
+    schema: &OntologySchema,
+    preserve_ko_stems: bool,
+    v11_symbolic_fixes: bool,
+) -> SymbolicResult {
     let cs = CompiledSchema::compile(schema);
     let mut res = SymbolicResult {
         outcomes: vec![SentenceOutcome::Residual; sentences.len()],
@@ -373,6 +382,7 @@ pub fn extract_sentences_with_opts(
                 &mut sent_ents,
                 &mut sent_rels,
                 preserve_ko_stems,
+                v11_symbolic_fixes,
             )
         } else {
             extract_english_sentence(
@@ -1366,6 +1376,7 @@ fn extract_korean_sentence(
     ents: &mut Vec<(String, String)>,
     rels: &mut Vec<(String, String, String, String, String)>,
     preserve_ko_stems: bool,
+    v11_symbolic_fixes: bool,
 ) -> bool {
     let noun = |raw| {
         if preserve_ko_stems {
@@ -1584,23 +1595,38 @@ fn extract_korean_sentence(
             for mid in ["는 모두 ", "은 모두 ", "는 ", "은 "] {
                 if let Some((ppl, org_raw)) = left.split_once(mid) {
                     if let Some((p1, p2)) = split_ko_and(ppl) {
+                        let clean_p1 = if v11_symbolic_fixes {
+                            noun(p1)
+                        } else {
+                            strip_ko_particle(p1)
+                        };
+                        let clean_p2 = if v11_symbolic_fixes {
+                            noun(p2)
+                        } else {
+                            strip_ko_particle(p2)
+                        };
+                        let clean_org = if v11_symbolic_fixes {
+                            noun(org_raw)
+                        } else {
+                            strip_ko_particle(org_raw)
+                        };
                         hit |= push_rel(
                             ents,
                             rels,
                             &cs.rel_works_for,
                             &cs.ty_person,
-                            strip_ko_particle(p1),
+                            clean_p1,
                             &cs.ty_org,
-                            strip_ko_particle(org_raw),
+                            clean_org,
                         );
                         hit |= push_rel(
                             ents,
                             rels,
                             &cs.rel_works_for,
                             &cs.ty_person,
-                            strip_ko_particle(p2),
+                            clean_p2,
                             &cs.ty_org,
-                            strip_ko_particle(org_raw),
+                            clean_org,
                         );
                         if hit {
                             return true;

@@ -144,7 +144,7 @@ const COUNTRY_DEMONYM_GROUPS: &[&[&str]] = &[
     &["afghanistan", "afghan"],
 ];
 
-fn demonym_group_id(name: &str) -> Option<usize> {
+pub fn demonym_group_id(name: &str) -> Option<usize> {
     let norm = verify::normalize(name);
     let stripped = norm.strip_prefix("the ").unwrap_or(&norm);
     for (gid, group) in COUNTRY_DEMONYM_GROUPS.iter().enumerate() {

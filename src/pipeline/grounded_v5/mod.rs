@@ -106,6 +106,12 @@ pub struct GroundedV5Config {
     pub tie_break_model: Option<String>,
     /// See `GroundedV3Config::fix_ko_particle_strip`. Off for v5-v9.
     pub fix_ko_particle_strip: bool,
+    /// See `GroundedV3Config::tie_break_all_types`. Off for v5-v10.
+    pub tie_break_all_types: bool,
+    /// See `GroundedV3Config::v11_symbolic_fixes`. Off for v5-v10.
+    pub v11_symbolic_fixes: bool,
+    /// See `GroundedV3Config::tie_break_transcript_only`. Off for v5-v10.
+    pub tie_break_transcript_only: bool,
 }
 
 impl Default for GroundedV5Config {
@@ -130,6 +136,9 @@ impl Default for GroundedV5Config {
             second_hearing_relations: false,
             tie_break_model: None,
             fix_ko_particle_strip: false,
+            tie_break_all_types: false,
+            v11_symbolic_fixes: false,
+            tie_break_transcript_only: false,
         }
     }
 }
@@ -168,6 +177,9 @@ impl GroundedV5Strategy {
             second_hearing_relations: cfg.second_hearing_relations,
             tie_break_model: cfg.tie_break_model.clone(),
             fix_ko_particle_strip: cfg.fix_ko_particle_strip,
+            tie_break_all_types: cfg.tie_break_all_types,
+            v11_symbolic_fixes: cfg.v11_symbolic_fixes,
+            tie_break_transcript_only: cfg.tie_break_transcript_only,
         };
         Self {
             cache: Arc::new(ChunkCache::new(cfg.chunk_cache_entries)),
@@ -242,10 +254,11 @@ impl GroundedV5Strategy {
             }
             return self.cfg.enable_symbolic_fast_path
                 && options.schema_mode == SchemaMode::Strict
-                && symbolic::extract_sentences_with_opts(
+                && symbolic::extract_sentences_with_flags(
                     &sents,
                     schema,
                     self.cfg.fix_ko_particle_strip,
+                    self.cfg.v11_symbolic_fixes,
                 )
                     .outcomes
                     .iter()
@@ -254,10 +267,11 @@ impl GroundedV5Strategy {
         if self.cfg.enable_symbolic_fast_path && options.schema_mode == SchemaMode::Strict {
             let sents = collect_prose_sentences(&text);
             if !sents.is_empty() {
-                let sym = symbolic::extract_sentences_with_opts(
+                let sym = symbolic::extract_sentences_with_flags(
                     &sents,
                     schema,
                     self.cfg.fix_ko_particle_strip,
+                    self.cfg.v11_symbolic_fixes,
                 );
                 if sym.outcomes.iter().all(|o| *o != SentenceOutcome::Residual) {
                     return true;
@@ -907,10 +921,11 @@ impl GroundedV5Strategy {
         let mut residual_sents: Vec<(&str, usize)> = Vec::new();
         if self.cfg.enable_symbolic_fast_path && mode == SchemaMode::Strict && !all_sents.is_empty()
         {
-            let sym = symbolic::extract_sentences_with_opts(
+            let sym = symbolic::extract_sentences_with_flags(
                 &all_sents,
                 &schema,
                 self.cfg.fix_ko_particle_strip,
+                self.cfg.v11_symbolic_fixes,
             );
             let mut sym_map: HashMap<(String, String), usize> = HashMap::new();
             for se in sym.entities {
