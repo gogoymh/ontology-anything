@@ -1,0 +1,13 @@
+{
+  "key": "ffd3237a0142c35702f77c51f9012e0f982f0782677309d6d64746479cf4cbd2",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "3878238ec726350b8d88fe8419605c27a256e2ac12f3dc633ffa3ae197f3decd",
+  "content": "E|e1|Person|Lincoln|s2\nE|e2|Person|William Rosecrans|s2\nE|e3|Person|McClellan|s2\nE|e4|Person|Ambrose Burnside|s2\nE|e5|Person|Tamsin Greig|s3\nE|e6|Person|Nicky Henson|s3\nE|e7|Person|Napoleon|s3\nE|e8|Person|Toby Jones|s3\nE|e9|Person|Squealer|s3\nE|e10|Person|Ralph Ineson|s3\nE|e11|Person|Boxer|s3\nE|e12|Person|Washington|s4\nE|e13|Person|John Adams|s4\nE|e14|Person|John Hancock|s4\nE|e15|Person|Benjamin Franklin|s4\nE|e16|Person|Einstein|s5\nE|e17|Organization|Charles-Ferdinand University|s5\nE|e18|Location|Prague|s5\nE|e19|Location|Austria|s5\nE|e20|Location|Austria-Hungary|s5\nE|e21|Location|Canada|s1\nE|e22|Location|Mexico|s1\nE|e23|Location|Greece|s1\nR|WORKS_FOR|e1|e2|s2\nR|WORKS_FOR|e3|e4|s2\nR|WORKS_FOR|e6|e7|s3\nR|WORKS_FOR|e8|e9|s3\nR|WORKS_FOR|e10|e11|s3\nR|WORKS_FOR|e12|A1|s4\nR|WORKS_FOR|e13|A1|s4\nR|WORKS_FOR|e14|A1|s4\nR|WORKS_FOR|e15|A1|s4\nR|WORKS_FOR|e16|e17|s5\nR|CITIZEN_OF|e16|e19|s5\nR|LOCATED_IN|e17|e18|s5\nR|WITHIN|e18|e20|s5\nR|WITHIN|e21|A2|s1\nR|WITHIN|e22|A2|s1\nR|WITHIN|e23|A2|s1",
+  "prompt_tokens": 736,
+  "cached_tokens": 0,
+  "completion_tokens": 578,
+  "latency_ms": 3057,
+  "reported_cost_usd": 0.0003048,
+  "recorded_at": "2026-12-08T00:45:12.007376+00:00"
+}

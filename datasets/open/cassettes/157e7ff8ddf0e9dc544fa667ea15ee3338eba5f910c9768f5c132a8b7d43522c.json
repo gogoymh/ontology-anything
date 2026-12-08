@@ -1,0 +1,13 @@
+{
+  "key": "157e7ff8ddf0e9dc544fa667ea15ee3338eba5f910c9768f5c132a8b7d43522c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d3cbbd50e0400f1531586b312e48f9c72ba72495c0f1c3af18076defa49eb829",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Unknown Person\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_6\",\n      \"properties\": {\n        \"name\": \"Unknown Organization\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 810,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1124,
+  "cached_tokens": 0,
+  "completion_tokens": 637,
+  "latency_ms": 4455,
+  "reported_cost_usd": 0.002473,
+  "recorded_at": "2026-12-08T00:40:04.322186+00:00"
+}

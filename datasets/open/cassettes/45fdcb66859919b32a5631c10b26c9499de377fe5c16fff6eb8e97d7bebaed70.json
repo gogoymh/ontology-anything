@@ -1,0 +1,13 @@
+{
+  "key": "45fdcb66859919b32a5631c10b26c9499de377fe5c16fff6eb8e97d7bebaed70",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "478be41cd52f9e08ef52bcbae5b9cd44cdc2658d6a3cd835588bd91523621106",
+  "content": "E|e1|Person|Jackson|s1\nE|e2|Organization|state department|s1\nE|e3|Location|Russia|s1,s3\nE|e4|Location|Spain|s1,s5,s6\nE|e5|Location|Turkey|s1\nE|e6|Location|United Kingdom|s1\nE|e7|Person|Solzhenitsyn|s3\nE|e8|Organization|Soviet Union|s3\nE|e9|Location|Russian|s3\nE|e10|Location|Ukraine|s3\nE|e11|Location|Belarus|s3\nE|e12|Location|Kazakhstan|s3\nE|e13|Location|Netherlands|s4\nE|e14|Location|Jaffna patam|s4\nE|e15|Location|Portugal|s4\nE|e16|Location|Portuguese Ceylon|s4\nE|e17|Location|Bombay|s4\nE|e18|Location|Tangier|s4\nE|e19|Location|England|s4\nE|e20|Person|Afonso|s4\nE|e21|Person|Catherine of Braganza|s4\nE|e22|Person|Charles II|s4\nE|e23|Person|Alfonso XII|s5\nE|e24|Location|Spanish|s5\nE|e25|Organization|Kingdom of Asturias|s5\nE|e26|Organization|Kingdom of León|s5,s6\nE|e27|Organization|Kingdom of Castile|s5,s6\nE|e28|Person|Alfonso|s5\nE|e29|Person|Urraca|s6\nE|e30|Organization|Kingdom of Galicia|s6\nE|e31|Person|Alfonso VI|s6\nR|WORKS_FOR|e1|e2|s1\nR|CITIZEN_OF|e7|e9|s3\nR|WORKS_FOR|e7|e8|s3\nR|WITHIN|e14|e16|s4\nR|CITIZEN_OF|e21|e15|s4\nR|CITIZEN_OF|e22|e19|s4\nR|CITIZEN_OF|e23|e24|s5\nR|WORKS_FOR|e23|e25|s5\nR|WORKS_FOR|e23|e26|s5\nR|WORKS_FOR|e23|e27|s5\nR|WORKS_FOR|e29|e27|s6\nR|WORKS_FOR|e29|e26|s6\nR|WORKS_FOR|e29|e30|s6\nR|CITIZEN_OF|e31|e4|s6",
+  "prompt_tokens": 1569,
+  "cached_tokens": 0,
+  "completion_tokens": 682,
+  "latency_ms": 4492,
+  "reported_cost_usd": 0.0028305,
+  "recorded_at": "2026-12-08T00:36:17.854865+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "21e1497876bee69c50c7021786003740cc346d90ab75d069b49cf1216f2a6565",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cfbf3acd3264ca0e79aa2ebffd21c3b0f5d8a341b9ee9c2b250a5241646f1649",
+  "content": "-E|E2\n-E|E10\n-E|E25\n+E|n1|Location|Russian|s3\n+E|n2|Location|Spanish|s5\n+E|n3|Location|Slav|s3\n+E|n4|Location|Slavic|s3\n+R|LOCATED_IN|E26|E4|s5\n+R|LOCATED_IN|E27|E4|s5,s6\n+R|LOCATED_IN|E28|E4|s5,s6\n+R|LOCATED_IN|E32|E4|s6\n+R|CITIZEN_OF|E8|E3|s3\n+R|CITIZEN_OF|E24|E4|s5\n+R|CITIZEN_OF|E31|E4|s6\n+R|CITIZEN_OF|E33|E4|s6\n-R|R2\n-R|R7\n-R|R8\n-R|R9\n-R|R10",
+  "prompt_tokens": 1907,
+  "cached_tokens": 0,
+  "completion_tokens": 257,
+  "latency_ms": 2223,
+  "reported_cost_usd": 0.0017245,
+  "recorded_at": "2026-12-08T00:36:27.068075+00:00"
+}

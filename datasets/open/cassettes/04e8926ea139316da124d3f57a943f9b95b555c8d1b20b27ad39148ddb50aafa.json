@@ -1,0 +1,13 @@
+{
+  "key": "04e8926ea139316da124d3f57a943f9b95b555c8d1b20b27ad39148ddb50aafa",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "02c8dd160840c362769625c27ca33cb34ba667459c2b731883d5209c6e8f1757",
+  "content": "E|e1|Person|Atwood|s5\nE|e2|Person|Graeme Gibson|s5\nE|e3|Organization|Rare Bird Club|s5\nE|e4|Organization|BirdLife International|s5\nE|e5|Person|Oldman|s6\nE|e6|Organization|Camerimage Film Festival|s6\nE|e7|Person|Krzysztof Kieślowski|s6\nR|WORKS_FOR|e1|e3|s5\nR|WORKS_FOR|e2|e3|s5\nR|WORKS_FOR|e3|e4|s5\nR|WORKS_FOR|e5|e6|s6\nR?|WORKS_FOR|e5|e7|s6",
+  "prompt_tokens": 741,
+  "cached_tokens": 0,
+  "completion_tokens": 177,
+  "latency_ms": 1823,
+  "reported_cost_usd": 0.0001449,
+  "recorded_at": "2026-12-08T00:36:08.221242+00:00"
+}

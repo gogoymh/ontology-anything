@@ -1,0 +1,13 @@
+{
+  "key": "a820f49937c08ca69c27ad329d262052cbfd10550fd09a0ec7f2f420ca0100e6",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8ed9263403c01fe2c1f6b104709ca3819c247f5f3ae5120d0616909ca46bb37d",
+  "content": "E|e1|Person|brion James|s3\nE|e2|Person|Leon Kowalski|s3\nE|e3|Person|Joanna Cassidy|s3\nE|e4|Person|Zhora|s3\nE|e5|Organization|Standards Eastern Automatic Computer (SEAC)|s4\nE|e6|Organization|NIST|s4\nR|WORKS_FOR|e1|e2|s3\nR|WORKS_FOR|e3|e4|s3\nR|LOCATED_IN|e5|e6|s4",
+  "prompt_tokens": 695,
+  "cached_tokens": 0,
+  "completion_tokens": 131,
+  "latency_ms": 1469,
+  "reported_cost_usd": 0.0001219,
+  "recorded_at": "2026-12-08T00:36:09.005213+00:00"
+}

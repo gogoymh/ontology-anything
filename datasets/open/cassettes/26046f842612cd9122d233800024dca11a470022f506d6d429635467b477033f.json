@@ -1,0 +1,13 @@
+{
+  "key": "26046f842612cd9122d233800024dca11a470022f506d6d429635467b477033f",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "334bc5eebde72945bc44b98783a6c689ad97e78e5a80eb8ae71ccdb1fb2710ad",
+  "content": "E|e1|Person|Bibb Graves|s1\nE|e2|Person|Jim Folsom|s1\nE|e3|Person|Fob James|s1\nE|e4|Person|George Wallace|s1\nE|e5|Location|Argentina|s2\nE|e6|Location|Australia|s2\nE|e7|Location|Belgium|s2\nE|e8|Location|Chile|s2\nE|e9|Location|France|s2\nE|e10|Location|Japan|s2\nE|e11|Location|New Zealand|s2\nE|e12|Location|Norway|s2\nE|e13|Location|South Africa|s2\nE|e14|Location|the Soviet Union|s2\nE|e15|Location|the United Kingdom|s2\nE|e16|Location|the United States|s2\nE|e17|Organization|Assyria|s3\nE|e18|Location|Cilicia|s3\nE|e19|Location|Northern Syria|s3\nE|e20|Location|Israel|s3\nE|e21|Location|Ammon|s3\nE|e22|Location|the Syrian desert|s3\nE|e23|Person|Ahab the Israelite|s3\nE|e24|Organization|ALP|s5\nE|e25|Person|Gough Whitlam|s5\nE|e26|Organization|Labor Left|s5\nE|e27|Organization|Labor Right|s5\nR|CITIZEN_OF|e23|e20|s3\nR|LOCATED_IN|e17|e19|s3\nR|WORKS_FOR|e23|e17|s3\nR|WORKS_FOR|e25|e24|s5\nR|SUBSIDIARY_OF|e26|e24|s5\nR|SUBSIDIARY_OF|e27|e24|s5",
+  "prompt_tokens": 854,
+  "cached_tokens": 0,
+  "completion_tokens": 480,
+  "latency_ms": 2754,
+  "reported_cost_usd": 0.0002774,
+  "recorded_at": "2026-12-08T00:45:11.704299+00:00"
+}

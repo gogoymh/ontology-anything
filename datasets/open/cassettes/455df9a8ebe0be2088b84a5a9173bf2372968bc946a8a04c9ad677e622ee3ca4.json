@@ -1,0 +1,13 @@
+{
+  "key": "455df9a8ebe0be2088b84a5a9173bf2372968bc946a8a04c9ad677e622ee3ca4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c4a157e7733f42e1814208abebb485002e66f184647f142fc94090e7e9cfc6e",
+  "content": "E|e1|Organization|Greens|s1,s2\nE|e2|Location|Italian|s1,s4\nE|e3|Organization|Italian Democratic Socialists|s1|alias=SDI\nE|e4|Organization|The Sunflower|s1\nE|e5|Location|Italy|s2\nE|e6|Organization|Movement for the Left|s2|alias=MpS\nE|e7|Organization|PRC|s2\nE|e8|Organization|Socialist Party|s2|alias=PS\nE|e9|Organization|SD|s2\nE|e10|Organization|Unite the Left|s2|alias=UlS\nE|e11|Organization|Left Ecology Freedom|s2|alias=SL\nE|e12|Organization|Liberal Party of Canada|s3|alias=Liberals\nE|e13|Location|Canada|s3\nE|e14|Location|Niagara Falls|s3\nE|e15|Location|Canadian|s3\nE|e16|Organization|Progressive Conservative Party of Canada|s3\nE|e17|Person|John Diefenbaker|s3\nE|e18|Organization|MRE|s4\nE|e19|Organization|The Olive Tree|s4\nE|e20|Organization|Democrats of the Left|s4\nE|e21|Organization|Democracy is Freedom-The Daisy|s4\nE|e22|Organization|Liberal party|s5\nE|e23|Organization|Australian Labor Party|s5\nE|e24|Organization|Democrats|s5\nE|e25|Organization|Returned and Services League of Australia|s5\nE|e26|Location|Australia|s5\nE|e27|Organization|Australian Inland Mission|s5\nE|e28|Organization|Australian Union of Students|s5\nE|e29|Organization|The Australian Ballet|s5\nE|e30|Organization|Australian Elizabethan Theatre Trust|s5\nE|e31|Organization|Australian Institute of Urban Studies|s5\nE|e32|Organization|Australian Industries Protection League|s5\nE|e33|Organization|Australian Conservation Foundation|s5\nE|e34|Organization|Australian Council of National Trusts|s5\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e3|e2|s1\nR|LOCATED_IN|e1|e5|s2\nR|LOCATED_IN|e6|e5|s2\nR|LOCATED_IN|e8|e5|s2\nR|LOCATED_IN|e10|e5|s2\nR|LOCATED_IN|e11|e5|s2\nR|LOCATED_IN|e12|e13|s3\nR|WITHIN|e14|e13|s3\nR|WORKS_FOR|e17|e16|s3\nR|LOCATED_IN|e18|e2|s4\nR|LOCATED_IN|e20|e2|s4\nR|LOCATED_IN|e21|e2|s4\nR|LOCATED_IN|e23|e26|s5\nR|LOCATED_IN|e25|e26|s5\nR|LOCATED_IN|e27|e26|s5\nR|LOCATED_IN|e28|e26|s5\nR|LOCATED_IN|e29|e26|s5\nR|LOCATED_IN|e30|e26|s5\nR|LOCATED_IN|e31|e26|s5\nR|LOCATED_IN|e32|e26|s5\nR|LOCATED_IN|e33|e26|s5\nR|LOCATED_IN|e34|e26|s5",
+  "prompt_tokens": 1699,
+  "cached_tokens": 0,
+  "completion_tokens": 935,
+  "latency_ms": 5656,
+  "reported_cost_usd": 0.0036545,
+  "recorded_at": "2026-12-08T00:36:08.248546+00:00"
+}

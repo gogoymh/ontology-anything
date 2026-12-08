@@ -1,0 +1,13 @@
+{
+  "key": "cabb4ecfe784475718dd294a1a4109de2ee0b092dd01346bdf461d2f7c50d8c7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "493e2048c25c726e94dd0f3668487cce3529efa76c98864cd49a8451fc11c745",
+  "content": "+E|n1|Location|German|s5\n+E|n2|Organization|United States House of Representatives|s2\n+R|CITIZEN_OF|E21|n1\n+R|WORKS_FOR|E4|n2\n+R|WORKS_FOR|E8|n2\n+R|WORKS_FOR|E9|n2\n+R|WITHIN|E23|E24\n-R|R4",
+  "prompt_tokens": 1581,
+  "cached_tokens": 0,
+  "completion_tokens": 104,
+  "latency_ms": 1798,
+  "reported_cost_usd": 0.0011025,
+  "recorded_at": "2026-12-08T00:36:22.822648+00:00"
+}

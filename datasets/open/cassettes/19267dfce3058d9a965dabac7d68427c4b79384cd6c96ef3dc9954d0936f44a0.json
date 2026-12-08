@@ -1,0 +1,13 @@
+{
+  "key": "19267dfce3058d9a965dabac7d68427c4b79384cd6c96ef3dc9954d0936f44a0",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "335ba245b43c84dd0c282ac6c14182e6878799d0afff588c6869429625930e42",
+  "content": "E1|Person|William of Rennes|s1\nE2|Organization|Gesta Regum Britanniae|s1\nE3|Person|Poul Anderson|s3\nE4|Person|Leonard Carpenter|s3\nE5|Person|Lin Carter|s3\nE6|Person|L. Sprague de Camp|s4\nE7|Person|Roland J. Green|s5\nE8|Person|John C. Hocking|s6\nE9|Person|Robert Jordan|s6\nE10|Person|Sean A. Moore|s7\nE11|Person|Björn Nyberg|s7\nE12|Person|Andrew J. Offutt|s8\nE13|Person|Steve Perry|s8\nE14|Person|John Maddox Roberts|s8\nE15|Person|Harry Turtledove|s8\nE16|Person|Karl Edward Wagner|s8\nE17|Person|James Joyce|s9\nE18|Organization|Dubliners|s9\nE19|Organization|A Portrait of the Artist as a Young Man|s9\nE20|Organization|Finnegans Wake|s9\nE21|Person|John Ford|s10\nE22|Organization|Union Pacific|s10\nR|FOUNDED_BY|E2|E1|s1\nR?|WORKS_FOR|E3|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E4|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E5|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E6|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E7|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E8|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E9|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E10|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E11|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E12|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E13|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E14|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E15|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E16|E17|s3,s4,s5,s6,s7,s8\nR?|WORKS_FOR|E17|E18|s9\nR?|WORKS_FOR|E17|E19|s9\nR?|WORKS_FOR|E17|E20|s9\nR?|WORKS_FOR|E21|E22|s10",
+  "prompt_tokens": 845,
+  "cached_tokens": 0,
+  "completion_tokens": 835,
+  "latency_ms": 13152,
+  "reported_cost_usd": 0.0004185,
+  "recorded_at": "2026-12-08T00:54:46.463235+00:00"
+}

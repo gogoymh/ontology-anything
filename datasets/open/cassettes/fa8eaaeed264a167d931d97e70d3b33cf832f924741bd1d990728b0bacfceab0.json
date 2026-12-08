@@ -1,0 +1,13 @@
+{
+  "key": "fa8eaaeed264a167d931d97e70d3b33cf832f924741bd1d990728b0bacfceab0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d1bfa77b6d76f771f8f3b7667de91fe1a2cf6f379d1263b6640f8011c9990068",
+  "content": "E|e1|Organization|LIGO Scientific Collaboration|s2\nE|e2|Organization|Virgo interferometer collaboration|s2\nE|e3|Person|Frederika Theodora Ernestina Camper|s4\nE|e4|Person|Camper|s4\nE|e5|Person|Georges Cuvier|s4\nE|e6|Location|France|s4\nE|e7|Person|Humphry Davy|s4\nE|e8|Location|England|s4\nR|LOCATED_IN|e5|e6|s4\nR|LOCATED_IN|e7|e8|s4",
+  "prompt_tokens": 1550,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 1651,
+  "reported_cost_usd": 0.001213,
+  "recorded_at": "2026-12-08T00:36:23.593197+00:00"
+}

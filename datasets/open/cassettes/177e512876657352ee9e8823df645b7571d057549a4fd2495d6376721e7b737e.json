@@ -1,0 +1,13 @@
+{
+  "key": "177e512876657352ee9e8823df645b7571d057549a4fd2495d6376721e7b737e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "02201cb1fa8ea116d6d46596b4169f20e5ca9a9f49e4a56e06aa94922423c79b",
+  "content": "{\"entities\":[{\"id\":\"Tocibai Machine\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"Tocibai Machine\"],\"evidence\":\"Tocibai Machine\"},{\"id\":\"Toshiba\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"Toshiba\"],\"evidence\":\"Toshiba\"},{\"id\":\"Soviet Union\",\"type\":\"Location\",\"properties\":{\n  },\n  \"aliases\":[\"Soviet Union\"],\"evidence\":\"Soviet Union\"},{\"id\":\"Engelberger\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"Engelberger\"],\"evidence\":\"Engelberger's\"},{\"id\":\"Dalton\",\"type\":\"Person\",\"properties\":{\n  },\n  \"aliases\":[\"Dalton\"],\"evidence\":\"Dalton\"},{\"id\":\"ISO\",\"type\":\"Organization\",\"properties\":{\n  },\n  \"aliases\":[\"ISO\"],\"evidence\":\"ISO\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"Tocibai Machine\",\"target_id\":\"Toshiba\",\"evidence\":\"Tocibai Machine, a subsidiary of Toshiba\",\"id\":\"rel_1\",\"properties\":{\n  }},{\"type\":\"WORKS_FOR\",\"source_id\":\"Dalton\",\"target_id\":\"ISO\",\"evidence\":\"work by Dalton saw the introduction of an augmented reality Java -based interface\",\"id\":\"rel_2\",\"properties\":{\n  }}]}",
+  "prompt_tokens": 1316,
+  "cached_tokens": 0,
+  "completion_tokens": 277,
+  "latency_ms": 2840,
+  "reported_cost_usd": 0.001489,
+  "recorded_at": "2026-12-08T00:39:56.593570+00:00"
+}

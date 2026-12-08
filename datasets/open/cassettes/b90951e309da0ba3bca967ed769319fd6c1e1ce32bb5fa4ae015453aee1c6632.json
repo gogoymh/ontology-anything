@@ -1,0 +1,13 @@
+{
+  "key": "b90951e309da0ba3bca967ed769319fd6c1e1ce32bb5fa4ae015453aee1c6632",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5fd32cb95081108803ea322083107c7e489efd5d7db6286ebb4d0b5cb11cbf5",
+  "content": "E|e1|Organization|Nuclear Blast|s1\nE|e2|Organization|Metal Mind Productions|s1\nE|e3|Location|British|s2\nE|e4|Location|UK|s2\nE|e5|Organization|The Animals|s2\nE|e6|Organization|Fleetwood Mac|s2\nE|e7|Organization|John Mayall & the Bluesbreakers|s2\nE|e8|Organization|The Rolling Stones|s2\nE|e9|Organization|The Yardbirds|s2\nE|e10|Organization|Cream|s2\nE|e11|Location|Irish|s2\nE|e12|Person|Rory Gallagher|s2\nE|e13|Location|Delta|s2\nE|e14|Location|Chicago|s2\nE|e15|Person|Judith Durham|s3\nE|e16|Organization|The Hottest Band in Town|s3\nE|e17|Organization|The Hot Jazz Duo|s3\nE|e18|Organization|Righteous Babe|s4\nE|e19|Person|DiFranco|s4\nE|e20|Person|Billy Bragg|s4\nE|e21|Person|Ramblin' Jack Elliott|s4\nE|e22|Person|Arlo Guthrie|s4\nE|e23|Organization|Indigo Girls|s4\nE|e24|Person|Dave Pirner|s4\nE|e25|Person|Tim Robbins|s4\nE|e26|Person|Bruce Springsteen|s4\nE|e27|Person|Woody Guthrie|s4\nE|e28|Organization|Woody Guthrie Foundation and Archives|s4\nE|e29|Organization|Rock and Roll Hall of Fame Museum|s4\nE|e30|Person|Michael Jackson|s5\nE|e31|Person|Barry White|s5\nE|e32|Person|Al Green|s5\nE|e33|Person|Tina Turner|s5\nE|e34|Person|Macy Gray|s5\nE|e35|Person|Gloria Gaynor|s5\nE|e36|Person|Chayanne|s5\nE|e37|Person|Barry Manilow|s5\nE|e38|Person|Anastacia|s5\nE|e39|Person|Elton John|s5\nE|e40|Person|Sting|s5\nE|e41|Person|Mariah Carey|s5\nR|SUBSIDIARY_OF|e2|e1|s1\nR|WITHIN|e3|e4|s2\nR|CITIZEN_OF|e12|e11|s2\nR|WORKS_FOR|e15|e16|s3\nR|WORKS_FOR|e15|e17|s3\nR|FOUNDED_BY|e28|e27|s4",
+  "prompt_tokens": 1714,
+  "cached_tokens": 0,
+  "completion_tokens": 701,
+  "latency_ms": 5445,
+  "reported_cost_usd": 0.00296,
+  "recorded_at": "2026-12-08T00:36:51.885547+00:00"
+}

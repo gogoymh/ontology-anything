@@ -1,0 +1,13 @@
+{
+  "key": "fcdcd93df58922d3767c4f6d5a1327a715e716ea71d20d8bd2adfb212bae189b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "e67a80c9a9f2cc1627016308bed2a566dd232c0faaf457ed9d7c2de8f50c8d3d",
+  "content": "E|e1|Organization|Liberal Party of Australia|s1\nE|e2|Organization|ACLU|s2\nE|e3|Person|Helen Keller|s2\nE|e4|Person|Roger Baldwin|s2\nE|e5|Person|Crystal Eastman|s2\nE|e6|Person|Walter Nelles|s2\nE|e7|Person|Morris Ernst|s2\nE|e8|Person|Albert DeSilver|s2\nE|e9|Person|Arthur Garfield Hays|s2\nE|e10|Person|Jane Addams|s2\nE|e11|Person|Felix Frankfurter|s2\nE|e12|Person|Elizabeth Gurley Flynn|s2\nE|e13|Person|Rose Schneiderman|s2\nE|e14|Organization|National Association for the Advancement of Colored People|s3\nE|e15|Organization|American Jewish Congress|s3\nE|e16|Organization|People For the American Way|s3\nE|e17|Organization|National Rifle Association|s3\nE|e18|Organization|Electronic Frontier Foundation|s3\nE|e19|Organization|Americans United for Separation of Church and State|s3\nE|e20|Organization|National Organization for Women|s3\nE|e21|Person|Norman Thomas|s4\nE|e22|Person|John Haynes Holmes|s4\nE|e23|Person|Morris Ernst|s4\nE|e24|Person|Harry F. Ward|s4\nE|e25|Person|Corliss Lamont|s5\nE|e26|Person|Elizabeth Gurley Flynn|s5\nE|e27|Person|George H. W. Bush|s6\nE|e28|Person|Michael Dukakis|s8\nR|LOCATED_IN(e1|Australia|s1)\nR|FOUNDED_BY(e2|e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13|s2)\nR|WITHIN(e14|e2|s3)\nR|WITHIN(e15|e2|s3)\nR|WITHIN(e16|e2|s3)\nR|WITHIN(e17|e2|s3)\nR|WITHIN(e18|e2|s3)\nR|WITHIN(e19|e2|s3)\nR|WITHIN(e20|e2|s3)\nR?|WORKS_FOR(e21|e2|s4)\nR?|WORKS_FOR(e22|e2|s4)\nR?|WORKS_FOR(e23|e2|s4)\nR?|WORKS_FOR(e24|e2|s4)\nR?|WORKS_FOR(e25|e2|s5)\nR|WORKS_FOR(e27|e2|s6)\nR|WORKS_FOR(e28|e2|s8)",
+  "prompt_tokens": 801,
+  "cached_tokens": 0,
+  "completion_tokens": 653,
+  "latency_ms": 547889,
+  "reported_cost_usd": 0.00051195,
+  "recorded_at": "2026-12-08T00:54:19.243842+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "04683e1ae429326555e61f530ae5f99120ab698bc93475c5c85bfac60aa908db",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "67d2dd66febbed2a3b33f0fdc2e984fddc90116e25e2bae438479facee71f952",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_2\",\n      \"type\": \"Person\",\n      \"properties\": {\n        \"name\": \"Chinua Achebe\"\n      }\n    },\n    {\n      \"id\": \"ent_3\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Nigeria\"\n      }\n    },\n    {\n      \"id\": \"ent_9\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Lund\"\n      }\n    },\n    {\n      \"id\": \"ent_10\",\n      \"type\": \"Location\",\n      \"properties\": {\n        \"name\": \"Sweden\"\n      }\n    }\n  ],\n  \"relations\": [\n    {\n      \"id\": \"rel_1\",\n      \"type\": \"CITIZEN_OF\",\n      \"source_id\": \"ent_2\",\n      \"target_id\": \"ent_3\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"char_end\": 1261,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Nigerian professor and novelist Chinua Achebe\",\n          \"modality\": \"text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rel_2\",\n      \"type\": \"WITHIN\",\n      \"source_id\": \"ent_9\",\n      \"target_id\": \"ent_10\",\n      \"properties\": {},\n      \"provenance\": [\n        {\n          \"char_end\": 1261,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"cathedral of Lund, Sweden\",\n          \"modality\": \"text\"\n        }\n      ]\n    }\n  ],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 843,
+  "cached_tokens": 0,
+  "completion_tokens": 468,
+  "latency_ms": 2763,
+  "reported_cost_usd": 0.0018255,
+  "recorded_at": "2026-12-08T00:36:30.632608+00:00"
+}

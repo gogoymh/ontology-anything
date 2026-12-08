@@ -1,0 +1,13 @@
+{
+  "key": "3fbb93ec41c45649d62d78ef00511a90a1e6eba11a535e5677f5e47438a514e4",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "5b1dab8654f094fa3fcd521e88c29810d941d14ebe6daba4a45270a0be08611e",
+  "content": "E1|Person|Linda|s2\nE2|Organization|People for the Ethical Treatment of Animals (PETA)|s2\nE3|Organization|Campaign to Protect Rural England|s2\nE4|Organization|Friends of the Earth|s2\nE5|Location|United States|s4\nE6|Person|Steve Bach|s4\nE7|Person|Milton DeLugg|s4\nE8|Person|Orlando DiGirolamo|s4\nE9|Person|Dominic Frontiere|s4\nE10|Person|Guy Klucevsek|s4\nE11|Person|Yuri Lemeshev|s4\nE12|Person|Frank Marocco|s4\nE13|Person|John Serry Sr.|s4\nE14|Person|Lee Tomboulian|s4\nE15|Person|Art Van Damme|s4\nR|WORKS_FOR|E1|E2|s2\nR|WORKS_FOR|E1|E3|s2\nR|WORKS_FOR|E1|E4|s2\nR|LOCATED_IN|E6|E5|s4\nR|LOCATED_IN|E7|E5|s4\nR|LOCATED_IN|E8|E5|s4\nR|LOCATED_IN|E9|E5|s4\nR|LOCATED_IN|E10|E5|s4\nR|LOCATED_IN|E11|E5|s4\nR|LOCATED_IN|E12|E5|s4\nR|LOCATED_IN|E13|E5|s4\nR|LOCATED_IN|E14|E5|s4\nR|LOCATED_IN|E15|E5|s4",
+  "prompt_tokens": 790,
+  "cached_tokens": 0,
+  "completion_tokens": 411,
+  "latency_ms": 2474,
+  "reported_cost_usd": 0.0002434,
+  "recorded_at": "2026-12-08T00:54:14.041809+00:00"
+}

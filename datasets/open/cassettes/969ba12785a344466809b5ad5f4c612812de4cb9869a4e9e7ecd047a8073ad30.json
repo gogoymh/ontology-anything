@@ -1,0 +1,13 @@
+{
+  "key": "969ba12785a344466809b5ad5f4c612812de4cb9869a4e9e7ecd047a8073ad30",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c9393276b8041151ed4cfc480d5ffd83aa38d0cc130d8633869337e0a21e7b9",
+  "content": "E|e1|Person|Bocelli|s1\nE|e2|Organization|The O2 Arena|s1\nE|e3|Location|London|s1\nE|e4|Organization|Manchester Arena|s1\nE|e5|Location|Manchester|s1\nE|e6|Organization|3Arena|s1\nE|e7|Location|Dublin|s1\nE|e8|Person|Squarepusher|s2\nE|e9|Organization|Warp Records|s2\nE|e10|Person|J. S. Bach|s3,s4,s5|alias=Bach\nE|e11|Person|Wolfgang Amadeus Mozart|s5\nE|e12|Organization|ABBA|s7\nE|e13|Person|Evan Dando|s7\nE|e14|Organization|Lemonheads|s7\nE|e15|Person|Sinéad O 'Connor|s7\nE|e16|Organization|Boyzone|s7\nE|e17|Person|Stephen Gately|s7\nE|e18|Person|Tanita Tikaram|s7\nE|e19|Organization|Blancmange|s7\nE|e20|Person|Steven Wilson|s7\nR|LOCATED_IN|e2|e3|s1\nR|LOCATED_IN|e4|e5|s1\nR|LOCATED_IN|e6|e7|s1\nR|WORKS_FOR|e8|e9|s2\nR|WORKS_FOR|e13|e14|s7\nR|WORKS_FOR|e17|e16|s7",
+  "prompt_tokens": 1757,
+  "cached_tokens": 0,
+  "completion_tokens": 394,
+  "latency_ms": 3191,
+  "reported_cost_usd": 0.0020605,
+  "recorded_at": "2026-12-08T00:36:10.695248+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d988bd6483b6235bc141d81a2e113d7b7379563a7b3d32b48295bf5ea6e3e102",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b1d5f45d271dff3e85a04d831d199e077315bcb4302a6da2af76770774e04f1f",
+  "content": "+E|n1|Location|Syria|s3\n+E|n2|Location|South Australia|s4\n+E|n3|Location|Western Australia|s4\n+E|n4|Location|Tasmania|s4\n-E|E25\n-E|E27\n-E|E29\n-E|E30\n-E|E32\n-R|R1\n-R|R2\n+R|CITIZEN_OF|E19|E20|s3\n+R|CITIZEN_OF|E26|E23|s3\n+R|WITHIN|E28|E7|s4\n+R|WITHIN|n2|E7|s4\n+R|WITHIN|n3|E7|s4\n+R|WITHIN|E31|E7|s4\n+R|WITHIN|n4|E7|s4\n+R|WITHIN|E22|n1|s3",
+  "prompt_tokens": 1851,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 2367,
+  "reported_cost_usd": 0.0016305,
+  "recorded_at": "2026-12-08T00:36:21.630445+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e1a10d862f0aa065e72be9114d5a78966392e0ac1dd14eb1c7ac45acb4e29195",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2f1b4b4299c3fd3875964032c69b3656d7fe410827331a296f4cadc5968165d5",
+  "content": "E|e1|Person|Kim Beazley|s1\nE|e2|Location|Australian|s1\nE|e3|Location|Afghan|s2\nE|e4|Organization|Mughal Empire|s2\nE|e5|Location|India|s2\nE|e6|Organization|Maratha Empire|s2\nE|e7|Organization|Afsharid Empire|s2\nE|e8|Location|Persia|s2\nE|e9|Organization|Khanate of Bukhara|s2\nE|e10|Location|Greece|s3\nE|e11|Location|Piraeus|s3\nE|e12|Location|Athens|s3\nE|e13|Location|Corinth|s3\nE|e14|Location|Megara|s3\nE|e15|Location|Argos|s3\nE|e16|Location|Sparta|s3\nE|e17|Person|Alexander|s4\nE|e18|Location|Karlovy Vary|s4\nE|e19|Location|Germany|s4\nE|e20|Person|Alexandra zu Schaumburg-Lippe|s4\nE|e21|Person|Vladan Đorđević|s5\nE|e22|Location|Paris|s5\nE|e23|Location|France|s6\nE|e24|Organization|Jackson administration|s6\nE|e25|Location|Denmark|s6\nE|e26|Location|Portugal|s6\nE|e27|Location|Spain|s6\nR|CITIZEN_OF|e1|e2|s1\nR|LOCATED_IN|e4|e5|s2\nR|LOCATED_IN|e6|e5|s2\nR|LOCATED_IN|e7|e8|s2\nR|WITHIN|e11|e12|s3\nR|WITHIN|e11|e10|s3\nR|WITHIN|e12|e10|s3\nR|WITHIN|e13|e10|s3\nR|WITHIN|e14|e10|s3\nR|WITHIN|e15|e10|s3\nR|WITHIN|e16|e10|s3\nR|CITIZEN_OF|e20|e19|s4\nR|LOCATED_IN|e24|e23|s6\nR|LOCATED_IN|e24|e25|s6\nR|LOCATED_IN|e24|e26|s6\nR|LOCATED_IN|e24|e27|s6",
+  "prompt_tokens": 1499,
+  "cached_tokens": 0,
+  "completion_tokens": 648,
+  "latency_ms": 3625,
+  "reported_cost_usd": 0.0026935,
+  "recorded_at": "2026-12-08T00:36:16.717073+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c7ec72bdfeb77cfd3728603f6339c4df151f2b90a80105e13b7dbb68c80352f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f36f4f282fea1f6e3e9eab3d9c55cff7ba61e4fe65c36ab84a171934a30c658c",
+  "content": "+E|n1|Person|Harry F. Ward|s4,s5\n+E|n2|Person|George H. W. Bush|s6,s7,s8\n+R|WITHIN|E29|E28|s6,s8\n+R|WORKS_FOR|n1|E6|s4,s5\n+R|WORKS_FOR|n2|E28|s6\n+R|WORKS_FOR|E30|E29|s8\n+R|CITIZEN_OF|E30|E28|s6,s8\n+R|CITIZEN_OF|n2|E28|s6,s8",
+  "prompt_tokens": 2018,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 2190,
+  "reported_cost_usd": 0.001492,
+  "recorded_at": "2026-12-08T00:36:28.570459+00:00"
+}

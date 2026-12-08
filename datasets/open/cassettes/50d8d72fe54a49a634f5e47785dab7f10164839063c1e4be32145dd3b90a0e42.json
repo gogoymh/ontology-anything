@@ -1,0 +1,13 @@
+{
+  "key": "50d8d72fe54a49a634f5e47785dab7f10164839063c1e4be32145dd3b90a0e42",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bac7f243a3442ba5d32d505f3f111da39fd638300191da3a39b1f98cc3f5928f",
+  "content": "E|e1|Organization|Pagan Babies|s1\nE|e2|Person|Kat Bjelland|s1\nE|e3|Organization|Satyricon|s1\nE|e4|Location|Portland|s1\nE|e5|Person|Edmund Spenser|s2\nE|e6|Organization|The New Yorker|s3\nE|e7|Person|Pauline Kael|s3\nE|e8|Person|Smith|s4\nE|e9|Location|French|s4\nE|e10|Location|Spanish|s4\nE|e11|Person|Gérard de Nerval|s4\nE|e12|Person|Paul Verlaine|s4\nE|e13|Person|Charles Baudelaire|s4\nE|e14|Person|Andersson|s5\nE|e15|Person|Ulvaeus|s5\nR|LOCATED_IN|e3|e4|s1\nR|WORKS_FOR|e7|e6|s3\nR|CITIZEN_OF|e8|e9|s4\nR|CITIZEN_OF|e8|e10|s4",
+  "prompt_tokens": 1495,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 3344,
+  "reported_cost_usd": 0.0015845,
+  "recorded_at": "2026-12-08T00:36:42.572077+00:00"
+}

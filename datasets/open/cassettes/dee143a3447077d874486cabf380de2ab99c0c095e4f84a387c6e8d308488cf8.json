@@ -1,0 +1,13 @@
+{
+  "key": "dee143a3447077d874486cabf380de2ab99c0c095e4f84a387c6e8d308488cf8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7013d691cadca7dd74bb66fe2770e388dd7552a146bcb60b33eca0c708a6e55b",
+  "content": "+E|n1|Location|Syria|s3\n+E|n2|Organization|Labor Left|s5\n+E|n3|Organization|Labor Right|s5\n-R|R1\n-R|R2\n+R|CITIZEN_OF|E19|E20|s3\n+R|CITIZEN_OF|E26|E23|s3\n+R|WITHIN|E28|E7|s4\n+R|WITHIN|E29|E7|s4\n+R|WITHIN|E30|E7|s4\n+R|WITHIN|E31|E7|s4\n+R|WITHIN|E32|E7|s4\n+R|WITHIN|E22|n1|s3\n+R|WITHIN|E25|n1|s3\n+R|SUBSIDIARY_OF|n2|E33|s5\n+R|SUBSIDIARY_OF|n3|E33|s5",
+  "prompt_tokens": 1793,
+  "cached_tokens": 0,
+  "completion_tokens": 243,
+  "latency_ms": 2742,
+  "reported_cost_usd": 0.0016255,
+  "recorded_at": "2026-12-08T00:36:22.197740+00:00"
+}

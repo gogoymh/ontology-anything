@@ -1,0 +1,13 @@
+{
+  "key": "309e0469d0c1ddd036a62da0ffaf1a5d4dd4b2417cd96213f44091db1cabe188",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "34e2198c38125131fb1f1252148a4e503d823a937b8d6f80736de96e30a48cfd",
+  "content": "+E|n1|Location|England|s2\n+R|WITHIN|E2|n1|s1,s2\n+R|WITHIN|n1|E36|s2,s5\n+R|LOCATED_IN|E6|n1|s2\n-R|R2\n-R|R3\n-R|R4",
+  "prompt_tokens": 2152,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 1339,
+  "reported_cost_usd": 0.001328,
+  "recorded_at": "2026-12-08T00:36:44.069825+00:00"
+}

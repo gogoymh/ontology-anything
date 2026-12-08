@@ -1,0 +1,13 @@
+{
+  "key": "6a6321ab26559acb18bc1cf7667743ac524b688816f38fb4c8bff3495f810006",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "58fb2f6dc1e0d8481d77fcffb716ef237432277e14ac16047fe469834391d49f",
+  "content": "E|e1|Location|Canada|s1\nE|e2|Location|Mexico|s1\nE|e3|Location|Greece|s1\nE|e4|Person|Lincoln|s2\nE|e5|Person|Buell|s2\nE|e6|Person|William Rosecrans|s2\nE|e7|Location|United States|s2\nE|e8|Person|McClellan|s2\nE|e9|Person|Ambrose Burnside|s2\nE|e10|Person|Tamsin Greig|s3\nE|e11|Person|Nicky Henson|s3\nE|e12|Person|Napoleon|s3\nE|e13|Person|Toby Jones|s3\nE|e14|Person|Squealer|s3\nE|e15|Person|Ralph Ineson|s3\nE|e16|Person|Boxer|s3\nE|e17|Person|Washington|s4\nE|e18|Person|John Adams|s4\nE|e19|Person|John Hancock|s4\nE|e20|Person|Benjamin Franklin|s4\nE|e21|Person|Einstein|s5\nE|e22|Organization|German Charles-Ferdinand University|s5\nE|e23|Location|Prague|s5\nE|e24|Location|Austrian|s5\nE|e25|Location|Austria-Hungary|s5\nR|WORKS_FOR|e21|e22|s5\nR|LOCATED_IN|e22|e23|s5\nR|CITIZEN_OF|e21|e24|s5\nR|WITHIN|e23|e25|s5\nR|WITHIN|e24|e25|s5",
+  "prompt_tokens": 1613,
+  "cached_tokens": 0,
+  "completion_tokens": 438,
+  "latency_ms": 3129,
+  "reported_cost_usd": 0.0021205,
+  "recorded_at": "2026-12-08T00:36:21.023235+00:00"
+}

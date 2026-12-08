@@ -1,0 +1,13 @@
+{
+  "key": "c33ef79746d7389b3506e56c366e4f5c8fcb74fe01538c3c36d53e91cd58445a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d82b9d8e4318784a391a3de1e61722de0226eda4d91ce7aa2d346d6184addedb",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Mikolov\",\n      \"type\": \"Person\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"CVPR\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"International Conference on Computer Vision\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Scheinman\",\n      \"type\": \"Person\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"Unimation\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        }\n    },\n    {\n      \"id\": \"General Motors\",\n      \"type\": \"Organization\",\n      \"properties\": {\n        }\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Scheinman\",\n      \"target_id\": \"Unimation\",\n      \"evidence\": \"Scheinman, after receiving a fellowship from Unimation to develop his designs\"\n    }\n  ]\n}",
+  "prompt_tokens": 1290,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 2825,
+  "reported_cost_usd": 0.001482,
+  "recorded_at": "2026-12-08T00:39:59.865961+00:00"
+}

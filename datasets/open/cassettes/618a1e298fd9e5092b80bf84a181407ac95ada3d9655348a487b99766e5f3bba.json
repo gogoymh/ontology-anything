@@ -1,0 +1,13 @@
+{
+  "key": "618a1e298fd9e5092b80bf84a181407ac95ada3d9655348a487b99766e5f3bba",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9e275f20fe847a33aa5a45e547e6f124c9e414f26f3005cf8e70e0c18a80f3e7",
+  "content": "E|e1|Person|Lemmon|s1\nE|e2|Organization|Academy Award for Best Picture||s1\nE|e3|Organization|Academy Award for Best Sound Mixing||s1\nE|e4|Organization|Academy Award for Best Supporting Actor||s1\nE|e5|Organization|Academy of Country Music (ACM)|s6\nE|e6|Organization|Country Music Association (CMA)|s6\nE|e7|Organization|Grammy Award|s6\nE|e8|Organization|People's Choice Award|s6\nE|e9|Organization|American Music Award (AMA)|s6\nE|e10|Person|Marc Almond|s7\nE|e11|Person|Donna Summer|s7\nR|WORKS_FOR|e1|e4|s1\nR?|WORKS_FOR|e1|e2|s1\nR?|WORKS_FOR|e1|e3|s1\nR|WORKS_FOR|e5||s6\nR|WORKS_FOR|e6||s6\nR|WORKS_FOR|e7||s6\nR|WORKS_FOR|e8||s6\nR|WORKS_FOR|e9||s6\nR|WORKS_FOR|e10||s7\nR|WORKS_FOR|e11||s7",
+  "prompt_tokens": 764,
+  "cached_tokens": 0,
+  "completion_tokens": 301,
+  "latency_ms": 2132,
+  "reported_cost_usd": 0.0001968,
+  "recorded_at": "2026-12-08T00:54:29.928410+00:00"
+}

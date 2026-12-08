@@ -1,0 +1,13 @@
+{
+  "key": "3593e30b7645c1691c6d67beed2f5ab8be4e56d541ec5c6426f0609f918ae2b2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc98776f93e26d24478ce85087af018bf1ba9a5fa796258d1a2f82214f619dd4",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"Rethink Robotics\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"Rodney Brooks\",\n      \"type\": \"Person\",\n      \"properties\": {\n          }\n    },\n    {\n      \"id\": \"iRobot\",\n      \"type\": \"Organization\",\n      \"properties\": {\n          }\n    }\n  ],\n  \"relations\": [\n    {\n      \"type\": \"FOUNDED_BY\",\n      \"source_id\": \"Rethink Robotics\",\n      \"target_id\": \"Rodney Brooks\",\n      \"evidence\": \"Rethink Robotics-founded by Rodney Brooks\"\n    },\n    {\n      \"type\": \"WORKS_FOR\",\n      \"source_id\": \"Rodney Brooks\",\n      \"target_id\": \"iRobot\",\n      \"evidence\": \"Rodney Brooks, previously with iRobot\"\n    }\n  ]\n}",
+  "prompt_tokens": 1281,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 2583,
+  "reported_cost_usd": 0.0013455,
+  "recorded_at": "2026-12-08T00:39:53.944088+00:00"
+}

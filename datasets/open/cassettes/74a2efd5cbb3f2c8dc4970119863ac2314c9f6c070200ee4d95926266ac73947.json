@@ -1,0 +1,13 @@
+{
+  "key": "74a2efd5cbb3f2c8dc4970119863ac2314c9f6c070200ee4d95926266ac73947",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "458bed2302cc4c04e3de40d74672e6f9bece7d86671e2bd0a881817cff660853",
+  "content": "E|e1|Person|Gebel\nE|e2|Person|Johnson-Laird\nE|e3|Person|Rui Hu\nE|e4|Person|Mark Banard\nE|e5|Person|John Collomosse\nE|e6|Organization|American Philosophical Society\nE|e7|Organization|Royal Society\nE|e8|Organization|British Academy\nE|e9|Organization|Association for Psychological Science\nE|e10|Organization|Cognitive Science Society\nE|e11|Organization|IEEE International Conference on Image Processing\nE|e12|Organization|Kaldi toolkit\nR|EDUCATED_AT|e1|e12|s3\nR|FOUNDED_BY|e6|e2|s4\nR|FOUNDED_BY|e7|e2|s4\nR|FOUNDED_BY|e8|e2|s4\nR|FOUNDED_BY|e9|e2|s4\nR|FOUNDED_BY|e10|e2|s4\nR|WORKS_FOR|e3|e11|s5\nR|WORKS_FOR|e4|e11|s5\nR|WORKS_FOR|e5|e11|s5",
+  "prompt_tokens": 711,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 1965,
+  "reported_cost_usd": 0.0001847,
+  "recorded_at": "2026-12-08T00:54:38.747608+00:00"
+}

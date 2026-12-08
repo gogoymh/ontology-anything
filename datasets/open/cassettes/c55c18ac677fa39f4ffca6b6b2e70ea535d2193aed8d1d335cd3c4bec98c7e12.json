@@ -1,0 +1,13 @@
+{
+  "key": "c55c18ac677fa39f4ffca6b6b2e70ea535d2193aed8d1d335cd3c4bec98c7e12",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "872b6980e478b7e087b0308f8206df1f342386c9b231bd3c6a66dfe59986a466",
+  "content": "-E|E15\n-E|E16\n-E|E17\n-E|E18\n-R|R1\n-R|R2\n+E|n1|Organization|National Squash Centre|s6\n+E|n2|Organization|National Cycling Centre|s6\n+E|n3|Organization|Manchester Velodrome|s6\n+E|n4|Organization|National Indoor BMX Arena|s6\n+E|n5|Location|Manchester|s6\n+R|LOCATED_IN|E9|E14|s5\n+R|LOCATED_IN|E10|E14|s5\n+R|LOCATED_IN|E11|E14|s5\n+R|LOCATED_IN|E12|E14|s5\n+R|LOCATED_IN|E13|E14|s5\n+R|SUBSIDIARY_OF|n3|n2|s6\n+R|SUBSIDIARY_OF|n4|n2|s6\n+R|LOCATED_IN|n3|n5|s6",
+  "prompt_tokens": 1496,
+  "cached_tokens": 0,
+  "completion_tokens": 260,
+  "latency_ms": 2395,
+  "reported_cost_usd": 0.001528,
+  "recorded_at": "2026-12-08T00:36:51.774278+00:00"
+}

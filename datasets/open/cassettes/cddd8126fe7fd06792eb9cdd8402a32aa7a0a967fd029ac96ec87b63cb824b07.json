@@ -1,0 +1,13 @@
+{
+  "key": "cddd8126fe7fd06792eb9cdd8402a32aa7a0a967fd029ac96ec87b63cb824b07",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "30e22bb6e8a74ab7994fc65c7af6ed6b4f1008af5d6990c5a23e2373e8962504",
+  "content": "E|e1|Organization|Convention Centre|s1\nE|e2|Location|Queensland|s1\nE|e3|Location|Gold Coast|s1\nE|e4|Location|New York|s3\nE|e5|Location|San Francisco|s3\nE|e6|Organization|Angel Orensanz Center for the Arts|s4\nE|e7|Organization|St. Nicholas of Myra church basement|s5\nE|e8|Organization|New Age Cabaret|s5\nE|e9|Organization|Electric Circus|s5\nE|e10|Organization|Knitting Factory|s5\nE|e11|Organization|St. Patrick's youth center|s6\nE|e12|Organization|CBGB|s6\nE|e13|Organization|Clemente Soto Vélez Cultural Center|s6\nE|e14|Organization|Abrons Arts Center|s6\nE|e15|Organization|Roulette Intermedium|s6\nE|e16|Organization|Judson Memorial Church|s6\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1",
+  "prompt_tokens": 861,
+  "cached_tokens": 0,
+  "completion_tokens": 273,
+  "latency_ms": 2099,
+  "reported_cost_usd": 0.0001953,
+  "recorded_at": "2026-12-08T00:54:25.222206+00:00"
+}

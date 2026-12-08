@@ -1,0 +1,13 @@
+{
+  "key": "a6cb0bd6bc12bccf140ee7c6dd4b69226d280fa7d1a81e6b3734efcc7a540fa3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8343437e57b7b37e759c9f728acfe7ea0f22f46fa1b86177ecb0127577d8faff",
+  "content": "```json\n{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Brion James\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Brion James portrays Leon Kowalski\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Leon Kowalski\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Leon Kowalski, a combat and laborer replicant\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Joanna Cassidy\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Joanna Cassidy portrays Zhora\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_4\",\n      \"properties\": {\n        \"name\": \"Zhora\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Zhora, an assassin replicant\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    },\n    {\n      \"id\": \"ent_5\",\n      \"properties\": {\n        \"name\": \"NIST\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"at NIST\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}\n```",
+  "prompt_tokens": 1084,
+  "cached_tokens": 0,
+  "completion_tokens": 608,
+  "latency_ms": 3434,
+  "reported_cost_usd": 0.002366,
+  "recorded_at": "2026-12-08T00:36:28.393331+00:00"
+}

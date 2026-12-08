@@ -1,0 +1,13 @@
+{
+  "key": "9dcf6e6f024476b3f0bd4ff4ca8a2ad2c616d6b7357798a72c254370ca457b5b",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "b7df9171ae8334e2729bccc99a7c1e6e2959d1a0f600182d4cacb405694e2e8d",
+  "content": "E|e1|Person|Bengio|s1\nE|e2|Person|Geoffrey Hinton|s1\nE|e3|Person|Yann LeCun|s1\nE|e4|Organization|IEEE|s2\nE|e5|Organization|NSA Bethesda|s3\nE|e6|Organization|Walter Reed National Military Medical Center|s3\nR|WORKS_FOR|e1|e4|s2\nR|WORKS_FOR|e2|e4|s2\nR|WORKS_FOR|e3|e4|s2\nR|LOCATED_IN|e5|A1|s3\nR|LOCATED_IN|e6|A1|s3",
+  "prompt_tokens": 656,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 1616,
+  "reported_cost_usd": 0.00013,
+  "recorded_at": "2026-12-08T00:54:40.364939+00:00"
+}

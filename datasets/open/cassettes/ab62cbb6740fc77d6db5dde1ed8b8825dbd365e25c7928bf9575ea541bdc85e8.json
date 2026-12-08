@@ -1,0 +1,13 @@
+{
+  "key": "ab62cbb6740fc77d6db5dde1ed8b8825dbd365e25c7928bf9575ea541bdc85e8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c6fe81a9e0f7f6609cbb172af3871cc5824079efd4b4a92fd77d2bbc1525dcb",
+  "content": "E|e1|Organization|The Nation|s3\nE|e2|Person|Katha Pollitt|s3\nE|e3|Person|Gibson|s3\nE|e4|Organization|United States Conference of Catholic Bishops|s3\nE|e5|Location|United States|s3\nE|e6|Location|Jews|s3\nE|e7|Person|H. Rider Haggard|s4,s5\nE|e8|Location|Iceland|s5\nE|e9|Person|Donald Spoto|s6\nE|e10|Person|Roger Ebert|s6\nR|WORKS_FOR|e2|e1|s3\nR|LOCATED_IN|e4|e5|s3\nR|BORN_IN|e7|e8|s4,s5",
+  "prompt_tokens": 1520,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 1820,
+  "reported_cost_usd": 0.001333,
+  "recorded_at": "2026-12-08T00:36:39.912100+00:00"
+}

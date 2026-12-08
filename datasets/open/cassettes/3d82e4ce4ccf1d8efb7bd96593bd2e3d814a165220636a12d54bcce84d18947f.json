@@ -1,0 +1,13 @@
+{
+  "key": "3d82e4ce4ccf1d8efb7bd96593bd2e3d814a165220636a12d54bcce84d18947f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "573c10ac2db50d7cbb2568f9e91cbda7fda90d912700b69aece84a6cc731320c",
+  "content": "+E|n1|Location|Fillmore East|s3\n+E|n2|Location|Fillmore West|s3\n+R|WITHIN|n1|E5|s3\n+R|WITHIN|n2|E6|s3\n-R|R3\n-R|R4\n-R|R5",
+  "prompt_tokens": 1607,
+  "cached_tokens": 0,
+  "completion_tokens": 77,
+  "latency_ms": 1780,
+  "reported_cost_usd": 0.0010345,
+  "recorded_at": "2026-12-08T00:36:50.270078+00:00"
+}

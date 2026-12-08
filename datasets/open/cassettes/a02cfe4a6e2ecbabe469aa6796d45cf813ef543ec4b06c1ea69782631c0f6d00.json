@@ -1,0 +1,13 @@
+{
+  "key": "a02cfe4a6e2ecbabe469aa6796d45cf813ef543ec4b06c1ea69782631c0f6d00",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "34c8abb3bd813697f2098e0715f1882d519668237e8816e80d93f28bb6626977",
+  "content": "+E|n1|Location|New Orleans|s2\n+E|n2|Organization|New Kids on the Block|s4\n+R|LOCATED_IN|E3|E4|s3\n+R|WITHIN|E8|E5|s4\n+R|WORKS_FOR|E6|E7|s4\n+R|FOUNDED_BY|E10|E9|s4",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1744,
+  "reported_cost_usd": 0.001022,
+  "recorded_at": "2026-12-08T00:36:49.849479+00:00"
+}

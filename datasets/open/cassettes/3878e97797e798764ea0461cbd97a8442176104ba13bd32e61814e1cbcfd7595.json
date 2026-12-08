@@ -1,0 +1,13 @@
+{
+  "key": "3878e97797e798764ea0461cbd97a8442176104ba13bd32e61814e1cbcfd7595",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "25bf69915046fe85bd24c65653342650d1a0c9a235a8045262716f52e468ce1b",
+  "content": "E|e1|Person|Kim Beazley|s1\nE|e2|Location|Australia|s1\nE|e3|Location|India|s2\nE|e4|Location|Persia|s2\nE|e5|Location|Greece|s3\nE|e6|Location|Piraeus|s3\nE|e7|Location|Athens|s3\nE|e8|Location|Corinth|s3\nE|e9|Location|Megara|s3\nE|e10|Location|Argos|s3\nE|e11|Location|Sparta|s3\nE|e12|Person|Alexander|s4\nE|e13|Location|Germany|s4\nE|e14|Person|Princess Alexandra zu Schaumburg-Lippe|s4\nE|e15|Person|Vladan Đorđević|s5\nE|e16|Location|Paris|s5\nE|e17|Location|France|s6\nE|e18|Location|Denmark|s6\nE|e19|Location|Portugal|s6\nE|e20|Location|Spain|s6\nR|WITHIN|e2|e1|s1\nR|WITHIN|e3|e1|s2\nR|WITHIN|e4|e1|s2\nR|WITHIN|e5|e1|s3\nR|WITHIN|e6|e7|s3\nR|WITHIN|e8|e5|s3\nR|WITHIN|e9|e5|s3\nR|WITHIN|e10|e5|s3\nR|WITHIN|e11|e5|s3\nR|WITHIN|e13|e1|s4\nR|WITHIN|e16|e17|s5\nR|WITHIN|e17|e1|s6\nR|WITHIN|e18|e1|s6\nR|WITHIN|e19|e1|s6\nR|WITHIN|e20|e1|s6\nR?|CITIZEN_OF|e12|e13|s4\nR?|CITIZEN_OF|e14|e13|s4",
+  "prompt_tokens": 778,
+  "cached_tokens": 0,
+  "completion_tokens": 531,
+  "latency_ms": 2907,
+  "reported_cost_usd": 0.0002902,
+  "recorded_at": "2026-12-08T00:45:14.527816+00:00"
+}

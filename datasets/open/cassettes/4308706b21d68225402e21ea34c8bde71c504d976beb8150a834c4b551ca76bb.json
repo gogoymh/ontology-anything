@@ -1,0 +1,13 @@
+{
+  "key": "4308706b21d68225402e21ea34c8bde71c504d976beb8150a834c4b551ca76bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ced26927afe98451ebb90e877759cf94437a61217e7c96baf8634c7f42f77b86",
+  "content": "E|e1|Person|Duke|s2\nE|e2|Location|Far East|s2\nE|e3|Location|New Orleans|s2\nE|e4|Location|Latin American|s2\nE|e5|Location|Afro-Eurasian|s2\nE|e6|Person|Prince|s3\nE|e7|Organization|the Time|s3|alias=Time\nE|e8|Location|Minneapolis|s3\nE|e9|Location|Europe|s4\nE|e10|Organization|New Kids on the Block|s4\nE|e11|Person|Nigel Martin-Smith|s4\nE|e12|Organization|Take That|s4\nE|e13|Location|UK|s4\nE|e14|Person|Tom Watkins|s4\nE|e15|Organization|Bros|s4\nE|e16|Organization|East 17|s4\nE|e17|Person|Brooks|s5\nR|FOUNDED_BY|e7|e6|s3\nR|LOCATED_IN|e7|e8|s3\nR|FOUNDED_BY|e12|e11|s4\nR|LOCATED_IN|e12|e13|s4\nR|FOUNDED_BY|e16|e14|s4\nR|WORKS_FOR|e14|e15|s4",
+  "prompt_tokens": 1687,
+  "cached_tokens": 0,
+  "completion_tokens": 341,
+  "latency_ms": 2587,
+  "reported_cost_usd": 0.0018665,
+  "recorded_at": "2026-12-08T00:36:48.664954+00:00"
+}

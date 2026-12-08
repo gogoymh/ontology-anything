@@ -1,0 +1,13 @@
+{
+  "key": "eb266964e6af2dd08b3b5475d3b2851171967a51e8c7cf4bd3e4fa1b815d9cad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "79326b5bae272358b397262c3ae0aefbb22bd11056a7efe658b2d731a10cb7b7",
+  "content": "{\"entities\":[{\"id\":\"Bengio\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Bengio\"],\"evidence\":\"Bengio, together with Geoffrey Hinton and Yann LeCun\"},{\"id\":\"Geoffrey Hinton\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Geoffrey Hinton\"],\"evidence\":\"Geoffrey Hinton\"},{\"id\":\"Yann LeCun\",\"type\":\"Person\",\"properties\":{},\"aliases\":[\"Yann LeCun\"],\"evidence\":\"Yann LeCun\"},{\"id\":\"IEEE\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"IEEE\"],\"evidence\":\"He is a Life Fellow of IEEE.\"},{\"id\":\"NSA Bethesda\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"NSA Bethesda\"],\"evidence\":\"NSA Bethesda is responsible for base operational support\"},{\"id\":\"Walter Reed National Military Medical Center\",\"type\":\"Organization\",\"properties\":{},\"aliases\":[\"Walter Reed National Military Medical Center\"],\"evidence\":\"the Walter Reed National Military Medical Center\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"Bengio\",\"target_id\":\"IEEE\",\"evidence\":\"He is a Life Fellow of IEEE.\",\"id\":\"Bengio_WORKS_FOR_IEEE\",\"properties\":{}}]}",
+  "prompt_tokens": 1241,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 2230,
+  "reported_cost_usd": 0.0013255,
+  "recorded_at": "2026-12-08T00:40:16.473613+00:00"
+}

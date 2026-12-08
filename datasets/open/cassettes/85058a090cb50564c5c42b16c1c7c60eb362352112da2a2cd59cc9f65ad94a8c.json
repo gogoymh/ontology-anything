@@ -1,0 +1,13 @@
+{
+  "key": "85058a090cb50564c5c42b16c1c7c60eb362352112da2a2cd59cc9f65ad94a8c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b85b75acf593620348b2e7d188f4ef015c1b249908528e66d92d0f11566a492d",
+  "content": "+E|n1|Location|northern Norway|s2\n+E|n2|Person|L. Sprague de Camp|s3,s4\n+E|n3|Person|Krzysztof Kieślowski|s6\n-E|E6\n+R|WITHIN|n1|E5|s2\n+R|WORKS_FOR|E1|E4|s5\n+R|WORKS_FOR|E2|E4|s5\n+R|WORKS_FOR|n2|E7|s4",
+  "prompt_tokens": 1327,
+  "cached_tokens": 0,
+  "completion_tokens": 121,
+  "latency_ms": 2232,
+  "reported_cost_usd": 0.0010265,
+  "recorded_at": "2026-12-08T00:36:12.071554+00:00"
+}

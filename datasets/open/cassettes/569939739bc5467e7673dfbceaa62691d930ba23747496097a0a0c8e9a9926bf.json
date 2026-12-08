@@ -1,0 +1,13 @@
+{
+  "key": "569939739bc5467e7673dfbceaa62691d930ba23747496097a0a0c8e9a9926bf",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "73758b258169f238bbf0ea5114987064ae99cf80e410e891af2247dce8dc578d",
+  "content": "E|e1|Person|Chris Sacca|s1\nE|e2|Person|Rosie 'Donnell|s1\nE|e3|Person|Judd Apatow|s1\nE|e4|Person|Sia|s1\nE|e5|Person|John Legend|s1\nE|e6|Person|Adele Stelter|s1\nE|e7|Organization|ACLU|s1\nE|e8|Location|Assyria|s2\nE|e9|Location|Early Period|s2\nE|e10|Location|Old Assyrian Empire|s2\nE|e11|Location|Middle Assyrian Empire|s2\nE|e12|Location|Neo-Assyrian Empire|s2\nE|e13|Location|Libya|s3\nE|e14|Location|Cyprus|s3\nE|e15|Location|Iran|s3\nE|e16|Location|Armenia|s3\nE|e17|Location|Azerbaijan|s3\nE|e18|Location|Transcaucasia|s3\nE|e19|Location|Arabian Peninsula|s3\nE|e20|Organization|Median Empire|s4\nE|e21|Organization|Achaemenid Empire|s4\nE|e22|Organization|Macedonian Empire|s4\nE|e23|Organization|Seleucid Empire|s4\nE|e24|Organization|Parthian Empire|s4\nE|e25|Organization|Roman Empire|s4\nE|e26|Organization|Sasanian Empire|s4\nE|e27|Location|Early Assyrian Period|s5\nR|LOCATED_IN|e12|e3|s3\nR|LOCATED_IN|e12|e13|s3\nR|LOCATED_IN|e12|e14|s3\nR|LOCATED_IN|e12|e15|s3\nR|LOCATED_IN|e12|e16|s3\nR|LOCATED_IN|e12|e17|s3\nR|LOCATED_IN|e12|e18|s3\nR|LOCATED_IN|e12|e19|s3\nR|WITHIN|e13|e8|s3\nR|WITHIN|e14|e8|s3\nR|WITHIN|e15|e8|s3\nR|WITHIN|e16|e8|s3\nR|WITHIN|e17|e8|s3\nR|WITHIN|e18|e8|s3\nR|WITHIN|e19|e8|s3\nR|WITHIN|e20|e8|s4\nR|WITHIN|e21|e8|s4\nR|WITHIN|e22|e8|s4\nR|WITHIN|e23|e8|s4\nR|WITHIN|e24|e8|s4\nR|WITHIN|e25|e8|s4\nR|WITHIN|e26|e8|s4\nR|WITHIN|e9|e8|s2\nR|WITHIN|e10|e8|s2\nR|WITHIN|e11|e8|s2\nR|WITHIN|e12|e8|s2\nR|WITHIN|e27|e8|s5",
+  "prompt_tokens": 918,
+  "cached_tokens": 0,
+  "completion_tokens": 826,
+  "latency_ms": 4220,
+  "reported_cost_usd": 0.0004222,
+  "recorded_at": "2026-12-08T00:45:18.552407+00:00"
+}

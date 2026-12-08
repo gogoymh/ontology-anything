@@ -1,0 +1,13 @@
+{
+  "key": "be364126b06b3ce19dc163add238678b2086432b921c1b7dad9763f19845a04f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b4b3cc763ffcc12a2fbd60dc42b241c3c659a6a33bc789ec5a310869c07acc6b",
+  "content": "+E|n1|Person|Hildy|s2\n+E|n2|Location|New York City|s2\n+R|WITHIN|E1|n2|s2\n+R|WITHIN|E2|n2|s2\n+R|WITHIN|E3|n2|s2\n+R|WITHIN|E4|n2|s2\n+R|CITIZEN_OF|E12|E6|s5\n-R|R4\n+R|CITIZEN_OF|E12|E13|s5",
+  "prompt_tokens": 1552,
+  "cached_tokens": 0,
+  "completion_tokens": 134,
+  "latency_ms": 1909,
+  "reported_cost_usd": 0.001178,
+  "recorded_at": "2026-12-08T00:36:11.472127+00:00"
+}

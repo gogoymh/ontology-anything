@@ -1,0 +1,13 @@
+{
+  "key": "d199c0914e39b4a91e0b8dfdd32944793a3feded9c81c54b77d381b4de49688c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb0673c212d1f99a4bf62fbe137dae78125e904ef7d7d577b049ca5935942259",
+  "content": "E|e1|Organization|Shinui|s1\nE|e2|Person|Shulamit Aloni|s1\nE|e3|Organization|Ratz|s1\nE|e4|Organization|Mapam|s1\nE|e5|Organization|Meretz|s1\nE|e6|Person|Simard|s2\nE|e7|Organization|Quebec Liberal Party|s2\nE|e8|Organization|Parti Québécois|s2\nE|e9|Person|Dumont|s2\nE|e10|Organization|Action démocratique du Québec|s2|alias=ADQ\nE|e11|Organization|Liberal Party|s3\nE|e12|Organization|Progressive Conservative Party|s3\nE|e13|Organization|New Democratic Party|s3\nE|e14|Organization|Coalition Avenir Québec|s3\nE|e15|Organization|Saskatchewan Party|s3\nE|e16|Organization|United Conservative Party|s3\nE|e17|Organization|MoveOn|s4\nE|e18|Organization|Win Without War|s4\nE|e19|Organization|National Council of Churches|s4\nE|e20|Organization|National Association for the Advancement of Colored People|s4\nE|e21|Organization|National Organization for Women|s4\nE|e22|Organization|Green party|s5\nE|e23|Location|Oxford West and Abingdon|s5\nE|e24|Location|United Kingdom|s5\nR|WORKS_FOR|e2|e3|s1\nR|WORKS_FOR|e6|e7|s2\nR|WORKS_FOR|e6|e8|s2\nR|WORKS_FOR|e9|e7|s2\nR|WORKS_FOR|e9|e10|s2\nR|FOUNDED_BY|e10|e9|s2\nR|SUBSIDIARY_OF|e19|e18|s4\nR|SUBSIDIARY_OF|e20|e18|s4\nR|SUBSIDIARY_OF|e21|e18|s4\nR|LOCATED_IN|e22|e23|s5\nR|WITHIN|e23|e24|s5",
+  "prompt_tokens": 1551,
+  "cached_tokens": 0,
+  "completion_tokens": 551,
+  "latency_ms": 3934,
+  "reported_cost_usd": 0.0024285,
+  "recorded_at": "2026-12-08T00:36:06.519665+00:00"
+}

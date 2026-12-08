@@ -1,0 +1,13 @@
+{
+  "key": "965cfa41b9f4efbdaa22e097bf65fb531a0820c88a6f237dbe57fc3431be1f09",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "487ee45ad8bb46c8503f6a4fa6bb105c6d15cd03689eca4369e9099332479e99",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Google Translate\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Google Translate is a free multilingual statistical machine translation and neural machine translation service\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Google\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 796,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"developed by Google\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 799,
+  "cached_tokens": 0,
+  "completion_tokens": 266,
+  "latency_ms": 2071,
+  "reported_cost_usd": 0.0011975,
+  "recorded_at": "2026-12-08T00:40:14.747500+00:00"
+}

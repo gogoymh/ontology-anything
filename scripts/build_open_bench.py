@@ -10,13 +10,19 @@ Sources (downloaded once, then committed with attribution):
     English Wikipedia abstracts. Revised DocRED labels with far fewer missing relations.
   * KLUE-NER v1.1 (CC BY-SA 4.0, Park et al. 2021): Korean named-entity recognition on
     news, Wikipedia and review sentences.
+  * CrossRE (GPL-3.0 annotations, Bassignana & Plank 2022; text from English Wikipedia,
+    CC BY-SA): sentence-level entity + relation extraction across five domains
+    (politics, natural science, music, literature, AI). Every named entity of a sentence
+    is labelled (CrossNER), and every relation between them. The news domain is left out:
+    its text is CoNLL-2003 Reuters, which may not be redistributed.
 
 Selection is deterministic and unfiltered: the first N documents of each source file
 in file order. No document is picked or dropped by how well any strategy does on it.
 
 Usage:
+  python3 scripts/build_open_bench.py --download        # fetch every source into .cache/open-bench
   python3 scripts/build_open_bench.py --redocred-test test_revised.json \
-      --redocred-dev dev_revised.json --klue-dev klue-ner-v1.1_dev.tsv
+      --redocred-dev dev_revised.json --klue-dev klue-ner-v1.1_dev.tsv --crossre-dir crossre_data
 """
 
 import argparse
@@ -24,6 +30,7 @@ import json
 import re
 import shutil
 import unicodedata
+import urllib.request
 from pathlib import Path
 
 OUT = Path("datasets/open")
@@ -32,6 +39,37 @@ REDOCRED_DEV_N = 8
 KLUE_SENTS_PER_DOC = 5
 KLUE_TEST_DOCS = 40
 KLUE_DEV_DOCS = 6
+CROSSRE_DOMAINS = ["politics", "science", "music", "literature", "ai"]
+CROSSRE_SENTS_PER_DOC = 5
+CROSSRE_TEST_DOCS_PER_DOMAIN = 10
+CROSSRE_DEV_DOCS_PER_DOMAIN = 2
+CACHE = Path(".cache/open-bench")
+DOWNLOADS = {
+    "test_revised.json": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/main/data/test_revised.json",
+    "dev_revised.json": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/main/data/dev_revised.json",
+    "klue-ner-v1.1_dev.tsv": "https://raw.githubusercontent.com/KLUE-benchmark/KLUE/main/klue_benchmark/klue-ner-v1.1/klue-ner-v1.1_dev.tsv",
+    **{f"crossre_data/{d}-{s}.json": f"https://raw.githubusercontent.com/mainlp/CrossRE/main/crossre_data/{d}-{s}.json" for d in CROSSRE_DOMAINS for s in ("dev", "test")},
+}
+
+# CrossRE (fine-grained CrossNER) entity types that are schema types; the rest (misc,
+# award, album, election, field, ...) have no schema type and are dropped.
+CROSSRE_TYPE_MAP = {
+    "person": "Person", "researcher": "Person", "scientist": "Person", "writer": "Person",
+    "musicalartist": "Person", "politician": "Person",
+    "organisation": "Organization", "university": "Organization", "band": "Organization",
+    "politicalparty": "Organization",
+    "location": "Location", "country": "Location",
+}
+# (CrossRE relation, head type, tail type) -> schema relation, head -> tail. Only labels whose
+# guideline meaning is the schema relation; role/temporal/social/... between other types drop.
+CROSSRE_REL_MAP = {
+    ("physical", "Location", "Location"): "WITHIN",
+    ("part-of", "Location", "Location"): "WITHIN",
+    ("physical", "Organization", "Location"): "LOCATED_IN",
+    ("role", "Person", "Organization"): "WORKS_FOR",
+    ("part-of", "Person", "Organization"): "WORKS_FOR",
+    ("part-of", "Organization", "Organization"): "SUBSIDIARY_OF",
+}
 
 TYPE_MAP = {"PER": "Person", "ORG": "Organization", "LOC": "Location"}
 KLUE_TYPE_MAP = {"PS": "Person", "OG": "Organization", "LC": "Location"}
@@ -209,6 +247,55 @@ def klue_docs(path, start, count, split):
     return docs
 
 
+def crossre_docs(data_dir, split_file, start, count, split):
+    """Five consecutive sentences of each domain file per document, in file order."""
+    docs = []
+    for domain in CROSSRE_DOMAINS:
+        sents = [json.loads(l) for l in open(Path(data_dir) / f"{domain}-{split_file}.json", encoding="utf-8") if l.strip()]
+        for d in range(start, start + count):
+            group = sents[d * CROSSRE_SENTS_PER_DOC:(d + 1) * CROSSRE_SENTS_PER_DOC]
+            text, ents, rels, by_key, seen = "", [], [], {}, set()
+            for x in group:
+                base = len(text)
+                line = detok(x["sentence"])
+                spans = {}
+                for a, b, label in x["ner"]:
+                    ty = CROSSRE_TYPE_MAP.get(label)
+                    name = detok(x["sentence"][a:b + 1])
+                    pos = line.find(name)
+                    if not ty or not name or pos < 0:
+                        continue
+                    spans[(a, b)] = (ty, name)
+                    k = (ty, normalize(name))
+                    if k not in by_key:
+                        by_key[k] = name
+                        ents.append({"type": ty, "name": name, "key": normalize(name), "aliases": [], "evidence": {"char_start": base + pos, "char_end": base + pos + len(name)}})
+                for a1, b1, a2, b2, label, *_ in x["relations"]:
+                    h, t = spans.get((a1, b1)), spans.get((a2, b2))
+                    if not h or not t:
+                        continue
+                    ty = CROSSRE_REL_MAP.get((label, h[0], t[0]))
+                    src, tgt = by_key[(h[0], normalize(h[1]))], by_key[(t[0], normalize(t[1]))]
+                    if not ty or src == tgt or (ty, src, tgt) in seen:
+                        continue
+                    seen.add((ty, src, tgt))
+                    rels.append({"type": ty, "source": src, "target": tgt, "evidence": {}})
+                text += line + "\n"
+            doc_id = f"{split}_crossre_{domain}_{d - start:03d}"
+            docs.append(({"id": doc_id, "category": "crossre", "file": f"files/{doc_id}.txt", "content_type": "text/plain", "source": "crossre", "entities": ents, "relations": rels}, text))
+    return docs
+
+
+def download():
+    for name, url in DOWNLOADS.items():
+        dest = CACHE / name
+        if dest.exists():
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        print(f"download {url}")
+        urllib.request.urlretrieve(url, dest)
+
+
 def write_split(split, docs):
     d = OUT / split
     if d.exists():
@@ -224,27 +311,35 @@ def write_split(split, docs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--redocred-test", required=True)
-    ap.add_argument("--redocred-dev", required=True)
-    ap.add_argument("--klue-dev", required=True, help="klue-ner-v1.1_dev.tsv (the public split KLUE scores on)")
+    ap.add_argument("--download", action="store_true", help=f"fetch every source into {CACHE} and build from there")
+    ap.add_argument("--redocred-test", default=str(CACHE / "test_revised.json"))
+    ap.add_argument("--redocred-dev", default=str(CACHE / "dev_revised.json"))
+    ap.add_argument("--klue-dev", default=str(CACHE / "klue-ner-v1.1_dev.tsv"), help="klue-ner-v1.1_dev.tsv (the public split KLUE scores on)")
+    ap.add_argument("--crossre-dir", default=str(CACHE / "crossre_data"), help="CrossRE crossre_data/ folder")
     a = ap.parse_args()
+    if a.download:
+        download()
     OUT.mkdir(parents=True, exist_ok=True)
     json.dump(SCHEMA, open(OUT / "schema.json", "w"), indent=1)
-    test = redocred_docs(a.redocred_test, REDOCRED_TEST_N, "test") + klue_docs(a.klue_dev, 0, KLUE_TEST_DOCS, "test")
-    dev = redocred_docs(a.redocred_dev, REDOCRED_DEV_N, "dev") + klue_docs(a.klue_dev, KLUE_TEST_DOCS, KLUE_DEV_DOCS, "dev")
+    test = redocred_docs(a.redocred_test, REDOCRED_TEST_N, "test") + klue_docs(a.klue_dev, 0, KLUE_TEST_DOCS, "test") \
+        + crossre_docs(a.crossre_dir, "test", 0, CROSSRE_TEST_DOCS_PER_DOMAIN, "test")
+    dev = redocred_docs(a.redocred_dev, REDOCRED_DEV_N, "dev") + klue_docs(a.klue_dev, KLUE_TEST_DOCS, KLUE_DEV_DOCS, "dev") \
+        + crossre_docs(a.crossre_dir, "dev", 0, CROSSRE_DEV_DOCS_PER_DOMAIN, "dev")
     write_split("test", test)
     write_split("dev", dev)
     manifest = {
         "dataset_name": "ontology-open",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "schema.json",
         "splits": {"dev": "dev/gold.json", "test": "test/gold.json"},
-        "test_minimums": {"redocred": REDOCRED_TEST_N, "klue_ner": KLUE_TEST_DOCS},
+        "test_minimums": {"redocred": REDOCRED_TEST_N, "klue_ner": KLUE_TEST_DOCS, "crossre": CROSSRE_TEST_DOCS_PER_DOMAIN * len(CROSSRE_DOMAINS)},
         "sources": [
             {"id": "re-docred", "kind": "public benchmark (human-annotated)", "license": "MIT (labels); text from English Wikipedia, CC BY-SA", "commercial_use": True, "tool": "https://github.com/tonytan48/Re-DocRED",
              "notes": f"First {REDOCRED_TEST_N} documents of test_revised.json (test) and first {REDOCRED_DEV_N} of dev_revised.json (dev). PER/ORG/LOC entities; Wikidata relations between them mapped to 9 schema relations by scripts/build_open_bench.py."},
             {"id": "klue-ner", "kind": "public benchmark (human-annotated)", "license": "CC BY-SA 4.0", "commercial_use": True, "tool": "https://github.com/KLUE-benchmark/KLUE",
              "notes": f"klue-ner-v1.1_dev.tsv sentences in file order, {KLUE_SENTS_PER_DOC} per document: documents 0-{KLUE_TEST_DOCS - 1} are test, the next {KLUE_DEV_DOCS} dev. PS/OG/LC tags mapped to Person/Organization/Location; entities only."},
+            {"id": "crossre", "kind": "public benchmark (human-annotated)", "license": "GPL-3.0 (annotations, mainlp/CrossRE; CrossNER entity labels MIT); text from English Wikipedia, CC BY-SA", "commercial_use": True, "tool": "https://github.com/mainlp/CrossRE",
+             "notes": f"Multi-domain English Wikipedia sentences ({', '.join(CROSSRE_DOMAINS)}; news left out as Reuters text). {CROSSRE_SENTS_PER_DOC} sentences per document in file order: the first {CROSSRE_TEST_DOCS_PER_DOMAIN} documents of each domain's test file are test, the first {CROSSRE_DEV_DOCS_PER_DOMAIN} of each dev file dev. Person/Organization/Location fine-grained types mapped; physical/part-of/role relations between them mapped to WITHIN, LOCATED_IN, WORKS_FOR, SUBSIDIARY_OF; other labels dropped."},
         ],
     }
     json.dump(manifest, open(OUT / "manifest.json", "w"), indent=1)

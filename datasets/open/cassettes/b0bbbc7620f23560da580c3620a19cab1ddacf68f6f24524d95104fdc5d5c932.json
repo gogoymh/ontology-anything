@@ -1,0 +1,13 @@
+{
+  "key": "b0bbbc7620f23560da580c3620a19cab1ddacf68f6f24524d95104fdc5d5c932",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c18f1962b6010d98c6ce582525ae1ada4972b544b54756b8a439fb00781119eb",
+  "content": "E|e1|Organization|Gorillaz|s1\nE|e2|Location|Mexico|s2\nE|e3|Location|Andean region|s2\nE|e4|Location|Venezuela|s2\nE|e5|Location|Paraguay|s2\nE|e6|Person|Underwood|s3\nE|e7|Organization|Country Music Association|s4\nE|e8|Organization|Academy of Country Music|s4\nE|e9|Organization|Backstreet Boys|s5\nE|e10|Organization|98 Degrees|s5\nE|e11|Organization|NSYNC|s5\nE|e12|Organization|The Moffatts|s5\nE|e13|Organization|Hanson|s5\nE|e14|Location|United States|s5\nE|e15|Organization|National Squash Centre|s6\nE|e16|Organization|National Cycling Centre|s6\nE|e17|Organization|Manchester Velodrome|s6\nE|e18|Organization|National Indoor BMX Arena|s6\nE|e19|Location|Manchester|s6\nR|LOCATED_IN|e17|e19|s6\nR|SUBSIDIARY_OF|e17|e16|s6\nR|SUBSIDIARY_OF|e18|e16|s6",
+  "prompt_tokens": 1628,
+  "cached_tokens": 0,
+  "completion_tokens": 323,
+  "latency_ms": 2406,
+  "reported_cost_usd": 0.001783,
+  "recorded_at": "2026-12-08T00:36:49.504466+00:00"
+}

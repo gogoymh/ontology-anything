@@ -1,0 +1,13 @@
+{
+  "key": "8b7827998d61f01654357ac8935e715f3ec3d00fad291e9c2d04a94acbc78067",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "1b68aa2dadfd9573b76a4b4afd4b7ea85795a0b76e1784297e9f07b7d9f27a88",
+  "content": "E|e1|Person|Frank Herbert|s1, s2\nE|e2|Person|Brian Herbert|s1\nE|e3|Person|Kevin J. Anderson|s2\nE|e4|Person|Leonard Nimoy|s3\nE|e5|Person|Ray Bradbury|s3\nE|e6|Person|Karel Čapek|s4\nE|e7|Person|Stoker|s5\nE|e8|Person|Sheridan Le Fanu|s6\nE|e9|Organization|BBC|s4\nE|e10|Location|Alexandra Palace|s4\nE|e11|Location|Dublin|s6\nE|e12|Location|Aberdeenshire|s5\nE|e13|Location|Cannes|s7\nR|WORKS_FOR|e2|e1|s1\nR|WORKS_FOR|e3|e1|s2\nR|FOUNDED_BY|e1|e1|s2\nR|BORN_IN|e5|e1|s3\nR|WORKS_FOR|e6|e1|s4\nR|BORN_IN|e7|e1|s5\nR|WORKS_FOR|e8|e1|s6\nR|LOCATED_IN|e9|e10|s4\nR|WITHIN|e10|e1|s4\nR|WITHIN|e11|e1|s6\nR|WITHIN|e12|e1|s5\nR|WITHIN|e13|e1|s7",
+  "prompt_tokens": 825,
+  "cached_tokens": 0,
+  "completion_tokens": 367,
+  "latency_ms": 2291,
+  "reported_cost_usd": 0.0002293,
+  "recorded_at": "2026-12-08T00:54:30.392984+00:00"
+}

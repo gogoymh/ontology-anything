@@ -1,0 +1,13 @@
+{
+  "key": "c03f2c18a01bf770ed9fc450173be71a690d342938ab6463d0530340f9054622",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e22a97a49291da3fb5265b26a9999229bdc07823cc4e29159450d251cbe8ed11",
+  "content": "{\n  \"entities\": [\n    {\n      \"id\": \"ent_1\",\n      \"properties\": {\n        \"name\": \"Saifur Rahman Stadium\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 758,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Saifur Rahman Stadium\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_2\",\n      \"properties\": {\n        \"name\": \"Netaji Subhas Chandra Bose Stadium\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 758,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Netaji Subhas Chandra Bose Stadium\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Organization\"\n    },\n    {\n      \"id\": \"ent_3\",\n      \"properties\": {\n        \"name\": \"Khan\"\n      },\n      \"provenance\": [\n        {\n          \"char_end\": 758,\n          \"char_start\": 0,\n          \"chunk_id\": 0,\n          \"evidence\": \"Khan's research focus\",\n          \"modality\": \"text\"\n        }\n      ],\n      \"type\": \"Person\"\n    }\n  ],\n  \"relations\": [],\n  \"drop_entity_ids\": [],\n  \"drop_relation_ids\": []\n}",
+  "prompt_tokens": 889,
+  "cached_tokens": 0,
+  "completion_tokens": 380,
+  "latency_ms": 2571,
+  "reported_cost_usd": 0.0015845,
+  "recorded_at": "2026-12-08T00:37:30.317127+00:00"
+}

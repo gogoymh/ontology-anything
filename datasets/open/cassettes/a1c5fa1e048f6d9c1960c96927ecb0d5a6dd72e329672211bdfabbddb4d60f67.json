@@ -1,0 +1,13 @@
+{
+  "key": "a1c5fa1e048f6d9c1960c96927ecb0d5a6dd72e329672211bdfabbddb4d60f67",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "367cf8390d354995fd478e35c09ef9ed0413dfd30b7531943e2c2d220f9a87a7",
+  "content": "E|e1|Person|Camper|s4\nE|e2|Person|Frederika Theodora Ernestina Camper|s4\nE|e3|Location|Klein Lankum|s4\nE|e4|Person|Georges Cuvier|s4\nE|e5|Location|France|s4\nE|e6|Person|Humphry Davy|s4\nE|e7|Location|England|s4\nR|MARRIED_TO|e1|e2|s4\nR|MARRIED_TO|e2|e1|s4\nR|BORN_IN|e2|e3|s4\nR|WITHIN|e3|e3|s4\nR|WITHIN|e5|e5|s4\nR|WITHIN|e7|e7|s4\nR|MET|e1|e4|s4\nR|MET|e4|e1|s4\nR|MET|e1|e6|s4\nR|MET|e6|e1|s4\nR|WITHIN|e5|e5|s4\nR|WITHIN|e7|e7|s4\nR|WITHIN|e3|e3|s4",
+  "prompt_tokens": 829,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 2061,
+  "reported_cost_usd": 0.0001961,
+  "recorded_at": "2026-12-08T00:45:23.042464+00:00"
+}

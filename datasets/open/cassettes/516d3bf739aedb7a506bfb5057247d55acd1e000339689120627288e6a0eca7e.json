@@ -1,0 +1,13 @@
+{
+  "key": "516d3bf739aedb7a506bfb5057247d55acd1e000339689120627288e6a0eca7e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e6bb15f3a16a0a9a8c72729cacbf30e5b2e99d072293f4cce977a40bc80982ec",
+  "content": "E|e1|Organization|Greens|s1,s2\nE|e2|Organization|Italian Democratic Socialists|s1|alias=SDI\nE|e3|Organization|The Sunflower|s1\nE|e4|Organization|Movement for the Left|s2|alias=MpS\nE|e5|Organization|PRC|s2\nE|e6|Organization|Socialist Party|s2|alias=PS\nE|e7|Organization|SD|s2\nE|e8|Organization|Unite the Left|s2|alias=UlS\nE|e9|Organization|Left Ecology Freedom|s2|alias=SL\nE|e10|Location|Italy|s2\nE|e11|Organization|Liberal Party of Canada|s3|alias=Liberals\nE|e12|Location|Canada|s3\nE|e13|Location|Niagara Falls|s3\nE|e14|Organization|Canadian Cabinet|s3\nE|e15|Organization|Progressive Conservative Party of Canada|s3\nE|e16|Person|John Diefenbaker|s3\nE|e17|Organization|MRE|s4\nE|e18|Organization|The Olive Tree|s4\nE|e19|Organization|Democrats of the Left|s4\nE|e20|Organization|Democracy is Freedom-The Daisy|s4\nE|e21|Organization|Liberal party|s5\nE|e22|Organization|Australian Labor Party|s5\nE|e23|Organization|Democrats|s5\nE|e24|Organization|Returned and Services League of Australia|s5\nE|e25|Organization|Australian Inland Mission|s5\nE|e26|Organization|Australian Union of Students|s5\nE|e27|Organization|The Australian Ballet|s5\nE|e28|Organization|Australian Elizabethan Theatre Trust|s5\nE|e29|Organization|Australian Institute of Urban Studies|s5\nE|e30|Organization|Australian Industries Protection League|s5\nE|e31|Organization|Australian Conservation Foundation|s5\nE|e32|Organization|Australian Council of National Trusts|s5\nR|LOCATED_IN|e1|e10|s2\nR|LOCATED_IN|e2|e10|s1,s2\nR|LOCATED_IN|e4|e10|s2\nR|LOCATED_IN|e6|e10|s2\nR|LOCATED_IN|e11|e12|s3\nR|LOCATED_IN|e14|e12|s3\nR|LOCATED_IN|e15|e12|s3\nR|WITHIN|e13|e12|s3\nR|WORKS_FOR|e16|e15|s3",
+  "prompt_tokens": 1543,
+  "cached_tokens": 0,
+  "completion_tokens": 669,
+  "latency_ms": 4072,
+  "reported_cost_usd": 0.0027785,
+  "recorded_at": "2026-12-08T00:36:06.657097+00:00"
+}

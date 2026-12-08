@@ -1,0 +1,13 @@
+{
+  "key": "b60c55c85d551eac29a4c904c9afed063c2dc53c737117748fdbdec9c4dca96d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f421a30912fb4bcfed7443ac4aebec443d10d7727a6ef6a10a1edc9073821224",
+  "content": "-E|E9\n-E|E10\n+E|n1|Location|France|s4\n+E|n2|Location|Spain|s4\n+R|WORKS_FOR|E2|E1|s1\n+R|WITHIN|E3|E4|s1\n+R|CITIZEN_OF|E8|n1|s4\n+R|CITIZEN_OF|E8|n2|s4\n+R|CITIZEN_OF|E11|n1|s4\n+R|CITIZEN_OF|E12|n1|s4\n+R|CITIZEN_OF|E13|n1|s4",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 162,
+  "latency_ms": 1966,
+  "reported_cost_usd": 0.0012095,
+  "recorded_at": "2026-12-08T00:36:59.334993+00:00"
+}

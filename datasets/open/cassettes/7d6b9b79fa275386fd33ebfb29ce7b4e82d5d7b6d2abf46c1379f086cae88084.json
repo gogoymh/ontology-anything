@@ -1,0 +1,13 @@
+{
+  "key": "7d6b9b79fa275386fd33ebfb29ce7b4e82d5d7b6d2abf46c1379f086cae88084",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a92fd63fc4c58b0c45aff7b09e5bd8a7969cb0935b71f0e02a3757e04eac2e82",
+  "content": "E|e1|Person|Ernest Rutherford|s1\nE|e2|Person|Henry Moseley|s1\nE|e3|Person|James Franck|s1\nE|e4|Person|Gustav Ludwig Hertz|s1\nE|e5|Organization|Joint Working Party|s2|alias=JWP\nE|e6|Organization|International Union of Pure and Applied Chemistry|s2|alias=IUPAC\nE|e7|Organization|International Union of Pure and Applied Physics|s2|alias=IUPAP\nE|e8|Organization|Royal Society|s3\nE|e9|Organization|Royal Swedish Academy of Sciences|s3\nE|e10|Person|Addison Montgomery-Shepherd|s4|alias=Kate Walsh\nE|e11|Person|Derek Shepherd|s4|alias=Patrick Dempsey;Shepherd\nE|e12|Person|Izzie Stevens|s4|alias=Katherine Heigl\nE|e13|Person|Denny Duquette|s4|alias=Jeffrey Dean Morgan\nE|e14|Person|Meredith Grey|s4|alias=Ellen Pompeo\nE|e15|Person|Finn Dandridge|s4|alias=Chris O 'Donnell\nE|e16|Organization|International Planned Parenthood Federation|s5\nE|e17|Organization|Marie Stopes International|s5\nR|SUBSIDIARY_OF|e5|e6|s2\nR|SUBSIDIARY_OF|e5|e7|s2\nR|WORKS_FOR|e1|e8|s3\nR|WORKS_FOR|e1|e9|s3",
+  "prompt_tokens": 1683,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 2661,
+  "reported_cost_usd": 0.0019695,
+  "recorded_at": "2026-12-08T00:36:39.758236+00:00"
+}

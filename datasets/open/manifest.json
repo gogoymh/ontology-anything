@@ -1,6 +1,6 @@
 {
  "dataset_name": "ontology-open",
- "version": "1.0.0",
+ "version": "1.1.0",
  "schema": "schema.json",
  "splits": {
   "dev": "dev/gold.json",
@@ -8,7 +8,8 @@
  },
  "test_minimums": {
   "redocred": 60,
-  "klue_ner": 40
+  "klue_ner": 40,
+  "crossre": 50
  },
  "sources": [
   {
@@ -26,6 +27,14 @@
    "commercial_use": true,
    "tool": "https://github.com/KLUE-benchmark/KLUE",
    "notes": "klue-ner-v1.1_dev.tsv sentences in file order, 5 per document: documents 0-39 are test, the next 6 dev. PS/OG/LC tags mapped to Person/Organization/Location; entities only."
+  },
+  {
+   "id": "crossre",
+   "kind": "public benchmark (human-annotated)",
+   "license": "GPL-3.0 (annotations, mainlp/CrossRE; CrossNER entity labels MIT); text from English Wikipedia, CC BY-SA",
+   "commercial_use": true,
+   "tool": "https://github.com/mainlp/CrossRE",
+   "notes": "Multi-domain English Wikipedia sentences (politics, science, music, literature, ai; news left out as Reuters text). 5 sentences per document in file order: the first 10 documents of each domain's test file are test, the first 2 of each dev file dev. Person/Organization/Location fine-grained types mapped; physical/part-of/role relations between them mapped to WITHIN, LOCATED_IN, WORKS_FOR, SUBSIDIARY_OF; other labels dropped."
   }
  ]
 }

@@ -1,0 +1,13 @@
+{
+  "key": "41e988f78f020093525239013ceb10bfef8ad83e92108449c6a4d3ef3ee7d8c3",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "75a9e53876c5341c724cf5cc14e816b27f2dea814a0dd619610e3a6c08c2893c",
+  "content": "E|e1|Organization|National Park Service|s4\nE|e2|Location|United States|s4\nE|e3|Organization|Historic Scotland|s4\nE|e4|Location|United Kingdom|s4\nE|e5|Organization|World Monuments Fund|s4\nE|e6|Organization|Instituto Nacional de Antropología y Historia|s4\nE|e7|Location|Mexico|s4\nE|e8|Organization|CyArk website|s4\nE|e9|Organization|LIBSVM|s5\nE|e10|Organization|MATLAB|s5\nE|e11|Organization|Loebner Prize Competition|s6\nE|e12|Location|Brighton Centre|s6\nE|e13|Location|Brighton UK|s6\nE|e14|Organization|Interspeech 2009 conference|s6\nR|LOCATED_IN|e1|e2|s4\nR|LOCATED_IN|e3|e4|s4\nR|LOCATED_IN|e6|e7|s4\nR|LOCATED_IN|e12|e13|s6\nR|LOCATED_IN|e13|e4|s6\nR|LOCATED_IN|e14|e13|s6\nR?|WORKS_FOR|e8|e1|s4\nR?|WORKS_FOR|e8|e3|s4\nR?|WORKS_FOR|e8|e5|s4\nR?|WORKS_FOR|e8|e6|s4\nR?|WORKS_FOR|e8|e11|s4\nR?|WORKS_FOR|e8|e14|s4",
+  "prompt_tokens": 747,
+  "cached_tokens": 0,
+  "completion_tokens": 407,
+  "latency_ms": 2464,
+  "reported_cost_usd": 0.0002375,
+  "recorded_at": "2026-12-08T00:54:39.482876+00:00"
+}

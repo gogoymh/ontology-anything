@@ -1,0 +1,13 @@
+{
+  "key": "b9e0d6a78fcfe1dcdae58bb28cdd5d13369015e926fc1e71de9e19f8fd8a2bf1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30e7aba1930c2b2bc44b73b362b077150573d890c885aeeecc9e9666081eabd5",
+  "content": "E|e1|Person|Lowell|s1\nE|e2|Person|Alan Furst|s2,s3\nE|e3|Person|Graham Greene|s2\nE|e4|Person|John le Carré|s2\nE|e5|Person|Somerset Maugham|s2\nE|e6|Person|McCarry|s2\nE|e7|Person|Rudyard Kipling|s5\nE|e8|Location|Bombay|s5\nE|e9|Location|Bombay Presidency|s5\nE|e10|Location|British Raj|s5\nE|e11|Person|Alice Kipling|s5|alias=Alice MacDonald\nE|e12|Person|John Lockwood Kipling|s5\nE|e13|Person|Jack Vance|s6\nE|e14|Person|P. Schuyler Miller|s7,s8\nE|e15|Person|John Drury Clark|s7,s8\nE|e16|Person|Howard|s8\nR|BORN_IN|e7|e8|s5\nR|WITHIN|e8|e9|s5\nR|WITHIN|e9|e10|s5",
+  "prompt_tokens": 1605,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 2447,
+  "reported_cost_usd": 0.0016485,
+  "recorded_at": "2026-12-08T00:36:39.586987+00:00"
+}

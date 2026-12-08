@@ -1,0 +1,13 @@
+{
+  "key": "782f8d390f12fd4a8b4792b99fd0eb95cef2a677682a522f53407eccccde81e6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bc628e6e905cf2ac98ad7fd3c1412d6d785de2950ed3b92e73cc20e25b60e2f5",
+  "content": "E|e1|Person|Atwood|s5\nE|e2|Person|Graeme Gibson|s5\nE|e3|Organization|Rare Bird Club|s5\nE|e4|Organization|BirdLife International|s5\nE|e5|Person|L. Sprague de Camp|s3,s4\nE|e6|Person|Edgar Allan Poe|s4\nE|e7|Person|Oldman|s6\nE|e8|Location|Norway|s2\nR|WORKS_FOR|e1|e3|s5\nR|WORKS_FOR|e2|e3|s5\nR|SUBSIDIARY_OF|e3|e4|s5",
+  "prompt_tokens": 1618,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1703,
+  "reported_cost_usd": 0.001289,
+  "recorded_at": "2026-12-08T00:36:10.628573+00:00"
+}

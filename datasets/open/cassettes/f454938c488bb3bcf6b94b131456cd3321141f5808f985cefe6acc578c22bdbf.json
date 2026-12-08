@@ -1,0 +1,13 @@
+{
+  "key": "f454938c488bb3bcf6b94b131456cd3321141f5808f985cefe6acc578c22bdbf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7d6490deea4d00e85f7609abb39479561468ca6502c26804b74528450b6cd351",
+  "content": "E|e1|Organization|Big Time Rush|s3\nE|e2|Organization|The Wanted|s3\nE|e3|Organization|One Direction|s3\nE|e4|Organization|NKOTBSB|s3\nE|e5|Organization|New Kids on the Block|s3\nE|e6|Organization|Backstreet Boys|s3\nE|e7|Location|Europe|s4\nE|e8|Location|United Kingdom|s4\nE|e9|Organization|Venom|s4\nE|e10|Location|Denmark|s4\nE|e11|Organization|Mercyful Fate|s4\nE|e12|Location|Switzerland|s4\nE|e13|Organization|Hellhammer|s4\nE|e14|Organization|Celtic Frost|s4\nE|e15|Location|Sweden|s4\nE|e16|Organization|Bathory|s4\nE|e17|Organization|Righteous Babe Records|s5\nE|e18|Person|Sara Lee|s5\nE|e19|Person|Sekou Sundiata|s5\nE|e20|Person|Michael Meldrum|s5\nE|e21|Person|Arto Lindsay|s5\nE|e22|Organization|Bitch and Animal|s5\nE|e23|Person|That One Guy|s5\nE|e24|Person|Utah Phillips|s5\nE|e25|Person|Hamell on Trial|s5\nE|e26|Person|Andrew Bird|s5\nE|e27|Person|Kurt Swinghammer|s5\nE|e28|Person|Buddy Wakefield|s5\nE|e29|Person|Anaïs Mitchell|s5\nE|e30|Person|Nona Hendryx|s5\nR|WITHIN|e8|e7|s4\nR|WITHIN|e10|e7|s4\nR|WITHIN|e12|e7|s4\nR|WITHIN|e15|e7|s4\nR|LOCATED_IN|e9|e8|s4\nR|LOCATED_IN|e11|e10|s4\nR|LOCATED_IN|e13|e12|s4\nR|LOCATED_IN|e14|e12|s4\nR|LOCATED_IN|e16|e15|s4\nR|WORKS_FOR|e18|e17|s5\nR|WORKS_FOR|e19|e17|s5\nR|WORKS_FOR|e20|e17|s5\nR|WORKS_FOR|e21|e17|s5\nR|WORKS_FOR|e23|e17|s5\nR|WORKS_FOR|e24|e17|s5\nR|WORKS_FOR|e25|e17|s5\nR|WORKS_FOR|e26|e17|s5\nR|WORKS_FOR|e27|e17|s5\nR|WORKS_FOR|e28|e17|s5\nR|WORKS_FOR|e29|e17|s5\nR|WORKS_FOR|e30|e17|s5\nR|SUBSIDIARY_OF|e22|e17|s5",
+  "prompt_tokens": 1704,
+  "cached_tokens": 0,
+  "completion_tokens": 802,
+  "latency_ms": 3985,
+  "reported_cost_usd": 0.003258,
+  "recorded_at": "2026-12-08T00:36:46.214928+00:00"
+}

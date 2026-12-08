@@ -1,0 +1,13 @@
+{
+  "key": "52784a1abddc50ee8d92ca6cce3bfceb15956be8fd510ba6e27c07aa34548693",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "db836ccc19d4a884d3096d13787d7bc894c62914780f9128fef95d62c0584247",
+  "content": "E|e1|Organization|Tocibai Machine|s1\nE|e2|Organization|Toshiba|s1\nE|e3|Organization|CoCom|s1\nE|e4|Organization|COMECON|s1\nE|e5|Person|Engelberger|s2\nE|e6|Organization|Unimate|s2\nE|e7|Organization|Robot Hall of Fame|s2\nE|e8|Person|Dalton|s3\nE|e9|Organization|ISO|s4\nE|e10|Organization|LREC conferences|s4\nR|SUBSIDIARY_OF|e1|e2|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e3|s1\nR|WORKS_FOR|e5|e6|s2\nR|WORKS_FOR|e5|e7|s2\nR|WORKS_FOR|e8|e3|s3",
+  "prompt_tokens": 737,
+  "cached_tokens": 0,
+  "completion_tokens": 228,
+  "latency_ms": 1950,
+  "reported_cost_usd": 0.0001649,
+  "recorded_at": "2026-12-08T00:54:37.018016+00:00"
+}
