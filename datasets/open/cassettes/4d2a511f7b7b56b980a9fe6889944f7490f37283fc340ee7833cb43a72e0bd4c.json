@@ -1,0 +1,13 @@
+{
+  "key": "4d2a511f7b7b56b980a9fe6889944f7490f37283fc340ee7833cb43a72e0bd4c",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "99cbad2e60c1adc82baf43d4d79f93e3e2b7d0461252bd61d1a37aaa410a0d7e",
+  "content": "E|e1|Person|Lowell|s1\nE|e2|Person|Alan Furst|s2\nE|e3|Person|Graham Greene|s2\nE|e4|Person|John le Carré|s2\nE|e5|Person|Somerset Maugham|s2\nE|e6|Person|McCarry|s2\nE|e7|Person|Alan Furst|s3\nE|e8|Person|Rudyard Kipling|s4\nE|e9|Location|Bombay|s4\nE|e10|Location|Bombay Presidency|s4\nE|e11|Location|British Raj|s4\nE|e12|Person|Alice Kipling|s4|alias=MacDonald\nE|e13|Person|MacDonald|s4\nE|e14|Person|John Lockwood Kipling|s4\nE|e15|Person|Jack Vance|s5\nE|e16|Person|P. Schuyler Miller|s6\nE|e17|Person|John Drury Clark|s6\nE|e18|Person|Howard|s6\nE|e19|Person|Conan|s6\nE|e20|Location|Venarium|s6\nR|BORN_IN|e8|e9|s4\nR|WITHIN|e9|e10|s4\nR|WITHIN|e10|e11|s4",
+  "prompt_tokens": 1303,
+  "cached_tokens": 0,
+  "completion_tokens": 1369,
+  "latency_ms": 14105,
+  "reported_cost_usd": 0.0019684,
+  "recorded_at": "2026-12-09T02:30:29.199319+00:00"
+}

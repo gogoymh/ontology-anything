@@ -36,6 +36,7 @@ use ontology_engine::pipeline::grounded_v10::{GroundedV10Config, GroundedV10Stra
 use ontology_engine::pipeline::grounded_v11::{GroundedV11Config, GroundedV11Strategy};
 use ontology_engine::pipeline::grounded_v12::{GroundedV12Config, GroundedV12Strategy};
 use ontology_engine::pipeline::grounded_v13::{GroundedV13Config, GroundedV13Strategy};
+use ontology_engine::pipeline::grounded_v14::{GroundedV14Config, GroundedV14Strategy};
 use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
@@ -484,6 +485,12 @@ async fn run_doc(
     }
     let v13 = Arc::new(GroundedV13Strategy::new(g13cfg));
     lane.engine.register_strategy(v13.clone());
+    let mut g14cfg = GroundedV14Config::default();
+    if let Some(t) = a.threshold {
+        g14cfg.v12.v11.v10.v9.v8.v7.v6.v5.confidence_threshold = t;
+    }
+    let v14 = Arc::new(GroundedV14Strategy::new(g14cfg));
+    lane.engine.register_strategy(v14.clone());
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     let allocs_base = heap::allocs();
@@ -538,7 +545,9 @@ async fn run_doc(
         serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string()))
     });
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v13" {
+    let stats = if a.strategy == "grounded_v14" {
+        v14.take_stats().pop()
+    } else if a.strategy == "grounded_v13" {
         v13.take_stats().pop()
     } else if a.strategy == "grounded_v12" {
         v12.take_stats().pop()
@@ -1651,7 +1660,7 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 13] = [
+const COMPARE_STRATEGIES: [&str; 14] = [
     "map_reduce_v1",
     "grounded_v2",
     "grounded_v3",
@@ -1665,6 +1674,7 @@ const COMPARE_STRATEGIES: [&str; 13] = [
     "grounded_v11",
     "grounded_v12",
     "grounded_v13",
+    "grounded_v14",
 ];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 

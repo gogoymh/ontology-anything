@@ -1,0 +1,13 @@
+{
+  "key": "8c406712a27d7654e79877442e68f1351a911e8f8c3bab8e9ec9f645c0892b76",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "21be09873a469be4db9dbfed4b7f7f671704b105fbaab04ab8c5177c5a5c4efd",
+  "content": "E|e1|Location|Irish|[s1]\nE|e2|Person|James Joyce|[s1, s2, s4, s8, s9]|alias=Joyce\nE|e3|Location|American|[s2]\nE|e4|Location|Paris|[s2]\nE|e5|Person|Sylvia Beach|[s2]\nE|e6|Person|Declan Kiberd|[s4]\nE|e7|Location|Dublin|[s5, s6]\nE|e8|Person|Homer|[s6]\nE|e9|Location|Ireland|[s6]\nE|e10|Location|Britain|[s6]\nE|e11|Location|English|[s7]\nE|e12|Location|United States|[s8]\nR|CITIZEN_OF|e2|e1|[s1]\nR|CITIZEN_OF|e2|e9|[s1, s6]\nR|WITHIN|e7|e9|[s5, s6]",
+  "prompt_tokens": 1274,
+  "cached_tokens": 0,
+  "completion_tokens": 1555,
+  "latency_ms": 12361,
+  "reported_cost_usd": 0.00678675,
+  "recorded_at": "2026-12-09T02:24:18.342404+00:00"
+}

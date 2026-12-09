@@ -1,0 +1,13 @@
+{
+  "key": "6da874caa2bfccc2f79343a8a25c95df619a5964aa34e5bd02849652421cae84",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "4553f877a072e747846b0796b7e0e4e7884311119f06b23b0e01df925d2a6937",
+  "content": "E|e1|Person|바스코|s1\nE|e2|Person|벡터맨|s3\nE|e3|Person|허진호|s5\nE|e4|Person|한석규|s5\nE|e5|Person|심은하|s5\nE|e6|Person|유오성|s6\nE|e7|Person|박진희|s6\nE|e8|Person|김형완|s7\nE|e9|Organization|인권정책연구소|s7\nE|e10|Person|이연숙|s7\nE|e11|Organization|한국지역사회교육협의회|s7\nE|e12|Person|김영화|s7\nE|e13|Organization|강동신경정신과의원|s7\nE|e14|Person|이금형|s7\nE|e15|Organization|청소년폭력예방재단|s7\nR|WORKS_FOR|e8|e9|s7\nR|WORKS_FOR|e10|e11|s7\nR|WORKS_FOR|e12|e13|s7\nR|WORKS_FOR|e14|e15|s7",
+  "prompt_tokens": 1247,
+  "cached_tokens": 0,
+  "completion_tokens": 1104,
+  "latency_ms": 6659,
+  "reported_cost_usd": 0.00507525,
+  "recorded_at": "2026-12-09T02:28:14.744769+00:00"
+}

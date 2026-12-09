@@ -1,0 +1,13 @@
+{
+  "key": "61c18f26865c54f5d686574d2ff0bac625c4b99a0904239abe5b95edc0b4b426",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "b717f3819481ec9bcdbf6e3a48f8d8fbd0c802e5bff1db5069d73e65cf8c29ea",
+  "content": "E|1|Location|Brussels Midi / Zuid|s1\nE|2|Location|Brussels|s1;s4\nE|3|Location|Belgium|s1\nE|4|Location|France|s1;s3\nE|5|Location|Switzerland|s1;s4\nE|6|Location|Italy|s1\nE|7|Organization|National Railway Company of Belgium|s2|alias=NMBS / SNCB;NMBS;SNCB\nE|8|Organization|Chemins de Fer Luxembourgeois|s2|alias=CFL\nE|9|Organization|SNCF|s2\nE|10|Organization|Swiss Federal Railways|s2|alias=SBB-CFF-FFS\nE|11|Organization|Italian State Railways|s2|alias=FS\nE|12|Location|Italian|s2\nE|13|Location|Swiss|s2\nE|14|Person|Sébastien Le Prestre|s3|alias=Vauban;Seigneur de Vauban;Marquis de Vauban\nE|15|Location|Basel|s4\nE|16|Organization|Luxembourgeois|s2\n\nCorrection: remove E|16 as a separate entity — Luxembourgeois is part of the organization name only.\n\nFinal output:\n\nE|1|Location|Brussels Midi / Zuid|s1\nE|2|Location|Brussels|s1;s4\nE|3|Location|Belgium|s1\nE|4|Location|France|s1;s3\nE|5|Location|Switzerland|s1;s4\nE|6|Location|Italy|s1\nE|7|Organization|National Railway Company of Belgium|s2|alias=NMBS / SNCB;NMBS;SNCB\nE|8|Organization|Chemins de Fer Luxembourgeois|s2|alias=CFL\nE|9|Organization|SNCF|s2\nE|10|Organization|Swiss Federal Railways|s2|alias=SBB-CFF-FFS\nE|11|Organization|Italian State Railways|s2|alias=FS\nE|12|Location|Italian|s2\nE|13|Location|Swiss|s2\nE|14|Person|Sébastien Le Prestre|s3|alias=Vauban;Seigneur de Vauban;Marquis de Vauban\nE|15|Location|Basel|s4",
+  "prompt_tokens": 1870,
+  "cached_tokens": 0,
+  "completion_tokens": 775,
+  "latency_ms": 4177,
+  "reported_cost_usd": 0.01149,
+  "recorded_at": "2026-12-09T05:17:16.450999+00:00"
+}

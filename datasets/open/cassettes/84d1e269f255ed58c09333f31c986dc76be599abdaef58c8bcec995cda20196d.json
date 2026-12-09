@@ -1,0 +1,13 @@
+{
+  "key": "84d1e269f255ed58c09333f31c986dc76be599abdaef58c8bcec995cda20196d",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "c8d8d9d1a7d8d93e1996aacf3958dd23ed9a5c6ebeda91639136869d276ed0ec",
+  "content": "E|e1|Person|Jeff Healey|s1;s3;s5|alias=Jeff\nE|e2|Organization|Islington Academy|s3\nE|e3|Location|London|s3\nE|e4|Organization|Jeff Healey's Roadhouse|s3;s5\nE|e5|Location|Toronto|s3\nE|e6|Organization|Studio 92|s4\nE|e7|Location|Canada|s4\nE|e8|Person|Norm Barker|s4\nE|e9|Person|Richard Uglow|s4\nE|e10|Person|Doc Pomus|s6\nE|e11|Person|Mort Shuman|s6\nE|e12|Person|Elvis Presley|s6\nR|LOCATED_IN|e2|e3|s3\nR|LOCATED_IN|e4|e5|s3\nR|LOCATED_IN|e6|e7|s4\nR|WITHIN|e5|e7|s3;s4\nR|FOUNDED_BY|e4|e1|s5",
+  "prompt_tokens": 1857,
+  "cached_tokens": 0,
+  "completion_tokens": 340,
+  "latency_ms": 2897,
+  "reported_cost_usd": 0.007114,
+  "recorded_at": "2026-12-09T03:22:02.785496+00:00"
+}

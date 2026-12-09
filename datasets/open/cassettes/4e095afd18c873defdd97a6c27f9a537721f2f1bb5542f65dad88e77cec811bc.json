@@ -1,0 +1,13 @@
+{
+  "key": "4e095afd18c873defdd97a6c27f9a537721f2f1bb5542f65dad88e77cec811bc",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "db90e4a98ff997bfd18f056f3cc2f5b4d9f4855b753de3ea50a336e617fad75c",
+  "content": "E|e1|Person|Adolfo Nicolás Pachón|[s1, s3]|alias=Nicolás\nE|e2|Location|Spanish|[s1]\nE|e3|Organization|Roman Catholic Church|[s1, s2]\nE|e4|Organization|Society of Jesus|[s2, s3, s4, s5, s6]|alias=Jesuit\nE|e5|Person|Pope Francis|[s3]\nE|e6|Person|Peter Hans Kolvenbach|[s4]\nE|e7|Person|Benedict XVI|[s4]\nE|e8|Person|Arturo Sosa|[s6]\nE|e9|Location|Venezuela|[s6]\nR|CITIZEN_OF|e1|e2|[s1]\nR|WORKS_FOR|e1|e3|[s1]\nR|WORKS_FOR|e1|e4|[s2]\nR|SUBSIDIARY_OF|e4|e3|[s2]\nR|WORKS_FOR|e6|e4|[s4]\nR|CITIZEN_OF|e8|e9|[s6]\nR|WORKS_FOR|e8|e4|[s6]",
+  "prompt_tokens": 1506,
+  "cached_tokens": 0,
+  "completion_tokens": 1027,
+  "latency_ms": 8087,
+  "reported_cost_usd": 0.00498075,
+  "recorded_at": "2026-12-09T01:57:29.238415+00:00"
+}

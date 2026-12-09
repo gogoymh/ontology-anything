@@ -1,0 +1,13 @@
+{
+  "key": "aa2e0d11747aebff9285536273fb069c2767076ef62745d581c872662df4bff0",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "2d25a87e60f58996199e4dddc28c25f3e8750a7e4dc028dc9904e1760997f145",
+  "content": "E|WHTV|Organization|WHTV|s1;s2;s3;s4;s5;s6\nE|Jackson|Location|Jackson|s1\nE|Michigan|Location|Michigan|s1\nE|United States|Location|United States|s1\nE|Central Lower Peninsula of Michigan|Location|Central Lower Peninsula of Michigan|s1\nE|Lansing|Location|Lansing|s1;s3\nE|Lyndon Township|Location|Lyndon Township|s2\nE|Washtenaw County|Location|Washtenaw County|s2\nE|Detroit|Location|Detroit|s2\nE|Venture Technologies Group|Organization|Venture Technologies Group|s3\nE|UPN|Organization|UPN|s4\nE|MyNetworkTV|Organization|MyNetworkTV|s4\nE|Jewelry TV|Organization|Jewelry TV|s4\nE|Federal Communications Commission|Organization|Federal Communications Commission|s5|alias=FCC\nR|WITHIN|Central Lower Peninsula of Michigan|Michigan|s1\nR|WITHIN|Jackson|Michigan|s1\nR|WITHIN|Lansing|Michigan|s1\nR|WITHIN|Lyndon Township|Washtenaw County|s2\nR|SUBSIDIARY_OF|WHTV|Venture Technologies Group|s3",
+  "prompt_tokens": 1459,
+  "cached_tokens": 1259,
+  "completion_tokens": 1336,
+  "latency_ms": 13105,
+  "reported_cost_usd": 0.00167823,
+  "recorded_at": "2026-12-09T01:55:22.672727+00:00"
+}

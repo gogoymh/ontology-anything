@@ -1,0 +1,13 @@
+{
+  "key": "d7c307f40b3caa9522b9f1c291fccdd79776f3ec39dcc6fa706f6519c3b2c89e",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ef50086b5b1b7c0201d4cdb15518dab68d7fccc299266b97982328612efd1cab",
+  "content": "E|e1|Person|전재국|s1\nE|e2|Location|서울 서초구 서초동 1628-1번지|s1\nE|e3|Location|아프리카|s2\nE|e4|Location|칠레|s3\nE|e5|Location|산티아고 국제공항|s3\nE|e6|Person|이상덕|s6\nE|e7|Organization|외교부|s6\nE|e8|Organization|동북아국|s6\nE|e9|Person|후나코시|s6\nE|e10|Organization|주한 일본대사관|s6\nR|WORKS_FOR|e6|e7|s6\nR|WORKS_FOR|e9|e10|s6",
+  "prompt_tokens": 1149,
+  "cached_tokens": 0,
+  "completion_tokens": 711,
+  "latency_ms": 6504,
+  "reported_cost_usd": 0.0011403,
+  "recorded_at": "2026-12-09T02:19:57.860123+00:00"
+}

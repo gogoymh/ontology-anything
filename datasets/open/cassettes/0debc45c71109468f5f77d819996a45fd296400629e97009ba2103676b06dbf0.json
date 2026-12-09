@@ -1,0 +1,13 @@
+{
+  "key": "0debc45c71109468f5f77d819996a45fd296400629e97009ba2103676b06dbf0",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "20c073c9d79b5b1946bf0fc28b0f76a3e053c341d6a4bf275c1ec4dad9132ce5",
+  "content": "E|WHTV|Organization|WHTV\nE|Jackson|Location|Jackson\nE|Michigan|Location|Michigan\nE|United States|Location|United States\nE|Central Lower Peninsula of Michigan|Location|Central Lower Peninsula of Michigan\nE|Lansing|Location|Lansing\nE|Lyndon Township|Location|Lyndon Township\nE|Washtenaw County|Location|Washtenaw County\nE|Detroit|Location|Detroit\nE|Venture Technologies Group|Organization|Venture Technologies Group\nE|UPN|Organization|UPN\nE|MyNetworkTV|Organization|MyNetworkTV\nE|Jewelry TV|Organization|Jewelry TV\nE|Federal Communications Commission|Organization|Federal Communications Commission|alias=FCC\nR|LOCATED_IN|WHTV|Jackson|s1\nR|LOCATED_IN|WHTV|Michigan|s1\nR|LOCATED_IN|WHTV|United States|s1\nR|LOCATED_IN|WHTV|Lansing|s3\nR|SUBSIDIARY_OF|WHTV|Venture Technologies Group|s3\nR|WITHIN|Jackson|Michigan|s1\nR|WITHIN|Jackson|United States|s1\nR|WITHIN|Lansing|Michigan|s1\nR|WITHIN|Lansing|United States|s1\nR|WITHIN|Central Lower Peninsula of Michigan|Michigan|s1\nR|WITHIN|Lyndon Township|Washtenaw County|s2\nR|WITHIN|Washtenaw County|Michigan|s2\nR|WITHIN|Washtenaw County|United States|s2",
+  "prompt_tokens": 1143,
+  "cached_tokens": 0,
+  "completion_tokens": 884,
+  "latency_ms": 10266,
+  "reported_cost_usd": 0.0013464,
+  "recorded_at": "2026-12-09T02:45:19.731477+00:00"
+}

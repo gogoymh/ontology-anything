@@ -1,0 +1,13 @@
+{
+  "key": "e31cd0c3b4dcb213803189ee8d987ed689cbc7b4ed9ee4951fa5b371a3fa695a",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "366237b022422441aae9a4a70ec42d3016c680a98131c24c4462b088eab0099f",
+  "content": "E|org1|Organization|Museum of Army Flying|s1,s2,s5,s6\nE|org2|Organization|Army Air Corps Centre|s2\nE|org3|Organization|Royal Engineers|s3\nE|org4|Organization|Royal Flying Corps|s3\nE|org5|Organization|Air Observation Post (AOP)Squadrons|s3,s4|alias=AOP Squadrons;AOP\nE|org6|Organization|Army Air Corps|s4\nE|org7|Organization|Glider Pilot Regiment|s4\nE|loc1|Location|British|s1\nE|loc2|Location|Middle Wallop|s2,s6\nE|loc3|Location|Andover|s2\nE|loc4|Location|Hampshire|s2\nE|loc5|Location|England|s2\nR|LOCATED_IN|org1|loc5|s2\nR|LOCATED_IN|org1|loc2|s2\nR|LOCATED_IN|org2|loc2|s2\nR|WITHIN|loc2|loc4|s2\nR|WITHIN|loc3|loc4|s2\nR|WITHIN|loc4|loc5|s2",
+  "prompt_tokens": 1883,
+  "cached_tokens": 0,
+  "completion_tokens": 1233,
+  "latency_ms": 5891,
+  "reported_cost_usd": 0.0008048,
+  "recorded_at": "2026-12-09T03:12:53.051607+00:00"
+}

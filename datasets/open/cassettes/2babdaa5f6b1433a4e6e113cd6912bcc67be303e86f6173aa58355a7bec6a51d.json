@@ -1,0 +1,13 @@
+{
+  "key": "2babdaa5f6b1433a4e6e113cd6912bcc67be303e86f6173aa58355a7bec6a51d",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "1bef4f1ae98b34ab1d4e83f856f04f5d75658577a4f3bb11feac0f7eb57f20ae",
+  "content": "E|E1|Person|Mercè Rodoreda|s1|alias=Rodoreda\nE|E2|Person|Harold Bloom|s4|alias=Bloom\nE|E3|Location|Catalan|s1;s5\nE|E4|Location|Catalonia|s6\nE|E5|Location|Barcelona|s3;s7;s8\nE|E6|Location|Gràcia|s3\nE|E7|Location|Spanish|s7\nR|CITIZEN_OF|E1|E3|s1\nR|WITHIN|E6|E5|s3",
+  "prompt_tokens": 2020,
+  "cached_tokens": 0,
+  "completion_tokens": 1295,
+  "latency_ms": 5520,
+  "reported_cost_usd": 0.0008495,
+  "recorded_at": "2026-12-09T03:11:46.196570+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e61435b928f611432c20aaf7737133b02c9e38dbf3234dea2bf0a0c7d35843da",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "1476e59ce497545ef3822ed69bbddb4eb154680844055edfd0530507b7aa1a74",
+  "content": "E|e1|Organization|FK Sluzk|s1\nE|e2|Location|Sluzk|s1\nE|e3|Location|Weißrussland|s1;s2|alias=weißrussischen\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1",
+  "prompt_tokens": 716,
+  "cached_tokens": 0,
+  "completion_tokens": 418,
+  "latency_ms": 5572,
+  "reported_cost_usd": 0.0006448,
+  "recorded_at": "2026-12-09T02:57:18.178147+00:00"
+}

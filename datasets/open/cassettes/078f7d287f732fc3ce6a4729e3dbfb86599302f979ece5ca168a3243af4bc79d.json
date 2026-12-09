@@ -1,0 +1,13 @@
+{
+  "key": "078f7d287f732fc3ce6a4729e3dbfb86599302f979ece5ca168a3243af4bc79d",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "c8d8d9d1a7d8d93e1996aacf3958dd23ed9a5c6ebeda91639136869d276ed0ec",
+  "content": "E|T1|Person|Jeff Healey|[s1, s2, s3, s5]|alias=Jeff\nE|T2|Organization|Islington Academy|[s3]\nE|T3|Location|London|[s3]\nE|T4|Organization|Jeff Healey's Roadhouse|[s3, s5]\nE|T5|Location|Toronto|[s3]\nE|T6|Organization|Studio 92|[s4]\nE|T7|Location|Canada|[s4]\nE|T8|Person|Norm Barker|[s4]\nE|T9|Person|Richard Uglow|[s4]\nE|T10|Person|Doc Pomus|[s6]\nE|T11|Person|Mort Shuman|[s6]\nE|T12|Person|Elvis Presley|[s6]\nR|LOCATED_IN|T2|T3|[s3]\nR|LOCATED_IN|T4|T5|[s3]\nR|WITHIN|T5|T7|[s3, s4]\nR|LOCATED_IN|T6|T7|[s4]",
+  "prompt_tokens": 1162,
+  "cached_tokens": 0,
+  "completion_tokens": 9451,
+  "latency_ms": 60049,
+  "reported_cost_usd": 0.03631275,
+  "recorded_at": "2026-12-09T02:34:09.386677+00:00"
+}

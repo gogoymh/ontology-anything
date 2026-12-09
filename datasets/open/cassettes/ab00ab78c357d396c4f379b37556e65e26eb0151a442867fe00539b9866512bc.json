@@ -1,0 +1,13 @@
+{
+  "key": "ab00ab78c357d396c4f379b37556e65e26eb0151a442867fe00539b9866512bc",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "1df9c9de8f9f877aadfeee2e0a2fac34dec382bccf1da309a1f7a5831e57f976",
+  "content": "E|e1|Organization|Treble|[s1]\nE|e2|Location|Belgium|[s2]\nE|e3|Organization|Urban Trad|[s2]\nE|e4|Organization|BBC|[s6]\nE|e5|Person|Caroline Hoffman|[s6]\nE|e6|Location|Netherlands|[s7, s9, s10]|alias=Dutch [s1, s12]\nE|e7|Location|Finland|[s8]\nE|e8|Organization|Lordi|[s8]\nE|e9|Location|Lithuania|[s8]\nE|e10|Organization|LT United|[s8]\nE|e11|Person|Edsilia Rombley|[s12]\nR|CITIZEN_OF|e11|e6|[s12]",
+  "prompt_tokens": 1781,
+  "cached_tokens": 0,
+  "completion_tokens": 1168,
+  "latency_ms": 10870,
+  "reported_cost_usd": 0.00571575,
+  "recorded_at": "2026-12-09T01:57:02.001179+00:00"
+}

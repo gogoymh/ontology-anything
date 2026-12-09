@@ -1,0 +1,197 @@
+{
+  "key": "396c4a7c130cb74b3d8b63089517b938e0b9ad17fc4a47e4c0f0a1532ec9c19a",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "bd876ade17ec6805e15aa7d368ac7a6c8ff49e451aef7d5fe0e992673e405099",
+  "content": "E1=P  \nE2=L",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": "``",
+          "logprob": -15.125
+        },
+        {
+          "token": " E",
+          "logprob": -19.5
+        },
+        {
+          "token": "```",
+          "logprob": -19.875
+        },
+        {
+          "token": "P",
+          "logprob": -21.875
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -22.375
+        },
+        {
+          "token": "01",
+          "logprob": -24.125
+        },
+        {
+          "token": "0",
+          "logprob": -25.75
+        },
+        {
+          "token": "2",
+          "logprob": -25.875
+        }
+      ]
+    },
+    {
+      "token": "=P",
+      "logprob": -0.08269119262695312,
+      "top_logprobs": [
+        {
+          "token": "=P",
+          "logprob": -0.08269119262695312
+        },
+        {
+          "token": "=L",
+          "logprob": -2.582691192626953
+        },
+        {
+          "token": "=",
+          "logprob": -5.582691192626953
+        },
+        {
+          "token": "=N",
+          "logprob": -10.457691192626951
+        },
+        {
+          "token": "=S",
+          "logprob": -13.832691192626951
+        }
+      ]
+    },
+    {
+      "token": "  \n",
+      "logprob": -0.00008392333984375,
+      "top_logprobs": [
+        {
+          "token": "  \n",
+          "logprob": -0.00008392333984375
+        },
+        {
+          "token": "   \n",
+          "logprob": -9.750083923339844
+        },
+        {
+          "token": "\n",
+          "logprob": -10.625083923339844
+        },
+        {
+          "token": " \n",
+          "logprob": -13.500083923339844
+        },
+        {
+          "token": "    \n",
+          "logprob": -14.375083923339844
+        }
+      ]
+    },
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": " E",
+          "logprob": -23.375
+        },
+        {
+          "token": "Е",
+          "logprob": -27.5
+        },
+        {
+          "token": "**",
+          "logprob": -27.75
+        },
+        {
+          "token": "O",
+          "logprob": -28.0
+        }
+      ]
+    },
+    {
+      "token": "2",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "2",
+          "logprob": 0.0
+        },
+        {
+          "token": "1",
+          "logprob": -14.0
+        },
+        {
+          "token": "3",
+          "logprob": -21.5
+        },
+        {
+          "token": "₂",
+          "logprob": -23.625
+        },
+        {
+          "token": "=",
+          "logprob": -24.125
+        }
+      ]
+    },
+    {
+      "token": "=L",
+      "logprob": -0.0013427734375,
+      "top_logprobs": [
+        {
+          "token": "=L",
+          "logprob": -0.0013427734375
+        },
+        {
+          "token": "=",
+          "logprob": -7.0013427734375
+        },
+        {
+          "token": "=P",
+          "logprob": -7.7513427734375
+        },
+        {
+          "token": "=N",
+          "logprob": -13.3763427734375
+        },
+        {
+          "token": "=T",
+          "logprob": -16.2513427734375
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 526,
+  "cached_tokens": 0,
+  "completion_tokens": 7,
+  "latency_ms": 919,
+  "reported_cost_usd": 0.0000831,
+  "recorded_at": "2026-12-09T02:24:31.754712+00:00"
+}

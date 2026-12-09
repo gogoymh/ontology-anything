@@ -1,0 +1,13 @@
+{
+  "key": "637d1a21a247bfd4ea61150525332a5658c0bbcf78dadb5979b4052626aca394",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "697f40115b52dcebfb1f8b931427e07217d0622e9f6908d29dc6638e216b9bf4",
+  "content": "E|e1|Person|Johannes Cuspinianus||alias=Johan Spießhaymer;Speißheimer\nE|e2|Location|Austrian|\nE|e3|Location|Austria|\nE|e4|Location|Spießheim|\nE|e5|Location|Schweinfurt|\nE|e6|Location|Franconia|\nE|e7|Location|Leipzig|\nE|e8|Location|Würzburg|\nE|e9|Location|Vienna|\nE|e10|Organization|University of Vienna|\nE|e11|Person|Maximilian I|\nE|e12|Person|Joachim Vadianus|\nE|e13|Person|Stiborius|\nE|e14|Location|Lower Austria|\nR|CITIZEN_OF|e1|e2|s1\nR|CITIZEN_OF|e1|e3|s1\nR|BORN_IN|e1|e4|s2\nR|BORN_IN|e1|e6|s2\nR|WITHIN|e5|e6|s2\nR|WITHIN|e4|e6|s2\nR|WORKS_FOR|e1|e10|s3\nR|LOCATED_IN|e10|e9|s3\nR|LOCATED_IN|e10|e3|s3\nR|LOCATED_IN|e10|e2|s3\nR|WITHIN|e9|e3|s3\nR|WITHIN|e14|e3|s8",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 1903,
+  "latency_ms": 20797,
+  "reported_cost_usd": 0.00257895,
+  "recorded_at": "2026-12-09T02:51:09.079270+00:00"
+}

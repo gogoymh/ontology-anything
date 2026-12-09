@@ -1,0 +1,13 @@
+{
+  "key": "f8012977264016ed763a0e493baf714cc39910b135f23984d5406e3fed666d98",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "24d85fedcdfb8b57ddd6af127b949bc27e4393de182ea9b87c1fe195d12bdf64",
+  "content": "E|e1|Person|Ramey Idriss|s1;s2;s3;s6|alias=Idriss;Ramez Idriss;Ramey\nE|e2|Location|American|s1\nE|e3|Organization|Los Angeles Community College|s1\nE|e4|Organization|Ritz Brothers|s3\nE|e5|Person|Eddie Cantor|s3\nE|e6|Person|Jimmy Durante|s3\nE|e7|Person|Marion Hutton|s3\nE|e8|Organization|ASCAP|s4\nE|e9|Person|George Tibbles|s6;s7|alias=Tibbles\n\nR|EDUCATED_AT|e1|e3|s1\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e8|s4",
+  "prompt_tokens": 2005,
+  "cached_tokens": 0,
+  "completion_tokens": 277,
+  "latency_ms": 2368,
+  "reported_cost_usd": 0.00678,
+  "recorded_at": "2026-12-09T03:31:41.685551+00:00"
+}

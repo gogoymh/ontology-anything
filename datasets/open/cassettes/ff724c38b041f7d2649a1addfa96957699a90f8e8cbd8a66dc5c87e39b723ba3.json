@@ -1,0 +1,13 @@
+{
+  "key": "ff724c38b041f7d2649a1addfa96957699a90f8e8cbd8a66dc5c87e39b723ba3",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "91903525451b45675e245062ca783662cb21a25d59c5b22f085ef8c224ff69ed",
+  "content": "E|e1|Person|Ross Patterson Alger|[s1, s11, s13]|alias=Alger\nE|e2|Location|Canadian|[s1]\nE|e3|Location|Alberta|[s1, s2]\nE|e4|Location|Calgary|[s1, s6]\nE|e5|Location|Prelate|[s2]\nE|e6|Location|Saskatchewan|[s2]\nE|e7|Organization|University of Alberta|[s3]\nE|e8|Organization|Royal Canadian Air Force|[s4]\nE|e9|Organization|University of Toronto|[s5]\nE|e10|Organization|Calgary City Council|[s8]\nE|e11|Person|Rod Sykes|[s9]\nE|e12|Person|Harry Alger|[s12]\nR|WITHIN|e3|e2|[s1]\nR|WITHIN|e5|e6|[s2]\nR|BORN_IN|e1|e5|[s2]\nR|BORN_IN|e1|e6|[s2]\nR|EDUCATED_AT|e1|e7|[s3]\nR|LOCATED_IN|e7|e3|[s3]\nR|WORKS_FOR|e1|e8|[s4]\nR|EDUCATED_AT|e1|e9|[s5]\nR|WORKS_FOR|e1|e10|[s8]\nR|LOCATED_IN|e10|e4|[s8]",
+  "prompt_tokens": 1657,
+  "cached_tokens": 0,
+  "completion_tokens": 902,
+  "latency_ms": 7716,
+  "reported_cost_usd": 0.00462525,
+  "recorded_at": "2026-12-09T01:52:41.547548+00:00"
+}

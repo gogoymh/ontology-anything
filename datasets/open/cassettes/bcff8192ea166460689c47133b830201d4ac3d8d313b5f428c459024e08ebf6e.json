@@ -1,0 +1,13 @@
+{
+  "key": "bcff8192ea166460689c47133b830201d4ac3d8d313b5f428c459024e08ebf6e",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "1cdc3face066de68e82c181cd55707ec2a38f8a2d205c2ad17162ff3047fda65",
+  "content": "E|e1|Person|Duke|s2\nE|e2|Person|Prince|s3\nE|e3|Organization|Time|s3\nE|e4|Location|Minneapolis|s3\nR|FOUNDED_BY|e3|e2|s3\nE|e5|Location|Europe|s4\nE|e6|Organization|New Kids on the Block|s4\nE|e7|Person|Nigel Martin-Smith|s4\nE|e8|Organization|Take That|s4\nE|e9|Location|UK|s4\nE|e10|Person|Tom Watkins|s4\nE|e11|Organization|Bros|s4\nE|e12|Organization|East 17|s4\nR|FOUNDED_BY|e8|e7|s4\nR|FOUNDED_BY|e12|e10|s4\nE|e13|Person|Brooks|s5",
+  "prompt_tokens": 1335,
+  "cached_tokens": 1072,
+  "completion_tokens": 741,
+  "latency_ms": 7490,
+  "reported_cost_usd": 0.00097624,
+  "recorded_at": "2026-12-09T02:55:58.330823+00:00"
+}

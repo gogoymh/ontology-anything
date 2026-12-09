@@ -1,0 +1,13 @@
+{
+  "key": "1edd6c25b2369ee0dd481e5d3dfc29980044bd2c32ebf578131feb0dddc2c35e",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "48df3d02717ba8e1eafb2f2d0f76f0be2f72656d74980ca8c0b20ad9f1cf3d3a",
+  "content": "E|e1|Person|Jackson|[s1]\nE|e2|Organization|state department|[s1]\nE|e3|Location|Russia|[s1],[s3]\nE|e4|Location|Spain|[s1],[s5],[s6]\nE|e5|Location|Turkey|[s1]\nE|e6|Location|United Kingdom|[s1]\nE|e7|Organization|Komsomolskaya Pravda|[s2]\nE|e8|Person|Solzhenitsyn|[s3]\nE|e9|Location|Soviet Union|[s3]\nE|e10|Location|Russian|[s3]\nE|e11|Location|Ukraine|[s3]\nE|e12|Location|Belarus|[s3]\nE|e13|Location|Kazakhstan|[s3]\nE|e14|Location|Netherlands|[s4]\nE|e15|Location|Jaffna patam|[s4]\nE|e16|Location|Portugal|[s4]\nE|e17|Location|Portuguese Ceylon|[s4]\nE|e18|Location|Bombay|[s4]\nE|e19|Location|Tangier|[s4]\nE|e20|Location|England|[s4]\nE|e21|Person|Afonso|[s4]\nE|e22|Person|Catherine of Braganza|[s4]\nE|e23|Person|Charles II|[s4]\nE|e24|Person|Alfonso XII|[s5]\nE|e25|Person|Alfonso XI|[s5]\nE|e26|Location|Spanish|[s5]\nE|e27|Location|Kingdom of Asturias|[s5]\nE|e28|Location|Kingdom of León|[s5],[s6]\nE|e29|Location|Kingdom of Castile|[s5],[s6]\nE|e30|Person|Alfonso|[s5]\nE|e31|Person|Urraca|[s6]\nE|e32|Location|Kingdom of Galicia|[s6]\nE|e33|Person|Alfonso VI|[s6]\nR|WITHIN|e15|e17|[s4]\nR|CITIZEN_OF|e23|e20|[s4]",
+  "prompt_tokens": 1629,
+  "cached_tokens": 0,
+  "completion_tokens": 1666,
+  "latency_ms": 9318,
+  "reported_cost_usd": 0.00746925,
+  "recorded_at": "2026-12-09T02:01:01.103589+00:00"
+}

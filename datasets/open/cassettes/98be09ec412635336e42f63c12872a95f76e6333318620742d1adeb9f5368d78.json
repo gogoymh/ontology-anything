@@ -1,0 +1,223 @@
+{
+  "key": "98be09ec412635336e42f63c12872a95f76e6333318620742d1adeb9f5368d78",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "8aa86dbd13881bacedfb88178f9a9019b32bc866500d5cce6338797efc517312",
+  "content": "R1=Y  \nR2=N",
+  "token_logprobs": [
+    {
+      "token": "R",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "R",
+          "logprob": 0.0
+        },
+        {
+          "token": " R",
+          "logprob": -18.5
+        },
+        {
+          "token": "Р",
+          "logprob": -27.5
+        },
+        {
+          "token": "F",
+          "logprob": -27.5
+        },
+        {
+          "token": "K",
+          "logprob": -27.875
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -22.625
+        },
+        {
+          "token": "01",
+          "logprob": -23.125
+        },
+        {
+          "token": " ",
+          "logprob": -24.625
+        },
+        {
+          "token": "11",
+          "logprob": -25.125
+        }
+      ]
+    },
+    {
+      "token": "=",
+      "logprob": -0.000064849853515625,
+      "top_logprobs": [
+        {
+          "token": "=",
+          "logprob": -0.000064849853515625
+        },
+        {
+          "token": "=N",
+          "logprob": -10.375064849853516
+        },
+        {
+          "token": ":Y",
+          "logprob": -10.625064849853516
+        },
+        {
+          "token": "Y",
+          "logprob": -13.125064849853516
+        },
+        {
+          "token": "=X",
+          "logprob": -13.875064849853516
+        }
+      ]
+    },
+    {
+      "token": "Y",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "Y",
+          "logprob": 0.0
+        },
+        {
+          "token": " Y",
+          "logprob": -16.75
+        },
+        {
+          "token": "YES",
+          "logprob": -20.625
+        },
+        {
+          "token": "\tY",
+          "logprob": -21.75
+        },
+        {
+          "token": "_Y",
+          "logprob": -22.25
+        }
+      ]
+    },
+    {
+      "token": "  \n",
+      "logprob": -0.003215789794921875,
+      "top_logprobs": [
+        {
+          "token": "  \n",
+          "logprob": -0.003215789794921875
+        },
+        {
+          "token": "\n",
+          "logprob": -5.753215789794922
+        },
+        {
+          "token": "   \n",
+          "logprob": -10.253215789794922
+        },
+        {
+          "token": " \n",
+          "logprob": -13.128215789794922
+        },
+        {
+          "token": "    \n",
+          "logprob": -14.128215789794922
+        }
+      ]
+    },
+    {
+      "token": "R",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "R",
+          "logprob": 0.0
+        },
+        {
+          "token": " R",
+          "logprob": -21.0
+        },
+        {
+          "token": "Ｒ",
+          "logprob": -32.5
+        },
+        {
+          "token": "\tR",
+          "logprob": -32.875
+        },
+        {
+          "token": "RQ",
+          "logprob": -33.75
+        }
+      ]
+    },
+    {
+      "token": "2",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "2",
+          "logprob": 0.0
+        },
+        {
+          "token": "1",
+          "logprob": -21.5
+        },
+        {
+          "token": "₂",
+          "logprob": -23.125
+        },
+        {
+          "token": "²",
+          "logprob": -24.75
+        },
+        {
+          "token": "２",
+          "logprob": -26.75
+        }
+      ]
+    },
+    {
+      "token": "=N",
+      "logprob": -0.000026702880859375,
+      "top_logprobs": [
+        {
+          "token": "=N",
+          "logprob": -0.000026702880859375
+        },
+        {
+          "token": "=",
+          "logprob": -10.50002670288086
+        },
+        {
+          "token": "=M",
+          "logprob": -20.12502670288086
+        },
+        {
+          "token": "=A",
+          "logprob": -21.25002670288086
+        },
+        {
+          "token": "=n",
+          "logprob": -21.25002670288086
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 378,
+  "cached_tokens": 0,
+  "completion_tokens": 8,
+  "latency_ms": 877,
+  "reported_cost_usd": 0.0000615,
+  "recorded_at": "2026-12-09T03:00:25.405438+00:00"
+}

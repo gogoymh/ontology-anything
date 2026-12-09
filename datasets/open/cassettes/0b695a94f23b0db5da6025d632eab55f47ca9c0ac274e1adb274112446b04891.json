@@ -1,0 +1,13 @@
+{
+  "key": "0b695a94f23b0db5da6025d632eab55f47ca9c0ac274e1adb274112446b04891",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "5b48aa067ad7eb07d20088bcc2c75f660d75539d2f356c10ea4c095421ceb70f",
+  "content": "E|e1|Person|Huxley|s1\nE|e2|Person|Anita Loos|s1\nE|e3|Organization|Metro-Goldwyn-Mayer|s1|alias=MGM\nE|e4|Person|Greta Garbo|s1\nE|e5|Person|George Cukor|s1\nR|WORKS_FOR|e1|e3|s1\nE|e6|Person|Jonathan Lethem|s2\nE|e7|Person|Thomas Pynchon|s2\nE|e8|Person|Clarke|s2\nE|e9|Person|Graham Greene|s3\nE|e10|Location|UK|s3\nE|e11|Person|A. A. Milne|s4\nE|e12|Person|Pooh|s4\nE|e13|Organization|Royal Literary Fund|s4\nE|e14|Organization|Westminster School|s4\nE|e15|Organization|Garrick Club|s4\nE|e16|Person|Nora|s5\nE|e17|Person|Henrik Ibsen|s5\nE|e18|Location|Donmar Warehouse|s5\nE|e19|Location|West End|s5\nE|e20|Location|London|s5\nR|WITHIN|e18|e19|s5\nR|WITHIN|e19|e20|s5",
+  "prompt_tokens": 1318,
+  "cached_tokens": 0,
+  "completion_tokens": 1371,
+  "latency_ms": 14021,
+  "reported_cost_usd": 0.00197455,
+  "recorded_at": "2026-12-09T02:30:53.044075+00:00"
+}

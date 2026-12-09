@@ -1,0 +1,13 @@
+{
+  "key": "480667147a438c744eb3aab2acb414e952934818b930e16ead8a6871585b8a61",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "9fcea4d7cb58632b92b7b3fd8d1f3551e1f16a48721dd834a2f16fb2aa5cba87",
+  "content": "E|e1|Organization|Discovery Institute|[s4, s7]\nE|e2|Location|United States|[s4, s6, s8]|alias=U.S.\nE|e3|Organization|United States Supreme Court|[s6]\nE|e4|Organization|Dover Area School District|[s8]\nE|e5|Person|John E. Jones III|[s8]\nR|LOCATED_IN|e1|e2|[s4]\nR|LOCATED_IN|e3|e2|[s6]\nR|CITIZEN_OF|e5|e2|[s8]",
+  "prompt_tokens": 1443,
+  "cached_tokens": 0,
+  "completion_tokens": 672,
+  "latency_ms": 6281,
+  "reported_cost_usd": 0.00360225,
+  "recorded_at": "2026-12-09T02:25:46.454718+00:00"
+}

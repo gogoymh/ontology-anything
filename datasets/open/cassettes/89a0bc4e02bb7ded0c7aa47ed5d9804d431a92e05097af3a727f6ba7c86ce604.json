@@ -1,0 +1,13 @@
+{
+  "key": "89a0bc4e02bb7ded0c7aa47ed5d9804d431a92e05097af3a727f6ba7c86ce604",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "24d85fedcdfb8b57ddd6af127b949bc27e4393de182ea9b87c1fe195d12bdf64",
+  "content": "E|e1|Person|Ramey Idriss||alias=Ramez Idriss;Ramey;Idriss\nE|e2|Location|American|\nE|e3|Organization|Los Angeles Community College|\nE|e4|Organization|Ritz Brothers|\nE|e5|Person|Eddie Cantor|\nE|e6|Person|Jimmy Durante|\nE|e7|Person|Marion Hutton|\nE|e8|Organization|ASCAP|\nE|e9|Person|George Tibbles|\nR|CITIZEN_OF|e1|e2|s1\nR|EDUCATED_AT|e1|e3|s1\nR|LOCATED_IN|e3|e3|s1\nR|WORKS_FOR|e1|e4|s3\nR|WORKS_FOR|e1|e8|s4",
+  "prompt_tokens": 1217,
+  "cached_tokens": 0,
+  "completion_tokens": 1219,
+  "latency_ms": 14944,
+  "reported_cost_usd": 0.0017669,
+  "recorded_at": "2026-12-09T02:42:39.252893+00:00"
+}

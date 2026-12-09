@@ -1,0 +1,197 @@
+{
+  "key": "dc4c8bcefad7d791047f8b034bde0f39d39386e09bd836615d8693e09b040b2a",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "cdf972a05e35b7298b067b142125550dccdc01e8aa62435721cb721898b455b4",
+  "content": "E1=P  \nE2=L",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": -0.000263214111328125,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": -0.000263214111328125
+        },
+        {
+          "token": "US",
+          "logprob": -8.250263214111328
+        },
+        {
+          "token": "``",
+          "logprob": -13.375263214111328
+        },
+        {
+          "token": "U",
+          "logprob": -13.875263214111328
+        },
+        {
+          "token": "```",
+          "logprob": -18.500263214111328
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -22.125
+        },
+        {
+          "token": "01",
+          "logprob": -23.875
+        },
+        {
+          "token": "2",
+          "logprob": -24.625
+        },
+        {
+          "token": "0",
+          "logprob": -25.0
+        }
+      ]
+    },
+    {
+      "token": "=P",
+      "logprob": -0.030094146728515625,
+      "top_logprobs": [
+        {
+          "token": "=P",
+          "logprob": -0.030094146728515625
+        },
+        {
+          "token": "=N",
+          "logprob": -3.5300941467285156
+        },
+        {
+          "token": "=",
+          "logprob": -8.030094146728516
+        },
+        {
+          "token": "=L",
+          "logprob": -11.030094146728516
+        },
+        {
+          "token": "=M",
+          "logprob": -17.655094146728516
+        }
+      ]
+    },
+    {
+      "token": "  \n",
+      "logprob": -0.00008392333984375,
+      "top_logprobs": [
+        {
+          "token": "  \n",
+          "logprob": -0.00008392333984375
+        },
+        {
+          "token": "   \n",
+          "logprob": -9.750083923339844
+        },
+        {
+          "token": "\n",
+          "logprob": -10.750083923339844
+        },
+        {
+          "token": " \n",
+          "logprob": -13.500083923339844
+        },
+        {
+          "token": "    \n",
+          "logprob": -14.375083923339844
+        }
+      ]
+    },
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": " E",
+          "logprob": -23.875
+        },
+        {
+          "token": "U",
+          "logprob": -28.375
+        },
+        {
+          "token": "Е",
+          "logprob": -29.125
+        },
+        {
+          "token": "\tE",
+          "logprob": -29.625
+        }
+      ]
+    },
+    {
+      "token": "2",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "2",
+          "logprob": 0.0
+        },
+        {
+          "token": "1",
+          "logprob": -15.75
+        },
+        {
+          "token": "3",
+          "logprob": -22.875
+        },
+        {
+          "token": "₂",
+          "logprob": -23.125
+        },
+        {
+          "token": "4",
+          "logprob": -24.5625
+        }
+      ]
+    },
+    {
+      "token": "=L",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "=L",
+          "logprob": 0.0
+        },
+        {
+          "token": "=",
+          "logprob": -13.5
+        },
+        {
+          "token": "=N",
+          "logprob": -19.125
+        },
+        {
+          "token": "=P",
+          "logprob": -21.5
+        },
+        {
+          "token": ">L",
+          "logprob": -21.625
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 650,
+  "cached_tokens": 0,
+  "completion_tokens": 7,
+  "latency_ms": 838,
+  "reported_cost_usd": 0.0001017,
+  "recorded_at": "2026-12-09T01:55:59.636233+00:00"
+}

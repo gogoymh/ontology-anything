@@ -1,0 +1,13 @@
+{
+  "key": "34e35836050737c786e47915e65f30c9bf554bccad1b04384d9b55bab2c7444f",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "040947e5eced31c5970eeaa1b449fa307bb1ffe138e2a4e66ed6a5379df59cde",
+  "content": "E|p1|Person|George Washington|s1;s3;s4|alias=Washington\nE|l1|Location|American|s1\nE|l2|Location|Mount Vernon|s1\nE|l3|Location|British|s3\nE|l4|Location|Paris|s3\nE|l5|Location|New York City|s3;s4\nE|o1|Organization|Continental Army|s3;s4\nE|o2|Organization|Congress of the Confederation|s3\nE|o3|Organization|Maryland State House|s3\nE|l6|Location|Annapolis|s3\nE|l7|Location|Maryland|s3\nE|l8|Location|Rockingham|s4\nE|l9|Location|Princeton|s4\nE|l10|Location|New Jersey|s4\nE|l11|Location|Fraunces Tavern|s4\nR|WORKS_FOR|p1|o1|s3\nR|LOCATED_IN|o2|l6|s3\nR|LOCATED_IN|o2|l7|s3\nR|LOCATED_IN|o3|l6|s3\nR|LOCATED_IN|o3|l7|s3\nR|LOCATED_IN|o1|l6|s3\nR|WITHIN|l6|l7|s3\nR|WITHIN|l9|l10|s4\nR|LOCATED_IN|l11|l5|s4",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 1697,
+  "latency_ms": 18712,
+  "reported_cost_usd": 0.0023215,
+  "recorded_at": "2026-12-09T02:46:50.954706+00:00"
+}

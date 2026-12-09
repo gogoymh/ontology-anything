@@ -1,0 +1,13 @@
+{
+  "key": "726d7f21fef7893698c6a95cb5afdea8959535c74cda6383d202de70c3a034fb",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "c0dc23125954871b942e7372dc44752bd42fb2d67c3001dc47c195002ddbeef5",
+  "content": "E|e1|Location|County of Urgell|[s1]\nE|e2|Location|Duchy of Athens|[s1]\nE|e3|Location|Duchy of Neopatria|[s1]\nE|e4|Location|Crown of Aragon|[s1]\nE|e5|Person|Schwarzenegger|[s2]\nE|e6|Organization|Planet Hollywood|[s2]\nE|e7|Organization|Hard Rock Cafe|[s2]\nE|e8|Person|Bruce Willis|[s2]\nE|e9|Person|Sylvester Stallone|[s2]\nE|e10|Person|Demi Moore|[s2]\nE|e11|Person|bin Laden|[s3, s5]|alias=Osama bin Laden\nE|e12|Location|United States|[s3]\nE|e13|Person|Bill Clinton|[s3]\nE|e14|Location|Manila|[s3]\nE|e15|Organization|Asia-Pacific Economic Cooperation|[s3]\nE|e16|Organization|CNN|[s4]\nE|e17|Location|Saudi Arabia|[s4]\nE|e18|Location|United Arab Emirates|[s4]|alias=UAE\nE|e19|Organization|al-Qaeda|[s4, s5]\nE|e20|Location|Yemen|[s4]\nE|e21|Person|Abu Omar al-Baghdadi|[s5]\nE|e22|Location|Iraq|[s5]\nE|e23|Organization|Islamic State of Iraq|[s5]|alias=ISIL\nE|e24|Person|Ayman al-Zawahiri|[s5]|alias=Zawahiri\nE|e25|Person|Abu Bakr al-Baghdadi|[s5]\nE|e26|Organization|al-Nusra Front|[s5]\nR|WITHIN|e1|e4|[s1]\nR|WITHIN|e2|e4|[s1]\nR|WITHIN|e3|e4|[s1]\nR|FOUNDED_BY|e6|e5|[s2]\nR|FOUNDED_BY|e6|e8|[s2]\nR|FOUNDED_BY|e6|e9|[s2]\nR|FOUNDED_BY|e6|e10|[s2]\nR|CITIZEN_OF|e13|e12|[s3]\nR|LOCATED_IN|e23|e22|[s5]",
+  "prompt_tokens": 1568,
+  "cached_tokens": 0,
+  "completion_tokens": 1316,
+  "latency_ms": 10596,
+  "reported_cost_usd": 0.006111,
+  "recorded_at": "2026-12-09T02:01:04.175502+00:00"
+}

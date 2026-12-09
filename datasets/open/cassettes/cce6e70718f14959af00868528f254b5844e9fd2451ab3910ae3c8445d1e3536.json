@@ -1,0 +1,13 @@
+{
+  "key": "cce6e70718f14959af00868528f254b5844e9fd2451ab3910ae3c8445d1e3536",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "14d3b7d20ce9755543306deca9cc6f43b92a083f7e63669e578faf8040237b5d",
+  "content": "Dover Area School District is in Dover (P8), and Dover lies within the United States (P6, direction Dover -> United States). Dover Area School District is also located in the United States (P4, direction E4 -> E2), which fits the rule on national and local institutions.\n\nThe remaining pairs have no supporting evidence in the text. Jones is a U.S. District Judge, not an employee of the school district (P7), and no birthplace or death place is given (P5, P9). The Discovery Institute has no stated link to Dover or to the Supreme Court (P1, P2, P3).\n\n+R|WITHIN|E6|E2\n+R|LOCATED_IN|E4|E6\n+R|LOCATED_IN|E4|E2",
+  "prompt_tokens": 2533,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 2451,
+  "reported_cost_usd": 0.007416,
+  "recorded_at": "2026-12-09T03:34:24.551330+00:00"
+}

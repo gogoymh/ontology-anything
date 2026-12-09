@@ -1,0 +1,13 @@
+{
+  "key": "742450f42ff23dc86100b834f43bc2a8226d747d2fa63d3ead6385801b0f15ee",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "40043900546344b78571e279efc2513d94203c6298951ae628a0186922a84cc0",
+  "content": "Overbrook High School is a lone secondary school of Pine Hill Schools, so it is arguably a subsidiary of or part of that district. The relation \"SUBSIDIARY_OF(E1 -> E6)\" is clearly evidenced (\"part of a parent Organization\"). Adam Lee is the principal, so WORKS_FOR is valid.\n\nThe existing relations all look factually fine. Pine Hill Schools is the district serving Pine Hill, so its location relations are acceptable.\n\n+R|SUBSIDIARY_OF|E1|E6",
+  "prompt_tokens": 2351,
+  "cached_tokens": 0,
+  "completion_tokens": 184,
+  "latency_ms": 2119,
+  "reported_cost_usd": 0.006542,
+  "recorded_at": "2026-12-09T05:30:22.322893+00:00"
+}

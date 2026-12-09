@@ -1,0 +1,13 @@
+{
+  "key": "3107dc733b2a43c17205dd9ed964123c197faeddecab383a9308f84012942745",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "dc445e00513bf00a6ca477826aa5a00887b3f197b44fc6c1e8ee0bd545d92044",
+  "content": "E|e1|Organization|프랑크푸르터알게마이네차이퉁|s1|alias=FAZ\nE|e2|Location|북아프리카|s1\nE|e3|Organization|경찰|s1\nE|e4|Organization|바르셀로나|s2\nE|e5|Location|한국|s2\nE|e6|Location|스페인 마드리드 산티아고 베르나베우|s2\nE|e7|Organization|레알 마드리드|s2\nE|e8|Person|메시|s2\nR|WORKS_FOR|e8|e4|s2\nE|e9|Location|제주도|s3\nE|e10|Location|울릉도|s3\nE|e11|Location|서해5도|s3\nE|e12|Organization|비대위|s4\nE|e13|Organization|서울중앙지법|s4",
+  "prompt_tokens": 1374,
+  "cached_tokens": 0,
+  "completion_tokens": 2181,
+  "latency_ms": 15620,
+  "reported_cost_usd": 0.00920925,
+  "recorded_at": "2026-12-09T02:52:53.708354+00:00"
+}

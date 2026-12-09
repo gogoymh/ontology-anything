@@ -1,0 +1,13 @@
+{
+  "key": "830877ebac9e68c9d69a4f21258fd6e11e5d8c39a844305f0c0443881f129ea2",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ae9f8c2ea342c0e08cc1c788f5a8e5a891414cdb0b6139c5392a427f6c92110c",
+  "content": "E|e1|Organization|黑眼豆豆|s1\nE|e2|Location|美国|s1\nE|e3|Location|洛杉矶|s1\nE|e4|Person|will.i.am|s1\nE|e5|Person|apl.de.ap|s1\nE|e6|Person|Taboo|s1\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|WORKS_FOR|e4|e1|s1\nR|WORKS_FOR|e5|e1|s1\nR|WORKS_FOR|e6|e1|s1",
+  "prompt_tokens": 746,
+  "cached_tokens": 0,
+  "completion_tokens": 346,
+  "latency_ms": 4341,
+  "reported_cost_usd": 0.0005644,
+  "recorded_at": "2026-12-09T02:59:00.000619+00:00"
+}

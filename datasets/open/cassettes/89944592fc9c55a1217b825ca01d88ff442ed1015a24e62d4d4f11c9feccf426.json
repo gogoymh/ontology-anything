@@ -1,0 +1,13 @@
+{
+  "key": "89944592fc9c55a1217b825ca01d88ff442ed1015a24e62d4d4f11c9feccf426",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "3339ace8ab49063b8513104489979cb63a88a690a3de338843f288a3f60d719f",
+  "content": "E|e1|Organization|타마로드|s1\nE|e2|Person|무르시|s1\nE|e3|Location|카이로|s1\nE|e4|Location|타흐리르 광장|s1\nR|WITHIN|e4|e3|s1\nE|e5|Organization|검찰|s2\nE|e6|Person|이재현|s2\nE|e7|Organization|CJ|s2\nE|e8|Person|허|s2\nR|WORKS_FOR|e6|e7|s2\nE|e9|Organization|사이버의병|s5",
+  "prompt_tokens": 1206,
+  "cached_tokens": 0,
+  "completion_tokens": 1790,
+  "latency_ms": 14442,
+  "reported_cost_usd": 0.007617,
+  "recorded_at": "2026-12-09T02:27:39.964358+00:00"
+}

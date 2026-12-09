@@ -1,0 +1,13 @@
+{
+  "key": "0150234b8050e607e3130755b8251bab2940b64b19fcf43c6b839c64dc19e096",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "c6257ad34f81f6ac9665ebcaafd3d06f501c5c468f6c281fd53b431bd743d5c9",
+  "content": "E|e1|Person|Jorge Herralde|[s1]\nE|e2|Person|Busqued|[s1]\nE|e3|Location|Lapachito|[s2]\nE|e4|Location|Chaco|[s2]\nE|e5|Location|Argentina|[s2]\nR|WITHIN|e3|e4|[s2]\nR|WITHIN|e4|e5|[s2]",
+  "prompt_tokens": 851,
+  "cached_tokens": 0,
+  "completion_tokens": 579,
+  "latency_ms": 4892,
+  "reported_cost_usd": 0.0028095,
+  "recorded_at": "2026-12-09T02:57:39.532776+00:00"
+}

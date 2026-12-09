@@ -1,0 +1,13 @@
+{
+  "key": "4f610654166b283876878c7cb77274c6a8f15cb783771a48fef7f70d38075b3f",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "59ec9b4c0f3ac6023fc5e537b7c167f86512bf79d3b378c702c73cf1a2dae4c4",
+  "content": "E|E1|Organization|Northern Territory Force|s1;s2;s3;s4\nE|E2|Organization|Australian Army|s1;s4\nE|E3|Location|Northern Territory|s1\nE|E4|Location|Australian|s1\nE|E5|Location|Darwin|s2\nE|E6|Location|Japanese|s2\nE|E7|Organization|12th Division|s3\nE|E8|Location|northern Australia|s4\nE|E9|Location|Pacific|s5\nE|E10|Organization|7th Military District|s6\nR|LOCATED_IN|E1|E3|s1;s2\nR|LOCATED_IN|E1|E5|s2\nR|SUBSIDIARY_OF|E1|E2|s1\nR|LOCATED_IN|E2|E4|s1\nR|WITHIN|E3|E4|s1\nR|WITHIN|E5|E3|s2\nR|WITHIN|E8|E4|s4",
+  "prompt_tokens": 1855,
+  "cached_tokens": 0,
+  "completion_tokens": 2218,
+  "latency_ms": 9563,
+  "reported_cost_usd": 0.0012945,
+  "recorded_at": "2026-12-09T03:12:09.168134+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "957db2271d947c115641b838ba18dc1a190cbc91f6ccfb9d118f074d9b753679",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "8ea933acaa1e4ef6752fab6ff01352567c465d90a896670a61e211e560e7519d",
+  "content": "E|1|Organization|Ecuadorian Constituent Assembly|[s1;s2;s3;s4;s5;s6]\nE|2|Location|Ecuador|[s1;s2;s3;s6]\nE|3|Organization|2008 Constitution of Ecuador|[s1]\nE|4|Organization|Ecuadorian constitutional referendum, 2008|[s1]\nE|5|Person|Rafael Correa|[s4]\nE|6|Organization|PAIS Alliance|[s4]\nE|7|Location|Montecristi|[s5]\nR|LOCATED_IN|1|2|[s1;s2;s3;s6]\nR|LOCATED_IN|6|2|[s4]\nR|WORKS_FOR|5|6|[s4]",
+  "prompt_tokens": 1197,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 1822,
+  "reported_cost_usd": 0.00172125,
+  "recorded_at": "2026-12-09T02:36:40.060427+00:00"
+}

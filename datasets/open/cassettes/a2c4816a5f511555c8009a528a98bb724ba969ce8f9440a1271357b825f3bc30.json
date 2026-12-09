@@ -1,0 +1,13 @@
+{
+  "key": "a2c4816a5f511555c8009a528a98bb724ba969ce8f9440a1271357b825f3bc30",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "f60c618386d826314bc99d2edc26e952e0379b53bdac735b2762b4efb1aa89a0",
+  "content": "E|1|Person|Medini Ray|[s1,s2]|alias=Madini Rai;Madini Ray\nE|2|Location|Palamu region|[s1,s2]\nE|3|Location|India|[s1]\nE|4|Location|Jharkhand|[s1,s2]\nE|5|Location|Bihar|[s2,s4]\nE|6|Location|South Gaya|[s4]\nE|7|Location|Hazaribagh|[s4]\nE|8|Location|Surguja|[s4]\nE|9|Location|Chhattisgarh|[s4]\nE|10|Location|Chhotanagpur|[s5]\nE|11|Location|Doisa|[s5]\nE|12|Location|Navaratragarh|[s5]\nE|13|Location|Ranchi|[s5]\nE|14|Location|Satberwa|[s6]\nR|WITHIN|2|4|[s1,s2]\nR|WITHIN|4|3|[s1]\nR|WITHIN|5|4|[s2,s4]\nR|WITHIN|6|5|[s4]\nR|WITHIN|7|5|[s4]\nR|WITHIN|8|9|[s4]\nR|WITHIN|11|10|[s5]\nR|WITHIN|12|11|[s5]\nR|WITHIN|13|4|[s5]\nR|WITHIN|14|4|[s6]",
+  "prompt_tokens": 1146,
+  "cached_tokens": 0,
+  "completion_tokens": 353,
+  "latency_ms": 2550,
+  "reported_cost_usd": 0.002448,
+  "recorded_at": "2026-12-09T02:42:23.944741+00:00"
+}

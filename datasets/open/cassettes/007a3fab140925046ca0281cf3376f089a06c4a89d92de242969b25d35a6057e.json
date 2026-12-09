@@ -1,0 +1,13 @@
+{
+  "key": "007a3fab140925046ca0281cf3376f089a06c4a89d92de242969b25d35a6057e",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "3ea6a9fc912cdac510216742dde0405caa4250219b3db98f969f4ad58b1a5002",
+  "content": "E|O1|Organization|Ubisoft Montreal|s1\nE|O2|Organization|Ubisoft|s1\nE|O3|Organization|Assassins|s5\nE|O4|Organization|Templars|s5\nE|L1|Location|Montreal|s1\nE|L2|Location|Paris|s6\nE|L3|Location|French|s6\nE|L4|Location|England|s13\nE|P1|Person|Arno Victor Dorian|s6\nR|LOCATED_IN|O1|L1|s1\nR|SUBSIDIARY_OF|O1|O2|s1",
+  "prompt_tokens": 2213,
+  "cached_tokens": 0,
+  "completion_tokens": 1561,
+  "latency_ms": 6885,
+  "reported_cost_usd": 0.0010018,
+  "recorded_at": "2026-12-09T03:12:23.795078+00:00"
+}

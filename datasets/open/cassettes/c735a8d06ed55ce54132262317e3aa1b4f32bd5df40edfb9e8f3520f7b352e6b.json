@@ -1,0 +1,13 @@
+{
+  "key": "c735a8d06ed55ce54132262317e3aa1b4f32bd5df40edfb9e8f3520f7b352e6b",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "e0ef0a861d0737b5fd085722e773831b6bd7a435eff6065b1061ec49f609756d",
+  "content": "E|e1|Organization|Czech National Library|s5|alias=Národní knihovna Ceské republiky\nE|e2|Location|Prague|s5;s7\nE|e3|Person|Velislav the Canon|s6;s7\nE|e4|Person|John I of Bohemia|s7\nE|e5|Person|Charles IV|s7\nE|e6|Location|Czech|s5\nE|e7|Location|Bohemia|s7\nE|e8|Location|Holy Roman Empire|s7\nR|LOCATED_IN|e1|e2|s5\nR|LOCATED_IN|e1|e6|s5\nR|WORKS_FOR|e3|e4|s7\nR|WORKS_FOR|e3|e5|s7\n\nWait — I should check the output against the rules: \"Holy Roman Empire\" does not appear verbatim (the text has \"Holy Roman Emperor\"), so I'm correcting that.\n\nE|e1|Organization|Czech National Library|s5|alias=Národní knihovna Ceské republiky\nE|e2|Location|Prague|s5;s7\nE|e3|Person|Velislav the Canon|s6;s7\nE|e4|Person|John I of Bohemia|s7\nE|e5|Person|Charles IV|s7\nE|e6|Location|Czech|s5\nE|e7|Location|Bohemia|s7\nR|LOCATED_IN|e1|e2|s5\nR|LOCATED_IN|e1|e6|s5",
+  "prompt_tokens": 1934,
+  "cached_tokens": 0,
+  "completion_tokens": 496,
+  "latency_ms": 3319,
+  "reported_cost_usd": 0.008828,
+  "recorded_at": "2026-12-09T03:32:11.964336+00:00"
+}

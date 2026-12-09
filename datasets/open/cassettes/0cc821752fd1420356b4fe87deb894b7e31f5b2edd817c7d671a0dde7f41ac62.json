@@ -1,0 +1,13 @@
+{
+  "key": "0cc821752fd1420356b4fe87deb894b7e31f5b2edd817c7d671a0dde7f41ac62",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ffe1a04cb72b4379996c519aa7b4826faf35313b4b650540f1a41c57bd8c55f4",
+  "content": "E|e1|Location|Albemarle County|s1;s2;s3;s4;s5;s6;s7|alias=Albemarle\nE|e2|Location|Piedmont region|s1|alias=Piedmont\nE|e3|Location|Commonwealth of Virginia|s1|alias=Virginia\nE|e4|Location|Charlottesville|s2;s3\nE|e5|Location|Charlottesville Metropolitan Statistical Area|s3\nE|e6|Location|Goochland County|s5\nE|e7|Person|Willem Anne van Keppel|s6\nE|e8|Person|Thomas Jefferson|s7\nE|e9|Location|Monticello|s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e4|e1|s2\nR|WITHIN|e1|e5|s3\nR|WITHIN|e4|e2|s1;s2\nR|WITHIN|e4|e3|s1;s2\nR|WITHIN|e9|e1|s7\nR|WITHIN|e9|e2|s1;s7\nR|WITHIN|e9|e3|s1;s7",
+  "prompt_tokens": 1020,
+  "cached_tokens": 0,
+  "completion_tokens": 1804,
+  "latency_ms": 21382,
+  "reported_cost_usd": 0.0023688,
+  "recorded_at": "2026-12-09T02:22:37.264945+00:00"
+}

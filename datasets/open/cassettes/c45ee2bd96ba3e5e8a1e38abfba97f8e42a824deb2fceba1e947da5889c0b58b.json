@@ -1,0 +1,13 @@
+{
+  "key": "c45ee2bd96ba3e5e8a1e38abfba97f8e42a824deb2fceba1e947da5889c0b58b",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "7149249f6b67cc3f73ae28e57ef696fb6257a8fce4d03ce3ead93d14f98ee714",
+  "content": "E|northern_territory_force|Organization|Northern Territory Force|s1;s2;s3;s4;s5;s6|alias=12th Division;7th Military District\nE|australian_army|Organization|Australian Army|s1;s4\nE|northern_territory|Location|Northern Territory|s1;s2\nE|darwin|Location|Darwin|s2\nE|australian|Location|Australian|s1;s4\nE|northern_australia|Location|northern Australia|s4\nE|japanese|Location|Japanese|s2\nE|pacific|Location|Pacific|s5\nR|SUBSIDIARY_OF|northern_territory_force|australian_army|s1\nR|LOCATED_IN|northern_territory_force|australian|s1\nR|LOCATED_IN|australian_army|australian|s1;s4\nR|WITHIN|darwin|northern_territory|s2\nR|WITHIN|northern_territory|northern_australia|s4",
+  "prompt_tokens": 1012,
+  "cached_tokens": 0,
+  "completion_tokens": 1803,
+  "latency_ms": 22518,
+  "reported_cost_usd": 0.002366,
+  "recorded_at": "2026-12-09T02:23:50.293591+00:00"
+}

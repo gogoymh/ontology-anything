@@ -1,0 +1,13 @@
+{
+  "key": "03df07397a020243d125b25028412c761ec3e0dcadef5a4ac9512bc23038967d",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "52f5ba058cf1c03f89632154849a6595a4307ff09b472338ad0529e8eca41d41",
+  "content": "E|e1|Location|British|s1\nE|e2|Location|United States|s1\nE|e3|Person|David Lean|s1,s2,s3,s5,s6|alias=Lean\nE|e4|Person|Ann Todd|s3,s4\nE|e5|Person|Alexander Korda|s3\nE|e6|Organization|London Films|s3\nE|e7|Organization|Cineguild|s3\nE|e8|Person|Ralph Richardson|s4\nE|e9|Person|Nigel Patrick|s4\nR|WORKS_FOR|e3|e7|s3\nR|WORKS_FOR|e5|e6|s3",
+  "prompt_tokens": 1872,
+  "cached_tokens": 0,
+  "completion_tokens": 1153,
+  "latency_ms": 5165,
+  "reported_cost_usd": 0.0007637,
+  "recorded_at": "2026-12-09T03:10:55.104151+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6d37d73e1d0082081cd7fcb222e684898fa8658e546a0d35e24c68e077b2f2cb",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "9c23bb5056c5d8cdaae32fbce344ac136232af6c390db4268f8f7a8d68d5fde4",
+  "content": "E|1|Person|Jorge Herralde|[s1]\nE|2|Person|Busqued|[s1]\nE|3|Person|Javier Cetarti|[s2]\nE|4|Location|Lapachito|[s2]\nE|5|Location|Chaco|[s2]\nE|6|Location|Argentina|[s2]\nE|7|Person|Daniel Molina|[s2]\nE|8|Person|Duarte|[s2]\nR|WITHIN|4|5|[s2]\nR|WITHIN|5|6|[s2]",
+  "prompt_tokens": 1476,
+  "cached_tokens": 0,
+  "completion_tokens": 566,
+  "latency_ms": 4833,
+  "reported_cost_usd": 0.0032295,
+  "recorded_at": "2026-12-09T02:03:21.943265+00:00"
+}

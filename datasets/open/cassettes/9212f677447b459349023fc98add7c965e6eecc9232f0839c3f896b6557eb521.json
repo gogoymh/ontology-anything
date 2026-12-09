@@ -1,0 +1,13 @@
+{
+  "key": "9212f677447b459349023fc98add7c965e6eecc9232f0839c3f896b6557eb521",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "3ea6a9fc912cdac510216742dde0405caa4250219b3db98f969f4ad58b1a5002",
+  "content": "E|e1|Organization|Ubisoft Montreal|[s1]\nE|e2|Organization|Ubisoft|[s1, s12]\nE|e3|Location|Paris|[s6]\nE|e4|Location|French|[s6]\nE|e5|Location|England|[s13]\nR|SUBSIDIARY_OF|e1|e2|[s1]\nR|WITHIN|e3|e4|[s6]",
+  "prompt_tokens": 1405,
+  "cached_tokens": 0,
+  "completion_tokens": 2001,
+  "latency_ms": 17906,
+  "reported_cost_usd": 0.0085575,
+  "recorded_at": "2026-12-09T02:48:30.480296+00:00"
+}
