@@ -6,7 +6,7 @@ pub mod openrouter;
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 use crate::error::{EngineError, Result};
@@ -90,6 +90,92 @@ pub struct DecisionResponse {
     pub reported_cost_usd: Option<f64>,
 }
 
+/// Typed question for System One / Decisions API models (e.g. TypeSafe Jev via
+/// OpenRouter `POST /api/alpha/decisions`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum StructuredDecisionQuestion {
+    /// Yes/no predicate check returning a calibrated probability in `[0.0, 1.0]`.
+    Noul { instructions: String },
+    /// Mutually exclusive label selection with per-option criteria and probability distribution.
+    Choice {
+        instructions: String,
+        criteria: BTreeMap<String, String>,
+    },
+    /// Ordered rubric rating with scale criteria and expected score.
+    Score {
+        instructions: String,
+        criteria: BTreeMap<String, String>,
+    },
+}
+
+/// Request payload for System One / Decisions API (`state` + typed `questions`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct StructuredDecisionRequest {
+    pub model: String,
+    pub state: String,
+    pub questions: BTreeMap<String, StructuredDecisionQuestion>,
+}
+
+/// Typed answer returned by a System One / Decisions API model for one question key.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum StructuredDecisionAnswer {
+    Noul {
+        noul: f64,
+    },
+    Choice {
+        choice: String,
+        #[serde(default)]
+        probabilities: BTreeMap<String, f64>,
+        #[serde(default)]
+        confidence: Option<f64>,
+    },
+    Score {
+        score: f64,
+        #[serde(default)]
+        probabilities: BTreeMap<String, f64>,
+    },
+}
+
+impl StructuredDecisionAnswer {
+    pub fn as_noul(&self) -> Option<f64> {
+        match self {
+            Self::Noul { noul } => Some(*noul),
+            _ => None,
+        }
+    }
+
+    pub fn as_choice(&self) -> Option<(&str, &BTreeMap<String, f64>)> {
+        match self {
+            Self::Choice {
+                choice,
+                probabilities,
+                ..
+            } => Some((choice.as_str(), probabilities)),
+            _ => None,
+        }
+    }
+
+    pub fn as_score(&self) -> Option<f64> {
+        match self {
+            Self::Score { score, .. } => Some(*score),
+            _ => None,
+        }
+    }
+}
+
+/// Response from a System One / Decisions API call.
+#[derive(Debug, Clone)]
+pub struct StructuredDecisionResponse {
+    pub model_used: String,
+    pub answers: BTreeMap<String, StructuredDecisionAnswer>,
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub cached_tokens: u64,
+    pub reported_cost_usd: Option<f64>,
+}
+
 #[async_trait]
 pub trait ModelProvider: Send + Sync {
     fn name(&self) -> &str;
@@ -127,6 +213,18 @@ pub trait ModelProvider: Send + Sync {
             cached_tokens: resp.cached_tokens,
             reported_cost_usd: resp.reported_cost_usd,
         })
+    }
+
+    /// System One / Decisions API call (`state` + typed `questions` -> calibrated typed
+    /// probabilities/choices, e.g. TypeSafe Jev on OpenRouter `/api/alpha/decisions`).
+    async fn decide_structured(
+        &self,
+        _request: StructuredDecisionRequest,
+    ) -> Result<StructuredDecisionResponse> {
+        Err(EngineError::Provider(format!(
+            "provider '{}' does not support structured Decisions API calls",
+            self.name()
+        )))
     }
 }
 

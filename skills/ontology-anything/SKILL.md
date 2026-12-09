@@ -51,32 +51,28 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v14`. Rust parses tables (including qualified `<qualifier> <alias>`
-headers like `office city` and `hq city`) and plain declarative sentences itself (preserving exact
-Korean stems, conjunction clauses, and clause boundaries without greedy cross-comma capture).
-For audio and video, a non-person name the two speech hearings spell a few edits apart is kept
-(`ClaimDesk` / `claim task`), and any disputed name they spell differently goes to a lightweight
-transcript-only third hearing: the spelling it shares with a full-size model wins, and with no such
-majority the name stays in `held`. Residual prose enters a calibrated logprob Discourse Mode Router
-(`ModelProvider::decide()`, `openai/gpt-4o-mini`, `logprobs=true`) that separates short single-paragraph
-`Snippet` inputs (`$0` heuristic), flat sentence collections (`Independent`), and document-level
-narratives (`Coherent`). Each mode runs mode-adaptive multi-family frontier extraction
-(`google/gemini-3.8-flash` and `openai/gpt-5.6-luna`, adding `grounded_v13` on `Snippet`, plus
-`anthropic/claude-haiku-5.5`, `grounded_v13`, and dual dedicated NER scanners
-`anthropic/claude-sonnet-5.5` / `openai/gpt-5.4-mini` on `Coherent`), followed by a calibrated
-closed-set 4-way Entity Classifier (`Person`/`Organization`/`Location`/`None`) and candidate-pair
-relation classification with a calibrated Relation Verifier (`P(Y | text, R)`). On `Coherent`
-documents, parallel multi-frontier union adjudicators (`anthropic/claude-opus-5.5`, `openai/gpt-5.4`,
-`google/gemini-3.1-pro-preview`), unbiased Opus Direct NER, and strictly-additive Recall & Alias-Split
-recovery resolve nested spans and rescue missed entities. Every fact must appear in its cited source,
-discourse-aware `closure_v5` adds implied links, and facts failing agreement or verification move to
-`held` (e.g. `low_agreement`, `evidence_not_found`). A zero-call hygiene and mention-review pass merges
-name variants (`the U.S.` and `United States`), keeps anonymized initials (`A 씨` -> `A`), copies Korean
-titles/possessives/stacked prefixes and leading person titles (`Engineer Ingrid Holm` -> `Ingrid Holm`)
-as verbatim aliases, and moves self-loops, pronoun-only entities, and names that only appear inside a longer extracted name (`Canada` in `Liberal Party of Canada`) to `held`. Finally, `Coherent` documents
-run a Stage-4R relation audit (`anthropic/claude-sonnet-5.5`), a post-4R multi-frontier entity scalpel,
-bidirectional verbatim alias expansion, zero-call standalone geopolitical recall, reflexive demonym
-`WITHIN` filtering, and a strict three consecutive sentences grounding gate for 0.000% unsupported facts.
+The default strategy is `grounded_v14`. It strictly fixes all generative LLM/VLM extraction to
+`google/gemini-3-flash-preview` and all System One classification/verification decisions to TypeSafe
+`Jev` (`typesafe/jev-1.14`, via OpenRouter's Decisions API `ModelProvider::decide_structured()`).
+Rust parses tables (including qualified `<qualifier> <alias>` headers like `office city` and
+`hq city`) and plain declarative sentences itself (preserving exact Korean stems, conjunction
+clauses, and clause boundaries without greedy cross-comma capture). For audio and video, a non-person
+name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`), and any
+disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
+it shares with a full-size hearing wins, and with no such majority the name stays in `held`. Residual
+prose runs two-pass `google/gemini-3-flash-preview` extraction, `closure_v5`, zero-call hygiene and
+mention review (merging name variants like `the U.S.` and `United States`, keeping anonymized initials
+`A 씨` -> `A`, copying Korean titles/possessives/stacked prefixes and leading person titles like
+`Engineer Ingrid Holm` -> `Ingrid Holm` as verbatim aliases, and moving self-loops, pronoun-only
+entities, and names that only appear inside a longer extracted name such as `Canada` in
+`Liberal Party of Canada` to `held`), and Stage-4 adversarial evidence adjudication. Stage-5 then runs
+a Jev Discourse Mode Router (`Snippet` zero-call heuristic vs. Jev `choice` for `Independent`
+sentence collections and `Coherent` narratives), mode-adaptive `google/gemini-3-flash-preview` Recall
+Refinement (document-level `+E`/`+R` on `Coherent`, per-sentence `+E` on `Independent`, skipped on
+`Snippet`), a batched Jev Entity Classifier (`choice` over schema types + `None` with nested-subspan
+guards), same-sentence locality filtering on `Independent` collections plus a batched Jev Relation
+Verifier (`noul` probabilities), and a strict three consecutive sentences grounding gate — holding
+unsupported or low-agreement facts (`low_agreement`, `evidence_not_found`) for 0.000% unsupported facts.
 
 Older strategies (`grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v13`, or with

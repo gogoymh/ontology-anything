@@ -11,8 +11,10 @@ use crate::error::{EngineError, Result};
 use crate::ir::Modality;
 use crate::provider::{
     CompletionRequest, CompletionResponse, DecisionRequest, DecisionResponse, ModelProvider,
-    ProviderCapabilities, TokenLogprob, TopTokenLogprob,
+    ProviderCapabilities, StructuredDecisionAnswer, StructuredDecisionRequest,
+    StructuredDecisionResponse, TokenLogprob, TopTokenLogprob,
 };
+use std::collections::BTreeMap;
 
 pub struct OpenRouterProvider {
     config: OpenRouterConfig,
@@ -321,6 +323,103 @@ impl OpenRouterProvider {
             reported_cost_usd,
         })
     }
+
+    fn decisions_url(&self) -> String {
+        let base = self.config.base_url.trim_end_matches('/');
+        if let Some(root) = base.strip_suffix("/api/v1") {
+            format!("{root}/api/alpha/decisions")
+        } else if let Some(root) = base.strip_suffix("/v1") {
+            format!("{root}/alpha/decisions")
+        } else {
+            format!("{base}/decisions")
+        }
+    }
+
+    async fn decide_structured_once(
+        &self,
+        api_key: &str,
+        req: &StructuredDecisionRequest,
+    ) -> std::result::Result<StructuredDecisionResponse, CallFailure> {
+        let url = self.decisions_url();
+        let model = &req.model;
+        let payload = serde_json::to_value(req).map_err(|e| {
+            CallFailure::Fatal(format!("failed serializing structured decision request: {e}"))
+        })?;
+
+        let resp = self
+            .client
+            .post(&url)
+            .bearer_auth(api_key)
+            .header("HTTP-Referer", "https://ontology-anything.local")
+            .header("X-Title", "ontology-engine")
+            .json(&payload)
+            .send()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("network/timeout error: {e}")))?;
+
+        let status = resp.status();
+        let text = resp
+            .text()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
+
+        if status == StatusCode::PAYMENT_REQUIRED && text.contains("in_flight_budget_exhausted") {
+            return Err(CallFailure::InFlightBudget(format!(
+                "OpenRouter HTTP 402 in_flight_budget_exhausted for structured decision model '{model}'"
+            )));
+        }
+
+        if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
+            return Err(CallFailure::Retryable(format!(
+                "OpenRouter HTTP {} for structured decision model '{}'",
+                status.as_u16(),
+                model
+            )));
+        }
+
+        if !status.is_success() {
+            return Err(CallFailure::Fatal(format!(
+                "OpenRouter HTTP {} for structured decision model '{}': {}",
+                status.as_u16(),
+                model,
+                truncate(&text, 300)
+            )));
+        }
+
+        let parsed: Value = serde_json::from_str(&text)
+            .map_err(|e| CallFailure::Fatal(format!("invalid JSON from OpenRouter decisions: {e}")))?;
+
+        let answers_val = parsed.get("answers").ok_or_else(|| {
+            CallFailure::Fatal("OpenRouter decisions response missing 'answers'".to_string())
+        })?;
+        let answers: BTreeMap<String, StructuredDecisionAnswer> =
+            serde_json::from_value(answers_val.clone()).map_err(|e| {
+                CallFailure::Fatal(format!(
+                    "failed parsing OpenRouter decisions 'answers': {e}"
+                ))
+            })?;
+
+        let prompt_tokens = parsed["usage"]["input_tokens"]
+            .as_u64()
+            .or_else(|| parsed["usage"]["prompt_tokens"].as_u64())
+            .unwrap_or(0);
+        let completion_tokens = parsed["usage"]["output_tokens"]
+            .as_u64()
+            .or_else(|| parsed["usage"]["completion_tokens"].as_u64())
+            .unwrap_or(0);
+        let cached_tokens = parsed["usage"]["cached_tokens"].as_u64().unwrap_or(0);
+        let reported_cost_usd = parsed["usage"]["cost"].as_f64();
+        let model_used = parsed["model"].as_str().unwrap_or(model).to_string();
+
+        Ok(StructuredDecisionResponse {
+            model_used,
+            answers,
+            prompt_tokens,
+            completion_tokens,
+            cached_tokens,
+            reported_cost_usd,
+        })
+    }
 }
 
 enum CallFailure {
@@ -471,6 +570,60 @@ impl ModelProvider for OpenRouterProvider {
 
         Err(EngineError::Provider(format!(
             "OpenRouter decision model '{}' failed: {last_err}",
+            request.model
+        )))
+    }
+
+    async fn decide_structured(
+        &self,
+        request: StructuredDecisionRequest,
+    ) -> Result<StructuredDecisionResponse> {
+        let api_key = self.config.resolve_api_key().ok_or_else(|| {
+            EngineError::Provider(format!(
+                "OpenRouter API key not configured (set {} env var)",
+                self.config.api_key_env
+            ))
+        })?;
+
+        let max_retries = self.config.max_retries.max(1);
+        let base_ms = self.config.base_backoff_ms.max(10);
+        let mut last_err;
+
+        let mut attempt = 0usize;
+        let mut budget_waits = 0u32;
+        loop {
+            debug!(model = %request.model, questions = request.questions.len(), attempt = attempt + 1, "calling OpenRouter Decisions API");
+            match self.decide_structured_once(&api_key, &request).await {
+                Ok(resp) => return Ok(resp),
+                Err(CallFailure::InFlightBudget(msg)) => {
+                    budget_waits += 1;
+                    warn!(model = %request.model, wait = budget_waits, error = %msg, "in-flight budget busy on Decisions API; waiting");
+                    if budget_waits >= 8 {
+                        last_err = msg;
+                        break;
+                    }
+                    let wait_ms = (1500u64 * budget_waits as u64).min(10_000);
+                    tokio::time::sleep(Duration::from_millis(wait_ms)).await;
+                }
+                Err(CallFailure::Retryable(msg)) => {
+                    last_err = msg.clone();
+                    attempt += 1;
+                    warn!(model = %request.model, attempt, error = %msg, "retryable OpenRouter Decisions API error");
+                    if attempt >= max_retries {
+                        break;
+                    }
+                    let exp = base_ms.saturating_mul(1u64 << (attempt - 1).min(6));
+                    let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
+                    tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                }
+                Err(CallFailure::Fatal(msg)) => {
+                    return Err(EngineError::Provider(msg));
+                }
+            }
+        }
+
+        Err(EngineError::Provider(format!(
+            "OpenRouter structured decision model '{}' failed: {last_err}",
             request.model
         )))
     }
