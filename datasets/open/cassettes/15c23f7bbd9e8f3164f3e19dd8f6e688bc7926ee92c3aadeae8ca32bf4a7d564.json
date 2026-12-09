@@ -1,0 +1,13 @@
+{
+  "key": "15c23f7bbd9e8f3164f3e19dd8f6e688bc7926ee92c3aadeae8ca32bf4a7d564",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6cf22bf869629e28baa94a71b313f65d43c4b5d820b012d057bc3e6c7f023dce",
+  "content": "E|Person|전재국\nE|Location|서울 서초구 서초동 1628-1번지\nE|Location|아프리카\nE|Location|칠레\nE|Location|산티아고 국제공항\nR|WITHIN|산티아고 국제공항|칠레\nE|Person|이상덕\nE|Organization|외교부\nE|Person|후나코시\nE|Organization|주한 일본대사관\nE|Location|일본\nR|WORKS_FOR|이상덕|외교부\nR|WORKS_FOR|후나코시|주한 일본대사관\nR|LOCATED_IN|주한 일본대사관|일본",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 159,
+  "latency_ms": 2144,
+  "reported_cost_usd": 0.000976,
+  "recorded_at": "2026-12-09T12:43:12.469521+00:00"
+}

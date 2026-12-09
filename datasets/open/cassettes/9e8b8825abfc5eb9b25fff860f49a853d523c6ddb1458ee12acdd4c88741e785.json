@@ -1,0 +1,13 @@
+{
+  "key": "9e8b8825abfc5eb9b25fff860f49a853d523c6ddb1458ee12acdd4c88741e785",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "20f8397824c108fd547b497e0a8cf360faa922463a755524dc9604fa509c6581",
+  "content": "E|Person|Jackson\nE|Organization|state department\nE|Location|Russia\nE|Location|Spain\nE|Location|Turkey\nE|Location|United Kingdom\nR|SUBSIDIARY_OF|state department|Jackson\nE|Organization|Komsomolskaya Pravda\nE|Location|Russia\nE|Person|Solzhenitsyn\nE|Organization|Soviet Union\nE|Location|Russia\nE|Location|Ukraine\nE|Location|Belarus\nE|Location|Kazakhstan\nE|Location|Netherlands\nE|Location|Jaffna patam\nE|Location|Portugal\nE|Location|Portuguese Ceylon\nE|Location|Bombay\nE|Location|Tangier\nE|Location|England\nE|Person|Afonso\nE|Person|Catherine of Braganza\nE|Person|Charles II\nR|WITHIN|Jaffna patam|Portuguese Ceylon\nR|CITIZEN_OF|Catherine of Braganza|England\nE|Person|Alfonso XII\nE|Location|Spain\nE|Location|Kingdom of Asturias\nE|Location|Kingdom of León\nE|Location|Kingdom of Castile\nE|Person|Alfonso XI\nE|Person|Alfonso\nE|Person|Urraca\nE|Location|Kingdom of Castile\nE|Location|Kingdom of León\nE|Location|Kingdom of Galicia\nE|Location|Spain\nE|Person|Alfonso VI\nR|WORKS_FOR|Urraca|Kingdom of Castile\nR|WORKS_FOR|Urraca|Kingdom of León\nR|WORKS_FOR|Urraca|Kingdom of Galicia",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 351,
+  "latency_ms": 3133,
+  "reported_cost_usd": 0.0016235,
+  "recorded_at": "2026-12-09T12:43:48.091202+00:00"
+}

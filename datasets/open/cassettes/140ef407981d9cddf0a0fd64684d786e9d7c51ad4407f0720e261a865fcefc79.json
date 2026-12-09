@@ -1,0 +1,13 @@
+{
+  "key": "140ef407981d9cddf0a0fd64684d786e9d7c51ad4407f0720e261a865fcefc79",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f744ef6bcc555edf779bb9a236196db8301aed191026f70a0483e51295054d1",
+  "content": "+E|Location|United Kingdom\n+E|Location|United States\n+R|WITHIN|E3|United Kingdom\n+R|WITHIN|E1|United States\n+R|CITIZEN_OF|E9|E3\n+R|CITIZEN_OF|E10|E3",
+  "prompt_tokens": 1300,
+  "cached_tokens": 0,
+  "completion_tokens": 70,
+  "latency_ms": 1552,
+  "reported_cost_usd": 0.00086,
+  "recorded_at": "2026-12-09T12:39:11.637519+00:00"
+}

@@ -1670,38 +1670,38 @@
     },
     {
       "strategy": "grounded_v14",
-      "ai_calls": 1456,
-      "cost_usd_per_doc": 0.00421,
+      "ai_calls": 1111,
+      "cost_usd_per_doc": 0.00249,
       "by_category": {
         "crossre": {
           "docs": 50,
           "gold_entities": 790,
           "gold_relations": 145,
           "entities": {
-            "tp": 646,
-            "fp": 145,
-            "fn": 144,
-            "precision": 0.816688,
-            "recall": 0.817722,
-            "f1": 0.817204
+            "tp": 705,
+            "fp": 123,
+            "fn": 85,
+            "precision": 0.851449,
+            "recall": 0.892405,
+            "f1": 0.871446
           },
           "entities_relaxed": {
-            "tp": 667,
-            "fp": 124,
-            "fn": 123,
-            "precision": 0.843236,
-            "recall": 0.844304,
-            "f1": 0.84377
+            "tp": 732,
+            "fp": 96,
+            "fn": 58,
+            "precision": 0.884058,
+            "recall": 0.926582,
+            "f1": 0.904821
           },
           "relations": {
-            "tp": 68,
-            "fp": 166,
-            "fn": 77,
-            "precision": 0.290598,
-            "recall": 0.468966,
-            "f1": 0.358839
+            "tp": 66,
+            "fp": 79,
+            "fn": 79,
+            "precision": 0.455172,
+            "recall": 0.455172,
+            "f1": 0.455172
           },
-          "output_facts": 1025,
+          "output_facts": 973,
           "unsupported": 0,
           "ufr": 0.0
         },
@@ -1710,23 +1710,23 @@
           "gold_entities": 331,
           "gold_relations": 0,
           "entities": {
-            "tp": 264,
-            "fp": 38,
-            "fn": 67,
-            "precision": 0.874172,
-            "recall": 0.797583,
-            "f1": 0.834123
+            "tp": 275,
+            "fp": 53,
+            "fn": 56,
+            "precision": 0.838415,
+            "recall": 0.830816,
+            "f1": 0.834598
           },
           "entities_relaxed": {
-            "tp": 270,
-            "fp": 32,
-            "fn": 61,
-            "precision": 0.89404,
-            "recall": 0.81571,
-            "f1": 0.853081
+            "tp": 293,
+            "fp": 35,
+            "fn": 38,
+            "precision": 0.893293,
+            "recall": 0.885196,
+            "f1": 0.889226
           },
           "relations": null,
-          "output_facts": 341,
+          "output_facts": 358,
           "unsupported": 0,
           "ufr": 0.0
         },
@@ -1736,29 +1736,29 @@
           "gold_relations": 36,
           "entities": {
             "tp": 131,
-            "fp": 92,
+            "fp": 83,
             "fn": 24,
-            "precision": 0.587444,
+            "precision": 0.61215,
             "recall": 0.845161,
-            "f1": 0.693122
+            "f1": 0.710027
           },
           "entities_relaxed": {
-            "tp": 139,
-            "fp": 84,
-            "fn": 16,
-            "precision": 0.623318,
-            "recall": 0.896774,
-            "f1": 0.73545
+            "tp": 138,
+            "fp": 76,
+            "fn": 17,
+            "precision": 0.64486,
+            "recall": 0.890323,
+            "f1": 0.747967
           },
           "relations": {
             "tp": 16,
-            "fp": 76,
+            "fp": 37,
             "fn": 20,
-            "precision": 0.173913,
+            "precision": 0.301887,
             "recall": 0.444444,
-            "f1": 0.25
+            "f1": 0.359551
           },
-          "output_facts": 315,
+          "output_facts": 267,
           "unsupported": 0,
           "ufr": 0.0
         },
@@ -1767,30 +1767,30 @@
           "gold_entities": 666,
           "gold_relations": 641,
           "entities": {
-            "tp": 558,
-            "fp": 42,
-            "fn": 108,
-            "precision": 0.93,
-            "recall": 0.837838,
-            "f1": 0.881517
+            "tp": 567,
+            "fp": 44,
+            "fn": 99,
+            "precision": 0.927987,
+            "recall": 0.851351,
+            "f1": 0.888019
           },
           "entities_relaxed": {
-            "tp": 564,
-            "fp": 36,
-            "fn": 102,
-            "precision": 0.94,
-            "recall": 0.846847,
-            "f1": 0.890995
+            "tp": 574,
+            "fp": 37,
+            "fn": 92,
+            "precision": 0.939444,
+            "recall": 0.861862,
+            "f1": 0.898982
           },
           "relations": {
-            "tp": 307,
-            "fp": 127,
-            "fn": 334,
-            "precision": 0.707373,
-            "recall": 0.478939,
-            "f1": 0.571163
+            "tp": 332,
+            "fp": 136,
+            "fn": 309,
+            "precision": 0.709402,
+            "recall": 0.517941,
+            "f1": 0.598738
           },
-          "output_facts": 1034,
+          "output_facts": 1079,
           "unsupported": 0,
           "ufr": 0.0
         }

@@ -59,20 +59,22 @@ Rust parses tables (including qualified `<qualifier> <alias>` headers like `offi
 clauses, and clause boundaries without greedy cross-comma capture). For audio and video, a non-person
 name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`), and any
 disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
-it shares with a full-size hearing wins, and with no such majority the name stays in `held`. Residual
-prose runs two-pass `google/gemini-3-flash-preview` extraction, `closure_v5`, zero-call hygiene and
-mention review (merging name variants like `the U.S.` and `United States`, keeping anonymized initials
-`A 씨` -> `A`, copying Korean titles/possessives/stacked prefixes and leading person titles like
-`Engineer Ingrid Holm` -> `Ingrid Holm` as verbatim aliases, and moving self-loops, pronoun-only
-entities, and names that only appear inside a longer extracted name such as `Canada` in
-`Liberal Party of Canada` to `held`), and Stage-4 adversarial evidence adjudication. Stage-5 then runs
-a Jev Discourse Mode Router (`Snippet` zero-call heuristic vs. Jev `choice` for `Independent`
-sentence collections and `Coherent` narratives), mode-adaptive `google/gemini-3-flash-preview` Recall
-Refinement (document-level `+E`/`+R` on `Coherent`, per-sentence `+E` on `Independent`, skipped on
-`Snippet`), a batched Jev Entity Classifier (`choice` over schema types + `None` with nested-subspan
-guards), same-sentence locality filtering on `Independent` collections plus a batched Jev Relation
-Verifier (`noul` probabilities), and a strict three consecutive sentences grounding gate — holding
-unsupported or low-agreement facts (`low_agreement`, `evidence_not_found`) for 0.000% unsupported facts.
+it shares with a full-size hearing wins, and with no such majority the name stays in `held`. Residual prose first runs a Jev Discourse Mode Router (`Snippet` zero-call heuristic vs. Jev
+`choice` for `Independent` sentence collections and `Coherent` narratives) *before* extraction,
+then runs mode-adaptive `google/gemini-3-flash-preview` extraction and Recall Refinement
+(two-pass extraction + `closure_v5` + Stage-4 adjudication + document-level `+E`/`+R` on
+`Coherent`; strictly per-sentence extraction + `+E` recall + single-token contiguous location
+coalescing on `Independent` with zero cross-sentence links; precision-first extraction + same-sentence
+relation precision critic + 1-hop `WITHIN` transitivity on `Snippet`), a batched Jev Entity Classifier
+(`choice` over schema types + `None` with nested-subspan guards), a batched Jev Relation Verifier
+(`noul` probabilities with mode- and type-calibrated thresholds), zero-call graph hygiene
+and mention review (merging name variants like `the U.S.` and `United States`, keeping anonymized
+initials `A 씨` -> `A`, copying Korean titles/possessives/stacked prefixes and leading person titles
+like `Engineer Ingrid Holm` -> `Ingrid Holm` as verbatim aliases, and moving self-loops,
+pronoun-only entities, and names that only appear inside a longer extracted name such as `Canada` in
+`Liberal Party of Canada` to `held`), and a strict three consecutive sentences grounding gate —
+holding unsupported or low-agreement facts (`low_agreement`, `evidence_not_found`) for 0.000%
+unsupported facts.
 
 Older strategies (`grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
 kept as baselines. Pick one with `--strategy grounded_v13`, or with

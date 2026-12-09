@@ -1,0 +1,13 @@
+{
+  "key": "2e9563a8d1f507007b40a4592a6ad19791bca84706afff5242ad0524e07ec757",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bb862a9f543c8fec117e6d23565c9246b6e9349418db6246fe1357d4dd3c5bb1",
+  "content": "E|Person|Kim Beazley\nE|Location|Australian\nE|Location|Afghan\nE|Location|Mughal Empire\nE|Location|Maratha Empire\nE|Location|India\nE|Location|Afsharid Empire\nE|Location|Persia\nE|Location|Khanate of Bukhara\nR|WITHIN|Mughal Empire|India\nR|WITHIN|Maratha Empire|India\nR|WITHIN|Afsharid Empire|Persia\nE|Location|Greece\nE|Location|Piraeus\nE|Location|Athens\nE|Location|Corinth\nE|Location|Megara\nE|Location|Argos\nE|Location|Sparta\nR|WITHIN|Piraeus|Greece\nR|WITHIN|Athens|Greece\nR|WITHIN|Corinth|Greece\nR|WITHIN|Megara|Greece\nR|WITHIN|Argos|Greece\nR|WITHIN|Sparta|Greece\nE|Person|Alexander\nE|Location|Karlovy Vary\nE|Location|Germany\nE|Person|Alexandra zu Schaumburg-Lippe\nR|CITIZEN_OF|Alexandra zu Schaumburg-Lippe|Germany\nE|Person|Vladan Đorđević\nE|Location|Paris\nE|Location|France\nE|Organization|Jackson administration\nE|Location|Denmark\nE|Location|Portugal\nE|Location|Spain\nR|LOCATED_IN|Jackson administration|France",
+  "prompt_tokens": 1071,
+  "cached_tokens": 0,
+  "completion_tokens": 328,
+  "latency_ms": 3028,
+  "reported_cost_usd": 0.0015195,
+  "recorded_at": "2026-12-09T12:43:47.532490+00:00"
+}

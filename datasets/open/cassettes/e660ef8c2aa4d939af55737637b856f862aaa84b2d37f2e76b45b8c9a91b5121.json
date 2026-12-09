@@ -1,0 +1,13 @@
+{
+  "key": "e660ef8c2aa4d939af55737637b856f862aaa84b2d37f2e76b45b8c9a91b5121",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9a8a5a3eb27c3518e515863aa9bcbd071b19ea5bf7db46e546b77bafae0cf520",
+  "content": "E|Organization|Shinui\nE|Person|Shulamit Aloni\nE|Organization|Ratz\nE|Organization|Mapam\nE|Organization|Meretz\nR|SUBSIDIARY_OF|Shinui|Meretz\nR|SUBSIDIARY_OF|Ratz|Meretz\nR|SUBSIDIARY_OF|Mapam|Meretz\nR|FOUNDED_BY|Meretz|Shulamit Aloni\nE|Person|Simard\nE|Location|Quebec\nE|Organization|Quebec Liberal Party\nE|Organization|Parti Québécois\nE|Person|Dumont\nE|Organization|Liberal\nE|Organization|Action démocratique du Québec|ADQ\nR|WORKS_FOR|Simard|Quebec Liberal Party\nR|WORKS_FOR|Simard|Parti Québécois\nR|WORKS_FOR|Dumont|Liberal\nR|WORKS_FOR|Dumont|Action démocratique du Québec\nR|LOCATED_IN|Quebec Liberal Party|Quebec\nE|Organization|Liberal Party\nE|Organization|Progressive Conservative Party\nE|Organization|New Democratic Party\nE|Organization|Coalition Avenir Québec\nE|Location|Québec\nE|Organization|Saskatchewan Party\nE|Location|Saskatchewan\nE|Organization|United Conservative Party\nR|LOCATED_IN|Coalition Avenir Québec|Québec\nR|LOCATED_IN|Saskatchewan Party|Saskatchewan\nE|Organization|MoveOn\nE|Organization|Win Without War\nE|Organization|National Council of Churches\nE|Organization|National Association for the Advancement of Colored People\nE|Organization|National Organization for Women\nR|SUBSIDIARY_OF|MoveOn|Win Without War\nR|SUBSIDIARY_OF|National Council of Churches|Win Without War\nR|SUBSIDIARY_OF|National Association for the Advancement of Colored People|Win Without War\nR|SUBSIDIARY_OF|National Organization for Women|Win Without War\nE|Organization|Green party\nE|Location|Oxford West\nE|Location|Abingdon\nE|Location|United Kingdom\nR|LOCATED_IN|Green party|United Kingdom\nR|WITHIN|Oxford West|United Kingdom\nR|WITHIN|Abingdon|United Kingdom",
+  "prompt_tokens": 1123,
+  "cached_tokens": 0,
+  "completion_tokens": 505,
+  "latency_ms": 3483,
+  "reported_cost_usd": 0.0020765,
+  "recorded_at": "2026-12-09T12:43:14.206335+00:00"
+}

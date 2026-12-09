@@ -1,0 +1,13 @@
+{
+  "key": "0f2c414d03c8c2d6d28d4f6b5e21c54cad2e0b18b4fe30a7f9577ea16148a6ae",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "586772284ea909ce64d02c672cc69ff4b862f8992fbc3a86e36426ddd054218f",
+  "content": "E|Organization|ICRANet\nE|Person|Scheele\nE|Person|Richard Myers\nE|Location|German\nE|Location|Swedish\nR|CITIZEN_OF|Richard Myers|German\nR|CITIZEN_OF|Richard Myers|Swedish\nE|Organization|Air Force Institute of Technology\nE|Location|U.S.\nE|Location|Edwards Air Force Base\nE|Location|California\nE|Location|Wright-Patterson Air Force Base\nE|Location|Ohio\nR|LOCATED_IN|Air Force Institute of Technology|U.S.\nR|WITHIN|Edwards Air Force Base|California\nR|WITHIN|Wright-Patterson Air Force Base|Ohio",
+  "prompt_tokens": 1099,
+  "cached_tokens": 0,
+  "completion_tokens": 156,
+  "latency_ms": 2117,
+  "reported_cost_usd": 0.0010175,
+  "recorded_at": "2026-12-09T12:43:14.008058+00:00"
+}

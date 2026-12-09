@@ -1,0 +1,13 @@
+{
+  "key": "6e037880143f10fd68b2a31381643396dfe89f1d27e7a268aecb114977b6adf8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "01686f1c4af109ae8934280599e2ebcc134ef644b296254f703e184c02a95b99",
+  "content": "+E|Location|New Haven\n+E|Location|Derby, England\n+R|WITHIN|New Haven|Connecticut\n+R|WITHIN|New Haven|United States\n+R|WITHIN|Derby, England|England\n+R|WITHIN|Oxford|Connecticut\n+R|WITHIN|Oxford|United States\n+R|WITHIN|Beacon Falls|Connecticut\n+R|WITHIN|Beacon Falls|United States\n+R|LOCATED_IN|Shore Line Trolley Museum|United States",
+  "prompt_tokens": 1328,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1603,
+  "reported_cost_usd": 0.001006,
+  "recorded_at": "2026-12-09T12:39:19.981222+00:00"
+}

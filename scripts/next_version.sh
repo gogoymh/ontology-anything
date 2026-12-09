@@ -93,6 +93,36 @@ cmd_verify() {
   python3 scripts/check_open_bench_readme.py >&2
   [[ "$(shasum -a 256 docs/how-it-works.html | cut -d' ' -f1)" == "$(cat docs/assets/how-it-works.sha256 2>/dev/null)" ]] ||
     die "docs/assets/how-it-works-*.png were not rendered from the current docs/how-it-works.html: run scripts/render_how_it_works.sh"
+  python3 - <<'PY' >&2 || die "docs/assets/how-it-works-{light,dark}.png failed dimension/theme verification"
+import hashlib, struct, sys, zlib
+
+def read_png_info(path):
+    data = open(path, "rb").read()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"not a PNG: {path}"
+    w, h, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
+    idat = bytearray()
+    pos = 8
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos+4])[0]
+        ctype = data[pos+4:pos+8]
+        if ctype == b"IDAT":
+            idat.extend(data[pos+8:pos+8+length])
+        pos += 12 + length
+    raw = zlib.decompress(bytes(idat))
+    bpp = 4 if color_type == 6 else (3 if color_type == 2 else 1)
+    r, g, b = (raw[1], raw[2], raw[3]) if bpp >= 3 else (raw[1], raw[1], raw[1])
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    return w, h, lum, hashlib.sha256(data).hexdigest()
+
+lw, lh, llum, lsha = read_png_info("docs/assets/how-it-works-light.png")
+dw, dh, dlum, dsha = read_png_info("docs/assets/how-it-works-dark.png")
+assert (lw, lh) in ((1600, 1000), (3200, 2000)), f"bad light PNG size: {lw}x{lh}"
+assert (dw, dh) in ((1600, 1000), (3200, 2000)), f"bad dark PNG size: {dw}x{dh}"
+assert (lw, lh) == (dw, dh), f"light/dark PNG size mismatch: {lw}x{lh} vs {dw}x{dh}"
+assert lsha != dsha, "light and dark PNGs are identical (same SHA-256)"
+assert llum > 200, f"light PNG top-left pixel not light (lum={llum:.1f})"
+assert dlum < 50, f"dark PNG top-left pixel not dark (lum={dlum:.1f})"
+PY
   cargo test --quiet --test docs_sync >&2 || die "README, skill, figure or results page does not match $current"
   log "verify: PASS ($current beats $previous; docs, tables and figure match)"
 }

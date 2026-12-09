@@ -1,0 +1,13 @@
+{
+  "key": "1cf26adabf03c634f7ca74601ca86bf01ea071cc8e9d43149c6258d6bfe2f36e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c0063cef4f2f5f6ef44aafae2aec5cf8d9d4fbb5732b26e71dabc1e148fa72f",
+  "content": "E|Location|일본\nE|Location|태평양\nE|Location|나리타공항\nR|WITHIN|나리타공항|일본\nE|Organization|용인서부경찰서\nE|Location|경기\nE|Location|용인시\nE|Location|수지구\nR|LOCATED_IN|용인서부경찰서|용인시\nR|WITHIN|수지구|용인시\nR|WITHIN|용인시|경기\nE|Person|플린\nE|Person|포티아",
+  "prompt_tokens": 1039,
+  "cached_tokens": 0,
+  "completion_tokens": 128,
+  "latency_ms": 9211,
+  "reported_cost_usd": 0.0009035,
+  "recorded_at": "2026-12-09T12:43:48.092027+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bb0137253e5c7537da570c2f34264d619083b2f3940d543626d987e90d0d25a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3b51f5777a38bf04c0d19c2f06b70be06f098bcaed23d850f76244d6802c1a57",
+  "content": "E|Person|Locker-Lampson\nE|Person|Einstein\nE|Person|Winston Churchill\nE|Person|Austen Chamberlain\nE|Person|David Lloyd George\nE|Location|Gandhara\nE|Location|Afghanistan\nE|Location|Pakistan\nR|WITHIN|Gandhara|Afghanistan\nR|WITHIN|Gandhara|Pakistan\nE|Location|Ganges River\nE|Organization|Nanda Empire\nE|Location|Magadha\nE|Organization|Gangaridai\nE|Location|Bengal\nE|Location|Indian subcontinent\nR|LOCATED_IN|Nanda Empire|Magadha\nR|WITHIN|Magadha|Ganges River\nR|LOCATED_IN|Gangaridai|Bengal\nR|WITHIN|Bengal|Indian subcontinent\nE|Person|Perdiccas\nE|Organization|Ptolemaic Kingdom\nE|Location|Egypt\nE|Organization|Seleucid Empire\nE|Location|Mesopotamia\nE|Location|Central Asia\nE|Organization|Attalid dynasty\nE|Location|Anatolia\nE|Organization|Antigonid dynasty\nE|Location|Macedon\nR|LOCATED_IN|Ptolemaic Kingdom|Egypt\nR|LOCATED_IN|Seleucid Empire|Mesopotamia\nR|LOCATED_IN|Seleucid Empire|Central Asia\nR|LOCATED_IN|Attalid dynasty|Anatolia\nR|LOCATED_IN|Antigonid dynasty|Macedon\nE|Location|Afghanistan\nE|Location|India\nE|Organization|Greco-Bactrian Kingdom\nE|Location|Pakistan\nE|Location|Tajikistan\nE|Organization|Indo-Greek Kingdom\nR|LOCATED_IN|Greco-Bactrian Kingdom|Afghanistan\nR|LOCATED_IN|Greco-Bactrian Kingdom|Pakistan\nR|LOCATED_IN|Greco-Bactrian Kingdom|Tajikistan\nR|LOCATED_IN|Indo-Greek Kingdom|Afghanistan\nR|LOCATED_IN|Indo-Greek Kingdom|India",
+  "prompt_tokens": 1109,
+  "cached_tokens": 0,
+  "completion_tokens": 460,
+  "latency_ms": 2988,
+  "reported_cost_usd": 0.0019345,
+  "recorded_at": "2026-12-09T12:43:45.100051+00:00"
+}

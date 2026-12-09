@@ -181,13 +181,13 @@
 
 <div class="card tinted blue" style="left:338px; top:676px; width:330px; height:142px">
   <h3><span class="num">3a</span>Gemini 3 Flash · extract</h3>
-  <p>Prose: 2-pass <span class="mono">gemini-3-flash-preview</span> + Stage-4 adjudicate.</p>
+  <p>Mode-routed <span class="mono">gemini-3-flash-preview</span> (Coherent / Independent / Snippet).</p>
   <p>Media: 2nd hearing + transcript-only 3rd hearing settles disputes.</p>
 </div>
 
 <div class="card tinted blue" style="left:338px; top:840px; width:330px; height:112px">
   <h3><span class="num">3b</span>TypeSafe Jev · Decisions API</h3>
-  <p>Discourse router (<span class="mono">choice</span>) via <span class="mono">typesafe/jev-1.14</span>.</p>
+  <p>Pre-extract Discourse router (<span class="mono">choice</span>) via <span class="mono">typesafe/jev-1.14</span>.</p>
 </div>
 
 <div class="edge blue" style="left:516px; top:647px; color:var(--blue)">residual</div>
@@ -200,7 +200,7 @@
 
 <div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
   <h3>Mode-adaptive recall</h3>
-  <p><span class="mono">gemini-3-flash-preview</span> +E/+R on Coherent, per-sentence +E on Independent.</p>
+  <p><span class="mono">gemini-3-flash-preview</span> +E/+R on Coherent, +E on Independent, critic + 1-hop WITHIN on Snippet.</p>
 </div>
 
 <div class="card tinted amber" style="left:1038px; top:690px; width:236px; height:164px">
