@@ -696,3 +696,13 @@ We built the HWP reader using the HWP document file (.hwp) format that Hancom In
 <br>
 <sub>If this saves you a pipeline, a star helps others find it.</sub>
 </div>
+
+---
+
+Made by [Goyo Drive](https://goyodrive.com/).
+
+<!-- yuniverse:start -->
+<p align="center">
+  <a href="https://github.com/gogoymh/yuniverse"><img src="https://raw.githubusercontent.com/gogoymh/yuniverse/main/assets/yuniverse-banner.svg" alt="Part of Yuniverse" width="100%"></a>
+</p>
+<!-- yuniverse:end -->
