@@ -1,0 +1,13 @@
+{
+  "key": "f1074070f68d10ee373f6be31d3bea72b9230d6b71420d5c351f80d039ab8d8b",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "70f82ab86076c1f555b3991ff1dd023db65bc796bab94bb7af36d5d5434d3084",
+  "content": "E|p1|Person|Locker-Lampson|s1\nE|p2|Person|Einstein|s1\nE|p3|Person|Winston Churchill|s1\nE|p4|Person|Austen Chamberlain|s1\nE|p5|Person|David Lloyd George|s1\nE|l1|Location|Gandhara|s2\nE|l2|Location|Afghanistan|s2,s5\nE|l3|Location|Pakistan|s2,s5\nE|p6|Person|Porus|s3\nE|l4|Location|Ganges River|s3\nE|o1|Organization|Nanda Empire|s3\nE|l5|Location|Magadha|s3\nE|o2|Organization|Gangaridai|s3\nE|l6|Location|Bengal|s3\nE|l7|Location|Indian subcontinent|s3\nE|p7|Person|Perdiccas|s4\nE|l8|Location|Macedon|s4\nE|l9|Location|Hellenistic world|s4\nE|o3|Organization|The Successors|s4|alias=Diadochi\nE|o4|Organization|Ptolemaic Kingdom|s4\nE|l10|Location|Egypt|s4\nE|o5|Organization|Seleucid Empire|s4\nE|l11|Location|Mesopotamia|s4\nE|l12|Location|Central Asia|s4\nE|o6|Organization|Attalid dynasty|s4\nE|l13|Location|Anatolia|s4\nE|o7|Organization|Antigonid dynasty|s4\nE|l14|Location|Macedonian|s4\nE|l15|Location|India|s5\nE|o8|Organization|Greco-Bactrian Kingdom|s5\nE|l16|Location|Tajikistan|s5\nE|o9|Organization|Indo-Greek Kingdom|s5\nR|LOCATED_IN|o1|l5|s3\nR|LOCATED_IN|o2|l6|s3\nR|WITHIN|l6|l7|s3\nR|LOCATED_IN|o4|l10|s4\nR|LOCATED_IN|o5|l11|s4\nR|LOCATED_IN|o5|l12|s4\nR|LOCATED_IN|o6|l13|s4\nR|LOCATED_IN|o7|l8|s4\nR|LOCATED_IN|o8|l2|s5\nR|LOCATED_IN|o8|l3|s5\nR|LOCATED_IN|o8|l16|s5\nR|LOCATED_IN|o9|l2|s5\nR|LOCATED_IN|o9|l15|s5",
+  "prompt_tokens": 1550,
+  "cached_tokens": 1259,
+  "completion_tokens": 2934,
+  "latency_ms": 27124,
+  "reported_cost_usd": 0.00361858,
+  "recorded_at": "2026-12-09T02:00:53.437793+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4412ae3b0f0ebb13a5cd76545e0ecbede5e5612dc5e69373b885218fdcf4d097",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "9c7618605c6ef9339a6ea729e528d1c551a9f457cb9bf0b2b2fb19fe0554940f",
+  "content": "E|1|Person|Marko Mihojević|s1\nE|2|Location|Trebinje|s1\nE|3|Location|República Srpska|s1\nE|4|Location|Bosnia y Herzegovina|s1|alias=bosnio\nE|5|Organization|Göztepe SK|s2\nR|BORN_IN|1|2|s1\nR|WITHIN|2|3|s1\nR|WITHIN|3|4|s1\nR|WORKS_FOR|1|5|s2",
+  "prompt_tokens": 728,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1411,
+  "reported_cost_usd": 0.0011715,
+  "recorded_at": "2026-12-09T02:35:21.198571+00:00"
+}

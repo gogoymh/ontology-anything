@@ -1,0 +1,13 @@
+{
+  "key": "6a37c49d32b276f99a9bfff3ae2824d7dce2873a614de68afcf3735f7075fd56",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "de5d36ceca5c203f4bbf19b25df47a24d87d40f798fcb976e3d09d62d457592e",
+  "content": "E|e1|Organization|ESA|s1\nE|e2|Organization|Advanced Concepts Team|s1\nR|SUBSIDIARY_OF|e2|e1|s1\nE|e3|Person|Jack Yardley|s3\nE|e4|Organization|Johns Hopkins University|s3\nE|e5|Person|Henry Appelman|s3\nE|e6|Organization|University of Michigan|s3\nE|e7|Person|Harvey Goldman|s3\nE|e8|Organization|Beth Israel Deaconess Medical Center|s3\nE|e9|Organization|Harvard Medical School|s3\nE|e10|Person|Bill Hawk|s3\nE|e11|Organization|The Cleveland Clinic|s3\nE|e12|Person|Tom Kent|s3\nE|e13|Organization|University of Iowa|s3\nE|e14|Person|Si-Chun Ming|s3\nE|e15|Organization|Temple University|s3\nE|e16|Person|Tom Norris|s3\nE|e17|Organization|University of Washington|s3\nE|e18|Person|Robert Riddell|s3\nE|e19|Organization|University of Chicago|s3\nR|WORKS_FOR|e3|e4|s3\nR|WORKS_FOR|e5|e6|s3\nR|WORKS_FOR|e7|e8|s3\nR|WORKS_FOR|e7|e9|s3\nR|WORKS_FOR|e10|e11|s3\nR|WORKS_FOR|e12|e13|s3\nR|WORKS_FOR|e14|e15|s3\nR|WORKS_FOR|e16|e17|s3\nR|WORKS_FOR|e18|e19|s3\nE|e20|Organization|Royal Astronomical Society|s5",
+  "prompt_tokens": 1263,
+  "cached_tokens": 0,
+  "completion_tokens": 1153,
+  "latency_ms": 10802,
+  "reported_cost_usd": 0.0016992,
+  "recorded_at": "2026-12-09T02:29:20.081801+00:00"
+}

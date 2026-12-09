@@ -1,0 +1,13 @@
+{
+  "key": "46b0b3836f7f4b90744aeb8611b2c82e478dd06c0815f26d3dca03dcbb831040",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "9905f0594b76483c1937d6b25cd14d8d037cedac9f96fb41f7cdf57938222c16",
+  "content": "E|p1|Person|Medini Ray|s1,s2|alias=Madini Rai;Madini Ray\nE|o1|Organization|Chero line|s3\nE|l1|Location|Palamu region|s1,s2\nE|l2|Location|India|s1,s4\nE|l3|Location|Jharkhand|s1,s2\nE|l4|Location|Bihar|s2,s4\nE|l5|Location|South Gaya|s4\nE|l6|Location|Hazaribagh|s4\nE|l7|Location|Surguja|s4\nE|l8|Location|Chhattisgarh|s4\nE|l9|Location|Chhotanagpur|s5\nE|l10|Location|Doisa|s5|alias=Navaratragarh\nE|l11|Location|Ranchi|s5\nE|l12|Location|Palamu Forts|s6\nE|l13|Location|Satberwa|s6\nR|WORKS_FOR|p1|o1|s1,s3\nR|WITHIN|l1|l2|s1,s2\nR|WITHIN|l1|l3|s1,s2\nR|WITHIN|l1|l4|s2\nR|WITHIN|l3|l2|s1,s2\nR|WITHIN|l4|l2|s2,s4\nR|WITHIN|l5|l4|s4\nR|WITHIN|l7|l8|s4\nR|WITHIN|l8|l2|s4\nR|WITHIN|l9|l3|s5\nR|WITHIN|l10|l9|s5\nR|WITHIN|l12|l1|s6",
+  "prompt_tokens": 1029,
+  "cached_tokens": 0,
+  "completion_tokens": 1456,
+  "latency_ms": 15270,
+  "reported_cost_usd": 0.0020043,
+  "recorded_at": "2026-12-09T02:22:49.043589+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "0683369d31a50a2563a5e207ca92f6309a9afe3fb7091db15afc256975b5f8e5",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "23c94805997dd69ddbbe81f2a1e6652e9f574955696c92cb5970373678a03340",
+  "content": "E|e1|Person|Hamilton|s1\nE|e2|Organization|Harvard University|s1\nE|e3|Organization|Royal Society|s1\nE|e4|Organization|Royal Geographical Society|s1\nE|e5|Organization|University of São Paulo|s1\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e5|s1\nE|e6|Person|Rose Nadler|s2\nE|e7|Person|Bernard Nadler|s2\nE|e8|Person|Scott Caldwell|s3\nE|e9|Person|Bernard Nadler|s3\nE|e10|Person|Sam Anderson|s3",
+  "prompt_tokens": 1295,
+  "cached_tokens": 1072,
+  "completion_tokens": 1208,
+  "latency_ms": 12381,
+  "reported_cost_usd": 0.00152664,
+  "recorded_at": "2026-12-09T02:54:58.018285+00:00"
+}

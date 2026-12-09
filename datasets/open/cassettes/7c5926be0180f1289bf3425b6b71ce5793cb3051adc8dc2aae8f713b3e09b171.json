@@ -1,0 +1,13 @@
+{
+  "key": "7c5926be0180f1289bf3425b6b71ce5793cb3051adc8dc2aae8f713b3e09b171",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "1cdc3face066de68e82c181cd55707ec2a38f8a2d205c2ad17162ff3047fda65",
+  "content": "E|e1|Person|Duke|s2\nE|e2|Person|Prince|s3\nE|e3|Organization|the Time|s3\nE|e4|Location|Minneapolis|s3\nE|e5|Location|Europe|s4\nE|e6|Organization|New Kids on the Block|s4\nE|e7|Person|Nigel Martin-Smith|s4\nE|e8|Organization|Take That|s4\nE|e9|Location|UK|s4\nE|e10|Person|Tom Watkins|s4\nE|e11|Organization|Bros|s4\nE|e12|Organization|East 17|s4\nE|e13|Person|Brooks|s5\nR|FOUNDED_BY|e3|e2|s3\nR|LOCATED_IN|e8|e9|s4\nR|FOUNDED_BY|e8|e7|s4\nR|FOUNDED_BY|e12|e10|s4",
+  "prompt_tokens": 1378,
+  "cached_tokens": 0,
+  "completion_tokens": 862,
+  "latency_ms": 6390,
+  "reported_cost_usd": 0.004266,
+  "recorded_at": "2026-12-09T02:55:57.230942+00:00"
+}

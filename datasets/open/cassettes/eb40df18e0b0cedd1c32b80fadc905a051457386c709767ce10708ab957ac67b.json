@@ -1,0 +1,13 @@
+{
+  "key": "eb40df18e0b0cedd1c32b80fadc905a051457386c709767ce10708ab957ac67b",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "418e243ede73dd76f984be1eb1875cf99ece6da80339310b82e5a5c7e04ad11d",
+  "content": "E|e1|Organization|Treble|s1;s6;s7\nE|e2|Location|Dutch|s1;s6;s11;s12\nE|e3|Location|English|s1\nE|e4|Organization|Urban Trad|s2\nE|e5|Location|Belgium|s2\nE|e6|Location|African|s3\nE|e7|Organization|BBC|s6\nE|e8|Person|Caroline Hoffman|s6\nE|e9|Organization|Lordi|s8\nE|e10|Location|Finland|s8\nE|e11|Organization|LT United|s8\nE|e12|Location|Lithuania|s8\nE|e13|Location|Netherlands|s7;s9;s10;s11;s12\nE|e14|Person|Edsilia Rombley|s12\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e13|s1;s7;s11;s12\nR|LOCATED_IN|e4|e5|s2\nR|WORKS_FOR|e8|e1|s6\nR|LOCATED_IN|e9|e10|s8\nR|LOCATED_IN|e11|e12|s8\nR|CITIZEN_OF|e14|e13|s12\nR|CITIZEN_OF|e14|e2|s12",
+  "prompt_tokens": 1392,
+  "cached_tokens": 0,
+  "completion_tokens": 1888,
+  "latency_ms": 20922,
+  "reported_cost_usd": 0.00261345,
+  "recorded_at": "2026-12-09T02:47:46.282554+00:00"
+}

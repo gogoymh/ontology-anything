@@ -1,0 +1,93 @@
+{
+  "key": "a6a9fbb3269920ae7c96bf55b9fae5314c4889f3df0a36e339191d55f9f0eb59",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "caff01acfe9dadcafa97b86652e158e72229faf4dd55d7238ce19497879e1c12",
+  "content": "E1=P",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": -0.000011444091796875,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": -0.000011444091796875
+        },
+        {
+          "token": "US",
+          "logprob": -11.500011444091797
+        },
+        {
+          "token": "U",
+          "logprob": -15.500011444091797
+        },
+        {
+          "token": "``",
+          "logprob": -19.125011444091797
+        },
+        {
+          "token": " E",
+          "logprob": -19.750011444091797
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -20.375
+        },
+        {
+          "token": "2",
+          "logprob": -23.375
+        },
+        {
+          "token": "01",
+          "logprob": -23.75
+        },
+        {
+          "token": "0",
+          "logprob": -24.625
+        }
+      ]
+    },
+    {
+      "token": "=P",
+      "logprob": -0.13882827758789062,
+      "top_logprobs": [
+        {
+          "token": "=P",
+          "logprob": -0.13882827758789062
+        },
+        {
+          "token": "=",
+          "logprob": -2.13882827758789
+        },
+        {
+          "token": "=L",
+          "logprob": -4.638828277587891
+        },
+        {
+          "token": "=N",
+          "logprob": -6.138828277587891
+        },
+        {
+          "token": "=W",
+          "logprob": -14.01382827758789
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 503,
+  "cached_tokens": 0,
+  "completion_tokens": 3,
+  "latency_ms": 808,
+  "reported_cost_usd": 0.00007725,
+  "recorded_at": "2026-12-09T01:54:49.184677+00:00"
+}

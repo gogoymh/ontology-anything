@@ -1,0 +1,13 @@
+{
+  "key": "ecbe7d0ddc81000ef261863fed53f0dcef95ed77e68336f12bd77025cfa64d76",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "b5ff5e5089faf9135fd279bcc31156ec0b55479cf352b030ac819d0c5d5cec1d",
+  "content": "E|p1|Person|Emiliano Henao|s1\nE|p2|Person|Cristina Melguizo|s1\nE|l1|Location|Medellín|s1\nE|o1|Organization|Universidad Nacional de Colombia|s1\nE|l2|Location|Bogotá|s1;s2;s3\nE|l3|Location|Colombia|s1;s3\nE|l4|Location|colombiana|s2|alias=Colombiana\nE|l5|Location|Venezuela|s3\nE|o2|Organization|Comisión de Límites de Colombia con Venezuela|s3\nE|l6|Location|Cundinamarca|s3\nE|o3|Organization|Academia Colombiana de Historia|s4\nR|LOCATED_IN|o1|l2|s1\nR|LOCATED_IN|o1|l3|s1\nR|LOCATED_IN|o1|l4|s1\nR|LOCATED_IN|o2|l3|s3\nR|LOCATED_IN|o3|l3|s4\nR|LOCATED_IN|o3|l3|s4\nR|WITHIN|l1|l3|s1\nR|WITHIN|l1|l4|s1\nR|WITHIN|l2|l3|s1;s2;s3\nR|WITHIN|l2|l4|s2\nR|WITHIN|l6|l3|s3\nR|WITHIN|l6|l4|s3",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 1915,
+  "latency_ms": 22532,
+  "reported_cost_usd": 0.0024952,
+  "recorded_at": "2026-12-09T02:32:03.213234+00:00"
+}

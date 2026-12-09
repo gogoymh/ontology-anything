@@ -1,0 +1,13 @@
+{
+  "key": "711621b4348da3e4a14330e14a06f3e428e752ffac0de649fc6c726dbd647bd2",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "175507b0d7c3d59f8e0918865b3d286725255fc5348bdf1bc31c86f40c7c7a56",
+  "content": "E|ORG1|Organization|University of Chicago|s1\nE|ORG2|Organization|Christ Church|s1,s4\nE|ORG3|Organization|Oxford University|s1\nE|LOC1|Location|Chicago|s3\nE|LOC2|Location|Hyde Park|s3\nE|LOC3|Location|American|s4\nE|PER1|Person|Charles L. Hutchinson|s5|alias=Hutchinson\nR|LOCATED_IN|ORG1|LOC1|s1,s3\nR|WITHIN|LOC2|LOC1|s3\nR|SUBSIDIARY_OF|ORG2|ORG3|s1\nR|WORKS_FOR|PER1|ORG1|s5",
+  "prompt_tokens": 1864,
+  "cached_tokens": 0,
+  "completion_tokens": 1095,
+  "latency_ms": 5139,
+  "reported_cost_usd": 0.0007339,
+  "recorded_at": "2026-12-09T03:12:52.992816+00:00"
+}

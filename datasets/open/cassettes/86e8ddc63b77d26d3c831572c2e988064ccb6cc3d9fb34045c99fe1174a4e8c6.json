@@ -1,0 +1,13 @@
+{
+  "key": "86e8ddc63b77d26d3c831572c2e988064ccb6cc3d9fb34045c99fe1174a4e8c6",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "f2af8c9ec6341e0c43eed8d2788c5a27f8789787c8dcb1bcc66c8e1f5e61dcf6",
+  "content": "E|1|Person|Walter Newman|s1;s2;s3;s4;s5;s6|alias=Newman\nE|2|Location|American|s1\nE|3|Location|New York City|s5\nE|4|Location|Sherman Oaks|s6\nE|5|Location|California|s6\nE|6|Location|Los Angeles|s6\nE|7|Person|John Sturges|s4\nR|CITIZEN_OF|1|2|s1\nR|BORN_IN|1|3|s5\nR|DIED_IN|1|4|s6\nR|WITHIN|4|5|s6\nR|WITHIN|5|6|s6",
+  "prompt_tokens": 1170,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 1655,
+  "reported_cost_usd": 0.001638,
+  "recorded_at": "2026-12-09T02:51:22.059438+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f58dbe5f3e503cd23f4e59077e82a74ef5cb4d5360ec8986542ea03bbea5d4cc",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "3d5d82db3f65899eb8c6571d23495d13c8639034a637e4e59d8446b6033ddb3b",
+  "content": "E|e1|Person|Niall Matter|s1\nE|e2|Location|canadien|s1|alias=Canada\nE|e3|Location|Edmonton|s1\nE|e4|Location|Alberta|s1\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e2|s1",
+  "prompt_tokens": 593,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 4108,
+  "reported_cost_usd": 0.0005662,
+  "recorded_at": "2026-12-09T02:20:55.084478+00:00"
+}

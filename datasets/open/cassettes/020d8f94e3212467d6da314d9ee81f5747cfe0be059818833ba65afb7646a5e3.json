@@ -1,0 +1,13 @@
+{
+  "key": "020d8f94e3212467d6da314d9ee81f5747cfe0be059818833ba65afb7646a5e3",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "d65004b8208d4faa5effe366422c38e916a90d54a79e612b4fc735a8e837efae",
+  "content": "E|e1|Location|Columbia River Gorge|s1\nE|e2|Location|Oregon|s1\nE|e3|Location|U.S.|s1\nE|e4|Location|Guy W. Talbot State Park|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e2|s1\nR|WITHIN|e1|e2|s1",
+  "prompt_tokens": 1853,
+  "cached_tokens": 0,
+  "completion_tokens": 891,
+  "latency_ms": 4176,
+  "reported_cost_usd": 0.0006308,
+  "recorded_at": "2026-12-09T03:11:18.750733+00:00"
+}

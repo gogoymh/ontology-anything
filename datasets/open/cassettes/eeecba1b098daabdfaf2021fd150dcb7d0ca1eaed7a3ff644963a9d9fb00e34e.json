@@ -1,0 +1,13 @@
+{
+  "key": "eeecba1b098daabdfaf2021fd150dcb7d0ca1eaed7a3ff644963a9d9fb00e34e",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "851772e05224eed883d4963ad4b29ea383cec28cbd13e4614718b232a9e3af3d",
+  "content": "E|1|Person|Jon A. Lund|[s1, s2, s3, s4, s5, s6, s8]|alias=Lund\nE|2|Location|American|[s1]\nE|3|Location|Maine|[s1, s2, s3, s4, s5, s6]\nE|4|Organization|Republican|[s2]\nE|5|Organization|Maine Attorney General|[s2, s3, s5]\nE|6|Location|Kennebec County|[s3]\nE|7|Organization|Augusta City Council|[s3]\nE|8|Organization|Maine House of Representatives|[s4]\nE|9|Organization|Maine Senate|[s4]\nE|10|Location|Northern Maine|[s6]\nE|11|Organization|Bowdoin College|[s8]\nE|12|Organization|Harvard Law School|[s8]\nR|CITIZEN_OF|1|2|[s1]\nR|WORKS_FOR|1|4|[s2]\nR|WORKS_FOR|1|5|[s2, s3, s5]\nR|LOCATED_IN|5|3|[s2]\nR|WITHIN|6|3|[s1, s3]\nR|WORKS_FOR|1|7|[s3]\nR|LOCATED_IN|7|3|[s3]\nR|WORKS_FOR|1|8|[s4]\nR|LOCATED_IN|8|3|[s4]\nR|WORKS_FOR|1|9|[s4]\nR|LOCATED_IN|9|3|[s4]\nR|WITHIN|10|3|[s6]\nR|EDUCATED_AT|1|11|[s8]\nR|EDUCATED_AT|1|12|[s8]",
+  "prompt_tokens": 1125,
+  "cached_tokens": 0,
+  "completion_tokens": 1020,
+  "latency_ms": 6341,
+  "reported_cost_usd": 0.00466875,
+  "recorded_at": "2026-12-09T02:24:44.791175+00:00"
+}

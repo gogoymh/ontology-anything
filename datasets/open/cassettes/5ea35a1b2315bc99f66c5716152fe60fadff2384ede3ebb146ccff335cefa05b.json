@@ -1,0 +1,13 @@
+{
+  "key": "5ea35a1b2315bc99f66c5716152fe60fadff2384ede3ebb146ccff335cefa05b",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "5b48aa067ad7eb07d20088bcc2c75f660d75539d2f356c10ea4c095421ceb70f",
+  "content": "E|e1|Person|Huxley|s1\nE|e2|Person|Anita Loos|s1\nE|e3|Organization|Metro-Goldwyn-Mayer|s1|alias=MGM\nE|e4|Person|Greta Garbo|s1\nE|e5|Person|George Cukor|s1\nR|WORKS_FOR|e1|e3|s1\nE|e6|Person|Jonathan Lethem|s2\nE|e7|Organization|Village Voice|s2\nE|e8|Person|Thomas Pynchon|s2\nE|e9|Person|Clarke|s2\nE|e10|Organization|The Spectator|s3\nE|e11|Location|UK|s3\nE|e12|Person|Graham Greene|s3\nR|LOCATED_IN|e10|e11|s3\nR|WORKS_FOR|e12|e10|s3\nE|e13|Person|A. A. Milne|s4\nE|e14|Organization|Royal Literary Fund|s4\nE|e15|Organization|Westminster School|s4\nE|e16|Organization|Garrick Club|s4\nE|e17|Person|Henrik Ibsen|s5\nE|e18|Location|Donmar Warehouse|s5\nE|e19|Location|London|s5\nE|e20|Location|West End|s5\nR|WITHIN|e18|e20|s5\nR|WITHIN|e20|e19|s5",
+  "prompt_tokens": 1364,
+  "cached_tokens": 0,
+  "completion_tokens": 805,
+  "latency_ms": 5825,
+  "reported_cost_usd": 0.00404175,
+  "recorded_at": "2026-12-09T02:30:44.848112+00:00"
+}

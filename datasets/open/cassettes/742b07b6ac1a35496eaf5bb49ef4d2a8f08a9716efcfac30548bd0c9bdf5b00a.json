@@ -1,0 +1,13 @@
+{
+  "key": "742b07b6ac1a35496eaf5bb49ef4d2a8f08a9716efcfac30548bd0c9bdf5b00a",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "0b8acc20ea4709ffaf47ff48a7dce57add44aeb5f1d5b6e0ccf10a03246717ce",
+  "content": "E|e1|Organization|Museum of Army Flying|s1;s2;s3;s4;s5;s6|alias=Museum\nE|e2|Location|British|s1\nE|e3|Organization|British Army|s1\nE|e4|Organization|Army Air Corps Centre|s2\nE|e5|Location|Middle Wallop|s2;s6\nE|e6|Location|Andover|s2\nE|e7|Location|Hampshire|s2\nE|e8|Location|England|s2\nE|e9|Organization|Balloon sections|s3\nE|e10|Organization|Royal Engineers|s3\nE|e11|Organization|Royal Flying Corps|s3\nE|e12|Organization|Air Observation Post (AOP)Squadrons|s3;s4|alias=AOP Squadrons\nE|e13|Organization|Army Air Corps|s4\nE|e14|Organization|Glider Pilot Regiment|s4\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e5|s2\nR|LOCATED_IN|e1|e7|s2\nR|LOCATED_IN|e1|e8|s2\nR|LOCATED_IN|e4|e5|s2\nR|LOCATED_IN|e4|e7|s2\nR|LOCATED_IN|e4|e8|s2\nR|WITHIN|e5|e7|s2\nR|WITHIN|e5|e8|s2\nR|WITHIN|e6|e7|s2\nR|WITHIN|e6|e8|s2\nR|WITHIN|e7|e8|s2",
+  "prompt_tokens": 1021,
+  "cached_tokens": 0,
+  "completion_tokens": 1955,
+  "latency_ms": 24479,
+  "reported_cost_usd": 0.0025502,
+  "recorded_at": "2026-12-09T02:25:21.909855+00:00"
+}

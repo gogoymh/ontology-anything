@@ -1,0 +1,13 @@
+{
+  "key": "9a980e227d31162d2f2d90a1294fe517f0b70ff1ea35f35379cc8b3ce9efdfed",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ca82bd10b7583d86c748a487c19f74c7c65aa8537230458bae67814f47f9fa1c",
+  "content": "E|e1|Person|Myra Clark Gaines|s1;s2;s3;s5|alias=Gaines\nE|e2|Location|American|s2\nE|e3|Location|United States|s2;s4\nE|e4|Location|New Orleans|s3\nE|e5|Location|Louisiana|s4\nE|e6|Organization|Supreme Court|s4\nR|CITIZEN_OF|e1|e2|s2\nR|CITIZEN_OF|e1|e3|s2\nR|WITHIN|e4|e5|s3;s4\nR|WITHIN|e5|e3|s2;s4\nR|LOCATED_IN|e6|e3|s4",
+  "prompt_tokens": 1011,
+  "cached_tokens": 0,
+  "completion_tokens": 695,
+  "latency_ms": 8562,
+  "reported_cost_usd": 0.0010362,
+  "recorded_at": "2026-12-09T02:21:52.374928+00:00"
+}

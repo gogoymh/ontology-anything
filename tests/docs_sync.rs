@@ -29,7 +29,23 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v13" {
+    if d == "grounded_v14" {
+        assert!(readme.contains("**Discourse Mode Router (Decision Model Role 1).**"));
+        assert!(readme.contains("**Mode-adaptive multi-family extraction.**"));
+        assert!(readme.contains("**Calibrated closed-set Entity Classifier (Decision Model Role 2).**"));
+        assert!(readme.contains("**Candidate-pair relation classification & Calibrated Relation Verifier (Decision Model Role 3).**"));
+        assert!(readme.contains("`closure_v5`"));
+        assert!(readme.contains("**Media consensus (VLM path).**"));
+        assert!(readme.contains("transcript-only"));
+        assert!(readme.contains("third hearing"));
+        assert!(readme.contains("**Multi-frontier union adjudication & Recall-Split (`Coherent` mode).**"));
+        assert!(readme.contains("**Graph hygiene, nested names & mention review.**"));
+        assert!(readme.contains("`박씨의 딸` → `박`"));
+        assert!(readme.contains("`Canada` inside `Liberal Party of Canada`"));
+        assert!(readme.contains("`Engineer Ingrid Holm`"));
+        assert!(readme.contains("**Stage-4R relation audit, post-4R multi-frontier scalpel & zero-UFR grounding gate.**"));
+        assert!(readme.contains("scripts/next_version.sh"));
+    } else if d == "grounded_v13" {
         assert!(readme.contains("**Pass 2: glean and critique.**"));
         assert!(readme.contains("`closure_v5`"));
         assert!(readme.contains("**Media consensus.**"));
@@ -55,7 +71,23 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v13" {
+    if d == "grounded_v14" {
+        assert!(skill.contains("Discourse Mode Router"));
+        assert!(skill.contains("mode-adaptive multi-family frontier extraction"));
+        assert!(skill.contains("4-way Entity Classifier"));
+        assert!(skill.contains("Relation Verifier"));
+        assert!(skill.contains("multi-frontier union adjudicators"));
+        assert!(skill.contains("Recall & Alias-Split"));
+        assert!(skill.contains("low_agreement"));
+        assert!(skill.contains("hygiene"));
+        assert!(skill.contains("speech hearings"));
+        assert!(skill.contains("transcript-only third hearing"));
+        assert!(skill.contains("inside a longer extracted name"));
+        assert!(skill.contains("leading person titles"));
+        assert!(skill.contains("three consecutive sentences"));
+        assert!(skill.contains("Stage-4R relation audit"));
+        assert!(skill.contains("post-4R multi-frontier entity scalpel"));
+    } else if d == "grounded_v13" {
         assert!(skill.contains("Pass 2"));
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
@@ -79,7 +111,22 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v13" {
+    if d == "grounded_v14" {
+        for stage in [
+            "Discourse router &amp; extract",
+            "Calibrated Decision Models",
+            "closure_v5",
+            "Multi-frontier adjudication",
+            "Graph hygiene",
+            "source-ordered",
+            "2nd hearing",
+            "transcript-only 3rd hearing settles disputes",
+            "Stage-4R audit + post-4R scalpel",
+            "Pronouns, nested &amp; ungrounded go to held",
+        ] {
+            assert!(html.contains(stage), "figure lacks {stage}");
+        }
+    } else if d == "grounded_v13" {
         for stage in [
             "Pass 1 · extract",
             "Pass 2 · glean &amp; critic",

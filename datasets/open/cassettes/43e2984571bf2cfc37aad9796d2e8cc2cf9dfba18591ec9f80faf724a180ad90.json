@@ -1,0 +1,13 @@
+{
+  "key": "43e2984571bf2cfc37aad9796d2e8cc2cf9dfba18591ec9f80faf724a180ad90",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "5892c24f38b24e1d1f14b40459a565627f677f86dc4fc0853b78c73bc0c59703",
+  "content": "E|low_pass|Location|Low Pass|s1;s2;s4;s6|alias=Long Tom Station\nE|lane_county|Location|Lane County|s1\nE|oregon|Location|Oregon|s1;s2\nE|united_states|Location|United States|s1;s6\nE|long_tom_river|Location|Long Tom River|s1;s6\nE|blachly|Location|Blachly|s1\nE|cheshire|Location|Cheshire|s1\nE|low_pass_transfer_station|Organization|Low Pass Transfer Station|s3\nE|coast_range|Location|Coast Range|s4\nE|high_pass|Location|High Pass|s4\nE|bureau_of_land_management|Organization|Bureau of Land Management|s5\nE|united_states_board_on_geographic_names|Organization|United States Board on Geographic Names|s6\nR|WITHIN|low_pass|lane_county|s1\nR|WITHIN|lane_county|oregon|s1\nR|WITHIN|oregon|united_states|s1",
+  "prompt_tokens": 1023,
+  "cached_tokens": 0,
+  "completion_tokens": 703,
+  "latency_ms": 9177,
+  "reported_cost_usd": 0.0010482,
+  "recorded_at": "2026-12-09T02:22:46.448113+00:00"
+}

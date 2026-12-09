@@ -1,0 +1,13 @@
+{
+  "key": "449f2cdef6383786d63c669f3f8d16b2f5eb9f967835ff762a663bf2df930d83",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "b633dfe8933231e0fd6bae5e8a610035bc128caa4e6bfc344e6f0f1aa3b55c2a",
+  "content": "E|E1|Person|Rihanna|s1,s2,s3,s5\nE|E2|Location|Barbadian|s1\nE|E3|Location|Americas|s2\nE|E4|Location|Europe|s2\nE|E5|Location|United Kingdom|s4\nE|E6|Location|London|s5\nE|E7|Location|The O2 Arena|s5\nR|CITIZEN_OF|E1|E2|s1\nR|WITHIN|E6|E5|s5\nR|WITHIN|E7|E6|s5",
+  "prompt_tokens": 1879,
+  "cached_tokens": 0,
+  "completion_tokens": 766,
+  "latency_ms": 3994,
+  "reported_cost_usd": 0.0005709,
+  "recorded_at": "2026-12-09T03:10:30.620167+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "2529051c79c8cef111ad39a5098d172038af6d9155916151a4ae4f7cd6ac877b",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "a8fb348ff489508f34db8d9423c1f932fbcb534ad1704dfd3fc4f56d5778868a",
+  "content": "E|e1|Person|Bocelli|s1\nE|e2|Location|The O2 Arena|s1\nE|e3|Location|London|s1\nE|e4|Location|Manchester Arena|s1\nE|e5|Location|Manchester|s1\nE|e6|Location|3Arena|s1\nE|e7|Location|Dublin|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e6|e7|s1\nE|e8|Person|Squarepusher|s2\nE|e9|Organization|Warp Records|s2\nR|WORKS_FOR|e8|e9|s2\nE|e10|Person|J. S. Bach|s3\nE|e11|Person|Wolfgang Amadeus Mozart|s3\nE|e12|Organization|Academy of Country Music|s4\nE|e13|Organization|Country Music Association|s4|alias=CMA\nE|e14|Organization|ABBA|s5\nE|e15|Person|Evan Dando|s5\nE|e16|Organization|Lemonheads|s5\nE|e17|Person|Sinéad O 'Connor|s5\nE|e18|Organization|Boyzone|s5\nE|e19|Person|Stephen Gately|s5\nE|e20|Person|Tanita Tikaram|s5\nE|e21|Organization|Blancmange|s5\nE|e22|Person|Steven Wilson|s5\nR|WORKS_FOR|e15|e16|s5\nR|WORKS_FOR|e19|e18|s5",
+  "prompt_tokens": 1304,
+  "cached_tokens": 0,
+  "completion_tokens": 922,
+  "latency_ms": 8143,
+  "reported_cost_usd": 0.00143225,
+  "recorded_at": "2026-12-09T02:20:37.109980+00:00"
+}

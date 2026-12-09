@@ -1,0 +1,13 @@
+{
+  "key": "9b2714a7ec5fbbc1e9dcf6b7489eed716b444e10606e6e1bf2878d30783b89df",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "68b3e64edb67eed0b3b55a5ea2586a9e64ac3b34843dac4177cd3178e2006822",
+  "content": "E|1|Organization|Portland Golf Club|[s1;s2;s3;s4;s5;s7]|alias=PGC\nE|2|Location|northwest United States|[s1]\nE|3|Location|United States|[s1]\nE|4|Location|suburban Portland|[s1]\nE|5|Location|Portland|[s1;s2]\nE|6|Location|Oregon|[s1]\nE|7|Location|Raleigh Hills|[s2]\nE|8|Location|eastern Washington County|[s2]\nE|9|Location|Washington County|[s2]\nE|10|Location|downtown Portland|[s2]\nE|11|Location|Beaverton|[s2]\nE|12|Location|Spokane, Portland and Seattle Railway|[s4]\nE|13|Location|interurban railroad line|[s4]\nE|14|Location|PGA Championship|[s5]\nE|15|Person|Ben Hogan|[s6]\nE|16|Location|Portland Open|[s7]\nE|17|Location|Ryder Cup|[s7]\nE|18|Location|Great Britain|[s8]\nE|19|Location|U.S.|[s8]\nR|LOCATED_IN|1|4|[s1]\nR|WITHIN|4|5|[s1]\nR|WITHIN|5|6|[s1;s2]\nR|WITHIN|7|9|[s2]\nR|WITHIN|8|9|[s2]\nR|WITHIN|9|6|[s2]\nR|WITHIN|10|5|[s2]\nR|WITHIN|11|5|[s2]\nR|LOCATED_IN|1|7|[s2]\nR|LOCATED_IN|1|8|[s2]\nR|WORKS_FOR|15|1|[s6;s7]",
+  "prompt_tokens": 1214,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 3121,
+  "reported_cost_usd": 0.002886,
+  "recorded_at": "2026-12-09T02:39:46.805460+00:00"
+}

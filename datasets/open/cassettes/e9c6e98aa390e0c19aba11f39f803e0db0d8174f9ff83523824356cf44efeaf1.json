@@ -1,0 +1,13 @@
+{
+  "key": "e9c6e98aa390e0c19aba11f39f803e0db0d8174f9ff83523824356cf44efeaf1",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "5d3d515bb8e3b12baab5f06685002e7a7d60c80a34637167be390e85d1f36647",
+  "content": "E|p1|Person|Emiliano Esono Michá|s1;s3;s4;s6;s7;s10;s13;s14|alias=Michá\nE|l1|Location|Equatoguinean|s1\nE|l2|Location|Equatorial Guinea|s3\nE|o1|Organization|US State Department|s2;s13\nE|l3|Location|US|s2;s13\nE|o2|Organization|Amnesty International|s2;s10;s14\nE|o3|Organization|Progress Party of Equatorial Guinea|s3;s5;s7;s12|alias=PPGE\nE|o4|Organization|Democratic Party of Equatorial Guinea|s3\nE|p2|Person|Cruz Obiang Ebele|s5;s7;s10;s12\nE|p3|Person|Gumersindo Ramírez Faustino|s5;s7;s10;s12\nE|p4|Person|Juan Ecomo Ndong|s5;s7;s10;s12\nE|p5|Person|Gerardo Angüe Mangue|s5;s7;s10;s12\nE|p6|Person|Bonifacio Nguema Ndong|s5;s7;s10;s12\nE|p7|Person|Saturnino Ncogo|s7;s8;s9;s10|alias=Ncogo\nE|p8|Person|Simon Mann|s11\nE|l4|Location|UK|s11\nR|CITIZEN_OF|p1|l1|s1\nR|CITIZEN_OF|p1|l2|s1\nR|WORKS_FOR|p1|o3|s3\nR|WORKS_FOR|p2|o3|s5;s7\nR|WORKS_FOR|p3|o3|s5;s7\nR|WORKS_FOR|p4|o3|s5;s7\nR|WORKS_FOR|p5|o3|s5;s7\nR|WORKS_FOR|p6|o3|s5;s7\nR|WORKS_FOR|p7|o3|s7\nR|CITIZEN_OF|p8|l4|s11\nR|LOCATED_IN|o1|l3|s2;s13\nR|LOCATED_IN|o3|l2|s3\nR|LOCATED_IN|o4|l2|s3",
+  "prompt_tokens": 1375,
+  "cached_tokens": 0,
+  "completion_tokens": 1582,
+  "latency_ms": 17392,
+  "reported_cost_usd": 0.002242,
+  "recorded_at": "2026-12-09T02:46:18.492235+00:00"
+}

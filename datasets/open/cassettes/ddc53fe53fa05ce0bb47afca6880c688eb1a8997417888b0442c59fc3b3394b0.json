@@ -1,0 +1,13 @@
+{
+  "key": "ddc53fe53fa05ce0bb47afca6880c688eb1a8997417888b0442c59fc3b3394b0",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "897710abc23aacf2a7510361d2cdbc5b5d5652cce16196f2a1a449bdc940808d",
+  "content": "E|e1|Person|Wilfried \"Willi\" Schneider|[s1, s3, s5, s6]|alias=Schneider\nE|e2|Location|Mediaș|[s1]\nE|e3|Location|Transylvania|[s1]\nE|e4|Location|German|[s1]\nE|e5|Location|Salt Lake City|[s3]\nE|e6|Organization|Canadian skeleton team|[s5]\nE|e7|Location|Turin|[s5]\nE|e8|Person|Duff Gibson|[s5]\nE|e9|Person|Jeff Pain|[s5]\nE|e10|Person|Melissa Hollingsworth|[s5]\nE|e11|Person|Jon Montgomery|[s5]\nE|e12|Location|Vancouver|[s5]\nE|e13|Location|British Columbia|[s5]\nE|e14|Location|Canada|[s5]\nE|e15|Organization|Russian skeleton team|[s6]\nR|BORN_IN|e1|e2|[s1]\nR|BORN_IN|e1|e3|[s1]\nR|WITHIN|e2|e3|[s1]\nR|CITIZEN_OF|e1|e4|[s1]\nR|WORKS_FOR|e1|e6|[s5]\nR|WORKS_FOR|e8|e6|[s5]\nR|WORKS_FOR|e9|e6|[s5]\nR|WORKS_FOR|e10|e6|[s5]\nR|WITHIN|e12|e13|[s5]\nR|WITHIN|e12|e14|[s5]\nR|WITHIN|e13|e14|[s5]\nR|WORKS_FOR|e1|e15|[s6]",
+  "prompt_tokens": 1556,
+  "cached_tokens": 0,
+  "completion_tokens": 835,
+  "latency_ms": 7898,
+  "reported_cost_usd": 0.00429825,
+  "recorded_at": "2026-12-09T01:52:41.729374+00:00"
+}

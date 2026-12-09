@@ -1,0 +1,13 @@
+{
+  "key": "ee8176c30a34d857f689e7fe6cb06473b2e8729b375d87087d1c6c05e3da58d6",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "b8caa61c9e5331034839193cae27edad3544417a54e3b9209c6b4646758714a4",
+  "content": "E|1|Location|Boljo-on|[s3,s4,s6]|alias=Boljoon\nE|2|Location|Alcoy|[s4]\nE|3|Location|Malabuyoc|[s4]\nE|4|Location|Cebu Strait|[s4]\nE|5|Location|Oslob|[s4]\nE|6|Location|Boljoon Church|[s5,s6]\nE|7|Organization|UNESCO|[s5,s6,s7]\nE|8|Location|Philippines|[s5]\nE|9|Location|Old Centre of Boljoon|[s6]\nR|WITHIN|6|9|[s6]\nR|WITHIN|9|1|[s6]",
+  "prompt_tokens": 1525,
+  "cached_tokens": 0,
+  "completion_tokens": 525,
+  "latency_ms": 7381,
+  "reported_cost_usd": 0.0031125,
+  "recorded_at": "2026-12-09T01:56:49.208822+00:00"
+}

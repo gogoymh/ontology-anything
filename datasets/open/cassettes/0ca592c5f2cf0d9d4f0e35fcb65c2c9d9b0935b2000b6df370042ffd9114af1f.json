@@ -1,0 +1,41 @@
+{
+  "key": "0ca592c5f2cf0d9d4f0e35fcb65c2c9d9b0935b2000b6df370042ffd9114af1f",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "80601b7be1d806eebf6eebc865fb707a01918c496d06491590062223c75dbc22",
+  "content": "N",
+  "token_logprobs": [
+    {
+      "token": "N",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "N",
+          "logprob": 0.0
+        },
+        {
+          "token": "Y",
+          "logprob": -21.0
+        },
+        {
+          "token": " N",
+          "logprob": -21.875
+        },
+        {
+          "token": "Н",
+          "logprob": -26.875
+        },
+        {
+          "token": "No",
+          "logprob": -28.5
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 367,
+  "cached_tokens": 0,
+  "completion_tokens": 1,
+  "latency_ms": 862,
+  "reported_cost_usd": 0.00005565,
+  "recorded_at": "2026-12-09T02:01:48.515402+00:00"
+}

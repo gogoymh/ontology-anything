@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v13` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v14` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,46 +51,36 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v13`. Rust parses tables (including qualified `<qualifier> <alias>`
+The default strategy is `grounded_v14`. Rust parses tables (including qualified `<qualifier> <alias>`
 headers like `office city` and `hq city`) and plain declarative sentences itself (preserving exact
 Korean stems, conjunction clauses, and clause boundaries without greedy cross-comma capture).
-Other prose gets two model passes: Pass 1 extracts, then Pass 2
-gleans what was missed (`+E`, `+R`) and rejects wrong facts (`-E`, `-R`) in one
-delta call. Every fact, Pass 2 additions included, must appear in the source, and
-`closure_v5` adds the links the schema implies (containment, place of an event,
-demonym and country). Facts the critic rejected show up in `held` as `low_agreement`.
-A hygiene and mention-review pass, with no model call, merges name variants of one entity (`the U.S.`
-and `United States` become one entity with both as aliases), keeps only the initial of
-an anonymized person (`A 씨` -> `A`), and moves self-loops and pronoun-only entities of any
-type to `held`. Korean titles and stacked place/org prefixes across scripts become aliases
-copied from the text (`김` also answers to `김 선수`, `Air Force Institute of Technology` to `U.S. Air Force Institute of Technology`),
-a leading title on a person's name gives the bare name (`Engineer Ingrid Holm` -> `Ingrid Holm`),
-a possessive phrase gives the person it names (`박씨의 딸` -> `박`), and `전`/`현` before a title
-is not part of the name. A short prose document then gets a relation-gleaning call that lists
-missing relations; one with a person at either end is kept only when both names share a sentence,
-`WITHIN` keeps a two-sentence window, and other cross-sentence links require both sentences to belong
-to the same discourse component (shared entity chain or anaphoric continuation). For audio and video,
-a non-person name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`).
-Any disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
-it shares with a full-size model wins, and with no such majority the name stays in `held`. Next, a name
-the text only writes inside a longer extracted name (`Canada` in `Liberal Party of
-Canada`) is part of that name, not an entity of its own: it moves to `held` with its
-relations, while a name written on its own is kept; multilingual boundary aliases (geographic descriptors,
-possessive facilities, Korean address/regional/jurisdictional forms, parenthetical acronyms) are copied
-verbatim, reflexive demonym `WITHIN` loops are dropped, and any relation whose endpoints do not co-occur
-within three consecutive sentences moves to `held`. Finally, a Stage-4 adversarial evidence adjudicator
-audits the post-glean prose graph: graph-degree-guarded `-E` pruning moves unanchored non-entity
-`Organization` false positives (works, journals, events, TV shows, or lowercase descriptive phrases) to
-`held`, while targeted `-R` adjudication prunes unsupported biographical relations, cross-sentence
-`LOCATED_IN`/`WORKS_FOR` co-occurrence guesses, and distant `WITHIN` links before a final zero-UFR check.
-On top of Stage-4, `grounded_v13` adds a Stage-5 cross-family decision stage: an independent adjudicator
-(`openai/gpt-5.6-luna`) audits the graph and recovers missed `SUBSIDIARY_OF` and `EDUCATED_AT` relations,
-while a confidence-routed calibrated logprob Decision Model (`openai/gpt-4o-mini` via `ModelProvider::decide()`)
-scores disputed cross-sentence relations (`P(KEEP)`) before moving low-agreement links to `held`.
+For audio and video, a non-person name the two speech hearings spell a few edits apart is kept
+(`ClaimDesk` / `claim task`), and any disputed name they spell differently goes to a lightweight
+transcript-only third hearing: the spelling it shares with a full-size model wins, and with no such
+majority the name stays in `held`. Residual prose enters a calibrated logprob Discourse Mode Router
+(`ModelProvider::decide()`, `openai/gpt-4o-mini`, `logprobs=true`) that separates short single-paragraph
+`Snippet` inputs (`$0` heuristic), flat sentence collections (`Independent`), and document-level
+narratives (`Coherent`). Each mode runs mode-adaptive multi-family frontier extraction
+(`google/gemini-3.8-flash` and `openai/gpt-5.6-luna`, adding `grounded_v13` on `Snippet`, plus
+`anthropic/claude-haiku-5.5`, `grounded_v13`, and dual dedicated NER scanners
+`anthropic/claude-sonnet-5.5` / `openai/gpt-5.4-mini` on `Coherent`), followed by a calibrated
+closed-set 4-way Entity Classifier (`Person`/`Organization`/`Location`/`None`) and candidate-pair
+relation classification with a calibrated Relation Verifier (`P(Y | text, R)`). On `Coherent`
+documents, parallel multi-frontier union adjudicators (`anthropic/claude-opus-5.5`, `openai/gpt-5.4`,
+`google/gemini-3.1-pro-preview`), unbiased Opus Direct NER, and strictly-additive Recall & Alias-Split
+recovery resolve nested spans and rescue missed entities. Every fact must appear in its cited source,
+discourse-aware `closure_v5` adds implied links, and facts failing agreement or verification move to
+`held` (e.g. `low_agreement`, `evidence_not_found`). A zero-call hygiene and mention-review pass merges
+name variants (`the U.S.` and `United States`), keeps anonymized initials (`A 씨` -> `A`), copies Korean
+titles/possessives/stacked prefixes and leading person titles (`Engineer Ingrid Holm` -> `Ingrid Holm`)
+as verbatim aliases, and moves self-loops, pronoun-only entities, and names that only appear inside a longer extracted name (`Canada` in `Liberal Party of Canada`) to `held`. Finally, `Coherent` documents
+run a Stage-4R relation audit (`anthropic/claude-sonnet-5.5`), a post-4R multi-frontier entity scalpel,
+bidirectional verbatim alias expansion, zero-call standalone geopolitical recall, reflexive demonym
+`WITHIN` filtering, and a strict three consecutive sentences grounding gate for 0.000% unsupported facts.
 
-Older strategies (`grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
-kept as baselines. Pick one with `--strategy grounded_v4`, or with
-`"extraction_strategy": "grounded_v4"` in HTTP or gRPC request options.
+Older strategies (`grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+kept as baselines. Pick one with `--strategy grounded_v13`, or with
+`"extraction_strategy": "grounded_v13"` in HTTP or gRPC request options.
 
 ## Read the result
 

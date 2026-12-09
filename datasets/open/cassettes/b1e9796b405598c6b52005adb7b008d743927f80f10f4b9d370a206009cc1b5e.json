@@ -1,0 +1,13 @@
+{
+  "key": "b1e9796b405598c6b52005adb7b008d743927f80f10f4b9d370a206009cc1b5e",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "78eca5d3bb945acec0b9f2bbfa13359dbc15668af571966ceb4e4c327607e37d",
+  "content": "E1|Organization|Portland Golf Club||alias=PGC\nE2|Location|United States||alias=U.S.\nE3|Location|Portland||\nE4|Location|Oregon||\nE5|Location|Raleigh Hills||\nE6|Location|Washington County||\nE7|Location|Beaverton||\nE8|Organization|Spokane, Portland and Seattle Railway||\nE9|Location|Spokane||\nE10|Location|Seattle||\nE11|Person|Ben Hogan||\nE12|Location|Great Britain||\nR|LOCATED_IN|E1|E3|s1;s2\nR|LOCATED_IN|E1|E4|s1\nR|LOCATED_IN|E1|E5|s2\nR|LOCATED_IN|E1|E6|s2\nR|LOCATED_IN|E1|E2|s1\nR|WITHIN|E3|E4|s1\nR|WITHIN|E3|E2|s1\nR|WITHIN|E4|E2|s1\nR|WITHIN|E5|E6|s2\nR|WITHIN|E5|E4|s1;s2\nR|WITHIN|E5|E2|s1;s2\nR|WITHIN|E6|E4|s1;s2\nR|WITHIN|E6|E2|s1;s2",
+  "prompt_tokens": 1097,
+  "cached_tokens": 0,
+  "completion_tokens": 1632,
+  "latency_ms": 19306,
+  "reported_cost_usd": 0.0022325,
+  "recorded_at": "2026-12-09T02:22:14.483443+00:00"
+}

@@ -1,0 +1,93 @@
+{
+  "key": "cfb5434ddd19ca892b33b2f75d0197e082793dbb0528aad3a08db1d4ff7c31ae",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "686322eaf9c3feb2dd42d1cce55cff81d8dc2e55d740506f0db8286baf5919e9",
+  "content": "R1=N",
+  "token_logprobs": [
+    {
+      "token": "R",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "R",
+          "logprob": 0.0
+        },
+        {
+          "token": " R",
+          "logprob": -20.375
+        },
+        {
+          "token": "``",
+          "logprob": -27.5
+        },
+        {
+          "token": "N",
+          "logprob": -27.75
+        },
+        {
+          "token": "W",
+          "logprob": -27.875
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "01",
+          "logprob": -24.5
+        },
+        {
+          "token": "11",
+          "logprob": -25.25
+        },
+        {
+          "token": "2",
+          "logprob": -25.625
+        },
+        {
+          "token": "<",
+          "logprob": -25.75
+        }
+      ]
+    },
+    {
+      "token": "=N",
+      "logprob": -0.0052337646484375,
+      "top_logprobs": [
+        {
+          "token": "=N",
+          "logprob": -0.0052337646484375
+        },
+        {
+          "token": "=",
+          "logprob": -5.2552337646484375
+        },
+        {
+          "token": "=W",
+          "logprob": -17.505233764648438
+        },
+        {
+          "token": "=M",
+          "logprob": -18.13023376464844
+        },
+        {
+          "token": "=T",
+          "logprob": -18.88023376464844
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 583,
+  "cached_tokens": 0,
+  "completion_tokens": 3,
+  "latency_ms": 860,
+  "reported_cost_usd": 0.00008925,
+  "recorded_at": "2026-12-09T02:59:27.700359+00:00"
+}

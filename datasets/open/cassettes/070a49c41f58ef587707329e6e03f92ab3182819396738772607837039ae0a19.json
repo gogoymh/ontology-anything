@@ -1,0 +1,13 @@
+{
+  "key": "070a49c41f58ef587707329e6e03f92ab3182819396738772607837039ae0a19",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "d7d8c992eb5194f454926514305db866658e668205d9c408eaf773fd853a9f8e",
+  "content": "E|1|Person|Johannes Cuspinianus|s1,s2,s3,s4,s5,s6,s7,s8|alias=Johan Spießhaymer;Speißheimer;Cuspinianus\nE|2|Location|Austrian|s1\nE|3|Location|Spießheim|s2\nE|4|Location|Schweinfurt|s2\nE|5|Location|Franconia|s2\nE|6|Location|Leipzig|s2\nE|7|Location|Würzburg|s2\nE|8|Location|Vienna|s3\nE|9|Organization|University of Vienna|s3,s4\nE|10|Person|Maximilian I|s5\nE|11|Person|Joachim Vadianus|s6\nE|12|Person|Stiborius|s6\nE|13|Location|Lower Austria|s8\nR|CITIZEN_OF|1|2|s1\nR|BORN_IN|1|3|s2\nR|WITHIN|3|5|s2\nR|WITHIN|4|5|s2\nR|WORKS_FOR|1|9|s3,s4\nR|LOCATED_IN|9|8|s3",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 862,
+  "latency_ms": 6583,
+  "reported_cost_usd": 0.00406875,
+  "recorded_at": "2026-12-09T02:26:00.567733+00:00"
+}

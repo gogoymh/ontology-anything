@@ -1,0 +1,13 @@
+{
+  "key": "f199470eb09626765bad0b9d3d6bbd03daca1fd7311cdcf646c816d52f2aebfe",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "20c073c9d79b5b1946bf0fc28b0f76a3e053c341d6a4bf275c1ec4dad9132ce5",
+  "content": "E|e1|Organization|WHTV|s1;s3;s4;s5\nE|e2|Location|Jackson|s1\nE|e3|Location|Michigan|s1\nE|e4|Location|United States|s1\nE|e5|Location|Central Lower Peninsula of Michigan|s1\nE|e6|Location|Lansing|s1;s3\nE|e7|Location|Lyndon Township|s2\nE|e8|Location|Washtenaw County|s2\nE|e9|Location|Detroit|s2\nE|e10|Organization|Venture Technologies Group|s3\nE|e11|Organization|UPN|s4\nE|e12|Organization|MyNetworkTV|s4\nE|e13|Organization|Jewelry TV|s4\nE|e14|Organization|Federal Communications Commission|s5|alias=FCC\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e6|s3\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e6|e3|s1\nR|WITHIN|e5|e3|s1\nR|WITHIN|e7|e8|s2\nR|SUBSIDIARY_OF|e1|e10|s3\nR|LOCATED_IN|e14|e4|s5",
+  "prompt_tokens": 1906,
+  "cached_tokens": 0,
+  "completion_tokens": 490,
+  "latency_ms": 3044,
+  "reported_cost_usd": 0.008712,
+  "recorded_at": "2026-12-09T03:32:03.721370+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fcb113d7e9550172923d53734a644b17c725a80d8876e73c747b2fbf07f355ff",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "744f0fd63f521cdfbff268fc1be50d8803aeb09d0dbe0a9f5d3db1e28deb3ce7",
+  "content": "E|e1|Person|Conrad Oberon Johnson|s1|s2|s3|s4|s5|s6|s7|s8|s9|s10|alias=Conrad Johnson;Conrad O. Johnson;Johnson\nE|e2|Location|American|s1\nE|e3|Location|Houston|s1|s2|s5|s8|s10\nE|e4|Location|Texas|s1|s2\nE|e5|Location|Victoria|s2\nE|e6|Organization|Texas Bandmasters Hall of Fame|s1\nE|e7|Organization|Yates High School|s3\nE|e8|Organization|Houston College for Negroes|s3\nE|e9|Organization|Wiley College|s3\nE|e10|Organization|Omega Psi Phi Fraternity|s4\nE|e11|Organization|Kashmere High School|s5|s9\nE|e12|Organization|Kashmere Stage Band|s8\nE|e13|Organization|The Conrad O. Johnson School of Fine Arts at Kashmere High School|s9\nE|e14|Person|Erskine Hawkins|s7\nE|e15|Person|Count Basie|s6\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e5|s2\nR|DIED_IN|e1|e3|s10\nR|WITHIN|e5|e4|s2\nR|WITHIN|e3|e4|s1\nR|EDUCATED_AT|e1|e7|s3\nR|EDUCATED_AT|e1|e8|s3\nR|EDUCATED_AT|e1|e9|s3\nR|WORKS_FOR|e1|e10|s4\nR|WORKS_FOR|e1|e11|s5\nR|LOCATED_IN|e11|e3|s5\nR|LOCATED_IN|e8|e3|s3\nR|FOUNDED_BY|e12|e1|s8\nR|SUBSIDIARY_OF|e12|e11|s8\nR|SUBSIDIARY_OF|e13|e11|s9",
+  "prompt_tokens": 2124,
+  "cached_tokens": 0,
+  "completion_tokens": 2071,
+  "latency_ms": 8401,
+  "reported_cost_usd": 0.0012479,
+  "recorded_at": "2026-12-09T03:13:03.920412+00:00"
+}

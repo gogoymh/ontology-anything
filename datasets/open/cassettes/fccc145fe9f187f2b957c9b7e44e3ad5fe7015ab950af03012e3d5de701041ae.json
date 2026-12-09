@@ -1,0 +1,13 @@
+{
+  "key": "fccc145fe9f187f2b957c9b7e44e3ad5fe7015ab950af03012e3d5de701041ae",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "4391ebda3a1f6062016e48d97a9d1b5666c4dc6580124fa70abd92c6711f9636",
+  "content": "E|e1|Location|Ticino|s1\nE|e2|Location|Monte Ceneri|s1,s2|alias=Ceneri\nE|e3|Location|río Ticino|s1\nE|e4|Location|Bellinzona|s1\nE|e5|Location|Locarno|s1\nE|e6|Location|Sopraceneri|s1\nE|e7|Location|Lugano|s2\nE|e8|Location|Mendrisio|s2\nE|e9|Location|Chiasso|s2\nE|e10|Location|Sottoceneri|s2\nR|WITHIN|e4|e1|s1\nR|WITHIN|e4|e6|s1\nR|WITHIN|e5|e1|s1\nR|WITHIN|e5|e6|s1\nR|WITHIN|e6|e1|s1\nR|WITHIN|e7|e10|s2\nR|WITHIN|e8|e10|s2\nR|WITHIN|e9|e10|s2\nR|WITHIN|e10|e1|s2",
+  "prompt_tokens": 1406,
+  "cached_tokens": 0,
+  "completion_tokens": 869,
+  "latency_ms": 6513,
+  "reported_cost_usd": 0.00431325,
+  "recorded_at": "2026-12-09T02:03:21.960205+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e7a069873ab5b2e5e3bb139ddd8feb88d0c8c82965d4bd436cb6f932d2341142",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "99984ef910bc6b944413dc0d96cd49c3ea10d567d1dc804384f0c9b41f5bdd7a",
+  "content": "+R|LOCATED_IN|E1|E2\n+R|LOCATED_IN|E1|E3\n+R|LOCATED_IN|E1|E5\n+R|WITHIN|E3|E5\n+R|WITHIN|E4|E2\n+R|LOCATED_IN|E6|E5\n+R|LOCATED_IN|E7|E2\n+R|SUBSIDIARY_OF|E1|E7",
+  "prompt_tokens": 968,
+  "cached_tokens": 0,
+  "completion_tokens": 871,
+  "latency_ms": 7264,
+  "reported_cost_usd": 0.00399225,
+  "recorded_at": "2026-12-09T01:53:19.783763+00:00"
+}

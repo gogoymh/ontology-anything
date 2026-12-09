@@ -1,0 +1,13 @@
+{
+  "key": "f598372ccb8b5dd6a48b30d51b0fd0c6b5c80fd0f6c730b682f65aa69ea33d29",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "1631dbadb17091979084a55493be6e47f59d74ecf3d2f9a4cbdb415fe5d90408",
+  "content": "E|e1|Location|Ticino|[s1]\nE|e2|Location|Monte Ceneri|[s1]\nE|e3|Location|Ticino|[s1]\nE|e4|Location|Bellinzona|[s1]\nE|e5|Location|Locarno|[s1]\nE|e6|Location|Sopraceneri|[s1]\nE|e7|Location|Sottoceneri|[s2]\nE|e8|Location|Lugano|[s2]\nE|e9|Location|Mendrisio|[s2]\nE|e10|Location|Chiasso|[s2]\nR|WITHIN|e6|e1|[s1]\nR|WITHIN|e4|e6|[s1]\nR|WITHIN|e5|e6|[s1]\nR|WITHIN|e7|e1|[s2]\nR|WITHIN|e8|e7|[s2]\nR|WITHIN|e9|e7|[s2]\nR|WITHIN|e10|e7|[s2]",
+  "prompt_tokens": 758,
+  "cached_tokens": 0,
+  "completion_tokens": 981,
+  "latency_ms": 10951,
+  "reported_cost_usd": 0.0013288,
+  "recorded_at": "2026-12-09T02:57:39.838930+00:00"
+}

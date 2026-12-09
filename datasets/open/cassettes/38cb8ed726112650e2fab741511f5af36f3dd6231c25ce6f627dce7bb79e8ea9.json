@@ -1,0 +1,13 @@
+{
+  "key": "38cb8ed726112650e2fab741511f5af36f3dd6231c25ce6f627dce7bb79e8ea9",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "f2c4df7a388e22bb2d18354d7a96a20a7468c69b7ad1e1df58dff9a60d0926e9",
+  "content": "E|e1|Organization|Hutchinson Commons||alias=Hutchinson Hall\nE|e2|Organization|University of Chicago|\nE|e3|Organization|Christ Church|\nE|e4|Organization|Oxford University|\nE|e5|Location|Chicago|\nE|e6|Location|Hyde Park|\nE|e7|Location|Oxford|\nE|e8|Person|Charles L. Hutchinson|\nE|e9|Location|American|\nR|LOCATED_IN|e1|e5|s3\nR|LOCATED_IN|e1|e6|s3\nR|LOCATED_IN|e1|e9|s4\nR|LOCATED_IN|e2|e5|s1\nR|LOCATED_IN|e4|e7|s1\nR|WITHIN|e6|e5|s3\nR|SUBSIDIARY_OF|e3|e4|s1\nR|WORKS_FOR|e8|e2|s5",
+  "prompt_tokens": 1020,
+  "cached_tokens": 0,
+  "completion_tokens": 1600,
+  "latency_ms": 19621,
+  "reported_cost_usd": 0.002124,
+  "recorded_at": "2026-12-09T02:25:23.438766+00:00"
+}

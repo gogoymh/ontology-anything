@@ -1,0 +1,13 @@
+{
+  "key": "2ab346f79fdae6789bf48688024ce8fda32fa0680e9e8f0f17bf143a1d50799c",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "051b469e5ab4c8b960cac771328da83260e43d6bd55d6d7768a2a4c08b545ce8",
+  "content": "E|e1|Location|Derby|s1;s2;s3;s4;s5;s6;s7;s8;s9;s10\nE|e2|Location|New Haven County|s1\nE|e3|Location|Connecticut|s1;s2;s5\nE|e4|Location|United States|s1;s9|alias=U.S.\nE|e5|Location|New Haven|s1\nE|e6|Location|Housatonic|s2\nE|e7|Location|Naugatuck Rivers|s2\nE|e8|Location|Ansonia|s3;s8\nE|e9|Location|Shelton|s3\nE|e10|Location|Orange|s3\nE|e11|Location|Seymour|s3;s8\nE|e12|Location|Woodbridge|s3\nE|e13|Location|Paugasset|s6\nE|e14|Location|Derby|s7\nE|e15|Location|England|s7\nE|e16|Location|Oxford|s8\nE|e17|Location|Beacon Falls|s8\nE|e18|Location|New England|s9\nE|e19|Organization|Shore Line Trolley Museum|s10\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e3|s1\nR|WITHIN|e8|e3|s3\nR|WITHIN|e9|e3|s3\nR|WITHIN|e10|e3|s3\nR|WITHIN|e11|e3|s3\nR|WITHIN|e12|e3|s3\nR|WITHIN|e16|e3|s8\nR|WITHIN|e17|e3|s8\nR|WITHIN|e14|e15|s7",
+  "prompt_tokens": 1522,
+  "cached_tokens": 1259,
+  "completion_tokens": 2015,
+  "latency_ms": 18144,
+  "reported_cost_usd": 0.00250878,
+  "recorded_at": "2026-12-09T01:57:15.822683+00:00"
+}

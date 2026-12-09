@@ -1,0 +1,13 @@
+{
+  "key": "cb711ce72a24636aee54a384647e33c0fd88394e151f458cf332d7197629573f",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "fcaf6cf12fdf8c957a959486305a10ef904f00749154e9e95351e22533da676f",
+  "content": "E|1|Location|Granskär|[s1, s3, s5]\nE|2|Location|Kvarken|[s1, s8]|alias=Kvarken archipelago\nE|3|Location|Gulf of Bothnia|[s1]\nE|4|Location|Baltic sea|[s1]\nE|5|Location|Vaasa|[s3]\nE|6|Location|Swedish|[s4]\nE|7|Location|Finland|[s4]\nE|8|Location|Replot|[s5]\nE|9|Organization|UNESCO|[s8]\nR|WITHIN|1|2|[s1]\nR|WITHIN|2|3|[s1]\nR|WITHIN|3|4|[s1]\nR|WITHIN|1|5|[s3]",
+  "prompt_tokens": 1527,
+  "cached_tokens": 0,
+  "completion_tokens": 942,
+  "latency_ms": 7240,
+  "reported_cost_usd": 0.00467775,
+  "recorded_at": "2026-12-09T01:58:51.117513+00:00"
+}

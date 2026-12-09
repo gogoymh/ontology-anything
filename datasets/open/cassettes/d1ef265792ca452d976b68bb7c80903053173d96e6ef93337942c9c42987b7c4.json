@@ -1,0 +1,13 @@
+{
+  "key": "d1ef265792ca452d976b68bb7c80903053173d96e6ef93337942c9c42987b7c4",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "99c419b8a7678909164dfefe64b3e1d1f559151578d1685918a93331126b4900",
+  "content": "E|e1|Person|Robert William Taylor|[s1, s2, s3, s7]|alias=Bob Taylor;Taylor\nE|e2|Location|American|[s1]\nE|e3|Organization|ARPA|[s2]\nE|e4|Organization|Information Processing Techniques Office|[s2]\nE|e5|Organization|Xerox PARC|[s2]\nE|e6|Organization|Computer Science Laboratory|[s2]\nE|e7|Organization|Digital Equipment Corporation|[s2]\nE|e8|Organization|Systems Research Center|[s2]\nE|e9|Person|Severo Ornstein|[s3]\nE|e10|Person|Leslie Berlin|[s3]\nR|CITIZEN_OF|e1|e2|[s1]\nR|SUBSIDIARY_OF|e4|e3|[s2]\nR|WORKS_FOR|e1|e4|[s2]\nR|WORKS_FOR|e1|e3|[s2]\nR|SUBSIDIARY_OF|e6|e5|[s2]\nR|WORKS_FOR|e1|e6|[s2]\nR|WORKS_FOR|e1|e5|[s2]\nR|FOUNDED_BY|e6|e1|[s2]\nR|SUBSIDIARY_OF|e8|e7|[s2]\nR|WORKS_FOR|e1|e8|[s2]\nR|WORKS_FOR|e1|e7|[s2]\nR|FOUNDED_BY|e8|e1|[s2]",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 729,
+  "latency_ms": 5140,
+  "reported_cost_usd": 0.00362025,
+  "recorded_at": "2026-12-09T02:24:34.620615+00:00"
+}

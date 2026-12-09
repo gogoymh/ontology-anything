@@ -77,6 +77,7 @@ impl OpenRouterProvider {
         let mut body = json!({
             "model": model,
             "temperature": req.temperature.unwrap_or(0.0),
+            "max_tokens": 2048,
             "messages": [
                 { "role": "system", "content": req.system_prompt },
                 { "role": "user", "content": user_content }
@@ -126,6 +127,12 @@ impl OpenRouterProvider {
             .text()
             .await
             .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
+
+        if status == StatusCode::PAYMENT_REQUIRED && text.contains("in_flight_budget_exhausted") {
+            return Err(CallFailure::InFlightBudget(format!(
+                "OpenRouter HTTP 402 in_flight_budget_exhausted for model '{model}'"
+            )));
+        }
 
         if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
             return Err(CallFailure::Retryable(format!(
@@ -225,6 +232,12 @@ impl OpenRouterProvider {
             .await
             .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
 
+        if status == StatusCode::PAYMENT_REQUIRED && text.contains("in_flight_budget_exhausted") {
+            return Err(CallFailure::InFlightBudget(format!(
+                "OpenRouter HTTP 402 in_flight_budget_exhausted for decision model '{model}'"
+            )));
+        }
+
         if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
             return Err(CallFailure::Retryable(format!(
                 "OpenRouter HTTP {} for decision model '{}'",
@@ -312,6 +325,7 @@ impl OpenRouterProvider {
 
 enum CallFailure {
     Retryable(String),
+    InFlightBudget(String),
     Fatal(String),
 }
 
@@ -362,19 +376,32 @@ impl ModelProvider for OpenRouterProvider {
         let mut errors: Vec<String> = Vec::new();
 
         for (model_idx, model) in models.iter().enumerate() {
-            let mut model_err = String::new();
-            for attempt in 0..max_retries {
+            let mut model_err;
+            let mut attempt = 0usize;
+            let mut budget_waits = 0u32;
+            loop {
                 debug!(model = %model, attempt = attempt + 1, "calling OpenRouter");
                 match self.call_once(model, &api_key, &request).await {
                     Ok(resp) => return Ok(resp),
+                    Err(CallFailure::InFlightBudget(msg)) => {
+                        budget_waits += 1;
+                        warn!(model = %model, wait = budget_waits, error = %msg, "in-flight budget busy; waiting before retry");
+                        if budget_waits >= 8 {
+                            return Err(EngineError::Provider(msg));
+                        }
+                        let wait_ms = (1500u64 * budget_waits as u64).min(10_000);
+                        tokio::time::sleep(Duration::from_millis(wait_ms)).await;
+                    }
                     Err(CallFailure::Retryable(msg)) => {
                         model_err = msg.clone();
-                        warn!(model = %model, attempt = attempt + 1, error = %msg, "retryable OpenRouter error");
-                        if attempt + 1 < max_retries {
-                            let exp = base_ms.saturating_mul(1u64 << attempt.min(6));
-                            let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
-                            tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                        attempt += 1;
+                        warn!(model = %model, attempt, error = %msg, "retryable OpenRouter error");
+                        if attempt >= max_retries {
+                            break;
                         }
+                        let exp = base_ms.saturating_mul(1u64 << (attempt - 1).min(6));
+                        let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
+                        tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
                     }
                     Err(CallFailure::Fatal(msg)) => {
                         model_err = msg.clone();
@@ -407,20 +434,34 @@ impl ModelProvider for OpenRouterProvider {
 
         let max_retries = self.config.max_retries.max(1);
         let base_ms = self.config.base_backoff_ms.max(10);
-        let mut last_err = String::new();
+        let mut last_err;
 
-        for attempt in 0..max_retries {
+        let mut attempt = 0usize;
+        let mut budget_waits = 0u32;
+        loop {
             debug!(model = %request.model, attempt = attempt + 1, "calling OpenRouter decision model");
             match self.decide_once(&request.model, &api_key, &request).await {
                 Ok(resp) => return Ok(resp),
+                Err(CallFailure::InFlightBudget(msg)) => {
+                    budget_waits += 1;
+                    warn!(model = %request.model, wait = budget_waits, error = %msg, "in-flight budget busy on decision model; waiting");
+                    if budget_waits >= 8 {
+                        last_err = msg;
+                        break;
+                    }
+                    let wait_ms = (1500u64 * budget_waits as u64).min(10_000);
+                    tokio::time::sleep(Duration::from_millis(wait_ms)).await;
+                }
                 Err(CallFailure::Retryable(msg)) => {
                     last_err = msg.clone();
-                    warn!(model = %request.model, attempt = attempt + 1, error = %msg, "retryable OpenRouter decision error");
-                    if attempt + 1 < max_retries {
-                        let exp = base_ms.saturating_mul(1u64 << attempt.min(6));
-                        let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
-                        tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                    attempt += 1;
+                    warn!(model = %request.model, attempt, error = %msg, "retryable OpenRouter decision error");
+                    if attempt >= max_retries {
+                        break;
                     }
+                    let exp = base_ms.saturating_mul(1u64 << (attempt - 1).min(6));
+                    let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
+                    tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
                 }
                 Err(CallFailure::Fatal(msg)) => {
                     return Err(EngineError::Provider(msg));

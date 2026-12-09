@@ -1,0 +1,13 @@
+{
+  "key": "f6f7bab971c03fd19a03dcbe2d5475baab7ce7ce6a79fd880215432e8c80a71b",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "f31f27559edd667d28a4da2899918ad7c836a3814f96f51fca40149bedb24e1a",
+  "content": "E|1|Location|Dutch|[s1, s12]\nE|2|Organization|Treble|[s1, s6]\nE|3|Location|Belgium|[s2]\nE|4|Organization|Urban Trad|[s2]\nE|5|Location|African|[s3]\nE|6|Organization|BBC|[s6]\nE|7|Person|Caroline Hoffman|[s6]\nE|8|Location|Netherlands|[s7, s9, s10]\nE|9|Location|Finland|[s8]\nE|10|Organization|Lordi|[s8]\nE|11|Location|Lithuania|[s8]\nE|12|Organization|LT United|[s8]\nE|13|Person|Edsilia Rombley|[s12]\nR|LOCATED_IN|2|1|[s1]\nR|LOCATED_IN|2|8|[s1, s7]\nR|LOCATED_IN|4|3|[s2]\nR|WORKS_FOR|7|2|[s6]\nR|LOCATED_IN|10|9|[s8]\nR|LOCATED_IN|12|11|[s8]\nR|CITIZEN_OF|13|1|[s12]\nR|CITIZEN_OF|13|8|[s10, s11, s12]",
+  "prompt_tokens": 1333,
+  "cached_tokens": 0,
+  "completion_tokens": 1715,
+  "latency_ms": 13039,
+  "reported_cost_usd": 0.007431,
+  "recorded_at": "2026-12-09T02:23:25.968849+00:00"
+}

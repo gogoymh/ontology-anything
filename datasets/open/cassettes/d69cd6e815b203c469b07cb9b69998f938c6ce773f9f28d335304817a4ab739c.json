@@ -1,0 +1,13 @@
+{
+  "key": "d69cd6e815b203c469b07cb9b69998f938c6ce773f9f28d335304817a4ab739c",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "d7d8c992eb5194f454926514305db866658e668205d9c408eaf773fd853a9f8e",
+  "content": "E|Johannes_Cuspinianus|Person|Johannes Cuspinianus|s1;s2;s3;s4;s5;s6;s7;s8|alias=Johan Spießhaymer;Speißheimer;Cuspinianus\nE|Austria|Location|Austria|s1;s8\nE|Austrian|Location|Austrian|s1\nE|Spießheim|Location|Spießheim|s2\nE|Schweinfurt|Location|Schweinfurt|s2\nE|Franconia|Location|Franconia|s2\nE|Leipzig|Location|Leipzig|s2\nE|Würzburg|Location|Würzburg|s2\nE|Vienna|Location|Vienna|s3\nE|University_of_Vienna|Organization|University of Vienna|s3;s4\nE|Maximilian_I|Person|Maximilian I|s5\nE|Joachim_Vadianus|Person|Joachim Vadianus|s6\nE|Stiborius|Person|Stiborius|s6\nE|Lower_Austria|Location|Lower Austria|s8\nR|CITIZEN_OF|Johannes_Cuspinianus|Austria|s1\nR|CITIZEN_OF|Johannes_Cuspinianus|Austrian|s1\nR|BORN_IN|Johannes_Cuspinianus|Spießheim|s2\nR|WITHIN|Schweinfurt|Franconia|s2\nR|WORKS_FOR|Johannes_Cuspinianus|University_of_Vienna|s3;s4\nR|WITHIN|Lower_Austria|Austria|s8",
+  "prompt_tokens": 1065,
+  "cached_tokens": 0,
+  "completion_tokens": 902,
+  "latency_ms": 10862,
+  "reported_cost_usd": 0.0013485,
+  "recorded_at": "2026-12-09T02:26:04.846865+00:00"
+}

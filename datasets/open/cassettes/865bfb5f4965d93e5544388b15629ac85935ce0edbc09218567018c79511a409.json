@@ -1,0 +1,119 @@
+{
+  "key": "865bfb5f4965d93e5544388b15629ac85935ce0edbc09218567018c79511a409",
+  "model_requested": "openai/gpt-4o-mini",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "2360043b839e19f721e1604027f50caeeea6788d4ff4135d738a998033595b60",
+  "content": "E1=O",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": " E",
+          "logprob": -21.375
+        },
+        {
+          "token": "Digital",
+          "logprob": -25.5
+        },
+        {
+          "token": "D",
+          "logprob": -25.5
+        },
+        {
+          "token": "O",
+          "logprob": -26.125
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "<",
+          "logprob": -23.75
+        },
+        {
+          "token": "01",
+          "logprob": -24.25
+        },
+        {
+          "token": "2",
+          "logprob": -24.625
+        },
+        {
+          "token": "0",
+          "logprob": -24.875
+        }
+      ]
+    },
+    {
+      "token": "=",
+      "logprob": -0.000102996826171875,
+      "top_logprobs": [
+        {
+          "token": "=",
+          "logprob": -0.000102996826171875
+        },
+        {
+          "token": "=D",
+          "logprob": -9.250102996826172
+        },
+        {
+          "token": "=<",
+          "logprob": -12.375102996826172
+        },
+        {
+          "token": ":",
+          "logprob": -14.500102996826172
+        },
+        {
+          "token": " =",
+          "logprob": -15.125102996826172
+        }
+      ]
+    },
+    {
+      "token": "O",
+      "logprob": -0.002536773681640625,
+      "top_logprobs": [
+        {
+          "token": "O",
+          "logprob": -0.002536773681640625
+        },
+        {
+          "token": "Digital",
+          "logprob": -6.002536773681641
+        },
+        {
+          "token": " Digital",
+          "logprob": -9.75253677368164
+        },
+        {
+          "token": " O",
+          "logprob": -13.62753677368164
+        },
+        {
+          "token": "Organization",
+          "logprob": -14.00253677368164
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 382,
+  "cached_tokens": 0,
+  "completion_tokens": 4,
+  "latency_ms": 761,
+  "reported_cost_usd": 0.0000597,
+  "recorded_at": "2026-12-09T03:00:27.253281+00:00"
+}

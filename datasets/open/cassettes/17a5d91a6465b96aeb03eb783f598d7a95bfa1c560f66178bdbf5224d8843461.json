@@ -1,0 +1,13 @@
+{
+  "key": "17a5d91a6465b96aeb03eb783f598d7a95bfa1c560f66178bdbf5224d8843461",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "9ae9c6d6aa5b9adf2e78ed75ab746b0abe4068db9d3049dffd0e858e0985cfed",
+  "content": "E|e1|Location|Albemarle County|s1;s3;s4;s5;s6;s7\nE|e2|Location|Piedmont|s1\nE|e3|Location|Virginia|s1\nE|e4|Location|Charlottesville|s2\nE|e5|Organization|Charlottesville Metropolitan Statistical Area|s3\nE|e6|Location|Goochland County|s5\nE|e7|Person|Willem Anne van Keppel|s6\nE|e8|Person|Thomas Jefferson|s7|alias=Jefferson\nE|e9|Location|Monticello|s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e3|s2\nR|WITHIN|e9|e1|s7\nR|LOCATED_IN|e5|e3|s3",
+  "prompt_tokens": 1867,
+  "cached_tokens": 0,
+  "completion_tokens": 307,
+  "latency_ms": 2298,
+  "reported_cost_usd": 0.006804,
+  "recorded_at": "2026-12-09T03:23:45.050382+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "944e7cac1ef2bc8ee201aeaaa9671c75cc10c82aa3c5695d898ad4db244386bb",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "592b030fef4e0fcc39ab61abfcabb2cedd16629afd1cec1ff214e1cea83d0312",
+  "content": "E|e1|Person|Vladimir Mitrofanovich Orlov|s1;s2;s3;s4;s5;s6;s7;s8;s9|alias=Orlov\nE|e2|Location|Russian|s1\nE|e3|Organization|Soviet Naval Forces|s1;s7|alias=Soviet Navy\nE|e4|Location|Soviet|s1;s7\nE|e5|Location|St Petersburg|s2;s4|alias=Petrograd\nE|e6|Organization|St Petersburg University|s2\nE|e7|Location|Baltic|s3\nE|e8|Organization|Baltic Fleet|s3;s4\nE|e9|Organization|Bogatyr|s3\nE|e10|Person|Nikolai Yudenich|s4\nE|e11|Organization|Black Sea Fleet|s6\nE|e12|Location|Black Sea|s6\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e5|s2\nR|EDUCATED_AT|e1|e6|s2\nR|WORKS_FOR|e1|e8|s3;s4\nR|WORKS_FOR|e1|e9|s3\nR|WORKS_FOR|e1|e3|s1;s7\nR|WORKS_FOR|e1|e11|s6\nR|LOCATED_IN|e3|e4|s1;s7\nR|LOCATED_IN|e6|e5|s2\nR|LOCATED_IN|e8|e7|s3\nR|LOCATED_IN|e11|e12|s6",
+  "prompt_tokens": 1101,
+  "cached_tokens": 0,
+  "completion_tokens": 2886,
+  "latency_ms": 33483,
+  "reported_cost_usd": 0.0037383,
+  "recorded_at": "2026-12-09T02:21:53.198551+00:00"
+}

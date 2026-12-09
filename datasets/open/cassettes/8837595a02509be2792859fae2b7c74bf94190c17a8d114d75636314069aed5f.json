@@ -1,0 +1,13 @@
+{
+  "key": "8837595a02509be2792859fae2b7c74bf94190c17a8d114d75636314069aed5f",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "66b989077d4101e15eac0828b8829b804ddbf7e86e886ec90505efd97cec2b99",
+  "content": "E|1|Organization|Greens|[s1]\nE|2|Organization|Italian Democratic Socialists|[s1]|alias=SDI\nE|3|Organization|The Sunflower|[s1]\nR|SUBSIDIARY_OF|1|3|[s1]\nR|SUBSIDIARY_OF|2|3|[s1]\nE|4|Location|Italy|[s2]\nE|5|Organization|Greens|[s2]\nE|6|Organization|Movement for the Left|[s2]|alias=MpS\nE|7|Organization|PRC|[s2]\nE|8|Organization|Socialist Party|[s2]|alias=PS\nE|9|Organization|SDI|[s2]\nE|10|Organization|SD|[s2]\nE|11|Organization|Unite the Left|[s2]|alias=UlS\nE|12|Organization|Left Ecology Freedom|[s2]|alias=SL\nR|SUBSIDIARY_OF|5|12|[s2]\nR|SUBSIDIARY_OF|6|12|[s2]\nR|SUBSIDIARY_OF|8|12|[s2]\nR|SUBSIDIARY_OF|10|12|[s2]\nR|SUBSIDIARY_OF|11|12|[s2]\nE|13|Organization|Liberal Party of Canada|[s3]\nE|14|Location|Niagara Falls|[s3]\nE|15|Organization|Canadian Cabinet|[s3]\nE|16|Organization|Liberals|[s3]\nE|17|Organization|Progressive Conservative Party of Canada|[s3]\nE|18|Person|John Diefenbaker|[s3]\nR|WORKS_FOR|18|17|[s3]\nE|19|Organization|MRE|[s4]\nE|20|Organization|The Olive Tree|[s4]\nE|21|Organization|Democrats of the Left|[s4]\nE|22|Organization|Democracy is Freedom-The Daisy|[s4]\nR|SUBSIDIARY_OF|19|20|[s4]\nR|SUBSIDIARY_OF|21|20|[s4]\nR|SUBSIDIARY_OF|22|20|[s4]\nE|23|Organization|Liberal party|[s5]\nE|24|Organization|Australian Labor Party|[s5]\nE|25|Organization|Democrats|[s5]\nE|26|Organization|Returned and Services League of Australia|[s5]\nE|27|Organization|Australian Inland Mission|[s5]\nE|28|Organization|Australian Union of Students|[s5]\nE|29|Organization|The Australian Ballet|[s5]\nE|30|Organization|Australian Elizabethan Theatre Trust|[s5]\nE|31|Organization|Australian Institute of Urban Studies|[s5]\nE|32|Organization|Australian Industries Protection League|[s5]\nE|33|Organization|Australian Conservation Foundation|[s5]\nE|34|Organization|Australian Council of National Trusts|[s5]",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 2027,
+  "latency_ms": 13991,
+  "reported_cost_usd": 0.00864375,
+  "recorded_at": "2026-12-09T02:34:57.527142+00:00"
+}

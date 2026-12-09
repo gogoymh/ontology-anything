@@ -1,0 +1,13 @@
+{
+  "key": "9500299e1444edd359401830c675c0bff5d802d954af41176360a4f9acbfc04f",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "57a31513dd32bcbff73d6cb1420c2b04b6effa3c9eb146af1f0638aeb25c9f9c",
+  "content": "E|e1|Organization|瑞典学院|s1\nE|e2|Location|瑞典|s1\nE|e3|Person|古斯塔夫三世|s1\nE|e4|Organization|瑞典皇家学院|s1\nE|e5|Organization|法兰西学术院|s1\nR|FOUNDED_BY|e1|e3|s1\nR|CITIZEN_OF|e3|e2|s1",
+  "prompt_tokens": 783,
+  "cached_tokens": 0,
+  "completion_tokens": 789,
+  "latency_ms": 6044,
+  "reported_cost_usd": 0.003546,
+  "recorded_at": "2026-12-09T02:58:55.038685+00:00"
+}

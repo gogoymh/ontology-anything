@@ -1,0 +1,13 @@
+{
+  "key": "462cafdd731fe3151da66f482ca447caf63bddaa98796df6b7d0124a25c5ee1f",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "c44ea3eb961998dd256163e6bf673bb51cfcf9f895297e3e8fd3e5e24414cf5e",
+  "content": "E|윤|Person|윤|s1\nE|인천유나이티드|Organization|인천유나이티드|s1\nE|서초구|Location|서초구|s1\nE|경부고속도로|Location|경부고속도로|s1\nE|만남의광장 휴게소|Location|만남의광장 휴게소|s1\nE|진|Person|진|s2\nE|동양증권|Organization|동양증권|s3\nE|여성가족부|Organization|여성가족부|s4\nR|WORKS_FOR|윤|인천유나이티드|s1\nR|WITHIN|만남의광장 휴게소|서초구|s1\nR|WITHIN|만남의광장 휴게소|경부고속도로|s1",
+  "prompt_tokens": 1555,
+  "cached_tokens": 1259,
+  "completion_tokens": 724,
+  "latency_ms": 7022,
+  "reported_cost_usd": 0.00096783,
+  "recorded_at": "2026-12-09T01:59:38.878252+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3104b912770a4a3e31eff0e308a18bf00a8e279815a7fb998ccc848d3ca923f4",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "76efcdcd1234cbe0c78c1b3eb585431c40033e5b9c4c18d1ebe9ca04c56ed0cd",
+  "content": "E|e1|Organization|Discovery Institute|s4;s7\nE|e2|Location|United States|s4;s6;s8\nE|e3|Organization|United States Supreme Court|s6\nE|e4|Person|John E. Jones III|s8\nE|e5|Organization|Dover Area School District|s8\nE|e6|Location|Dover|s8\nR|LOCATED_IN|e1|e2|s4\nR|LOCATED_IN|e3|e2|s6",
+  "prompt_tokens": 1496,
+  "cached_tokens": 0,
+  "completion_tokens": 1161,
+  "latency_ms": 12994,
+  "reported_cost_usd": 0.00176705,
+  "recorded_at": "2026-12-09T02:50:56.591247+00:00"
+}

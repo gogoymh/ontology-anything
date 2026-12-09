@@ -1,0 +1,13 @@
+{
+  "key": "f77b06fad0a0722fe5f715cef043fc858c7ce7842586309b7c9ee06859181399",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "5a43a6a40cc4fe83b30d09c224872c812c22dea2cf6e2e08fbc08eda7bdf57c0",
+  "content": "E|1|Person|George Washington|[s1, s3]|alias=Washington\nE|2|Location|American|[s1]\nE|3|Location|Mount Vernon|[s1]\nE|4|Location|Paris|[s3]\nE|5|Location|British|[s3]\nE|6|Location|New York City|[s3, s4]\nE|7|Organization|Continental Army|[s3, s4]\nE|8|Organization|Congress of the Confederation|[s3]\nE|9|Location|Maryland State House|[s3]\nE|10|Location|Annapolis|[s3]\nE|11|Location|Maryland|[s3]\nE|12|Location|Rockingham|[s4]\nE|13|Location|Princeton|[s4]\nE|14|Location|New Jersey|[s4]\nE|15|Location|Fraunces Tavern|[s4]\nR|CITIZEN_OF|1|2|[s1]\nR|WORKS_FOR|1|7|[s1, s3, s4]\nR|LOCATED_IN|8|9|[s3]\nR|LOCATED_IN|8|10|[s3]\nR|LOCATED_IN|8|11|[s3]\nR|WITHIN|9|10|[s3]\nR|WITHIN|9|11|[s3]\nR|WITHIN|10|11|[s3]\nR|WITHIN|13|14|[s4]\nR|WITHIN|15|6|[s4]\n",
+  "prompt_tokens": 1068,
+  "cached_tokens": 0,
+  "completion_tokens": 759,
+  "latency_ms": 6570,
+  "reported_cost_usd": 0.00364725,
+  "recorded_at": "2026-12-09T02:22:47.433126+00:00"
+}

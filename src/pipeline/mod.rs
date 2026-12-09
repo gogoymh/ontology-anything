@@ -10,6 +10,7 @@ pub mod grounded_v10;
 pub mod grounded_v11;
 pub mod grounded_v12;
 pub mod grounded_v13;
+pub mod grounded_v14;
 pub mod map_reduce_v1;
 pub mod resolver;
 pub mod validator;
@@ -134,7 +135,7 @@ impl SchemaValidator for DefaultSchemaValidator {
 
 /// The strategy a request gets when it names none. `scripts/next_version.sh promote`
 /// moves it to a new version only after that version beats it on both benchmarks.
-pub const DEFAULT_STRATEGY: &str = "grounded_v13";
+pub const DEFAULT_STRATEGY: &str = "grounded_v14";
 
 pub struct StrategyRegistry {
     strategies: HashMap<String, Arc<dyn ExtractionStrategy>>,
@@ -160,6 +161,7 @@ impl Default for StrategyRegistry {
         reg.register(Arc::new(grounded_v11::GroundedV11Strategy::default()));
         reg.register(Arc::new(grounded_v12::GroundedV12Strategy::default()));
         reg.register(Arc::new(grounded_v13::GroundedV13Strategy::default()));
+        reg.register(Arc::new(grounded_v14::GroundedV14Strategy::default()));
         reg
     }
 }

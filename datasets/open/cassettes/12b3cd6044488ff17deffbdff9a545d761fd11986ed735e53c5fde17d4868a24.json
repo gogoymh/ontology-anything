@@ -1,0 +1,13 @@
+{
+  "key": "12b3cd6044488ff17deffbdff9a545d761fd11986ed735e53c5fde17d4868a24",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ed1bb93890dda572b65fd98c7bfc297f7b6f7cc057072ccce75b48608a346227",
+  "content": "E|e1|Organization|Roketsan|\nE|e2|Location|Turkish|\nE|e3|Location|Ankara|\nE|e4|Location|Anatolian|\nE|e5|Organization|Defense Industry Executive Committee|alias=SSİK|\nE|e6|Location|Turkey|\nE|e7|Organization|Turkish Armed Forces Foundation|alias=TSKGV|\nE|e8|Organization|Aselsan|\nE|e9|Organization|MKEK|\nE|e10|Organization|Vakıflar Bankası|\nE|e11|Organization|Havelsan|\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e6|s1;s2;s6\nR|LOCATED_IN|e1|e2|s1;s7\nR|FOUNDED_BY|e1|e5|s2\nR|WITHIN|e3|e4|s1\nR|WITHIN|e3|e6|s2;s6\nR|WITHIN|e3|e2|s1;s7\nR|LOCATED_IN|e7|e6|s3\nR|LOCATED_IN|e7|e2|s3",
+  "prompt_tokens": 1214,
+  "cached_tokens": 0,
+  "completion_tokens": 1852,
+  "latency_ms": 21438,
+  "reported_cost_usd": 0.00252575,
+  "recorded_at": "2026-12-09T02:43:12.457953+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "29313606797bbff6a4fc182a6cdc897d0ffa39a71e857c86b391418d8f6ee7c1",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "5ce3b82786577a2369561c6e8f78f9f06cb31e3b27aeefd30f64e103dd0039f8",
+  "content": "E|e1|Person|Conrad Oberon Johnson|s1;s2;s3;s4;s5;s6;s8;s9;s10;s11|alias=Conrad Johnson;Johnson;Conrad O. Johnson\nE|e2|Location|American|s1\nE|e3|Location|Houston|s1;s2;s5;s10\nE|e4|Location|Texas|s1;s2\nE|e5|Location|Victoria|s2\nE|e6|Organization|Yates High School|s3\nE|e7|Organization|Houston College for Negroes|s3\nE|e8|Organization|Wiley College|s3\nE|e9|Organization|Omega Psi Phi Fraternity|s4\nE|e10|Organization|Kashmere High School|s5;s9\nE|e11|Person|Count Basie|s6\nE|e12|Person|Erskine Hawkins|s7\nE|e13|Organization|Kashmere Stage Band|s8\nE|e14|Organization|Conrad O. Johnson School of Fine Arts|s9\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e5|s2\nR|DIED_IN|e1|e3|s10\nR|WITHIN|e5|e4|s2\nR|WITHIN|e3|e4|s1;s2;s10\nR|EDUCATED_AT|e1|e6|s3\nR|EDUCATED_AT|e1|e7|s3\nR|EDUCATED_AT|e1|e8|s3\nR|WORKS_FOR|e1|e9|s4\nR|WORKS_FOR|e1|e10|s5\nR|LOCATED_IN|e7|e3|s3\nR|FOUNDED_BY|e13|e1|s8",
+  "prompt_tokens": 1175,
+  "cached_tokens": 0,
+  "completion_tokens": 2399,
+  "latency_ms": 28807,
+  "reported_cost_usd": 0.0031724,
+  "recorded_at": "2026-12-09T02:25:53.204397+00:00"
+}

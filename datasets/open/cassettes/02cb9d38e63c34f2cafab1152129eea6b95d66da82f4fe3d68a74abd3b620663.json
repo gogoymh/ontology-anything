@@ -1,0 +1,13 @@
+{
+  "key": "02cb9d38e63c34f2cafab1152129eea6b95d66da82f4fe3d68a74abd3b620663",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "e0ef0a861d0737b5fd085722e773831b6bd7a435eff6065b1061ec49f609756d",
+  "content": "E|p1|Person|Wenceslas|s1\nE|o1|Organization|Czech National Library|s5\nE|o2|Organization|Národní knihovna Ceské republiky|s5\nE|l1|Location|Prague|s5;s7\nE|l2|Location|Czech|s5\nE|l3|Location|Ceské republiky|s5\nE|p2|Person|Velislav|s6;s7\nE|p3|Person|John I of Bohemia|s7\nE|l4|Location|Bohemia|s7\nE|p4|Person|Charles IV|s7\nR|LOCATED_IN|o1|l1|s5\nR|LOCATED_IN|o1|l2|s5\nR|LOCATED_IN|o1|l3|s5\nR|LOCATED_IN|o2|l1|s5\nR|LOCATED_IN|o2|l2|s5\nR|LOCATED_IN|o2|l3|s5\nR|WITHIN|l1|l2|s5\nR|WITHIN|l1|l3|s5",
+  "prompt_tokens": 1193,
+  "cached_tokens": 0,
+  "completion_tokens": 1607,
+  "latency_ms": 17086,
+  "reported_cost_usd": 0.0022265,
+  "recorded_at": "2026-12-09T02:46:02.918365+00:00"
+}

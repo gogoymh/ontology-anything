@@ -1,0 +1,13 @@
+{
+  "key": "9eee30dfab50f0199c01c89f9533f96b093df0b8147f8ce51500c99d673d76b9",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "c8d8d9d1a7d8d93e1996aacf3958dd23ed9a5c6ebeda91639136869d276ed0ec",
+  "content": "E|1|Organization|Mess of Blues|[s1]\nE|2|Person|Jeff Healey|[s1;s2;s3;s5|alias=Jeff]\nE|3|Location|Islington Academy|[s3]\nE|4|Location|London|[s3]\nE|5|Location|Jeff Healey's Roadhouse|[s3;s5]\nE|6|Location|Toronto|[s3]\nE|7|Location|Studio 92|[s4]\nE|8|Location|Canada|[s4]\nE|9|Person|Norm Barker|[s4]\nE|10|Person|Richard Uglow|[s4]\nE|11|Person|Doc Pomus|[s6]\nE|12|Person|Mort Shuman|[s6]\nE|13|Person|Elvis Presley|[s6]\nR|WORKS_FOR|2|1|[s1]\nR|LOCATED_IN|3|4|[s3]\nR|LOCATED_IN|5|6|[s3]\nR|LOCATED_IN|7|8|[s4]",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 251,
+  "latency_ms": 2073,
+  "reported_cost_usd": 0.0019695,
+  "recorded_at": "2026-12-09T02:33:11.412235+00:00"
+}

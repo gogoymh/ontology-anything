@@ -1,0 +1,13 @@
+{
+  "key": "0ee19ef41f8cca39797144c8cc834529120fed7bef5ccaf101070e89f6363b76",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "f2af8c9ec6341e0c43eed8d2788c5a27f8789787c8dcb1bcc66c8e1f5e61dcf6",
+  "content": "E|W1|Person|Walter Newman|s1|alias=Newman\nE|J1|Person|John Sturges|s4|alias=Sturges\nE|L1|Location|American|s1\nE|L2|Location|New York City|s5\nE|L3|Location|Sherman Oaks|s6\nE|L4|Location|California|s6\nE|L5|Location|Los Angeles|s6\nE|L6|Location|Hollywood|s2\nR|CITIZEN_OF|W1|L1|s1\nR|BORN_IN|W1|L2|s5\nR|DIED_IN|W1|L3|s6\nR|WITHIN|L3|L5|s6\nR|WITHIN|L3|L4|s6\nR|WITHIN|L5|L4|s6",
+  "prompt_tokens": 1919,
+  "cached_tokens": 0,
+  "completion_tokens": 1272,
+  "latency_ms": 5299,
+  "reported_cost_usd": 0.0008279,
+  "recorded_at": "2026-12-09T03:12:31.182160+00:00"
+}

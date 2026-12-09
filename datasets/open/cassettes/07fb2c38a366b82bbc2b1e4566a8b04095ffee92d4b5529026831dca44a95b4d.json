@@ -1,0 +1,13 @@
+{
+  "key": "07fb2c38a366b82bbc2b1e4566a8b04095ffee92d4b5529026831dca44a95b4d",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "3841a4dd47811de65923f3e2adf7c0362fb427b6c9dc620f1acd8373c8f1f031",
+  "content": "E|e1|Organization|한국팀|s1\nE|e2|Person|안정환|s1\nE|e3|Location|이탈리아|s1\nR|WORKS_FOR|e2|e1|s1\nE|e4|Person|박|s2\nE|e5|Person|김|s2\nE|e6|Location|중국|s2\nE|e7|Location|경기|s2\nE|e8|Location|수원시|s2|alias=수원\nE|e9|Location|팔달구|s2\nE|e10|Location|매교동|s2\nE|e11|Location|팔달산|s2\nR|CITIZEN_OF|e5|e6|s2\nR|WITHIN|e8|e7|s2\nR|WITHIN|e9|e8|s2\nR|WITHIN|e10|e9|s2\nR|WITHIN|e11|e8|s2\nR|DIED_IN|e5|e7|s2\nR|DIED_IN|e5|e8|s2\nR|DIED_IN|e5|e9|s2\nR|DIED_IN|e5|e10|s2\nE|e12|Organization|SBS|s3;s4\nE|e13|Person|장윤주|s3;s4|alias=장\n",
+  "prompt_tokens": 1514,
+  "cached_tokens": 1259,
+  "completion_tokens": 2780,
+  "latency_ms": 26072,
+  "reported_cost_usd": 0.00342478,
+  "recorded_at": "2026-12-09T01:53:45.857626+00:00"
+}

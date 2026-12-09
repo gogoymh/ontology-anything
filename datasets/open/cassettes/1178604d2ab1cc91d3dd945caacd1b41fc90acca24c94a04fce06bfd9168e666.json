@@ -1,0 +1,13 @@
+{
+  "key": "1178604d2ab1cc91d3dd945caacd1b41fc90acca24c94a04fce06bfd9168e666",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "26b3a1bb88c4af9ad87c2e9af5f9e3c6ce425117e91c27080cefa9a3973c5a6a",
+  "content": "E|p1|Person|Jiang Caipin (江采蘋)|s1,s2,s3,s4,s5,s6,s7,s8,s13,s16|alias=Consort Mei;Mei fei;Consort Jiang\nE|p2|Person|Xuanzong|s1,s2,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s15|alias=Emperor Xuanzong;Emperor Xuanzong of Tang\nE|p3|Organization|Tang Dynasty|s1\nE|l1|Location|Chinese|s1\nE|p4|Person|Gao Lishi|s5,s9\nE|p5|Person|Wu|s9,s12|alias=Consort Wu\nE|p6|Person|Yang Yuhuan|s9,s10,s11,s12|alias=Yuhuan;Yang Guifei\nE|p7|Person|Li Mao|s9,s11\nE|p8|Person|Zhao Feiyan|s8\nE|p9|Person|An Lushan|s14\nE|l2|Location|Chang'an|s15\nE|l3|Location|Chengdu|s15\nR|WORKS_FOR|p1|p3|s1\nR|WORKS_FOR|p2|p3|s1\nR|WORKS_FOR|p4|p3|s5\nR|WORKS_FOR|p6|p3|s11\nR|LOCATED_IN|p3|l1|s1\nR|WITHIN|l2|l1|s15\nR|WITHIN|l3|l1|s15\nR|DIED_IN|p1|l2|s15,s16",
+  "prompt_tokens": 1406,
+  "cached_tokens": 0,
+  "completion_tokens": 2986,
+  "latency_ms": 36355,
+  "reported_cost_usd": 0.00393455,
+  "recorded_at": "2026-12-09T02:26:03.245655+00:00"
+}

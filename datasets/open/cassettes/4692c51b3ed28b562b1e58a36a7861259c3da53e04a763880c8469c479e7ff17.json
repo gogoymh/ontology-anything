@@ -1,0 +1,13 @@
+{
+  "key": "4692c51b3ed28b562b1e58a36a7861259c3da53e04a763880c8469c479e7ff17",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "52f5ba058cf1c03f89632154849a6595a4307ff09b472338ad0529e8eca41d41",
+  "content": "E|1|Location|United States|s1\nE|2|Location|British|s1\nE|3|Person|David Lean|s1;s3;s5;s6|alias=Lean\nE|4|Person|Ann Todd|s3;s4\nE|5|Person|Alexander Korda|s3\nE|6|Organization|London Films|s3\nE|7|Organization|Cineguild|s3\nE|8|Person|Ralph Richardson|s4\nE|9|Person|Nigel Patrick|s4\nR|CITIZEN_OF|3|2|s1\nR|FOUNDED_BY|6|5|s3\nR|WORKS_FOR|3|6|s3\nR|WORKS_FOR|3|7|s3",
+  "prompt_tokens": 1872,
+  "cached_tokens": 0,
+  "completion_tokens": 239,
+  "latency_ms": 1876,
+  "reported_cost_usd": 0.006134,
+  "recorded_at": "2026-12-09T03:23:22.250656+00:00"
+}

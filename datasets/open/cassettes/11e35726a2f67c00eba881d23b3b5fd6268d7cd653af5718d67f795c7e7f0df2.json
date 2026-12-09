@@ -1,0 +1,13 @@
+{
+  "key": "11e35726a2f67c00eba881d23b3b5fd6268d7cd653af5718d67f795c7e7f0df2",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "ab156063a8ffe5ea8ccd93bd9408f41e31a7205e508518908636723888fb42d2",
+  "content": "E|e1|Location|colombiano|s1\nE|e2|Person|C. Tangana|s1\nE|e3|Location|argentino|s1\nE|e4|Person|Duki|s1\nE|e5|Person|Neo Pistea|s1\nR|CITIZEN_OF|e2|e1|s1\nR|CITIZEN_OF|e4|e3|s1",
+  "prompt_tokens": 1350,
+  "cached_tokens": 0,
+  "completion_tokens": 448,
+  "latency_ms": 4604,
+  "reported_cost_usd": 0.0026925,
+  "recorded_at": "2026-12-09T02:03:57.817841+00:00"
+}

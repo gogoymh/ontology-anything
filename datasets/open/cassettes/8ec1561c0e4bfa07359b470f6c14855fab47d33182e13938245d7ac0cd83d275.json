@@ -1,0 +1,13 @@
+{
+  "key": "8ec1561c0e4bfa07359b470f6c14855fab47d33182e13938245d7ac0cd83d275",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "00ede7b5a1e081e11a4038abb877c7bd089d76a85445804ef5451031dbd358d0",
+  "content": "E|e1|Location|法屬印度支那|[s1]|alias=印度支那联邦;印度支那\nE|e2|Location|越南|[s1]\nE|e3|Location|交趾支那|[s1]|alias=南圻\nE|e4|Location|法國|[s1]|alias=法国;法国本土\nE|e5|Location|柬埔寨|[s1]\nE|e6|Location|东京|[s1]\nE|e7|Location|安南|[s1]\nE|e8|Location|老挝|[s1]\nE|e9|Location|广州湾|[s1]\nE|e10|Location|西贡|[s1]\nE|e11|Location|胡志明市|[s1]\nE|e12|Location|河内|[s1]\nE|e13|Location|大叻|[s1]\nE|e14|Location|法兰西第三共和国|[s1]\nE|e15|Location|维希法国|[s1]\nE|e16|Location|日本|[s1]\nE|e17|Person|胡志明|[s1]\nE|e18|Organization|越南獨立同盟會|[s1]\nE|e19|Organization|法国政府|[s1]\nR|WITHIN|e3|e2|[s1]\nR|WITHIN|e6|e2|[s1]\nR|WITHIN|e7|e2|[s1]\nR|WITHIN|e10|e3|[s1]\nR|WITHIN|e12|e6|[s1]\nR|WITHIN|e13|e7|[s1]\nR|WORKS_FOR|e17|e18|[s1]",
+  "prompt_tokens": 917,
+  "cached_tokens": 0,
+  "completion_tokens": 1182,
+  "latency_ms": 8845,
+  "reported_cost_usd": 0.00512025,
+  "recorded_at": "2026-12-09T02:32:38.017026+00:00"
+}

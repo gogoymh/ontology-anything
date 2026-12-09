@@ -1,0 +1,13 @@
+{
+  "key": "a64d642e938505d15b85b212836e1972232be93b17124f5b21f63c7dab76765b",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "040947e5eced31c5970eeaa1b449fa307bb1ffe138e2a4e66ed6a5379df59cde",
+  "content": "E|1|Person|George Washington|s1;s2;s3;s4|alias=Washington\nE|2|Location|Mount Vernon|s1\nE|3|Location|American Revolutionary War|s1\nE|4|Location|Treaty of Paris|s3\nE|5|Location|New York City|s3;s4\nE|6|Location|Congress of the Confederation|s3\nE|7|Organization|Continental Army|s3;s4\nE|8|Organization|Maryland State House|s3\nE|9|Location|Annapolis|s3\nE|10|Location|Maryland|s3\nE|11|Location|Rockingham|s4\nE|12|Location|Princeton|s4\nE|13|Location|New Jersey|s4\nE|14|Location|Fraunces Tavern|s4\nR|LOCATED_IN|8|9|s3\nR|WITHIN|9|10|s3\nR|LOCATED_IN|11|12|s4\nR|WITHIN|12|13|s4\nR|LOCATED_IN|14|5|s4",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2155,
+  "reported_cost_usd": 0.00205725,
+  "recorded_at": "2026-12-09T02:43:30.410967+00:00"
+}

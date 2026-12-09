@@ -1,0 +1,13 @@
+{
+  "key": "87da5baae3800d6f28504abb35df3a6358d1f9953020e68d60945a74f983039e",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "9362190d362f125625c1931969e1bcfbf0576e00127fb063c92b3075eb14b08b",
+  "content": "E|1|Location|Derby|s1;s2;s6;s7;s9\nE|2|Location|New Haven County|s1\nE|3|Location|Connecticut|s1;s2;s5\nE|4|Location|United States|s1\nE|5|Location|New Haven|s1\nE|6|Location|Housatonic|s2\nE|7|Location|Naugatuck Rivers|s2\nE|8|Location|Ansonia|s3;s8\nE|9|Location|Shelton|s3\nE|10|Location|Orange|s3\nE|11|Location|Seymour|s3;s8\nE|12|Location|Woodbridge|s3\nE|13|Location|Paugasset|s6\nE|14|Location|Derby, England|s7\nE|15|Location|England|s7\nE|16|Location|Oxford|s8\nE|17|Location|Beacon Falls|s8\nE|18|Location|New England|s9\nE|19|Location|U.S.|s9\nE|20|Organization|Shore Line Trolley Museum|s10\nE|21|Location|Indian|s6\n\nWait — correcting the output: `Derby, England` should be split per the rules.\n\nE|1|Location|Derby|s1;s2;s6;s7;s9\nE|2|Location|New Haven County|s1\nE|3|Location|Connecticut|s1;s2;s5\nE|4|Location|United States|s1\nE|5|Location|New Haven|s1\nE|6|Location|Housatonic|s2\nE|7|Location|Naugatuck Rivers|s2\nE|8|Location|Ansonia|s3;s8\nE|9|Location|Shelton|s3\nE|10|Location|Orange|s3\nE|11|Location|Seymour|s3;s8\nE|12|Location|Woodbridge|s3\nE|13|Location|Paugasset|s6\nE|15|Location|England|s7\nE|16|Location|Oxford|s8\nE|17|Location|Beacon Falls|s8\nE|18|Location|New England|s9\nE|19|Location|U.S.|s9\nE|20|Organization|Shore Line Trolley Museum|s10\nE|21|Location|Indian|s6",
+  "prompt_tokens": 1969,
+  "cached_tokens": 0,
+  "completion_tokens": 721,
+  "latency_ms": 3912,
+  "reported_cost_usd": 0.011148,
+  "recorded_at": "2026-12-09T05:18:24.027742+00:00"
+}
