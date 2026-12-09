@@ -1,0 +1,180 @@
+{
+  "key": "cc85e8bad4a1e0ec22bb550db371bb58b63dbd974e4fffc105da20941879250e",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "4640ced33a7f615090eff475015557e60671a86a2a33387b38ce20003069e62c",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.83,
+        "None": 0.17,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.77
+    },
+    "e_10": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_11": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_12": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.97,
+        "None": 0.01,
+        "Organization": 0.02,
+        "Person": 0.0
+      },
+      "confidence": 0.96
+    },
+    "e_13": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.97,
+        "None": 0.03,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.96
+    },
+    "e_14": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.84,
+        "None": 0.09,
+        "Organization": 0.07,
+        "Person": 0.0
+      },
+      "confidence": 0.79
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.93,
+        "None": 0.01,
+        "Organization": 0.06,
+        "Person": 0.0
+      },
+      "confidence": 0.91
+    },
+    "e_7": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_8": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_9": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.98,
+        "None": 0.02,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    }
+  },
+  "prompt_tokens": 4046,
+  "cached_tokens": 0,
+  "completion_tokens": 668,
+  "latency_ms": 373,
+  "reported_cost_usd": 0.000169932,
+  "recorded_at": "2026-12-09T12:43:20.526400+00:00"
+}

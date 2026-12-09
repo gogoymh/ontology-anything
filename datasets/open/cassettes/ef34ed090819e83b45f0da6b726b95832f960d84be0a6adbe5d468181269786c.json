@@ -1,0 +1,13 @@
+{
+  "key": "ef34ed090819e83b45f0da6b726b95832f960d84be0a6adbe5d468181269786c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b0884e7716853cdf6b0e02faad5867ee330226abd066bf3cbbb8685c669e584",
+  "content": "E|Location|County of Urgell\nE|Location|Duchy of Athens\nE|Location|Duchy of Neopatria\nE|Location|Crown of Aragon\nR|WITHIN|County of Urgell|Crown of Aragon\nR|WITHIN|Duchy of Athens|Crown of Aragon\nR|WITHIN|Duchy of Neopatria|Crown of Aragon\nE|Person|Schwarzenegger\nE|Organization|Planet Hollywood\nE|Organization|Hard Rock Cafe\nE|Person|Bruce Willis\nE|Person|Sylvester Stallone\nE|Person|Demi Moore\nR|FOUNDED_BY|Planet Hollywood|Schwarzenegger\nR|FOUNDED_BY|Planet Hollywood|Bruce Willis\nR|FOUNDED_BY|Planet Hollywood|Sylvester Stallone\nR|FOUNDED_BY|Planet Hollywood|Demi Moore\nE|Person|bin Laden\nE|Location|United States\nE|Person|Bill Clinton\nE|Location|Manila\nE|Organization|Asia-Pacific Economic Cooperation\nR|CITIZEN_OF|Bill Clinton|United States\nE|Organization|CNN\nE|Location|Saudi Arabia\nE|Location|United Arab Emirates|UAE\nE|Organization|al-Qaeda\nE|Location|Yemen\nE|Person|Osama bin Laden\nE|Organization|al-Qaeda\nE|Person|Abu Omar al-Baghdadi\nE|Location|Iraq\nE|Organization|Islamic State of Iraq\nE|Person|Ayman al-Zawahiri\nE|Person|Abu Bakr al-Baghdadi\nE|Organization|ISIL\nE|Organization|al-Nusra Front\nR|WORKS_FOR|Osama bin Laden|al-Qaeda\nR|LOCATED_IN|Islamic State of Iraq|Iraq\nR|SUBSIDIARY_OF|al-Nusra Front|ISIL",
+  "prompt_tokens": 1080,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 4353,
+  "reported_cost_usd": 0.001779,
+  "recorded_at": "2026-12-09T12:43:49.834171+00:00"
+}

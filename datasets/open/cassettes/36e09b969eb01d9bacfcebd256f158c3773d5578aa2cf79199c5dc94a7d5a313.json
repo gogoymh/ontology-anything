@@ -1,0 +1,13 @@
+{
+  "key": "36e09b969eb01d9bacfcebd256f158c3773d5578aa2cf79199c5dc94a7d5a313",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "44615c5a469828426e6b16dc29514d0fefeeb89afafb2726cfc66d80aa482db2",
+  "content": "E|Organization|레이디스코드\nE|Location|영동고속도로\nE|Location|인천\nE|Location|신갈분기점\nR|WITHIN|신갈분기점|영동고속도로\nE|Organization|버거킹\nE|Person|정재영\nE|Organization|서울북부지법\nE|Person|정호건\nE|Person|강씨\nR|WORKS_FOR|정호건|서울북부지법\nE|Person|김경도\nE|Location|중국\nE|Organization|길림신문\nR|CITIZEN_OF|김경도|중국",
+  "prompt_tokens": 1050,
+  "cached_tokens": 0,
+  "completion_tokens": 148,
+  "latency_ms": 2003,
+  "reported_cost_usd": 0.000969,
+  "recorded_at": "2026-12-09T12:43:43.179143+00:00"
+}

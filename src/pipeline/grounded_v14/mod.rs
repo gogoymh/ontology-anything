@@ -5,48 +5,66 @@
 //! and ALL System One classification/verification decisions to TypeSafe `Jev`
 //! (`typesafe/jev-1.14` via OpenRouter `POST /api/alpha/decisions`).
 //!
-//! Pipeline stages on residual prose (building on `grounded_v12` with all models pinned to
-//! `google/gemini-3-flash-preview`):
-//! 1. **Stage-5A Jev Discourse Mode Router (`typesafe/jev-1.14`, `choice`)**:
-//!    Separates short `Snippet` paragraphs (zero-call heuristic), `Independent` standalone
-//!    sentence collections, and `Coherent` multi-sentence narratives.
-//! 2. **Stage-5B Mode-Adaptive Recall Refinement (`google/gemini-3-flash-preview`)**:
-//!    - `Coherent`: document-level missed verbatim entity (`+E`) and missed relation (`+R`) recovery.
-//!    - `Independent`: per-sentence missed verbatim entity (`+E`) recovery (no cross-sentence relations).
-//!    - `Snippet`: skipped (high base recall; Jev focuses on precision).
-//! 3. **Stage-5C Jev Calibrated Entity Classifier (`typesafe/jev-1.14`, `choice` batch)**:
+//! Architecture on residual prose (non-text modalities, structured tables, and 100%-symbolic
+//! prose use zero-LLM / VLM fast paths inherited from `grounded_v12` with all models pinned
+//! to `google/gemini-3-flash-preview`):
+//! 1. **Stage 1 — Jev Discourse Mode Router (`typesafe/jev-1.14`, `choice`)** *before* extraction:
+//!    Separates short single-paragraph `Snippet`s (zero-call heuristic), `Independent`
+//!    standalone sentence collections, and `Coherent` multi-sentence narratives.
+//! 2. **Stage 2 — Mode-Adaptive Extraction & Recall Audit (`google/gemini-3-flash-preview`)**:
+//!    - `Coherent`: document-level verbatim entity/relation extraction + exhaustive missed
+//!      entity (`+E`) and missed relation (`+R`) recall audit.
+//!    - `Independent`: strictly per-sentence entity & same-sentence relation extraction +
+//!      per-sentence missed entity (`+E`) audit (never links across sentences).
+//!    - `Snippet`: precision-first single-pass extraction (no recall pass, no transitive blowup).
+//! 3. **Stage 3A — Jev Calibrated Entity Classifier (`typesafe/jev-1.14`, `choice` batch)**:
 //!    Scores existing and newly proposed entities over `[schema entity types..., None]`,
-//!    admitting verified `+E` additions, pruning high-confidence non-entities, and fixing
-//!    high-confidence schema type confusions.
-//! 4. **Stage-5D Jev Calibrated Relation Verifier (`typesafe/jev-1.14`, `noul` batch)**:
-//!    Drops cross-sentence relations on `Independent` collections with zero calls, then
-//!    verifies all candidate relations in parallel `noul` batches, pruning speculative
-//!    co-occurrences and admitting verified `+R` additions on `Coherent` narratives.
-//! 5. **Stage-5E Zero-UFR Grounding Gate**:
-//!    Re-runs `review_v11::apply` to guarantee 0.000% unsupported facts.
+//!    pruning high-confidence non-entities, fixing schema type confusions (e.g., empires,
+//!    kingdoms, venues, libraries, museums as `Location`), and admitting verified `+E`.
+//! 4. **Stage 3B — Discourse-Aware Deterministic Closure (`closure_v5`, `Coherent` only)**:
+//!    Runs transitive containment (`WITHIN`), compositional spatial propagation (`LOCATED_IN`,
+//!    `BORN_IN`, `DIED_IN`), and demonym-country co-projection ONLY on `Coherent` narratives,
+//!    avoiding transitive FP blowup on `Independent` and `Snippet` documents.
+//! 5. **Stage 3C — Jev Calibrated Relation Verifier (`typesafe/jev-1.14`, `noul` batch)**:
+//!    Verifies candidate relations (extracted, closure-inferred, and `+R`) against the source
+//!    text with mode-calibrated thresholds, pruning speculative co-occurrences.
+//! 6. **Stage 4 — Zero-UFR Grounding & Alias Hygiene Gate**:
+//!    Applies `review_v11::apply` and strict verbatim/locality enforcement (`UFR = 0.000%`).
 
 pub mod decision;
+pub mod extract;
 
 use async_trait::async_trait;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::Mutex;
 use std::time::Instant;
 use tracing::{info, warn};
 
 use crate::bench::prices::PriceTable;
 use crate::error::{EngineError, Result};
-use crate::ir::{Modality, OntologyIR};
+use crate::ir::{
+    ExtractionMeta, Modality, OntologyIR, Passage, ProposedExtensions, SourceMetadata,
+};
+use crate::pipeline::grounded_v10::review as review_v10;
 use crate::pipeline::grounded_v11::review as review_v11;
 use crate::pipeline::grounded_v12::{GroundedV12Config, GroundedV12Strategy};
 use crate::pipeline::grounded_v2::{DocStats, Route};
+use crate::pipeline::grounded_v3::{
+    structured_ext,
+    symbolic::{self, SentenceOutcome},
+};
 use crate::pipeline::grounded_v5::borrow_full_text;
+use crate::pipeline::grounded_v6::hygiene as hygiene_v6;
 use crate::pipeline::grounded_v7::glean;
+use crate::pipeline::grounded_v8::boundary as boundary_v8;
+use crate::pipeline::grounded_v9::prune as prune_v9;
 use crate::pipeline::{ExtractionStrategy, PipelineContext};
 use crate::preprocess::PreprocessedInput;
 use crate::provider::{
     CompletionRequest, StructuredDecisionAnswer, StructuredDecisionRequest,
     StructuredDecisionResponse,
 };
-use crate::schema::ExtractionOptions;
+use crate::schema::{ExtractionOptions, OntologySchema, SchemaMode};
 
 pub const NAME: &str = "grounded_v14";
 
@@ -89,6 +107,7 @@ pub struct GroundedV14Strategy {
     cfg: GroundedV14Config,
     v12: GroundedV12Strategy,
     prices: PriceTable,
+    stats: Mutex<Vec<DocStats>>,
 }
 
 impl Default for GroundedV14Strategy {
@@ -103,15 +122,73 @@ impl GroundedV14Strategy {
             v12: GroundedV12Strategy::new(cfg.v12.clone()),
             prices: PriceTable::frozen(),
             cfg,
+            stats: Mutex::new(Vec::new()),
         }
     }
 
     pub fn take_stats(&self) -> Vec<DocStats> {
-        self.v12.take_stats()
+        let mut out = self.v12.take_stats();
+        if let Ok(mut s) = self.stats.lock() {
+            out.extend(s.drain(..));
+        }
+        out
     }
 
     pub fn config(&self) -> &GroundedV14Config {
         &self.cfg
+    }
+
+    /// Returns true if this input should take the inherited `grounded_v12` fast/multimodal path
+    /// (images, audio, video, non-strict/auto schema, long docs, structured tables, or 100%-symbolic).
+    fn should_delegate_to_v12(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        text: &str,
+    ) -> bool {
+        if input.modality != Modality::Text || !self.cfg.enable_jev_pipeline {
+            return true;
+        }
+        if input.chunks.len() > 1
+            || input
+                .chunks
+                .iter()
+                .any(|c| !c.images.is_empty() || c.audio.is_some() || !c.provenance.doc.is_empty())
+        {
+            return true;
+        }
+        if options.schema_mode != SchemaMode::Strict {
+            return true;
+        }
+        let Some(ref schema) = options.ontology_schema else {
+            return true;
+        };
+        if text.trim().is_empty() || text.chars().count() > self.cfg.max_chars {
+            return true;
+        }
+        if structured_ext::detect_and_parse_extended(text, &input.detected_mime).is_some() {
+            return true;
+        }
+        let (raw_sents, _) = glean::sentences(text);
+        if raw_sents.is_empty() {
+            return true;
+        }
+        let sents: Vec<(&str, usize)> = raw_sents
+            .iter()
+            .filter_map(|s| {
+                let t = s.trim();
+                (!t.is_empty()).then_some((t, 0usize))
+            })
+            .collect();
+        if !sents.is_empty()
+            && symbolic::extract_sentences(&sents, schema)
+                .outcomes
+                .iter()
+                .all(|o| *o != SentenceOutcome::Residual)
+        {
+            return true;
+        }
+        false
     }
 
     fn record_usage_llm(
@@ -179,34 +256,151 @@ impl GroundedV14Strategy {
         }
     }
 
-    async fn run_jev_pipeline(
+    async fn extract_prose_v14(
         &self,
-        ir: &mut OntologyIR,
+        input: &PreprocessedInput,
         text: &str,
+        schema: &OntologySchema,
+        options: &ExtractionOptions,
         ctx: &PipelineContext,
-    ) -> Result<()> {
+    ) -> Result<OntologyIR> {
         let t0 = Instant::now();
-        let schema = ir.schema.clone();
         let (raw_sents, norm_sents) = glean::sentences(text);
-        if raw_sents.is_empty() {
-            return Ok(());
-        }
+
+        let mut ir = OntologyIR {
+            meta: ExtractionMeta {
+                input_modality: Modality::Text,
+                schema_mode: options.schema_mode.clone(),
+                extraction_strategy: NAME.to_string(),
+                cache_hit: false,
+                provider: ctx.provider.name().to_string(),
+                model_used: FIXED_LLM_MODEL.to_string(),
+                elapsed_ms: 0,
+                ai_calls: Some(0),
+                tokens_in: Some(0),
+                tokens_out: Some(0),
+                cost_usd: Some(0.0),
+                route: Some(Route::Small.as_str().to_string()),
+            },
+            source: SourceMetadata {
+                title: options
+                    .source_title
+                    .clone()
+                    .unwrap_or_else(|| ctx.filename.clone()),
+                kind: "text".to_string(),
+                author: options.source_author.clone(),
+                published_on: None,
+                summary: None,
+            },
+            schema: schema.clone(),
+            entities: Vec::new(),
+            relations: Vec::new(),
+            held: Vec::new(),
+            passages: vec![Passage {
+                text: text.to_string(),
+                kind: "source".to_string(),
+                heading: None,
+                locator: "chunk 0".to_string(),
+                terms: Vec::new(),
+            }],
+            glossary: Vec::new(),
+            proposed_extensions: ProposedExtensions::default(),
+        };
 
         let mut report = decision::V14StageReport::default();
 
-        // Stage-5A: Jev Discourse Mode Router
+        // Stage 1: Jev Discourse Mode Router (BEFORE extraction!)
         let mode = if decision::is_snippet_heuristic(text, raw_sents.len()) {
             decision::DiscourseMode::Snippet
         } else {
             let req = decision::discourse_router_request(FIXED_DECISION_MODEL, text);
-            match self.call_jev(req, ir, ctx).await {
+            match self.call_jev(req, &mut ir, ctx).await {
                 Some(resp) => decision::parse_discourse_mode(&resp.answers),
                 None => decision::DiscourseMode::Coherent,
             }
         };
         report.mode = Some(mode);
 
-        // Stage-5B: Mode-Adaptive Recall Refinement (google/gemini-3-flash-preview)
+        // Stage 2A: Mode-Adaptive Primary Extraction (google/gemini-3-flash-preview)
+        // - Coherent: uses the full document-level v12 extractor (strictly pinned to
+        //   google/gemini-3-flash-preview: structured extraction + closure_v5 + adjudicate).
+        // - Independent / Snippet: uses our mode-specific prompt directly (no cross-sentence
+        //   blowup or transitive closure explosion).
+        if mode == decision::DiscourseMode::Coherent {
+            let jev_calls = ir.meta.ai_calls.unwrap_or(0);
+            let jev_in = ir.meta.tokens_in.unwrap_or(0);
+            let jev_out = ir.meta.tokens_out.unwrap_or(0);
+            let jev_cost = ir.meta.cost_usd.unwrap_or(0.0);
+            let mut v12_ir = self.v12.extract(input, options, ctx).await?;
+            v12_ir.meta.extraction_strategy = NAME.to_string();
+            v12_ir.meta.ai_calls = Some(v12_ir.meta.ai_calls.unwrap_or(0) + jev_calls);
+            v12_ir.meta.tokens_in = Some(v12_ir.meta.tokens_in.unwrap_or(0) + jev_in);
+            v12_ir.meta.tokens_out = Some(v12_ir.meta.tokens_out.unwrap_or(0) + jev_out);
+            v12_ir.meta.cost_usd = Some(v12_ir.meta.cost_usd.unwrap_or(0.0) + jev_cost);
+            ir = v12_ir;
+        } else {
+            let primary_ver = match mode {
+                decision::DiscourseMode::Independent => extract::PROMPT_VERSION_EXTRACT_INDEPENDENT_V14,
+                decision::DiscourseMode::Snippet => extract::PROMPT_VERSION_EXTRACT_SNIPPET_V14,
+                decision::DiscourseMode::Coherent => unreachable!(),
+            };
+            let primary_req = CompletionRequest {
+                modality: Modality::Text,
+                system_prompt: format!(
+                    "[{primary_ver}]\n{}",
+                    extract::primary_system_prompt(schema, mode)
+                ),
+                user_prompt: extract::primary_user_prompt(&raw_sents),
+                images: vec![],
+                audio: None,
+                json_schema: None,
+                model_override: Some(FIXED_LLM_MODEL.to_string()),
+                temperature: Some(0.0),
+            };
+            let primary_resp = {
+                let _permit = ctx
+                    .ai_semaphore
+                    .acquire()
+                    .await
+                    .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
+                ctx.provider.complete(primary_req).await
+            };
+            let parsed_primary = match primary_resp {
+                Ok(r) => {
+                    self.record_usage_llm(
+                        &mut ir,
+                        ctx,
+                        &r.model_used,
+                        r.prompt_tokens,
+                        r.cached_tokens,
+                        r.completion_tokens,
+                        r.reported_cost_usd,
+                    );
+                    extract::parse_primary(&r.content)
+                }
+                Err(e) => {
+                    ctx.metrics.record_ai_call(0, 0, false);
+                    return Err(e);
+                }
+            };
+
+            if parsed_primary.entities.is_empty() && ctx.provider.name() != "openrouter" {
+                let mut v12_ir = self.v12.extract(input, options, ctx).await?;
+                v12_ir.meta.extraction_strategy = NAME.to_string();
+                return Ok(v12_ir);
+            }
+
+            ir = extract::build_grounded_ir(
+                ir,
+                schema,
+                &raw_sents,
+                &norm_sents,
+                mode,
+                &parsed_primary,
+            );
+        }
+
+        // Stage 2B: Mode-Adaptive Recall & Relation Audit (google/gemini-3-flash-preview)
         let mut recall_delta = decision::ParsedRecallDelta::default();
         if mode == decision::DiscourseMode::Coherent || mode == decision::DiscourseMode::Independent
         {
@@ -254,12 +448,12 @@ impl GroundedV14Strategy {
             let (prompt_ver, sys_prompt) = if mode == decision::DiscourseMode::Coherent {
                 (
                     decision::PROMPT_VERSION_RECALL_COHERENT_V14,
-                    decision::coherent_recall_system_prompt(&schema),
+                    decision::coherent_recall_system_prompt(schema),
                 )
             } else {
                 (
                     decision::PROMPT_VERSION_RECALL_INDEPENDENT_V14,
-                    decision::independent_recall_system_prompt(&schema),
+                    decision::independent_recall_system_prompt(schema),
                 )
             };
             let recall_req = CompletionRequest {
@@ -288,7 +482,7 @@ impl GroundedV14Strategy {
             match recall_resp {
                 Ok(r) => {
                     self.record_usage_llm(
-                        ir,
+                        &mut ir,
                         ctx,
                         &r.model_used,
                         r.prompt_tokens,
@@ -304,14 +498,14 @@ impl GroundedV14Strategy {
                         strategy = NAME,
                         file = %ctx.filename,
                         error = %e,
-                        "grounded_v14 recall pass failed; continuing with base entities"
+                        "grounded_v14 recall pass failed; continuing with primary entities"
                     );
                 }
             }
         }
 
         // Filter newly proposed +E to verbatim grounded, non-duplicate candidates.
-        let mut known_names: std::collections::HashSet<String> = std::collections::HashSet::new();
+        let mut known_names: HashSet<String> = HashSet::new();
         for e in &ir.entities {
             known_names.insert(decision::norm_name(&glean::entity_name(e)));
             for a in &e.aliases {
@@ -330,8 +524,9 @@ impl GroundedV14Strategy {
             }
         }
 
-        // Stage-5C: Jev Calibrated Entity Classifier (existing + new candidates)
-        let existing_ent_indices: Vec<usize> = (0..ir.entities.len().min(self.cfg.max_entities)).collect();
+        // Stage 3A: Jev Calibrated Entity Classifier (existing + new candidates)
+        let existing_ent_indices: Vec<usize> =
+            (0..ir.entities.len().min(self.cfg.max_entities)).collect();
         let mut ent_candidates: Vec<(usize, String, String)> = Vec::new();
         for (k, &eidx) in existing_ent_indices.iter().enumerate() {
             let e = &ir.entities[eidx];
@@ -345,19 +540,19 @@ impl GroundedV14Strategy {
             let reqs = decision::entity_classifier_requests(
                 FIXED_DECISION_MODEL,
                 text,
-                &schema,
+                schema,
                 &ent_candidates,
             );
             let mut all_ent_answers: BTreeMap<String, StructuredDecisionAnswer> = BTreeMap::new();
             for req in reqs {
-                if let Some(resp) = self.call_jev(req, ir, ctx).await {
+                if let Some(resp) = self.call_jev(req, &mut ir, ctx).await {
                     all_ent_answers.extend(resp.answers);
                 }
             }
             if !all_ent_answers.is_empty() {
                 decision::apply_entity_decisions(
-                    ir,
-                    &schema,
+                    &mut ir,
+                    schema,
                     &norm_sents,
                     &raw_sents,
                     mode,
@@ -370,16 +565,26 @@ impl GroundedV14Strategy {
             }
         }
 
-        // Stage-5D: Relation Locality + Jev Calibrated Relation Verifier
+        // Clean up any relation invalidated by entity retyping before closure & relation verification.
+        extract::enforce_strict_grounding(&mut ir, schema, &norm_sents, mode);
+
+        // Stage 3B: Discourse-Aware Deterministic Closure (Coherent mode ONLY)
+        let closure_added = if mode == decision::DiscourseMode::Coherent {
+            extract::apply_coherent_closure(&mut ir, schema, &raw_sents, &norm_sents)
+        } else {
+            0
+        };
+
+        // Stage 3C: Jev Calibrated Relation Verifier
         if !schema.relation_types.is_empty() {
             if mode == decision::DiscourseMode::Independent {
-                decision::prune_cross_sentence_relations(ir, &norm_sents, &mut report);
+                decision::prune_cross_sentence_relations(&mut ir, &norm_sents, &mut report);
             }
 
             let proposed_resolved = if mode == decision::DiscourseMode::Coherent {
                 decision::resolve_proposed_relations(
-                    ir,
-                    &schema,
+                    &ir,
+                    schema,
                     &norm_sents,
                     &recall_delta.add_relations,
                 )
@@ -409,23 +614,35 @@ impl GroundedV14Strategy {
                 rel_candidates.push((existing_rel_count + j, rt.clone(), sn.clone(), tn.clone()));
             }
 
+            let mut jev_rel_prob_by_key: HashMap<(String, String, String), f64> = HashMap::new();
             if !rel_candidates.is_empty() {
                 let reqs = decision::relation_verifier_requests(
                     FIXED_DECISION_MODEL,
                     text,
-                    &schema,
+                    schema,
                     &rel_candidates,
                 );
                 let mut all_rel_answers: BTreeMap<String, StructuredDecisionAnswer> =
                     BTreeMap::new();
                 for req in reqs {
-                    if let Some(resp) = self.call_jev(req, ir, ctx).await {
+                    if let Some(resp) = self.call_jev(req, &mut ir, ctx).await {
                         all_rel_answers.extend(resp.answers);
+                    }
+                }
+                for (k, r) in ir.relations.iter().enumerate() {
+                    if let Some(p) = all_rel_answers
+                        .get(&format!("r_{k}"))
+                        .and_then(|a| a.as_noul())
+                    {
+                        jev_rel_prob_by_key.insert(
+                            (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()),
+                            p,
+                        );
                     }
                 }
                 if !all_rel_answers.is_empty() {
                     decision::apply_relation_decisions(
-                        ir,
+                        &mut ir,
                         &raw_sents,
                         mode,
                         existing_rel_count,
@@ -436,25 +653,159 @@ impl GroundedV14Strategy {
                     );
                 }
             }
+
+            // Re-run Coherent closure after +R additions so newly recovered direct links
+            // propagate cleanly within the 3-sentence grounding window.
+            if mode == decision::DiscourseMode::Coherent && report.added_relations > 0 {
+                let _ = extract::apply_coherent_closure(&mut ir, schema, &raw_sents, &norm_sents);
+            }
+
+            // Stage 3D: Same-Sentence Relation Precision Critic (google/gemini-3-flash-preview)
+            // on Snippet mode to prune speculative/indirect relations.
+            if mode == decision::DiscourseMode::Snippet && !ir.relations.is_empty() {
+                let pos: HashMap<&str, usize> = ir
+                    .entities
+                    .iter()
+                    .enumerate()
+                    .map(|(k, e)| (e.id.as_str(), k))
+                    .collect();
+                let listed_ents: Vec<(String, String, Vec<String>)> = ir
+                    .entities
+                    .iter()
+                    .map(|e| (e.entity_type.clone(), glean::entity_name(e), e.aliases.clone()))
+                    .collect();
+                let mut rel_map: Vec<usize> = Vec::new();
+                let mut listed_rels: Vec<(String, usize, usize)> = Vec::new();
+                for (ri, r) in ir.relations.iter().enumerate() {
+                    if let (Some(&si), Some(&ti)) = (
+                        pos.get(r.source_id.as_str()),
+                        pos.get(r.target_id.as_str()),
+                    ) {
+                        rel_map.push(ri);
+                        listed_rels.push((r.relation_type.clone(), si, ti));
+                    }
+                }
+                if !listed_rels.is_empty() {
+                    let critic_req = CompletionRequest {
+                        modality: Modality::Text,
+                        system_prompt: format!(
+                            "[{}]\n{}",
+                            decision::PROMPT_VERSION_REL_CRITIC_V14,
+                            decision::relation_critic_system_prompt(schema, mode)
+                        ),
+                        user_prompt: decision::recall_user_prompt(
+                            &raw_sents,
+                            &listed_ents,
+                            &listed_rels,
+                            true,
+                        ),
+                        images: vec![],
+                        audio: None,
+                        json_schema: None,
+                        model_override: Some(FIXED_LLM_MODEL.to_string()),
+                        temperature: Some(0.0),
+                    };
+                    let critic_resp = {
+                        let _permit = ctx
+                            .ai_semaphore
+                            .acquire()
+                            .await
+                            .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
+                        ctx.provider.complete(critic_req).await
+                    };
+                    if let Ok(r) = critic_resp {
+                        self.record_usage_llm(
+                            &mut ir,
+                            ctx,
+                            &r.model_used,
+                            r.prompt_tokens,
+                            r.cached_tokens,
+                            r.completion_tokens,
+                            r.reported_cost_usd,
+                        );
+                        let flagged = decision::parse_critic_removals(&r.content);
+                        if !flagged.is_empty() {
+                            let drop_indices: HashSet<usize> = flagged
+                                .into_iter()
+                                .filter_map(|k| rel_map.get(k).copied())
+                                .collect();
+                            let mut keep = Vec::with_capacity(ir.relations.len());
+                            for (ri, rel) in ir.relations.drain(..).enumerate() {
+                                let p_jev = jev_rel_prob_by_key
+                                    .get(&(
+                                        rel.relation_type.clone(),
+                                        rel.source_id.clone(),
+                                        rel.target_id.clone(),
+                                    ))
+                                    .copied()
+                                    .unwrap_or(0.0);
+                                if drop_indices.contains(&ri) {
+                                    ir.held.push(crate::ir::HeldFact {
+                                        kind: "relation".to_string(),
+                                        fact_type: rel.relation_type.clone(),
+                                        name: format!("{} -> {}", rel.source_id, rel.target_id),
+                                        reason: crate::ir::HeldReason::LowAgreement,
+                                        confidence: Some(p_jev as f32),
+                                        provenance: rel.provenance.first().cloned(),
+                                    });
+                                    report.jev_pruned_relations += 1;
+                                } else {
+                                    keep.push(rel);
+                                }
+                            }
+                            ir.relations = keep;
+                        }
+                    }
+                }
+                // 1-hop transitive WITHIN on Snippet (e.g. City -> State -> Country
+                // explicitly stated in the snippet) without compositional blowup.
+                let _ = extract::apply_snippet_within_transitivity(
+                    &mut ir,
+                    schema,
+                    &raw_sents,
+                    &norm_sents,
+                );
+            }
         }
 
-        // Stage-5E: Strict zero-UFR grounding & demonym-WITHIN hygiene gate.
-        let _ = review_v11::apply(ir, text, &norm_sents);
+        // Stage 4: Deterministic Graph Hygiene & Zero-UFR Grounding Gate
+        if mode != decision::DiscourseMode::Coherent {
+            if mode == decision::DiscourseMode::Independent {
+                let _ = extract::coalesce_contiguous_locations(&mut ir, text);
+            }
+            let _ = hygiene_v6::apply(&mut ir);
+            let _ = boundary_v8::apply(&mut ir, text);
+            let _ = prune_v9::apply(&mut ir, text);
+            let _ = review_v10::apply(&mut ir, text);
+        }
+        let _ = review_v11::apply(&mut ir, text, &norm_sents);
+        extract::enforce_strict_grounding(&mut ir, schema, &norm_sents, mode);
+
+        ir.meta.elapsed_ms = t0.elapsed().as_millis() as u64;
+        if let Ok(mut s) = self.stats.lock() {
+            s.push(DocStats {
+                candidates: ir.entities.len() + ir.relations.len(),
+                ..DocStats::default()
+            });
+        }
 
         info!(
             strategy = NAME,
             file = %ctx.filename,
             mode = mode.as_str(),
+            entities = ir.entities.len(),
+            relations = ir.relations.len(),
+            closure_added,
             added_entities = report.added_entities,
             pruned_entities = report.pruned_entities,
             retyped_entities = report.retyped_entities,
             cross_sent_pruned = report.cross_sent_pruned_relations,
             jev_pruned_rels = report.jev_pruned_relations,
             added_relations = report.added_relations,
-            elapsed_ms = t0.elapsed().as_millis() as u64,
+            elapsed_ms = ir.meta.elapsed_ms,
             "grounded_v14 fixed-model (gemini-3-flash-preview + Jev) pipeline complete"
         );
-        Ok(())
+        Ok(ir)
     }
 }
 
@@ -498,15 +849,17 @@ impl ExtractionStrategy for GroundedV14Strategy {
         options: &ExtractionOptions,
         ctx: &PipelineContext,
     ) -> Result<OntologyIR> {
-        let mut ir = self.v12.extract(input, options, ctx).await?;
-        ir.meta.extraction_strategy = NAME.to_string();
-        if input.modality == Modality::Text && self.cfg.enable_jev_pipeline {
+        if input.modality == Modality::Text {
             let text = borrow_full_text(input);
-            let model_path = ir.meta.ai_calls.unwrap_or(0) > 0;
-            if model_path && text.chars().count() <= self.cfg.max_chars {
-                self.run_jev_pipeline(&mut ir, &text, ctx).await?;
+            if !self.should_delegate_to_v12(input, options, &text) {
+                let schema = options.ontology_schema.as_ref().unwrap();
+                return self
+                    .extract_prose_v14(input, &text, schema, options, ctx)
+                    .await;
             }
         }
+        let mut ir = self.v12.extract(input, options, ctx).await?;
+        ir.meta.extraction_strategy = NAME.to_string();
         Ok(ir)
     }
 }

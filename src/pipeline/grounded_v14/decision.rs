@@ -22,14 +22,17 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::ir::{Entity, HeldFact, HeldReason, Modality, OntologyIR, Provenance, Relation};
+use crate::pipeline::grounded_v4::closure::canonicalize_person_name;
+use crate::pipeline::grounded_v6::hygiene::strip_initial_suffix;
 use crate::pipeline::grounded_v7::glean::{self, entity_name, MAX_SENTENCE_GAP};
 use crate::provider::{
     StructuredDecisionAnswer, StructuredDecisionQuestion, StructuredDecisionRequest,
 };
 use crate::schema::OntologySchema;
 
-pub const PROMPT_VERSION_RECALL_COHERENT_V14: &str = "grounded-v14.1-recall-coherent";
-pub const PROMPT_VERSION_RECALL_INDEPENDENT_V14: &str = "grounded-v14.1-recall-independent";
+pub const PROMPT_VERSION_RECALL_COHERENT_V14: &str = "grounded-v14.3-recall-coherent";
+pub const PROMPT_VERSION_RECALL_INDEPENDENT_V14: &str = "grounded-v14.3-recall-independent";
+pub const PROMPT_VERSION_REL_CRITIC_V14: &str = "grounded-v14.5-rel-critic";
 pub const JEV_BATCH_SIZE: usize = 20;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -142,6 +145,68 @@ Or `NONE` if nothing is missing.\n",
     s
 }
 
+/// System prompt for Stage-3D Same-Sentence Relation Precision Critic (`google/gemini-3-flash-preview`)
+/// on `Independent` and `Snippet` documents.
+pub fn relation_critic_system_prompt(schema: &OntologySchema, mode: DiscourseMode) -> String {
+    let mut s = String::from(
+        "You are a strict Relation Precision Auditor.\n\
+Given numbered sentences, extracted entities E1..Ek, and candidate relations R1..Rm, \
+output `-R|R<n>` for EVERY relation that should be REMOVED because it is NOT directly and explicitly \
+stated in the same sentence.\n\n\
+Schema relation types (source -> target):\n",
+    );
+    for rt in &schema.relation_types {
+        s.push_str(&format!("- {}({} -> {})", rt.name, rt.source, rt.target));
+        if let Some(ref d) = rt.description {
+            s.push_str(&format!(": {d}"));
+        }
+        s.push('\n');
+    }
+    s.push_str(
+        "\nRemove `-R|R<n>` if:\n\
+1. The relation is merely inferred from co-occurrence (e.g., an org or person mentioned in the same sentence \
+as a country/city without explicitly stating `LOCATED_IN`, `CITIZEN_OF`, `BORN_IN`, or `FOUNDED_BY`).\n\
+2. The relation has the wrong relation type or reversed direction.\n\
+3. The two entities are not directly linked by that predicate in the sentence.\n",
+    );
+    if mode == DiscourseMode::Snippet {
+        s.push_str(
+            "4. The relation is a redundant indirect/transitive containment jump or a background biographical \
+detail not directly asserted as a primary relation of the snippet.\n",
+        );
+    }
+    s.push_str(
+        "\nKEEP relations that ARE explicitly stated in the sentence (e.g., explicit membership/employment \
+`WORKS_FOR`, explicit coalition/sub-unit `SUBSIDIARY_OF`, explicit `City, Country` or `in X` `WITHIN`, \
+explicit `based/located in` `LOCATED_IN`, explicit nationality `CITIZEN_OF`).\n\
+\nOutput ONLY lines of the form:\n\
+-R|R<n>\n\
+Or `OK` if all candidate relations are explicitly stated.\n",
+    );
+    s
+}
+
+/// Parse `-R|R<n>` indices (0-based) from Stage-3D Relation Precision Critic output.
+pub fn parse_critic_removals(raw: &str) -> HashSet<usize> {
+    let mut out = HashSet::new();
+    for line in raw.lines() {
+        let l = line.trim().trim_start_matches(['*', '`', ' ']).trim();
+        if l.is_empty() || l.eq_ignore_ascii_case("OK") || l.eq_ignore_ascii_case("NONE") {
+            continue;
+        }
+        let parts: Vec<&str> = l.split('|').map(str::trim).collect();
+        if parts.len() >= 2 && parts[0] == "-R" {
+            let num = parts[1].trim().trim_start_matches(['R', 'r']);
+            if let Ok(n) = num.parse::<usize>() {
+                if n > 0 {
+                    out.insert(n - 1);
+                }
+            }
+        }
+    }
+    out
+}
+
 /// System prompt for `Independent` mode per-sentence entity recall (`google/gemini-3-flash-preview`).
 pub fn independent_recall_system_prompt(schema: &OntologySchema) -> String {
     let mut s = String::from(
@@ -242,16 +307,18 @@ pub fn parse_recall_delta(raw: &str) -> ParsedRecallDelta {
 }
 
 fn entity_type_criterion(name: &str, desc: Option<&str>) -> String {
-    if let Some(d) = desc {
-        if !d.trim().is_empty() {
-            return d.trim().to_string();
-        }
-    }
     match name {
-        "Person" => "A named human individual or fictional character.".to_string(),
-        "Organization" => "A named company, political party, government body, university, military unit, band, sports team, or institution.".to_string(),
-        "Location" => "A named geographic place, country, city, state, region, facility, landmark, or nationality/demonym.".to_string(),
-        _ => format!("A named entity of type {name}."),
+        "Person" => "A named human individual, fictional character, or named solo musical artist (not a generic noun, title, or band).".to_string(),
+        "Organization" => "A named company, political party, government body, ministry, law-enforcement agency, university, military unit, band, sports team, museum/cultural institution, or organization (NOT a geographic place, country, historical kingdom, or empire).".to_string(),
+        "Location" => "A named geographic place, country, city, state, region, historical empire or kingdom, landmark, arena/station, or nationality/demonym.".to_string(),
+        _ => {
+            if let Some(d) = desc {
+                if !d.trim().is_empty() {
+                    return d.trim().to_string();
+                }
+            }
+            format!("A named entity of type {name}.")
+        }
     }
 }
 
@@ -364,16 +431,16 @@ pub struct DecisionThresholds {
 impl Default for DecisionThresholds {
     fn default() -> Self {
         Self {
-            new_entity_min_prob: 0.88,
-            new_entity_max_none_prob: 0.10,
+            new_entity_min_prob: 0.80,
+            new_entity_max_none_prob: 0.15,
             existing_entity_drop_coherent: 0.85,
-            existing_entity_drop_independent: 0.85,
-            existing_entity_drop_snippet: 0.45,
-            entity_retype_min_prob: 0.90,
+            existing_entity_drop_independent: 0.78,
+            existing_entity_drop_snippet: 0.20,
+            entity_retype_min_prob: 0.85,
             existing_rel_keep_coherent: 0.12,
-            existing_rel_keep_independent: 0.40,
-            existing_rel_keep_snippet: 0.55,
-            new_rel_min_prob: 0.45,
+            existing_rel_keep_independent: 0.92,
+            existing_rel_keep_snippet: 0.60,
+            new_rel_min_prob: 0.25,
         }
     }
 }
@@ -557,7 +624,7 @@ pub fn apply_entity_decisions(
             if e.entity_type != choice {
                 let p_new = probs.get(choice).copied().unwrap_or(0.0);
                 let p_old = probs.get(&e.entity_type).copied().unwrap_or(0.0);
-                if p_new >= thresholds.entity_retype_min_prob && p_old <= 0.08 {
+                if p_new >= thresholds.entity_retype_min_prob && p_old <= 0.15 {
                     e.entity_type = choice.to_string();
                     report.retyped_entities += 1;
                 }
@@ -601,16 +668,6 @@ pub fn apply_entity_decisions(
         {
             continue;
         }
-        let nn = norm_name(name);
-        if nn.is_empty() || !known_names.insert(nn) {
-            continue;
-        }
-        if is_nested_in_existing(norm_sents, name, &ir.entities) {
-            continue;
-        }
-        let Some(sidx) = is_grounded_name(norm_sents, name) else {
-            continue;
-        };
         let final_ty = if valid_types.contains(choice) {
             choice.to_string()
         } else if valid_types.contains(proposed_ty.as_str()) {
@@ -618,8 +675,31 @@ pub fn apply_entity_decisions(
         } else {
             continue;
         };
+        let mut clean_name = name.clone();
+        if final_ty == "Person" {
+            if let Some(stripped) = strip_initial_suffix(&clean_name) {
+                if is_grounded_name(norm_sents, &stripped).is_some() {
+                    clean_name = stripped;
+                }
+            } else {
+                let (canon, removed) = canonicalize_person_name(&final_ty, &clean_name);
+                if removed > 0 && is_grounded_name(norm_sents, &canon).is_some() {
+                    clean_name = canon;
+                }
+            }
+        }
+        let nn = norm_name(&clean_name);
+        if nn.is_empty() || !known_names.insert(nn) {
+            continue;
+        }
+        if is_nested_in_existing(norm_sents, &clean_name, &ir.entities) {
+            continue;
+        }
+        let Some(sidx) = is_grounded_name(norm_sents, &clean_name) else {
+            continue;
+        };
         let mut props = BTreeMap::new();
-        props.insert("name".to_string(), serde_json::Value::String(name.clone()));
+        props.insert("name".to_string(), serde_json::Value::String(clean_name));
         let mut id = format!("ent_v14_{next_ent_num}");
         while ir.entities.iter().any(|e| e.id == id) {
             next_ent_num += 1;

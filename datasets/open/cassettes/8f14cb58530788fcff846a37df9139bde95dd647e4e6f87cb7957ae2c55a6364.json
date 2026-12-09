@@ -1,0 +1,13 @@
+{
+  "key": "8f14cb58530788fcff846a37df9139bde95dd647e4e6f87cb7957ae2c55a6364",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cfe00cad9d933eff5c414d2f9a969fddeea95242dc2ebc362e2e357dd4b2415",
+  "content": "E|Location|벨기에\nE|Organization|루뱅대학\nE|Person|프랑크 베옌스\nE|Location|영국\nE|Organization|인디펜던트\nR|LOCATED_IN|루뱅대학|벨기에\nR|WORKS_FOR|프랑크 베옌스|루뱅대학\nE|Person|케리\nE|Location|워싱턴DC\nE|Organization|국무부\nE|Person|윤병세\nE|Organization|외교부\nR|LOCATED_IN|국무부|워싱턴DC\nR|WORKS_FOR|케리|국무부\nR|WORKS_FOR|윤병세|외교부\nE|Person|최세윤\nE|Location|울주\nE|Person|브라이언 키니\nE|Person|A씨\nE|Location|일본\nE|Location|교토\nE|Person|B씨\nR|WITHIN|교토|일본",
+  "prompt_tokens": 1074,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 1909,
+  "reported_cost_usd": 0.001188,
+  "recorded_at": "2026-12-09T12:43:28.360252+00:00"
+}

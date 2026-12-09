@@ -1,0 +1,13 @@
+{
+  "key": "56c45bd58af2cd94d70f55720d170a63fb5cf9f41cd1fff618fc6030e81e30c5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ee33c4ced0b062658ae6f61460c833a795bc485881769deec611150e70be08bb",
+  "content": "E|Organization|입센 로랑\nE|Location|한국\nR|LOCATED_IN|입센 로랑|한국\n\nE|Organization|입센 로랑\n\nE|Location|여수\nE|Location|거문도\nE|Location|몽골\nE|Organization|그랜드포춘1호\nE|Location|북한\nR|WITHIN|거문도|여수\n\nE|Person|A씨\n\nE|Location|한국\n\nE|Organization|서울시립미술관\nE|Location|서울시\nR|LOCATED_IN|서울시립미술관|서울시",
+  "prompt_tokens": 1070,
+  "cached_tokens": 0,
+  "completion_tokens": 137,
+  "latency_ms": 1960,
+  "reported_cost_usd": 0.000946,
+  "recorded_at": "2026-12-09T12:43:24.799850+00:00"
+}

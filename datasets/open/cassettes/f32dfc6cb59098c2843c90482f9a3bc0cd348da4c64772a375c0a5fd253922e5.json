@@ -1,0 +1,13 @@
+{
+  "key": "f32dfc6cb59098c2843c90482f9a3bc0cd348da4c64772a375c0a5fd253922e5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "341818e4a54684f3ada0548a8e72bc06eba9edf981d92f351744399bbf2035bc",
+  "content": "E|Person|Bocelli\nE|Location|The O2 Arena\nE|Location|London\nE|Location|Manchester Arena\nE|Location|Manchester\nE|Location|3Arena\nE|Location|Dublin\nR|WITHIN|The O2 Arena|London\nR|WITHIN|Manchester Arena|Manchester\nR|WITHIN|3Arena|Dublin\nE|Person|Squarepusher\nE|Organization|Warp Records\nR|WORKS_FOR|Squarepusher|Warp Records\nE|Person|Wolfgang Amadeus Mozart\nE|Organization|Academy of Country Music\nE|Organization|Country Music Association|CMA\nE|Organization|American Music Awards\nE|Organization|People's Choice Awards\nE|Organization|ABBA\nE|Person|Evan Dando\nE|Organization|Lemonheads\nE|Person|Sinéad O 'Connor\nE|Organization|Boyzone\nE|Person|Stephen Gately\nE|Person|Tanita Tikaram\nE|Organization|Blancmange\nE|Person|Steven Wilson\nR|WORKS_FOR|Evan Dando|Lemonheads\nR|WORKS_FOR|Stephen Gately|Boyzone",
+  "prompt_tokens": 1173,
+  "cached_tokens": 0,
+  "completion_tokens": 256,
+  "latency_ms": 2378,
+  "reported_cost_usd": 0.0013545,
+  "recorded_at": "2026-12-09T12:43:15.427943+00:00"
+}
