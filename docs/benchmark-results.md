@@ -240,6 +240,45 @@ cargo run --release --bin ontology_bench -- --live --include-v1 --budget-usd 6 -
 cargo run --release --bin ontology_bench -- --compare --write --gold datasets/open/manifest.json --cassettes datasets/open/cassettes
 ```
 
+### 0-open.1 `grounded_v15` (experimental, not promoted)
+
+`grounded_v15` (`src/pipeline/grounded_v15`) keeps every `grounded_v14` stage and adds small post-stages on residual prose, each kept only if it raised F1 on dev. The goal was +5.0pp mean F1 over `grounded_v14` at no higher cost. It did not reach that on test, so `grounded_v14` stays the default.
+
+**Method.** The committed dev split has 34 documents, too few to tell a change from noise. `scripts/build_open_dev_ext.py` builds a 150-document extended dev split (Re-DocRED 40, KLUE-NER 30, CrossRE 40, RED-FM 40). It reads only the dev source files of the four benchmarks, plus the KLUE-NER sentences after the 40 test documents. Thresholds, rules and prompt wording were fitted on that split only, with `ontology_bench --dev-report`, which loads through `SplitPurpose::Tuning` and refuses the test split. The test split was run once, after the candidate was frozen.
+
+**Ablations (extended dev, 150 docs, 7-metric mean F1).**
+
+| Step | Dev mean F1 | Cost / doc | Kept |
+|---|---:|---:|:---:|
+| `grounded_v14` | 0.6887 | $0.002486 | baseline |
+| v14 without Stage-3 Gemini adjudication | 0.6881 | $0.002208 | no (Re-DocRED entity F1 −0.003) |
+| v14 without v7 gleaning / without v5 verify pass | 0.6825 / 0.6839 | $0.002283 / $0.002163 | no |
+| + 5B acronym aliases split into own entities (`Independent`) | 0.6914 | $0.002208 | yes |
+| + 5C Jev location sense: drop demonyms (`Independent`, P ≥ 0.95), merge same place (`Snippet`, P ≥ 0.90) | 0.7005 | $0.002225 | yes |
+| + 5A Jev pair recall and re-verification, per-mode question and thresholds | 0.7233 | $0.002289 | yes |
+| without v14's `Independent` Gemini recall audit | 0.7237 | $0.002116 | yes (pays for 5A/5C) |
+| + 5D one Gemini call selecting true relations among candidate pairs | 0.6817 | $0.002630 | no (+22 TP / +42 FP on Re-DocRED) |
+| 5A asking both the text and the world-knowledge question, probabilities averaged | +0.136 relation F1 (summed over 3 categories) vs about +0.164 for one question chosen per mode | +$0.0001 | no |
+| Final candidate (adjudication kept, `Independent` recall audit off) | **0.7252** (+3.65pp) | $0.002395 | — |
+| Both adjudication and `Independent` recall audit on | 0.7249 | $0.002568 | no (over v14 cost) |
+
+**Test (`datasets/open` v1.2.0, 200 docs, run once).** Reproduce it offline with `cargo run --release --bin ontology_bench -- --gate --candidate grounded_v15 --incumbent grounded_v14`.
+
+| Metric | `grounded_v14` | `grounded_v15` | Delta |
+|---|---:|---:|---:|
+| CrossRE entity F1 | 0.871 | 0.886 | +0.014 |
+| CrossRE relation F1 | 0.455 | 0.458 | +0.003 |
+| KLUE-NER entity F1 | 0.835 | 0.827 | −0.007 |
+| RED-FM entity F1 | 0.710 | 0.714 | +0.004 |
+| RED-FM relation F1 | 0.360 | 0.314 | −0.046 |
+| Re-DocRED entity F1 | 0.888 | 0.889 | +0.001 |
+| Re-DocRED relation F1 | 0.599 | 0.610 | +0.011 |
+| **Mean F1** | **0.6739** | **0.6710** | **−0.29pp** |
+| Unsupported facts | 0 / 2,677 | 0 / 2,724 | 0.000% UFR |
+| AI cost / doc | $0.002490 | $0.002396 | −3.8% |
+
+**What carried over and what did not.** The entity stages (5B, 5C) carried over: CrossRE entity F1 rose by 1.4pp. Re-DocRED relation F1 rose by 1.1pp from Jev pair recall on `Coherent` documents. The relation thresholds fitted for short documents did not carry over. RED-FM test has 36 gold relations, and the `Snippet` admit thresholds cost 4.6pp there. CrossRE relations gained 0.3pp on test against 7.2pp on dev. Dropping v14's `Independent` recall audit, which was neutral on dev, cost KLUE-NER 0.7pp. TypeSafe Jev separates true from false candidate relations poorly in this setting: most Re-DocRED relations v14 misses are inferred from world knowledge, and true candidates mostly score 0.1–0.7, the same range as false ones. Half of those misses also span more than the 3-sentence grounding window, so a zero-UFR strategy cannot emit them.
+
 ## 1. Overview and Test Environment (Sample Suite)
 
 | Item | Value |

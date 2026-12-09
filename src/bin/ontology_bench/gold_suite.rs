@@ -37,6 +37,7 @@ use ontology_engine::pipeline::grounded_v11::{GroundedV11Config, GroundedV11Stra
 use ontology_engine::pipeline::grounded_v12::{GroundedV12Config, GroundedV12Strategy};
 use ontology_engine::pipeline::grounded_v13::{GroundedV13Config, GroundedV13Strategy};
 use ontology_engine::pipeline::grounded_v14::{GroundedV14Config, GroundedV14Strategy};
+use ontology_engine::pipeline::grounded_v15::{GroundedV15Config, GroundedV15Strategy};
 use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
@@ -111,6 +112,7 @@ pub fn is_gold_invocation(args: &[String]) -> bool {
                 | "--worker"
                 | "--ablations"
                 | "--gate"
+                | "--dev-report"
         )
     })
 }
@@ -129,6 +131,7 @@ struct Args {
     ablations: bool,
     compare: bool,
     gate: bool,
+    dev_report: bool,
     candidate: Option<String>,
     incumbent: Option<String>,
     write_results: bool,
@@ -159,6 +162,7 @@ fn parse(args: &[String]) -> Args {
         ablations: false,
         compare: false,
         gate: false,
+        dev_report: false,
         candidate: None,
         incumbent: None,
         write_results: false,
@@ -199,6 +203,7 @@ fn parse(args: &[String]) -> Args {
             "--worker" => a.worker = true,
             "--compare" => a.compare = true,
             "--gate" => a.gate = true,
+            "--dev-report" => a.dev_report = true,
             "--candidate" => a.candidate = Some(val()),
             "--incumbent" => a.incumbent = Some(val()),
             "--write" => a.write_results = true,
@@ -236,6 +241,7 @@ fn parse(args: &[String]) -> Args {
                      \t--compare [--write] [--check]       replay v1, v2 and v3 on --gold and compare them per category (docs/open-benchmark.json)\n\
                      \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on the public benchmark (datasets/open)\n\
                      \t--live --candidate <name>            record cassettes for that one strategy on --gold\n\
+                     \t--dev-report --strategy <name> [--out <diffs.json>]  score one strategy on the dev split only (refuses test) and write per-fact diffs\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
                 );
                 std::process::exit(0);
@@ -491,6 +497,19 @@ async fn run_doc(
     }
     let v14 = Arc::new(GroundedV14Strategy::new(g14cfg));
     lane.engine.register_strategy(v14.clone());
+    let mut g15cfg = GroundedV15Config::default();
+    if let Some(t) = a.threshold {
+        g15cfg.v14.v12.v11.v10.v9.v8.v7.v6.v5.confidence_threshold = t;
+    }
+    // Dev ablations and calibration dumps only: the dev report sets these.
+    if let Ok(levers) = std::env::var("GROUNDED_V15_LEVERS") {
+        g15cfg.apply_levers(&levers);
+    }
+    if let Ok(p) = std::env::var("GROUNDED_V15_DUMP") {
+        g15cfg.dump = Some(PathBuf::from(p));
+    }
+    let v15 = Arc::new(GroundedV15Strategy::new(g15cfg));
+    lane.engine.register_strategy(v15.clone());
     // Memory window: everything the strategy allocates from here until it returns.
     let heap_base = heap::reset_peak();
     let allocs_base = heap::allocs();
@@ -545,7 +564,9 @@ async fn run_doc(
         serde_json::from_slice::<Value>(&b).map_err(|e| EngineError::Internal(e.to_string()))
     });
     let usage = lane.provider.take_usage();
-    let stats = if a.strategy == "grounded_v14" {
+    let stats = if a.strategy == "grounded_v15" {
+        v15.take_stats().pop()
+    } else if a.strategy == "grounded_v14" {
         v14.take_stats().pop()
     } else if a.strategy == "grounded_v13" {
         v13.take_stats().pop()
@@ -1240,6 +1261,46 @@ fn filter_by_threshold(outs: &[DocOutput], t: f32) -> Vec<DocOutput> {
             }
         })
         .collect()
+}
+
+/// Development diagnostics on the dev split only: per-category scores, cost, and the
+/// per-fact diffs (tp/fp/fn) written to `--out`. Loads through `SplitPurpose::Tuning`,
+/// which refuses the test split, so error analysis can never look at test documents.
+fn dev_report(a: &Args) {
+    let split = LoadedSplit::load(&a.gold, "dev", SplitPurpose::Tuning)
+        .unwrap_or_else(|e| die(&e.to_string()));
+    let run = spawn_worker(a, &a.strategy, "dev", "full", None, None, false, true);
+    let m = metrics(&split, &run, None);
+    let mut f1s = Vec::new();
+    println!("{:<10} {:>8} {:>8} {:>8} {:>8}", "category", "ent F1", "rel F1", "rel P", "rel R");
+    for (cat, c) in &m.accuracy.by_category {
+        f1s.push(c.entities.f1);
+        if c.relations.tp + c.relations.fn_ > 0 {
+            f1s.push(c.relations.f1);
+        }
+        println!(
+            "{:<10} {:>8.4} {:>8.4} {:>8.4} {:>8.4}  ent P {:.4} R {:.4}  unsupported {}",
+            cat, c.entities.f1, c.relations.f1, c.relations.precision, c.relations.recall,
+            c.entities.precision, c.entities.recall, c.unsupported
+        );
+    }
+    println!(
+        "dev mean F1 {:.4} over {} metrics, cost/doc ${:.6}, calls {}, misses {}, errors {}",
+        f1s.iter().sum::<f64>() / f1s.len().max(1) as f64,
+        f1s.len(),
+        m.cost_usd_per_doc,
+        m.ai_calls,
+        m.cassette_misses,
+        m.errors.len()
+    );
+    if let Some(out) = &a.out {
+        let outs: Vec<DocOutput> = run.docs.iter().map(|d| d.output.clone()).collect();
+        write_json(
+            out,
+            &serde_json::json!({ "diffs": m.accuracy.diffs, "outputs": outs,
+                "cost": run.docs.iter().map(|d| (d.id.clone(), d.cost_usd, d.ai_calls)).collect::<Vec<_>>() }),
+        );
+    }
 }
 
 fn tune(a: &Args) {
@@ -2158,6 +2219,8 @@ pub async fn run(raw: &[String]) {
         compare(&a);
     } else if a.gate {
         gate(&a);
+    } else if a.dev_report {
+        dev_report(&a);
     } else {
         verdict(&a);
     }

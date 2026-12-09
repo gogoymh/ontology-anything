@@ -11,6 +11,7 @@ pub mod grounded_v11;
 pub mod grounded_v12;
 pub mod grounded_v13;
 pub mod grounded_v14;
+pub mod grounded_v15;
 pub mod map_reduce_v1;
 pub mod resolver;
 pub mod validator;
@@ -162,6 +163,7 @@ impl Default for StrategyRegistry {
         reg.register(Arc::new(grounded_v12::GroundedV12Strategy::default()));
         reg.register(Arc::new(grounded_v13::GroundedV13Strategy::default()));
         reg.register(Arc::new(grounded_v14::GroundedV14Strategy::default()));
+        reg.register(Arc::new(grounded_v15::GroundedV15Strategy::default()));
         reg
     }
 }
