@@ -127,7 +127,7 @@
 
 <header>
   <div class="eyebrow">How it works</div>
-  <h1>grounded_v14 <span>· VLM + LLM + Decision Model: discourse-routed multi-frontier extraction &amp; logprob verification</span></h1>
+  <h1>grounded_v14 <span>· Fixed Gemini 3 Flash + TypeSafe Jev (System One Decisions API)</span></h1>
 </header>
 
 <!-- ───────── Request path (top row) ───────── -->
@@ -180,14 +180,14 @@
 </div>
 
 <div class="card tinted blue" style="left:338px; top:676px; width:330px; height:142px">
-  <h3><span class="num">3a</span>Discourse router &amp; extract</h3>
-  <p>Prose: <span class="mono">logprobs</span> router (3 modes) + parallel frontier LLMs.</p>
+  <h3><span class="num">3a</span>Gemini 3 Flash · extract</h3>
+  <p>Prose: 2-pass <span class="mono">gemini-3-flash-preview</span> + Stage-4 adjudicate.</p>
   <p>Media: 2nd hearing + transcript-only 3rd hearing settles disputes.</p>
 </div>
 
 <div class="card tinted blue" style="left:338px; top:840px; width:330px; height:112px">
-  <h3><span class="num">3b</span>Calibrated Decision Models</h3>
-  <p>4-way Entity Classifier + pair Relation Verifier <span class="mono">P(Y|R)</span> via <span class="mono">decide()</span>.</p>
+  <h3><span class="num">3b</span>TypeSafe Jev · Decisions API</h3>
+  <p>Discourse router (<span class="mono">choice</span>) via <span class="mono">typesafe/jev-1.14</span>.</p>
 </div>
 
 <div class="edge blue" style="left:516px; top:647px; color:var(--blue)">residual</div>
@@ -199,8 +199,8 @@
 </div>
 
 <div class="card tinted violet" style="left:1038px; top:450px; width:236px; height:166px">
-  <h3>Multi-frontier adjudication</h3>
-  <p>Parallel Opus · GPT-5.4 · Gemini-3.1-Pro union adjudication &amp; Recall-Split.</p>
+  <h3>Mode-adaptive recall</h3>
+  <p><span class="mono">gemini-3-flash-preview</span> +E/+R on Coherent, per-sentence +E on Independent.</p>
 </div>
 
 <div class="card tinted amber" style="left:1038px; top:690px; width:236px; height:164px">
@@ -214,8 +214,8 @@
 </div>
 
 <div class="card tinted blue" style="left:1334px; top:664px; width:218px; height:124px">
-  <h3><span class="num">6</span>Audit &amp; scalpel</h3>
-  <p>Stage-4R audit + post-4R scalpel &amp; 0.00% UFR gate.</p>
+  <h3><span class="num">6</span>Jev Entity &amp; Relation verify</h3>
+  <p>Batched <span class="mono">choice</span> + <span class="mono">noul</span> &amp; 0.00% UFR gate.</p>
 </div>
 
 <div class="card tinted green" style="left:1334px; top:808px; width:218px; height:148px">

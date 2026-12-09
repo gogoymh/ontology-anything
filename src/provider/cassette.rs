@@ -8,7 +8,7 @@
 
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -19,12 +19,14 @@ use crate::error::{EngineError, Result};
 use crate::ir::Modality;
 use crate::provider::{
     CompletionRequest, CompletionResponse, DecisionRequest, DecisionResponse, ModelProvider,
-    ProviderCapabilities, TokenLogprob,
+    ProviderCapabilities, StructuredDecisionAnswer, StructuredDecisionRequest,
+    StructuredDecisionResponse, TokenLogprob,
 };
 
 /// Bump when the hashing scheme changes; old cassettes then miss loudly.
 const KEY_VERSION: &str = "cassette-v1";
 const DECISION_KEY_VERSION: &str = "decision-v1";
+const STRUCTURED_DECISION_KEY_VERSION: &str = "sdecision-v1";
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum CassetteMode {
@@ -42,6 +44,8 @@ pub struct Cassette {
     pub content: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub token_logprobs: Vec<TokenLogprob>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub structured_answers: BTreeMap<String, StructuredDecisionAnswer>,
     pub prompt_tokens: u64,
     #[serde(default)]
     pub cached_tokens: u64,
@@ -175,6 +179,29 @@ impl CassetteProvider {
         h.finalize().to_hex().to_string()
     }
 
+    pub fn structured_decision_request_key(req: &StructuredDecisionRequest) -> String {
+        let mut h = blake3::Hasher::new();
+        let mut field = |bytes: &[u8]| {
+            h.update(&(bytes.len() as u64).to_le_bytes());
+            h.update(bytes);
+        };
+        field(STRUCTURED_DECISION_KEY_VERSION.as_bytes());
+        field(req.model.as_bytes());
+        field(req.state.as_bytes());
+        let questions_json = serde_json::to_string(&req.questions).unwrap_or_default();
+        field(questions_json.as_bytes());
+        h.finalize().to_hex().to_string()
+    }
+
+    fn structured_decision_prompt_hash(req: &StructuredDecisionRequest) -> String {
+        let mut h = blake3::Hasher::new();
+        h.update(req.state.as_bytes());
+        h.update(&[0]);
+        let questions_json = serde_json::to_string(&req.questions).unwrap_or_default();
+        h.update(questions_json.as_bytes());
+        h.finalize().to_hex().to_string()
+    }
+
     fn path_for(&self, key: &str) -> PathBuf {
         self.dir.join(format!("{key}.json"))
     }
@@ -287,6 +314,7 @@ impl ModelProvider for CassetteProvider {
             prompt_hash,
             content: resp.content.clone(),
             token_logprobs: Vec::new(),
+            structured_answers: BTreeMap::new(),
             prompt_tokens: resp.prompt_tokens,
             cached_tokens: resp.cached_tokens,
             completion_tokens: resp.completion_tokens,
@@ -362,6 +390,7 @@ impl ModelProvider for CassetteProvider {
             prompt_hash,
             content: resp.content.clone(),
             token_logprobs: resp.token_logprobs.clone(),
+            structured_answers: BTreeMap::new(),
             prompt_tokens: resp.prompt_tokens,
             cached_tokens: resp.cached_tokens,
             completion_tokens: resp.completion_tokens,
@@ -380,6 +409,85 @@ impl ModelProvider for CassetteProvider {
             cost_usd = charged,
             logprobs = cassette.token_logprobs.len(),
             "decision cassette recorded from live provider"
+        );
+        Ok(resp)
+    }
+
+    async fn decide_structured(
+        &self,
+        request: StructuredDecisionRequest,
+    ) -> Result<StructuredDecisionResponse> {
+        let key = Self::structured_decision_request_key(&request);
+
+        if let Some(c) = Self::load(&self.dir, &key) {
+            self.account(&c.model_used, &c);
+            info!(cassette = %key, model = %c.model_used, "structured decision cassette replay hit");
+            if self.simulate_latency && c.latency_ms > 0 {
+                tokio::time::sleep(Duration::from_millis(c.latency_ms)).await;
+            }
+            return Ok(StructuredDecisionResponse {
+                model_used: c.model_used,
+                answers: c.structured_answers,
+                prompt_tokens: c.prompt_tokens,
+                completion_tokens: c.completion_tokens,
+                cached_tokens: c.cached_tokens,
+                reported_cost_usd: c.reported_cost_usd,
+            });
+        }
+
+        let budget = match self.mode {
+            CassetteMode::Replay => {
+                self.usage.lock().unwrap().misses.push(key.clone());
+                warn!(cassette = %key, model = %request.model, "structured decision cassette miss in replay mode");
+                return Err(EngineError::Provider(format!(
+                    "cassette miss: no recorded structured decision response for request {key} (model {}, prompt {}); \
+                     re-record with `ontology_bench --live --budget-usd 5`",
+                    request.model,
+                    &Self::structured_decision_prompt_hash(&request)[..16]
+                )));
+            }
+            CassetteMode::Record { budget_usd } => budget_usd,
+        };
+
+        let spent = self.live_spent_usd();
+        if spent >= budget {
+            return Err(EngineError::Provider(format!(
+                "live recording budget exhausted: spent ${spent:.4} of ${budget:.2}"
+            )));
+        }
+
+        let prompt_hash = Self::structured_decision_prompt_hash(&request);
+        let model_requested = request.model.clone();
+        let started = Instant::now();
+        let resp = self.inner.decide_structured(request).await?;
+        let latency_ms = started.elapsed().as_millis() as u64;
+
+        let cassette = Cassette {
+            key: key.clone(),
+            model_requested,
+            model_used: resp.model_used.clone(),
+            prompt_hash,
+            content: String::new(),
+            token_logprobs: Vec::new(),
+            structured_answers: resp.answers.clone(),
+            prompt_tokens: resp.prompt_tokens,
+            cached_tokens: resp.cached_tokens,
+            completion_tokens: resp.completion_tokens,
+            latency_ms,
+            reported_cost_usd: resp.reported_cost_usd,
+            recorded_at: chrono::Utc::now().to_rfc3339(),
+        };
+        self.write_cassette(&cassette)?;
+        let table_cost = self.account(&cassette.model_used, &cassette);
+        let charged = resp.reported_cost_usd.unwrap_or(0.0).max(table_cost);
+        *self.live_spent_usd.lock().unwrap() += charged;
+        info!(
+            cassette = %key,
+            model = %cassette.model_used,
+            latency_ms,
+            cost_usd = charged,
+            answers = cassette.structured_answers.len(),
+            "structured decision cassette recorded from live provider"
         );
         Ok(resp)
     }
