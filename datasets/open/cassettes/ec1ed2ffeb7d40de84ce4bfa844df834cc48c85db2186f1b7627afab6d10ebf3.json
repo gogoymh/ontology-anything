@@ -1,0 +1,13 @@
+{
+  "key": "ec1ed2ffeb7d40de84ce4bfa844df834cc48c85db2186f1b7627afab6d10ebf3",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "26c2a28c80018b4be44f1d25ffde613cbd598b7723dc0e5457be7560c19330b5",
+  "content": "E|e1|Person|Nick Kamen||alias=Kamen\nE|e2|Location|British||\nE|e3|Organization|Sire Records||\nE|e4|Organization|Levi's||\nE|e5|Person|Madonna||\nE|e6|Person|Stephen Bray||\nE|e7|Person|Jean-Baptiste Mondino||\nE|e8|Organization|Billboard||\nE|e9|Organization|Bee Gees||\nE|e10|Location|France||\nE|e11|Location|Germany||\nE|e12|Location|Ireland||\nE|e13|Location|Italy||\nE|e14|Location|Netherlands||\nE|e15|Location|Sweden||\nE|e16|Location|Switzerland||\nE|e17|Location|United Kingdom||\nE|e18|Location|United States||\nR|CITIZEN_OF|e1|e2|s1\nR|CITIZEN_OF|e1|e17|s1;s9\nR|WORKS_FOR|e1|e3|s3",
+  "prompt_tokens": 1242,
+  "cached_tokens": 0,
+  "completion_tokens": 760,
+  "latency_ms": 9554,
+  "reported_cost_usd": 0.00122235,
+  "recorded_at": "2026-12-09T02:48:20.273110+00:00"
+}

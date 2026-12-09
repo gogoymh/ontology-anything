@@ -1,0 +1,13 @@
+{
+  "key": "1fa6b0eff97228937ab874a0d4639dfb7f3ac06a0127b91126f2ed1b87369743",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "fcaf6cf12fdf8c957a959486305a10ef904f00749154e9e95351e22533da676f",
+  "content": "E|e1|Location|Granskär|s1;s3;s5\nE|e2|Location|Kvarken|s1;s8|alias=The Throat\nE|e3|Location|Gulf of Bothnia|s1\nE|e4|Location|Baltic sea|s1\nE|e5|Location|Vaasa|s3\nE|e6|Location|Finland|s4\nE|e7|Location|Replot|s5\nE|e8|Location|Kvarken archipelago|s8\nE|e9|Organization|UNESCO|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e1|e5|s3\nR|WITHIN|e1|e8|s5;s8",
+  "prompt_tokens": 1473,
+  "cached_tokens": 1259,
+  "completion_tokens": 1183,
+  "latency_ms": 11434,
+  "reported_cost_usd": 0.00149813,
+  "recorded_at": "2026-12-09T01:58:55.311548+00:00"
+}

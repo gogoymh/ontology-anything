@@ -1,0 +1,13 @@
+{
+  "key": "233fe358625f80f56c7c5ef24c86fac59c311bcf3b636969738e43d87410ecbc",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "c8d8d9d1a7d8d93e1996aacf3958dd23ed9a5c6ebeda91639136869d276ed0ec",
+  "content": "E|e1|Person|Jeff Healey|s1;s2;s3;s5\nE|e2|Organization|Islington Academy|s3\nE|e3|Location|London|s3\nE|e4|Location|Toronto|s3\nE|e5|Organization|Jeff Healey's Roadhouse|s3;s5\nE|e6|Location|Canada|s4\nE|e7|Organization|Studio 92|s4\nE|e8|Person|Norm Barker|s4\nE|e9|Person|Richard Uglow|s4\nE|e10|Person|Doc Pomus|s6\nE|e11|Person|Mort Shuman|s6\nE|e12|Person|Elvis Presley|s6\nR|LOCATED_IN|e2|e3|s3\nR|LOCATED_IN|e5|e4|s3\nR|LOCATED_IN|e7|e6|s4",
+  "prompt_tokens": 1857,
+  "cached_tokens": 0,
+  "completion_tokens": 1620,
+  "latency_ms": 7048,
+  "reported_cost_usd": 0.0009957,
+  "recorded_at": "2026-12-09T03:08:47.109904+00:00"
+}

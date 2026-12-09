@@ -1,0 +1,13 @@
+{
+  "key": "196e8ffb4653a53cc371933f0e2bec7dc76d01f946837dceb8101b2d100d5674",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "5c90e2e7d70f813c64843fee88834aaddc26fbc9369bd18ba5f9b91089af51eb",
+  "content": "E|e1|Person|Ross Patterson Alger|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s13|alias=Alger\nE|e2|Person|Rod Sykes|s9\nE|e3|Person|Harry Alger|s12\nE|e4|Location|Canadian|s1,s4\nE|e5|Location|Alberta|s1,s2,s3\nE|e6|Location|Calgary|s1,s6,s7,s8,s9,s10\nE|e7|Location|Prelate|s2\nE|e8|Location|Saskatchewan|s2\nE|e9|Location|Toronto|s5\nE|e10|Organization|University of Alberta|s3\nE|e11|Organization|University of Toronto|s5\nE|e12|Organization|Royal Canadian Air Force|s4\nE|e13|Organization|Calgary City Council|s8\nR|CITIZEN_OF|e1|e4|s1\nR|BORN_IN|e1|e7|s2\nR|WITHIN|e7|e8|s2\nR|WITHIN|e6|e5|s1\nR|EDUCATED_AT|e1|e10|s3\nR|EDUCATED_AT|e1|e11|s5\nR|WORKS_FOR|e1|e12|s4\nR|WORKS_FOR|e1|e13|s8\nR|LOCATED_IN|e10|e5|s3\nR|LOCATED_IN|e11|e9|s5\nR|LOCATED_IN|e12|e4|s4\nR|LOCATED_IN|e13|e6|s8",
+  "prompt_tokens": 2019,
+  "cached_tokens": 0,
+  "completion_tokens": 2704,
+  "latency_ms": 11023,
+  "reported_cost_usd": 0.0015539,
+  "recorded_at": "2026-12-09T03:08:51.084164+00:00"
+}

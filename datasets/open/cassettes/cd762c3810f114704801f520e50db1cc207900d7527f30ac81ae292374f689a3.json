@@ -1,0 +1,13 @@
+{
+  "key": "cd762c3810f114704801f520e50db1cc207900d7527f30ac81ae292374f689a3",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "dd4d1eb5b9fe3972206c56467e769f9f9448b8525f909368ccc69acea3826d0e",
+  "content": "E|e1|Organization|Capistrano Films|s1;s7\nE|e2|Location|United States|s2;s6\nE|e3|Location|Africa|s2\nE|e4|Location|Middle East|s2\nE|e5|Location|Los Angeles|s7\nE|e6|Location|California|s7\nE|e7|Location|Detroit|s7\nE|e8|Location|Michigan|s7\nR|LOCATED_IN|e1|e5|s7\nR|LOCATED_IN|e1|e7|s7\nR|LOCATED_IN|e1|e6|s7\nR|LOCATED_IN|e1|e8|s7\nR|WITHIN|e5|e6|s7\nR|WITHIN|e7|e8|s7\nR|WITHIN|e6|e2|s7\nR|WITHIN|e8|e2|s7",
+  "prompt_tokens": 1895,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 2199,
+  "reported_cost_usd": 0.00662,
+  "recorded_at": "2026-12-09T03:31:47.873953+00:00"
+}

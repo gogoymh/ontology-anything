@@ -1,0 +1,13 @@
+{
+  "key": "a96472e99312432ab4f8fc99cc0586878d05d03191ce3cb19f765690aada8b3e",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "175507b0d7c3d59f8e0918865b3d286725255fc5348bdf1bc31c86f40c7c7a56",
+  "content": "E|E1|Organization|Hutchinson Commons|s1;s5|alias=Hutchinson Hall\nE|E2|Organization|University of Chicago|s1;s2;s3;s5\nE|E3|Organization|Christ Church|s1;s4\nE|E4|Organization|Oxford University|s1\nE|E5|Location|Oxford|s1\nE|E6|Location|Chicago|s3\nE|E7|Location|Hyde Park|s3\nE|E8|Organization|Harry Potter film series|s4\nE|E9|Person|Charles L. Hutchinson|s5|alias=Hutchinson\nR|LOCATED_IN|E1|E6|s3\nR|LOCATED_IN|E1|E7|s3\nR|WITHIN|E7|E6|s3\nR|LOCATED_IN|E3|E5|s1\nR|LOCATED_IN|E4|E5|s1\nR|FOUNDED_BY|E1|E9|s5",
+  "prompt_tokens": 1137,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 1864,
+  "reported_cost_usd": 0.00195975,
+  "recorded_at": "2026-12-09T02:53:12.627696+00:00"
+}

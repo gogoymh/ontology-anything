@@ -1,0 +1,13 @@
+{
+  "key": "a3129eb16b048e1927f637f56d3d82bcd6383a85870cc1ae2ecc15b9e4fdb7b6",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "20c073c9d79b5b1946bf0fc28b0f76a3e053c341d6a4bf275c1ec4dad9132ce5",
+  "content": "E|E1|Organization|WHTV|s1,s2,s3,s4,s5\nE|E2|Location|Jackson, Michigan|s1\nE|E3|Location|Michigan|s1,s2\nE|E4|Location|United States|s1\nE|E5|Location|Central Lower Peninsula|s1\nE|E6|Location|Lansing|s1,s3\nE|E7|Location|Lyndon Township|s2\nE|E8|Location|Washtenaw County|s2\nE|E9|Location|Detroit|s2\nE|E10|Organization|Venture Technologies Group|s3\nE|E11|Organization|UPN|s4\nE|E12|Organization|MyNetworkTV|s4\nE|E13|Organization|Jewelry TV|s4\nE|E14|Organization|Federal Communications Commission|s5|alias=FCC\nR|LOCATED_IN|E1|E2|s1\nR|LOCATED_IN|E1|E6|s3\nR|LOCATED_IN|E1|E7|s2\nR|WITHIN|E2|E3|s1\nR|WITHIN|E3|E4|s1\nR|WITHIN|E6|E3|s1\nR|WITHIN|E5|E3|s1\nR|WITHIN|E7|E8|s2\nR|SUBSIDIARY_OF|E1|E10|s3",
+  "prompt_tokens": 1906,
+  "cached_tokens": 0,
+  "completion_tokens": 2041,
+  "latency_ms": 8203,
+  "reported_cost_usd": 0.0012111,
+  "recorded_at": "2026-12-09T03:10:45.065311+00:00"
+}

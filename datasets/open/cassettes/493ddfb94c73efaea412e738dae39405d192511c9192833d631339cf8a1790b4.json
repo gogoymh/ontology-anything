@@ -1,0 +1,13 @@
+{
+  "key": "493ddfb94c73efaea412e738dae39405d192511c9192833d631339cf8a1790b4",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "eae91cc5e79c995ab1d309c3a14e4c2ce0feb1ddb2490c8c7ff6499473d17d8b",
+  "content": "E|e1|Location|Little Mahantango Creek|s1;s2\nE|e2|Location|Mahantango Creek|s1\nE|e3|Location|Schuylkill County|s1;s2\nE|e4|Location|Northumberland County|s1;s2\nE|e5|Location|Pennsylvania|s1\nE|e6|Location|United States|s1\nE|e7|Location|Eldred Township|s2\nE|e8|Location|Upper Mahantongo Township|s2\nE|e9|Location|Upper Mahanoy Township|s2\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1;s2\nR|WITHIN|e1|e4|s1;s2\nR|WITHIN|e1|e5|s1\nR|WITHIN|e2|e5|s1\nR|WITHIN|e3|e5|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e5|e6|s1\nR|WITHIN|e7|e3|s2\nR|WITHIN|e8|e3|s2\nR|WITHIN|e9|e4|s2",
+  "prompt_tokens": 2014,
+  "cached_tokens": 0,
+  "completion_tokens": 1086,
+  "latency_ms": 4520,
+  "reported_cost_usd": 0.0007444,
+  "recorded_at": "2026-12-09T03:11:30.115947+00:00"
+}

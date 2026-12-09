@@ -1,0 +1,13 @@
+{
+  "key": "817f67b1c11fc087371e3361a187480f588cdea9ac650bc99995f2c307b1cb0b",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "ed1bb93890dda572b65fd98c7bfc297f7b6f7cc057072ccce75b48608a346227",
+  "content": "E|e1|Organization|Roketsan|s1;s2;s3;s4;s5;s6;s7\nE|e2|Location|Turkish|s1;s3;s7\nE|e3|Location|Anatolian|s1\nE|e4|Location|Ankara|s1\nE|e5|Location|Turkey|s2;s6\nE|e6|Organization|Defense Industry Executive Committee|s2|alias=SSİK\nE|e7|Organization|TSKGV|s3|alias=Turkish Armed Forces Foundation\nE|e8|Organization|Aselsan|s3\nE|e9|Organization|MKEK|s3\nE|e10|Organization|Vakıflar Bankası|s3\nE|e11|Organization|Havelsan|s3\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e5|s1;s2\nR|LOCATED_IN|e1|e2|s1;s7\nR|WITHIN|e4|e3|s1\nR|WITHIN|e4|e5|s1\nR|SUBSIDIARY_OF|e1|e7|s3\nR|SUBSIDIARY_OF|e1|e6|s2\nR|LOCATED_IN|e6|e5|s2\nR|LOCATED_IN|e7|e5|s3\nR|LOCATED_IN|e7|e2|s3",
+  "prompt_tokens": 2016,
+  "cached_tokens": 0,
+  "completion_tokens": 464,
+  "latency_ms": 3030,
+  "reported_cost_usd": 0.008672,
+  "recorded_at": "2026-12-09T03:31:50.695788+00:00"
+}

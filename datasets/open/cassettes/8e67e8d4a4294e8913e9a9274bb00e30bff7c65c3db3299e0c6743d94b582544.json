@@ -1,0 +1,13 @@
+{
+  "key": "8e67e8d4a4294e8913e9a9274bb00e30bff7c65c3db3299e0c6743d94b582544",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "3339ace8ab49063b8513104489979cb63a88a690a3de338843f288a3f60d719f",
+  "content": "E|s1e1|Organization|타마로드|s1|alias=반란\nE|s1e2|Person|무르시|s1\nE|s1e3|Location|카이로|s1\nE|s1e4|Location|타흐리르 광장|s1\nR|WITHIN|s1e4|s1e3|s1\nE|s2e1|Person|이재현|s2\nE|s2e2|Organization|CJ|s2\nE|s2e3|Person|허|s2\nR|WORKS_FOR|s2e1|s2e2|s2\nE|s5e1|Organization|사이버의병|s5",
+  "prompt_tokens": 1177,
+  "cached_tokens": 0,
+  "completion_tokens": 692,
+  "latency_ms": 7343,
+  "reported_cost_usd": 0.0011245,
+  "recorded_at": "2026-12-09T02:27:32.865740+00:00"
+}

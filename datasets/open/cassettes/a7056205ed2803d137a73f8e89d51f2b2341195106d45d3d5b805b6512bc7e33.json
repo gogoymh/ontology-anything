@@ -1,0 +1,13 @@
+{
+  "key": "a7056205ed2803d137a73f8e89d51f2b2341195106d45d3d5b805b6512bc7e33",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "889721790b4ff718695dfcb7feb7a90a57a765cedb6ca86458ab7af378a678b0",
+  "content": "E|1|Person|Reinhold Wittig|[s1, s5, s7]|alias=Wittig\nE|2|Location|Germany|[s2]\nE|3|Location|German|[s2]\nE|4|Person|Diego Rodriguez|[s5]\nE|5|Location|Göttingen|[s5]\nR|WITHIN|5|2|[s2, s5]\nR|WITHIN|5|3|[s2, s5]",
+  "prompt_tokens": 1280,
+  "cached_tokens": 0,
+  "completion_tokens": 1288,
+  "latency_ms": 10291,
+  "reported_cost_usd": 0.00579,
+  "recorded_at": "2026-12-09T02:49:27.380903+00:00"
+}

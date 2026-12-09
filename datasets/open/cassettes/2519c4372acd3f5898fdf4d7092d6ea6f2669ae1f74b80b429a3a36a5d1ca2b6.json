@@ -1,0 +1,13 @@
+{
+  "key": "2519c4372acd3f5898fdf4d7092d6ea6f2669ae1f74b80b429a3a36a5d1ca2b6",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "673456d8af400f6ed5a890c37de5b80adfb4645cb4797eddb8ae587ba7af3bd7",
+  "content": "E|e1|Location|벨기에|[s1]\nE|e2|Organization|루뱅대학|[s1]\nE|e3|Person|프랑크 베옌스|[s1]\nE|e4|Location|영국|[s1]\nE|e5|Organization|인디펜던트|[s1]\nR|LOCATED_IN|e2|e1|[s1]\nR|WORKS_FOR|e3|e2|[s1]\nR|LOCATED_IN|e5|e4|[s1]\nE|e6|Person|케리|[s2]\nE|e7|Location|워싱턴DC 국무부 청사|[s2]\nE|e8|Person|윤병세|[s2]\nE|e9|Organization|외교부|[s2]\nR|WORKS_FOR|e8|e9|[s2]\nE|e10|Person|최세윤|[s3]\nE|e11|Person|브라이언 키니|[s4]\nE|e12|Organization|경찰|[s5]\nE|e13|Location|일본 교토(京都)|[s5]",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 1418,
+  "latency_ms": 10616,
+  "reported_cost_usd": 0.00632925,
+  "recorded_at": "2026-12-09T02:51:43.532418+00:00"
+}

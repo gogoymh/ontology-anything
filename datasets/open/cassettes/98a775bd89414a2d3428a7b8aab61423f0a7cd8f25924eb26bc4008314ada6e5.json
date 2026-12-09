@@ -1,0 +1,13 @@
+{
+  "key": "98a775bd89414a2d3428a7b8aab61423f0a7cd8f25924eb26bc4008314ada6e5",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "7615f03355fccce8034e7634ea0cebace925a6a6e31ce9348fc123c34ce91dfb",
+  "content": "E|e1|Location|Convention Centre|s1\nE|e2|Location|Queensland|s1\nE|e3|Location|Gold Coast|s1\nR|WITHIN|e3|e2|s1\nE|e4|Person|Baez|s2\nE|e5|Organization|CBS Records|s2\nE|e6|Location|Fillmore East|s3\nE|e7|Location|New York|s3\nE|e8|Location|Fillmore West|s3\nE|e9|Location|San Francisco|s3\nR|WITHIN|e6|e7|s3\nR|WITHIN|e8|e9|s3\nE|e10|Location|Angel Orensanz Center for the Arts|s4\nE|e11|Location|St. Nicholas of Myra church|s4\nE|e12|Location|New Age Cabaret|s4\nE|e13|Location|Electric Circus|s4\nE|e14|Location|Knitting Factory|s4\nE|e15|Location|St. Patrick's youth center|s4\nE|e16|Location|CBGB|s4\nE|e17|Location|Clemente Soto Vélez Cultural Center|s4\nE|e18|Location|Abrons Arts Center|s4\nE|e19|Location|Roulette Intermedium|s4\nE|e20|Location|Judson Memorial Church|s4\nE|e21|Location|U.S.|s5",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 1217,
+  "latency_ms": 8694,
+  "reported_cost_usd": 0.005553,
+  "recorded_at": "2026-12-09T02:29:58.971679+00:00"
+}

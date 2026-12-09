@@ -1,0 +1,13 @@
+{
+  "key": "72115f83b861a11c06bd0a677defb827a5b4958f0b2c319f14be4dc79863c52a",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "68b3e64edb67eed0b3b55a5ea2586a9e64ac3b34843dac4177cd3178e2006822",
+  "content": "E|e1|Organization|Portland Golf Club|s1,s3|alias=PGC\nE|e2|Location|United States|s1,s8|alias=U.S.\nE|e3|Location|Portland|s1,s2\nE|e4|Location|Oregon|s1\nE|e5|Location|Raleigh Hills|s2\nE|e6|Location|Washington County|s2\nE|e7|Location|Beaverton|s2\nE|e8|Organization|Spokane, Portland and Seattle Railway|s4\nE|e9|Person|Ben Hogan|s6|alias=Hogan\nE|e10|Location|Great Britain|s8\nR|LOCATED_IN|e1|e5|s2\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e5|e6|s2\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e2|s1",
+  "prompt_tokens": 1980,
+  "cached_tokens": 0,
+  "completion_tokens": 2308,
+  "latency_ms": 9934,
+  "reported_cost_usd": 0.001352,
+  "recorded_at": "2026-12-09T03:11:05.538246+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "8c305c263b25f7211df872ada80d31382816b973dd35181e1e3949c198c07f69",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "edc7f62bf69de48a3bc9cc96d3cadb434367e0208e1e4154be5ce352847e72c2",
+  "content": "E|1|Organization|Plaid|s1\nE|2|Person|Bob Jaroc|s1\nE|3|Person|Ludacris|s2\nE|4|Person|T.I.|s2\nE|5|Person|DJ Drama|s2\nE|6|Location|Jackson|s3\nE|7|Organization|Malaco|s3\nE|8|Person|Z. Z. Hill|s3\nE|9|Person|Little Milton|s3\nE|10|Location|Belgium|s4\nE|11|Organization|Technotronic|s4\nE|12|Person|Francis|s5|alias=Connie Francis\nR|LOCATED_IN|7|6|s3\nR|LOCATED_IN|11|10|s4",
+  "prompt_tokens": 1608,
+  "cached_tokens": 0,
+  "completion_tokens": 544,
+  "latency_ms": 5591,
+  "reported_cost_usd": 0.003246,
+  "recorded_at": "2026-12-09T02:01:46.609068+00:00"
+}

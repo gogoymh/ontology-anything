@@ -1,0 +1,13 @@
+{
+  "key": "8609aa15e9b5d7b150be5d4922583a19820294ffb484698a3f7f2cda19231460",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "040947e5eced31c5970eeaa1b449fa307bb1ffe138e2a4e66ed6a5379df59cde",
+  "content": "E|e1|Person|George Washington|s1;s3|alias=Washington\nE|e2|Location|Mount Vernon|s1\nE|e3|Location|American|s1\nE|e4|Location|British|s3\nE|e5|Location|New York City|s3;s4\nE|e6|Organization|Continental Army|s3;s4\nE|e7|Organization|Congress of the Confederation|s3\nE|e8|Organization|Maryland State House|s3\nE|e9|Location|Annapolis|s3\nE|e10|Location|Maryland|s3\nE|e11|Location|Rockingham|s4\nE|e12|Location|Princeton|s4\nE|e13|Location|New Jersey|s4\nE|e14|Organization|Fraunces Tavern|s4\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e1|e7|s3\nR|CITIZEN_OF|e1|e3|s1\nR|LOCATED_IN|e8|e9|s3\nR|LOCATED_IN|e8|e10|s3\nR|WITHIN|e9|e10|s3\nR|WITHIN|e12|e13|s4\nR|WITHIN|e11|e12|s4\nR|LOCATED_IN|e14|e5|s4\nR|LOCATED_IN|e7|e8|s3",
+  "prompt_tokens": 1878,
+  "cached_tokens": 0,
+  "completion_tokens": 449,
+  "latency_ms": 2997,
+  "reported_cost_usd": 0.008246,
+  "recorded_at": "2026-12-09T03:32:26.518355+00:00"
+}

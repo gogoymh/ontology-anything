@@ -1,0 +1,13 @@
+{
+  "key": "b11efe5d006947f1b9c348aba38129db4e431959c4eef0d6d9529d85c98270ae",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "3841a4dd47811de65923f3e2adf7c0362fb427b6c9dc620f1acd8373c8f1f031",
+  "content": "E|e1|Organization|한국팀|[s1]\nE|e2|Person|안정환|[s1]\nE|e3|Location|이탈리아|[s1]\nE|e4|Person|박|[s2]\nE|e5|Location|경기 수원시 팔달구 매교동|[s2]\nE|e6|Person|김|[s2]\nE|e7|Location|중국|[s2]\nE|e8|Location|수원 팔달산|[s2]\nE|e9|Organization|SBS|[s3, s4]\nE|e10|Person|장윤주|[s4]|alias=장\nR|WORKS_FOR|e2|e1|[s1]\nR|CITIZEN_OF|e6|e7|[s2]",
+  "prompt_tokens": 1557,
+  "cached_tokens": 0,
+  "completion_tokens": 927,
+  "latency_ms": 6359,
+  "reported_cost_usd": 0.004644,
+  "recorded_at": "2026-12-09T01:53:26.145223+00:00"
+}

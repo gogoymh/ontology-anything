@@ -1,0 +1,13 @@
+{
+  "key": "417dcffbc287c423afd550745fb83a782537b3456961d5e865d06eed2cdfb5f7",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "d9cb7d2ab152877dc77cdd1c4727a28f144560fa65a0b7853cf66a8597917d40",
+  "content": "E|E1|Organization|Escuela Latinoamericana de Medicina|s1;s2;s6;s8;alias=ELAM\nE|E2|Organization|Escuela Latinoamericana de Ciencias Médicas|s1\nE|E3|Organization|Latin American School of Medicine|s1;alias=LASM\nE|E4|Organization|Latin American School of Medical Sciences|s1\nE|E5|Location|Cuba|s1;s2;s3\nE|E6|Location|Cuban|s1;s2\nE|E7|Organization|Cuban healthcare system|s1\nE|E8|Location|international|s2\nE|E9|Location|world|s2\nE|E10|Location|Latin America|s3\nE|E11|Location|the Caribbean|s3\nE|E12|Location|Africa|s3\nE|E13|Location|Asia|s3\nE|E14|Location|the United States|s4\nE|E15|Organization|ELAM sister school|s6\nE|E16|Location|Venezuela|s6\nE|E17|Location|Venezuela government|s6\nE|E18|Location|Guri|s6\nE|E19|Location|Bolívar|s6\nE|E20|Organization|Escuela Latinoamericana de Medicina A.P.|s8\nE|E21|Person|Réverénd|s9\nE|E22|Person|Alejandro Próspero Réverénd|s9\nE|E23|Location|French|s9\nR|LOCATED_IN|E1|E5|s1\nR|LOCATED_IN|E1|E6|s1\nR|LOCATED_IN|E7|E5|s1\nR|LOCATED_IN|E7|E6|s1\nR|LOCATED_IN|E15|E16|s6\nR|LOCATED_IN|E15|E19|s6\nR|LOCATED_IN|E15|E18|s6\nR|WITHIN|E18|E19|s6\nR|WITHIN|E19|E16|s6\nR|CITIZEN_OF|E22|E23|s9",
+  "prompt_tokens": 1218,
+  "cached_tokens": 0,
+  "completion_tokens": 514,
+  "latency_ms": 3142,
+  "reported_cost_usd": 0.0032265,
+  "recorded_at": "2026-12-09T02:33:38.747496+00:00"
+}

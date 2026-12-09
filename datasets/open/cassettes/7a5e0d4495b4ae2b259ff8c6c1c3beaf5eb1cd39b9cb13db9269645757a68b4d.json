@@ -1,0 +1,13 @@
+{
+  "key": "7a5e0d4495b4ae2b259ff8c6c1c3beaf5eb1cd39b9cb13db9269645757a68b4d",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "a1e20d9e7a3e83eae924af233cfde6b5e2fc087c8550f56139a29a598ddaadb3",
+  "content": "E|1|Person|Pierre Seghers|[s1;s2;s3;s4;s5;s6;s7;s8]\nE|2|Location|Paris|[s1;s8]\nE|3|Location|French|[s1;s2;s4]\nE|4|Location|Créteil|[s1]\nE|5|Location|Second World War|[s2]\nE|6|Location|French Resistance|[s2;s4]\nE|7|Organization|Poètes d’aujourd’hui|[s3]\nE|8|Person|François Lachenal|[s4]\nE|9|Person|Paul Eluard|[s4]\nE|10|Person|Jean Lescure|[s4]\nE|11|Organization|Les Editions de Minuit|[s4]\nE|12|Location|Légion d'honneur|[s5]\nE|13|Location|International Botev Prize|[s5]\nE|14|Organization|Saint Andrews University|[s6]\nE|15|Location|Scotland|[s6]\nE|16|Location|Montparnasse Cemetery|[s7]\nE|17|Organization|Musée du Montparnasse|[s8]\nR|BORN_IN|1|2|[s1]\nR|DIED_IN|1|4|[s1]\nR|CITIZEN_OF|1|3|[s1;s2]\nR|WORKS_FOR|1|6|[s2]\nR|FOUNDED_BY|7|1|[s3]\nR|WORKS_FOR|8|6|[s4]\nR|WORKS_FOR|9|6|[s4]\nR|WORKS_FOR|10|6|[s4]\nR|LOCATED_IN|11|2|[s4]\nR|EDUCATED_AT|1|14|[s6]\nR|LOCATED_IN|14|15|[s6]\nR|LOCATED_IN|17|2|[s8]",
+  "prompt_tokens": 1218,
+  "cached_tokens": 0,
+  "completion_tokens": 452,
+  "latency_ms": 2966,
+  "reported_cost_usd": 0.0029475,
+  "recorded_at": "2026-12-09T02:52:12.613849+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bd0ebbc70fd89f212d02cae307b0c51fb509cc524392fc18b52c655869654677",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "2f91af56e87d7df3bbfbcfdee6587a9276154d1e31b6cc183d294fa973cb418a",
+  "content": "E|e1|Organization|Marilyn Manson|s1;s2;s6\nE|e2|Location|American|s1\nE|e3|Organization|Sneaker Pimps|s1;s4;s5\nE|e4|Location|British|s1\nE|e5|Person|Marilyn Manson|s2;s5;s8;s10|alias=Manson\nE|e6|Person|Twiggy Ramirez|s2\nE|e7|Person|Sean Beavan|s2\nE|e8|Person|John Milton|s3\nE|e9|Person|Kelli Ali|s4\nE|e10|Person|Jonathan Glazer|s8\nE|e11|Organization|Radiohead|s8\nE|e12|Person|Matthew Rolston|s9\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e3|e4|s1\nR|WORKS_FOR|e5|e1|s1;s2;s5;s8;s10\nR|WORKS_FOR|e9|e3|s4",
+  "prompt_tokens": 1331,
+  "cached_tokens": 0,
+  "completion_tokens": 1808,
+  "latency_ms": 20793,
+  "reported_cost_usd": 0.0025022,
+  "recorded_at": "2026-12-09T02:45:28.478104+00:00"
+}

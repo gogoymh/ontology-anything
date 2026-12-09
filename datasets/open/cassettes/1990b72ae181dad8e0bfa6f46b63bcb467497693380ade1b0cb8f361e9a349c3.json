@@ -1,0 +1,13 @@
+{
+  "key": "1990b72ae181dad8e0bfa6f46b63bcb467497693380ade1b0cb8f361e9a349c3",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "e0ef0a861d0737b5fd085722e773831b6bd7a435eff6065b1061ec49f609756d",
+  "content": "E|E1|Organization|Czech National Library|[s5]\nE|E2|Organization|Národní knihovna Ceské republiky|[s5]\nE|E3|Location|Prague|[s5,s7]\nE|E4|Person|Velislav the Canon|[s6,s7]\nE|E5|Person|John I of Bohemia|[s7]\nE|E6|Person|Charles IV|[s7]\nE|E7|Location|Bohemia|[s7]\nE|E8|Location|Holy Roman Emperor|[s7]\nR|LOCATED_IN|E1|E3|[s5]\nR|LOCATED_IN|E2|E3|[s5]\nR|WORKS_FOR|E4|E5|[s6,s7]\nR|WORKS_FOR|E4|E6|[s7]",
+  "prompt_tokens": 1193,
+  "cached_tokens": 0,
+  "completion_tokens": 210,
+  "latency_ms": 1877,
+  "reported_cost_usd": 0.00183975,
+  "recorded_at": "2026-12-09T02:40:16.141126+00:00"
+}

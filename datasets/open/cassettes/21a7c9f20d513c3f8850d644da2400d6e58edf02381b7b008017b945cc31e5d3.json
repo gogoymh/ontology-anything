@@ -1,0 +1,13 @@
+{
+  "key": "21a7c9f20d513c3f8850d644da2400d6e58edf02381b7b008017b945cc31e5d3",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "66b989077d4101e15eac0828b8829b804ddbf7e86e886ec90505efd97cec2b99",
+  "content": "E|e1|Organization|Greens|s1\nE|e2|Organization|Italian Democratic Socialists|s1|alias=SDI\nE|e3|Organization|The Sunflower|s1\nR|SUBSIDIARY_OF|e1|e3|s1\nR|SUBSIDIARY_OF|e2|e3|s1\nE|e4|Organization|Greens|s2\nE|e5|Organization|European Parliament|s2\nE|e6|Location|Italy|s2\nE|e7|Organization|Movement for the Left|s2|alias=MpS\nE|e8|Organization|PRC|s2\nE|e9|Organization|Socialist Party|s2|alias=PS\nE|e10|Organization|SD|s2\nE|e11|Organization|Unite the Left|s2|alias=UlS\nE|e12|Organization|Left Ecology Freedom|s2|alias=SL\nR|SUBSIDIARY_OF|e4|e12|s2\nR|SUBSIDIARY_OF|e7|e12|s2\nR|SUBSIDIARY_OF|e9|e12|s2\nR|SUBSIDIARY_OF|e10|e12|s2\nR|SUBSIDIARY_OF|e11|e12|s2\nE|e13|Organization|Liberal Party of Canada|s3\nE|e14|Location|Niagara Falls|s3\nE|e15|Organization|Canadian Cabinet|s3\nE|e16|Organization|Progressive Conservative Party of Canada|s3\nE|e17|Person|John Diefenbaker|s3\nE|e18|Organization|MRE|s4\nE|e19|Organization|The Olive Tree|s4\nE|e20|Organization|Democrats of the Left|s4\nE|e21|Organization|Democracy is Freedom-The Daisy|s4\nR|SUBSIDIARY_OF|e18|e19|s4\nR|SUBSIDIARY_OF|e20|e19|s4\nR|SUBSIDIARY_OF|e21|e19|s4\nE|e22|Organization|Federal Secretariats|s5\nE|e23|Organization|Liberal party|s5\nE|e24|Organization|Australian Labor Party|s5\nE|e25|Organization|Democrats|s5\nE|e26|Organization|Returned and Services League of Australia|s5\nE|e27|Organization|Australian Inland Mission|s5\nE|e28|Organization|Australian Union of Students|s5\nE|e29|Organization|The Australian Ballet|s5\nE|e30|Organization|Australian Elizabethan Theatre Trust|s5\nE|e31|Organization|Australian Institute of Urban Studies|s5\nE|e32|Organization|Australian Industries Protection League|s5\nE|e33|Organization|Australian Conservation Foundation|s5\nE|e34|Organization|Australian Council of National Trusts|s5",
+  "prompt_tokens": 1362,
+  "cached_tokens": 1072,
+  "completion_tokens": 2831,
+  "latency_ms": 24160,
+  "reported_cost_usd": 0.00349099,
+  "recorded_at": "2026-12-09T02:43:50.417047+00:00"
+}

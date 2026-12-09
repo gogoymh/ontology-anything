@@ -1,0 +1,13 @@
+{
+  "key": "20a12901caa18aa2d9dafd381882cb36d15cf573bed8df66226b9b447db783fc",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "74bed1b47ef18e9ac72e45aa08b2b22d517845c1eced6e68d86b69fc75bcb503",
+  "content": "E|e1|Organization|한국|[s1]\nE|e2|Organization|우즈베키스탄|[s1]\nE|e3|Organization|멕시코|[s1]\nE|e4|Organization|가나|[s1]\nE|e5|Person|존 메이어|[s2]\nE|e6|Location|잠실 보조경기장|[s2]\nE|e7|Organization|오릭스|[s3]\nE|e8|Person|이대호|[s3]\nE|e9|Person|가네코 지히로|[s3]\nR|WORKS_FOR|e8|e7|[s3]\nR|WORKS_FOR|e9|e7|[s3]\nE|e10|Person|마크 월버그|[s4]\nE|e11|Organization|네이버|[s5]",
+  "prompt_tokens": 1336,
+  "cached_tokens": 0,
+  "completion_tokens": 594,
+  "latency_ms": 4513,
+  "reported_cost_usd": 0.0032295,
+  "recorded_at": "2026-12-09T02:51:23.877556+00:00"
+}

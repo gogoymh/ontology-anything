@@ -1,0 +1,13 @@
+{
+  "key": "b14329a75224cf43718e86ac563c7bb32247d6330e9bf02d4ecd0b3db52c54ed",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "2e4fc51ca3fee3b83964446d22cc373ed3dab01bdaef59d47b05f0d906b47b0a",
+  "content": "E|p1|Person|Sébastien Le Prestre||alias=Vauban\nE|o1|Organization|National Railway Company of Belgium|[s2]|alias=NMBS;SNCB\nE|o2|Organization|Chemins de Fer Luxembourgeois|[s2]|alias=CFL\nE|o3|Organization|SNCF|[s2]\nE|o4|Organization|Swiss Federal Railways|[s2]|alias=SBB-CFF-FFS\nE|o5|Organization|Italian State Railways|[s2]|alias=FS\nE|l1|Location|Brussels|[s1,s4]\nE|l2|Location|Belgium|[s1,s2]\nE|l3|Location|France|[s1,s3]\nE|l4|Location|Switzerland|[s1,s4]\nE|l5|Location|Italy|[s1]\nE|l6|Location|Luxembourgeois|[s2]\nE|l7|Location|Swiss|[s2]\nE|l8|Location|Italian|[s2]\nE|l9|Location|Basel|[s4]\nR|WITHIN|l1|l2|[s1]\nR|WITHIN|l9|l4|[s4]\nR|CITIZEN_OF|p1|l3|[s3]\nR|LOCATED_IN|o1|l2|[s2]\nR|LOCATED_IN|o2|l6|[s2]\nR|LOCATED_IN|o3|l3|[s2]\nR|LOCATED_IN|o4|l7|[s2]\nR|LOCATED_IN|o5|l8|[s2]",
+  "prompt_tokens": 1014,
+  "cached_tokens": 0,
+  "completion_tokens": 1428,
+  "latency_ms": 15775,
+  "reported_cost_usd": 0.0019164,
+  "recorded_at": "2026-12-09T02:22:01.785975+00:00"
+}

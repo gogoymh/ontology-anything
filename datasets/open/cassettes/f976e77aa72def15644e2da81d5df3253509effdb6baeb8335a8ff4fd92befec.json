@@ -1,0 +1,13 @@
+{
+  "key": "f976e77aa72def15644e2da81d5df3253509effdb6baeb8335a8ff4fd92befec",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "b633dfe8933231e0fd6bae5e8a610035bc128caa4e6bfc344e6f0f1aa3b55c2a",
+  "content": "E|E1|Location|Barbadian|s1\nE|E2|Person|Rihanna|s1;s2;s3;s5\nE|E3|Location|Americas|s2\nE|E4|Location|Europe|s2\nE|E5|Location|United Kingdom|s4\nE|E6|Location|London|s5\nE|E7|Organization|The O2 Arena|s5\nR|CITIZEN_OF|E2|E1|s1\nR|WITHIN|E6|E5|s4;s5\nR|LOCATED_IN|E7|E6|s5\nR|LOCATED_IN|E7|E5|s4;s5",
+  "prompt_tokens": 1879,
+  "cached_tokens": 0,
+  "completion_tokens": 209,
+  "latency_ms": 2032,
+  "reported_cost_usd": 0.005848,
+  "recorded_at": "2026-12-09T03:31:57.638269+00:00"
+}

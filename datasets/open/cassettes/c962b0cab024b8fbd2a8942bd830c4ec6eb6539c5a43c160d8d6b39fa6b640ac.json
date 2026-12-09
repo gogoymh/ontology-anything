@@ -1,0 +1,13 @@
+{
+  "key": "c962b0cab024b8fbd2a8942bd830c4ec6eb6539c5a43c160d8d6b39fa6b640ac",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "3ec5851c6f6522634fb01507fea9749c6d12d089903671d007d9f94fc30ebcdc",
+  "content": "Reviewing the entities: E10 \"Win\" appears only inside \"Win's Scrapbook\", which is a creative work or title, so it is a nested-only fragment and should be dropped. E1 \"Canadian\" is a standalone demonym, which counts as a Location, so it stays. The other entities look correct.\n\nFor additions, the album and song titles are creative works and are excluded. \"Funeral\" is an album, so it is excluded too. No genuine entities are missing.\n\nDROP|E10",
+  "prompt_tokens": 1529,
+  "cached_tokens": 0,
+  "completion_tokens": 156,
+  "latency_ms": 2133,
+  "reported_cost_usd": 0.004618,
+  "recorded_at": "2026-12-09T06:39:34.647388+00:00"
+}

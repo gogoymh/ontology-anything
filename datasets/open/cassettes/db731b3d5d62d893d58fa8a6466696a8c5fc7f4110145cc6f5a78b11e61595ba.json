@@ -1,0 +1,13 @@
+{
+  "key": "db731b3d5d62d893d58fa8a6466696a8c5fc7f4110145cc6f5a78b11e61595ba",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "c8d8d9d1a7d8d93e1996aacf3958dd23ed9a5c6ebeda91639136869d276ed0ec",
+  "content": "E|e1|Person|Jeff Healey|\nE|e2|Organization|Islington Academy|\nE|e3|Location|London|\nE|e4|Organization|Jeff Healey's Roadhouse|\nE|e5|Location|Toronto|\nE|e6|Organization|Studio 92|\nE|e7|Location|Canada|\nE|e8|Person|Norm Barker|\nE|e9|Person|Richard Uglow|\nE|e10|Person|Doc Pomus|\nE|e11|Person|Mort Shuman|\nE|e12|Person|Elvis Presley|\nR|LOCATED_IN|e2|e3|s3|\nR|LOCATED_IN|e4|e5|s3|\nR|LOCATED_IN|e6|e7|s4|",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 948,
+  "latency_ms": 11763,
+  "reported_cost_usd": 0.00141745,
+  "recorded_at": "2026-12-09T02:42:22.260687+00:00"
+}

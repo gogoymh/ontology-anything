@@ -1,0 +1,13 @@
+{
+  "key": "15dbfa23d27e8eadd060302f32d8f9e6d9587dc54bb91f54b840eae7c7cf2f70",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "b3ed46d22c0a2c33d88f94e1418e3b8a1966e6ec1f29a8a3597e3d1956045fa8",
+  "content": "E|p1|Person|David Lean|s1;s3;s4;s5\nE|p2|Person|Ann Todd|s3;s4\nE|p3|Person|Alexander Korda|s3\nE|p4|Person|Ralph Richardson|s4\nE|p5|Person|Nigel Patrick|s4\nE|o1|Organization|London Films|s3\nE|o2|Organization|Cineguild|s3\nE|l1|Location|United States|s1\nE|l2|Location|British|s1\nE|l3|Location|London|s3\nR|LOCATED_IN|o1|l3|s3",
+  "prompt_tokens": 1010,
+  "cached_tokens": 0,
+  "completion_tokens": 676,
+  "latency_ms": 8653,
+  "reported_cost_usd": 0.0010132,
+  "recorded_at": "2026-12-09T02:21:58.128077+00:00"
+}

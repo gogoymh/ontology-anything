@@ -1,0 +1,13 @@
+{
+  "key": "5747086dd7d0d127774596119cc79187c5c2b95a729286de068c71c934c9a025",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "d6e924bc188fdd530d9b64d6790284bec80843f29b92ba92370a2b41a4bdc004",
+  "content": "E|e1|Person|Emiliano Esono Michá|[s1][s2][s3][s4][s6][s13][s14]|alias=Michá\nE|e2|Location|Equatoguinean|[s1]\nE|e3|Organization|US State Department|[s2][s13]\nE|e4|Organization|Amnesty International|[s2][s10][s14]\nE|e5|Organization|Progress Party of Equatorial Guinea|[s3][s5][s7][s12]|alias=PPGE\nE|e6|Organization|Democratic Party of Equatorial Guinea|[s3]\nE|e7|Person|Cruz Obiang Ebele|[s5]\nE|e8|Person|Gumersindo Ramírez Faustino|[s5]\nE|e9|Person|Juan Ecomo Ndong|[s5]\nE|e10|Person|Gerardo Angüe Mangue|[s5]\nE|e11|Person|Bonifacio Nguema Ndong|[s5]\nE|e12|Person|Saturnino Ncogo|[s7][s8][s10]|alias=Ncogo\nE|e13|Person|Simon Mann|[s11]\nE|e14|Location|UK|[s11]\nR|CITIZEN_OF|e1|e2|[s1]\nR|WORKS_FOR|e1|e5|[s3]\nR|WORKS_FOR|e7|e5|[s5]\nR|WORKS_FOR|e8|e5|[s5]\nR|WORKS_FOR|e9|e5|[s5]\nR|WORKS_FOR|e10|e5|[s5]\nR|WORKS_FOR|e11|e5|[s5]\nR|WORKS_FOR|e12|e5|[s7]\nR|CITIZEN_OF|e13|e14|[s11]",
+  "prompt_tokens": 1761,
+  "cached_tokens": 0,
+  "completion_tokens": 1025,
+  "latency_ms": 7758,
+  "reported_cost_usd": 0.0051645,
+  "recorded_at": "2026-12-09T01:55:47.225932+00:00"
+}

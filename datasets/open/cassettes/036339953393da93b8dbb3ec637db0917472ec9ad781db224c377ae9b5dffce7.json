@@ -1,0 +1,13 @@
+{
+  "key": "036339953393da93b8dbb3ec637db0917472ec9ad781db224c377ae9b5dffce7",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "34381c462d96babfd7b6ddc2a271684e8654377d6674b558617ae3cda165840b",
+  "content": "E|1|Person|Delfim Moreira da Costa Ribeiro|s1;s2;s3\nE|2|Location|Cristina|s1\nE|3|Location|Minas Gerais|s1\nE|4|Location|Santa Rita do Sapucaí|s1\nE|5|Location|Brasilien|s1; s2|alias=brasilianischer\nE|6|Organization|Partido Republicano Mineiro|s3|alias=PRM\nE|7|Person|Epitácio Pessoa|s2\nR|BORN_IN|1|2|s1\nR|WITHIN|2|3|s1\nR|DIED_IN|1|4|s1\nR|WITHIN|4|3|s1\nR|CITIZEN_OF|1|5|s1\nR|WORKS_FOR|1|6|s3",
+  "prompt_tokens": 788,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 2119,
+  "reported_cost_usd": 0.0014955,
+  "recorded_at": "2026-12-09T02:35:16.214820+00:00"
+}

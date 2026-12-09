@@ -1,0 +1,13 @@
+{
+  "key": "68d82e6ceed6352be321483a13673c805c3b297f7efcdd49ac688aa69124fc28",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "c97d7950e3948daa8e41b03987ff941925cd105b3796392fa0192e946bc1a675",
+  "content": "E|1|Organization|Overbrook High School|s1;s4\nE|2|Location|Pine Hill|s1\nE|3|Location|Camden County|s1\nE|4|Location|New Jersey|s1\nE|5|Location|United States|s1\nE|6|Organization|Pine Hill Schools|s1\nE|7|Location|Berlin Township|s2\nE|8|Location|Clementon|s2\nE|9|Person|Adam Lee|s4\nR|LOCATED_IN|1|2|s1\nR|LOCATED_IN|1|3|s1\nR|LOCATED_IN|1|4|s1\nR|LOCATED_IN|1|5|s1\nR|WITHIN|2|3|s1\nR|WITHIN|3|4|s1\nR|WITHIN|4|5|s1\nR|SUBSIDIARY_OF|1|6|s1\nR|LOCATED_IN|6|2|s1\nR|WORKS_FOR|9|1|s4",
+  "prompt_tokens": 1872,
+  "cached_tokens": 0,
+  "completion_tokens": 329,
+  "latency_ms": 2355,
+  "reported_cost_usd": 0.007034,
+  "recorded_at": "2026-12-09T03:32:20.063620+00:00"
+}

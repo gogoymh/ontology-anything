@@ -1,0 +1,13 @@
+{
+  "key": "04b16e445166c5d8250bf1c554e7450fa2347df7989995006dc0cdd0ef921592",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "2d11153c0eb4516780e465748ad39e93a45666cb4c29e13cf97760c4bd58056e",
+  "content": "E|e1|Person|바스코|s1\nE|e2|Person|허진호|s5\nE|e3|Person|한석규|s5\nE|e4|Person|심은하|s5\nE|e5|Person|유오성|s6\nE|e6|Person|박진희|s6\nE|e7|Organization|인권정책연구소|s7\nE|e8|Person|김형완|s7\nE|e9|Organization|한국지역사회교육협의회|s7\nE|e10|Person|이연숙|s7\nE|e11|Organization|강동신경정신과의원|s7\nE|e12|Person|김영화|s7\nE|e13|Organization|청소년폭력예방재단|s7\nE|e14|Person|이금형|s7\nR|WORKS_FOR|e8|e7|s7\nR|WORKS_FOR|e10|e9|s7\nR|WORKS_FOR|e12|e11|s7\nR|WORKS_FOR|e14|e13|s7",
+  "prompt_tokens": 1524,
+  "cached_tokens": 1259,
+  "completion_tokens": 710,
+  "latency_ms": 6364,
+  "reported_cost_usd": 0.00094328,
+  "recorded_at": "2026-12-09T02:00:20.983669+00:00"
+}

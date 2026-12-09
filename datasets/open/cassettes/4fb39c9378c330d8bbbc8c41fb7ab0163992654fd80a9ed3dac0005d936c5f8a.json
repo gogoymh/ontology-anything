@@ -1,0 +1,13 @@
+{
+  "key": "4fb39c9378c330d8bbbc8c41fb7ab0163992654fd80a9ed3dac0005d936c5f8a",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "eb2378eec5fe78d91ea5114e8226ab1b36bb1ec28c081f9891e7c4ab1e9b0482",
+  "content": "E|e1|Person|Jirō Shiizaki|s1|alias=椎崎二郎;Shiizaki Jirō;Shiizaki\nE|e2|Organization|Imperial Japanese Army|s1\nE|e3|Location|Japanese|s1\nE|e4|Location|Japan|s3;s4\nE|e5|Organization|domestic affairs section|s2\nE|e6|Organization|Military Affairs Bureau|s2\nE|e7|Organization|War Affairs Section|s2\nE|e8|Person|Kenji Hatanaka|s4\nE|e9|Organization|First Imperial Guard Division|s4\nE|e10|Location|Imperial Palace|s4;s7\nE|e11|Person|Hirohito|s4\nE|e12|Organization|Eastern District Army|s6\nE|e13|Person|Shizuichi Tanaka|s6\nR|WORKS_FOR|e1|e2|s1\nR|WORKS_FOR|e1|e5|s2\nR|WORKS_FOR|e1|e7|s2\nR|WORKS_FOR|e1|e6|s2\nR|SUBSIDIARY_OF|e5|e7|s2\nR|SUBSIDIARY_OF|e7|e6|s2\nR|LOCATED_IN|e2|e4|s1;s3;s4\nR|LOCATED_IN|e2|e3|s1\nR|CITIZEN_OF|e1|e4|s1;s3;s4\nR|CITIZEN_OF|e1|e3|s1\nR|CITIZEN_OF|e11|e4|s4\nR|WITHIN|e10|e4|s4;s7\nR|WORKS_FOR|e13|e12|s6\nR|DIED_IN|e1|e10|s7",
+  "prompt_tokens": 1287,
+  "cached_tokens": 0,
+  "completion_tokens": 2373,
+  "latency_ms": 25410,
+  "reported_cost_usd": 0.0031692,
+  "recorded_at": "2026-12-09T02:45:58.264808+00:00"
+}

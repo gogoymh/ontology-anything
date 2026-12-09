@@ -1,0 +1,13 @@
+{
+  "key": "c75026e5fa6be6de32441d91a407507ccf6d7d0bf5dee7c73f46cd17c6756047",
+  "model_requested": "anthropic/claude-sonnet-5.5",
+  "model_used": "anthropic/claude-sonnet-5.5",
+  "prompt_hash": "7ce92e2281792ba06a52d5de16c4a110a408f804e450a6c324370d615253178c",
+  "content": "E|1|Location|Brussels Midi / Zuid|s1\nE|2|Location|Brussels|s1;s4\nE|3|Location|Belgium|s1\nE|4|Location|France|s1;s3\nE|5|Location|Switzerland|s1;s4\nE|6|Location|Italy|s1\nE|7|Organization|National Railway Company of Belgium|s2|alias=NMBS;SNCB\nE|8|Organization|Chemins de Fer Luxembourgeois|s2|alias=CFL\nE|9|Organization|SNCF|s2\nE|10|Organization|Swiss Federal Railways|s2|alias=SBB-CFF-FFS\nE|11|Organization|Italian State Railways|s2|alias=FS\nE|12|Location|Swiss|s2\nE|13|Location|Italian|s2\nE|14|Person|Sébastien Le Prestre|s3|alias=Vauban;Marquis de Vauban;Seigneur de Vauban\nE|15|Location|Basel|s4\nE|16|Location|Belgian|s2\n\nR|WITHIN|1|2|s1\nR|WITHIN|2|3|s1\nR|WITHIN|15|5|s4\nR|LOCATED_IN|7|3|s2\nR|LOCATED_IN|9|4|s2\nR|LOCATED_IN|10|5|s2\nR|LOCATED_IN|10|12|s2\nR|LOCATED_IN|11|6|s2\nR|LOCATED_IN|11|13|s2\nR|CITIZEN_OF|14|4|s3\n\nNote: `Belgian` (E16) does not appear verbatim in the text, so it should be disregarded.",
+  "prompt_tokens": 1880,
+  "cached_tokens": 0,
+  "completion_tokens": 570,
+  "latency_ms": 4146,
+  "reported_cost_usd": 0.00946,
+  "recorded_at": "2026-12-09T03:32:05.626059+00:00"
+}

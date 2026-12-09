@@ -1,0 +1,13 @@
+{
+  "key": "527fd88ba0b82a40c50933b9236b9290b19e6085e8ac4b49fc7a3286a2b7ad30",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "2b93bb7d838b22a61cd8663251087672c60e6d61c3e7276b7d5d3a6d4e80afa8",
+  "content": "E|e1|Organization|Bell System|s1\nE|e2|Location|USA|s1;s6\nE|e3|Location|Canada|s1\nE|e4|Location|United Kingdom|s10\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1",
+  "prompt_tokens": 1997,
+  "cached_tokens": 0,
+  "completion_tokens": 582,
+  "latency_ms": 3416,
+  "reported_cost_usd": 0.0004907,
+  "recorded_at": "2026-12-09T03:13:09.178447+00:00"
+}

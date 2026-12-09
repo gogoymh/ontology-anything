@@ -1,0 +1,13 @@
+{
+  "key": "994da9807b25d576c7dd67ecf8ce17ff23fb482190544bd85edfd44fb1dccd7b",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "7435365a03eb92b10d0e46fc3b316770148c8a5af7cf8c6b45e451f5e798cecf",
+  "content": "E|1|Person|Wilfried \"Willi\" Schneider|[s1, s2, s3, s4, s5, s6]|alias=Schneider\nE|2|Location|Mediaș|[s1]\nE|3|Location|Transylvania|[s1]\nE|4|Location|German|[s1]\nE|5|Organization|FIBT|[s2]\nE|6|Location|Salt Lake City|[s3]\nE|7|Organization|Canadian skeleton team|[s5]\nE|8|Location|Canadian|[s5]\nE|9|Location|Turin|[s5]\nE|10|Person|Duff Gibson|[s5]\nE|11|Person|Jeff Pain|[s5]\nE|12|Person|Melissa Hollingsworth|[s5]\nE|13|Person|Jon Montgomery|[s5]\nE|14|Location|Vancouver|[s5]\nE|15|Location|British Columbia|[s5]\nE|16|Location|Canada|[s5]\nE|17|Organization|Russian skeleton team|[s6]\nE|18|Location|Russian|[s6]\nR|BORN_IN|1|2|[s1]\nR|BORN_IN|1|3|[s1]\nR|WITHIN|2|3|[s1]\nR|CITIZEN_OF|1|4|[s1]\nR|WORKS_FOR|1|7|[s5]\nR|LOCATED_IN|7|8|[s5]\nR|LOCATED_IN|7|16|[s5]\nR|WORKS_FOR|10|7|[s5]\nR|WORKS_FOR|11|7|[s5]\nR|WORKS_FOR|12|7|[s5]\nR|CITIZEN_OF|10|8|[s5]\nR|CITIZEN_OF|10|16|[s5]\nR|CITIZEN_OF|11|8|[s5]\nR|CITIZEN_OF|11|16|[s5]\nR|CITIZEN_OF|12|8|[s5]\nR|CITIZEN_OF|12|16|[s5]\nR|WITHIN|14|15|[s5]\nR|WITHIN|14|16|[s5]\nR|WITHIN|15|16|[s5]\nR|WORKS_FOR|1|17|[s6]\nR|LOCATED_IN|17|18|[s6]",
+  "prompt_tokens": 1227,
+  "cached_tokens": 0,
+  "completion_tokens": 1222,
+  "latency_ms": 8257,
+  "reported_cost_usd": 0.00550275,
+  "recorded_at": "2026-12-09T02:32:20.554344+00:00"
+}

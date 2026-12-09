@@ -1,0 +1,13 @@
+{
+  "key": "ff4123a1c94cc378ce65f95d9fdd622c5e67eea723f09eb510b857fb4a69d758",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "d4e8b29816d17c287cdc956b36453280923ae359faad1f503662642da6a42416",
+  "content": "E|e1|Person|Cristian Godoy|s1;s2\nE|e2|Location|San Nicolás|s1\nE|e3|Location|Buenos Aires|s1\nE|e4|Location|Argentina|s1\nE|e5|Location|argentino|s1\nE|e6|Organization|Talleres (RdE)|s2\nR|BORN_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|CITIZEN_OF|e1|e4|s1\nR|WORKS_FOR|e1|e6|s2",
+  "prompt_tokens": 1323,
+  "cached_tokens": 1259,
+  "completion_tokens": 572,
+  "latency_ms": 5827,
+  "reported_cost_usd": 0.00072743,
+  "recorded_at": "2026-12-09T02:03:32.283759+00:00"
+}

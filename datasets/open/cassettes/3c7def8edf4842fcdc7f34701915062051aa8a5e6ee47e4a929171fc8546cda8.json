@@ -1,0 +1,13 @@
+{
+  "key": "3c7def8edf4842fcdc7f34701915062051aa8a5e6ee47e4a929171fc8546cda8",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "935f408ce682cfd164d9f01cdd11b41036c5ee9e4e57d5cd6cdf6b9d62651c69",
+  "content": "E|e1|Location|Little Mahantango Creek|s1;s2\nE|e2|Location|Mahantango Creek|s1\nE|e3|Location|Schuylkill County|s1;s2\nE|e4|Location|Northumberland County|s1;s2\nE|e5|Location|Pennsylvania|s1\nE|e6|Location|United States|s1\nE|e7|Location|Eldred Township|s2\nE|e8|Location|Upper Mahantongo Township|s2\nE|e9|Location|Upper Mahanoy Township|s2\nR|WITHIN|e1|e3|s1\nR|WITHIN|e1|e4|s1\nR|WITHIN|e1|e7|s2\nR|WITHIN|e1|e8|s2\nR|WITHIN|e1|e9|s2\nR|WITHIN|e3|e5|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e5|e6|s1\nR|WITHIN|e7|e3|s2\nR|WITHIN|e8|e3|s2\nR|WITHIN|e9|e4|s2",
+  "prompt_tokens": 1103,
+  "cached_tokens": 0,
+  "completion_tokens": 755,
+  "latency_ms": 8524,
+  "reported_cost_usd": 0.0011816,
+  "recorded_at": "2026-12-09T02:22:54.979052+00:00"
+}

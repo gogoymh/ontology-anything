@@ -1,0 +1,13 @@
+{
+  "key": "7a769467baa42318989289b7740dbd8f66f3d97561b99c0f354266e1f6d27579",
+  "model_requested": "anthropic/claude-haiku-5.5",
+  "model_used": "anthropic/claude-haiku-5.5",
+  "prompt_hash": "9ae9c6d6aa5b9adf2e78ed75ab746b0abe4068db9d3049dffd0e858e0985cfed",
+  "content": "E|e1|Location|Albemarle County|s1;s2;s3;s4;s5;s6\nE|e2|Location|Piedmont region|s1\nE|e3|Location|Commonwealth of Virginia|s1\nE|e4|Location|Charlottesville|s2\nE|e5|Location|Charlottesville Metropolitan Statistical Area|s3\nE|e6|Location|Goochland County|s5\nE|e7|Person|Willem Anne van Keppel|s6\nE|e8|Person|Thomas Jefferson|s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e4|e3|s1;s2\nR|WITHIN|e1|e5|s3",
+  "prompt_tokens": 1867,
+  "cached_tokens": 0,
+  "completion_tokens": 1561,
+  "latency_ms": 6858,
+  "reported_cost_usd": 0.0009672,
+  "recorded_at": "2026-12-09T03:11:15.265025+00:00"
+}

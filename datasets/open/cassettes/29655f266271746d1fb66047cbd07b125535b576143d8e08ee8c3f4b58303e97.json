@@ -1,0 +1,119 @@
+{
+  "key": "29655f266271746d1fb66047cbd07b125535b576143d8e08ee8c3f4b58303e97",
+  "model_requested": "openai/gpt-4o",
+  "model_used": "openai/gpt-4o",
+  "prompt_hash": "24361d5a57573672bcf9a08d7f09b52e328c625c44b0bc7d047541d13e107682",
+  "content": "E1: P",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": "`",
+          "logprob": -18.96875
+        },
+        {
+          "token": "P",
+          "logprob": -19.0625
+        },
+        {
+          "token": " E",
+          "logprob": -19.953125
+        },
+        {
+          "token": "The",
+          "logprob": -20.359375
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "2",
+          "logprob": -24.90625
+        },
+        {
+          "token": "0",
+          "logprob": -25.0
+        },
+        {
+          "token": ":",
+          "logprob": -25.109375
+        },
+        {
+          "token": "<",
+          "logprob": -25.890625
+        }
+      ]
+    },
+    {
+      "token": ":",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": ":",
+          "logprob": 0.0
+        },
+        {
+          "token": ".",
+          "logprob": -23.796875
+        },
+        {
+          "token": ":P",
+          "logprob": -24.890625
+        },
+        {
+          "token": ".:",
+          "logprob": -26.140625
+        },
+        {
+          "token": ":E",
+          "logprob": -26.34375
+        }
+      ]
+    },
+    {
+      "token": " P",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": " P",
+          "logprob": 0.0
+        },
+        {
+          "token": " N",
+          "logprob": -15.21875
+        },
+        {
+          "token": " Person",
+          "logprob": -15.609375
+        },
+        {
+          "token": " ",
+          "logprob": -18.8125
+        },
+        {
+          "token": "\tP",
+          "logprob": -20.9375
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 431,
+  "cached_tokens": 0,
+  "completion_tokens": 4,
+  "latency_ms": 819,
+  "reported_cost_usd": 0.0011175,
+  "recorded_at": "2026-12-09T03:11:40.457480+00:00"
+}

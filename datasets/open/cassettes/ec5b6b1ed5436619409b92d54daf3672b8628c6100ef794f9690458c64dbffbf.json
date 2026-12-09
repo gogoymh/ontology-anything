@@ -1,0 +1,13 @@
+{
+  "key": "ec5b6b1ed5436619409b92d54daf3672b8628c6100ef794f9690458c64dbffbf",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "992aba41f29836deb4a6cad29c15bb6513ba4ce6e95b5afb951ea187cc5c62f4",
+  "content": "E|e1|Location|벨기에|s1\nE|e2|Location|루뱅|s1\nE|e3|Organization|루뱅대학|s1\nE|e4|Person|프랑크 베옌스|s1\nE|e5|Location|영국|s1\nE|e6|Organization|인디펜던트|s1\nR|LOCATED_IN|e3|e2|s1\nR|LOCATED_IN|e3|e1|s1\nR|WITHIN|e2|e1|s1\nR|WORKS_FOR|e4|e3|s1\nR|LOCATED_IN|e6|e5|s1\nE|e7|Person|케리|s2\nE|e8|Location|워싱턴DC 국무부 청사|s2\nE|e9|Organization|국무부|s2\nE|e10|Person|윤병세|s2\nE|e11|Organization|외교부|s2\nR|LOCATED_IN|e9|e8|s2\nR|WORKS_FOR|e10|e11|s2\nE|e12|Person|최세윤|s3\nE|e13|Person|브라이언 키니|s4\nE|e14|Location|일본 교토(京都)|s5\n",
+  "prompt_tokens": 1240,
+  "cached_tokens": 0,
+  "completion_tokens": 2395,
+  "latency_ms": 22085,
+  "reported_cost_usd": 0.00318385,
+  "recorded_at": "2026-12-09T02:26:52.188426+00:00"
+}

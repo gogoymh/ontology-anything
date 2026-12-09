@@ -1,0 +1,13 @@
+{
+  "key": "b0b2eed3432738f4eb9d137ebd0cb656a7e8eecfa65865b1ca6ac64b10f5eb81",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "344d0dca04eadabc9a70e48e7f0e671eb1a053668e8b3d362a41f058b568cfdc",
+  "content": "E|e1|Organization|Capistrano Films|s1;s7\nE|e2|Location|United States|s2;s6\nE|e3|Location|Africa|s2\nE|e4|Location|Middle East|s2\nE|e5|Location|Los Angeles|s7\nE|e6|Location|California|s7\nE|e7|Location|Detroit|s7\nE|e8|Location|Michigan|s7\nR|LOCATED_IN|e1|e5|s7\nR|LOCATED_IN|e1|e6|s7\nR|LOCATED_IN|e1|e7|s7\nR|LOCATED_IN|e1|e8|s7\nR|WITHIN|e5|e6|s7\nR|WITHIN|e6|e2|s7\nR|WITHIN|e7|e8|s7\nR|WITHIN|e8|e2|s7",
+  "prompt_tokens": 1040,
+  "cached_tokens": 0,
+  "completion_tokens": 471,
+  "latency_ms": 5884,
+  "reported_cost_usd": 0.00082505,
+  "recorded_at": "2026-12-09T02:19:27.633757+00:00"
+}

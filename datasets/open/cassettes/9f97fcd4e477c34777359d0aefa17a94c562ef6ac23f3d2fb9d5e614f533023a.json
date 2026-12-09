@@ -1,0 +1,13 @@
+{
+  "key": "9f97fcd4e477c34777359d0aefa17a94c562ef6ac23f3d2fb9d5e614f533023a",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "475d7bf4d11c8e2ef11aacc13d871b1abdd8e26288c383ab215a165859b24f66",
+  "content": "E|1|Organization|Plaid|s1\nE|2|Person|Bob Jaroc|s1\nE|3|Person|Ludacris|s2\nE|4|Person|T.I.|s2\nE|5|Person|DJ Drama|s2\nE|6|Location|Jackson|s3\nE|7|Organization|Malaco|s3\nE|8|Person|Z. Z. Hill|s3\nE|9|Person|Little Milton|s3\nR|LOCATED_IN|7|6|s3\nE|10|Location|Belgium|s4\nE|11|Organization|Technotronic|s4\nR|LOCATED_IN|11|10|s4\nE|12|Person|Francis|s5",
+  "prompt_tokens": 1300,
+  "cached_tokens": 0,
+  "completion_tokens": 680,
+  "latency_ms": 10087,
+  "reported_cost_usd": 0.003525,
+  "recorded_at": "2026-12-09T02:29:51.643857+00:00"
+}

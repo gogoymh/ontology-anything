@@ -1,0 +1,13 @@
+{
+  "key": "746ba171b625d97ab9a41b0ee077e4bca99a1d43430e0dad4ed0c10c14b71e34",
+  "model_requested": "openai/gpt-5.4-mini",
+  "model_used": "openai/gpt-5.4-mini",
+  "prompt_hash": "46339c5a5afef66ebede295a24651672b7ce1b3efafbca67d1f59dd23cd8eb36",
+  "content": "E|1|Location|Boljoon|[s1,s3,s4,s6]\nE|2|Location|Alcoy|[s4]\nE|3|Location|Malabuyoc|[s4]\nE|4|Location|Cebu Strait|[s4]\nE|5|Location|Oslob|[s4]\nE|6|Organization|Boljoon Church|[s5,s6]\nE|7|Organization|UNESCO|[s5,s6,s7]\nE|8|Location|Baroque Churches of the Philippines|[s5]\nE|9|Location|Old Centre of Boljoon|[s6]\nE|10|Location|Boljo-on|[s3]\nE|11|Location|Philippines|[s5,s7]\nR|WITHIN|1|11|[s1,s3]\nR|WITHIN|2|1|[s4]\nR|WITHIN|3|1|[s4]\nR|WITHIN|5|1|[s4]\nR|LOCATED_IN|6|1|[s5,s6]\nR|LOCATED_IN|6|11|[s5]\nR|LOCATED_IN|7|11|[s5,s6,s7]",
+  "prompt_tokens": 1157,
+  "cached_tokens": 0,
+  "completion_tokens": 280,
+  "latency_ms": 2330,
+  "reported_cost_usd": 0.00212775,
+  "recorded_at": "2026-12-09T02:47:34.212427+00:00"
+}

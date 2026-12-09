@@ -1,0 +1,13 @@
+{
+  "key": "70ad1776379a396eb91dc5e04e9694a1ffaeba4f6e873ba5f240c74d939537d1",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "ad99745191f0aa3e7c8a2fc643788bc735cd0eb8a96c1578b630487495c2163d",
+  "content": "E|p1|Person|Walter Newman|s1;s2;s3;s4;s5;s6|alias=Newman\nE|p2|Person|John Sturges|s4\nE|l1|Location|American|s1\nE|l2|Location|Hollywood|s2\nE|l3|Location|New York City|s5\nE|l4|Location|Sherman Oaks|s6\nE|l5|Location|California|s6\nE|l6|Location|Los Angeles|s6\nR|CITIZEN_OF|p1|l1|s1\nR|BORN_IN|p1|l3|s5\nR|DIED_IN|p1|l4|s6\nR|WITHIN|l4|l5|s6\nR|WITHIN|l4|l6|s6\nR|WITHIN|l6|l5|s6",
+  "prompt_tokens": 1053,
+  "cached_tokens": 0,
+  "completion_tokens": 702,
+  "latency_ms": 8554,
+  "reported_cost_usd": 0.0011055,
+  "recorded_at": "2026-12-09T02:24:29.475424+00:00"
+}

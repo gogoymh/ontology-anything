@@ -1,0 +1,13 @@
+{
+  "key": "980bf491773a63580356dd8861e7bfeff71c97ef59f3a25f1e31e051b16aee57",
+  "model_requested": "google/gemini-3.7-flash",
+  "model_used": "google/gemini-3.7-flash",
+  "prompt_hash": "bf96e09dfe6471fe3c3349e2cfd8fbf657125276e54d4835b39fefbab530ffca",
+  "content": "E|e1|Person|Marko Mihojević|[s1]\nE|e2|Location|Trebinje|[s1]\nE|e3|Location|República Srpska|[s1]\nE|e4|Location|Bosnia y Herzegovina|[s1]\nE|e5|Location|bosnio|[s1]\nE|e6|Organization|Göztepe SK|[s2]\nE|e7|Location|Turquía|[s2]\nR|BORN_IN|e1|e2|[s1]\nR|WITHIN|e2|e3|[s1]\nR|WITHIN|e3|e4|[s1]\nR|CITIZEN_OF|e1|e5|[s1]\nR|WORKS_FOR|e1|e6|[s1, s2]",
+  "prompt_tokens": 1376,
+  "cached_tokens": 0,
+  "completion_tokens": 951,
+  "latency_ms": 7192,
+  "reported_cost_usd": 0.00459825,
+  "recorded_at": "2026-12-09T01:54:15.067778+00:00"
+}

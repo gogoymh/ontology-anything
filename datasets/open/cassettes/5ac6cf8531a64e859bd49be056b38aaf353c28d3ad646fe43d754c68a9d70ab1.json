@@ -1,0 +1,13 @@
+{
+  "key": "5ac6cf8531a64e859bd49be056b38aaf353c28d3ad646fe43d754c68a9d70ab1",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "a697c2bf87e0323213f22b1d587cbdbb318483df0dd6198424cc276dad0c23c3",
+  "content": "E|e1|Organization|Sport Huancayo|s1\nE|e2|Location|péruvien|s1,s2|alias=Pérou\nE|e3|Location|Huancayo|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e2|s1",
+  "prompt_tokens": 734,
+  "cached_tokens": 0,
+  "completion_tokens": 555,
+  "latency_ms": 4558,
+  "reported_cost_usd": 0.00263175,
+  "recorded_at": "2026-12-09T02:58:21.218992+00:00"
+}

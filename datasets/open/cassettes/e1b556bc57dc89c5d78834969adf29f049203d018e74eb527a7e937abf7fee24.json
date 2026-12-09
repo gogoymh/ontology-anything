@@ -1,0 +1,13 @@
+{
+  "key": "e1b556bc57dc89c5d78834969adf29f049203d018e74eb527a7e937abf7fee24",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "2dc43bbc5177732a77239fa1dcbc63699813198784a49a496431e46ef4230873",
+  "content": "E|e1|Person|김|[s1]\nE|e2|Organization|두산 베어스|[s1]\nE|e3|Organization|삼성|[s1]\nR|WORKS_FOR|e1|e2|[s1]\nE|e4|Organization|2NE1|[s2]\nE|e5|Person|산다라박|[s2]\nE|e6|Person|공민지|[s2]\nR|WORKS_FOR|e5|e4|[s2]\nR|WORKS_FOR|e6|e4|[s2]\nE|e7|Organization|경찰|[s3]\nE|e8|Location|팔달산|[s3]\nE|e9|Person|장혁|[s4]\nE|e10|Person|홍지영|[s6]\nE|e11|Person|유오성|[s6]",
+  "prompt_tokens": 1352,
+  "cached_tokens": 0,
+  "completion_tokens": 631,
+  "latency_ms": 5045,
+  "reported_cost_usd": 0.00338025,
+  "recorded_at": "2026-12-09T02:51:54.223083+00:00"
+}

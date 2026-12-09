@@ -1,0 +1,119 @@
+{
+  "key": "4bdbd1970e4d7e6fb82c8b81831a958e615d13986b4b839b7fba507a531969e5",
+  "model_requested": "openai/gpt-4o",
+  "model_used": "openai/gpt-4o",
+  "prompt_hash": "83c5cd22234cdf23c5ceba8a39e64ab01c905797e3d2d38a10386fc31cf2d1bd",
+  "content": "E1: O",
+  "token_logprobs": [
+    {
+      "token": "E",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "E",
+          "logprob": 0.0
+        },
+        {
+          "token": "``",
+          "logprob": -16.21875
+        },
+        {
+          "token": "Microsoft",
+          "logprob": -16.46875
+        },
+        {
+          "token": "N",
+          "logprob": -16.734375
+        },
+        {
+          "token": "The",
+          "logprob": -17.109375
+        }
+      ]
+    },
+    {
+      "token": "1",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": "1",
+          "logprob": 0.0
+        },
+        {
+          "token": "2",
+          "logprob": -20.609375
+        },
+        {
+          "token": "0",
+          "logprob": -22.3125
+        },
+        {
+          "token": ":",
+          "logprob": -23.1875
+        },
+        {
+          "token": "<",
+          "logprob": -23.515625
+        }
+      ]
+    },
+    {
+      "token": ":",
+      "logprob": 0.0,
+      "top_logprobs": [
+        {
+          "token": ":",
+          "logprob": 0.0
+        },
+        {
+          "token": " is",
+          "logprob": -18.40625
+        },
+        {
+          "token": " does",
+          "logprob": -20.6875
+        },
+        {
+          "token": " should",
+          "logprob": -20.6875
+        },
+        {
+          "token": ".",
+          "logprob": -20.953125
+        }
+      ]
+    },
+    {
+      "token": " O",
+      "logprob": -0.0000762939453125,
+      "top_logprobs": [
+        {
+          "token": " O",
+          "logprob": -0.0000762939453125
+        },
+        {
+          "token": " N",
+          "logprob": -9.890701293945312
+        },
+        {
+          "token": " Organization",
+          "logprob": -10.671951293945312
+        },
+        {
+          "token": " Microsoft",
+          "logprob": -13.625076293945312
+        },
+        {
+          "token": " P",
+          "logprob": -14.031326293945312
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 581,
+  "cached_tokens": 0,
+  "completion_tokens": 4,
+  "latency_ms": 951,
+  "reported_cost_usd": 0.0014925,
+  "recorded_at": "2026-12-09T03:12:25.877180+00:00"
+}

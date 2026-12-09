@@ -1,0 +1,13 @@
+{
+  "key": "df095680da4f7a1ef6cfa3b4fec5ac0737272d3a3a1a2f7a18cb2d63c8b9bd5e",
+  "model_requested": "openai/gpt-5.6-luna",
+  "model_used": "openai/gpt-5.6-luna",
+  "prompt_hash": "c97d7950e3948daa8e41b03987ff941925cd105b3796392fa0192e946bc1a675",
+  "content": "E|e1|Organization|Overbrook High School|s1\nE|e2|Location|Pine Hill|s1\nE|e3|Location|Camden County|s1\nE|e4|Location|New Jersey|s1\nE|e5|Location|United States|s1\nE|e6|Organization|Pine Hill Schools|s1\nE|e7|Location|Berlin Township|s2\nE|e8|Location|Clementon|s2\nE|e9|Person|Adam Lee|s4\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e1|e4|s1\nR|LOCATED_IN|e1|e5|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1\nR|WORKS_FOR|e9|e1|s4",
+  "prompt_tokens": 1137,
+  "cached_tokens": 0,
+  "completion_tokens": 762,
+  "latency_ms": 9890,
+  "reported_cost_usd": 0.0011985,
+  "recorded_at": "2026-12-09T02:46:38.952917+00:00"
+}

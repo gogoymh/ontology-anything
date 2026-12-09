@@ -1,0 +1,13 @@
+{
+  "key": "ecd279bbd9a8de550a7e6073c95b4bd1b6dd836c739db4461055bb3b8aae1ae6",
+  "model_requested": "google/gemini-3.8-flash",
+  "model_used": "google/gemini-3.8-flash",
+  "prompt_hash": "1c6c0a513b77de2dd813c8077c55a62e58a9df865ea6bb273ac857b454a0305c",
+  "content": "E|e1|Location|British|s1\nE|e2|Organization|Lawson|s1\nE|e3|Organization|Polydor Records|s2\nE|e4|Person|John Shanks|s4\nE|e5|Person|Duck Blackwell|s4\nE|e6|Person|Paddy Dalton|s4\nE|e7|Person|Ki Fitzgerald|s4\nE|e8|Person|Carl Falk|s4\nE|e9|Person|Rami Yacoub|s4\nE|e10|Location|American|s5\nE|e11|Person|B.o.B|s5,s6\nR|LOCATED_IN|e2|e1|s1\nR|CITIZEN_OF|e11|e10|s5",
+  "prompt_tokens": 1050,
+  "cached_tokens": 0,
+  "completion_tokens": 652,
+  "latency_ms": 5724,
+  "reported_cost_usd": 0.0032325,
+  "recorded_at": "2026-12-09T02:23:25.144288+00:00"
+}
