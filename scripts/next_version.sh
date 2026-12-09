@@ -11,8 +11,11 @@
 #   scripts/next_version.sh verify [previous]              the default beats the previous version; docs,
 #                                                          tables and figure match it
 #   scripts/next_version.sh start                          new git worktree for a next-version attempt
-#   scripts/next_version.sh finish                         verify that worktree; merge it on success,
-#                                                          throw it away otherwise
+#   scripts/next_version.sh finish [--handoff]             verify that worktree; merge it on success
+#                                                          (or hand off with --handoff), throw it away otherwise
+#   scripts/next_version.sh handoff                        verify that worktree without moving the current
+#                                                          branch; keep the verified branch and write
+#                                                          .worktrees/next-version.handoff for mission_create
 #
 # Everything replays recorded model responses offline. Only recording cassettes for a new
 # candidate needs OPENROUTER_API_KEY:
@@ -95,10 +98,16 @@ cmd_verify() {
 }
 
 cmd_start() {
-  local branch="next-version-$(date +%Y%m%d-%H%M%S)"
+  local ts branch
+  ts="$(date +%Y%m%d-%H%M%S)"
+  branch="next-version-$ts"
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    branch="next-version-$ts-$$"
+  fi
   if [[ -d "$wt_dir" ]]; then
     git worktree remove --force "$wt_dir"
   fi
+  rm -f "$wt_dir.handoff"
   mkdir -p "$(dirname "$wt_dir")"
   git worktree add -q -b "$branch" "$wt_dir" HEAD
   git rev-parse HEAD >"$wt_dir.base"
@@ -107,6 +116,11 @@ cmd_start() {
 }
 
 cmd_finish() {
+  if [[ "${1:-}" == "--handoff" ]]; then
+    shift
+    cmd_handoff "$@"
+    return
+  fi
   [[ -d "$wt_dir" ]] || die "finish: no attempt at $wt_dir; run 'start' first"
   local branch base before after ok=0
   branch="$(git -C "$wt_dir" rev-parse --abbrev-ref HEAD)"
@@ -132,11 +146,48 @@ cmd_finish() {
   [[ $ok -eq 1 ]] || die "finish: rejected; the default stays $before"
 }
 
+cmd_handoff() {
+  [[ -d "$wt_dir" ]] || die "handoff: no attempt at $wt_dir; run 'start' first"
+  local branch commit base before after ok=0
+  branch="$(git -C "$wt_dir" rev-parse --abbrev-ref HEAD)"
+  commit="$(git -C "$wt_dir" rev-parse HEAD)"
+  base="$(cat "$wt_dir.base")"
+  before="$(default_strategy)"
+  after="$(sed -n 's/^pub const DEFAULT_STRATEGY: &str = "\(.*\)";/\1/p' "$wt_dir/$registry")"
+  if [[ "$after" == "$before" ]]; then
+    log "handoff: the attempt left the default at $before: nothing to accept"
+  elif [[ -n "$(git -C "$wt_dir" status --porcelain)" ]]; then
+    log "handoff: the attempt has uncommitted changes: rejected"
+  elif [[ "$commit" == "$base" ]]; then
+    log "handoff: the attempt made no commit: rejected"
+  elif (cd "$wt_dir" && scripts/next_version.sh verify "$before"); then
+    ok=1
+  fi
+  git worktree remove --force "$wt_dir"
+  rm -f "$wt_dir.base"
+  if [[ $ok -eq 1 ]]; then
+    cat >"$wt_dir.handoff" <<EOF
+branch=$branch
+commit=$commit
+base=$base
+before=$before
+after=$after
+EOF
+    log "handoff: verified $after on $branch ($commit); ready for mission_create (current branch unchanged)"
+    cat "$wt_dir.handoff"
+  else
+    rm -f "$wt_dir.handoff"
+    git branch -D "$branch" >/dev/null 2>&1 || true
+    die "handoff: rejected; the default stays $before"
+  fi
+}
+
 case "${1:-}" in
   gate) shift; cmd_gate "$@" ;;
   promote) shift; cmd_promote "$@" ;;
   verify) shift; cmd_verify "$@" ;;
   start) shift; cmd_start "$@" ;;
   finish) shift; cmd_finish "$@" ;;
-  *) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  handoff) shift; cmd_handoff "$@" ;;
+  *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
