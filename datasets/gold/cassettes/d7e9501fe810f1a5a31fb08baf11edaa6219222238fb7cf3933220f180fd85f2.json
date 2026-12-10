@@ -1,0 +1,13 @@
+{
+  "key": "d7e9501fe810f1a5a31fb08baf11edaa6219222238fb7cf3933220f180fd85f2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,101,261,61|Partner Map\nO|o2|50,257,654,53|Green Leaf Foods is based in Portland.\nO|o3|50,369,623,53|Blue Rock Mining is based in Denver.\nO|o4|50,493,675,53|Laura King works for Green Leaf Foods.\nO|o5|50,617,671,53|Steve Cole works for Blue Rock Mining.\nE|e1|Organization|Green Leaf Foods|o2,o4\nE|e2|Location|Portland|o2\nE|e3|Organization|Blue Rock Mining|o3,o5\nE|e4|Location|Denver|o3\nE|e5|Person|Laura King|o4\nE|e6|Person|Steve Cole|o5\nR|LOCATED_IN|e1|e2|o2\nR|LOCATED_IN|e3|e4|o3\nR|WORKS_FOR|e5|e1|o4\nR|WORKS_FOR|e6|e3|o5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 2907,
+  "reported_cost_usd": 0.00168,
+  "recorded_at": "2026-12-10T02:04:13.925219+00:00"
+}

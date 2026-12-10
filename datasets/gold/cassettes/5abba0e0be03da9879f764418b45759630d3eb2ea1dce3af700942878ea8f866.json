@@ -1,0 +1,13 @@
+{
+  "key": "5abba0e0be03da9879f764418b45759630d3eb2ea1dce3af700942878ea8f866",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a9b82206b0065d10b4613339ebbbceb8d227156d624cc6a49d9fe7835b9f4643",
+  "content": "E|Organization|한결소프트웨어\nE|Location|대전\nE|Person|김서연\nE|Project|프로젝트 등대\nE|Product|클라우드박스\nR|LOCATED_IN|한결소프트웨어|대전\nR|WORKS_FOR|김서연|한결소프트웨어\nR|LEADS|김서연|프로젝트 등대\nR|PART_OF|프로젝트 등대|한결소프트웨어\nR|USES|프로젝트 등대|클라우드박스\nR|DEVELOPS|한결소프트웨어|클라우드박스",
+  "prompt_tokens": 492,
+  "cached_tokens": 0,
+  "completion_tokens": 137,
+  "latency_ms": 2603,
+  "reported_cost_usd": 0.000657,
+  "recorded_at": "2026-12-10T02:03:45.418790+00:00"
+}

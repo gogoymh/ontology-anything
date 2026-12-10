@@ -1,0 +1,13 @@
+{
+  "key": "230bcfd251bc4e894554bcd0988c40ba929154366ec9a9c6ebccb60aa539ca5b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|50,100,360,60|Clear Water Labs\nO|f1o2|50,240,268,48|Based in Seattle\nO|f2o1|50,100,264,60|Project River\nO|f2o2|50,254,323,48|Led by Owen Clark\nT|t1|0-2500|Clear Water Labs is based in Seattle.\nT|t2|2500-5000|Owen Clark works for Clear Water Labs.\nT|t3|5000-7500|Owen Clark leads Project River.\nE|e1|Organization|Clear Water Labs|f1o1,t1,t2\nE|e2|Location|Seattle|f1o2,t1\nE|e3|Person|Owen Clark|f2o2,t2,t3\nE|e4|Project|Project River|f2o1,t3\nR|LOCATED_IN|e1|e2|f1o2,t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|f2o2,t3\nR?|PART_OF|e4|e1|t2,t3",
+  "prompt_tokens": 3166,
+  "cached_tokens": 0,
+  "completion_tokens": 318,
+  "latency_ms": 3099,
+  "reported_cost_usd": 0.0026575,
+  "recorded_at": "2026-12-10T02:03:53.056383+00:00"
+}

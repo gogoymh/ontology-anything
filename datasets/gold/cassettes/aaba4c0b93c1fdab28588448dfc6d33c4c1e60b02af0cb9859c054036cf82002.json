@@ -1,0 +1,13 @@
+{
+  "key": "aaba4c0b93c1fdab28588448dfc6d33c4c1e60b02af0cb9859c054036cf82002",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|50,100,385,60|Clear River Energy\nO|f1o2|50,250,325,50|Product: GridTrack\nO|f2o1|50,100,265,60|Project Nova\nO|f2o2|50,250,255,50|Uses GridTrack\nT|t1|0-2500|Clear River Energy develops GridTrack.\nT|t2|2500-5000|Project Nova uses GridTrack.\nT|t3|5000-7500|Project Nova is part of Clear River Energy.\nT|t4|7500-10000|Laura Clark leads Project Nova.\nE|e1|Organization|Clear River Energy|f1o1,t1,t3\nE|e2|Product|GridTrack|f1o2,f2o2,t1,t2\nE|e3|Project|Project Nova|f2o1,t2,t3,t4\nE|e4|Person|Laura Clark|t4|role=leads Project Nova\nDEVELOPS|e1|e2|t1\nUSES|e3|e2|f2o2,t2\nPART_OF|e3|e1|t3\nLEADS|e4|e3|t4",
+  "prompt_tokens": 3250,
+  "cached_tokens": 0,
+  "completion_tokens": 334,
+  "latency_ms": 3280,
+  "reported_cost_usd": 0.0027895,
+  "recorded_at": "2026-12-10T02:04:36.492455+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "strategy": "grounded_v15",
+  "dataset_version": "3.0.0",
+  "split": "test",
+  "docs": 226,
+  "latency_clock": "virtual: recorded cassette latency on the critical path + 100 ns of local compute per allocation + ffmpeg at 20 ms per run and 1 ms per decoded media second",
+  "output_facts": 46510,
+  "unsupported": 5,
+  "ufr": 0.00010750376263169211,
+  "f1_entities": 0.9998740522431295,
+  "f1_relations": 0.999774935293897,
+  "cost_usd_per_doc": 0.00048675753982300904,
+  "ai_calls": 139,
+  "cold_p50_ms": 3.8989,
+  "cold_p95_ms": 3985.4946,
+  "peak_heap_bytes": 624671,
+  "efficiency_index_vs_v2": null,
+  "efficiency_index_vs_v1": 3091716.461194281,
+  "quality_index_vs_v2": null,
+  "quality_index_vs_v1": 656395721.1429292,
+  "passed": true
+}

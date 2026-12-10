@@ -1,0 +1,13 @@
+{
+  "key": "7fc2f5c37c4f2e48c0ba0c60bed1f578be5840d013641acd96a2ad3130bc29aa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|51,102,216,41|Summit Bio\nO|o2|241,51,506,30|Summit Bio is based in Zurich.\nO|o3|351,51,551,30|Clara Reid works for Summit Bio.\nO|o4|461,51,519,30|Clara Reid leads Project Cedar.\nO|o5|588,51,469,30|Project Cedar uses BioLens.\nE|e1|Organization|Summit Bio|o1,o2,o3\nE|e2|Location|Zurich|o2\nE|e3|Person|Clara Reid|o3,o4\nE|e4|Project|Project Cedar|o4,o5\nE|e5|Product|BioLens|o5\nR|LOCATED_IN|e1|e2|o2\nR|WORKS_FOR|e3|e1|o3\nR|LEADS|e3|e4|o4\nR|USES|e4|e5|o5\nR?|PART_OF|e4|e1|o3,o4",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2821,
+  "reported_cost_usd": 0.001695,
+  "recorded_at": "2026-12-10T02:03:52.250996+00:00"
+}

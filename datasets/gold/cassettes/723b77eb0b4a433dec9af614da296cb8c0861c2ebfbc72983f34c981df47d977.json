@@ -1,0 +1,13 @@
+{
+  "key": "723b77eb0b4a433dec9af614da296cb8c0861c2ebfbc72983f34c981df47d977",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,103,282,57|Cloud Harbor\nO|o2|50,242,554,48|Cloud Harbor is based in Seattle.\nO|o3|50,351,626,48|Victor Shaw works for Cloud Harbor.\nO|o4|50,461,508,48|Victor Shaw leads Project Drift.\nO|o5|50,570,472,48|Project Drift uses HarborDB.\nE|e1|Organization|Cloud Harbor|o1,o2,o3\nE|e2|Location|Seattle|o2\nE|e3|Person|Victor Shaw|o3,o4\nE|e4|Project|Project Drift|o4,o5\nE|e5|Product|HarborDB|o5\nR|LOCATED_IN|e1|e2|o2\nR|WORKS_FOR|e3|e1|o3\nR|LEADS|e3|e4|o4\nR|USES|e4|e5|o5\nR?|PART_OF|e4|e1|o3,o4",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 281,
+  "latency_ms": 2843,
+  "reported_cost_usd": 0.001686,
+  "recorded_at": "2026-12-10T02:04:21.360636+00:00"
+}

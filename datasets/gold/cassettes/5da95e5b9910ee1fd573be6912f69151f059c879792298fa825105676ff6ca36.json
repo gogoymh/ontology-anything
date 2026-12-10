@@ -1,0 +1,13 @@
+{
+  "key": "5da95e5b9910ee1fd573be6912f69151f059c879792298fa825105676ff6ca36",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|51,102,385,60|Platform Overview\nO|o2|51,239,599,52|Pulse Audio develops WaveEngine.\nO|o3|51,366,566,52|Project Reverb uses WaveEngine.\nO|o4|51,492,620,52|Project Reverb is part of Pulse Audio.\nO|o5|51,619,586,52|Hannah Cole leads Project Reverb.\nE|e1|Organization|Pulse Audio|o2,o4\nE|e2|Product|WaveEngine|o2,o3\nE|e3|Project|Project Reverb|o3,o4,o5\nE|e4|Person|Hannah Cole|o5|role=leads\nR|DEVELOPS|e1|e2|o2\nR|USES|e3|e2|o3\nR|PART_OF|e3|e1|o4\nR|LEADS|e4|e3|o5\nR?|WORKS_FOR|e4|e1|o4,o5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 275,
+  "latency_ms": 4256,
+  "reported_cost_usd": 0.001668,
+  "recorded_at": "2026-12-10T02:04:33.142864+00:00"
+}

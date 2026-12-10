@@ -1,0 +1,13 @@
+{
+  "key": "8c8cdb44f0c3f4ff3d720b8dfe4b47781c85094698a76e916987466b411f92d8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0b47798f4960c57ab61cf6f60cfed100a219082c06b695df1f1ab55663609302",
+  "content": "E|Person|Ana Costa\nE|Organization|Seabird Aerospace\nE|Location|Porto\nR|WORKS_FOR|Ana Costa|Seabird Aerospace\nR|LOCATED_IN|Seabird Aerospace|Porto\nE|Person|David Kim\nE|Organization|Seabird Aerospace\nR|WORKS_FOR|David Kim|Seabird Aerospace\nE|Person|Elif Demir\nE|Organization|Kepler Robotics\nE|Project|Project Nova\nR|WORKS_FOR|Elif Demir|Kepler Robotics\nR|LEADS|Elif Demir|Project Nova\nR|PART_OF|Project Nova|Kepler Robotics\nE|Organization|Kepler Robotics\nE|Location|Istanbul\nE|Product|ArmSuite\nR|LOCATED_IN|Kepler Robotics|Istanbul\nR|DEVELOPS|Kepler Robotics|ArmSuite",
+  "prompt_tokens": 812,
+  "cached_tokens": 0,
+  "completion_tokens": 190,
+  "latency_ms": 1818,
+  "reported_cost_usd": 0.000976,
+  "recorded_at": "2026-12-10T02:04:00.979149+00:00"
+}

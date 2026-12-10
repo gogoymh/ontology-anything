@@ -1,0 +1,13 @@
+{
+  "key": "2d6099dc663d0cbd872c9949a423f934f80aa4e500b25b669a53ce00880bf328",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|51,103,386,58|Stone Bridge Labs\nO|f1o2|51,258,294,46|Based In Toronto\nO|f2o1|51,103,261,58|Project Atlas\nO|f2o2|51,258,319,46|Led by Olivia Grant\nT|t1|0-2500|Stone Bridge Labs is based in Toronto.\nT|t2|2500-5000|Olivia Grant works for Stone Bridge Labs.\nT|t3|5000-7500|Olivia Grant leads Project Atlas.\nE|e1|Organization|Stone Bridge Labs|f1o1,t1,t2\nE|e2|Location|Toronto|f1o2,t1\nE|e3|Person|Olivia Grant|f2o2,t2,t3|role=Led by\nE|e4|Project|Project Atlas|f2o1,t3\nR|LOCATED_IN|e1|e2|f1o1,f1o2,t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|f2o1,f2o2,t3\nR?|PART_OF|e4|e1|f1o1,f2o1,t2,t3",
+  "prompt_tokens": 3174,
+  "cached_tokens": 0,
+  "completion_tokens": 343,
+  "latency_ms": 3324,
+  "reported_cost_usd": 0.0027405,
+  "recorded_at": "2026-12-10T02:03:51.628785+00:00"
+}

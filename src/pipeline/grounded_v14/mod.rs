@@ -81,6 +81,8 @@ pub struct GroundedV14Config {
     pub max_chars: usize,
     pub max_entities: usize,
     pub thresholds: decision::DecisionThresholds,
+    /// Stage 2B recall audit on `Independent` collections (`grounded_v14` keeps it on).
+    pub independent_recall: bool,
 }
 
 impl Default for GroundedV14Config {
@@ -99,6 +101,7 @@ impl Default for GroundedV14Config {
             max_chars,
             max_entities: 80,
             thresholds: decision::DecisionThresholds::default(),
+            independent_recall: true,
         }
     }
 }
@@ -140,7 +143,7 @@ impl GroundedV14Strategy {
 
     /// Returns true if this input should take the inherited `grounded_v12` fast/multimodal path
     /// (images, audio, video, non-strict/auto schema, long docs, structured tables, or 100%-symbolic).
-    fn should_delegate_to_v12(
+    pub(crate) fn should_delegate_to_v12(
         &self,
         input: &PreprocessedInput,
         options: &ExtractionOptions,
@@ -191,7 +194,7 @@ impl GroundedV14Strategy {
         false
     }
 
-    fn record_usage_llm(
+    pub(crate) fn record_usage_llm(
         &self,
         ir: &mut OntologyIR,
         ctx: &PipelineContext,
@@ -217,7 +220,7 @@ impl GroundedV14Strategy {
         m.cost_usd = Some(m.cost_usd.unwrap_or(0.0) + cost);
     }
 
-    async fn call_jev(
+    pub(crate) async fn call_jev(
         &self,
         req: StructuredDecisionRequest,
         ir: &mut OntologyIR,
@@ -264,6 +267,21 @@ impl GroundedV14Strategy {
         options: &ExtractionOptions,
         ctx: &PipelineContext,
     ) -> Result<OntologyIR> {
+        self.extract_prose_moded(input, text, schema, options, ctx)
+            .await
+            .map(|(ir, _)| ir)
+    }
+
+    /// The residual-prose pipeline, also returning the discourse mode Stage 1 chose so a
+    /// later strategy can build on the same graph without paying for the router again.
+    pub(crate) async fn extract_prose_moded(
+        &self,
+        input: &PreprocessedInput,
+        text: &str,
+        schema: &OntologySchema,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<(OntologyIR, decision::DiscourseMode)> {
         let t0 = Instant::now();
         let (raw_sents, norm_sents) = glean::sentences(text);
 
@@ -387,7 +405,7 @@ impl GroundedV14Strategy {
             if parsed_primary.entities.is_empty() && ctx.provider.name() != "openrouter" {
                 let mut v12_ir = self.v12.extract(input, options, ctx).await?;
                 v12_ir.meta.extraction_strategy = NAME.to_string();
-                return Ok(v12_ir);
+                return Ok((v12_ir, mode));
             }
 
             ir = extract::build_grounded_ir(
@@ -402,7 +420,8 @@ impl GroundedV14Strategy {
 
         // Stage 2B: Mode-Adaptive Recall & Relation Audit (google/gemini-3-flash-preview)
         let mut recall_delta = decision::ParsedRecallDelta::default();
-        if mode == decision::DiscourseMode::Coherent || mode == decision::DiscourseMode::Independent
+        if mode == decision::DiscourseMode::Coherent
+            || (mode == decision::DiscourseMode::Independent && self.cfg.independent_recall)
         {
             let mut order: Vec<(usize, usize)> = ir
                 .entities
@@ -805,7 +824,7 @@ impl GroundedV14Strategy {
             elapsed_ms = ir.meta.elapsed_ms,
             "grounded_v14 fixed-model (gemini-3-flash-preview + Jev) pipeline complete"
         );
-        Ok(ir)
+        Ok((ir, mode))
     }
 }
 
