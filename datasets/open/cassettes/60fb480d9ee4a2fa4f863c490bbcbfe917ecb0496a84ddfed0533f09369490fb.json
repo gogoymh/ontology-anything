@@ -1,0 +1,13 @@
+{
+  "key": "60fb480d9ee4a2fa4f863c490bbcbfe917ecb0496a84ddfed0533f09369490fb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c5246cabc106db95cd0251930432ee07bb4847fec135bfdcc10e0449712187a",
+  "content": "Reasoning: '케리 장관'에서 '장관' 제거; '워싱턴DC'는 도시(Location); '국무부'는 정부기관(Organization); '윤병세 외교부 장관'에서 '윤병세' 추출 및 '외교부'는 정부기관(Organization).\nOutput:\nE|Person|케리\nE|Location|워싱턴DC\nE|Organization|국무부\nE|Person|윤병세\nE|Organization|외교부",
+  "prompt_tokens": 788,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1641,
+  "reported_cost_usd": 0.000724,
+  "recorded_at": "2026-12-10T12:43:22.104923+00:00"
+}

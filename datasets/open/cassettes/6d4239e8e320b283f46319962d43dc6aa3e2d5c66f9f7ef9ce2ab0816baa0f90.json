@@ -1,0 +1,13 @@
+{
+  "key": "6d4239e8e320b283f46319962d43dc6aa3e2d5c66f9f7ef9ce2ab0816baa0f90",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "67d26ddfc60e7bd714af6a38180cbda9bfd997fb35ceeab3d11477cc4de49f6c",
+  "content": "Reasoning: The sentence explicitly states that the Greco-Bactrian Kingdom was located in modern Afghanistan, Pakistan, and Tajikistan, and that the Indo-Greek Kingdom was located in modern Afghanistan and India. In this context, the historical kingdoms are treated as regions/locations containing modern locations (or vice versa), but the sentence structure \"Kingdom... (in modern X, Y, and Z)\" establishes a spatial containment relationship where the modern locations are within the territory of the historical kingdoms.\n\nOutput:\nR|WITHIN|E1|E5\nR|WITHIN|E2|E5\nR|WITHIN|E4|E5\nR|WITHIN|E1|E6\nR|WITHIN|E3|E6",
+  "prompt_tokens": 1195,
+  "cached_tokens": 0,
+  "completion_tokens": 155,
+  "latency_ms": 2074,
+  "reported_cost_usd": 0.0010625,
+  "recorded_at": "2026-12-10T12:43:52.082978+00:00"
+}

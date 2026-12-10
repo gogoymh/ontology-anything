@@ -1,0 +1,13 @@
+{
+  "key": "d1cb6ad9a69ca2fec71207f84523c4ebcd4383546e42335884d1d01817354f8f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4e62e00644e68f7f30d0f3206bc313cf98160a9ede2b6aa268c592c73eafb6c6",
+  "content": "Reasoning:\n- Entities: Medini Ray (Person, aliases: Madini Rai, Madini Ray), Chero (Organization/dynasty), Palamu (Location), India (Location), Jharkhand (Location), Bihar (Location), South Gaya (Location), Hazaribagh (Location), Surguja (Location), Chhattisgarh (Location), Chhotanagpur (Organization/Kingdom), Doisa (Location, alias: Navaratragarh), Ranchi (Location), Palamu Forts (Location), Satberwa (Location).\n- Pronoun resolution: \"He\" in S4, S5, S6 refers to Medini Ray.\n- Geographic containment: Palamu is in Jharkhand, Bihar, and India. Hazaribagh is in Jharkhand/India. Surguja is in Chhattisgarh/India. Doisa/Navaratragarh is near Ranchi in Jharkhand/India. Satberwa is in Jharkhand/India.\n- Roles: Medini Ray is the king of Chero (WORKS_FOR) and ruler of Palamu.\n\nOutput:\nE|Person|Medini Ray|Madini Rai; Madini Ray\nE|Organization|Chero\nE|Location|Palamu\nE|Location|India\nE|Location|Jharkhand\nE|Location|Bihar\nE|Location|South Gaya\nE|Location|Hazaribagh\nE|Location|Surguja\nE|Location|Chhattisgarh\nE|Organization|Chhotanagpur\nE|Location|Doisa|Navaratragarh\nE|Location|Ranchi\nE|Location|Palamu Forts\nE|Location|Satberwa\nR|WORKS_FOR|Medini Ray|Chero\nR|WITHIN|Palamu|India\nR|WITHIN|Palamu|Jharkhand\nR|WITHIN|Palamu|Bihar\nR|WITHIN|Jharkhand|India\nR|WITHIN|Bihar|India\nR|WITHIN|South Gaya|Bihar\nR|WITHIN|South Gaya|India\nR|WITHIN|Hazaribagh|Jharkhand\nR|WITHIN|Hazaribagh|India\nR|WITHIN|Surguja|Chhattisgarh\nR|WITHIN|Surguja|India\nR|WITHIN|Chhattisgarh|India\nR|WITHIN|Doisa|Jharkhand\nR|WITHIN|Doisa|India\nR|WITHIN|Ranchi|Jharkhand\nR|WITHIN|Ranchi|India\nR|WITHIN|Satberwa|Jharkhand\nR|WITHIN|Satberwa|India\nR|LOCATED_IN|Chero|Palamu\nR|LOCATED_IN|Chero|India\nR|LOCATED_IN|Chhotanagpur|Doisa\nR|LOCATED_IN|Palamu Forts|Satberwa",
+  "prompt_tokens": 1121,
+  "cached_tokens": 0,
+  "completion_tokens": 603,
+  "latency_ms": 4132,
+  "reported_cost_usd": 0.0023695,
+  "recorded_at": "2026-12-10T12:42:44.504417+00:00"
+}

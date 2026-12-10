@@ -1,0 +1,132 @@
+{
+  "key": "f48df6c985307cabd39f90689520374fb023fa0e5769d06c6711b1d92d840679",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "39e081f559a26680da49dca00ab3a3f4da6139c6510a3bcdb394c7272131559f",
+  "content": "",
+  "structured_answers": {
+    "ct_0": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.3,
+        "PeripheralOrFalse": 0.7
+      },
+      "confidence": 0.4
+    },
+    "ct_1": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.84,
+        "PeripheralOrFalse": 0.16
+      },
+      "confidence": 0.68
+    },
+    "ct_10": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.69,
+        "PeripheralOrFalse": 0.31
+      },
+      "confidence": 0.38
+    },
+    "ct_11": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.78,
+        "PeripheralOrFalse": 0.22
+      },
+      "confidence": 0.56
+    },
+    "ct_12": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.71,
+        "PeripheralOrFalse": 0.29
+      },
+      "confidence": 0.42
+    },
+    "ct_2": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.85,
+        "PeripheralOrFalse": 0.15
+      },
+      "confidence": 0.7
+    },
+    "ct_3": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.82,
+        "PeripheralOrFalse": 0.18
+      },
+      "confidence": 0.64
+    },
+    "ct_4": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.8,
+        "PeripheralOrFalse": 0.2
+      },
+      "confidence": 0.6
+    },
+    "ct_5": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.48,
+        "PeripheralOrFalse": 0.52
+      },
+      "confidence": 0.04
+    },
+    "ct_6": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.77,
+        "PeripheralOrFalse": 0.23
+      },
+      "confidence": 0.54
+    },
+    "ct_7": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.82,
+        "PeripheralOrFalse": 0.18
+      },
+      "confidence": 0.64
+    },
+    "ct_8": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.61,
+        "PeripheralOrFalse": 0.39
+      },
+      "confidence": 0.22
+    },
+    "ct_9": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.78,
+        "PeripheralOrFalse": 0.22
+      },
+      "confidence": 0.56
+    }
+  },
+  "prompt_tokens": 2484,
+  "cached_tokens": 0,
+  "completion_tokens": 534,
+  "latency_ms": 417,
+  "reported_cost_usd": 0.000104328,
+  "recorded_at": "2026-12-10T13:02:21.553984+00:00"
+}

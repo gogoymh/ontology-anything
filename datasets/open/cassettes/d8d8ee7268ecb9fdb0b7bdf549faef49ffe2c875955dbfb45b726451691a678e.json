@@ -1,0 +1,13 @@
+{
+  "key": "d8d8ee7268ecb9fdb0b7bdf549faef49ffe2c875955dbfb45b726451691a678e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6245a1fa91b399d3224d524c761f02e98e2f53089a3b4c8e0155fe62525483b1",
+  "content": "Reasoning:\n- Entities: Christopher Scotese (Person), Earth (Location), Americas (Location), Africa (Location), Europe (Location).\n- Note: Pangaea Ultima/Proxima and other supercontinents are hypothetical geological configurations/landmasses, but per schema, they are treated as Locations.\n- Christopher Scotese is the hypothesizer/speaker; he is the only Person entity.\n- Geographic relations: The Americas, Africa, and Europe are part of the Earth. The hypothetical Pangaea Ultima/Proxima would be a configuration on Earth.\n\nOutput:\nE|Person|Christopher Scotese|Scotese\nE|Location|Pangaea Ultima|Pangaea Proxima; Neopangaea; Pangaea II; Last Pangaea; Next Pangaea\nE|Location|Earth\nE|Location|Americas\nE|Location|Africa\nE|Location|Europe\nR|WITHIN|Americas|Earth\nR|WITHIN|Africa|Earth\nR|WITHIN|Europe|Earth\nR|WITHIN|Pangaea Ultima|Earth",
+  "prompt_tokens": 1305,
+  "cached_tokens": 0,
+  "completion_tokens": 230,
+  "latency_ms": 1808,
+  "reported_cost_usd": 0.0013425,
+  "recorded_at": "2026-12-10T12:42:47.007176+00:00"
+}

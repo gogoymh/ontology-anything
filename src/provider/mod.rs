@@ -102,10 +102,10 @@ pub enum StructuredDecisionQuestion {
         instructions: String,
         criteria: BTreeMap<String, String>,
     },
-    /// Ordered rubric rating with scale criteria and expected score.
+    /// Ordered rubric rating with scale criteria (0..k-1) and expected score.
     Score {
         instructions: String,
-        criteria: BTreeMap<String, String>,
+        criteria: Vec<String>,
     },
 }
 

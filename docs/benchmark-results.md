@@ -88,7 +88,7 @@ Every number in this table is deterministic, cold latency and $E$ included. Time
 
 ---
 
-## 0-open. Public Benchmarks: Re-DocRED, KLUE-NER, CrossRE and RED-FM (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3` vs `grounded_v4` vs `grounded_v5` vs `grounded_v6` vs `grounded_v7` vs `grounded_v8` vs `grounded_v9` vs `grounded_v10` vs `grounded_v11` vs `grounded_v12` vs `grounded_v13` vs `grounded_v14` vs `grounded_v15` vs `grounded_v16`)
+## 0-open. Public Benchmarks: Re-DocRED, KLUE-NER, CrossRE and RED-FM (`map_reduce_v1` vs `grounded_v2` vs `grounded_v3` vs `grounded_v4` vs `grounded_v5` vs `grounded_v6` vs `grounded_v7` vs `grounded_v8` vs `grounded_v9` vs `grounded_v10` vs `grounded_v11` vs `grounded_v12` vs `grounded_v13` vs `grounded_v14` vs `grounded_v15` vs `grounded_v16` vs `grounded_v17`)
 
 `datasets/gold` is self-authored. `datasets/open` holds documents and labels from four established, human-annotated public benchmarks across seven languages, so anyone can reproduce and compare the scores.
 
@@ -165,10 +165,14 @@ The test split has 200 documents (1,942 gold entities, 822 gold relations). Cros
 | `grounded_v15` | klue_ner | 0.852 / 0.855 / 0.854 | 0.884 | — | **0.000%** (0 / 362) |
 | `grounded_v15` | crossre | 0.866 / 0.908 / 0.886 | 0.920 | 0.474 / 0.503 / 0.488 | **0.000%** (0 / 982) |
 | `grounded_v15` | redfm | 0.636 / 0.845 / 0.726 | 0.765 | 0.340 / 0.444 / 0.386 | **0.000%** (0 / 253) |
-| **`grounded_v16` (default)** | redocred | **0.931 / 0.850 / 0.889** | **0.898** | **0.661 / 0.580 / 0.618** | **0.000%** (0 / 1,171) |
-| **`grounded_v16` (default)** | klue_ner | **0.852 / 0.855 / 0.854** | **0.884** | — | **0.000%** (0 / 362) |
-| **`grounded_v16` (default)** | crossre | **0.873 / 0.915 / 0.894** | **0.917** | **0.506 / 0.600 / 0.549** | **0.000%** (0 / 1,000) |
-| **`grounded_v16` (default)** | redfm | **0.636 / 0.845 / 0.726** | **0.765** | **0.340 / 0.444 / 0.386** | **0.000%** (0 / 253) |
+| `grounded_v16` | redocred | 0.931 / 0.850 / 0.889 | 0.898 | 0.661 / 0.580 / 0.618 | **0.000%** (0 / 1,171) |
+| `grounded_v16` | klue_ner | 0.852 / 0.855 / 0.854 | 0.884 | — | **0.000%** (0 / 362) |
+| `grounded_v16` | crossre | 0.873 / 0.915 / 0.894 | 0.917 | 0.506 / 0.600 / 0.549 | **0.000%** (0 / 1,000) |
+| `grounded_v16` | redfm | 0.636 / 0.845 / 0.726 | 0.765 | 0.340 / 0.444 / 0.386 | **0.000%** (0 / 253) |
+| **`grounded_v17` (default)** | redocred | **0.931 / 0.850 / 0.889** | **0.898** | **0.658 / 0.587 / 0.620** | **0.000%** (0 / 1,179) |
+| **`grounded_v17` (default)** | klue_ner | **0.872 / 0.888 / 0.880** | **0.910** | — | **0.000%** (0 / 337) |
+| **`grounded_v17` (default)** | crossre | **0.876 / 0.914 / 0.895** | **0.923** | **0.544 / 0.634 / 0.586** | **0.000%** (0 / 993) |
+| **`grounded_v17` (default)** | redfm | **0.652 / 0.845 / 0.736** | **0.775** | **0.340 / 0.444 / 0.386** | **0.000%** (0 / 248) |
 
 **Findings.**
 - `grounded_v2` and `grounded_v3` kept 0% UFR on open data, but regressed on recognition (`0.697` vs `0.711` on Re-DocRED entities; `0.553` vs `0.696` on KLUE-NER) because of under-powered lite-model prose routing, strict span-3 literal relation filtering that dropped pronominal coreference, unparsed merged-id lines (`E1|...`), and missing entity-boundary guidance.
@@ -252,7 +256,14 @@ The test split has 200 documents (1,942 gold entities, 822 gold relations). Cros
   - **RED-FM**: entity F1 **`0.726`**, relation F1 **`0.386`**, **0.000% UFR** (0 / 253).
   - Overall public benchmark mean F1 rises `0.6923` → **`0.7020`** (**+0.97pp**) with **0 / 2,786 = `0.000%` UFR** at **`$0.004456/doc`** (`2,207` AI calls across 200 docs — **1.3× cheaper** than `map_reduce_v1`).
 
-> **Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS** (0 failed checks, offline deterministic replay of 200 test documents). `grounded_v16` beats `grounded_v15` by **+0.97pp mean F1** (`0.6923` → **`0.7020`**) with zero regressions on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` (`typesafe/jev-1.14`) — Re-DocRED entity F1 (**0.889**) and relation F1 (**0.618**), KLUE-NER entity F1 (**0.854**), CrossRE entity F1 (**0.894**) and relation F1 (**0.549**, **+6.1pp**), and RED-FM entity F1 (**0.726**) and relation F1 (**0.386**) — with **0** unsupported facts out of 2,786 (**0.000% UFR**) at $0.004456 per document.
+- **`grounded_v17`** keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` (**`google/gemini-3-flash-preview`** + **TypeSafe `Jev` `typesafe/jev-1.14`**, unlocking native ordinal `Score` `0..3` rubrics alongside `Choice` and `Noul`) and upgrades all four prose regimes: (1) **`Independent` EN (`CrossRE`)** adds Entity-First 2-Stage Contrastive relation extraction + Sentence-Local Jev `Choice`/`Noul`/`Score` fusion; (2) **`Independent` KO (`KLUE-NER`)** adds Korean title/case-particle/parenthetical normalization + Native Korean Few-Shot CoT + Sentence-Local Jev `Choice` Country→Organization reclassification; (3) **`Snippet` (`RED-FM`)** adds Translate-and-Align (English Gloss) + zero-call multilingual hygiene (bilingual parentheticals, corporate suffixes, leading articles, celestial bodies, life-date places) + English-glossed Jev `Score` fusion; and (4) **`Coherent` (`Re-DocRED`)** adds 3-View Coherent Consensus (3 Focused Entity-Anchored Geo/Org/Bio passes) + deterministic 3-sentence geographic/nationality closure & same-window pair verification. It passed `scripts/next_version.sh gate grounded_v17 grounded_v16` with zero regressions and `0.000%` UFR:
+  - **CrossRE**: entity F1 `0.894` → **`0.895`** (+0.1pp; P `0.876` / R `0.914`, relaxed **`0.923`**), relation F1 `0.549` → **`0.586`** (**+3.7pp**; P `0.544` / R `0.634`), **0.000% UFR** (0 / 993).
+  - **KLUE-NER**: entity F1 `0.854` → **`0.880`** (**+2.7pp**; P `0.872` / R `0.888`, relaxed **`0.910`**), **0.000% UFR** (0 / 337).
+  - **RED-FM**: entity F1 `0.726` → **`0.736`** (**+1.0pp**; P `0.652` / R `0.845`, relaxed **`0.775`**), relation F1 **`0.386`**, **0.000% UFR** (0 / 248).
+  - **Re-DocRED**: entity F1 **`0.889`** (P `0.931` / R `0.850`), relation F1 `0.618` → **`0.620`** (+0.3pp; P `0.658` / R `0.587`), **0.000% UFR** (0 / 1,179).
+  - Overall public benchmark mean F1 rises `0.7020` → **`0.7131`** (**+1.10pp**) with **0 / 2,757 = `0.000%` UFR** at **`$0.007389/doc`** (`4,046` AI calls across 200 docs).
+
+> **Verdict (`--compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check`)**: **PASS** (0 failed checks, offline deterministic replay of 200 test documents). `grounded_v17` beats `grounded_v16` by **+1.10pp mean F1** (`0.7020` → **`0.7131`**) with zero regressions on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` (`typesafe/jev-1.14`) — Re-DocRED entity F1 (**0.889**) and relation F1 (**0.620**, **+0.3pp**), KLUE-NER entity F1 (**0.880**, **+2.7pp**), CrossRE entity F1 (**0.895**) and relation F1 (**0.586**, **+3.7pp**), and RED-FM entity F1 (**0.736**, **+1.0pp**) and relation F1 (**0.386**) — with **0** unsupported facts out of 2,757 (**0.000% UFR**) at $0.007389 per document.
 
 ```bash
 # Replay offline and fail on cassette misses, errors or drift from docs/open-benchmark.json
@@ -413,7 +424,7 @@ We submitted 24 distinct payloads (forced cold cache, `SchemaMode::Auto` two-pas
 ### 8.1 Offline Benchmark Provider (`DatasetBenchmarkProvider`)
 
 Offline benchmarks and CI integration tests use **`DatasetBenchmarkProvider`** in `src/dataset.rs` so that performance is reproducible without depending on an external OpenRouter API key or network variability.
-- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v16` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
+- It implements the `ModelProvider` trait, and the actual engine pipeline (magic-byte detection → BLAKE3 cache → Rust preprocessing/chunking → default `grounded_v17` strategy → Union-Find merge → format serialization) runs exactly as it does in production.
 - It returns deterministic, schema-conforming JSON based on the request's system prompt (`SCHEMA_INDUCTION`, schema type keywords) and modality, and waits asynchronously (`tokio::time::sleep`) for `--simulated-ai-ms` to measure concurrency and cache effects precisely.
 
 ### 8.2 7-Sample Dataset Input Matrix (`datasets/sample/manifest.json`)

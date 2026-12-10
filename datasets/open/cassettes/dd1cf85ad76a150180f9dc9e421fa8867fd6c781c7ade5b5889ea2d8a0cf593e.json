@@ -1,0 +1,13 @@
+{
+  "key": "dd1cf85ad76a150180f9dc9e421fa8867fd6c781c7ade5b5889ea2d8a0cf593e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7dad59555c2a35ba7c6c574fcef60dec90cabce78ce2542bd375e5a14beb9015",
+  "content": "Reasoning: '박씨'에서 호칭 제거하여 '박'; '경기 수원시 팔달구 매교동'은 연속된 주소 표현; '김모'에서 호칭 제거하여 '김'; '중국'은 국적을 나타내는 국가명; '수원 팔달산'은 지명.\nOutput:\nE|Person|박\nE|Location|경기 수원시 팔달구 매교동\nE|Person|김\nE|Location|중국\nE|Location|수원 팔달산",
+  "prompt_tokens": 815,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 1461,
+  "reported_cost_usd": 0.0007525,
+  "recorded_at": "2026-12-10T12:42:22.576061+00:00"
+}

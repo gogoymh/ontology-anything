@@ -1,0 +1,13 @@
+{
+  "key": "81304f2fea60468b86e6d851e8a2f2efca419bf8984aa629fe6f6f68f4538e93",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37e4ecbf0193182aa7c06399c26fdab27ca2cb6803dc9bafe05afc61dae325e7",
+  "content": "Reasoning:\n- Entities: Metacomet Ridge (Location, with aliases), New England (Location), New Haven (Location), Branford (Location), Connecticut (Location), Long Island Sound (Location), Connecticut River Valley (Location), Massachusetts (Location), Franklin County (Location), Vermont (Location), New Hampshire (Location), Appalachian Mountains (Location).\n- Geographic containment: New Haven, Branford, and Long Island Sound are WITHIN Connecticut. Connecticut and Massachusetts are WITHIN New England. Franklin County and Connecticut River Valley are WITHIN Massachusetts.\n- The Metacomet Ridge spans multiple locations: New Haven, Branford, Connecticut, Massachusetts, and Franklin County.\n- Vermont and New Hampshire are mentioned as borders/nearby locations.\n\nOutput:\nE|Location|Metacomet Ridge; Metacomet Ridge Mountains; Metacomet Range\nE|Location|New England\nE|Location|New Haven\nE|Location|Branford\nE|Location|Connecticut\nE|Location|Long Island Sound\nE|Location|Connecticut River Valley\nE|Location|Massachusetts\nE|Location|Franklin County\nE|Location|Vermont\nE|Location|New Hampshire\nE|Location|Appalachian Mountains\nR|WITHIN|Metacomet Ridge|New England\nR|WITHIN|Metacomet Ridge|Connecticut\nR|WITHIN|Metacomet Ridge|Massachusetts\nR|WITHIN|Connecticut|New England\nR|WITHIN|Massachusetts|New England\nR|WITHIN|New Haven|Connecticut\nR|WITHIN|New Haven|New England\nR|WITHIN|Branford|Connecticut\nR|WITHIN|Branford|New England\nR|WITHIN|Long Island Sound|Connecticut\nR|WITHIN|Connecticut River Valley|Massachusetts\nR|WITHIN|Franklin County|Massachusetts\nR|WITHIN|Franklin County|New England\nR|WITHIN|Vermont|New England\nR|WITHIN|New Hampshire|New England",
+  "prompt_tokens": 1210,
+  "cached_tokens": 0,
+  "completion_tokens": 411,
+  "latency_ms": 3060,
+  "reported_cost_usd": 0.001838,
+  "recorded_at": "2026-12-10T12:43:00.245891+00:00"
+}

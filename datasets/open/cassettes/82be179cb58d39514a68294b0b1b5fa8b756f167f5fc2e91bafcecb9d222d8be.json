@@ -1,0 +1,13 @@
+{
+  "key": "82be179cb58d39514a68294b0b1b5fa8b756f167f5fc2e91bafcecb9d222d8be",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4b3a996b9f1b8a2c2810bb447a1044589ba6ee299fea706d856d1a9c0996ff96",
+  "content": "Reasoning: '김 위원장'에서 직함 제거하여 '김' 추출; '평양', '대성구역', '강원도', '원산', '갈마비행장', '평안남도', '강동', '묘향산'은 모두 지명 또는 특정 장소이므로 Location으로 분류.\nOutput:\nE|Person|김\nE|Location|평양\nE|Location|대성구역\nE|Location|강원도\nE|Location|원산\nE|Location|갈마비행장\nE|Location|평안남도\nE|Location|강동\nE|Location|묘향산",
+  "prompt_tokens": 782,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 2177,
+  "reported_cost_usd": 0.000829,
+  "recorded_at": "2026-12-10T12:43:37.341526+00:00"
+}

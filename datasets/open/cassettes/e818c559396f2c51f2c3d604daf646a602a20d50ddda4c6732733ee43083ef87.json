@@ -1,0 +1,13 @@
+{
+  "key": "e818c559396f2c51f2c3d604daf646a602a20d50ddda4c6732733ee43083ef87",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f527c2ac3a07438b4e27af0009f1d60bdc10584cf5534922631822a0091595d3",
+  "content": "Reasoning: '전재국씨'에서 호칭 '씨'를 제거하여 '전재국' 추출; '서울 서초구 서초동 1628-1번지'는 연속된 주소 표현이므로 Location으로 분류.\nOutput:\nE|Person|전재국\nE|Location|서울 서초구 서초동 1628-1번지",
+  "prompt_tokens": 766,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1503,
+  "reported_cost_usd": 0.000644,
+  "recorded_at": "2026-12-10T12:42:12.574162+00:00"
+}

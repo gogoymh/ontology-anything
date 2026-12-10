@@ -1,0 +1,13 @@
+{
+  "key": "62e7bde88fa63846c7f4839a8885deb9bb7015f07f232f0b66a1a84b7a541dbb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "10dce31b46c04338e719a7ad23915c29231bdc0e4e8789c6d061c7cbaa9ea690",
+  "content": "Reasoning: The sentence lists various theatrical productions and their venues/authors. Catherine Cookson is the author of \"The Fifteen Streets\", which establishes a professional relationship (WORKS_FOR). The other entities (E2, E3) are actors mentioned as appearing in the play, but no organization is linked to them. The organizations (E4, E5, E6) are listed as venues for specific plays, but no person in the entity list is explicitly stated to work for them in this sentence.\n\nOutput:\nR|WORKS_FOR|E1|E1",
+  "prompt_tokens": 1212,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 2160,
+  "reported_cost_usd": 0.000957,
+  "recorded_at": "2026-12-10T12:51:34.391343+00:00"
+}

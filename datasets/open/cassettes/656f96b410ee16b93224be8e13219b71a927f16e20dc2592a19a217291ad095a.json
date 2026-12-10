@@ -1,0 +1,13 @@
+{
+  "key": "656f96b410ee16b93224be8e13219b71a927f16e20dc2592a19a217291ad095a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8a56abec553d278b82585da26941ddb4309c2e847c832308d6b1afda4df468c1",
+  "content": "Reasoning:\n- Entities: Reinhold Wittig (Person, also referred to as Wittig and Diego Rodriguez), Germany (Location), German (Location/demonym), Göttingen (Location).\n- Reinhold Wittig is the designer and founder/publisher (under the name Diego Rodriguez).\n- Geographic containment: Göttingen is a city in Germany.\n- Nationality: Reinhold Wittig is associated with Germany/German context.\n\nOutput:\nE|Person|Reinhold Wittig|Wittig; Diego Rodriguez\nE|Location|Germany\nE|Location|German\nE|Location|Göttingen\nR|BORN_IN|Reinhold Wittig|Germany\nR|CITIZEN_OF|Reinhold Wittig|German\nR|WITHIN|Göttingen|Germany\nR|WITHIN|Göttingen|German",
+  "prompt_tokens": 1218,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 2327,
+  "reported_cost_usd": 0.001128,
+  "recorded_at": "2026-12-10T12:43:04.169225+00:00"
+}

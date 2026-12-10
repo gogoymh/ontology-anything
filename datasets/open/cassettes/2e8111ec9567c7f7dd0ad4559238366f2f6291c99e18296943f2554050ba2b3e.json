@@ -1,0 +1,13 @@
+{
+  "key": "2e8111ec9567c7f7dd0ad4559238366f2f6291c99e18296943f2554050ba2b3e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9784f760e0b7e1566a81d439ea2dda19b518b0763086926f6f668628943b184b",
+  "content": "Reasoning:\n- Entities: Consort Mei (Jiang Caipin), Emperor Xuanzong of Tang, Gao Lishi, Consort Wu, Yang Yuhuan (Yang Guifei), Li Mao, An Lushan are Persons. Tang Dynasty is an Organization. Chinese, Chang'an, and Chengdu are Locations.\n- Coreference: \"She\", \"Mei fei\", \"Jiang Caipin\", \"Consort Jiang\" all refer to Consort Mei. \"Yang Yuhuan\" and \"Yang Guifei\" are the same person. \"Xuanzong\" refers to Emperor Xuanzong of Tang.\n- Relations: Consort Mei, Xuanzong, Gao Lishi, Consort Wu, Yang Yuhuan, Li Mao, and An Lushan all work for/are members of the Tang Dynasty. Consort Mei and others are Chinese. Chang'an and Chengdu are within the Chinese territory.\n\nOutput:\nE|Person|Consort Mei; Mei fei; Jiang Caipin; Consort Jiang\nE|Location|Chinese\nE|Organization|Tang Dynasty\nE|Person|Emperor Xuanzong of Tang; Xuanzong\nE|Person|Gao Lishi\nE|Person|Consort Wu\nE|Person|Yang Yuhuan; Yang Guifei; Yuhuan\nE|Person|Li Mao\nE|Person|An Lushan\nE|Location|Chang'an\nE|Location|Chengdu\nR|WORKS_FOR|Consort Mei|Tang Dynasty\nR|CITIZEN_OF|Consort Mei|Chinese\nR|WORKS_FOR|Emperor Xuanzong of Tang|Tang Dynasty\nR|CITIZEN_OF|Emperor Xuanzong of Tang|Chinese\nR|WORKS_FOR|Gao Lishi|Tang Dynasty\nR|CITIZEN_OF|Gao Lishi|Chinese\nR|WORKS_FOR|Consort Wu|Tang Dynasty\nR|CITIZEN_OF|Consort Wu|Chinese\nR|WORKS_FOR|Yang Yuhuan|Tang Dynasty\nR|CITIZEN_OF|Yang Yuhuan|Chinese\nR|WORKS_FOR|Li Mao|Tang Dynasty\nR|CITIZEN_OF|Li Mao|Chinese\nR|WORKS_FOR|An Lushan|Tang Dynasty\nR|CITIZEN_OF|An Lushan|Chinese\nR|LOCATED_IN|Tang Dynasty|Chinese\nR|WITHIN|Chang'an|Chinese\nR|WITHIN|Chengdu|Chinese\nR|DIED_IN|Consort Mei|Chinese",
+  "prompt_tokens": 1531,
+  "cached_tokens": 0,
+  "completion_tokens": 554,
+  "latency_ms": 3253,
+  "reported_cost_usd": 0.0024275,
+  "recorded_at": "2026-12-10T12:43:08.188234+00:00"
+}

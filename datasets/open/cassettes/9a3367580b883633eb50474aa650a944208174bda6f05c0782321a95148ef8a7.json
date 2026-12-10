@@ -1,0 +1,13 @@
+{
+  "key": "9a3367580b883633eb50474aa650a944208174bda6f05c0782321a95148ef8a7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bf4b6a71b845c44d8bc8cea33bf6dda277aae4c7d9ab358c1bec93beb03262db",
+  "content": "Reasoning:\n- Entities: Pierre Seghers (Person), Paris (Location), Créteil (Location), French (Location/demonym), French Resistance (Organization), François Lachenal (Person), Paul Eluard (Person), Jean Lescure (Person), Les Editions de Minuit (Organization), Saint Andrews University (Organization), Scotland (Location), Montparnasse Cemetery (Location), Musée du Montparnasse (Organization).\n- Coreference: \"he\" in S2-S6 refers to Pierre Seghers.\n- Geographic containment: Paris and Créteil are in France (French). Scotland is a location. Montparnasse Cemetery and Musée du Montparnasse are in Paris.\n- Relations: Seghers born in Paris, died in Créteil, citizen of French, works for French Resistance and Les Editions de Minuit, educated at/honored by Saint Andrews University.\n\nOutput:\nE|Person|Pierre Seghers\nE|Location|Paris\nE|Location|Créteil\nE|Location|French\nE|Organization|French Resistance\nE|Person|François Lachenal\nE|Person|Paul Eluard\nE|Person|Jean Lescure\nE|Organization|Les Editions de Minuit\nE|Organization|Saint Andrews University\nE|Location|Scotland\nE|Location|Montparnasse Cemetery\nE|Organization|Musée du Montparnasse\nR|BORN_IN|Pierre Seghers|Paris\nR|DIED_IN|Pierre Seghers|Créteil\nR|CITIZEN_OF|Pierre Seghers|French\nR|WITHIN|Paris|French\nR|WITHIN|Créteil|French\nR|WORKS_FOR|Pierre Seghers|French Resistance\nR|WORKS_FOR|François Lachenal|French Resistance\nR|WORKS_FOR|Paul Eluard|French Resistance\nR|WORKS_FOR|Jean Lescure|French Resistance\nR|WORKS_FOR|Pierre Seghers|Les Editions de Minuit\nR|EDUCATED_AT|Pierre Seghers|Saint Andrews University\nR|LOCATED_IN|Saint Andrews University|Scotland\nR|WITHIN|Montparnasse Cemetery|Paris\nR|LOCATED_IN|Musée du Montparnasse|Paris\nR|LOCATED_IN|Musée du Montparnasse|French\nR|WITHIN|Montparnasse Cemetery|French",
+  "prompt_tokens": 1217,
+  "cached_tokens": 0,
+  "completion_tokens": 522,
+  "latency_ms": 3085,
+  "reported_cost_usd": 0.0021745,
+  "recorded_at": "2026-12-10T12:43:02.547612+00:00"
+}

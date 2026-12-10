@@ -1,0 +1,13 @@
+{
+  "key": "ff3d8a87ce912cc914e869e973e3a9472ad78aeb3c7109db9d49b8ae1c28ddd3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ae66d56698bfde0cccdd863be76f74af2d05ca1e68bd4a7ad3407a7f39694ebf",
+  "content": "Reasoning:\n- Entities: Vijay Bhatt (Person), Indian (Location), Prakash Pictures (Organization), Shankar Rao Vyas (Person), Mohanlal Dave (Person), Pandit Girish (Person), Shobhana Samarth (Person), Prem Adib (Person), Chandra Mohan (Person), Umakant (Person), Amirbai Karnataki (Person), Raj Adib (Person).\n- Vijay Bhatt directed the film and produced several films (S1, S5), implying he works for/founded Prakash Pictures (S2).\n- All actors and crew members mentioned are associated with the Indian film industry/context.\n- Shobhana Samarth and Prem Adib are the \"Their\" in S8.\n\nOutput:\nE|Person|Vijay Bhatt|Bhatt\nE|Location|Indian\nE|Organization|Prakash Pictures\nE|Person|Shankar Rao Vyas\nE|Person|Mohanlal Dave\nE|Person|Pandit Girish\nE|Person|Shobhana Samarth\nE|Person|Prem Adib\nE|Person|Chandra Mohan\nE|Person|Umakant\nE|Person|Amirbai Karnataki\nE|Person|Raj Adib\nR|CITIZEN_OF|Vijay Bhatt|Indian\nR|CITIZEN_OF|Shankar Rao Vyas|Indian\nR|CITIZEN_OF|Mohanlal Dave|Indian\nR|CITIZEN_OF|Pandit Girish|Indian\nR|CITIZEN_OF|Shobhana Samarth|Indian\nR|CITIZEN_OF|Prem Adib|Indian\nR|CITIZEN_OF|Chandra Mohan|Indian\nR|CITIZEN_OF|Umakant|Indian\nR|CITIZEN_OF|Amirbai Karnataki|Indian\nR|CITIZEN_OF|Raj Adib|Indian\nR|WORKS_FOR|Vijay Bhatt|Prakash Pictures\nR|WORKS_FOR|Shankar Rao Vyas|Prakash Pictures\nR|WORKS_FOR|Mohanlal Dave|Prakash Pictures\nR|WORKS_FOR|Pandit Girish|Prakash Pictures\nR|WORKS_FOR|Shobhana Samarth|Prakash Pictures\nR|WORKS_FOR|Prem Adib|Prakash Pictures\nR|WORKS_FOR|Chandra Mohan|Prakash Pictures\nR|WORKS_FOR|Umakant|Prakash Pictures\nR|WORKS_FOR|Amirbai Karnataki|Prakash Pictures\nR|WORKS_FOR|Raj Adib|Prakash Pictures\nR|LOCATED_IN|Prakash Pictures|Indian",
+  "prompt_tokens": 1143,
+  "cached_tokens": 0,
+  "completion_tokens": 564,
+  "latency_ms": 5158,
+  "reported_cost_usd": 0.0022635,
+  "recorded_at": "2026-12-10T12:42:48.213234+00:00"
+}

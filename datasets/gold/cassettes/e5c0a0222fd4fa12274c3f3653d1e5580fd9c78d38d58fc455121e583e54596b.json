@@ -1,0 +1,13 @@
+{
+  "key": "e5c0a0222fd4fa12274c3f3653d1e5580fd9c78d38d58fc455121e583e54596b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7fe82642315a9eeccc375e8bfc067a5767860884832c3a64a219fb8813e06451",
+  "content": "E|Organization|Redwood Robotics\nE|Product|Sprout Arm\nE|Location|Austin\nE|Organization|Clayton Metals\nE|Person|Maya Singh\nE|Project|Project Orchard\n\nR|LOCATED_IN|Redwood Robotics|Austin\nR|DEVELOPS|Redwood Robotics|Sprout Arm\nR|DEVELOPS|Clayton Metals|Sprout Arm\nR|WORKS_FOR|Maya Singh|Redwood Robotics\nR|LEADS|Maya Singh|Project Orchard\nR|PART_OF|Project Orchard|Redwood Robotics\nR|USES|Project Orchard|Sprout Arm",
+  "prompt_tokens": 903,
+  "cached_tokens": 0,
+  "completion_tokens": 132,
+  "latency_ms": 1594,
+  "reported_cost_usd": 0.0008475,
+  "recorded_at": "2026-12-10T13:05:23.008466+00:00"
+}

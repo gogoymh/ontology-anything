@@ -1,0 +1,13 @@
+{
+  "key": "67fc718f008c2acb3229378a123af67007bd83e83d28f6fd211bd8c35f08fd05",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "580ca1cf659a838d77cfa237738fb53ba99e254674a10120ebf6e63241ed4659",
+  "content": "Reasoning:\n- Entities: Rihanna (Person), Barbadian (Location), Americas (Location), Europe (Location), United Kingdom (Location), London (Location), The O2 Arena (Organization).\n- Coreference: \"Barbadian recording artist Rihanna\" and \"Rihanna\" are the same person.\n- Geographic containment: London is WITHIN the United Kingdom.\n- Organization location: The O2 Arena is LOCATED_IN London and the United Kingdom.\n- Person relations: Rihanna is a CITIZEN_OF Barbadian.\n\nOutput:\nE|Person|Rihanna\nE|Location|Barbadian\nE|Location|Americas\nE|Location|Europe\nE|Location|United Kingdom\nE|Location|London\nE|Organization|The O2 Arena\nR|CITIZEN_OF|Rihanna|Barbadian\nR|WITHIN|London|United Kingdom\nR|LOCATED_IN|The O2 Arena|London\nR|LOCATED_IN|The O2 Arena|United Kingdom",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 215,
+  "latency_ms": 1713,
+  "reported_cost_usd": 0.001205,
+  "recorded_at": "2026-12-10T12:42:34.590475+00:00"
+}

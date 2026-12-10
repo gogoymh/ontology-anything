@@ -1,0 +1,13 @@
+{
+  "key": "dde2af516a65bf8b34a79733615ba82f153152d8b3fb73a815487726b80931fc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9b2432d57dcb69a8bf3bb5a04ec8c716b36ee4afe92a1accad9989efb4d118e9",
+  "content": "Reasoning:\n- Entities: SpaceX (Organization), Mars (Location), Earth (Location).\n- SpaceX is the developer and manufacturer mentioned throughout (S1, S3, S6, S8, S14, S15).\n- Mars and Earth are specific planetary locations mentioned as destinations or origins for the vehicles (S3, S10, S12, S13).\n- The vehicles (ITS, BFR, Falcon 9, Interplanetary spaceship, ITS tanker) are products/designs, not Person, Organization, or Location entities per schema.\n\nOutput:\nE|Organization|SpaceX\nE|Location|Mars\nE|Location|Earth",
+  "prompt_tokens": 1519,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 2074,
+  "reported_cost_usd": 0.0011855,
+  "recorded_at": "2026-12-10T12:43:00.009005+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a930b84ace50549ae037f56f8bede1671f89d5f550f54d75b9fa89893ae79b0d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5233b0ec70b1a1a501919e9f7c8efe024eb60b6dbd1a2fe5b8e3f145a1569bd9",
+  "content": "Reasoning:\n- Entities: Brussels Midi / Zuid (Location), Brussels (Location), Belgium (Location), France (Location), Switzerland (Location), Italy (Location), National Railway Company of Belgium (Organization), NMBS / SNCB (Organization), Chemins de Fer Luxembourgeois (Organization), CFL (Organization), SNCF (Organization), Swiss Federal Railways (Organization), SBB-CFF-FFS (Organization), Italian State Railways (Organization), FS (Organization), Sébastien Le Prestre (Person), Vauban (Person/Alias), Basel (Location).\n- Coreference: \"it\" in S2 refers to the train service; \"who\" and \"his\" in S3 refer to Sébastien Le Prestre.\n- Geographic containment: Brussels Midi / Zuid is in Brussels; Brussels is in Belgium. Basel is in Switzerland.\n- Organizations: NMBS/SNCB is Belgian; CFL is Luxembourgish (implied by name); SNCF is French; SBB is Swiss; FS is Italian.\n- Person: Sébastien Le Prestre (Vauban) was a Marshal of France (WORKS_FOR/CITIZEN_OF).\n\nOutput:\nE|Location|Brussels Midi / Zuid\nE|Location|Brussels\nE|Location|Belgium\nE|Location|France\nE|Location|Switzerland\nE|Location|Italy\nE|Organization|National Railway Company of Belgium|NMBS / SNCB\nE|Organization|Chemins de Fer Luxembourgeois|CFL\nE|Organization|SNCF\nE|Organization|Swiss Federal Railways|SBB-CFF-FFS\nE|Organization|Italian State Railways|FS\nE|Person|Sébastien Le Prestre|Seigneur de Vauban; Marquis de Vauban; Vauban\nE|Location|Basel\nR|WITHIN|Brussels Midi / Zuid|Brussels\nR|WITHIN|Brussels Midi / Zuid|Belgium\nR|WITHIN|Brussels|Belgium\nR|WITHIN|Basel|Switzerland\nR|LOCATED_IN|National Railway Company of Belgium|Belgium\nR|LOCATED_IN|SNCF|France\nR|LOCATED_IN|Swiss Federal Railways|Switzerland\nR|LOCATED_IN|Italian State Railways|Italy\nR|CITIZEN_OF|Sébastien Le Prestre|France\nR|WORKS_FOR|Sébastien Le Prestre|France",
+  "prompt_tokens": 1107,
+  "cached_tokens": 0,
+  "completion_tokens": 503,
+  "latency_ms": 3530,
+  "reported_cost_usd": 0.0020625,
+  "recorded_at": "2026-12-10T12:42:36.431426+00:00"
+}

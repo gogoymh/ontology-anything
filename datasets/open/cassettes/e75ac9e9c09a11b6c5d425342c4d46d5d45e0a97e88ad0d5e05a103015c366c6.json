@@ -1,0 +1,13 @@
+{
+  "key": "e75ac9e9c09a11b6c5d425342c4d46d5d45e0a97e88ad0d5e05a103015c366c6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e11559bb900dc859b63a5df905e188c83e64dd667e0c94f13329cb9b4d6d4c65",
+  "content": "Reasoning:\n- Entities: South Africa (Location), South West Africa (Location), Namibia (Location), Transkei (Location), Bophuthatswana (Location), Venda (Location), Ciskei (Location), KwaZulu (Location), Lebowa (Location), QwaQwa (Location), Ovamboland (Location), Kavangoland (Location), East Caprivi (Location).\n- Geographic containment: Transkei, Bophuthatswana, Venda, Ciskei, KwaZulu, Lebowa, and QwaQwa are within South Africa.\n- Geographic containment: Ovamboland, Kavangoland, and East Caprivi are within South West Africa (Namibia).\n- South West Africa is identified as Namibia in S1.\n- South African (Location/demonym) is linked to South Africa.\n\nOutput:\nE|Location|South Africa\nE|Location|South West Africa; Namibia\nE|Location|Transkei\nE|Location|Bophuthatswana\nE|Location|Venda\nE|Location|Ciskei\nE|Location|KwaZulu\nE|Location|Lebowa\nE|Location|QwaQwa\nE|Location|Ovamboland\nE|Location|Kavangoland\nE|Location|East Caprivi\nR|WITHIN|Transkei|South Africa\nR|WITHIN|Bophuthatswana|South Africa\nR|WITHIN|Venda|South Africa\nR|WITHIN|Ciskei|South Africa\nR|WITHIN|KwaZulu|South Africa\nR|WITHIN|Lebowa|South Africa\nR|WITHIN|QwaQwa|South Africa\nR|WITHIN|Ovamboland|South West Africa\nR|WITHIN|Kavangoland|South West Africa\nR|WITHIN|East Caprivi|South West Africa",
+  "prompt_tokens": 1333,
+  "cached_tokens": 0,
+  "completion_tokens": 398,
+  "latency_ms": 2860,
+  "reported_cost_usd": 0.0018605,
+  "recorded_at": "2026-12-10T12:42:35.749322+00:00"
+}

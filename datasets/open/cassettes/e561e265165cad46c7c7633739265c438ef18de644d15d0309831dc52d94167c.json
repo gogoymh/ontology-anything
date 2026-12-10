@@ -1,0 +1,13 @@
+{
+  "key": "e561e265165cad46c7c7633739265c438ef18de644d15d0309831dc52d94167c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bf8cd9f2855e8772a3c74aa444d827f3cd30860e6c5c4df362f3d2640f6b1d91",
+  "content": "Reasoning: '한국'은 국가 대표팀을 의미하므로 Organization; '사재혁'은 인명; '인천', '송도 23호 근린공원'은 지명 및 장소이므로 Location.\nOutput:\nE|Organization|한국\nE|Person|사재혁\nE|Location|인천\nE|Location|송도 23호 근린공원",
+  "prompt_tokens": 769,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 2071,
+  "reported_cost_usd": 0.0006545,
+  "recorded_at": "2026-12-10T12:43:35.124305+00:00"
+}

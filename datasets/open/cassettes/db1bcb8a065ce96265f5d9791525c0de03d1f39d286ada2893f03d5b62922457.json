@@ -1,0 +1,13 @@
+{
+  "key": "db1bcb8a065ce96265f5d9791525c0de03d1f39d286ada2893f03d5b62922457",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "214c5160721a08084192e6db6368df9e216ae9ef4d9c66950ab73edeef9b9376",
+  "content": "Reasoning: '김성동'에서 직함 '소장' 제거; '부평근린장애인자립생활센터'는 기관(Organization); '인천', '부평역 광장 오거리'는 지명(Location).\nOutput:\nE|Person|김성동\nE|Organization|부평근린장애인자립생활센터\nE|Location|인천\nE|Location|부평역 광장 오거리",
+  "prompt_tokens": 775,
+  "cached_tokens": 0,
+  "completion_tokens": 100,
+  "latency_ms": 1407,
+  "reported_cost_usd": 0.0006875,
+  "recorded_at": "2026-12-10T12:43:34.448293+00:00"
+}

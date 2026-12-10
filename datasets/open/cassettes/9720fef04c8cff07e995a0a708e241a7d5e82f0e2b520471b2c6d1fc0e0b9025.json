@@ -1,0 +1,13 @@
+{
+  "key": "9720fef04c8cff07e995a0a708e241a7d5e82f0e2b520471b2c6d1fc0e0b9025",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ad8c2ef68a5577a1a293c7223da184743b473f3e133cffcbb1d9ae823cd83144",
+  "content": "Reasoning:\n- Entities: Stuart Beattie (Person), Kevin Grevioux (Person), Tom Rosenberg (Person), Gary Lucchesi (Person), Richard Wright (Person), Andrew Mason (Person), Sidney Kimmel (Person), Aaron Eckhart (Person), Bill Nighy (Person), Yvonne Strahovski (Person), Miranda Otto (Person), Jai Courtney (Person), Australian (Location), American (Location), United States (Location), Australia (Location).\n- Nationality/Location entailments: Stuart Beattie, Kevin Grevioux, and the producers/actors are linked to the film's production context (Australian/American).\n- Geographic containment: United States and American are distinct entities per instructions; Australia and Australian are distinct entities.\n\nOutput:\nE|Person|Stuart Beattie\nE|Person|Kevin Grevioux\nE|Person|Tom Rosenberg\nE|Person|Gary Lucchesi\nE|Person|Richard Wright\nE|Person|Andrew Mason\nE|Person|Sidney Kimmel\nE|Person|Aaron Eckhart\nE|Person|Bill Nighy\nE|Person|Yvonne Strahovski\nE|Person|Miranda Otto\nE|Person|Jai Courtney\nE|Location|Australian\nE|Location|American\nE|Location|United States\nE|Location|Australia\nR|CITIZEN_OF|Stuart Beattie|Australian\nR|CITIZEN_OF|Stuart Beattie|American\nR|CITIZEN_OF|Kevin Grevioux|Australian\nR|CITIZEN_OF|Kevin Grevioux|American\nR|CITIZEN_OF|Tom Rosenberg|Australian\nR|CITIZEN_OF|Tom Rosenberg|American\nR|CITIZEN_OF|Gary Lucchesi|Australian\nR|CITIZEN_OF|Gary Lucchesi|American\nR|CITIZEN_OF|Richard Wright|Australian\nR|CITIZEN_OF|Richard Wright|American\nR|CITIZEN_OF|Andrew Mason|Australian\nR|CITIZEN_OF|Andrew Mason|American\nR|CITIZEN_OF|Sidney Kimmel|Australian\nR|CITIZEN_OF|Sidney Kimmel|American\nR|CITIZEN_OF|Aaron Eckhart|Australian\nR|CITIZEN_OF|Aaron Eckhart|American\nR|CITIZEN_OF|Bill Nighy|Australian\nR|CITIZEN_OF|Bill Nighy|American\nR|CITIZEN_OF|Yvonne Strahovski|Australian\nR|CITIZEN_OF|Yvonne Strahovski|American\nR|CITIZEN_OF|Miranda Otto|Australian\nR|CITIZEN_OF|Miranda Otto|American\nR|CITIZEN_OF|Jai Courtney|Australian\nR|CITIZEN_OF|Jai Courtney|American",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 608,
+  "latency_ms": 5287,
+  "reported_cost_usd": 0.0023815,
+  "recorded_at": "2026-12-10T12:42:52.995404+00:00"
+}

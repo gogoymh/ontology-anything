@@ -1,0 +1,13 @@
+{
+  "key": "1be7bc245bd601c58dbb9416ee07a0677e6ee63e9608afef9311456b805b0c5f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0581bce1fafa119ace75faa3d9203b84c40f9ac649f2714d92fd2ed9a54079ce",
+  "content": "Reasoning:\n- Entities: Jon A. Lund (Person), American (Location), Maine (Location), Republican (Organization), Kennebec County (Location), Augusta City Council (Organization), Maine House of Representatives (Organization), Maine Senate (Organization), Northern Maine (Location), Bowdoin College (Organization), Harvard Law School (Organization).\n- Pronoun resolution: \"He\" and \"his\" in S4, S5, S6, S7 refer to Jon A. Lund.\n- Geographic containment: Kennebec County is WITHIN Maine and American; Northern Maine is WITHIN Maine and American; Augusta City Council is LOCATED_IN Maine and American.\n- Professional/Educational: Jon A. Lund WORKS_FOR Republican, Augusta City Council, Maine House of Representatives, and Maine Senate. He was EDUCATED_AT Bowdoin College and Harvard Law School.\n\nOutput:\nE|Person|Jon A. Lund|Lund\nE|Location|American\nE|Location|Maine\nE|Organization|Republican\nE|Location|Kennebec County\nE|Organization|Augusta City Council\nE|Organization|Maine House of Representatives\nE|Organization|Maine Senate\nE|Location|Northern Maine\nE|Organization|Bowdoin College\nE|Organization|Harvard Law School\nR|CITIZEN_OF|Jon A. Lund|American\nR|WITHIN|Maine|American\nR|WITHIN|Kennebec County|Maine\nR|WITHIN|Kennebec County|American\nR|WITHIN|Northern Maine|Maine\nR|WITHIN|Northern Maine|American\nR|WORKS_FOR|Jon A. Lund|Republican\nR|WORKS_FOR|Jon A. Lund|Augusta City Council\nR|WORKS_FOR|Jon A. Lund|Maine House of Representatives\nR|WORKS_FOR|Jon A. Lund|Maine Senate\nR|EDUCATED_AT|Jon A. Lund|Bowdoin College\n|EDUCATED_AT|Jon A. Lund|Harvard Law School\nR|LOCATED_IN|Augusta City Council|Maine\nR|LOCATED_IN|Augusta City Council|American\nR|LOCATED_IN|Maine House of Representatives|Maine\nR|LOCATED_IN|Maine Senate|Maine\nR|LOCATED_IN|Bowdoin College|Maine\nR|LOCATED_IN|Bowdoin College|American\nR|LOCATED_IN|Harvard Law School|American",
+  "prompt_tokens": 1187,
+  "cached_tokens": 0,
+  "completion_tokens": 524,
+  "latency_ms": 3772,
+  "reported_cost_usd": 0.0021655,
+  "recorded_at": "2026-12-10T12:43:03.263748+00:00"
+}

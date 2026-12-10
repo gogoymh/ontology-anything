@@ -1,0 +1,13 @@
+{
+  "key": "41af72fe3b5ad23801ae8fed0c11b6a17e413465ffe060e8c81a59a1f29345e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9ed9e1a226932dda7bab35cc3b6779b9cfe6e5fd330f4cc39b543704311c4ef3",
+  "content": "Reasoning:\n- Entities: Jirō Shiizaki (Person), Imperial Japanese Army (Organization), Military Affairs Bureau (Organization), Japan (Location), Kenji Hatanaka (Person), First Imperial Guard Division (Organization), Imperial Palace (Location), Hirohito (Person), Shizuichi Tanaka (Person), Eastern District Army (Organization).\n- Jirō Shiizaki: Lieutenant colonel in Imperial Japanese Army, member of Military Affairs Bureau, participated in coup at Imperial Palace, committed suicide there.\n- Kenji Hatanaka: Major, organized the coup.\n- Hirohito: Emperor of Japan, held at Imperial Palace.\n- Shizuichi Tanaka: General, commander of Eastern District Army.\n- Geographic/Org containment: Imperial Japanese Army, Military Affairs Bureau, First Imperial Guard Division, and Eastern District Army are Japanese organizations. Imperial Palace is in Japan.\n\nOutput:\nE|Person|Jirō Shiizaki|Shiizaki Jirō; Shiizaki\nE|Organization|Imperial Japanese Army\nE|Location|Japan\nE|Organization|Military Affairs Bureau\nE|Person|Kenji Hatanaka\nE|Organization|First Imperial Guard Division\nE|Location|Imperial Palace\nE|Person|Hirohito\nE|Person|Shizuichi Tanaka\nE|Organization|Eastern District Army\nR|WORKS_FOR|Jirō Shiizaki|Imperial Japanese Army\nR|WORKS_FOR|Jirō Shiizaki|Military Affairs Bureau\nR|CITIZEN_OF|Jirō Shiizaki|Japan\nR|LOCATED_IN|Imperial Japanese Army|Japan\nR|LOCATED_IN|Military Affairs Bureau|Japan\nR|WORKS_FOR|Kenji Hatanaka|Imperial Japanese Army\nR|CITIZEN_OF|Kenji Hatanaka|Japan\nR|SUBSIDIARY_OF|First Imperial Guard Division|Imperial Japanese Army\nR|LOCATED_IN|First Imperial Guard Division|Japan\nR|WITHIN|Imperial Palace|Japan\nR|CITIZEN_OF|Hirohito|Japan\nR|WORKS_FOR|Shizuichi Tanaka|Eastern District Army\nR|WORKS_FOR|Shizuichi Tanaka|Imperial Japanese Army\nR|CITIZEN_OF|Shizuichi Tanaka|Japan\nR|LOCATED_IN|Eastern District Army|Japan\nR|DIED_IN|Jirō Shiizaki|Imperial Palace",
+  "prompt_tokens": 1273,
+  "cached_tokens": 0,
+  "completion_tokens": 512,
+  "latency_ms": 3554,
+  "reported_cost_usd": 0.0021725,
+  "recorded_at": "2026-12-10T12:42:36.461174+00:00"
+}

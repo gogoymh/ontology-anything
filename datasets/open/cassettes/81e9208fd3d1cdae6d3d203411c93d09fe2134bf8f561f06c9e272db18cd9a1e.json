@@ -1,0 +1,13 @@
+{
+  "key": "81e9208fd3d1cdae6d3d203411c93d09fe2134bf8f561f06c9e272db18cd9a1e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f18f89f9e22c6a50db515a4eed60dd07f3bfb814affc71731d0709e35e44bd73",
+  "content": "Reasoning:\n- Entities: Robert William Taylor (Person, alias Bob Taylor), American (Location), ARPA (Organization), Information Processing Techniques Office (Organization), Xerox PARC (Organization), Computer Science Laboratory (Organization), Digital Equipment Corporation (Organization), Systems Research Center (Organization), Severo Ornstein (Person), Leslie Berlin (Person).\n- Pronoun resolution: \"He\" and \"His\" in S2, S3, S4, S5 refer to Robert William Taylor.\n- Organizational hierarchy: Information Processing Techniques Office is a subsidiary of ARPA; Computer Science Laboratory is a subsidiary of Xerox PARC; Systems Research Center is a subsidiary of Digital Equipment Corporation.\n- Employment: Robert William Taylor worked for ARPA, Xerox PARC, and Digital Equipment Corporation (and their respective sub-units).\n- Nationality: Robert William Taylor is a citizen of American.\n\nOutput:\nE|Person|Robert William Taylor|Bob Taylor\nE|Location|American\nE|Organization|ARPA\nE|Organization|Information Processing Techniques Office\nE|Organization|Xerox PARC\nE|Organization|Computer Science Laboratory\nE|Organization|Digital Equipment Corporation\nE|Organization|Systems Research Center\nE|Person|Severo Ornstein\nE|Person|Leslie Berlin\nR|CITIZEN_OF|Robert William Taylor|American\nR|WORKS_FOR|Robert William Taylor|ARPA\nR|WORKS_FOR|Robert William Taylor|Information Processing Techniques Office\nR|WORKS_FOR|Robert William Taylor|Xerox PARC\nR|WORKS_FOR|Robert William Taylor|Computer Science Laboratory\nR|WORKS_FOR|Robert William Taylor|Digital Equipment Corporation\nR|WORKS_FOR|Robert William Taylor|Systems Research Center\nR|SUBSIDIARY_OF|Information Processing Techniques Office|ARPA\nR|SUBSIDIARY_OF|Computer Science Laboratory|Xerox PARC\nR|SUBSIDIARY_OF|Systems Research Center|Digital Equipment Corporation\nR|FOUNDED_BY|Computer Science Laboratory|Robert William Taylor\nR|FOUNDED_BY|Systems Research Center|Robert William Taylor",
+  "prompt_tokens": 1227,
+  "cached_tokens": 0,
+  "completion_tokens": 445,
+  "latency_ms": 3074,
+  "reported_cost_usd": 0.0019485,
+  "recorded_at": "2026-12-10T12:43:01.828544+00:00"
+}

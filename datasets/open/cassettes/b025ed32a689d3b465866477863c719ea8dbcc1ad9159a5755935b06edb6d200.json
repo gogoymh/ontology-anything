@@ -1,0 +1,13 @@
+{
+  "key": "b025ed32a689d3b465866477863c719ea8dbcc1ad9159a5755935b06edb6d200",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fa8edf695312c91bde943cb3b08fb28e92581e26bf940225f8e935c8f59c1d53",
+  "content": "Reasoning:\n- Entities: Lawson (Organization/band), British (Location/demonym), Polydor Records (Organization), John Shanks (Person), Duck Blackwell (Person), Paddy Dalton (Person), Ki Fitzgerald (Person), Carl Falk (Person), Rami Yacoub (Person), American (Location/demonym), B.o.B (Person - split across S5/S6).\n- Coreference: \"their\" in S3 refers to Lawson. \"B.o.B\" is the rapper mentioned in S5 and S6.\n- Relations: Lawson is British (LOCATED_IN). The producers (Shanks, Blackwell, Dalton, Fitzgerald, Falk, Yacoub) and the featured artist (B.o.B) work for/with the project/band context (WORKS_FOR Lawson). B.o.B is American (CITIZEN_OF).\n\nOutput:\nE|Organization|Lawson\nE|Location|British\nE|Organization|Polydor Records\nE|Person|John Shanks\nE|Person|Duck Blackwell\nE|Person|Paddy Dalton\nE|Person|Ki Fitzgerald\nE|Person|Carl Falk\nE|Person|Rami Yacoub\nE|Location|American\nE|Person|B.o.B|B.o. B\nR|LOCATED_IN|Lawson|British\nR|WORKS_FOR|John Shanks|Lawson\nR|WORKS_FOR|Duck Blackwell|Lawson\nR|WORKS_FOR|Paddy Dalton|Lawson\nR|WORKS_FOR|Ki Fitzgerald|Lawson\nR|WORKS_FOR|Carl Falk|Lawson\nR|WORKS_FOR|Rami Yacoub|Lawson\nR|CITIZEN_OF|B.o.B|American\nR|WORKS_FOR|B.o.B|Lawson",
+  "prompt_tokens": 1107,
+  "cached_tokens": 0,
+  "completion_tokens": 398,
+  "latency_ms": 3064,
+  "reported_cost_usd": 0.0017475,
+  "recorded_at": "2026-12-10T12:42:53.654211+00:00"
+}

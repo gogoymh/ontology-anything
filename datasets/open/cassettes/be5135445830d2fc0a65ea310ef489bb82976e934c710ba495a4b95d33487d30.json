@@ -1,0 +1,13 @@
+{
+  "key": "be5135445830d2fc0a65ea310ef489bb82976e934c710ba495a4b95d33487d30",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5451572d022718a9abd64cefc05fe26c7568ddfbe44cc852bca0ceca09274669",
+  "content": "Reasoning: The sentence lists several theatrical productions and their venues. Donmar Warehouse, Greenwich Theatre, and Garrick Theatre are organizations (theatres) where the plays were staged, but there are no persons in the entity list explicitly stated to work for or be members of these organizations, nor are there locations or parent organizations mentioned for them. Sean Bean, Owen Teale, and Catherine Cookson are mentioned in the context of a production, but no relation types from the allowed list (WORKS_FOR, LOCATED_IN, etc.) apply between the provided entities.\n\nOutput:\nNONE",
+  "prompt_tokens": 1212,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 2281,
+  "reported_cost_usd": 0.000963,
+  "recorded_at": "2026-12-10T12:44:11.509492+00:00"
+}

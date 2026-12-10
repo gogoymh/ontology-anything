@@ -1,0 +1,13 @@
+{
+  "key": "d9d52547ba347f25a3234def01bbdfed016e0f31c412dc9bf5818588c6483440",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ea2c5afd8562f9e8cf5f8b25d41ebdb762c5b3396e33cc079c5d02c14c2d2480",
+  "content": "Reasoning:\n- Entities: Escuela Latinoamericana de Medicina (ELAM), Cuba, Cuban, Latin America, Caribbean, Africa, Asia, United States, Venezuela, Guri, Bolívar, Escuela Latinoamericana de Medicina A.P. Réverénd, Alejandro Próspero Réverénd, French.\n- Coreference: ELAM is the same as Escuela Latinoamericana de Ciencias Médicas and Latin American School of Medicine (LASM). Alejandro Próspero Réverénd is the French physician.\n- Geographic/Org relations: ELAM is located in Cuba. The sister school (Escuela Latinoamericana de Medicina A.P. Réverénd) is located in Guri, Bolívar, Venezuela.\n- Nationality: Alejandro Próspero Réverénd is French.\n\nOutput:\nE|Organization|Escuela Latinoamericana de Medicina; ELAM; Escuela Latinoamericana de Ciencias Médicas; Latin American School of Medicine; LASM; Latin American School of Medical Sciences\nE|Location|Cuba\nE|Location|Cuban\nE|Location|Latin America\nE|Location|Caribbean\nE|Location|Africa\nE|Location|Asia\nE|Location|United States\nE|Organization|Venezuela government\nE|Location|Venezuela\nE|Location|Guri\nE|Location|Bolívar\nE|Organization|Escuela Latinoamericana de Medicina A.P. Réverénd\nE|Person|Alejandro Próspero Réverénd\nE|Location|French\nR|LOCATED_IN|Escuela Latinoamericana de Medicina|Cuba\nR|LOCATED_IN|Escuela Latinoamericana de Medicina|Cuban\nR|LOCATED_IN|Escuela Latinoamericana de Medicina A.P. Réverénd|Guri\nR|LOCATED_IN|Escuela Latinoamericana de Medicina A.P. Réverénd|Bolívar\nR|LOCATED_IN|Escuela Latinoamericana de Medicina A.P. Réverénd|Venezuela\nR|WITHIN|Guri|Bolívar\nR|WITHIN|Guri|Venezuela\nR|WITHIN|Bolívar|Venezuela\nR|LOCATED_IN|Venezuela government|Venezuela\nR|CITIZEN_OF|Alejandro Próspero Réverénd|French",
+  "prompt_tokens": 1217,
+  "cached_tokens": 0,
+  "completion_tokens": 476,
+  "latency_ms": 3365,
+  "reported_cost_usd": 0.0020365,
+  "recorded_at": "2026-12-10T12:42:14.422846+00:00"
+}

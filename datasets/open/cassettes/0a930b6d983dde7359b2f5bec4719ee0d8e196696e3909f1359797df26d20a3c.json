@@ -1,0 +1,13 @@
+{
+  "key": "0a930b6d983dde7359b2f5bec4719ee0d8e196696e3909f1359797df26d20a3c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a36ef9e4345e06360b3eaa7f6eaf9904b31fac94b687a23f8bff7d9e100102a6",
+  "content": "Reasoning: '경찰'은 정부/공공기관(Organization)이며, '새누리당'은 정당(Organization)이고, '박근혜 후보'에서 직함인 '후보'를 제거하여 '박근혜'(Person)를 추출합니다.\nOutput:\nE|Organization|경찰\nE|Organization|새누리당\nE|Person|박근혜",
+  "prompt_tokens": 796,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1734,
+  "reported_cost_usd": 0.000659,
+  "recorded_at": "2026-12-10T12:43:17.095845+00:00"
+}

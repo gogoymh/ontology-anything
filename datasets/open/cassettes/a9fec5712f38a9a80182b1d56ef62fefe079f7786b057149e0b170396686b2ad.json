@@ -1,0 +1,13 @@
+{
+  "key": "a9fec5712f38a9a80182b1d56ef62fefe079f7786b057149e0b170396686b2ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f12883f10113d18eceb312ea38e6071fc2e8666552fe4588093a2b3ab6fd4091",
+  "content": "Reasoning: '경찰'은 정부/공공기관(Organization); 'A씨'와 'B씨'에서 호칭 제거하여 'A', 'B' 추출; '일본'은 국가(Location); '교토'는 도시(Location).\nOutput:\nE|Organization|경찰\nE|Person|A\nE|Location|일본\nE|Location|교토\nE|Person|B\nE|Person|B",
+  "prompt_tokens": 795,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1320,
+  "reported_cost_usd": 0.0006855,
+  "recorded_at": "2026-12-10T12:43:26.343983+00:00"
+}

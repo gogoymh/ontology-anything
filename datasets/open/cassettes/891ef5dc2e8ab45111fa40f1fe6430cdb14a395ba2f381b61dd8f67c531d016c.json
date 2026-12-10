@@ -1,0 +1,13 @@
+{
+  "key": "891ef5dc2e8ab45111fa40f1fe6430cdb14a395ba2f381b61dd8f67c531d016c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "87be2360229d3b70a138786760637ed48c90d060b8c972de7c96aa5d7c6c49bb",
+  "content": "Reasoning:\n- Entities: Stephenie Meyer (Person), Bella Swan (Person), Edward Cullen (Person), Jacob Black (Person), Seattle (Location).\n- Coreference: \"her\" in S2 and S3 refers to Bella Swan.\n- Geographic containment: Seattle is a city in the United States (though the country is not mentioned in the text, I will only extract verbatim entities).\n- Note: Creative works (Eclipse, Twilight Saga, New Moon, Breaking Dawn) are excluded per schema instructions.\n\nOutput:\nE|Person|Stephenie Meyer\nE|Person|Bella Swan\nE|Person|Edward Cullen\nE|Person|Jacob Black\nE|Location|Seattle",
+  "prompt_tokens": 1166,
+  "cached_tokens": 0,
+  "completion_tokens": 144,
+  "latency_ms": 1557,
+  "reported_cost_usd": 0.001015,
+  "recorded_at": "2026-12-10T12:43:00.702538+00:00"
+}

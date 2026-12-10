@@ -1,0 +1,13 @@
+{
+  "key": "fad499e2071768ab2ede112f9886ee1ab328db70c0040456491bb8d0fd1bddd8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d17ebe9523f63ee6521a3117d6cbbbfd25e8c0bd6fe59cd77bffcc98ed9f621a",
+  "content": "Reasoning: The sentence states that the Donmar Warehouse is located within London's West End. Note that Donmar Warehouse is categorized as a Location in the entity list, so the relation is WITHIN. Henrik Ibsen is the author of the play, but there is no Organization entity provided for a WORKS_FOR relation.\n\nOutput:\nR|WITHIN|E4|E2",
+  "prompt_tokens": 1160,
+  "cached_tokens": 0,
+  "completion_tokens": 79,
+  "latency_ms": 1764,
+  "reported_cost_usd": 0.000817,
+  "recorded_at": "2026-12-10T12:44:16.735089+00:00"
+}

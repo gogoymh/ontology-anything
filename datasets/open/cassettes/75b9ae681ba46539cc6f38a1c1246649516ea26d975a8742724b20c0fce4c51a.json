@@ -1,0 +1,13 @@
+{
+  "key": "75b9ae681ba46539cc6f38a1c1246649516ea26d975a8742724b20c0fce4c51a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f3851199eae0425450c955645a8b5458eac0241b2db28a4848ff50553db364f",
+  "content": "Reasoning: '검찰'은 정부기관(Organization); '이재현'에서 '회장' 제거; 'CJ'는 기업(Organization); '허'에서 '씨' 제거; '전'에서 '전 청장' 제거.\nOutput:\nE|Organization|검찰\nE|Person|이재현\nE|Organization|CJ\nE|Person|허\nE|Person|전",
+  "prompt_tokens": 767,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1584,
+  "reported_cost_usd": 0.0006505,
+  "recorded_at": "2026-12-10T12:43:29.173840+00:00"
+}

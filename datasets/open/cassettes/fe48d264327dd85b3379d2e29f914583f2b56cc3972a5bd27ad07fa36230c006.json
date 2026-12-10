@@ -1,0 +1,13 @@
+{
+  "key": "fe48d264327dd85b3379d2e29f914583f2b56cc3972a5bd27ad07fa36230c006",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "556cc105ffff6cf85ff317c4097fbdadb802a5b8202a832b8a9f1bf15cf4585d",
+  "content": "Reasoning:\n- Entities: Vladimir Mitrofanovich Orlov (Person), Russian (Location), Soviet Naval Forces (Organization), Kherson (Location), St Petersburg University (Organization), Baltic Fleet (Organization), Bogatyr (Organization), Nikolai Yudenich (Person), Petrograd (Location), Black Sea Fleet (Organization), Soviet Navy (Organization).\n- Coreference: \"Orlov\" and \"He\" refer to Vladimir Mitrofanovich Orlov.\n- Geographic/Nationality: Russian is the country/demonym; Kherson, St Petersburg (implied by university), and Petrograd are within the Russian/Soviet context.\n- Roles: Orlov worked for Soviet Naval Forces, Baltic Fleet, Black Sea Fleet, and Soviet Navy. Yudenich is a Person.\n\nOutput:\nE|Person|Vladimir Mitrofanovich Orlov; Orlov\nE|Location|Russian\nE|Location|Kherson\nE|Organization|Soviet Naval Forces\nE|Organization|St Petersburg University\nE|Organization|Baltic Fleet\nE|Organization|Bogatyr\nE|Person|Nikolai Yudenich\nE|Location|Petrograd\nE|Organization|Black Sea Fleet\nE|Organization|Soviet Navy\nR|CITIZEN_OF|Vladimir Mitrofanovich Orlov|Russian\nR|BORN_IN|Vladimir Mitrofanovich Orlov|Kherson\nR|WITHIN|Kherson|Russian\nR|WITHIN|Petrograd|Russian\nR|EDUCATED_AT|Vladimir Mitrofanovich Orlov|St Petersburg University\nR|LOCATED_IN|St Petersburg University|Russian\nR|WORKS_FOR|Vladimir Mitrofanovich Orlov|Soviet Naval Forces\nR|WORKS_FOR|Vladimir Mitrofanovich Orlov|Baltic Fleet\nR|WORKS_FOR|Vladimir Mitrofanovich Orlov|Bogatyr\nR|WORKS_FOR|Vladimir Mitrofanovich Orlov|Black Sea Fleet\nR|WORKS_FOR|Vladimir Mitrofanovich Orlov|Soviet Navy\nR|CITIZEN_OF|Nikolai Yudenich|Russian\nR|LOCATED_IN|Soviet Naval Forces|Russian\nR|LOCATED_IN|Baltic Fleet|Russian\nR|LOCATED_IN|Black Sea Fleet|Russian\nR|LOCATED_IN|Soviet Navy|Russian",
+  "prompt_tokens": 1234,
+  "cached_tokens": 0,
+  "completion_tokens": 500,
+  "latency_ms": 2836,
+  "reported_cost_usd": 0.002117,
+  "recorded_at": "2026-12-10T12:42:35.717780+00:00"
+}

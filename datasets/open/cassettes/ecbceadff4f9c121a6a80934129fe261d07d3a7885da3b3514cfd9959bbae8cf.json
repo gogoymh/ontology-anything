@@ -1,0 +1,13 @@
+{
+  "key": "ecbceadff4f9c121a6a80934129fe261d07d3a7885da3b3514cfd9959bbae8cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6ad91f9b91d3d2d113efa0b98d9593ad5699effc100db8a1d10cae6029b6f48d",
+  "content": "Reasoning:\n- Entities: Ramey Idriss (Person, aliases: Ramez Idriss, Idriss, Ramey), American (Location), Los Angeles Community College (Organization), Ritz Brothers (Organization), Eddie Cantor (Person), Jimmy Durante (Person), Marion Hutton (Person), ASCAP (Organization), George Tibbles (Person).\n- Ramey Idriss: BORN_IN/CITIZEN_OF American (implied by nationality), EDUCATED_AT Los Angeles Community College, WORKS_FOR ASCAP, Ritz Brothers, Eddie Cantor, Jimmy Durante, Marion Hutton (as writer/musician).\n- George Tibbles: Co-writer with Idriss, worked on My Three Sons (not an organization type per schema, but Tibbles is a Person).\n- Geographic containment: Los Angeles Community College is LOCATED_IN American.\n\nOutput:\nE|Person|Ramey Idriss|Ramez Idriss; Idriss; Ramey\nE|Location|American\nE|Organization|Los Angeles Community College\nE|Organization|Ritz Brothers\nE|Person|Eddie Cantor\nE|Person|Jimmy Durante\nE|Person|Marion Hutton\nE|Organization|ASCAP\nE|Person|George Tibbles\nR|CITIZEN_OF|Ramey Idriss|American\nR|EDUCATED_AT|Ramey Idriss|Los Angeles Community College\nR|LOCATED_IN|Los Angeles Community College|American\nR|WORKS_FOR|Ramey Idriss|Ritz Brothers\nR|WORKS_FOR|Ramey Idriss|Eddie Cantor\nR|WORKS_FOR|Ramey Idriss|Jimmy Durante\nR|WORKS_FOR|Ramey Idriss|Marion Hutton\nR|WORKS_FOR|Ramey Idriss|ASCAP",
+  "prompt_tokens": 1207,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 3522,
+  "reported_cost_usd": 0.0017765,
+  "recorded_at": "2026-12-10T12:42:14.575250+00:00"
+}

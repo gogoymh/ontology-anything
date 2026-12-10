@@ -1,0 +1,13 @@
+{
+  "key": "48fa94f5f94d69c77329ffba8eed491c98d63fe6abdf556d11704f25fdfeefca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c07a52a8fe3db81fe36f4376430f6bc188c0bce2a585413a843822f7ecc47b3",
+  "content": "Reasoning:\n* Entities: Priya Raman (Person), Tom Becker (Person), Cobalt Works (Organization), Project Falcon (Project), LedgerOne (Product), Lisbon (Location).\n* Relations: Priya Raman and Tom Becker work for Cobalt Works. Priya Raman leads Project Falcon. Project Falcon is part of Cobalt Works and uses LedgerOne. Cobalt Works is located in Lisbon.\n* Coreference: \"Tom\" in S5 refers to Tom Becker.\n\nOutput:\nE|Person|Priya Raman\nE|Person|Tom Becker|Tom\nE|Organization|Cobalt Works\nE|Project|Project Falcon\nE|Product|LedgerOne\nE|Location|Lisbon\nR|WORKS_FOR|Priya Raman|Cobalt Works\nR|WORKS_FOR|Tom Becker|Cobalt Works\nR|LEADS|Priya Raman|Project Falcon\nR|PART_OF|Project Falcon|Cobalt Works\nR|USES|Project Falcon|LedgerOne\nR|LOCATED_IN|Cobalt Works|Lisbon",
+  "prompt_tokens": 906,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2816,
+  "reported_cost_usd": 0.001107,
+  "recorded_at": "2026-12-10T13:05:10.085997+00:00"
+}

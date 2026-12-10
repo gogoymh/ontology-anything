@@ -1,0 +1,13 @@
+{
+  "key": "50e70f4cfe5b036384b50818a09d0a4a29dc5abb0bc0b95cbb8cd692b98e1035",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "616afa481b2d1db65d276035faefb5c02d13f046fe9abde826faf68313277e6d",
+  "content": "Reasoning:\n- Entities: The Soccer Academy (Organization/Show), Capistrano Films (Organization), United States (Location), Africa (Location), Middle East (Location), Los Angeles (Location), California (Location), Detroit (Location), Michigan (Location).\n- Coreference: \"The show\" and \"Soccer Academy\" in S2-S6 refer to the entity \"The Soccer Academy\".\n- Geographic containment: Los Angeles is in California; Detroit is in Michigan; California and Michigan are in the United States.\n- Organization locations: Capistrano Films has offices in Los Angeles, California, Detroit, and Michigan.\n\nOutput:\nE|Organization|The Soccer Academy; Soccer Academy\nE|Organization|Capistrano Films\nE|Location|United States\nE|Location|Africa\nE|Location|Middle East\nE|Location|Los Angeles\nE|Location|California\nE|Location|Detroit\nE|Location|Michigan\nR|SUBSIDIARY_OF|The Soccer Academy|Capistrano Films\nR|WITHIN|Los Angeles|California\nR|WITHIN|California|United States\nR|WITHIN|Los Angeles|United States\nR|WITHIN|Detroit|Michigan\nR|WITHIN|Michigan|United States\nR|WITHIN|Detroit|United States\nR|LOCATED_IN|Capistrano Films|Los Angeles\nR|LOCATED_IN|Capistrano Films|California\nR|LOCATED_IN|Capistrano Films|Detroit\nR|LOCATED_IN|Capistrano Films|Michigan\nR|LOCATED_IN|Capistrano Films|United States",
+  "prompt_tokens": 1137,
+  "cached_tokens": 0,
+  "completion_tokens": 337,
+  "latency_ms": 2436,
+  "reported_cost_usd": 0.0015795,
+  "recorded_at": "2026-12-10T12:42:13.499922+00:00"
+}

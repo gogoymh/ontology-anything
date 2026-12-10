@@ -1,0 +1,13 @@
+{
+  "key": "130f3cd944f85f5b9016c12b96048522fa61c9bf3866725b61e4897c238f8d22",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4303370b7ca8cdc5c2c4dbb311573a92575ebbd46e350ec830f5cbf2f1712572",
+  "content": "Reasoning:\n- Entities: Low Pass (Location, alias Long Tom Station), Lane County (Location), Oregon (Location), United States (Location), Long Tom River (Location), Blachly (Location), Cheshire (Location), Oregon Route 36 (Location), Low Pass Transfer Station (Organization), Coast Range (Location), High Pass (Location), Bureau of Land Management (Organization), United States Board on Geographic Names (Organization).\n- Geographic containment: Low Pass is in Lane County, Oregon, and United States. Lane County is in Oregon and United States. Oregon is in United States.\n- Organization locations: Low Pass Transfer Station is in Low Pass. Bureau of Land Management is a US government agency (United States). United States Board on Geographic Names is in United States.\n\nOutput:\nE|Location|Low Pass; Long Tom Station\nE|Location|Lane County\nE|Location|Oregon\nE|Location|United States\nE|Location|Long Tom River\nE|Location|Blachly\nE|Location|Cheshire\nE|Location|Oregon Route 36\nE|Organization|Low Pass Transfer Station\nE|Location|Coast Range\nE|Location|High Pass\nE|Organization|Bureau of Land Management\nE|Organization|United States Board on Geographic Names\nR|WITHIN|Low Pass|Lane County\nR|WITHIN|Low Pass|Oregon\nR|WITHIN|Low Pass|United States\nR|WITHIN|Lane County|Oregon\nR|WITHIN|Lane County|United States\nR|WITHIN|Oregon|United States\nR|WITHIN|Blachly|Oregon\nR|WITHIN|Cheshire|Oregon\nR|LOCATED_IN|Low Pass Transfer Station|Low Pass\nR|LOCATED_IN|Bureau of Land Management|United States\nR|LOCATED_IN|United States Board on Geographic Names|United States",
+  "prompt_tokens": 1117,
+  "cached_tokens": 0,
+  "completion_tokens": 400,
+  "latency_ms": 2608,
+  "reported_cost_usd": 0.0017585,
+  "recorded_at": "2026-12-10T12:42:43.038011+00:00"
+}

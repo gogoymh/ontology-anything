@@ -1,0 +1,13 @@
+{
+  "key": "74e9ca57fd1701007be9e7c47c0de409de8839d819b6f27f1a811d0714d1f1c9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1acbf36a3d85af40a5671db09bbf2ccca5e28b9b16387ae6c42d927641e45680",
+  "content": "Reasoning: '이란'과 '한국'은 경기 주체인 국가 대표팀이므로 Organization; '양희종'과 '김종규'는 인명; 'KGC인삼공사'는 소속 팀인 Organization.\nOutput:\nE|Organization|이란\nE|Organization|한국\nE|Person|양희종\nE|Organization|KGC인삼공사\nE|Person|김종규",
+  "prompt_tokens": 782,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 1748,
+  "reported_cost_usd": 0.000673,
+  "recorded_at": "2026-12-10T12:43:48.159383+00:00"
+}

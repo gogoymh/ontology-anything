@@ -1,0 +1,13 @@
+{
+  "key": "8d0b603dc85be43f1937c1c09c587b137124945d4f3e690158ecec6f9e75b9fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "48a4744cb7bb99851c4b44505d583e82574d160f2337e4013d7d49b8abb9d7fd",
+  "content": "Reasoning:\n- Entities: St Wenceslas (Person), Czech National Library (Organization), Prague (Location), Velislav the Canon (Person), John I (Person), Bohemia (Location), Charles IV (Person), Holy Roman Emperor (Organization).\n- Coreference: \"It\" in S5 refers to the Velislaus Bible (not an entity type), but its location is the Czech National Library in Prague.\n- Coreference: \"who\" in S7 refers to John I and Charles IV, both based in Prague.\n- Geographic/Org containment: Czech National Library is in Prague; Prague is in Bohemia; John I and Charles IV are citizens/notaries of Bohemia.\n\nOutput:\nE|Person|St Wenceslas\nE|Organization|Czech National Library|Národní knihovna Ceské republiky\nE|Location|Prague\nE|Person|Velislav the Canon|Velislav\nE|Person|John I\nE|Location|Bohemia\nE|Person|Charles IV\nE|Organization|Holy Roman Emperor\nR|LOCATED_IN|Czech National Library|Prague\nR|WORKS_FOR|Velislav the Canon|John I\nR|WORKS_FOR|Velislav the Canon|Charles IV\nR|CITIZEN_OF|John I|Bohemia\nR|CITIZEN_OF|Charles IV|Bohemia\nR|WORKS_FOR|Charles IV|Holy Roman Emperor\nR|WITHIN|Prague|Bohemia\nR|LOCATED_IN|Holy Roman Emperor|Prague\nR|LOCATED_IN|Holy Roman Emperor|Bohemia",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 340,
+  "latency_ms": 2457,
+  "reported_cost_usd": 0.001611,
+  "recorded_at": "2026-12-10T12:42:35.369534+00:00"
+}

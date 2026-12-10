@@ -1,0 +1,13 @@
+{
+  "key": "0a4dfaa2b5c42f1d6291f06238c78b82ed4544d4b093004703dc6421002ac884",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e4bd67843ff43a38834a58af0e19be8e430ca41e1e56398bd5734c8ef05bef3b",
+  "content": "Reasoning:\n- Identify Organizations: Ubisoft Montreal, Ubisoft, Microsoft.\n- Identify Locations: Paris, French (demonym for France), England.\n- Identify Persons: Arno Victor Dorian.\n- Resolve coreferences: \"It\" and \"The game\" refer to the creative work (not extracted as an entity, but used to link developers/publishers). \"His\" refers to Arno Victor Dorian.\n- Geographic containment: Paris is WITHIN French (France).\n- Employment/Affiliation: Ubisoft Montreal is a SUBSIDIARY_OF Ubisoft. Ubisoft Montreal is LOCATED_IN French (implied by name/context, but only explicit locations are linked).\n\nOutput:\nE|Organization|Ubisoft Montreal\nE|Organization|Ubisoft\nE|Organization|Microsoft\nE|Location|Paris\nE|Location|French\nE|Location|England\nE|Person|Arno Victor Dorian\nR|SUBSIDIARY_OF|Ubisoft Montreal|Ubisoft\nR|WITHIN|Paris|French\nR|CITIZEN_OF|Arno Victor Dorian|French",
+  "prompt_tokens": 1343,
+  "cached_tokens": 0,
+  "completion_tokens": 227,
+  "latency_ms": 1987,
+  "reported_cost_usd": 0.0013525,
+  "recorded_at": "2026-12-10T12:42:58.948391+00:00"
+}

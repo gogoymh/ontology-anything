@@ -1,0 +1,13 @@
+{
+  "key": "ae5aa22cfb712eefbb7308002a971be56219873f38db86be84bdabdbe8dfc3ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e3331f5f21c288fe8f3d57d36dd4b1577af8a64c380b09a3119cb2d42521dd9e",
+  "content": "Reasoning:\n- Entities: Roketsan (Organization), Turkish (Location/demonym), Ankara (Location), Turkey (Location), Defense Industry Executive Committee (Organization), SSİK (Organization alias), TSKGV (Organization), Turkish Armed Forces Foundation (Organization alias), Aselsan (Organization), MKEK (Organization), Vakıflar Bankası (Organization), Havelsan (Organization).\n- Coreference: \"the company\" in S2, S5, and S7 refers to Roketsan. SSİK is the acronym for Defense Industry Executive Committee. TSKGV is the acronym for Turkish Armed Forces Foundation.\n- Geographic containment: Ankara is WITHIN Turkey/Turkish. Roketsan is LOCATED_IN Ankara and Turkey/Turkish.\n- Ownership/Subsidiary: TSKGV, Aselsan, MKEK, Vakıflar Bankası, and Havelsan are shareholders, implying Roketsan is a SUBSIDIARY_OF these entities.\n\nOutput:\nE|Organization|Roketsan; the company\nE|Location|Turkish\nE|Location|Ankara\nE|Location|Turkey\nE|Organization|Defense Industry Executive Committee; SSİK\nE|Organization|TSKGV; Turkish Armed Forces Foundation\nE|Organization|Aselsan\nE|Organization|MKEK\nE|Organization|Vakıflar Bankası\nE|Organization|Havelsan\nR|LOCATED_IN|Roketsan|Ankara\nR|LOCATED_IN|Roketsan|Turkish\nR|LOCATED_IN|Roketsan|Turkey\nR|WITHIN|Ankara|Turkish\nR|WITHIN|Ankara|Turkey\nR|FOUNDED_BY|Roketsan|Defense Industry Executive Committee\nR|SUBSIDIARY_OF|Roketsan|TSKGV\nR|SUBSIDIARY_OF|Roketsan|Aselsan\nR|SUBSIDIARY_OF|Roketsan|MKEK\nR|SUBSIDIARY_OF|Roketsan|Vakıflar Bankası\nR|SUBSIDIARY_OF|Roketsan|Havelsan\nR|LOCATED_IN|Defense Industry Executive Committee|Turkey\nR|LOCATED_IN|TSKGV|Turkish\nR|LOCATED_IN|Aselsan|Turkish\nR|LOCATED_IN|MKEK|Turkish\nR|LOCATED_IN|Havelsan|Turkish",
+  "prompt_tokens": 1203,
+  "cached_tokens": 0,
+  "completion_tokens": 524,
+  "latency_ms": 3015,
+  "reported_cost_usd": 0.0021735,
+  "recorded_at": "2026-12-10T12:42:14.082109+00:00"
+}
