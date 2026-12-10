@@ -1,0 +1,13 @@
+{
+  "key": "a69130cb09cc3a1cbd0cd91df3ed6ed24e65cf4c68b6f3dd5ebf196fb2eab898",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|51,103,274,58|Product Brief\nO|o2|51,241,565,48|Wave Audio develops SoundBox.\nO|o3|51,368,501,48|Project Echo uses SoundBox.\nO|o4|51,492,593,48|Project Echo is part of Wave Audio.\nO|o5|51,618,505,48|Julia Ross leads Project Echo.\nE|e1|Organization|Wave Audio|o2,o4\nE|e2|Product|SoundBox|o2,o3\nE|e3|Project|Project Echo|o3,o4,o5\nE|e4|Person|Julia Ross|o5\nR|DEVELOPS|e1|e2|o2\nR|USES|e3|e2|o3\nR|PART_OF|e3|e1|o4\nR|LEADS|e4|e3|o5\nR?|WORKS_FOR|e4|e1|o4,o5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2821,
+  "reported_cost_usd": 0.001644,
+  "recorded_at": "2026-12-10T02:04:24.184434+00:00"
+}

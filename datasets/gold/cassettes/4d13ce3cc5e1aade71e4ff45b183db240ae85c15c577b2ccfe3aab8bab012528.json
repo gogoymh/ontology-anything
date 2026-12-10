@@ -1,0 +1,13 @@
+{
+  "key": "4d13ce3cc5e1aade71e4ff45b183db240ae85c15c577b2ccfe3aab8bab012528",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|51,101,274,61|Launch Slide\nO|o2|241,51,543,54|Swift Cargo develops TrackPad.\nO|o3|368,51,484,54|Project Relay uses TrackPad.\nO|o4|493,51,591,54|Project Relay is part of Swift Cargo.\nO|o5|618,51,558,54|Henry Price leads Project Relay.\nE|e1|Organization|Swift Cargo|o2,o4\nE|e2|Product|TrackPad|o2,o3\nE|e3|Project|Project Relay|o3,o4,o5\nE|e4|Person|Henry Price|o5\nR|DEVELOPS|e1|e2|o2\nR|USES|e3|e2|o3\nR|PART_OF|e3|e1|o4\nR|LEADS|e4|e3|o5\nR?|WORKS_FOR|e4|e1|o4,o5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 3170,
+  "reported_cost_usd": 0.001644,
+  "recorded_at": "2026-12-10T02:04:16.747673+00:00"
+}

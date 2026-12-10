@@ -1,0 +1,13 @@
+{
+  "key": "7df93a56c7489884307c1305560f0e69836c815ea9cb432ae3f34106761ade6d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|51,103,389,58|Silver Peak Energy\nO|f1o2|51,258,320,48|Product: VoltTrack\nO|f2o1|51,103,299,58|Project Comet\nO|f2o2|51,258,253,48|Uses VoltTrack\nT|t1|0-2500|Silver Peak Energy develops VoltTrack.\nT|t2|2500-5000|Project Comet uses VoltTrack.\nT|t3|5000-7500|Project Comet is part of Silver Peak Energy.\nT|t4|7500-10000|Daniel Ross leads Project Comet.\nE|e1|Organization|Silver Peak Energy|f1o1,t1,t3\nE|e2|Product|VoltTrack|f1o2,f2o2,t1,t2\nE|e3|Project|Project Comet|f2o1,t2,t3,t4\nE|e4|Person|Daniel Ross|t4|role=leads Project Comet\nR|DEVELOPS|e1|e2|t1\nR|USES|e3|e2|f2o2,t2\nR|PART_OF|e3|e1|t3\nR|LEADS|e4|e3|t4\nR?|DEVELOPS|e1|e2|f1o2",
+  "prompt_tokens": 3266,
+  "cached_tokens": 0,
+  "completion_tokens": 360,
+  "latency_ms": 3611,
+  "reported_cost_usd": 0.0028835,
+  "recorded_at": "2026-12-10T02:04:28.884776+00:00"
+}

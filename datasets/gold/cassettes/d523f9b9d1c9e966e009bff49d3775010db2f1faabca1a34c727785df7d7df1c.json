@@ -1,0 +1,119 @@
+{
+  "key": "d523f9b9d1c9e966e009bff49d3775010db2f1faabca1a34c727785df7d7df1c",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "329008d7a1230c69b7aa279939d1e16ae867d640fbe4f54c73c911f66f667a73",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Project",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0,
+        "Product": 0.0,
+        "Project": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Product",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0,
+        "Product": 1.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_7": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0,
+        "Product": 0.0,
+        "Project": 0.0
+      },
+      "confidence": 1.0
+    }
+  },
+  "prompt_tokens": 2540,
+  "cached_tokens": 0,
+  "completion_tokens": 467,
+  "latency_ms": 377,
+  "reported_cost_usd": 0.00010668,
+  "recorded_at": "2026-12-10T02:04:00.593156+00:00"
+}

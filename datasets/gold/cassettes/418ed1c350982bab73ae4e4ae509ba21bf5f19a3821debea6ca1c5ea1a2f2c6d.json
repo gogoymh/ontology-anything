@@ -1,0 +1,13 @@
+{
+  "key": "418ed1c350982bab73ae4e4ae509ba21bf5f19a3821debea6ca1c5ea1a2f2c6d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|51,102,279,63|Maple Health\nO|f1o2|51,258,318,49|Product: CareNote\nO|f2o1|51,102,279,63|Maple Health\nO|f2o2|51,258,239,49|Office: Ottawa\nT|t1|0-2000|Maple Health develops CareNote.\nT|t2|2000-4000|Maple Health is located in Ottawa.\nT|t3|4000-6000|Rachel Moore works for Maple Health.\nE|e1|Organization|Maple Health|f1o1,f2o1,t1,t2,t3\nE|e2|Product|CareNote|f1o2,t1\nE|e3|Location|Ottawa|f2o2,t2\nE|e4|Person|Rachel Moore|t3\nR|DEVELOPS|e1|e2|f1o2,t1\nR|LOCATED_IN|e1|e3|f2o2,t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 3146,
+  "cached_tokens": 0,
+  "completion_tokens": 296,
+  "latency_ms": 2777,
+  "reported_cost_usd": 0.0025715,
+  "recorded_at": "2026-12-10T02:03:51.708644+00:00"
+}

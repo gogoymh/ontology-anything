@@ -1,0 +1,13 @@
+{
+  "key": "ad93811d93458baf06e28187b4029ba44626bd76799b6fcc9f20a02fb3f740ff",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|50,102,296,58|Global Offices\nO|o2|50,241,586,48|Harbor Health is based in Toronto.\nO|o3|50,351,548,48|Alpine Cloud is based in Zurich.\nO|o4|50,476,601,48|Chloe Kim works for Harbor Health.\nO|o5|50,586,599,48|Lucas Berg works for Alpine Cloud.\nE|e1|Organization|Harbor Health|o2,o4\nE|e2|Location|Toronto|o2\nE|e3|Organization|Alpine Cloud|o3,o5\nE|e4|Location|Zurich|o3\nE|e5|Person|Chloe Kim|o4\nE|e6|Person|Lucas Berg|o5\nR|LOCATED_IN|e1|e2|o2\nR|LOCATED_IN|e3|e4|o3\nR|WORKS_FOR|e5|e1|o4\nR|WORKS_FOR|e6|e3|o5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 276,
+  "latency_ms": 2719,
+  "reported_cost_usd": 0.001671,
+  "recorded_at": "2026-12-10T02:04:31.569900+00:00"
+}

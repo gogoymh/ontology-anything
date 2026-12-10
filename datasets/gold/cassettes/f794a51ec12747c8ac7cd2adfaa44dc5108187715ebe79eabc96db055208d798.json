@@ -1,0 +1,13 @@
+{
+  "key": "f794a51ec12747c8ac7cd2adfaa44dc5108187715ebe79eabc96db055208d798",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a57891ec418b5211357e26faa8bd5a34fb29ec24b9818df0bb6fc803b7d1044",
+  "content": "O|o1|51,101,338,61|Nordic Robotics\nO|o2|241,51,552,51|Nordic Robotics is based in Oslo.\nO|o3|351,51,676,51|Henrik Olsen works for Nordic Robotics.\nO|o4|461,51,596,51|Henrik Olsen leads Project Aurora.\nO|o5|588,51,496,51|Project Aurora uses RoboCore.\nE|e1|Organization|Nordic Robotics|o1,o2,o3\nE|e2|Location|Oslo|o2\nE|e3|Person|Henrik Olsen|o3,o4\nE|e4|Project|Project Aurora|o4,o5\nE|e5|Product|RoboCore|o5\nR|LOCATED_IN|e1|e2|o2\nR|WORKS_FOR|e3|e1|o3\nR|LEADS|e3|e4|o4\nR|USES|e4|e5|o5\nR?|PART_OF|e4|e1|o3,o4",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 288,
+  "latency_ms": 3121,
+  "reported_cost_usd": 0.001707,
+  "recorded_at": "2026-12-10T02:03:54.775330+00:00"
+}

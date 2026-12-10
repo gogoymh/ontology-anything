@@ -1,0 +1,13 @@
+{
+  "key": "f021f7af40dfeffa8ee5d0fdf59f7248318be7785823bc2cea7467fbcee2b004",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|50,103,405,57|Golden Gate Foods\nO|f1o2|50,240,299,49|Based in Portland\nO|f2o1|50,103,118,57|Team\nO|f2o2|50,240,148,49|Mark Hill\nO|f2o3|50,351,178,49|Emily Cole\nT|t1|0-2500|Golden Gate Foods is based in Portland.\nT|t2|2500-5000|Mark Hill works for Golden Gate Foods.\nT|t3|5000-7500|Emily Cole works for Golden Gate Foods.\nE|e1|Organization|Golden Gate Foods|f1o1,t1,t2,t3\nE|e2|Location|Portland|f1o2,t1\nE|e3|Person|Mark Hill|f2o2,t2\nE|e4|Person|Emily Cole|f2o3,t3\nR|LOCATED_IN|e1|e2|f1o2,t1\nR|WORKS_FOR|e3|e1|t2\nR|WORKS_FOR|e4|e1|t3\nR?|WORKS_FOR|e3|e1|f2o1,f2o2\nR?|WORKS_FOR|e4|e1|f2o1,f2o3",
+  "prompt_tokens": 3182,
+  "cached_tokens": 0,
+  "completion_tokens": 364,
+  "latency_ms": 3142,
+  "reported_cost_usd": 0.0028115,
+  "recorded_at": "2026-12-10T02:04:27.385615+00:00"
+}

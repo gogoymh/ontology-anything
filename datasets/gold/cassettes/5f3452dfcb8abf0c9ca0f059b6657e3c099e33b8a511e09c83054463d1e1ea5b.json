@@ -1,0 +1,13 @@
+{
+  "key": "5f3452dfcb8abf0c9ca0f059b6657e3c099e33b8a511e09c83054463d1e1ea5b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|50,100,389,60|Fresh Field Market\nO|f1o2|50,240,271,50|Based in Atlanta\nO|f2o1|50,100,118,60|Team\nO|f2o2|50,240,171,50|Amy Clark\nO|f2o3|50,365,171,50|Ben Lewis\nT|t1|0-2500|Fresh Field Market is based in Atlanta.\nT|t2|2500-5000|Amy Clark works for Fresh Field Market.\nT|t3|5000-7500|Ben Lewis works for Fresh Field Market.\nE|e1|Organization|Fresh Field Market|f1o1,t1,t2,t3\nE|e2|Location|Atlanta|f1o2,t1\nE|e3|Person|Amy Clark|f2o2,t2\nE|e4|Person|Ben Lewis|f2o3,t3\nR|LOCATED_IN|e1|e2|f1o2,t1\nR|WORKS_FOR|e3|e1|t2\nR|WORKS_FOR|e4|e1|t3",
+  "prompt_tokens": 3182,
+  "cached_tokens": 0,
+  "completion_tokens": 318,
+  "latency_ms": 2879,
+  "reported_cost_usd": 0.0026735,
+  "recorded_at": "2026-12-10T02:04:19.678254+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "ebfb31a44bb50a4760bfeaa2f55ffea6f87809c94985792630ea177a42e3c4ab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2b704ce7248453b98c799c715dc2d00438d5d36e9853990595576719a29ebf1",
+  "content": "O|f1o1|50,100,350,60|Iron Bridge Tech\nO|f1o2|50,250,273,54|Based In Boston\nO|f2o1|50,100,305,60|Project Harbor\nO|f2o2|50,250,258,54|Uses DataMesh\nT|t1|0-2000|Iron Bridge Tech is based in Boston.\nT|t2|2000-4500|Grace Adams works for Iron Bridge Tech.\nT|t3|4500-7000|Grace Adams leads Project Harbor.\nT|t4|7000-10000|Project Harbor uses DataMesh.\nE|e1|Organization|Iron Bridge Tech|f1o1,t1,t2\nE|e2|Location|Boston|f1o2,t1\nE|e3|Person|Grace Adams|t2,t3|role=leads Project Harbor\nE|e4|Project|Project Harbor|f2o1,t3,t4\nE|e5|Product|DataMesh|f2o2,t4\nR|LOCATED_IN|e1|e2|f1o2,t1\nR|WORKS_FOR|e3|e1|t2\nR|LEADS|e3|e4|t3\nR|USES|e4|e5|f2o2,t4\nR?|PART_OF|e4|e1|t2,t3",
+  "prompt_tokens": 3241,
+  "cached_tokens": 0,
+  "completion_tokens": 375,
+  "latency_ms": 3267,
+  "reported_cost_usd": 0.0029035,
+  "recorded_at": "2026-12-10T02:04:25.206613+00:00"
+}
