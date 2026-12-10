@@ -1,0 +1,13 @@
+{
+  "key": "5c5dd96610639ec6c6f6479feb0429af4ae0673d83ea74e4a98ef67fb8b27945",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f100cfdcd09089161d257d0adf4c222d16c012e29895022cc1833fc20284fa92",
+  "content": "Reasoning: Kim Beazley is a Person. The \"party\" refers to the Australian Labor Party, but since the specific name is not in the sentence, it cannot be extracted. Australia is the Location.\n\nOutput:\nE|Person|Kim Beazley\nE|Location|Australia\nR|CITIZEN_OF|Kim Beazley|Australia",
+  "prompt_tokens": 994,
+  "cached_tokens": 0,
+  "completion_tokens": 76,
+  "latency_ms": 1641,
+  "reported_cost_usd": 0.000725,
+  "recorded_at": "2026-12-10T12:01:46.466731+00:00"
+}

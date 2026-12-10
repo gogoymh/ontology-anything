@@ -1,0 +1,13 @@
+{
+  "key": "38ff65d72996440d489511c85744274e64a5640651c48f04b8eb26a09fc22186",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ba1f16aa43ba615a938db6736ee18ea1fcb6c12c9af6165a35f2e2750a988228",
+  "content": "Reasoning:\nNigel Martin-Smith and Tom Watkins are Persons. Take That, Bros, and East 17 are Organizations (bands). Europe and UK are Locations. Nigel Martin-Smith is linked to Take That via possessive \"Nigel Martin-Smith's Take That\" (WORKS_FOR). Tom Watkins formed East 17 and had success with Bros (WORKS_FOR). Take That is explicitly formed in the UK (LOCATED_IN).\n\nOutput:\nE|Location|Europe\nE|Person|Nigel Martin-Smith\nE|Organization|Take That\nE|Location|UK\nE|Person|Tom Watkins\nE|Organization|Bros\nE|Organization|East 17\nR|WORKS_FOR|Nigel Martin-Smith|Take That\nR|LOCATED_IN|Take That|UK\nR|WORKS_FOR|Tom Watkins|Bros\nR|WORKS_FOR|Tom Watkins|East 17",
+  "prompt_tokens": 1017,
+  "cached_tokens": 0,
+  "completion_tokens": 203,
+  "latency_ms": 2306,
+  "reported_cost_usd": 0.0011175,
+  "recorded_at": "2026-12-10T12:02:17.920746+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f88b383c66204dd6adaef4e05b487ece0ed29c2ba62cb5715aaa40433a4ac78a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0d0f4ec0b3c42547edd66b72b611cb886186095260e4ffda3992d7f967d61d2a",
+  "content": "Reasoning: The Neo-Assyrian Empire is an Organization (empire/state). Libya, Cyprus, East Mediterranean, Iran, Armenia, Azerbaijan, Transcaucasia, and Arabian Peninsula are Locations.\n\nOutput:\nE|Organization|Neo-Assyrian Empire\nE|Location|Libya\nE|Location|Cyprus\nE|Location|East Mediterranean\nE|Location|Iran\nE|Location|Armenia\nE|Location|Azerbaijan\nE|Location|Transcaucasia\nE|Location|Arabian Peninsula\nR|WITHIN|Armenia|Transcaucasia\nR|WITHIN|Azerbaijan|Transcaucasia",
+  "prompt_tokens": 997,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 2153,
+  "reported_cost_usd": 0.0009245,
+  "recorded_at": "2026-12-10T12:01:50.927675+00:00"
+}

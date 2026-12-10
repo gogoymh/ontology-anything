@@ -1,0 +1,13 @@
+{
+  "key": "01ca51268fe54500ab2623f07921ecb1a6dc0783f6ad95f8028bc4ecb8752a91",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0344af17a201f95969283271e8d047edb95081bbc0b37dccf34e232c2a626fcd",
+  "content": "Reasoning: Elif Demir is a Person working for Kepler Robotics and leading Project Nova. Project Nova is explicitly stated as a project of Kepler Robotics.\n\nOutput:\nE|Person|Elif Demir\nE|Organization|Kepler Robotics\nE|Project|Project Nova\nR|WORKS_FOR|Elif Demir|Kepler Robotics\nR|LEADS|Elif Demir|Project Nova\nR|PART_OF|Project Nova|Kepler Robotics",
+  "prompt_tokens": 870,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 1766,
+  "reported_cost_usd": 0.00072,
+  "recorded_at": "2026-12-10T12:05:15.304794+00:00"
+}

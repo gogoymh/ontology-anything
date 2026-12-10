@@ -1,0 +1,13 @@
+{
+  "key": "7dd7a35b83e8ef460943f270410eebfea6235539a441eb3b096362274ea1af5a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3bb2b286419f8035447c2d5df7aadd3d111bc0d33fa88318a45787ba1091d4db",
+  "content": "Reasoning: Richard Myers is a Person. German and Swedish are languages/adjectives here, but Swedish in \"Swedish pharmacists\" refers to the nationality/location context of the profession; however, the schema excludes standalone nationality adjectives. No explicit organizations or locations are named.\n\nOutput:\nE|Person|Richard Myers",
+  "prompt_tokens": 971,
+  "cached_tokens": 0,
+  "completion_tokens": 64,
+  "latency_ms": 1534,
+  "reported_cost_usd": 0.0006775,
+  "recorded_at": "2026-12-10T12:01:34.612848+00:00"
+}

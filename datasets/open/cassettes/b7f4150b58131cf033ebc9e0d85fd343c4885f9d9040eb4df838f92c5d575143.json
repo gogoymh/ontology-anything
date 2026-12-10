@@ -1,0 +1,13 @@
+{
+  "key": "b7f4150b58131cf033ebc9e0d85fd343c4885f9d9040eb4df838f92c5d575143",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dfc971a48495b8bec57a0a5f1b6e86088daeb9e13bf6cfbbbc27fad4f4c83efc",
+  "content": "Reasoning:\nThe Convention Centre is a named institution (Organization) hosting an event. Gold Coast is a city (Location) within the state of Queensland (Location).\n\nOutput:\nE|Organization|Convention Centre\nE|Location|Queensland\nE|Location|Gold Coast\nR|LOCATED_IN|Convention Centre|Gold Coast\nR|WITHIN|Gold Coast|Queensland",
+  "prompt_tokens": 980,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 2024,
+  "reported_cost_usd": 0.00073,
+  "recorded_at": "2026-12-10T12:02:09.950065+00:00"
+}

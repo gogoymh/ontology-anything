@@ -1,0 +1,13 @@
+{
+  "key": "1efa9c039656f0a9c5370a022cf150a7aaba1563a3c8764908bd6df994f9cb23",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "972e2a1596645f6129c7fc9a042bbbfb9abee5cdd2a86d5769211479e47f4184",
+  "content": "Reasoning:\nThe sentence mentions three organizations: Academy of Country Music, Country Music Association, and American Music Award. ACM, CMA, and AMA are parenthetical acronyms and must be extracted as separate Organization entities. No explicit relations (WORKS_FOR, LOCATED_IN, etc.) are stated between these entities in this sentence.\n\nOutput:\nE|Organization|Academy of Country Music\nE|Organization|ACM\nE|Organization|Country Music Association\nE|Organization|CMA\nE|Organization|American Music Award\nE|Organization|AMA",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 2254,
+  "reported_cost_usd": 0.0008465,
+  "recorded_at": "2026-12-10T12:02:23.998668+00:00"
+}

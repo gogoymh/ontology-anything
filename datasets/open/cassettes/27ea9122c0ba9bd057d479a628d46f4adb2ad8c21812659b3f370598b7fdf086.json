@@ -1,0 +1,13 @@
+{
+  "key": "27ea9122c0ba9bd057d479a628d46f4adb2ad8c21812659b3f370598b7fdf086",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cb1a78848f02c13fa02f55a7aab600493878cccc725deacfb450cc71426fbc4c",
+  "content": "Reasoning:\nRecording Industry Association of America is a named organization. America, UK, and US are locations. No explicit WORKS_FOR, SUBSIDIARY_OF, or LOCATED_IN relations are stated (the RIAA is an American org, but the sentence describes a certification status, not its headquarters location).\n\nOutput:\nE|Organization|Recording Industry Association of America\nE|Location|America\nE|Location|UK\nE|Location|US",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1758,
+  "reported_cost_usd": 0.000781,
+  "recorded_at": "2026-12-10T12:01:34.875022+00:00"
+}

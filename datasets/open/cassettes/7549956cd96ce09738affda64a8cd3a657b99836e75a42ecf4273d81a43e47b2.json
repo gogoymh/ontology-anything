@@ -1,0 +1,13 @@
+{
+  "key": "7549956cd96ce09738affda64a8cd3a657b99836e75a42ecf4273d81a43e47b2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e3505514740015813661ce167b113cab904552d9bc3eea10fd18671d271edef9",
+  "content": "Reasoning:\nbin Laden and Bill Clinton are Persons. United States and Manila are Locations. Asia-Pacific Economic Cooperation is an Organization. Bill Clinton works for the United States (as President). Manila is the site of an event, not explicitly stated as WITHIN a country here.\n\nOutput:\nE|Person|bin Laden\nE|Location|United States\nE|Person|Bill Clinton\nE|Location|Manila\nE|Organization|Asia-Pacific Economic Cooperation\nR|WORKS_FOR|Bill Clinton|United States",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 1909,
+  "reported_cost_usd": 0.000816,
+  "recorded_at": "2026-12-10T12:01:50.933290+00:00"
+}

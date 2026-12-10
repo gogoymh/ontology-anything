@@ -1,0 +1,13 @@
+{
+  "key": "75fb64d0a05f2c931af8d05b646b3ed6ce65d8ea18b690f2dff3935ddb0d1850",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a673c0d8483749ff51ca4ac0317d50308973263df3f4b75c6664a3c2fa445f0d",
+  "content": "Reasoning: Jonathan Lethem is a Person. Village Voice is an Organization. Thomas Pynchon is a Person. Clarke refers to Arthur C. Clarke, but only \"Clarke\" is used here.\n\nOutput:\nE|Person|Jonathan Lethem\nE|Organization|Village Voice\nE|Person|Thomas Pynchon\nE|Person|Clarke\nR|WORKS_FOR|Jonathan Lethem|Village Voice",
+  "prompt_tokens": 1034,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1566,
+  "reported_cost_usd": 0.000778,
+  "recorded_at": "2026-12-10T12:02:25.636293+00:00"
+}

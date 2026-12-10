@@ -1,0 +1,13 @@
+{
+  "key": "b59890d82780e09c142ed4bf6b1d70109bc9edb4ba041ba83f3e80df2febf696",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "541ad7b4b27f8ba11cf56ea5381a6cad35a21f9aa16fbbe4c604f2d69165eb7d",
+  "content": "Reasoning: Gandhara is a region (Location). Afghanistan and Pakistan are countries (Locations). The sentence describes Gandhara as straddling these two countries, indicating it is situated within them.\n\nOutput:\nE|Location|Gandhara\nE|Location|Afghanistan\nE|Location|Pakistan\nR|WITHIN|Gandhara|Afghanistan\nR|WITHIN|Gandhara|Pakistan",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1629,
+  "reported_cost_usd": 0.000729,
+  "recorded_at": "2026-12-10T12:01:48.092038+00:00"
+}

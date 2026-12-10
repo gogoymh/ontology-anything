@@ -1,0 +1,13 @@
+{
+  "key": "42e0ead09bee11ff6a097c5f67454b9afc04719b7fe3fbd15ade5a7c628ff249",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b2187e5588c29ad0bafa58f0e17b1fffbd1e3dd97ef25078a7719b36eb2656b8",
+  "content": "Reasoning: The Joint Working Party (JWP) is explicitly identified as a sub-unit of both IUPAC and IUPAP. JWP, IUPAC, and IUPAP are all organizations; JWP and IUPAP have parenthetical acronyms which are extracted as separate entities.\n\nOutput:\nE|Organization|Joint Working Party\nE|Organization|JWP\nE|Organization|International Union of Pure and Applied Chemistry\nE|Organization|IUPAC\nE|Organization|International Union of Pure and Applied Physics\nE|Organization|IUPAP\nR|SUBSIDIARY_OF|Joint Working Party|International Union of Pure and Applied Chemistry\nR|SUBSIDIARY_OF|Joint Working Party|International Union of Pure and Applied Physics",
+  "prompt_tokens": 1018,
+  "cached_tokens": 0,
+  "completion_tokens": 155,
+  "latency_ms": 2014,
+  "reported_cost_usd": 0.000974,
+  "recorded_at": "2026-12-10T12:02:05.429501+00:00"
+}

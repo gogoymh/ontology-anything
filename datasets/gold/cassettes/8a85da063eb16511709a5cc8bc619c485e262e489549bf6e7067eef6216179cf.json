@@ -1,0 +1,13 @@
+{
+  "key": "8a85da063eb16511709a5cc8bc619c485e262e489549bf6e7067eef6216179cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "03f26a622c0040eeb63aae33341bdf3e8484631ff971eb495cdff6080b3c708d",
+  "content": "Reasoning:\nFjord Dynamics is identified as an Organization. Oslo is identified as a Location. The phrase \"is based in\" explicitly establishes a LOCATED_IN relation.\n\nOutput:\nE|Organization|Fjord Dynamics\nE|Location|Oslo\nR|LOCATED_IN|Fjord Dynamics|Oslo",
+  "prompt_tokens": 861,
+  "cached_tokens": 0,
+  "completion_tokens": 68,
+  "latency_ms": 1742,
+  "reported_cost_usd": 0.0006345,
+  "recorded_at": "2026-12-10T12:05:08.258042+00:00"
+}

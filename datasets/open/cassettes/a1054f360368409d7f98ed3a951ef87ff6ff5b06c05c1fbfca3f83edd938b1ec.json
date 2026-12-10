@@ -1,0 +1,13 @@
+{
+  "key": "a1054f360368409d7f98ed3a951ef87ff6ff5b06c05c1fbfca3f83edd938b1ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "073b946acefdf1adda725791d1dd4990b79697d67e7b1a3eec3cd17cf93af7bb",
+  "content": "Reasoning: Huxley (Aldous Huxley) is referred to by surname; Anita Loos is a Person. Metro-Goldwyn-Mayer and its acronym MGM are Organizations. Huxley was hired by MGM, indicating a work relationship.\n\nOutput:\nE|Person|Huxley\nE|Person|Anita Loos\nE|Organization|Metro-Goldwyn-Mayer\nE|Organization|MGM\nE|Person|Greta Garbo\nE|Person|George Cukor\nR|WORKS_FOR|Huxley|Metro-Goldwyn-Mayer\nR|WORKS_FOR|Huxley|MGM",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 134,
+  "latency_ms": 1927,
+  "reported_cost_usd": 0.0009035,
+  "recorded_at": "2026-12-10T12:02:24.069432+00:00"
+}

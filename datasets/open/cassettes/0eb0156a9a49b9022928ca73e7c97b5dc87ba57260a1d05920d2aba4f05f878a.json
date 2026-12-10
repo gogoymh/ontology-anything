@@ -1,0 +1,13 @@
+{
+  "key": "0eb0156a9a49b9022928ca73e7c97b5dc87ba57260a1d05920d2aba4f05f878a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "880de3bc2f75cdbd6332435651a51944ada597c58e13572415ef7108ac179c3d",
+  "content": "Reasoning:\nStandards Eastern Automatic Computer and its acronym SEAC are extracted as separate Organizations. NIST is an Organization. SEAC was located at/on NIST.\n\nOutput:\nE|Organization|Standards Eastern Automatic Computer\nE|Organization|SEAC\nE|Organization|NIST\nR|LOCATED_IN|Standards Eastern Automatic Computer|NIST\nR|LOCATED_IN|SEAC|NIST",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1519,
+  "reported_cost_usd": 0.000747,
+  "recorded_at": "2026-12-10T12:01:36.423964+00:00"
+}

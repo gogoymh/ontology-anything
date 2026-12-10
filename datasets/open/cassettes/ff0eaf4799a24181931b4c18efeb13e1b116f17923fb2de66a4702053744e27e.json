@@ -1,0 +1,13 @@
+{
+  "key": "ff0eaf4799a24181931b4c18efeb13e1b116f17923fb2de66a4702053744e27e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2aa2ecf847632dcb6402e8486c1d884909b9780f9159d01b44b93712bb5eeaaa",
+  "content": "Reasoning: Alfonso XII is a Person. Spain, Kingdom of Asturias, Kingdom of León, and Kingdom of Castile are Locations. The sentence discusses the continuity of the monarchy but does not state Alfonso XII works for or is located in these entities in a way that fits the specific relation schema.\n\nOutput:\nE|Person|Alfonso XII\nE|Location|Spain\nE|Location|Kingdom of Asturias\nE|Location|Kingdom of León\nE|Location|Kingdom of Castile",
+  "prompt_tokens": 999,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 2147,
+  "reported_cost_usd": 0.0007965,
+  "recorded_at": "2026-12-10T12:01:54.096016+00:00"
+}

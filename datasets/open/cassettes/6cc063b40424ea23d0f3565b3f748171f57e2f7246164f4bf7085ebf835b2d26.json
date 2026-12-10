@@ -1,0 +1,13 @@
+{
+  "key": "6cc063b40424ea23d0f3565b3f748171f57e2f7246164f4bf7085ebf835b2d26",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4df703dabdb647e868c6ea3e87ecae8771eafa31642fa597b5ddba3c248b307d",
+  "content": "Reasoning:\nKat Bjelland is a Person. Pagan Babies is an Organization (band). Satyricon is an Organization (club). Portland is a Location. Kat Bjelland is a member of Pagan Babies. Satyricon is located in Portland.\n\nOutput:\nE|Person|Kat Bjelland\nE|Organization|Pagan Babies\nE|Organization|Satyricon\nE|Location|Portland\nR|WORKS_FOR|Kat Bjelland|Pagan Babies\nR|LOCATED_IN|Satyricon|Portland",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 1821,
+  "reported_cost_usd": 0.000838,
+  "recorded_at": "2026-12-10T12:02:22.093128+00:00"
+}

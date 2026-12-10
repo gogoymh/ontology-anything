@@ -1,0 +1,13 @@
+{
+  "key": "2589663d78a4514ea79c63419c7d8165f8f4ac873f1ade167f0ae873c5f971d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1ca619a310a085b5e46b66cabe8fb7bc6c18c429ec82559bd02f2e7f3d80cadd",
+  "content": "Reasoning:\nSchwarzenegger, Bruce Willis, Sylvester Stallone, and Demi Moore are members/investors of Planet Hollywood. Planet Hollywood is modeled after Hard Rock Cafe.\n\nOutput:\nE|Person|Schwarzenegger\nE|Organization|Planet Hollywood\nE|Organization|Hard Rock Cafe\nE|Person|Bruce Willis\nE|Person|Sylvester Stallone\nE|Person|Demi Moore\nR|WORKS_FOR|Schwarzenegger|Planet Hollywood\nR|WORKS_FOR|Bruce Willis|Planet Hollywood\nR|WORKS_FOR|Sylvester Stallone|Planet Hollywood\nR|WORKS_FOR|Demi Moore|Planet Hollywood",
+  "prompt_tokens": 982,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 2050,
+  "reported_cost_usd": 0.000908,
+  "recorded_at": "2026-12-10T12:01:49.023021+00:00"
+}

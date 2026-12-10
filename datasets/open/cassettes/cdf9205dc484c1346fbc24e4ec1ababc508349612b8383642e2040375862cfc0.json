@@ -1,0 +1,13 @@
+{
+  "key": "cdf9205dc484c1346fbc24e4ec1ababc508349612b8383642e2040375862cfc0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c051ab01b399df52b5e072d5b374760467aab2ca206c9ea4bcfddb86a81e9675",
+  "content": "Reasoning: Fillmore East and Fillmore West are named venues (Organizations). New York and San Francisco are cities (Locations). The sentence explicitly places the venues in their respective cities.\n\nOutput:\nE|Organization|Fillmore East\nE|Location|New York\nE|Organization|Fillmore West\nE|Location|San Francisco\nR|LOCATED_IN|Fillmore East|New York\nR|LOCATED_IN|Fillmore West|San Francisco",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 98,
+  "latency_ms": 1633,
+  "reported_cost_usd": 0.000783,
+  "recorded_at": "2026-12-10T12:02:13.242562+00:00"
+}

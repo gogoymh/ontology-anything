@@ -1,0 +1,13 @@
+{
+  "key": "139c9207fd9ca248c951aabfda6a9b5378b5440b66b75c73147a19c080a2650a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "22a4ad0655fa0134e1ce36ff23cd5be17f5174458f3dcb787e9bd5d3849b3b3c",
+  "content": "Reasoning: Afghanistan, India, Pakistan, and Tajikistan are countries (Locations). Greco-Bactrian Kingdom and Indo-Greek Kingdom are historical states (Organizations). The sentence explicitly states these kingdoms were located in these modern regions.\n\nOutput:\nE|Location|Afghanistan\nE|Location|India\nE|Organization|Greco-Bactrian Kingdom\nE|Location|Pakistan\nE|Location|Tajikistan\nE|Organization|Indo-Greek Kingdom\nR|LOCATED_IN|Greco-Bactrian Kingdom|Afghanistan\nR|LOCATED_IN|Greco-Bactrian Kingdom|Pakistan\nR|LOCATED_IN|Greco-Bactrian Kingdom|Tajikistan\nR|LOCATED_IN|Indo-Greek Kingdom|Afghanistan\nR|LOCATED_IN|Indo-Greek Kingdom|India",
+  "prompt_tokens": 1017,
+  "cached_tokens": 0,
+  "completion_tokens": 180,
+  "latency_ms": 2198,
+  "reported_cost_usd": 0.0010485,
+  "recorded_at": "2026-12-10T12:01:55.726205+00:00"
+}

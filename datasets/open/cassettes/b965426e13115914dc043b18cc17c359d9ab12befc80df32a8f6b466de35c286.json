@@ -1,0 +1,13 @@
+{
+  "key": "b965426e13115914dc043b18cc17c359d9ab12befc80df32a8f6b466de35c286",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a56826526666ebe2a10127532721b97baf2757d34c9d34450343659821d8c265",
+  "content": "Reasoning: The sentence mentions four specific facilities (Organizations) and their location (Manchester). Manchester Velodrome is explicitly part of the National Cycling Centre.\n\nOutput:\nE|Organization|National Squash Centre\nE|Organization|National Cycling Centre\nE|Organization|Manchester Velodrome\nE|Organization|National Indoor BMX Arena\nE|Location|Manchester\nR|SUBSIDIARY_OF|Manchester Velodrome|National Cycling Centre\nR|LOCATED_IN|Manchester Velodrome|Manchester",
+  "prompt_tokens": 976,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 1741,
+  "reported_cost_usd": 0.000791,
+  "recorded_at": "2026-12-10T12:02:22.463478+00:00"
+}

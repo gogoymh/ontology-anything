@@ -1,0 +1,13 @@
+{
+  "key": "169e285f4f9814179c08180c2d150a0e42a8fd84fdbd0178297819ecb7616e86",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "73f46af3b73beb91ae84fae0a46f2942069e691ed6a1cbd79b063727c08eea56",
+  "content": "Reasoning: United States, United Kingdom, and Mexico are Locations. NPS, HS, and INAH are parenthetical acronyms. NPS is an agency of the US; HS is an agency of the UK; INAH is an agency of Mexico.\n\nOutput:\nE|Location|United States\nE|Organization|National Park Service\nE|Organization|NPS\nE|Location|United Kingdom\nE|Organization|Historic Scotland\nE|Organization|HS\nE|Organization|World Monuments Fund\nE|Location|Mexico\nE|Organization|Instituto Nacional de Antropología y Historia\nE|Organization|INAH\nR|LOCATED_IN|National Park Service|United States\nR|LOCATED_IN|NPS|United States\nR|LOCATED_IN|Historic Scotland|United Kingdom\nR|LOCATED_IN|HS|United Kingdom\nR|LOCATED_IN|Instituto Nacional de Antropología y Historia|Mexico\nR|LOCATED_IN|INAH|Mexico",
+  "prompt_tokens": 1007,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 2448,
+  "reported_cost_usd": 0.0011395,
+  "recorded_at": "2026-12-10T12:02:40.476248+00:00"
+}

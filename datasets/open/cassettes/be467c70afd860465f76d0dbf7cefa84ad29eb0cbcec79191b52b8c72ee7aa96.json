@@ -1,0 +1,13 @@
+{
+  "key": "be467c70afd860465f76d0dbf7cefa84ad29eb0cbcec79191b52b8c72ee7aa96",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8b13382393cc0e55a2f74c1ddfd9401b017e386f6c4eeb597e8c6cd5641c4543",
+  "content": "Reasoning: Brisbane and Tasmania are locations within Australia. The Australian Swim Team is an organization located in Australia.\n\nOutput:\nE|Location|Brisbane\nE|Location|Tasmania\nE|Location|Australia\nE|Organization|Australian Swim Team\nR|WITHIN|Brisbane|Australia\nR|WITHIN|Tasmania|Australia\nR|LOCATED_IN|Australian Swim Team|Australia",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 86,
+  "latency_ms": 1378,
+  "reported_cost_usd": 0.0007505,
+  "recorded_at": "2026-12-10T12:01:37.326163+00:00"
+}

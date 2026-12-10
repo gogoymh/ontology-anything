@@ -1,0 +1,13 @@
+{
+  "key": "9e4baf3175a10005d6fdfc87b68c83a12c4fcd749e38118585fa5728dd6e691b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "98ebebd5ec062d578115685dd21bd0f43245f5557825eb979666124ba7c1c937",
+  "content": "Reasoning:\nThe sentence identifies several bands (Organizations) and a musician (Person) associated with the UK (Location). Rory Gallagher is explicitly identified as Irish (Location).\n\nOutput:\nE|Location|UK\nE|Organization|The Animals\nE|Organization|Fleetwood Mac\nE|Organization|John Mayall & the Bluesbreakers\nE|Organization|The Rolling Stones\nE|Organization|The Yardbirds\nE|Organization|Cream\nE|Location|Irish\nE|Person|Rory Gallagher\nR|WORKS_FOR|Rory Gallagher|Cream\nR|CITIZEN_OF|Rory Gallagher|Irish",
+  "prompt_tokens": 1005,
+  "cached_tokens": 0,
+  "completion_tokens": 133,
+  "latency_ms": 1798,
+  "reported_cost_usd": 0.0009015,
+  "recorded_at": "2026-12-10T12:02:13.502027+00:00"
+}

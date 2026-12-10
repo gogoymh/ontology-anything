@@ -1,0 +1,13 @@
+{
+  "key": "e683ca559ba4932b2aa11e51a4fb6aa96d3ba70b1601c13557b7206a36fd3f3a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b7fa5eaf18f91c4a63be1963e30cf709cf75fbe211ea4472e8269eb2b982769d",
+  "content": "Reasoning: Chris Sacca, Rosie O'Donnell, Judd Apatow, Sia, John Legend, and Adele Stelter are Persons. ACLU is an Organization. The sentence implies these individuals are donors/members, but does not explicitly state they work for or were educated at the ACLU in a way that fits the specific relation schema.\n\nOutput:\nE|Person|Chris Sacca\nE|Person|Rosie O'Donnell\nE|Person|Judd Apatow\nE|Person|Sia\nE|Person|John Legend\nE|Person|Adele Stelter\nE|Organization|ACLU",
+  "prompt_tokens": 1013,
+  "cached_tokens": 0,
+  "completion_tokens": 129,
+  "latency_ms": 1694,
+  "reported_cost_usd": 0.0008935,
+  "recorded_at": "2026-12-10T12:01:46.527371+00:00"
+}

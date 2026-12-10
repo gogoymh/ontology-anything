@@ -1,0 +1,13 @@
+{
+  "key": "9f95b1c25b7305fbe0060984a9fbb67ac5e5723c45fb4d5309d24152c2790a65",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8ecd1dc6e2642c0843f577d39f45d8ce7f05e4653ebf817b6cd4114fc2e197d1",
+  "content": "Reasoning:\nWard, Corliss Lamont, and Elizabeth Gurley Flynn are individuals. ACLU is a named organization. The sentence explicitly identifies them as being part of the \"ACLU leadership\".\n\nOutput:\nE|Person|Ward\nE|Person|Corliss Lamont\nE|Person|Elizabeth Gurley Flynn\nE|Organization|ACLU\nR|WORKS_FOR|Ward|ACLU\nR|WORKS_FOR|Corliss Lamont|ACLU\nR|WORKS_FOR|Elizabeth Gurley Flynn|ACLU",
+  "prompt_tokens": 964,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1600,
+  "reported_cost_usd": 0.000812,
+  "recorded_at": "2026-12-10T12:01:57.272656+00:00"
+}

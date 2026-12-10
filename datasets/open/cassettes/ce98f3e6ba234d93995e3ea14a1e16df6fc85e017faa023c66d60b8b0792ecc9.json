@@ -1,0 +1,13 @@
+{
+  "key": "ce98f3e6ba234d93995e3ea14a1e16df6fc85e017faa023c66d60b8b0792ecc9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "195d7cecbac906eacc619ab8c8c616b4403d5c192e7a3b3cf623bd106ca928c4",
+  "content": "Reasoning: Hildy is a Person. New York Hippodrome, Forrest Theatre, New York City Aquarium, and Woolworth Building are Organizations (venues/institutions). Tobacco Road is a creative work (excluded). New York City is a Location.\n\nOutput:\nE|Person|Hildy\nE|Organization|New York Hippodrome\nE|Organization|Forrest Theatre\nE|Organization|New York City Aquarium\nE|Organization|Woolworth Building\nE|Location|New York City\nR|LOCATED_IN|New York City Aquarium|New York City",
+  "prompt_tokens": 1002,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1649,
+  "reported_cost_usd": 0.000858,
+  "recorded_at": "2026-12-10T12:01:33.115967+00:00"
+}

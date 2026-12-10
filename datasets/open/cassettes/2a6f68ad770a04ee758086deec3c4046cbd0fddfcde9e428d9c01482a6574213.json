@@ -1,0 +1,13 @@
+{
+  "key": "2a6f68ad770a04ee758086deec3c4046cbd0fddfcde9e428d9c01482a6574213",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c1f95281c5fa110b6b11e8fb18fb411ed4ce9b57dff89164999a4fa13e19f1f0",
+  "content": "Reasoning: Brighton Centre is an organization (venue) located in the city of Brighton; Brighton is located within the UK. Interspeech 2009 is a conference/event (not an organization).\n\nOutput:\nE|Organization|Brighton Centre\nE|Location|Brighton\nE|Location|UK\nR|LOCATED_IN|Brighton Centre|Brighton\nR|WITHIN|Brighton|UK",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 92,
+  "latency_ms": 1849,
+  "reported_cost_usd": 0.000769,
+  "recorded_at": "2026-12-10T12:02:43.973669+00:00"
+}

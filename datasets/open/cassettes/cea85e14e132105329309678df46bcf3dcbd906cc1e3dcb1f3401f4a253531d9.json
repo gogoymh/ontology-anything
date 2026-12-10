@@ -1,0 +1,13 @@
+{
+  "key": "cea85e14e132105329309678df46bcf3dcbd906cc1e3dcb1f3401f4a253531d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a647078d9507119a5fd4382d4f6a4271c7a8a35fd398cd256c5f1f744f62c29a",
+  "content": "Reasoning: Urraca and Alfonso VI are Persons. Kingdom of Castile, Kingdom of León, Kingdom of Galicia, and Spain are Locations. Urraca is the queen of the three kingdoms (WORKS_FOR).\n\nOutput:\nE|Person|Urraca\nE|Location|Kingdom of Castile\nE|Location|Kingdom of León\nE|Location|Kingdom of Galicia\nE|Location|Spain\nE|Person|Alfonso VI\nR|WORKS_FOR|Urraca|Kingdom of Castile\nR|WORKS_FOR|Urraca|Kingdom of León\nR|WORKS_FOR|Urraca|Kingdom of Galicia",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 1703,
+  "reported_cost_usd": 0.0009065,
+  "recorded_at": "2026-12-10T12:01:55.800215+00:00"
+}

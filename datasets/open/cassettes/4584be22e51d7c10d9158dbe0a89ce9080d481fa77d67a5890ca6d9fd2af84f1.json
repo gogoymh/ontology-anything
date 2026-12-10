@@ -1,0 +1,13 @@
+{
+  "key": "4584be22e51d7c10d9158dbe0a89ce9080d481fa77d67a5890ca6d9fd2af84f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2e2db0710eb1b38035ae139017c7d06ad313fb29d973ac1c1040531dacb1be83",
+  "content": "Reasoning:\nThe sentence identifies \"Cory\" as a person whose work is published in several organizations (journals). \"United States of America\" is a location mentioned within the name of one organization.\n\nOutput:\nE|Person|Cory\nE|Organization|Blood\nE|Organization|The EMBO Journal\nE|Organization|Nature\nE|Organization|Cell Death & amp; Differentiation\nE|Organization|Proceedings of the National Academy of Sciences of the United States of America\nE|Location|United States of America\nR|WORKS_FOR|Cory|Blood\nR|WORKS_FOR|Cory|The EMBO Journal\nR|WORKS_FOR|Cory|Nature\nR|WORKS_FOR|Cory|Cell Death & amp; Differentiation\nR|WORKS_FOR|Cory|Proceedings of the National Academy of Sciences of the United States of America",
+  "prompt_tokens": 988,
+  "cached_tokens": 0,
+  "completion_tokens": 178,
+  "latency_ms": 2047,
+  "reported_cost_usd": 0.001028,
+  "recorded_at": "2026-12-10T12:01:58.610982+00:00"
+}

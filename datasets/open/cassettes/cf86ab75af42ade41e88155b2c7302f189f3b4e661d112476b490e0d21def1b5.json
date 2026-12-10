@@ -1,0 +1,13 @@
+{
+  "key": "cf86ab75af42ade41e88155b2c7302f189f3b4e661d112476b490e0d21def1b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "21ab440f514b5070bcb4486cf2ba5585d213bbb06e468a74809a6ad650714244",
+  "content": "Reasoning:\nOsama bin Laden, Abu Omar al-Baghdadi, Ayman al-Zawahiri, and Abu Bakr al-Baghdadi are Persons. al-Qaeda, Islamic State of Iraq, ISIL, and al-Nusra Front are Organizations. Iraq is a Location. The sentence explicitly links members/supporters to al-Qaeda and identifies al-Nusra Front as a former ally (constituent/related faction) of ISIL.\n\nOutput:\nE|Person|Osama bin Laden\nE|Organization|al-Qaeda\nE|Person|Abu Omar al-Baghdadi\nE|Location|Iraq\nE|Organization|Islamic State of Iraq\nE|Person|Ayman al-Zawahiri\nE|Person|Abu Bakr al-Baghdadi\nE|Organization|ISIL\nE|Organization|al-Nusra Front\nR|WORKS_FOR|Osama bin Laden|al-Qaeda\nR|LOCATED_IN|Islamic State of Iraq|Iraq\nR|WORKS_FOR|Ayman al-Zawahiri|al-Qaeda\nR|SUBSIDIARY_OF|al-Nusra Front|ISIL",
+  "prompt_tokens": 1043,
+  "cached_tokens": 0,
+  "completion_tokens": 253,
+  "latency_ms": 2172,
+  "reported_cost_usd": 0.0012805,
+  "recorded_at": "2026-12-10T12:02:00.233199+00:00"
+}

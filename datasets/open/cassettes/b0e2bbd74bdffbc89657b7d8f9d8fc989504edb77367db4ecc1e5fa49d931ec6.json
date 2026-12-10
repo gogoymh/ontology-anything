@@ -1,0 +1,13 @@
+{
+  "key": "b0e2bbd74bdffbc89657b7d8f9d8fc989504edb77367db4ecc1e5fa49d931ec6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5770b4b632b7529e50c371db20931b290c77216dc1fc375fd5b54c83c3daa893",
+  "content": "Reasoning:\nThe subject \"He\" is a pronoun and not a named entity. Oxford West and Abingdon is a single constituency (Location). The Green party is an Organization. The United Kingdom is a Location.\n\nOutput:\nE|Organization|Green party\nE|Location|Oxford West and Abingdon\nE|Location|United Kingdom\nR|WITHIN|Oxford West and Abingdon|United Kingdom",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 88,
+  "latency_ms": 2268,
+  "reported_cost_usd": 0.0007595,
+  "recorded_at": "2026-12-10T12:01:39.803960+00:00"
+}

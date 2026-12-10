@@ -1,0 +1,13 @@
+{
+  "key": "ee867c4f8b8d71be1be4b8c2a5998f1152240d55301b3daff450c670327ae1cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "716f65d9392e3814b90bbb5a5eaae50cfca62bc30309a8d8c4602897f88d8c1c",
+  "content": "Reasoning:\nThe sentence identifies several bands (Organizations) and their respective countries (Locations). Europe is the broader region containing these countries.\n\nOutput:\nE|Location|Europe\nE|Location|United Kingdom\nE|Organization|Venom\nE|Location|Denmark\nE|Organization|Mercyful Fate\nE|Location|Switzerland\nE|Organization|Hellhammer\nE|Organization|Celtic Frost\nE|Location|Sweden\nE|Organization|Bathory\nR|WITHIN|United Kingdom|Europe\nR|WITHIN|Denmark|Europe\nR|WITHIN|Switzerland|Europe\nR|WITHIN|Sweden|Europe\nR|LOCATED_IN|Venom|United Kingdom\nR|LOCATED_IN|Mercyful Fate|Denmark\n|R|LOCATED_IN|Hellhammer|Switzerland\nR|LOCATED_IN|Celtic Frost|Switzerland\nR|LOCATED_IN|Bathory|Sweden",
+  "prompt_tokens": 996,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2280,
+  "reported_cost_usd": 0.001098,
+  "recorded_at": "2026-12-10T12:02:12.428086+00:00"
+}

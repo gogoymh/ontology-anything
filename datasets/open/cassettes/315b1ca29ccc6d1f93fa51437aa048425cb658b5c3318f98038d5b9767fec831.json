@@ -1,0 +1,13 @@
+{
+  "key": "315b1ca29ccc6d1f93fa51437aa048425cb658b5c3318f98038d5b9767fec831",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61c68bdd7f932ca3a77a24e0f84661deb106cf1e3236d6651e2d64b141c02326",
+  "content": "Reasoning: The Greens and Italian Democratic Socialists are constituent organizations forming the joint list The Sunflower. SDI is a parenthetical acronym for Italian Democratic Socialists.\n\nOutput:\nE|Organization|Greens\nE|Organization|Italian Democratic Socialists\nE|Organization|SDI\nE|Organization|The Sunflower\nR|SUBSIDIARY_OF|Greens|The Sunflower\nR|SUBSIDIARY_OF|Italian Democratic Socialists|The Sunflower",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 2541,
+  "reported_cost_usd": 0.000771,
+  "recorded_at": "2026-12-10T12:01:31.569846+00:00"
+}

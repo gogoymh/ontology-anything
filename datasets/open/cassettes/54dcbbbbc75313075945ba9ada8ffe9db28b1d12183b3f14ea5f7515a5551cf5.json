@@ -1,0 +1,13 @@
+{
+  "key": "54dcbbbbc75313075945ba9ada8ffe9db28b1d12183b3f14ea5f7515a5551cf5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2e63b4b73e8c93d8c6834370de6965114cf02a60637d5525b8371c5b33069584",
+  "content": "Reasoning: Dickens is a Person. Tavistock House is a named building/institution (Organization). The sentence states he moved into it and wrote there, implying he was based/working there.\n\nOutput:\nE|Person|Dickens\nE|Organization|Tavistock House\nR|WORKS_FOR|Dickens|Tavistock House",
+  "prompt_tokens": 992,
+  "cached_tokens": 0,
+  "completion_tokens": 72,
+  "latency_ms": 1634,
+  "reported_cost_usd": 0.000712,
+  "recorded_at": "2026-12-10T12:02:21.235111+00:00"
+}
