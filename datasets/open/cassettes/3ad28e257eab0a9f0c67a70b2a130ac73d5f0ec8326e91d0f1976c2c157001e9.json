@@ -1,0 +1,13 @@
+{
+  "key": "3ad28e257eab0a9f0c67a70b2a130ac73d5f0ec8326e91d0f1976c2c157001e9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5fb29fb6b8fb71fe2cf210dd115d950acd2bfad5a9b683b6dc120728d43c9004",
+  "content": "Reasoning:\nShinui, Ratz, and Mapam are constituent parties that merged to form the unified party Meretz. Shulamit Aloni is a person associated with Ratz.\n\nOutput:\nE|Organization|Shinui\nE|Person|Shulamit Aloni\nE|Organization|Ratz\nE|Organization|Mapam\nE|Organization|Meretz\nR|WORKS_FOR|Shulamit Aloni|Ratz\nR|SUBSIDIARY_OF|Shinui|Meretz\nR|SUBSIDIARY_OF|Ratz|Meretz\nR|SUBSIDIARY_OF|Mapam|Meretz",
+  "prompt_tokens": 987,
+  "cached_tokens": 0,
+  "completion_tokens": 137,
+  "latency_ms": 2311,
+  "reported_cost_usd": 0.0009045,
+  "recorded_at": "2026-12-10T12:01:31.343490+00:00"
+}

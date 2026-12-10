@@ -1,0 +1,13 @@
+{
+  "key": "97c69544f7d402f0bd40bed4b2fc08f80000208ea152ba3c1840cc5e5da95667",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d9b66647891408426e9999242e34673b856151ff32caf4222fc8af0a8398123e",
+  "content": "Reasoning: Porus is a named person. Ganges River, Magadha, Bengal, and Indian subcontinent are locations. Nanda Empire and Gangaridai are organizations (empires/polities). Magadha is within the Indian subcontinent; Bengal is within the Indian subcontinent.\n\nOutput:\nE|Person|Porus\nE|Location|Ganges River\nE|Organization|Nanda Empire\nE|Location|Magadha\nE|Organization|Gangaridai\nE|Location|Bengal\nE|Location|Indian subcontinent\nR|LOCATED_IN|Nanda Empire|Magadha\nR|LOCATED_IN|Gangaridai|Bengal\nR|WITHIN|Magadha|Indian subcontinent\nR|WITHIN|Bengal|Indian subcontinent",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 2632,
+  "reported_cost_usd": 0.0009705,
+  "recorded_at": "2026-12-10T12:01:50.725918+00:00"
+}

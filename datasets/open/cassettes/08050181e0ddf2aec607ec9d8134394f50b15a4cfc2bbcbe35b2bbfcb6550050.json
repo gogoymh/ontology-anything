@@ -1,0 +1,13 @@
+{
+  "key": "08050181e0ddf2aec607ec9d8134394f50b15a4cfc2bbcbe35b2bbfcb6550050",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc00b4cd1ccde40e27f34e7d897039b0c0c6087b8829d2e258a1128551932f1c",
+  "content": "Reasoning: Perdiccas is a Person. The four power blocs (Ptolemaic Kingdom, Seleucid Empire, Attalid dynasty, Antigonid dynasty) are Organizations. Egypt, Mesopotamia, Central Asia, Anatolia, and Macedon are Locations.\n\nOutput:\nE|Person|Perdiccas\nE|Organization|Ptolemaic Kingdom\nE|Location|Egypt\nE|Organization|Seleucid Empire\nE|Location|Mesopotamia\nE|Location|Central Asia\nE|Organization|Attalid dynasty\nE|Location|Anatolia\nE|Organization|Antigonid dynasty\nE|Location|Macedon\nR|LOCATED_IN|Ptolemaic Kingdom|Egypt\nR|LOCATED_IN|Seleucid Empire|Mesopotamia\nR|LOCATED_IN|Seleucid Empire|Central Asia\nR|LOCATED_IN|Attalid dynasty|Anatolia\nR|LOCATED_IN|Antigonid dynasty|Macedon",
+  "prompt_tokens": 1018,
+  "cached_tokens": 0,
+  "completion_tokens": 211,
+  "latency_ms": 2800,
+  "reported_cost_usd": 0.001142,
+  "recorded_at": "2026-12-10T12:01:53.526880+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "215bf13cafce555a54e312abf5cc8809c5ea2553b87c7553a999b2184be735ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6cfd00104a64222bd64ee48e0fb07ec15dc9bb1289e424adef6ca500323318c1",
+  "content": "Reasoning: Einstein is a Person. German Charles-Ferdinand University is an Organization located in Prague. Prague is a Location within Austria-Hungary.\n\nOutput:\nE|Person|Einstein\nE|Organization|German Charles-Ferdinand University\nE|Location|Prague\nE|Location|Austria-Hungary\nR|WORKS_FOR|Einstein|German Charles-Ferdinand University\nR|LOCATED_IN|German Charles-Ferdinand University|Prague\nR|WITHIN|Prague|Austria-Hungary\nR|CITIZEN_OF|Einstein|Austria-Hungary",
+  "prompt_tokens": 980,
+  "cached_tokens": 0,
+  "completion_tokens": 127,
+  "latency_ms": 1690,
+  "reported_cost_usd": 0.000871,
+  "recorded_at": "2026-12-10T12:01:54.154600+00:00"
+}

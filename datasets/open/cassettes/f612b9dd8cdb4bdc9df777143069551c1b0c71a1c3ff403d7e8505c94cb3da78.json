@@ -1,0 +1,13 @@
+{
+  "key": "f612b9dd8cdb4bdc9df777143069551c1b0c71a1c3ff403d7e8505c94cb3da78",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8538a3cf49155b01d264d9c10f4624761bc565e8df71be50e8178ebeeb3a639b",
+  "content": "Reasoning:\nBocelli refers to Andrea Bocelli (Person). The O2 Arena, Manchester Arena, and 3Arena are Organizations (venues). London, Manchester, and Dublin are Locations. The sentence explicitly places the venues within their respective cities.\n\nOutput:\nE|Person|Bocelli\nE|Organization|The O2 Arena\nE|Location|London\nE|Organization|Manchester Arena\nE|Location|Manchester\nE|Organization|3Arena\nE|Location|Dublin\nR|LOCATED_IN|The O2 Arena|London\nR|LOCATED_IN|Manchester Arena|Manchester\nR|LOCATED_IN|3Arena|Dublin",
+  "prompt_tokens": 1001,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 2485,
+  "reported_cost_usd": 0.0009265,
+  "recorded_at": "2026-12-10T12:01:31.522715+00:00"
+}

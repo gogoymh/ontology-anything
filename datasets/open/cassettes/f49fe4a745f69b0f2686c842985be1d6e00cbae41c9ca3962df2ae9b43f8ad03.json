@@ -1,0 +1,13 @@
+{
+  "key": "f49fe4a745f69b0f2686c842985be1d6e00cbae41c9ca3962df2ae9b43f8ad03",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "da5efbd114f6c22c84b9af9ad67d2b2b4e5cf8667e43175f21a2c280e22c0220",
+  "content": "Reasoning: Judith Durham is a Person. The Hottest Band in Town and The Hot Jazz Duo are musical groups (Organizations). The sentence implies she is a member/leader of these groups.\n\nOutput:\nE|Person|Judith Durham\nE|Organization|The Hottest Band in Town\nE|Organization|The Hot Jazz Duo\nR|WORKS_FOR|Judith Durham|The Hottest Band in Town\nR|WORKS_FOR|Judith Durham|The Hot Jazz Duo",
+  "prompt_tokens": 993,
+  "cached_tokens": 0,
+  "completion_tokens": 102,
+  "latency_ms": 1575,
+  "reported_cost_usd": 0.0008025,
+  "recorded_at": "2026-12-10T12:02:15.078148+00:00"
+}

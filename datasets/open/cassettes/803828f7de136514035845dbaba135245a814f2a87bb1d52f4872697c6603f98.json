@@ -1,0 +1,13 @@
+{
+  "key": "803828f7de136514035845dbaba135245a814f2a87bb1d52f4872697c6603f98",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1b5dae82982ae7c81e783647ce0a616683adbe3315f4cfb680d1540a01d81ad0",
+  "content": "Reasoning: Scheinman is a Person. Unimation and General Motors are Organizations. The sentence states Scheinman received a fellowship from Unimation to develop designs he then sold to them, implying a professional/member relationship.\n\nOutput:\nE|Person|Scheinman\nE|Organization|Unimation\nE|Organization|General Motors\nR|WORKS_FOR|Scheinman|Unimation",
+  "prompt_tokens": 990,
+  "cached_tokens": 0,
+  "completion_tokens": 82,
+  "latency_ms": 1615,
+  "reported_cost_usd": 0.000741,
+  "recorded_at": "2026-12-10T12:02:39.728723+00:00"
+}

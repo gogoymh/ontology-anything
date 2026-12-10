@@ -1,0 +1,13 @@
+{
+  "key": "1c115a61864a472ab511a0b15dceb39e3d7a6c38041cb70f4e83b12342389fc4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37cfe0db3a8f18e19897e09b6f9e14ef87be9ead8e27cd45ec377435eaa7b2f8",
+  "content": "Reasoning:\nThe sentence lists several individuals and their respective university or medical center affiliations. Each person is explicitly linked to an organization, and some organizations (Beth Israel Deaconess Medical Center) are located within or associated with others (Harvard Medical School).\n\nOutput:\nE|Person|Jack Yardley\nE|Organization|Johns Hopkins University\nE|Person|Henry Appelman\nE|Organization|University of Michigan\nE|Person|Harvey Goldman\nE|Organization|Beth Israel Deaconess Medical Center\nE|Organization|Harvard Medical School\nE|Person|Bill Hawk\nE|Organization|The Cleveland Clinic\nE|Person|Tom Kent\nE|Organization|University of Iowa\nE|Person|Si-Chun Ming\nE|Organization|Temple University\nE|Person|Tom Norris\nE|Organization|University of Washington\nE|Person|Robert Riddell\nE|Organization|University of Chicago\nR|WORKS_FOR|Jack Yardley|Johns Hopkins University\nR|WORKS_FOR|Henry Appelman|University of Michigan\nR|WORKS_FOR|Harvey Goldman|Beth Israel Deaconess Medical Center\nR|WORKS_FOR|Harvey Goldman|Harvard Medical School\nR|WORKS_FOR|Bill Hawk|The Cleveland Clinic\nR|WORKS_FOR|Tom Kent|University of Iowa\nR|WORKS_FOR|Si-Chun Ming|Temple University\nR|WORKS_FOR|Tom Norris|University of Washington\nR|WORKS_FOR|Robert Riddell|University of Chicago",
+  "prompt_tokens": 1021,
+  "cached_tokens": 0,
+  "completion_tokens": 316,
+  "latency_ms": 2684,
+  "reported_cost_usd": 0.0014585,
+  "recorded_at": "2026-12-10T12:02:00.139916+00:00"
+}

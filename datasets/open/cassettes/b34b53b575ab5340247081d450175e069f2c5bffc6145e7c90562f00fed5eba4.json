@@ -1,0 +1,13 @@
+{
+  "key": "b34b53b575ab5340247081d450175e069f2c5bffc6145e7c90562f00fed5eba4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "859aa092d8437302030fe9dd7f420553b05e5faf26abd2272e38155ab577df88",
+  "content": "Reasoning:\nAtwood and Graeme Gibson are identified as joint honorary presidents (members/leaders) of the Rare Bird Club. The Rare Bird Club is explicitly described as being \"within\" BirdLife International, indicating a subsidiary relationship.\n\nOutput:\nE|Person|Atwood\nE|Person|Graeme Gibson\nE|Organization|Rare Bird Club\nE|Organization|BirdLife International\nR|WORKS_FOR|Atwood|Rare Bird Club\nR|WORKS_FOR|Graeme Gibson|Rare Bird Club\nR|SUBSIDIARY_OF|Rare Bird Club|BirdLife International",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 124,
+  "latency_ms": 2456,
+  "reported_cost_usd": 0.000858,
+  "recorded_at": "2026-12-10T12:01:39.763494+00:00"
+}

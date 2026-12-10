@@ -1,0 +1,13 @@
+{
+  "key": "88cc043f95daf0813126dc2fc4ec7c6c5b0abcc5c48ea41944932c31c7da5e3c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "539d22c5d78de7b188c2b84e4532d64b28126ce55eb233c2302f2765b9de49cf",
+  "content": "Reasoning: Big Time Rush, The Wanted, One Direction, NKOTBSB, New Kids on the Block, and Backstreet Boys are all named musical groups (Organizations). NKOTBSB is explicitly formed by/comprised of the other two groups.\n\nOutput:\nE|Organization|Big Time Rush\nE|Organization|The Wanted\nE|Organization|One Direction\nE|Organization|NKOTBSB\nE|Organization|New Kids on the Block\nE|Organization|Backstreet Boys\nR|SUBSIDIARY_OF|New Kids on the Block|NKOTBSB\nR|SUBSIDIARY_OF|Backstreet Boys|NKOTBSB",
+  "prompt_tokens": 1014,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1740,
+  "reported_cost_usd": 0.00093,
+  "recorded_at": "2026-12-10T12:02:10.146614+00:00"
+}

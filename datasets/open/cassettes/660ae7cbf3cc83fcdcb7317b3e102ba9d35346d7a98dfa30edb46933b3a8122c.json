@@ -1,0 +1,13 @@
+{
+  "key": "660ae7cbf3cc83fcdcb7317b3e102ba9d35346d7a98dfa30edb46933b3a8122c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "121e068917c908a0a1a10aac3ba07057213f0ab06b186135ccf2a6ccd286657a",
+  "content": "Reasoning:\nGrohl (Dave Grohl) is a person. Greg Dull, Don Fleming, Mike Mills, Thurston Moore, and Dave Pirner are persons. Afghan Whigs, R.E.M., Sonic Youth, and Soul Asylum are organizations (bands). The sentence explicitly links members to their respective bands.\n\nOutput:\nE|Person|Grohl\nE|Person|Greg Dull\nE|Organization|Afghan Whigs\nE|Person|Don Fleming\nE|Person|Mike Mills\nE|Organization|R.E.M.\nE|Person|Thurston Moore\nE|Organization|Sonic Youth\nE|Person|Dave Pirner\nE|Organization|Soul Asylum\nR|WORKS_FOR|Greg Dull|Afghan Whigs\nR|WORKS_FOR|Mike Mills|R.E.M.\nR|WORKS_FOR|Thurston Moore|Sonic Youth\nR|WORKS_FOR|Dave Pirner|Soul Asylum",
+  "prompt_tokens": 1018,
+  "cached_tokens": 0,
+  "completion_tokens": 202,
+  "latency_ms": 2103,
+  "reported_cost_usd": 0.001115,
+  "recorded_at": "2026-12-10T12:02:14.987610+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4a69d50962e18d6f6f4112dfd183eeb6177ec961d0751e11242ac4cc1abaf652",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "00606bd94173513d53c66a4cca92be1011ce69de029928a97ac81a8862ecc5cb",
+  "content": "Reasoning: Netherlands, Jaffna patam, Portugal, Portuguese Ceylon, Bombay, Tangier, and England are locations. Catherine of Braganza and Charles II are persons. Catherine is a citizen of Portugal (implied by \"Afonso's sister\" and \"Portugal's last colony\") and Charles II is associated with England.\n\nOutput:\nE|Location|Netherlands\nE|Location|Jaffna patam\nE|Location|Portugal\nE|Location|Portuguese Ceylon\nE|Location|Bombay\nE|Location|Tangier\nE|Location|England\nE|Person|Catherine of Braganza\nE|Person|Charles II\nR|WITHIN|Jaffna patam|Portuguese Ceylon\nR|CITIZEN_OF|Catherine of Braganza|Portugal\nR|CITIZEN_OF|Charles II|England",
+  "prompt_tokens": 1015,
+  "cached_tokens": 0,
+  "completion_tokens": 180,
+  "latency_ms": 2148,
+  "reported_cost_usd": 0.0010475,
+  "recorded_at": "2026-12-10T12:01:51.947895+00:00"
+}

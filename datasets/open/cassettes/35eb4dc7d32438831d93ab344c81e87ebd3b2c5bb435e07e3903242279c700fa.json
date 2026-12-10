@@ -1,0 +1,13 @@
+{
+  "key": "35eb4dc7d32438831d93ab344c81e87ebd3b2c5bb435e07e3903242279c700fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab4579ca10d3a0faa47294fe581948a360b0baf0cfdfec5689a13e6f020b98b8",
+  "content": "Reasoning:\nThe Spectator is a named magazine (Organization) located in the UK (Location). Graham Greene is a Person who writes for (WORKS_FOR) that organization.\n\nOutput:\nE|Organization|The Spectator\nE|Location|UK\nE|Person|Graham Greene\nR|WORKS_FOR|Graham Greene|The Spectator\nR|LOCATED_IN|The Spectator|UK",
+  "prompt_tokens": 1002,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1743,
+  "reported_cost_usd": 0.000762,
+  "recorded_at": "2026-12-10T12:02:27.379938+00:00"
+}

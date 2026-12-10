@@ -1,0 +1,13 @@
+{
+  "key": "fcc20d45352607fad6a1b57b6a0961158eb20b9499b75df60ff3a7fd38a3920f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fe0673b3cf7365758a14bd7e3947f30a78a767c7d8639f92a1d76bd72faab46a",
+  "content": "Reasoning:\nTruscott IV is a person (stripping the Roman numeral suffix is not required by rules, but it is part of the name). Led Zeppelin II is a creative work (excluded). Village Voice, Blue Cheer, and Vanilla Fudge are organizations (a newspaper and two bands). Truscott IV's review in the Village Voice implies a professional role.\n\nOutput:\nE|Person|Truscott IV\nE|Organization|Village Voice\nE|Organization|Blue Cheer\nE|Organization|Vanilla Fudge\nR|WORKS_FOR|Truscott IV|Village Voice",
+  "prompt_tokens": 970,
+  "cached_tokens": 0,
+  "completion_tokens": 123,
+  "latency_ms": 3110,
+  "reported_cost_usd": 0.000854,
+  "recorded_at": "2026-12-10T12:02:18.765981+00:00"
+}

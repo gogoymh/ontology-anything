@@ -1,0 +1,13 @@
+{
+  "key": "a0fc01dd5622941f5b2e86ca6671cdb21082b1feb232369223ccd9868d34ebaf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a878d13094a4123dd9466e308af3688bfc4cbe40f66fcc44ad6f23829afb0812",
+  "content": "Reasoning:\nAfghan is a nationality/ethnic adjective (excluded). Mughal Empire, Maratha Empire, India, Afsharid Empire, Persia, and Khanate of Bukhara are Locations. Mughal Empire and Maratha Empire are explicitly within India. Afsharid Empire is within Persia.\n\nOutput:\nE|Location|Mughal Empire\nE|Location|Maratha Empire\nE|Location|India\nE|Location|Afsharid Empire\nE|Location|Persia\nE|Location|Khanate of Bukhara\nR|WITHIN|Mughal Empire|India\nR|WITHIN|Maratha Empire|India\nR|WITHIN|Afsharid Empire|Persia",
+  "prompt_tokens": 990,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 1809,
+  "reported_cost_usd": 0.000933,
+  "recorded_at": "2026-12-10T12:01:48.276611+00:00"
+}

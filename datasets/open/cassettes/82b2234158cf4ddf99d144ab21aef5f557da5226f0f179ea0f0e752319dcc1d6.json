@@ -1,0 +1,13 @@
+{
+  "key": "82b2234158cf4ddf99d144ab21aef5f557da5226f0f179ea0f0e752319dcc1d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2d159995ca56cc8d419f66990ca8f5b60ba753e621e852f577bc195d4dbd69a5",
+  "content": "Reasoning:\nThe sentence lists several theatres and venues (Organizations) and the cities they are located in (Locations). The relation LOCATED_IN is explicit as the venues are named after or situated within these specific cities.\n\nOutput:\nE|Organization|Southampton Mayflower Theatre\nE|Location|Southampton\nE|Organization|Leeds Grand Theatre\nE|Location|Leeds\nE|Organization|Southend Cliffs Pavilion\nE|Location|Southend\nE|Organization|Bristol Hippodrome\nE|Location|Bristol\nE|Organization|Bournemouth International Centre\nE|Location|Bournemouth\nE|Organization|Milton Keynes Theatre\nE|Location|Milton Keynes\nR|LOCATED_IN|Southampton Mayflower Theatre|Southampton\nR|LOCATED_IN|Leeds Grand Theatre|Leeds\nR|LOCATED_IN|Southend Cliffs Pavilion|Southend\nR|LOCATED_IN|Bristol Hippodrome|Bristol\nR|LOCATED_IN|Bournemouth International Centre|Bournemouth\nR|LOCATED_IN|Milton Keynes Theatre|Milton Keynes",
+  "prompt_tokens": 980,
+  "cached_tokens": 0,
+  "completion_tokens": 234,
+  "latency_ms": 2409,
+  "reported_cost_usd": 0.001192,
+  "recorded_at": "2026-12-10T12:02:17.398063+00:00"
+}

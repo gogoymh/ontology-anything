@@ -1,0 +1,13 @@
+{
+  "key": "f1feb72b5038061821206b002de81fb4204387a4d23bbecc6427406843e6494c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "40f319cc8250eeabac1f15eb235ddf77094428704df84253eb1a9fea7994a2ba",
+  "content": "Reasoning:\nMoveOn, National Council of Churches, National Association for the Advancement of Colored People, and National Organization for Women are constituent members of the Win Without War coalition.\n\nOutput:\nE|Organization|MoveOn\nE|Organization|Win Without War\nE|Organization|National Council of Churches\nE|Organization|National Association for the Advancement of Colored People\nE|Organization|National Organization for Women\nR|SUBSIDIARY_OF|MoveOn|Win Without War\nR|SUBSIDIARY_OF|National Council of Churches|Win Without War\nR|SUBSIDIARY_OF|National Association for the Advancement of Colored People|Win Without War\nR|SUBSIDIARY_OF|National Organization for Women|Win Without War",
+  "prompt_tokens": 987,
+  "cached_tokens": 0,
+  "completion_tokens": 155,
+  "latency_ms": 2832,
+  "reported_cost_usd": 0.0009585,
+  "recorded_at": "2026-12-10T12:01:37.534750+00:00"
+}

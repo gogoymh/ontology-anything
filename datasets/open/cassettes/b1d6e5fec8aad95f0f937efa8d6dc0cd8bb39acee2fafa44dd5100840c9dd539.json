@@ -1,0 +1,13 @@
+{
+  "key": "b1d6e5fec8aad95f0f937efa8d6dc0cd8bb39acee2fafa44dd5100840c9dd539",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "66beec77bbffce431c5cac3b60115d6f634233e0786a6d5d3b8eaf37512fc66e",
+  "content": "Reasoning:\nABBA, the Lemonheads, Boyzone, and Blancmange are musical groups (Organizations). Evan Dando, Sinéad O'Connor, Stephen Gately, Tanita Tikaram, and Steven Wilson are individual artists (Persons). Evan Dando is a member of the Lemonheads and Stephen Gately is a member of Boyzone.\n\nOutput:\nE|Organization|ABBA\nE|Person|Evan Dando\nE|Organization|the Lemonheads\nE|Person|Sinéad O'Connor\nE|Organization|Boyzone\nE|Person|Stephen Gately\nE|Person|Tanita Tikaram\nE|Organization|Blancmange\nE|Person|Steven Wilson\nR|WORKS_FOR|Evan Dando|the Lemonheads\nR|WORKS_FOR|Stephen Gately|Boyzone",
+  "prompt_tokens": 1013,
+  "cached_tokens": 0,
+  "completion_tokens": 177,
+  "latency_ms": 2066,
+  "reported_cost_usd": 0.0010375,
+  "recorded_at": "2026-12-10T12:01:43.343231+00:00"
+}

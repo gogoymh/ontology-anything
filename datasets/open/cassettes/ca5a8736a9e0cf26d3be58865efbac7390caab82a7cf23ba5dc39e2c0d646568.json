@@ -1,0 +1,13 @@
+{
+  "key": "ca5a8736a9e0cf26d3be58865efbac7390caab82a7cf23ba5dc39e2c0d646568",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9e508da6131a276081d1dac612b6273f054c0d1c11bce74d8bf2c62a8867cff5",
+  "content": "Reasoning: ALP (Australian Labor Party) is the organization. Gough Whitlam is the person. Labor Left and Labor Right are sub-factions (subsidiaries) of the ALP.\n\nOutput:\nE|Organization|ALP\nE|Person|Gough Whitlam\nE|Organization|Labor Left\nE|Organization|Labor Right\nR|WORKS_FOR|Gough Whitlam|ALP\nR|SUBSIDIARY_OF|Labor Left|ALP\nR|SUBSIDIARY_OF|Labor Right|ALP",
+  "prompt_tokens": 1011,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1775,
+  "reported_cost_usd": 0.0008355,
+  "recorded_at": "2026-12-10T12:01:55.733958+00:00"
+}

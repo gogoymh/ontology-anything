@@ -1,0 +1,13 @@
+{
+  "key": "32975bab1fadc44f288901e482667787356b17362f9f91a67d5f0a50a8920c30",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "51764eac573f4369fe9dd0f35b9f76f045b884fd32267ea93baea74108fd276e",
+  "content": "Reasoning: Air Force Institute of Technology and the Air Force Bases are Organizations. California and Ohio are Locations. Edwards Air Force Base is in California; Wright-Patterson Air Force Base is in Ohio.\n\nOutput:\nE|Organization|Air Force Institute of Technology\nE|Organization|Edwards Air Force Base\nE|Location|California\nE|Organization|Wright-Patterson Air Force Base\nE|Location|Ohio\nR|LOCATED_IN|Edwards Air Force Base|California\nR|LOCATED_IN|Wright-Patterson Air Force Base|Ohio",
+  "prompt_tokens": 993,
+  "cached_tokens": 0,
+  "completion_tokens": 118,
+  "latency_ms": 1556,
+  "reported_cost_usd": 0.0008505,
+  "recorded_at": "2026-12-10T12:01:39.306057+00:00"
+}

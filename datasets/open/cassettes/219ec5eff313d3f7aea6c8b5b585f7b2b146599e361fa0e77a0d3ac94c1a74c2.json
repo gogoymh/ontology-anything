@@ -1,0 +1,13 @@
+{
+  "key": "219ec5eff313d3f7aea6c8b5b585f7b2b146599e361fa0e77a0d3ac94c1a74c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61ddc6580964856daf3425175834f2404da35115f45bd300d9b25dca06f9d14c",
+  "content": "Reasoning:\nJackson is a city (Location). Malaco is an organization (label) explicitly based in Jackson.\n\nOutput:\nE|Location|Jackson\nE|Organization|Malaco\nR|LOCATED_IN|Malaco|Jackson",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 52,
+  "latency_ms": 2808,
+  "reported_cost_usd": 0.000648,
+  "recorded_at": "2026-12-10T12:02:10.629848+00:00"
+}

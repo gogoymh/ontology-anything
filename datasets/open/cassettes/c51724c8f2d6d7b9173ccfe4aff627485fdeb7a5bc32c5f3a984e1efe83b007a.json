@@ -1,0 +1,13 @@
+{
+  "key": "c51724c8f2d6d7b9173ccfe4aff627485fdeb7a5bc32c5f3a984e1efe83b007a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "81df79bb6fa78d7613b0ce59ebb34bd19135250692d334ef35ef12b9a82732d7",
+  "content": "Reasoning: Elwyn Brooks White is the Person (honorifics/middle names included as per verbatim rule). The New Yorker is the Organization he contributed to (WORKS_FOR). The Elements of Style is a creative work/book, which is not an entity type in the schema.\n\nOutput:\nE|Person|Elwyn Brooks White\nE|Organization|The New Yorker\nR|WORKS_FOR|Elwyn Brooks White|The New Yorker",
+  "prompt_tokens": 999,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 1894,
+  "reported_cost_usd": 0.0007845,
+  "recorded_at": "2026-12-10T12:02:26.353541+00:00"
+}

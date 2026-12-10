@@ -1,0 +1,13 @@
+{
+  "key": "467a7463bed41e3c45767a8a7a512cd33a90d1f26fc1219207a8a2baa58ffbdc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2cd2a141eacfa3658b9c3669dbc57a24a58f8eacfcccf2d81c3b63dfd5eae47",
+  "content": "Reasoning: Simard and Dumont are persons. Quebec Liberal Party, Parti Québécois, Action démocratique du Québec, and ADQ are organizations. ADQ is a parenthetical acronym.\n\nOutput:\nE|Person|Simard\nE|Person|Dumont\nE|Organization|Quebec Liberal Party\nE|Organization|Parti Québécois\nE|Organization|Action démocratique du Québec\nE|Organization|ADQ\nR|WORKS_FOR|Simard|Parti Québécois\nR|WORKS_FOR|Dumont|Action démocratique du Québec\nR|WORKS_FOR|Dumont|ADQ",
+  "prompt_tokens": 1026,
+  "cached_tokens": 0,
+  "completion_tokens": 138,
+  "latency_ms": 1753,
+  "reported_cost_usd": 0.000927,
+  "recorded_at": "2026-12-10T12:01:33.097925+00:00"
+}

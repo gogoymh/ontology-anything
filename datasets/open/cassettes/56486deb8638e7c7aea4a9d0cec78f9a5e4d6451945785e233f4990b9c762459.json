@@ -1,0 +1,13 @@
+{
+  "key": "56486deb8638e7c7aea4a9d0cec78f9a5e4d6451945785e233f4990b9c762459",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "05e39b08685244bae78ca8e640b4a5af0c0a657124343cdcf8a7298ad2c68fe2",
+  "content": "Reasoning: Australia, UK, and US are locations. ARIA, BPI, and RIAA are organizations with their respective parenthetical acronyms. Each organization is explicitly operating/based in its respective country.\n\nOutput:\nE|Location|Australia\nE|Organization|Australian Recording Industry Association\nE|Organization|ARIA\nE|Location|UK\nE|Organization|British Phonographic Industry\nE|Organization|BPI\nE|Location|US\nE|Organization|Recording Industry Association of America\nE|Organization|RIAA\nR|LOCATED_IN|Australian Recording Industry Association|Australia\nR|LOCATED_IN|ARIA|Australia\nR|LOCATED_IN|British Phonographic Industry|UK\nR|LOCATED_IN|BPI|UK\nR|LOCATED_IN|Recording Industry Association of America|US\nR|LOCATED_IN|RIAA|US",
+  "prompt_tokens": 995,
+  "cached_tokens": 0,
+  "completion_tokens": 190,
+  "latency_ms": 2932,
+  "reported_cost_usd": 0.0010675,
+  "recorded_at": "2026-12-10T12:01:37.807713+00:00"
+}

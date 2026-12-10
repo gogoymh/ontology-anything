@@ -1,0 +1,13 @@
+{
+  "key": "2a3d71d6d107939c09d894e9359883d4e67cf02862b9891d33428fd61213343a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc100f7e4cab23d635a7ef33b6280a6fa4c91fc7cb52286419083709500591f9",
+  "content": "Reasoning:\nJackson refers to Andrew Jackson (implied by context but extracted as Jackson per verbatim rules). The state department is an organization. Russia, Spain, Turkey, and United Kingdom are locations.\n\nOutput:\nE|Person|Jackson\nE|Organization|state department\nE|Location|Russia\nE|Location|Spain\nE|Location|Turkey\nE|Location|United Kingdom\nR|WORKS_FOR|Jackson|state department",
+  "prompt_tokens": 966,
+  "cached_tokens": 0,
+  "completion_tokens": 93,
+  "latency_ms": 1948,
+  "reported_cost_usd": 0.000762,
+  "recorded_at": "2026-12-10T12:01:46.775117+00:00"
+}

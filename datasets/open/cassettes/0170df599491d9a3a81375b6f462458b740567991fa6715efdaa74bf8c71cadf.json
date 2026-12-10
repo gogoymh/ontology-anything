@@ -1,0 +1,13 @@
+{
+  "key": "0170df599491d9a3a81375b6f462458b740567991fa6715efdaa74bf8c71cadf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "de11de959950785f54e13dccc046ac10984582e35d9ce40296cb5a86918e894e",
+  "content": "Reasoning:\nACLU is the organization. The sentence explicitly lists the individuals who founded it, establishing a membership/leadership role (WORKS_FOR) at the time of founding.\n\nOutput:\nE|Organization|ACLU\nE|Person|Helen Keller\nE|Person|Roger Baldwin\nE|Person|Crystal Eastman\nE|Person|Walter Nelles\nE|Person|Morris Ernst\nE|Person|Albert DeSilver\nE|Person|Arthur Garfield Hays\nE|Person|Jane Addams\nE|Person|Felix Frankfurter\nE|Person|Elizabeth Gurley Flynn\nE|Person|Rose Schneiderman\nR|WORKS_FOR|Helen Keller|ACLU\nR|WORKS_FOR|Roger Baldwin|ACLU\nR|WORKS_FOR|Crystal Eastman|ACLU\nR|WORKS_FOR|Walter Nelles|ACLU\nR|WORKS_FOR|Morris Ernst|ACLU\nR|WORKS_FOR|Albert DeSilver|ACLU\nR|WORKS_FOR|Arthur Garfield Hays|ACLU\nR|WORKS_FOR|Jane Addams|ACLU\nR|WORKS_FOR|Felix Frankfurter|ACLU\nR|WORKS_FOR|Elizabeth Gurley Flynn|ACLU\nR|WORKS_FOR|Rose Schneiderman|ACLU",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2474,
+  "reported_cost_usd": 0.001309,
+  "recorded_at": "2026-12-10T12:01:49.797051+00:00"
+}

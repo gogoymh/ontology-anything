@@ -1,0 +1,13 @@
+{
+  "key": "5947f4a3f5e184d65958fb99372554c1af74a244fff101d95502584b82c55be9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26ddca9d3bc17415283ab4646f436b06f4d823efbf2a73589101f7606dc7d7ab",
+  "content": "Reasoning: Rudyard Kipling, Alice Kipling, and John Lockwood Kipling are Persons. Bombay is a city within the Bombay Presidency, which is within the British Raj.\n\nOutput:\nE|Person|Rudyard Kipling\nE|Location|Bombay\nE|Location|Bombay Presidency\nE|Location|British Raj\nE|Person|Alice Kipling\nE|Person|John Lockwood Kipling\nR|BORN_IN|Rudyard Kipling|Bombay\nR|WITHIN|Bombay|Bombay Presidency\nR|WITHIN|Bombay Presidency|British Raj",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 113,
+  "latency_ms": 1728,
+  "reported_cost_usd": 0.0008295,
+  "recorded_at": "2026-12-10T12:02:26.404353+00:00"
+}

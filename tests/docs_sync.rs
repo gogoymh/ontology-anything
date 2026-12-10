@@ -29,7 +29,7 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v15" || d == "grounded_v14" {
+    if d == "grounded_v16" || d == "grounded_v15" || d == "grounded_v14" {
         assert!(readme.contains("**Media consensus (VLM path).**"));
         assert!(readme.contains("transcript-only"));
         assert!(readme.contains("third hearing"));
@@ -40,7 +40,13 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("`Canada` inside `Liberal Party of Canada`"));
         assert!(readme.contains("`Engineer Ingrid Holm`"));
         assert!(readme.contains("**Jev Discourse Mode Router (Stage-5A).**"));
-        assert!(readme.contains("**Mode-adaptive recall refinement (Stage-5B).**"));
+        if d == "grounded_v16" {
+            assert!(readme.contains("**Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).**"));
+            assert!(readme.contains("Dual-View Diverse Extraction"));
+            assert!(readme.contains("Sentence-Local Jev Fusion"));
+        } else {
+            assert!(readme.contains("**Mode-adaptive recall refinement (Stage-5B).**"));
+        }
         assert!(readme.contains("**Jev Calibrated Entity Classifier (Stage-5C).**"));
         assert!(readme.contains("**Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).**"));
         assert!(readme.contains("google/gemini-3-flash-preview"));
@@ -72,11 +78,15 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v15" || d == "grounded_v14" {
+    if d == "grounded_v16" || d == "grounded_v15" || d == "grounded_v14" {
         assert!(skill.contains("google/gemini-3-flash-preview"));
         assert!(skill.contains("typesafe/jev-1.14"));
         assert!(skill.contains("Jev Discourse Mode Router"));
         assert!(skill.contains("Recall\nRefinement") || skill.contains("Recall Refinement"));
+        if d == "grounded_v16" {
+            assert!(skill.contains("Dual-View Few-Shot CoT"));
+            assert!(skill.contains("Sentence-Local Jev fusion"));
+        }
         assert!(skill.contains("Jev Entity Classifier"));
         assert!(skill.contains("Jev Relation\nVerifier") || skill.contains("Jev Relation Verifier"));
         assert!(skill.contains("low_agreement"));
@@ -110,7 +120,7 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v15" || d == "grounded_v14" {
+    if d == "grounded_v16" || d == "grounded_v15" || d == "grounded_v14" {
         for stage in [
             "Gemini 3 Flash · extract",
             "TypeSafe Jev · Decisions API",
@@ -124,6 +134,10 @@ fn how_it_works_figure_shows_the_default_strategy() {
             "Pronouns, nested &amp; ungrounded go to held",
         ] {
             assert!(html.contains(stage), "figure lacks {stage}");
+        }
+        if d == "grounded_v16" {
+            assert!(html.contains("Dual-View Few-Shot CoT"), "figure lacks Dual-View Few-Shot CoT");
+            assert!(html.contains("Sentence-Local"), "figure lacks Sentence-Local");
         }
     } else if d == "grounded_v13" {
         for stage in [

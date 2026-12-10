@@ -1,0 +1,13 @@
+{
+  "key": "08670390805eb6d8328e40a659218fc09de716832edbafe0b10ee5d16beec45f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5cec2f198f457b0ffb0e255667953787b5d817ce8f4e5985974fa9beaee1759d",
+  "content": "Reasoning:\nThe sentence lists several historical political entities (Counties/Duchies) being incorporated into a larger entity (Crown of Aragon). These are treated as Organizations (polities). No specific locations or persons are named.\n\nOutput:\nE|Organization|County of Urgell\nE|Organization|Duchy of Athens\nE|Organization|Duchy of Neopatria\nE|Organization|Crown of Aragon\nR|SUBSIDIARY_OF|County of Urgell|Crown of Aragon\nR|SUBSIDIARY_OF|Duchy of Athens|Crown of Aragon\nR|SUBSIDIARY_OF|Duchy of Neopatria|Crown of Aragon",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 2143,
+  "reported_cost_usd": 0.000925,
+  "recorded_at": "2026-12-10T12:01:46.971976+00:00"
+}

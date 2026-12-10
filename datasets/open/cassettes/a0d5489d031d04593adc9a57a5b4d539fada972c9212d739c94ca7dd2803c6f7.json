@@ -1,0 +1,13 @@
+{
+  "key": "a0d5489d031d04593adc9a57a5b4d539fada972c9212d739c94ca7dd2803c6f7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e8e6a79a295aef57d8c1c96d014d0a50582e9e8fa75d3a66b0a99bf83c1f6074",
+  "content": "Reasoning: Shalmaneser III is a person and king of Assyria (Organization). Ahab is a person from Israel (Location). Apamea, Cilicia, Northern Syria, Israel, Ammon, and Syrian desert are Locations.\n\nOutput:\nE|Location|Apamea\nE|Person|Shalmaneser III\nE|Organization|Assyria\nE|Location|Cilicia\nE|Location|Northern Syria\nE|Location|Israel\nE|Location|Ammon\nE|Location|Syrian desert\nE|Person|Ahab\nR|WORKS_FOR|Shalmaneser III|Assyria\nR|CITIZEN_OF|Ahab|Israel",
+  "prompt_tokens": 1010,
+  "cached_tokens": 0,
+  "completion_tokens": 148,
+  "latency_ms": 3188,
+  "reported_cost_usd": 0.000949,
+  "recorded_at": "2026-12-10T12:01:52.408616+00:00"
+}

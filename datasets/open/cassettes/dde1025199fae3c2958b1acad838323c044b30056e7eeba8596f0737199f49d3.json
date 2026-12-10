@@ -1,0 +1,13 @@
+{
+  "key": "dde1025199fae3c2958b1acad838323c044b30056e7eeba8596f0737199f49d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61ec494ea796b648d37ae27791efa1387cc560cf7491f0a05253b7348bca86a8",
+  "content": "Reasoning: Pierre Boulez, Simon Rattle, Colin Davis, Michael Tilson Thomas, and Valery Gergiev are Persons (titles stripped). Wigmore Hall, Southbank Centre, Barbican Centre, Sydney Opera House, Lincoln Center, Leipzig Gewandhaus, Concertgebouw, and Mozarteum are Organizations. London, New York, Amsterdam, and Salzburg are Locations.\n\nOutput:\nE|Person|Pierre Boulez\nE|Person|Simon Rattle\nE|Person|Colin Davis\nE|Person|Michael Tilson Thomas\nE|Person|Valery Gergiev\nE|Organization|Wigmore Hall\nE|Organization|Southbank Centre\nE|Organization|Barbican Centre\nE|Location|London\nE|Organization|Sydney Opera House\nE|Organization|Lincoln Center\nE|Location|New York\nE|Organization|Leipzig Gewandhaus\nE|Organization|Concertgebouw\nE|Location|Amsterdam\nE|Organization|Mozarteum\nE|Location|Salzburg\nR|LOCATED_IN|Wigmore Hall|London\nR|LOCATED_IN|Southbank Centre|London\nR|LOCATED_IN|Barbican Centre|London\nR|LOCATED_IN|Lincoln Center|New York\nR|LOCATED_IN|Concertgebouw|Amsterdam\nR|LOCATED_IN|Mozarteum|Salzburg",
+  "prompt_tokens": 1037,
+  "cached_tokens": 0,
+  "completion_tokens": 299,
+  "latency_ms": 2680,
+  "reported_cost_usd": 0.0014155,
+  "recorded_at": "2026-12-10T12:02:12.883516+00:00"
+}

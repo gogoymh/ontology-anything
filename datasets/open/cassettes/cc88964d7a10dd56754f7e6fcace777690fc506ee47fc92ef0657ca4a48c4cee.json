@@ -1,0 +1,13 @@
+{
+  "key": "cc88964d7a10dd56754f7e6fcace777690fc506ee47fc92ef0657ca4a48c4cee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31cd6cadbf8ca1fb4fbde3f7bdda7ee37ec5a4095cdb1171bc9c413e200ce07a",
+  "content": "Reasoning:\nMRE, Democrats of the Left, and Democracy is Freedom-The Daisy are identified as constituent parties forming the joint list The Olive Tree. Italy is the location of the general election, but the sentence does not explicitly state the organizations are based there.\n\nOutput:\nE|Organization|MRE\nE|Organization|The Olive Tree\nE|Location|Italy\nE|Organization|Democrats of the Left\nE|Organization|Democracy is Freedom-The Daisy\nR|SUBSIDIARY_OF|MRE|The Olive Tree\nR|SUBSIDIARY_OF|Democrats of the Left|The Olive Tree\nR|SUBSIDIARY_OF|Democracy is Freedom-The Daisy|The Olive Tree",
+  "prompt_tokens": 997,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 1820,
+  "reported_cost_usd": 0.0009515,
+  "recorded_at": "2026-12-10T12:01:38.516626+00:00"
+}

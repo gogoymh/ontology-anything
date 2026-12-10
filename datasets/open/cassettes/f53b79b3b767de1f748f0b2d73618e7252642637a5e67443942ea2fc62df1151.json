@@ -1,0 +1,13 @@
+{
+  "key": "f53b79b3b767de1f748f0b2d73618e7252642637a5e67443942ea2fc62df1151",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ee76ba015010bbcad8861a6b1f217053084015c139bf92672fb659030750e100",
+  "content": "Reasoning: Lambaréné is a location. Chinua Achebe is a person. Nigeria is not present as a noun, but \"Nigerian\" is a nationality adjective (excluded). Joseph Conrad is a person. Schweitzer refers to Albert Schweitzer (Person). No explicit WORKS_FOR or LOCATED_IN relations are stated for the hospital or the individuals in this specific sentence.\n\nOutput:\nE|Location|Lambaréné\nE|Person|Chinua Achebe\nE|Person|Joseph Conrad\nE|Person|Schweitzer",
+  "prompt_tokens": 1002,
+  "cached_tokens": 0,
+  "completion_tokens": 111,
+  "latency_ms": 2398,
+  "reported_cost_usd": 0.000834,
+  "recorded_at": "2026-12-10T12:01:31.443045+00:00"
+}

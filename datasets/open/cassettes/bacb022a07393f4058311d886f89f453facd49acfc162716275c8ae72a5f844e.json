@@ -1,0 +1,13 @@
+{
+  "key": "bacb022a07393f4058311d886f89f453facd49acfc162716275c8ae72a5f844e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "416db340c2144f3e17a69e08a032ceb23adccc6a1e5fb91c9e32be41055da6cc",
+  "content": "Reasoning: Rodney Brooks is a person who founded Rethink Robotics and was previously with iRobot. Rethink Robotics is an organization. iRobot is an organization.\n\nOutput:\nE|Organization|Rethink Robotics\nE|Person|Rodney Brooks\nE|Organization|iRobot\nR|FOUNDED_BY|Rethink Robotics|Rodney Brooks\nR|WORKS_FOR|Rodney Brooks|iRobot",
+  "prompt_tokens": 989,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1468,
+  "reported_cost_usd": 0.0007615,
+  "recorded_at": "2026-12-10T12:02:29.260118+00:00"
+}

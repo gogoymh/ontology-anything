@@ -1,0 +1,13 @@
+{
+  "key": "8cb966623d981bd6694a9de3216436eb230e71e2e2641d5ff674932bda9b8c7f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7e6acb832f9a1eb8aabed4facbaddd509b3549a2b4dcf494f15cf8feea4079a5",
+  "content": "Reasoning: Ingrid Holm is a Person (title \"Engineer\" stripped). Fjord Dynamics is an Organization. Project Harbor is a Project. The sentence explicitly states Holm works for the organization and leads the project.\n\nOutput:\nE|Person|Ingrid Holm\nE|Organization|Fjord Dynamics\nE|Project|Project Harbor\nR|WORKS_FOR|Ingrid Holm|Fjord Dynamics\nR|LEADS|Ingrid Holm|Project Harbor",
+  "prompt_tokens": 866,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 2149,
+  "reported_cost_usd": 0.000715,
+  "recorded_at": "2026-12-10T12:05:04.868635+00:00"
+}

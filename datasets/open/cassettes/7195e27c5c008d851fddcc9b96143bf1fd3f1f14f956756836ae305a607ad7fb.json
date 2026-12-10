@@ -1,0 +1,13 @@
+{
+  "key": "7195e27c5c008d851fddcc9b96143bf1fd3f1f14f956756836ae305a607ad7fb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a33fb95380bb992886ce36cd04147018495d70b54d31d8b4221e8ae9b824051c",
+  "content": "Reasoning:\nHenrik Ibsen is a Person. Donmar Warehouse is an Organization located in London's West End (Location). London's West End is a specific district within London (Location).\n\nOutput:\nE|Person|Henrik Ibsen\nE|Organization|Donmar Warehouse\nE|Location|London's West End\nE|Location|London\nR|LOCATED_IN|Donmar Warehouse|London's West End\nR|WITHIN|London's West End|London",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 108,
+  "latency_ms": 1858,
+  "reported_cost_usd": 0.000823,
+  "recorded_at": "2026-12-10T12:02:34.546969+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c463282a0b7a9eb28629c33bd264fbfb704e9ae309e3fe2a4863189baa674d9f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f419bd40c76696573d3cb22ce86d3644596dd2a12a31aa2a50e4635e22f0d81",
+  "content": "Reasoning: Vladan Đorđević is a Person. Paris is a Location. The Paris Universal Exhibition is an event/venue, but per schema rules, we do not extract events; however, Paris is a named place.\n\nOutput:\nE|Person|Vladan Đorđević\nE|Location|Paris",
+  "prompt_tokens": 964,
+  "cached_tokens": 0,
+  "completion_tokens": 67,
+  "latency_ms": 1695,
+  "reported_cost_usd": 0.000683,
+  "recorded_at": "2026-12-10T12:01:53.650743+00:00"
+}

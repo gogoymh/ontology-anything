@@ -1,0 +1,13 @@
+{
+  "key": "01cf22e36a4e4f5b6075affaeb4071f5a7eb44a1af4812a44f674e8c51973e42",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ff3652e8071b471471dc091574f4d440fa88571f9a4efa8d5b4ce70b69a56a84",
+  "content": "Reasoning: Google and AlphaGo are organizations (AlphaGo is a named program/entity within the company). Lee Sedol is a person. The sentence implies AlphaGo is a product/unit of the company (Google).\n\nOutput:\nE|Organization|Google\nE|Organization|AlphaGo\nE|Person|Lee Sedol\nR|SUBSIDIARY_OF|AlphaGo|Google",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 82,
+  "latency_ms": 1433,
+  "reported_cost_usd": 0.000739,
+  "recorded_at": "2026-12-10T12:01:34.335240+00:00"
+}

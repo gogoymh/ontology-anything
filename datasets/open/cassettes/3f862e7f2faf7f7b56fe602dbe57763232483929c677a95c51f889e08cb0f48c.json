@@ -1,0 +1,13 @@
+{
+  "key": "3f862e7f2faf7f7b56fe602dbe57763232483929c677a95c51f889e08cb0f48c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7675c42519b03d792e40b3ce10dff393759dd654c155ce287d2d19664a119bae",
+  "content": "Reasoning: Italy is the location of the election event (no LOCATED_IN). The Greens, MpS, PS, SD, and UlS are constituent parties forming the joint list SL. Acronyms (MpS, PS, UlS, SL) are extracted as separate organizations.\n\nOutput:\nE|Location|Italy\nE|Organization|Greens\nE|Organization|Movement for the Left\nE|Organization|MpS\nE|Organization|PRC\nE|Organization|Socialist Party\nE|Organization|PS\nE|Organization|SDI\nE|Organization|SD\nE|Organization|Unite the Left\nE|Organization|UlS\nE|Organization|Left Ecology Freedom\nE|Organization|SL\nR|SUBSIDIARY_OF|Greens|Left Ecology Freedom\nR|SUBSIDIARY_OF|Movement for the Left|Left Ecology Freedom\nR|SUBSIDIARY_OF|MpS|Left Ecology Freedom\nR|SUBSIDIARY_OF|Socialist Party|Left Ecology Freedom\nR|SUBSIDIARY_OF|PS|Left Ecology Freedom\nR|SUBSIDIARY_OF|SD|Left Ecology Freedom\nR|SUBSIDIARY_OF|Unite the Left|Left Ecology Freedom\nR|SUBSIDIARY_OF|UlS|Left Ecology Freedom",
+  "prompt_tokens": 1004,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 3247,
+  "reported_cost_usd": 0.001339,
+  "recorded_at": "2026-12-10T12:01:34.817795+00:00"
+}

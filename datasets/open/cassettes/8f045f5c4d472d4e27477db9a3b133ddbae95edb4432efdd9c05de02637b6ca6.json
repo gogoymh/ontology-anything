@@ -1,0 +1,13 @@
+{
+  "key": "8f045f5c4d472d4e27477db9a3b133ddbae95edb4432efdd9c05de02637b6ca6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9b8c4a187fe3f6af6dd3f0bb6b0bd8cdd4a18b38403936cc58035998dbd2ae68",
+  "content": "Reasoning: The sentence identifies four individuals (Bibb Graves, Jim Folsom, Fob James, and George Wallace) who served as governors. In this context, \"governor\" implies they worked for the state government, but since no specific state organization or location is named in this sentence, only the Person entities can be extracted.\n\nOutput:\nE|Person|Bibb Graves\nE|Person|Jim Folsom\nE|Person|Fob James\nE|Person|George Wallace",
+  "prompt_tokens": 982,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 2037,
+  "reported_cost_usd": 0.000848,
+  "recorded_at": "2026-12-10T12:01:46.861282+00:00"
+}

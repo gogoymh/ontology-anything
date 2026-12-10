@@ -1,0 +1,13 @@
+{
+  "key": "25ba045c3983f09993bb38c0a706748ec02f8baff0090389c31f2b6e0b8f5d0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8d617fa808307a786b5a9fc1ab3b17e83b1b95c985e08daf592bdec143a6c0e1",
+  "content": "Reasoning:\nThe sentence identifies a person (implied \"she\", but unnamed, so no Person entity) and several organizations. The Liberal Party of Canada and Progressive Conservative Party of Canada are organizations. Niagara Falls is a location. John Diefenbaker is a person. The Canadian Cabinet is an organization.\n\nOutput:\nE|Organization|Liberal Party of Canada\nE|Location|Niagara Falls\nE|Organization|Canadian Cabinet\nE|Organization|Progressive Conservative Party of Canada\nE|Person|John Diefenbaker\nR|WORKS_FOR|John Diefenbaker|Progressive Conservative Party of Canada",
+  "prompt_tokens": 993,
+  "cached_tokens": 0,
+  "completion_tokens": 130,
+  "latency_ms": 1877,
+  "reported_cost_usd": 0.0008865,
+  "recorded_at": "2026-12-10T12:01:36.695684+00:00"
+}

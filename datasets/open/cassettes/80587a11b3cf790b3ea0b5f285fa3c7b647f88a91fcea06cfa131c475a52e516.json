@@ -1,0 +1,13 @@
+{
+  "key": "80587a11b3cf790b3ea0b5f285fa3c7b647f88a91fcea06cfa131c475a52e516",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a5bd7c0d5f25df81d0293683b3f516d6477f81db30260f32843a9c192da29261",
+  "content": "Reasoning: William of Rennes is a Person. Rennes is a Location, but here it functions as a toponymic surname; however, the schema requires extracting named places. No explicit WORKS_FOR or LOCATED_IN relations are stated.\n\nOutput:\nE|Person|William of Rennes\nE|Location|Rennes",
+  "prompt_tokens": 976,
+  "cached_tokens": 0,
+  "completion_tokens": 67,
+  "latency_ms": 1786,
+  "reported_cost_usd": 0.000689,
+  "recorded_at": "2026-12-10T12:02:26.354958+00:00"
+}

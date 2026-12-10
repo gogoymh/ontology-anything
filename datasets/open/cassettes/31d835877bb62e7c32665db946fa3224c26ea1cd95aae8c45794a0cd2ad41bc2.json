@@ -1,0 +1,13 @@
+{
+  "key": "31d835877bb62e7c32665db946fa3224c26ea1cd95aae8c45794a0cd2ad41bc2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5fc12ca57bf327365be9059057d3316a204d42d46093f351f57bd8e78dd09bb",
+  "content": "Reasoning: Linda is a Person. People for the Ethical Treatment of Animals, PETA, Campaign to Protect Rural England, and Friends of the Earth are Organizations. England is a Location. Linda's support implies membership/advocacy (WORKS_FOR). Campaign to Protect Rural England is located in England.\n\nOutput:\nE|Person|Linda\nE|Organization|People for the Ethical Treatment of Animals\nE|Organization|PETA\nE|Organization|Campaign to Protect Rural England\nE|Location|England\nE|Organization|Friends of the Earth\nR|WORKS_FOR|Linda|People for the Ethical Treatment of Animals\nR|WORKS_FOR|Linda|PETA\nR|WORKS_FOR|Linda|Campaign to Protect Rural England\nR|WORKS_FOR|Linda|Friends of the Earth\nR|LOCATED_IN|Campaign to Protect Rural England|England",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 185,
+  "latency_ms": 2234,
+  "reported_cost_usd": 0.001047,
+  "recorded_at": "2026-12-10T12:02:08.528605+00:00"
+}
