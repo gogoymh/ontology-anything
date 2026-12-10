@@ -35,7 +35,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
-- `--strategy`: extraction strategy, `grounded_v14` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v15` by default (see below).
 
 A schema file is JSON or YAML:
 
@@ -51,21 +51,20 @@ A schema file is JSON or YAML:
 
 ## How facts are found
 
-The default strategy is `grounded_v14`. It strictly fixes all generative LLM/VLM extraction to
-`google/gemini-3-flash-preview` and all System One classification/verification decisions to TypeSafe
-`Jev` (`typesafe/jev-1.14`, via OpenRouter's Decisions API `ModelProvider::decide_structured()`).
+The default strategy is `grounded_v15`. It keeps the exact same fixed model backbone as `grounded_v14` —
+`google/gemini-3-flash-preview` for all generative LLM/VLM extraction and TypeSafe
+`Jev` (`typesafe/jev-1.14`, via OpenRouter's Decisions API `ModelProvider::decide_structured()`)
+for all System One classification/verification decisions.
 Rust parses tables (including qualified `<qualifier> <alias>` headers like `office city` and
 `hq city`) and plain declarative sentences itself (preserving exact Korean stems, conjunction
 clauses, and clause boundaries without greedy cross-comma capture). For audio and video, a non-person
 name the two speech hearings spell a few edits apart is kept (`ClaimDesk` / `claim task`), and any
 disputed name they spell differently goes to a lightweight transcript-only third hearing: the spelling
-it shares with a full-size hearing wins, and with no such majority the name stays in `held`. Residual prose first runs a Jev Discourse Mode Router (`Snippet` zero-call heuristic vs. Jev
+it shares with a full-size hearing wins, and with no such majority the name stays in `held`. Residual prose first runs a Jev Discourse Mode Router (`Snippet` zero-call single-line heuristic up to 1,600 chars vs. Jev
 `choice` for `Independent` sentence collections and `Coherent` narratives) *before* extraction,
 then runs mode-adaptive `google/gemini-3-flash-preview` extraction and Recall Refinement
-(two-pass extraction + `closure_v5` + Stage-4 adjudication + document-level `+E`/`+R` on
-`Coherent`; strictly per-sentence extraction + `+E` recall + single-token contiguous location
-coalescing on `Independent` with zero cross-sentence links; precision-first extraction + same-sentence
-relation precision critic + 1-hop `WITHIN` transitivity on `Snippet`), a batched Jev Entity Classifier
+(two-pass extraction + `closure_v5` + Stage-4 adjudication + document-level `+E`/`+R` + biographical drop-only critic + evidence-grounded CoT relation recovery verified by Jev dual-consensus + Jev `WITHIN` pair recall on
+`Coherent`; per-sentence focused Korean extraction on Hangul collections, acronym/Hanja parenthetical splitting, non-Hangul Jev demonym filtering, whole-word self-contained `LOCATED_IN` pruning, `SUBSIDIARY_OF` precision critic, and entity-conditioned per-sentence relation intersection on `Independent` with zero cross-sentence links; precision-first extraction + same-sentence relation precision critic + Jev same-place merging + legal-suffix aliasing + conservative merger/parenthetical critic on `Snippet`), a batched Jev Entity Classifier
 (`choice` over schema types + `None` with nested-subspan guards), a batched Jev Relation Verifier
 (`noul` probabilities with mode- and type-calibrated thresholds), zero-call graph hygiene
 and mention review (merging name variants like `the U.S.` and `United States`, keeping anonymized
@@ -76,9 +75,9 @@ pronoun-only entities, and names that only appear inside a longer extracted name
 holding unsupported or low-agreement facts (`low_agreement`, `evidence_not_found`) for 0.000%
 unsupported facts.
 
-Older strategies (`grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
-kept as baselines. Pick one with `--strategy grounded_v13`, or with
-`"extraction_strategy": "grounded_v13"` in HTTP or gRPC request options.
+Older strategies (`grounded_v14`, `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, `map_reduce_v1`) are
+kept as baselines. Pick one with `--strategy grounded_v14`, or with
+`"extraction_strategy": "grounded_v14"` in HTTP or gRPC request options.
 
 ## Read the result
 

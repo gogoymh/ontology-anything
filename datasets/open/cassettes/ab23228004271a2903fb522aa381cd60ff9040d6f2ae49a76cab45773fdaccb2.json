@@ -1,0 +1,13 @@
+{
+  "key": "ab23228004271a2903fb522aa381cd60ff9040d6f2ae49a76cab45773fdaccb2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31e9e8ae55d05a5091a2acb1acd5b675474fc80ede904091f561d85d002627ea",
+  "content": "+R|WITHIN|Vienna|Austrian|S3 and S4 establish Vienna as the location of the University of Vienna and the seat of the Royal Superintendent in Austria.\n+R|WITHIN|Leipzig|Germany|S2 mentions he studied in Leipzig, which is a city in Germany (though Germany is not an entity, the prompt asks for relations among E1..Ek; however, Leipzig and Würzburg are listed as locations).\n+R|WITHIN|Würzburg|Franconia|S2 states he studied in Würzburg, which is located in the region of Franconia mentioned in the same sentence.\n+R|LOCATED_IN|University of Vienna|Austrian|S3 and S4 describe the university as a national institution where Cuspinianus served as a professor and Rector in Austria.",
+  "prompt_tokens": 1022,
+  "cached_tokens": 0,
+  "completion_tokens": 175,
+  "latency_ms": 1967,
+  "reported_cost_usd": 0.001036,
+  "recorded_at": "2026-12-10T02:52:34.343873+00:00"
+}

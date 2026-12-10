@@ -136,7 +136,7 @@ impl SchemaValidator for DefaultSchemaValidator {
 
 /// The strategy a request gets when it names none. `scripts/next_version.sh promote`
 /// moves it to a new version only after that version beats it on both benchmarks.
-pub const DEFAULT_STRATEGY: &str = "grounded_v14";
+pub const DEFAULT_STRATEGY: &str = "grounded_v15";
 
 pub struct StrategyRegistry {
     strategies: HashMap<String, Arc<dyn ExtractionStrategy>>,

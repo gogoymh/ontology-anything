@@ -1,0 +1,13 @@
+{
+  "key": "ac9e2879689f2aa134545f1e5d0dbee40e5f217e564d712948cf23eb8a5d753e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8ac376af90903cd408d70ffc4d8d282689bbcc2fff5ef975c10abdd58fe585a3",
+  "content": "E|Location|Low Pass|Long Tom Station\nE|Location|Lane County\nE|Location|Oregon\nE|Location|United States\nE|Location|Long Tom River\nE|Location|Blachly\nE|Location|Cheshire\nE|Location|Oregon Route 36\nE|Organization|Low Pass Transfer Station\nE|Location|Coast Range\nE|Location|High Pass\nE|Organization|Bureau of Land Management\nE|Organization|United States Board on Geographic Names\nR|WITHIN|Low Pass|Lane County\nR|WITHIN|Low Pass|Oregon\nR|WITHIN|Low Pass|United States\nR|WITHIN|Lane County|Oregon\nR|WITHIN|Oregon|United States\nR|WITHIN|Blachly|Oregon\nR|WITHIN|Cheshire|Oregon\nR|LOCATED_IN|Low Pass Transfer Station|Low Pass\nR|LOCATED_IN|Bureau of Land Management|United States\nR|LOCATED_IN|United States Board on Geographic Names|United States",
+  "prompt_tokens": 908,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 2682,
+  "reported_cost_usd": 0.001132,
+  "recorded_at": "2026-12-10T02:45:30.818699+00:00"
+}

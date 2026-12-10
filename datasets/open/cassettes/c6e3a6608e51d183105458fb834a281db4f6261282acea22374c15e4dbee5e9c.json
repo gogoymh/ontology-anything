@@ -1,0 +1,13 @@
+{
+  "key": "c6e3a6608e51d183105458fb834a281db4f6261282acea22374c15e4dbee5e9c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6cd5591c0ddef121073d238dd76262ad68595dbfc10a77ac4e2c9fcfc2fe6ce6",
+  "content": "E|Person|George Washington|Washington\nE|Location|Mount Vernon\nE|Location|New York City\nE|Organization|Continental Army\nE|Organization|Congress of the Confederation\nE|Location|Maryland State House\nE|Location|Annapolis\nE|Location|Maryland\nE|Location|Rockingham\nE|Location|Princeton\nE|Location|New Jersey\nE|Location|Fraunces Tavern\nR|WORKS_FOR|George Washington|Continental Army\nR|LOCATED_IN|Continental Army|New York City\nR|LOCATED_IN|Congress of the Confederation|Maryland State House\nR|LOCATED_IN|Maryland State House|Annapolis\nR|WITHIN|Annapolis|Maryland\nR|LOCATED_IN|Continental Army|Rockingham\nR|WITHIN|Rockingham|Princeton\nR|WITHIN|Princeton|New Jersey\nR|LOCATED_IN|Continental Army|Fraunces Tavern\nR|WITHIN|Fraunces Tavern|New York City",
+  "prompt_tokens": 916,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 2753,
+  "reported_cost_usd": 0.001109,
+  "recorded_at": "2026-12-10T02:45:31.922612+00:00"
+}
