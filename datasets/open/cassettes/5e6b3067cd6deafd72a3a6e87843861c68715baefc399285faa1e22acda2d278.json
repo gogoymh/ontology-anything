@@ -1,0 +1,13 @@
+{
+  "key": "5e6b3067cd6deafd72a3a6e87843861c68715baefc399285faa1e22acda2d278",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f2f64f509109cbee1aa7f8f0b5b90368c0c2413ee5380fed3e6874d97b3c5c9",
+  "content": "Reasoning:\n- Entities: Overbrook High School (Organization), Pine Hill (Location), Camden County (Location), New Jersey (Location), United States (Location), Pine Hill Schools (Organization), Berlin Township (Location), Clementon (Location), Adam Lee (Person).\n- Coreference: \"Its\" in S3 and \"the school\" in S5/S6 refer to Overbrook High School.\n- Geographic containment: Pine Hill, Berlin Township, and Clementon are in Camden County, which is in New Jersey, which is in the United States.\n- Employment: Adam Lee is the principal of Overbrook High School.\n\nOutput:\nE|Organization|Overbrook High School\nE|Location|Pine Hill\nE|Location|Camden County\nE|Location|New Jersey\nE|Location|United States\nE|Organization|Pine Hill Schools\nE|Location|Berlin Township\nE|Location|Clementon\nE|Person|Adam Lee\nR|LOCATED_IN|Overbrook High School|Pine Hill\nR|LOCATED_IN|Overbrook High School|Camden County\nR|LOCATED_IN|Overbrook High School|New Jersey\nR|LOCATED_IN|Overbrook High School|United States\nR|WITHIN|Pine Hill|Camden County\nR|WITHIN|Pine Hill|New Jersey\nR|WITHIN|Pine Hill|United States\nR|WITHIN|Camden County|New Jersey\nR|WITHIN|Camden County|United States\nR|WITHIN|New Jersey|United States\nR|SUBSIDIARY_OF|Overbrook High School|Pine Hill Schools\nR|LOCATED_IN|Pine Hill Schools|Pine Hill\nR|LOCATED_IN|Pine Hill Schools|Camden County\nR|LOCATED_IN|Pine Hill Schools|New Jersey\nR|LOCATED_IN|Pine Hill Schools|United States\nR|WITHIN|Berlin Township|Camden County\nR|WITHIN|Berlin Township|New Jersey\nR|WITHIN|Berlin Township|United States\nR|WITHIN|Clementon|Camden County\nR|WITHIN|Clementon|New Jersey\nR|WITHIN|Clementon|United States\nR|WORKS_FOR|Adam Lee|Overbrook High School",
+  "prompt_tokens": 1127,
+  "cached_tokens": 0,
+  "completion_tokens": 491,
+  "latency_ms": 4463,
+  "reported_cost_usd": 0.0020365,
+  "recorded_at": "2026-12-10T12:42:44.933993+00:00"
+}

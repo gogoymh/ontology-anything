@@ -1,0 +1,13 @@
+{
+  "key": "15f76209e6255b615b74759548448b9dc22cd7424d717ae817a60af477048b72",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ad9443943e440190947dbb417262858e33e20a74b5262f98b70bd7f31e4e658d",
+  "content": "Reasoning:\n- Entities: Wilfried \"Willi\" Schneider (Person), Mediaș (Location), Transylvania (Location), German (Location), Salt Lake City (Location), Canadian (Location), Duff Gibson (Person), Jeff Pain (Person), Melissa Hollingsworth (Person), Jon Montgomery (Person), Vancouver (Location), British Columbia (Location), Canada (Location), Russian (Location).\n- Organizations: FIBT (Organization), Canadian skeleton team (Organization), Russian skeleton team (Organization).\n- Coreference: \"He\" and \"Schneider\" refer to Wilfried \"Willi\" Schneider.\n- Geographic containment: Mediaș is in Transylvania; Vancouver is in British Columbia; British Columbia is in Canada; Salt Lake City is in the context of the Olympics but no state/country mentioned in text for it.\n- Nationalities: Schneider is German; the teams are Canadian and Russian.\n\nOutput:\nE|Person|Wilfried \"Willi\" Schneider|Schneider; Willi\nE|Location|Mediaș\nE|Location|Transylvania\nE|Location|German\nE|Organization|FIBT\nE|Location|Salt Lake City\nE|Location|Canadian\nE|Organization|Canadian skeleton team\nE|Person|Duff Gibson\nE|Person|Jeff Pain\nE|Person|Melissa Hollingsworth\nE|Person|Jon Montgomery\nE|Location|Vancouver\nE|Location|British Columbia\nE|Location|Canada\nE|Location|Russian\nE|Organization|Russian skeleton team\nR|BORN_IN|Wilfried \"Willi\" Schneider|Mediaș\nR|CITIZEN_OF|Wilfried \"Willi\" Schneider|German\nR|WITHIN|Mediaș|Transylvania\nR|WORKS_FOR|Wilfried \"Willi\" Schneider|Canadian skeleton team\nR|WORKS_FOR|Duff Gibson|Canadian skeleton team\nR|WORKS_FOR|Jeff Pain|Canadian skeleton team\nR|WORKS_FOR|Melissa Hollingsworth|Canadian skeleton team\nR|WORKS_FOR|Jon Montgomery|Canadian skeleton team\nR|CITIZEN_OF|Duff Gibson|Canadian\nR|CITIZEN_OF|Jeff Pain|Canadian\nR|CITIZEN_OF|Melissa Hollingsworth|Canadian\nR|CITIZEN_OF|Jon Montgomery|Canadian\nR|WITHIN|Vancouver|British Columbia\nR|WITHIN|British Columbia|Canada\nR|WITHIN|Vancouver|Canada\nR|WORKS_FOR|Wilfried \"Willi\" Schneider|Russian skeleton team\nR|LOCATED_IN|Canadian skeleton team|Canadian\nR|LOCATED_IN|Russian skeleton team|Russian",
+  "prompt_tokens": 1165,
+  "cached_tokens": 0,
+  "completion_tokens": 566,
+  "latency_ms": 4045,
+  "reported_cost_usd": 0.0022805,
+  "recorded_at": "2026-12-10T12:42:15.087710+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c78857c2d7395a919facc0e0c022f59af2cf8be98cf38aaa268cd7651b0e7466",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8c521779e8f15b1ee16d8fa5c9e9bb10ad3244ef07fe626659a7f274c0481bb5",
+  "content": "Reasoning:\n- Entities: Jeff Healey (Person), Islington Academy (Organization), London (Location), Jeff Healey's Roadhouse (Organization), Toronto (Location), Studio 92 (Organization), Canada (Location), Norm Barker (Person), Richard Uglow (Person), Doc Pomus (Person), Mort Shuman (Person), Elvis Presley (Person).\n- Coreference: \"his\" in S2 and S3 refers to Jeff Healey. \"The band\" in S5 is not a named entity.\n- Geographic containment: London is in the UK (not mentioned, so no WITHIN); Toronto is in Canada; Islington Academy is in London; Jeff Healey's Roadhouse is in Toronto and Canada; Studio 92 is in Canada.\n- Roles: Jeff Healey is associated with Jeff Healey's Roadhouse (WORKS_FOR/FOUNDED_BY implied by name/context). Norm Barker and Richard Uglow work at/for Studio 92.\n\nOutput:\nE|Person|Jeff Healey|Jeff; his\nE|Organization|Islington Academy\nE|Location|London\nE|Organization|Jeff Healey's Roadhouse\nE|Location|Toronto\nE|Organization|Studio 92\nE|Location|Canada\nE|Person|Norm Barker\nE|Person|Richard Uglow\nE|Person|Doc Pomus\nE|Person|Mort Shuman\nE|Person|Elvis Presley\nR|LOCATED_IN|Islington Academy|London\nR|LOCATED_IN|Jeff Healey's Roadhouse|Toronto\nR|LOCATED_IN|Jeff Healey's Roadhouse|Canada\nR|WITHIN|Toronto|Canada\nR|LOCATED_IN|Studio 92|Canada\nR|WORKS_FOR|Jeff Healey|Jeff Healey's Roadhouse\nR|WORKS_FOR|Norm Barker|Studio 92\nR|WORKS_FOR|Richard Uglow|Studio 92",
+  "prompt_tokens": 1100,
+  "cached_tokens": 0,
+  "completion_tokens": 410,
+  "latency_ms": 3163,
+  "reported_cost_usd": 0.00178,
+  "recorded_at": "2026-12-10T12:42:14.213065+00:00"
+}

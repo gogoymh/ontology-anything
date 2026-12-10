@@ -1,0 +1,13 @@
+{
+  "key": "3aab3d1b9d1ee5168290427d3c4a0a561bbc3297a9867a95820fa018ba21b904",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a0c09b7ebbb51d6505ce1990e2508988bef4bf1434a7f09d93528079daa26e5c",
+  "content": "Reasoning: Einstein is stated to be a professor at the German Charles-Ferdinand University (WORKS_FOR). The university is explicitly located in Prague (LOCATED_IN). Prague is located within the empire of Austria-Hungary (WITHIN).\n\nOutput:\nR|WORKS_FOR|E1|E2\nR|LOCATED_IN|E2|E3\nR|WITHIN|E3|E4",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1553,
+  "reported_cost_usd": 0.0008405,
+  "recorded_at": "2026-12-10T12:43:47.215874+00:00"
+}

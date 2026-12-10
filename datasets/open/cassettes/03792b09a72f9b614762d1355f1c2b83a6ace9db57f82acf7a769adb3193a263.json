@@ -1,0 +1,13 @@
+{
+  "key": "03792b09a72f9b614762d1355f1c2b83a6ace9db57f82acf7a769adb3193a263",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4b8ac237e44b8b63fb73a57b6196ad3c20c223382b0f96eaec419bd8f9d4d6df",
+  "content": "E|Person|Cristian Godoy\nE|Location|San Nicolás\nE|Location|Buenos Aires\nE|Location|Argentina\nE|Organization|Talleres (RdE)\nR|WITHIN|San Nicolás|Buenos Aires\nR|WITHIN|San Nicolás|Argentina\nR|WITHIN|Buenos Aires|Argentina\nR|CITIZEN_OF|Cristian Godoy|Argentina\nR|WORKS_FOR|Cristian Godoy|Talleres (RdE)",
+  "prompt_tokens": 1068,
+  "cached_tokens": 0,
+  "completion_tokens": 103,
+  "latency_ms": 1238,
+  "reported_cost_usd": 0.000843,
+  "recorded_at": "2026-12-10T12:44:21.601190+00:00"
+}

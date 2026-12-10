@@ -1,0 +1,13 @@
+{
+  "key": "fe92700f35bf9f8a06be0b79d3fcd5c52c433f0aa8ae922d04d8a3473adf1245",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8f1c99f22ef13a2d9988b1651b618b6e61b457b17a62d18152ede9bd84421b90",
+  "content": "Reasoning:\n- Entities: Johannes Cuspinianus (Person, aliases: Johan Spießhaymer, Speißheimer, Cuspinianus, he, his), Austrian (Location/demonym), Spießheim (Location), Schweinfurt (Location), Franconia (Location), Leipzig (Location), Würzburg (Location), Vienna (Location), University of Vienna (Organization, alias: university), Maximilian I (Person), Holy Roman Emperor (Location/Title-associated-entity), Joachim Vadianus (Person), Stiborius (Person), Austria (Location), Lower Austria (Location).\n- Johannes Cuspinianus: Born in Spießheim, studied in Leipzig and Würzburg, worked for University of Vienna, citizen of Austrian.\n- Geographic containment: Spießheim near Schweinfurt in Franconia; Vienna in Austria; Lower Austria in Austria.\n- Note: \"Holy Roman Emperor\" is treated as a reference to the entity/territory context for Maximilian I.\n\nOutput:\nE|Person|Johannes Cuspinianus|Johan Spießhaymer; Speißheimer; Cuspinianus\nE|Location|Austrian\nE|Location|Spießheim\nE|Location|Schweinfurt\nE|Location|Franconia\nE|Location|Leipzig\nE|Location|Würzburg\nE|Location|Vienna\nE|Organization|University of Vienna|university\nE|Person|Maximilian I\nE|Location|Holy Roman Emperor\nE|Person|Joachim Vadianus\nE|Person|Stiborius\nE|Location|Austria\nE|Location|Lower Austria\nR|CITIZEN_OF|Johannes Cuspinianus|Austrian\nR|BORN_IN|Johannes Cuspinianus|Spießheim\nR|EDUCATED_AT|Johannes Cuspinianus|Leipzig\nR|EDUCATED_AT|Johannes Cuspinianus|Würzburg\nR|WORKS_FOR|Johannes Cuspinianus|University of Vienna\nR|WITHIN|Spießheim|Franconia\nR|WITHIN|Schweinfurt|Franconia\nR|WITHIN|Vienna|Austria\nR|WITHIN|Lower Austria|Austria\nR|LOCATED_IN|University of Vienna|Vienna\nR|LOCATED_IN|University of Vienna|Austria\nR|CITIZEN_OF|Maximilian I|Holy Roman Emperor",
+  "prompt_tokens": 1172,
+  "cached_tokens": 0,
+  "completion_tokens": 505,
+  "latency_ms": 3604,
+  "reported_cost_usd": 0.002101,
+  "recorded_at": "2026-12-10T12:43:12.673567+00:00"
+}

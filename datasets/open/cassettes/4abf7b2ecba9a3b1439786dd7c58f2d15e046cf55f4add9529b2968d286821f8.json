@@ -1,0 +1,13 @@
+{
+  "key": "4abf7b2ecba9a3b1439786dd7c58f2d15e046cf55f4add9529b2968d286821f8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5878e8a80471628d10d2ca6b7b486cfa1b84de902f1ad3afb912b97b0b393311",
+  "content": "Reasoning: The sentence identifies Urraca as the queen regnant of the Kingdom of Castile, the Kingdom of León, and the Kingdom of Galicia, establishing a membership/leadership relation (WORKS_FOR). It also mentions Alfonso VI, though his specific organizational roles are not explicitly linked to the listed kingdoms in this sentence. No WITHIN or LOCATED_IN relations are explicitly stated between the locations.\n\nOutput:\nR|WORKS_FOR|E4|E3\nR|WORKS_FOR|E4|E2\nR|WORKS_FOR|E4|E5",
+  "prompt_tokens": 1179,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 2103,
+  "reported_cost_usd": 0.0009465,
+  "recorded_at": "2026-12-10T12:43:56.559425+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d717a8acdf64d4b5415593143026634f193b571eda8af0c4db80845a61023c12",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8719b5e43a0ff8122578adc5977b53566b0b0c913b6a1d097a6f1c04631f086d",
+  "content": "Reasoning:\n- Entities: Dutch (Location/demonym), English (Location/demonym), Treble (Organization), Belgium (Location), Urban Trad (Organization), BBC (Organization), Caroline Hoffman (Person), van Dijk sisters (Person), Netherlands (Location), Finland (Location), Lordi (Organization), Lithuania (Location), LT United (Organization), Edsilia Rombley (Person).\n- Coreference: \"The group\" in S6 refers to Treble. \"It\" in S9/S10 refers to the entry/Treble's performance. \"The country\" in S11 refers to Netherlands.\n- Relationships: Treble is the Dutch entry (WORKS_FOR/LOCATED_IN). Caroline Hoffman and van Dijk sisters are members of Treble. Edsilia Rombley is a Dutch representative (CITIZEN_OF/WORKS_FOR). Lordi is from Finland, LT United from Lithuania, Urban Trad from Belgium.\n\nOutput:\nE|Location|Dutch\nE|Location|English\nE|Organization|Treble\nE|Location|Belgium\nE|Organization|Urban Trad\nE|Organization|BBC\nE|Person|Caroline Hoffman\nE|Person|van Dijk sisters\nE|Location|Netherlands\nE|Location|Finland\nE|Organization|Lordi\nE|Location|Lithuania\nE|Organization|LT United\nE|Person|Edsilia Rombley\nR|LOCATED_IN|Treble|Dutch\nR|LOCATED_IN|Urban Trad|Belgium\nR|WORKS_FOR|Caroline Hoffman|Treble\nR|WORKS_FOR|van Dijk sisters|Treble\nR|LOCATED_IN|Treble|Netherlands\nR|LOCATED_IN|Lordi|Finland\nR|LOCATED_IN|LT United|Lithuania\nR|CITIZEN_OF|Edsilia Rombley|Dutch\nR|CITIZEN_OF|Edsilia Rombley|Netherlands",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 415,
+  "latency_ms": 3465,
+  "reported_cost_usd": 0.00194,
+  "recorded_at": "2026-12-10T12:42:53.674938+00:00"
+}

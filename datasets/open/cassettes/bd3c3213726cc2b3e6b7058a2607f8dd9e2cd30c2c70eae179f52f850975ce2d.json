@@ -1,0 +1,13 @@
+{
+  "key": "bd3c3213726cc2b3e6b7058a2607f8dd9e2cd30c2c70eae179f52f850975ce2d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b84e91a4c5984898e0c3954fe65ca4b63c646b4af057a53d0377bbd0d06ef48",
+  "content": "Reasoning: The Joint Working Party (JWP) is explicitly described as being \"of\" the IUPAC and IUPAP, indicating it is a sub-unit or joint committee under these parent organizations. E1 and E4 refer to the same entity, as do E2/E5 and E3/E6.\n\nOutput:\nR|SUBSIDIARY_OF|E1|E2\nR|SUBSIDIARY_OF|E1|E3\nR|SUBSIDIARY_OF|E4|E5\nR|SUBSIDIARY_OF|E4|E6",
+  "prompt_tokens": 1203,
+  "cached_tokens": 0,
+  "completion_tokens": 125,
+  "latency_ms": 1776,
+  "reported_cost_usd": 0.0009765,
+  "recorded_at": "2026-12-10T12:43:56.657417+00:00"
+}

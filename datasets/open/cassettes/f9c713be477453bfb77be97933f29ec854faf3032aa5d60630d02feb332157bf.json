@@ -1,0 +1,13 @@
+{
+  "key": "f9c713be477453bfb77be97933f29ec854faf3032aa5d60630d02feb332157bf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "34450fd54bc8dfe7ef24a8a899cc25bf5a00819d8ca8eff33530064c98562218",
+  "content": "Reasoning:\n- Entities: Maggie Simpson (Person), American (Location), James L. Brooks (Person), David Silverman (Person), Al Jean (Person), David Mirkin (Person), Michael Price (Person), Joel H. Cohen (Person), Matt Groening (Person), 20th Century Fox (Organization), USA (Location).\n- Coreference: \"she\" in S2 refers to Maggie Simpson; \"Brooks\" in S4 and S5 refers to James L. Brooks.\n- Geographic/Nationality: \"American\" is a Location (demonym); \"USA\" is a Location. Maggie Simpson and the creators are linked to these locations.\n- Organizations: 20th Century Fox is an Organization.\n\nOutput:\nE|Person|Maggie Simpson|she\nE|Location|American\nE|Person|James L. Brooks|Brooks\nE|Person|David Silverman\nE|Person|Al Jean\nE|Person|David Mirkin\nE|Person|Michael Price\nE|Person|Joel H. Cohen\nE|Person|Matt Groening\nE|Organization|20th Century Fox\nE|Location|USA\nR|CITIZEN_OF|Maggie Simpson|American\nR|CITIZEN_OF|James L. Brooks|American\nR|CITIZEN_OF|David Silverman|American\nR|CITIZEN_OF|Al Jean|American\nR|CITIZEN_OF|David Mirkin|American\nR|CITIZEN_OF|Michael Price|American\nR|CITIZEN_OF|Joel H. Cohen|American\nR|CITIZEN_OF|Matt Groening|American\nR|LOCATED_IN|20th Century Fox|USA\nR|LOCATED_IN|20th Century Fox|American",
+  "prompt_tokens": 1245,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 3463,
+  "reported_cost_usd": 0.0017655,
+  "recorded_at": "2026-12-10T12:42:57.254590+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f62d9420e2c98acfb72652e96f75f3cd94c68a1d552058e13b53f2d85776b3ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26df2025b4ec4a08f7bf297f6500149b522c040bbfe058f5f8ff12d822306a12",
+  "content": "Reasoning:\n- Entities: Lorde (Person), New Zealand (Location), Joel Little (Person), Lava Records (Organization), Republic Records (Organization), United States (Location), Billboard (Organization), History (Organization).\n- Lorde is a singer from New Zealand (CITIZEN_OF).\n- Joel Little is the producer for Lorde's song; as a professional collaborator in this context, he is associated with the production entities, but primarily linked to the artist.\n- Lava Records and Republic Records are the organizations that released the work.\n- Billboard is an organization based in the United States (LOCATED_IN).\n- History is a television channel/organization.\n\nOutput:\nE|Person|Lorde\nE|Location|New Zealand\nE|Organization|Lava Records\nE|Organization|Republic Records\nE|Person|Joel Little\nE|Location|United States\nE|Organization|Billboard\nE|Organization|History\nR|CITIZEN_OF|Lorde|New Zealand\nR|WORKS_FOR|Lorde|Lava Records\nR|WORKS_FOR|Lorde|Republic Records\nR|LOCATED_IN|Billboard|United States",
+  "prompt_tokens": 1122,
+  "cached_tokens": 0,
+  "completion_tokens": 250,
+  "latency_ms": 2527,
+  "reported_cost_usd": 0.001311,
+  "recorded_at": "2026-12-10T12:42:52.794059+00:00"
+}

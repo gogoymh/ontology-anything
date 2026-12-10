@@ -1,0 +1,13 @@
+{
+  "key": "84a89bfc7a93f56d7f89cd2a225eaffd195a365ff932c101e9bb8e7e67556a34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "11ddb96024cfc1ecb53b025ec27a9897726606a9c63fa58a04e32f2834842284",
+  "content": "Reasoning:\n- Entities: Nick Kamen (Person), British (Location), Sire Records (Organization), Levi's (Organization), Madonna (Person), Stephen Bray (Person), Jean-Baptiste Mondino (Person), Billboard (Organization), Bee Gees (Organization), France (Location), Germany (Location), Ireland (Location), Italy (Location), Netherlands (Location), Sweden (Location), Switzerland (Location), United Kingdom (Location), United States (Location).\n- Nick Kamen is British (CITIZEN_OF). He signed with and released music through Sire Records (WORKS_FOR). He starred in a commercial for Levi's (WORKS_FOR).\n- Madonna and Stephen Bray are the writers/producers; Madonna also provided vocals.\n- Geographic containment: The United Kingdom is the country associated with the British demonym.\n- Billboard is a magazine/organization. Bee Gees is a musical group (Organization).\n\nOutput:\nE|Person|Nick Kamen|Kamen\nE|Location|British\nE|Organization|Sire Records|Sire\nE|Organization|Levi's\nE|Person|Madonna\nE|Person|Stephen Bray\nE|Person|Jean-Baptiste Mondino\nE|Organization|Billboard\nE|Organization|Bee Gees\nE|Location|France\nE|Location|Germany\nE|Location|Ireland\nE|Location|Italy\nE|Location|Netherlands\nE|Location|Sweden\nE|Location|Switzerland\nE|Location|United Kingdom\nE|Location|United States\nR|CITIZEN_OF|Nick Kamen|British\nR|WORKS_FOR|Nick Kamen|Sire Records\nR|WORKS_FOR|Nick Kamen|Levi's",
+  "prompt_tokens": 1236,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 2716,
+  "reported_cost_usd": 0.001683,
+  "recorded_at": "2026-12-10T12:42:59.120978+00:00"
+}

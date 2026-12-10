@@ -1,0 +1,13 @@
+{
+  "key": "4ac69c8d2bf13ba3716a08b02198d5e8c5e571e64aa91c04ac8a69c8e8097145",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7916a9eb25685330436db9c8e4a98dd07530749c6fb99d521b385b93507415e0",
+  "content": "Reasoning:\n- Entities: Bear Valley Springs (Location), Kern County (Location), California (Location), United States (Location), Tehachapi Mountains (Location), Tehachapi (Location), Bear Mountain (Location), United States Census Bureau (Organization).\n- Geographic containment: Bear Valley Springs is in Kern County, California, United States, and the Tehachapi Mountains.\n- Kern County is in California; California is in the United States.\n- Tehachapi Mountains are in California and the United States.\n- Bear Mountain is within Bear Valley Springs.\n- The United States Census Bureau is an organization of the United States.\n\nOutput:\nE|Location|Bear Valley Springs\nE|Location|Kern County\nE|Location|California\nE|Location|United States\nE|Location|Tehachapi Mountains\nE|Location|Tehachapi\nE|Location|Bear Mountain\nE|Organization|United States Census Bureau\nR|WITHIN|Bear Valley Springs|Kern County\nR|WITHIN|Bear Valley Springs|California\nR|WITHIN|Bear Valley Springs|United States\nR|WITHIN|Bear Valley Springs|Tehachapi Mountains\nR|WITHIN|Bear Valley Springs|Tehachapi\nR|WITHIN|Kern County|California\nR|WITHIN|Kern County|United States\nR|WITHIN|California|United States\nR|WITHIN|Tehachapi Mountains|California\nR|WITHIN|Tehachapi Mountains|United States\nR|WITHIN|Tehachapi|California\nR|WITHIN|Tehachapi|United States\nR|WITHIN|Bear Mountain|Bear Valley Springs\nR|LOCATED_IN|United States Census Bureau|United States",
+  "prompt_tokens": 1115,
+  "cached_tokens": 0,
+  "completion_tokens": 371,
+  "latency_ms": 2448,
+  "reported_cost_usd": 0.0016705,
+  "recorded_at": "2026-12-10T12:42:43.920017+00:00"
+}

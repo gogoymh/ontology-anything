@@ -1,0 +1,13 @@
+{
+  "key": "5ad40af9a4fcbe1cca003523907e3bd420e1465122cf14b4c4a8dd272bf497a8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "789829cb597923fc087d466a87216b71fb108697477199c34dd6f40cbc909829",
+  "content": "Reasoning: '한국팀'은 스포츠 대표팀이므로 Organization; '안정환'은 인명이므로 Person; '이탈리아'는 경기 상대팀(행위자)으로 쓰였으므로 Organization.\nOutput:\nE|Organization|한국팀\nE|Person|안정환\nE|Organization|이탈리아",
+  "prompt_tokens": 757,
+  "cached_tokens": 0,
+  "completion_tokens": 73,
+  "latency_ms": 1919,
+  "reported_cost_usd": 0.0005975,
+  "recorded_at": "2026-12-10T12:42:21.113799+00:00"
+}

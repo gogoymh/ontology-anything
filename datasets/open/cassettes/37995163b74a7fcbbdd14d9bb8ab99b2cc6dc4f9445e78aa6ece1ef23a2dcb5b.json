@@ -1,0 +1,78 @@
+{
+  "key": "37995163b74a7fcbbdd14d9bb8ab99b2cc6dc4f9445e78aa6ece1ef23a2dcb5b",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "ade02eb81a66735c62ff427d8bdb50ad14b1bcf18def84becb754e10ae03cf26",
+  "content": "",
+  "structured_answers": {
+    "ct_0": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.96,
+        "PeripheralOrFalse": 0.04
+      },
+      "confidence": 0.92
+    },
+    "ct_1": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.99,
+        "PeripheralOrFalse": 0.01
+      },
+      "confidence": 0.98
+    },
+    "ct_2": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.21,
+        "PeripheralOrFalse": 0.79
+      },
+      "confidence": 0.58
+    },
+    "ct_3": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.68,
+        "PeripheralOrFalse": 0.32
+      },
+      "confidence": 0.36
+    },
+    "ct_4": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.83,
+        "PeripheralOrFalse": 0.17
+      },
+      "confidence": 0.66
+    },
+    "ct_5": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.78,
+        "PeripheralOrFalse": 0.22
+      },
+      "confidence": 0.56
+    },
+    "ct_6": {
+      "type": "choice",
+      "choice": "CoreTriple",
+      "probabilities": {
+        "CoreTriple": 0.88,
+        "PeripheralOrFalse": 0.12
+      },
+      "confidence": 0.76
+    }
+  },
+  "prompt_tokens": 1466,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 396,
+  "reported_cost_usd": 0.000061572,
+  "recorded_at": "2026-12-10T13:02:21.916724+00:00"
+}

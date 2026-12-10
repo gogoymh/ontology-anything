@@ -1,0 +1,13 @@
+{
+  "key": "f5c249467fda76db91946a7b99b098a0afb6e8285642637e1e8b58e5ba2a0342",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8134d44e43da97b180cdf9a627923df8358dffaec0ad3280102d7799e5816ebb",
+  "content": "Reasoning:\n- Entities: Discovery Institute (Organization), United States (Location), United States Supreme Court (Organization), Dover Area School District (Organization), John E. Jones III (Person), U.S. (Location).\n- Coreference: \"U.S.\" and \"United States\" are the same location. \"Discovery Institute\" is mentioned in S4 and S8. \"John E. Jones III\" is a U.S. District Judge, implying citizenship/employment.\n- Geographic/Org relations: Discovery Institute is based in the United States. The United States Supreme Court is a national body of the United States. Dover Area School District is located in the United States. John E. Jones III works for the U.S. judiciary (implied by \"U.S. District Judge\").\n\nOutput:\nE|Organization|Discovery Institute\nE|Location|United States; U.S.\nE|Organization|United States Supreme Court\nE|Organization|Dover Area School District\nE|Person|John E. Jones III\nR|LOCATED_IN|Discovery Institute|United States\nR|LOCATED_IN|United States Supreme Court|United States\nR|LOCATED_IN|Dover Area School District|United States\nR|CITIZEN_OF|John E. Jones III|United States\nR|WORKS_FOR|John E. Jones III|Dover Area School District",
+  "prompt_tokens": 1524,
+  "cached_tokens": 0,
+  "completion_tokens": 296,
+  "latency_ms": 2563,
+  "reported_cost_usd": 0.00165,
+  "recorded_at": "2026-12-10T12:43:09.278432+00:00"
+}

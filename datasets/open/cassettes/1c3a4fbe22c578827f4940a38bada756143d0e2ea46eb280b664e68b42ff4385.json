@@ -1,0 +1,13 @@
+{
+  "key": "1c3a4fbe22c578827f4940a38bada756143d0e2ea46eb280b664e68b42ff4385",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c97fa4b2ff2ff39eba65ea571f10aacf29a210fd3aca0173907cfac53f2525c4",
+  "content": "Reasoning: 'A'는 익명 인명이며 '씨' 제거; '부산시 사하구 하단동'은 연속된 주소 표현으로 Location; '김'은 성씨 단독 지칭이며 '모 씨' 제거.\nOutput:\nE|Person|A\nE|Location|부산시 사하구 하단동\nE|Person|김",
+  "prompt_tokens": 788,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 2331,
+  "reported_cost_usd": 0.000637,
+  "recorded_at": "2026-12-10T12:43:28.635089+00:00"
+}

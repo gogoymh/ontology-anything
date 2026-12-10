@@ -1,0 +1,13 @@
+{
+  "key": "0328df8b7eb361c695e931ae3f07388d2744e31325af25f9be6ea001f61901ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c0a6f1693c69b3fdddafc627ba87080ca772b47ed3eea1a7851ffb26a97663fc",
+  "content": "Reasoning:\n- Entities: J. Elder Wills (Person), Paul Robeson (Person; alias Robeson), Gabriel Donizetti (Person), Gaetano Donizetti (Person), Zinga (Person; alias he, him), Kwame Nkrumah (Person), British (Location), West (Location), West African (Location), England (Location), African (Location), US (Location), Ghana (Location), London (Location), Convention People's Party (Organization).\n- Coreference: \"he\" and \"him\" in S6, S7, S8, S9 refer to Paul Robeson; \"Zinga\" in S10 is the character played by Robeson, but treated as a distinct entity in the narrative context; \"he\" in S11, S12, S13, S14 refers to Zinga; \"his friend\" in S16 refers to Robeson.\n- Geographic/Nationality: British implies UK/Britain; West African and African are regional locations; London is WITHIN England.\n\nOutput:\nE|Person|J. Elder Wills\nE|Person|Paul Robeson; Robeson\nE|Person|Gabriel Donizetti\nE|Person|Gaetano Donizetti\nE|Person|Zinga\nE|Person|Kwame Nkrumah\nE|Location|British\nE|Location|West\nE|Location|West African\nE|Location|England\nE|Location|African\nE|Location|US\nE|Location|Ghana\nE|Location|London\nE|Organization|Convention People's Party\nR|CITIZEN_OF|J. Elder Wills|British\nR|CITIZEN_OF|Paul Robeson|US\nR|WORKS_FOR|Paul Robeson|British\nR|WORKS_FOR|Zinga|England\nR|LOCATED_IN|Convention People's Party|Ghana\nR|WITHIN|London|England\nR|WITHIN|London|British\nR|WITHIN|England|British\nR|CITIZEN_OF|Kwame Nkrumah|Ghana\nR|BORN_IN|Zinga|African\nR|WORKS_FOR|Kwame Nkrumah|Convention People's Party",
+  "prompt_tokens": 1405,
+  "cached_tokens": 0,
+  "completion_tokens": 470,
+  "latency_ms": 2962,
+  "reported_cost_usd": 0.0021125,
+  "recorded_at": "2026-12-10T12:42:14.023440+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4aafe05694214164a5dc772f3fbde2bd427d47ea06dbcbe4e9d072316ad85d85",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6758d01cdd4460458656339faa1166046499d9489fc1c6e7075ff784c8a5cc76",
+  "content": "Reasoning:\n- Entities: Museum of Army Flying (Organization), British (Location), British Army (Organization), Army Air Corps Centre (Organization), Middle Wallop (Location), Andover (Location), Hampshire (Location), England (Location), Royal Engineers (Organization), Royal Flying Corps (Organization), Air Observation Post (AOP)Squadrons (Organization), Army Air Corps (Organization), Glider Pilot Regiment (Organization).\n- Coreference: \"It\" in S2 and S4 refers to the Museum of Army Flying.\n- Geographic containment: Middle Wallop is in Hampshire and England. Andover is in Hampshire and England. Hampshire is in England. British/England are linked.\n- Organization locations: Museum of Army Flying, Army Air Corps Centre, and the control tower are in Middle Wallop, Hampshire, and England.\n\nOutput:\nE|Organization|Museum of Army Flying\nE|Location|British\nE|Organization|British Army\nE|Organization|Army Air Corps Centre\nE|Location|Middle Wallop\nE|Location|Andover\nE|Location|Hampshire\nE|Location|England\nE|Organization|Royal Engineers\nE|Organization|Royal Flying Corps\nE|Organization|Air Observation Post (AOP)Squadrons\nE|Organization|Army Air Corps\nE|Organization|Glider Pilot Regiment\nR|LOCATED_IN|Museum of Army Flying|British\nR|LOCATED_IN|Museum of Army Flying|Middle Wallop\nR|LOCATED_IN|Museum of Army Flying|Hampshire\nR|LOCATED_IN|Museum of Army Flying|England\nR|SUBSIDIARY_OF|British Army|British\nR|LOCATED_IN|Army Air Corps Centre|Middle Wallop\nR|LOCATED_IN|Army Air Corps Centre|Hampshire\nR|LOCATED_IN|Army Air Corps Centre|England\nR|WITHIN|Middle Wallop|Hampshire\nR|WITHIN|Middle Wallop|England\nR|WITHIN|Andover|Hampshire\nR|WITHIN|Andover|England\nR|WITHIN|Hampshire|England\nR|SUBSIDIARY_OF|Royal Engineers|British Army\nR|SUBSIDIARY_OF|Royal Flying Corps|British Army\nR|SUBSIDIARY_OF|Air Observation Post (AOP)Squadrons|British Army\nR|SUBSIDIARY_OF|Army Air Corps|British Army",
+  "prompt_tokens": 1116,
+  "cached_tokens": 0,
+  "completion_tokens": 512,
+  "latency_ms": 3277,
+  "reported_cost_usd": 0.002094,
+  "recorded_at": "2026-12-10T12:43:06.599599+00:00"
+}

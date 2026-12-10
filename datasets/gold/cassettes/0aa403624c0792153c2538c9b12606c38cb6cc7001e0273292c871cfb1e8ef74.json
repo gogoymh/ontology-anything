@@ -1,0 +1,13 @@
+{
+  "key": "0aa403624c0792153c2538c9b12606c38cb6cc7001e0273292c871cfb1e8ef74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f1d52785387e23ac44bb773c174b93257d76be7f87b4e27962c947cc62e6ee15",
+  "content": "Reasoning:\n- Entities: Project Kestrel (Project), Orbit Freight (Organization), Samuel Adeyemi (Person), PathFinder Pro (Product), Meridian Software (Organization), Dublin (Location), Rotterdam (Location), Yuki Tanaka (Person).\n- Coreference: \"its\" in S3 refers to Project Kestrel; \"the project\" in S6 refers to Project Kestrel.\n- Relations: Samuel Adeyemi leads Project Kestrel; Project Kestrel is part of Orbit Freight; Project Kestrel uses PathFinder Pro; Meridian Software develops PathFinder Pro; Yuki Tanaka works for Orbit Freight and leads Project Kestrel (as QA lead).\n- Locations: Meridian Software is in Dublin; Orbit Freight is in Rotterdam.\n\nOutput:\nE|Project|Project Kestrel\nE|Organization|Orbit Freight\nE|Person|Samuel Adeyemi\nE|Product|PathFinder Pro\nE|Organization|Meridian Software\nE|Location|Dublin\nE|Location|Rotterdam\nE|Person|Yuki Tanaka\nR|PART_OF|Project Kestrel|Orbit Freight\nR|LEADS|Samuel Adeyemi|Project Kestrel\nR|USES|Project Kestrel|PathFinder Pro\nR|DEVELOPS|Meridian Software|PathFinder Pro\nR|LOCATED_IN|Meridian Software|Dublin\nR|LOCATED_IN|Orbit Freight|Rotterdam\nR|WORKS_FOR|Yuki Tanaka|Orbit Freight\nR|LEADS|Yuki Tanaka|Project Kestrel",
+  "prompt_tokens": 928,
+  "cached_tokens": 0,
+  "completion_tokens": 317,
+  "latency_ms": 2487,
+  "reported_cost_usd": 0.001415,
+  "recorded_at": "2026-12-10T13:05:18.435569+00:00"
+}

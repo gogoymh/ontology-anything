@@ -1,0 +1,13 @@
+{
+  "key": "fa0902a3711369533d46883b2fb884ef8ba8e0246083201a8086e32c4c44ca3a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e5b265dbad25cf03b0aae18f73cfe92655235c07e3fb4bb21e6ba7761a90b20f",
+  "content": "Reasoning: The subject (\"she\") is a member of the Liberal Party of Canada (WORKS_FOR) representing the constituency of Niagara Falls (LOCATED_IN). The Canadian Cabinet is a sub-unit of the government/party structure she joined (WORKS_FOR). John Diefenbaker is associated with the Progressive Conservative Party of Canada (WORKS_FOR). Note: E1 and E6 refer to the same entity, but the sentence explicitly links her MP status to E1 and the cabinet entry to the \"Liberals\" (E6).\n\nOutput:\nR|LOCATED_IN|E1|E2\nR|WORKS_FOR|E5|E4",
+  "prompt_tokens": 1175,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 1502,
+  "reported_cost_usd": 0.0010075,
+  "recorded_at": "2026-12-10T12:42:27.238690+00:00"
+}

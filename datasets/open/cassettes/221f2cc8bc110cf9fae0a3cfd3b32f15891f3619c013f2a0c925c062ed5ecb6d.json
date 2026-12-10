@@ -1,0 +1,13 @@
+{
+  "key": "221f2cc8bc110cf9fae0a3cfd3b32f15891f3619c013f2a0c925c062ed5ecb6d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0a9860c5495d8fb71ae68b0018701181899c708cac242c87bef3e16215718bec",
+  "content": "Reasoning:\n- Entities: United States (Location), British (Location), David Lean (Person), Ann Todd (Person), Alexander Korda (Person), London Films (Organization), Cineguild (Organization), Ralph Richardson (Person), Nigel Patrick (Person).\n- Coreference: \"It\" in S2/S3 and \"the film\" in S6 refer to the creative work (The Sound Barrier), which is not an entity type, but these sentences link people to organizations. \"his\" refers to David Lean.\n- Relationships: David Lean is British (implied by film origin/context); he worked for London Films and Cineguild. Ann Todd, Ralph Richardson, and Nigel Patrick worked for London Films (as stars of the film produced by it). London Films is located in the British context. Alexander Korda founded London Films.\n\nOutput:\nE|Location|United States\nE|Location|British\nE|Person|David Lean\nE|Person|Ann Todd\nE|Person|Alexander Korda\nE|Organization|London Films\nE|Organization|Cineguild\nE|Person|Ralph Richardson\nE|Person|Nigel Patrick\nR|CITIZEN_OF|David Lean|British\nR|WORKS_FOR|David Lean|London Films\nR|WORKS_FOR|David Lean|Cineguild\nR|WORKS_FOR|Ann Todd|London Films\nR|WORKS_FOR|Ralph Richardson|London Films\nR|WORKS_FOR|Nigel Patrick|London Films\nR|FOUNDED_BY|London Films|Alexander Korda\nR|LOCATED_IN|London Films|British\nR|LOCATED_IN|Cineguild|British",
+  "prompt_tokens": 1116,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 3550,
+  "reported_cost_usd": 0.00162,
+  "recorded_at": "2026-12-10T12:42:36.454049+00:00"
+}

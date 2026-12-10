@@ -1,0 +1,13 @@
+{
+  "key": "3d8265041fd5f296a20c9169796d3d1d7891b151f7197718242afe545bf869d5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "527cfb74470ffc404f996976adf7046a3b96c057ddd3b95abb9ab0e8fb9ca5c8",
+  "content": "Reasoning:\n- Entities: Northern Territory Force (Organization), Australian Army (Organization), Northern Territory (Location), Darwin (Location), Japanese (Location/demonym), 12th Division (Organization), Australia (Location), 7th Military District (Organization).\n- Coreference: \"Northern Territory Force\" is renamed \"12th Division\" and later converted to \"7th Military District\"; these are treated as aliases of the same entity. \"It\" in S6 refers to Northern Territory Force.\n- Geographic containment: Darwin is within Northern Territory and Australia. Northern Territory is within Australia.\n- Organization locations: Northern Territory Force and Australian Army are located in Australia and Northern Territory.\n\nOutput:\nE|Organization|Northern Territory Force; 12th Division; 7th Military District\nE|Organization|Australian Army\nE|Location|Northern Territory\nE|Location|Darwin\nE|Location|Japanese\nE|Location|Australia\nR|SUBSIDIARY_OF|Northern Territory Force|Australian Army\nR|LOCATED_IN|Northern Territory Force|Northern Territory\nR|LOCATED_IN|Northern Territory Force|Australia\nR|LOCATED_IN|Australian Army|Australia\nR|WITHIN|Northern Territory|Australia\nR|WITHIN|Darwin|Northern Territory\nR|WITHIN|Darwin|Australia",
+  "prompt_tokens": 1116,
+  "cached_tokens": 0,
+  "completion_tokens": 280,
+  "latency_ms": 2274,
+  "reported_cost_usd": 0.001398,
+  "recorded_at": "2026-12-10T12:42:53.157766+00:00"
+}

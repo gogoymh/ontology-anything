@@ -1,0 +1,13 @@
+{
+  "key": "7b90cda7aa0233f1f2853c5203b115bf56443a393cc99474db0b89c03b52ef4b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b3267a9c79d22ba6800c9dbe7fe02190aa2b96e707e573144b91baa5f94faa79",
+  "content": "Reasoning:\n- Entities: Shneur Zalman of Liady (Person, aliases: Shneur Zalman Baruchovitch, Baal HaTanya, RaShaZ, Alter Rebbe, Admor HaZaken, Rabbenu HaZaken, Rabbenu HaGadol, GRaZ, Rav), Liady (Location, alias: Liadi), Russian Empire (Location), Russian (Location/demonym), Chabad (Organization), Baruch (Person).\n- Coreference: \"He\" in S3 and S4 refers to Shneur Zalman of Liady. \"His father Baruch\" establishes Baruch as a Person.\n- Relations: Shneur Zalman founded Chabad. Chabad was based in Liadi/Liady. Liadi is in the Russian Empire. Shneur Zalman is a citizen of the Russian Empire/Russian.\n\nOutput:\nE|Person|Shneur Zalman of Liady|Shneur Zalman Baruchovitch; Baal HaTanya; RaShaZ; Alter Rebbe; Admor HaZaken; Rabbenu HaZaken; Rabbenu HaGadol; GRaZ; Rav\nE|Person|Baruch\nE|Organization|Chabad\nE|Location|Liady|Liadi\nE|Location|Russian Empire\nE|Location|Russian\nR|FOUNDED_BY|Chabad|Shneur Zalman of Liady\nR|LOCATED_IN|Chabad|Liady\nR|LOCATED_IN|Chabad|Russian Empire\nR|WITHIN|Liady|Russian Empire\nR|CITIZEN_OF|Shneur Zalman of Liady|Russian Empire\nR|CITIZEN_OF|Shneur Zalman of Liady|Russian\nR|CITIZEN_OF|Baruch|Russian",
+  "prompt_tokens": 1215,
+  "cached_tokens": 0,
+  "completion_tokens": 382,
+  "latency_ms": 3787,
+  "reported_cost_usd": 0.0017535,
+  "recorded_at": "2026-12-10T12:43:06.335161+00:00"
+}

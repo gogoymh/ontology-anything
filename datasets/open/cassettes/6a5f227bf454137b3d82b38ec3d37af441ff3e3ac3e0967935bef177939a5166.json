@@ -1,0 +1,13 @@
+{
+  "key": "6a5f227bf454137b3d82b38ec3d37af441ff3e3ac3e0967935bef177939a5166",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f61964c5ef9ce2faf2075eb82b13a6b21c2f839684771c32779519cca4516c01",
+  "content": "Reasoning:\n- Entities: George Washington (Person), American (Location), Mount Vernon (Location), British (Location), New York City (Location), Continental Army (Organization), Congress of the Confederation (Organization), Maryland State House (Organization), Annapolis (Location), Maryland (Location), Rockingham (Location), Princeton (Location), New Jersey (Location), Fraunces Tavern (Organization).\n- Coreference: \"His\" and \"Washington\" refer to George Washington.\n- Geographic containment: Mount Vernon, New York City, Annapolis, Maryland, Rockingham, Princeton, and New Jersey are all WITHIN American. New York City is WITHIN New York (implied, but only verbatim entities used). Annapolis is WITHIN Maryland. Princeton is WITHIN New Jersey. Rockingham is near Princeton/New Jersey.\n- Organizations: Continental Army is American. Congress of the Confederation is American. Maryland State House is in Annapolis and Maryland. Fraunces Tavern is in New York City.\n\nOutput:\nE|Person|George Washington; Washington\nE|Location|American\nE|Location|Mount Vernon\nE|Location|British\nE|Location|New York City\nE|Organization|Continental Army\nE|Organization|Congress of the Confederation\nE|Organization|Maryland State House\nE|Location|Annapolis\nE|Location|Maryland\nE|Location|Rockingham\nE|Location|Princeton\nE|Location|New Jersey\nE|Organization|Fraunces Tavern\nR|CITIZEN_OF|George Washington|American\nR|WORKS_FOR|George Washington|Continental Army\nR|WORKS_FOR|George Washington|Congress of the Confederation\nR|WITHIN|Mount Vernon|American\nR|WITHIN|New York City|American\nR|WITHIN|Annapolis|Maryland\nR|WITHIN|Annapolis|American\nR|WITHIN|Maryland|American\nR|WITHIN|Rockingham|New Jersey\nR|WITHIN|Rockingham|American\nR|WITHIN|Princeton|New Jersey\nR|WITHIN|Princeton|American\nR|WITHIN|New Jersey|American\nR|LOCATED_IN|Continental Army|American\nR|LOCATED_IN|Congress of the Confederation|Maryland\nR|LOCATED_IN|Congress of the Confederation|Annapolis\nR|LOCATED_IN|Congress of the Confederation|American\nR|LOCATED_IN|Maryland State House|Annapolis\nR|LOCATED_IN|Maryland State House|Maryland\nR|LOCATED_IN|Maryland State House|American\nR|LOCATED_IN|Fraunces Tavern|New York City\nR|LOCATED_IN|Fraunces Tavern|American",
+  "prompt_tokens": 1125,
+  "cached_tokens": 0,
+  "completion_tokens": 565,
+  "latency_ms": 3826,
+  "reported_cost_usd": 0.0022575,
+  "recorded_at": "2026-12-10T12:42:44.678825+00:00"
+}

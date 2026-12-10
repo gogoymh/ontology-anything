@@ -1,0 +1,13 @@
+{
+  "key": "d1d63823c8fecb84d6d1286e61576514ea4320b3def8b9dc09b313ef955f7a44",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ae78e3a07e9da5416bb1e0eb20135d28aff3afa65461887f5962c642f4b4f092",
+  "content": "Reasoning:\n- Entities: Eminem (Person), American (Location), Aftermath Entertainment (Organization), Shady Records (Organization), Interscope Records (Organization), Australia (Location), Canada (Location), United Kingdom (Location), United States (Location), RIAA (Organization).\n- Eminem is identified as \"American\", implying CITIZEN_OF(American).\n- The record labels (Aftermath, Shady, Interscope) are associated with the American music industry context of the album release.\n- RIAA (Recording Industry Association of America) is an organization located in the United States.\n\nOutput:\nE|Person|Eminem\nE|Location|American\nE|Location|Australia\nE|Location|Canada\nE|Location|United Kingdom\nE|Location|United States\nE|Organization|Aftermath Entertainment\nE|Organization|Shady Records\nE|Organization|Interscope Records\nE|Organization|RIAA\nR|CITIZEN_OF|Eminem|American\nR|LOCATED_IN|Aftermath Entertainment|American\nR|LOCATED_IN|Shady Records|American\nR|LOCATED_IN|Interscope Records|American\nR|LOCATED_IN|RIAA|United States",
+  "prompt_tokens": 1189,
+  "cached_tokens": 0,
+  "completion_tokens": 262,
+  "latency_ms": 2287,
+  "reported_cost_usd": 0.0013805,
+  "recorded_at": "2026-12-10T12:42:51.441143+00:00"
+}

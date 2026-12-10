@@ -1,0 +1,13 @@
+{
+  "key": "c941ff21958b10d13d80e14b9a3741e0025ce578ee476e526bbe54b720455187",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e9b3b166cafcaaf1c380ad968d56612afea0f2e00f3886019687baa68287a95b",
+  "content": "Reasoning: '이상덕'에서 직함 제거; '외교부'는 정부기관; '후나코시'에서 직함 제거; '일본대사관'은 기관; '주한'은 '주'와 '한(한국)'의 결합으로 '한'은 Location.\nOutput:\nE|Person|이상덕\nE|Organization|외교부\nE|Person|후나코시\nE|Location|한\nE|Organization|일본대사관",
+  "prompt_tokens": 769,
+  "cached_tokens": 0,
+  "completion_tokens": 107,
+  "latency_ms": 1458,
+  "reported_cost_usd": 0.0007055,
+  "recorded_at": "2026-12-10T12:42:20.281135+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "32736f0cc6009d532226af2df33740e907e6910330de0e02c5750320b5508f91",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ffc9de910e152228c204f8c59859cf39e4eae58c19f237e725bf75cdb192357d",
+  "content": "Reasoning:\n- Entities: MiST Land South (Organization), GFI Russia (Organization), Russia (Location), Microsoft (Organization).\n- Coreference: \"It\" in S2 refers to the game Paradise Cracked; \"Hacker\" is the protagonist (Person).\n- Geographic entailment: GFI Russia is located in Russia (implied by name and context).\n- Note: \"English\" is a language, not a Location entity in this schema. \"Windows\" is a product, not an Organization.\n\nOutput:\nE|Organization|MiST Land South; GFI Russia\nE|Location|Russia\nE|Organization|Microsoft\nE|Person|Hacker\nR|LOCATED_IN|MiST Land South|Russia\nR|LOCATED_IN|GFI Russia|Russia",
+  "prompt_tokens": 1324,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 2142,
+  "reported_cost_usd": 0.001169,
+  "recorded_at": "2026-12-10T12:42:42.274689+00:00"
+}

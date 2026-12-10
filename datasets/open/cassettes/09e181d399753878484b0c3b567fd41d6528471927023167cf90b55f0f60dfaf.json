@@ -1,0 +1,87 @@
+{
+  "key": "09e181d399753878484b0c3b567fd41d6528471927023167cf90b55f0f60dfaf",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "7f66b0e26193da90e607028ed1a0c2c18d8de1f31efc75016b749775799cf67d",
+  "content": "",
+  "structured_answers": {
+    "ct_0": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.4,
+        "PeripheralOrFalse": 0.6
+      },
+      "confidence": 0.2
+    },
+    "ct_1": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.34,
+        "PeripheralOrFalse": 0.66
+      },
+      "confidence": 0.32
+    },
+    "ct_2": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.11,
+        "PeripheralOrFalse": 0.89
+      },
+      "confidence": 0.78
+    },
+    "ct_3": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.34,
+        "PeripheralOrFalse": 0.66
+      },
+      "confidence": 0.32
+    },
+    "ct_4": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.33,
+        "PeripheralOrFalse": 0.67
+      },
+      "confidence": 0.34
+    },
+    "ct_5": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.12,
+        "PeripheralOrFalse": 0.88
+      },
+      "confidence": 0.76
+    },
+    "ct_6": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.3,
+        "PeripheralOrFalse": 0.7
+      },
+      "confidence": 0.4
+    },
+    "ct_7": {
+      "type": "choice",
+      "choice": "PeripheralOrFalse",
+      "probabilities": {
+        "CoreTriple": 0.25,
+        "PeripheralOrFalse": 0.75
+      },
+      "confidence": 0.5
+    }
+  },
+  "prompt_tokens": 1986,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 385,
+  "reported_cost_usd": 0.000083412,
+  "recorded_at": "2026-12-10T13:02:23.374631+00:00"
+}

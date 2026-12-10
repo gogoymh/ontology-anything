@@ -1,0 +1,13 @@
+{
+  "key": "8facb3a67cecc1b320c1ff6754e62bc7787a4aa750a8a222400c53cb750d14b9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b87bc8a6d3fb01bc86835b7de2c89c9af84f34cf300ba4e81670833ec724348",
+  "content": "Reasoning:\n- Entities: Ecuadorian Constituent Assembly (Organization), Ecuador (Location), Ecuadorian (Location/demonym), Rafael Correa (Person), PAIS Alliance (Organization), Montecristi (Location).\n- Coreference: \"The assembly\" in S5 and S6 refers to the Ecuadorian Constituent Assembly. \"Correa\" in S4 refers to Rafael Correa. \"the party\" in S4 refers to PAIS Alliance.\n- Geographic/Nationality entailments: Ecuadorian Constituent Assembly is located in Ecuador. Rafael Correa is a citizen of Ecuador/Ecuadorian. Montecristi is a city in Ecuador. PAIS Alliance is an organization in Ecuador.\n\nOutput:\nE|Organization|Ecuadorian Constituent Assembly; assembly\nE|Location|Ecuador\nE|Location|Ecuadorian\nE|Person|Rafael Correa; Correa\nE|Organization|PAIS Alliance; party\nE|Location|Montecristi\nR|LOCATED_IN|Ecuadorian Constituent Assembly|Ecuador\nR|LOCATED_IN|Ecuadorian Constituent Assembly|Ecuadorian\nR|LOCATED_IN|Ecuadorian Constituent Assembly|Montecristi\nR|WITHIN|Montecristi|Ecuador\nR|WITHIN|Montecristi|Ecuadorian\nR|CITIZEN_OF|Rafael Correa|Ecuador\nR|CITIZEN_OF|Rafael Correa|Ecuadorian\nR|WORKS_FOR|Rafael Correa|PAIS Alliance\nR|LOCATED_IN|PAIS Alliance|Ecuador\nR|LOCATED_IN|PAIS Alliance|Ecuadorian\nR|FOUNDED_BY|PAIS Alliance|Rafael Correa",
+  "prompt_tokens": 1206,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 2831,
+  "reported_cost_usd": 0.001689,
+  "recorded_at": "2026-12-10T12:42:35.716133+00:00"
+}

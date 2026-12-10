@@ -1,0 +1,13 @@
+{
+  "key": "afa7c9dd88ea12d3e207a13c1e8a2065464cc3bac09f2c67c15ab3ea06ba3587",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ecbaa163b966f34773ee8b4d8dae476f70d0aa620939339221a4cf09f1a6da8a",
+  "content": "Reasoning:\n- Entities: Marilyn Manson (Person/Band), Sneaker Pimps (Organization), American (Location), British (Location), Twiggy Ramirez (Person), Sean Beavan (Person), Kelli Ali (Person), Jonathan Glazer (Person), Radiohead (Organization), Matthew Rolston (Person).\n- Marilyn Manson is both a Person and a Band; per schema, Person is prioritized for the individual, but the text refers to the \"American rock band Marilyn Manson\". I will treat Marilyn Manson as a Person who is also the namesake of the band.\n- Coreference: \"Manson\" in S2, S5, S8, S10 refers to Marilyn Manson. \"His\" in S8 refers to Jonathan Glazer. \"The band\" in S7 refers to Marilyn Manson (band).\n- Geographic/Nationality: American (USA), British (UK). Marilyn Manson (band) is American. Sneaker Pimps is British.\n\nOutput:\nE|Person|Marilyn Manson; Manson\nE|Organization|Marilyn Manson\nE|Organization|Sneaker Pimps\nE|Location|American\nE|Location|British\nE|Person|Twiggy Ramirez\nE|Person|Sean Beavan\nE|Person|Kelli Ali\nE|Person|Jonathan Glazer\nE|Organization|Radiohead\nE|Person|Matthew Rolston\nR|LOCATED_IN|Marilyn Manson|American\nR|LOCATED_IN|Sneaker Pimps|British\nR|WORKS_FOR|Marilyn Manson|Marilyn Manson\nR|WORKS_FOR|Twiggy Ramirez|Marilyn Manson\nR|WORKS_FOR|Kelli Ali|Sneaker Pimps\nR|CITIZEN_OF|Marilyn Manson|American\nR|CITIZEN_OF|Twiggy Ramirez|American\nR|CITIZEN_OF|Kelli Ali|British",
+  "prompt_tokens": 1326,
+  "cached_tokens": 0,
+  "completion_tokens": 407,
+  "latency_ms": 2850,
+  "reported_cost_usd": 0.001884,
+  "recorded_at": "2026-12-10T12:42:35.742914+00:00"
+}

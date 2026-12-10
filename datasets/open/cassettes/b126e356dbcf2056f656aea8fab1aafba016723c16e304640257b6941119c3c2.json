@@ -1,0 +1,13 @@
+{
+  "key": "b126e356dbcf2056f656aea8fab1aafba016723c16e304640257b6941119c3c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "27376cd17572c98c8c893cf67a07d3dd6e87ae6cdc6b39853a53e104607ec3b2",
+  "content": "Reasoning:\n- Entities: Boljoon (Location), Cebu (Location), Philippines (Location), Alcoy (Location), Malabuyoc (Location), Cebu Strait (Location), Oslob (Location), Boljoon Church (Organization), UNESCO (Organization).\n- Geographic containment: Boljoon is in Cebu, which is in the Philippines. Alcoy, Malabuyoc, and Oslob are also in Cebu/Philippines.\n- Organization locations: Boljoon Church is located in Boljoon. UNESCO is an international organization, but the context links the church to the Philippines.\n- Coreference: \"Boljo-on\" and \"Old Centre of Boljoon\" refer to the location Boljoon.\n\nOutput:\nE|Location|Boljoon|Boljo-on; Old Centre of Boljoon\nE|Location|Cebu\nE|Location|Philippines\nE|Location|Alcoy\nE|Location|Malabuyoc\nE|Location|Cebu Strait\nE|Location|Oslob\nE|Organization|Boljoon Church\nE|Organization|UNESCO\nR|WITHIN|Boljoon|Cebu\nR|WITHIN|Boljoon|Philippines\nR|WITHIN|Cebu|Philippines\nR|WITHIN|Alcoy|Cebu\nR|WITHIN|Alcoy|Philippines\nR|WITHIN|Malabuyoc|Cebu\nR|WITHIN|Malabuyoc|Philippines\nR|WITHIN|Oslob|Cebu\nR|WITHIN|Oslob|Philippines\nR|LOCATED_IN|Boljoon Church|Boljoon\nR|LOCATED_IN|Boljoon Church|Philippines",
+  "prompt_tokens": 1135,
+  "cached_tokens": 0,
+  "completion_tokens": 347,
+  "latency_ms": 4836,
+  "reported_cost_usd": 0.0016085,
+  "recorded_at": "2026-12-10T12:42:54.692913+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "63eabd2cfe641bbdd32bcaf66b4acff244c623d33ca766be2a6daf09cf94bfc8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fda44c2875470de955cf490ff72b1e4e574928fe60bea5727684462a78749245",
+  "content": "Reasoning:\n- Entities: Tessellate AI (Organization), Berlin (Location), WeaveML (Product), Jonas Weber (Person), Project Loom (Project), Amara Okafor (Person).\n- Jonas Weber is CEO of Tessellate AI (WORKS_FOR).\n- Tessellate AI is based in Berlin (LOCATED_IN) and develops WeaveML (DEVELOPS).\n- Project Loom is an initiative of Tessellate AI (PART_OF) and is led by Amara Okafor (LEADS).\n- Project Loom uses WeaveML (USES).\n\nOutput:\nE|Organization|Tessellate AI\nE|Location|Berlin\nE|Product|WeaveML\nE|Person|Jonas Weber\nE|Project|Project Loom\nE|Person|Amara Okafor\nR|LOCATED_IN|Tessellate AI|Berlin\nR|DEVELOPS|Tessellate AI|WeaveML\nR|WORKS_FOR|Jonas Weber|Tessellate AI\nR|PART_OF|Project Loom|Tessellate AI\nR|LEADS|Amara Okafor|Project Loom\nR|USES|Project Loom|WeaveML",
+  "prompt_tokens": 966,
+  "cached_tokens": 0,
+  "completion_tokens": 251,
+  "latency_ms": 2735,
+  "reported_cost_usd": 0.001236,
+  "recorded_at": "2026-12-10T13:05:20.703136+00:00"
+}

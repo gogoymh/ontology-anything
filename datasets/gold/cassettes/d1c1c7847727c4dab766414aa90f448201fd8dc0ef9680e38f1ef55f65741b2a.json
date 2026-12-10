@@ -1,0 +1,13 @@
+{
+  "key": "d1c1c7847727c4dab766414aa90f448201fd8dc0ef9680e38f1ef55f65741b2a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3ca8e5db72f595bb3dc1b092d419b617e9f84ba3ed38d37133ee670fb289cd03",
+  "content": "E|Organization|누리데이터\nE|Location|광주\nE|Person|정민서\nE|Project|프로젝트 은하\nE|Product|별빛DB\nR|LOCATED_IN|누리데이터|광주\nR|WORKS_FOR|정민서|누리데이터\nR|LEADS|정민서|프로젝트 은하\nR|PART_OF|프로젝트 은하|누리데이터\nR|USES|프로젝트 은하|별빛DB\nR|DEVELOPS|누리데이터|별빛DB",
+  "prompt_tokens": 1010,
+  "cached_tokens": 0,
+  "completion_tokens": 123,
+  "latency_ms": 1489,
+  "reported_cost_usd": 0.000874,
+  "recorded_at": "2026-12-10T13:05:18.932910+00:00"
+}

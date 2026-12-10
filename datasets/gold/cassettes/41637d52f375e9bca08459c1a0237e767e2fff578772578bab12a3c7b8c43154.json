@@ -1,0 +1,13 @@
+{
+  "key": "41637d52f375e9bca08459c1a0237e767e2fff578772578bab12a3c7b8c43154",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3131541f802ce070ee9de07e261ba4402e368cdbef63a2f7d79a5da8fccdc39",
+  "content": "Reasoning:\n* Entities: Kite Payments (Organization), Nairobi (Location), KiteWallet (Product), Wanjiru Mwangi (Person), Project Savanna (Project).\n* S2: Kite Payments is LOCATED_IN Nairobi.\n* S3: Kite Payments DEVELOPS KiteWallet.\n* S4: Wanjiru Mwangi WORKS_FOR Kite Payments.\n* S5: Wanjiru Mwangi LEADS Project Savanna; Project Savanna is PART_OF Kite Payments; Project Savanna USES KiteWallet.\n\nOutput:\nE|Organization|Kite Payments\nE|Location|Nairobi\nE|Product|KiteWallet\nE|Person|Wanjiru Mwangi\nE|Project|Project Savanna\nR|LOCATED_IN|Kite Payments|Nairobi\nR|DEVELOPS|Kite Payments|KiteWallet\nR|WORKS_FOR|Wanjiru Mwangi|Kite Payments\nR|LEADS|Wanjiru Mwangi|Project Savanna\nR|PART_OF|Project Savanna|Kite Payments\nR|USES|Project Savanna|KiteWallet",
+  "prompt_tokens": 911,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 9569,
+  "reported_cost_usd": 0.0011785,
+  "recorded_at": "2026-12-10T13:05:31.460007+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1159340d9f6bd64ea58a205319569d251eed1059475b7e8f95897d195300ed0d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "83324caa1bea26273dc7d01d7cc50da191b0c5439c7b43ec9c0396cb6bbf7dcd",
+  "content": "Reasoning: '경찰'은 정부 기관이므로 Organization; '박씨'에서 호칭 '씨'를 제거한 '박'; '김모(33)씨'에서 호칭과 나이를 제거한 '김모'.\nOutput:\nE|Organization|경찰\nE|Person|박\nE|Person|김모",
+  "prompt_tokens": 780,
+  "cached_tokens": 0,
+  "completion_tokens": 74,
+  "latency_ms": 2823,
+  "reported_cost_usd": 0.000612,
+  "recorded_at": "2026-12-10T12:43:12.991604+00:00"
+}

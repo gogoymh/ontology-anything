@@ -1,0 +1,13 @@
+{
+  "key": "bc47f92880b2e5ddf298794cff80424b6db1f1171628e1fe6c9fffc297f20fef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4a35a783a6ece66d272d4ba011e46461b11f730695c343edaed768092975f8cb",
+  "content": "Reasoning: '윤'은 성씨 단독 지칭 인명이므로 '선수'를 제거하여 추출; '인천유나이티드'는 스포츠 팀(Organization); '서초구', '경부고속도로', '만남의광장 휴게소'는 지명 및 도로명(Location).\nOutput:\nE|Person|윤\nE|Organization|인천유나이티드\nE|Location|서초구\nE|Location|경부고속도로\nE|Location|만남의광장 휴게소",
+  "prompt_tokens": 801,
+  "cached_tokens": 0,
+  "completion_tokens": 123,
+  "latency_ms": 1822,
+  "reported_cost_usd": 0.0007695,
+  "recorded_at": "2026-12-10T12:43:22.723557+00:00"
+}

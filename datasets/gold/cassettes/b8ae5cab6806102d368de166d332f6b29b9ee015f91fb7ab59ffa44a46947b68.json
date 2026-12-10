@@ -1,0 +1,13 @@
+{
+  "key": "b8ae5cab6806102d368de166d332f6b29b9ee015f91fb7ab59ffa44a46947b68",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "683b75a9242987246e880770d74b11d148f6f2e890816e5edb3c6b3ce77d7db9",
+  "content": "Reasoning:\n- Entities: Hannah Cho (Person), Quill Analytics (Organization), Project Mosaic (Project), InsightDeck (Product), Singapore (Location), Raj Mehta (Person).\n- Pronoun 'She' in S3 refers to Hannah Cho -> LEADS(Project Mosaic), WORKS_FOR(Quill Analytics).\n- Relationships: Project Mosaic is PART_OF Quill Analytics and USES InsightDeck.\n- Quill Analytics is LOCATED_IN Singapore and DEVELOPS InsightDeck.\n\nOutput:\nE|Person|Hannah Cho\nE|Organization|Quill Analytics\nE|Project|Project Mosaic\nE|Product|InsightDeck\nE|Location|Singapore\nE|Person|Raj Mehta\nR|WORKS_FOR|Hannah Cho|Quill Analytics\nR|LEADS|Hannah Cho|Project Mosaic\nR|PART_OF|Project Mosaic|Quill Analytics\nR|USES|Project Mosaic|InsightDeck\nR|DEVELOPS|Quill Analytics|InsightDeck\nR|LOCATED_IN|Quill Analytics|Singapore",
+  "prompt_tokens": 905,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2203,
+  "reported_cost_usd": 0.0011065,
+  "recorded_at": "2026-12-10T13:05:18.147316+00:00"
+}
