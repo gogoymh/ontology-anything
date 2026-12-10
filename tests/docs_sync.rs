@@ -29,7 +29,7 @@ fn readme_names_the_default_strategy_everywhere() {
             assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
         }
     }
-    if d == "grounded_v14" {
+    if d == "grounded_v15" || d == "grounded_v14" {
         assert!(readme.contains("**Media consensus (VLM path).**"));
         assert!(readme.contains("transcript-only"));
         assert!(readme.contains("third hearing"));
@@ -72,7 +72,7 @@ fn skill_names_the_default_strategy() {
     let skill = read("skills/ontology-anything/SKILL.md");
     assert!(skill.contains(&format!("The default strategy is `{d}`")));
     assert!(skill.contains(&format!("`{d}` by default")));
-    if d == "grounded_v14" {
+    if d == "grounded_v15" || d == "grounded_v14" {
         assert!(skill.contains("google/gemini-3-flash-preview"));
         assert!(skill.contains("typesafe/jev-1.14"));
         assert!(skill.contains("Jev Discourse Mode Router"));
@@ -110,7 +110,7 @@ fn how_it_works_figure_shows_the_default_strategy() {
     let html = read("docs/how-it-works.html");
     assert!(html.contains(&format!("<h1>{d} <span>")));
     assert!(html.contains(&format!("(default strategy: {d})")));
-    if d == "grounded_v14" {
+    if d == "grounded_v15" || d == "grounded_v14" {
         for stage in [
             "Gemini 3 Flash · extract",
             "TypeSafe Jev · Decisions API",
@@ -273,8 +273,9 @@ fn docs_quote_the_recorded_open_benchmark_results() {
         f3(&by_cat["crossre"]["entities_relaxed"]["f1"]),
         f3(&by_cat["redfm"]["entities_relaxed"]["f1"]),
     );
+    let relaxed_plain = cells[9].replace("**", "");
     assert!(
-        cells[9].contains(&want_relaxed),
+        relaxed_plain.contains(&want_relaxed),
         "README Relaxed Ent F1 for {d} is `{}`, docs/open-benchmark.json says `{want_relaxed}`",
         cells[9]
     );

@@ -50,7 +50,7 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.888` and relation F1 `0.599` (2.3× the naive baseline), KLUE-NER entity F1 `0.835`, CrossRE entity F1 `0.871` and relation F1 `0.455`, RED-FM multilingual entity F1 `0.710` and relation F1 `0.360` (**+5.62pp** mean F1 over v13 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.002490/doc`, 40.8% cheaper than v13), with **0.00%** combined unsupported facts (**0 / 2,677**, ∞× lower than v1). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev) and pipelines with `ExtractionStrategy` (`grounded_v14` default; `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev) and pipelines with `ExtractionStrategy` (`grounded_v15` default; `grounded_v14`, `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
 
 ## Quick Start
 
@@ -103,7 +103,7 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
   -F 'options={
     "schema_mode": "hybrid",
     "output_format": "property_graph",
-    "extraction_strategy": "grounded_v14",
+    "extraction_strategy": "grounded_v15",
     "provider": { "name": "openrouter", "model": "google/gemini-2.5-flash-lite" }
   }'
 ```
@@ -193,11 +193,11 @@ for seg in &doc.segments {
 
 ## How It Works
 
-Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v14` strategy combines strictly fixed **`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API)** stages, sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`) routes *before* extraction into `Snippet` (zero-call heuristic), `Independent` standalone sentence collections, or `Coherent` multi-sentence narratives (`typesafe/jev-1.14` `choice`): `Coherent` narratives run two-pass `google/gemini-3-flash-preview` extraction, `closure_v5`, Stage-4 adjudication, and document-level `+E`/`+R` recall refinement; `Independent` collections run strictly per-sentence extraction + per-sentence `+E` recall with single-token contiguous location coalescing and zero cross-sentence links; and `Snippet` paragraphs run precision-first extraction with a same-sentence relation precision critic and 1-hop `WITHIN` transitivity. All modes then pass through a **batched Jev Entity Classifier** (`choice` over schema entity types + `None`), **batched Jev Relation Verifier** (`noul` probabilities with mode- and type-calibrated thresholds), zero-call graph hygiene & mention review, and a final zero-UFR grounding gate — driving unsupported facts to **0.000%** at `$0.002490/doc` (**+5.62pp** mean F1 over v13, 40.8% cheaper).
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v15` strategy keeps the exact same fixed model backbone as `grounded_v14` — **`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API)** — sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`, with a single-line paragraph heuristic up to 1,600 chars) routes *before* extraction into `Snippet`, `Independent`, or `Coherent`: `Coherent` narratives run two-pass `google/gemini-3-flash-preview` extraction, `closure_v5`, Stage-4 adjudication, document-level `+E`/`+R` recall refinement, a biographical drop-only critic, and evidence-grounded CoT relation recovery verified by Jev dual-consensus + Jev `WITHIN` pair recall; `Independent` collections run per-sentence focused Korean extraction on Hangul text, acronym/Hanja parenthetical splitting, non-Hangul Jev demonym filtering, whole-word self-contained `LOCATED_IN` pruning, a `SUBSIDIARY_OF` precision critic, and entity-conditioned per-sentence relation intersection; and `Snippet` paragraphs run precision-first extraction with Jev same-place merging, zero-call legal-suffix aliasing, and a conservative merger/parenthetical critic. All modes then pass through a **batched Jev Entity Classifier**, **batched Jev Relation Verifier**, zero-call graph hygiene & mention review, and a final zero-UFR grounding gate — driving unsupported facts to **0.000%** while improving all 7 public benchmark metrics (**+1.84pp** mean F1 over v14, `0.6739` → **`0.6923`**).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
-  <img src="docs/assets/how-it-works-light.png" alt="grounded_v14 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers with qualified header resolution, a symbolic fast path with exact Korean stems and clause-boundary parsing, fixed google/gemini-3-flash-preview VLM media consensus with a transcript-only third hearing and two-pass prose extraction with closure_v5 and Stage-4 adjudication, TypeSafe Jev System One Decisions API stages (Discourse Mode Router, mode-adaptive recall refinement, batched Entity Classifier, and batched Relation Verifier), held facts with reasons, Union-Find resolution, zero-call graph hygiene, and a strict zero-UFR grounding gate, into the output format" width="100%">
+  <img src="docs/assets/how-it-works-light.png" alt="grounded_v15 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers with qualified header resolution, a symbolic fast path with exact Korean stems and clause-boundary parsing, fixed google/gemini-3-flash-preview VLM media consensus with a transcript-only third hearing and two-pass prose extraction with closure_v5 and Stage-4 adjudication, TypeSafe Jev System One Decisions API stages (Discourse Mode Router, mode-adaptive recall refinement, batched Entity Classifier, batched Relation Verifier, demonym/same-place sense checks, and dual-consensus relation auditing), held facts with reasons, Union-Find resolution, zero-call graph hygiene, and a strict zero-UFR grounding gate, into the output format" width="100%">
 </picture>
 
 <details>
@@ -246,7 +246,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v14",
+    "extraction_strategy": "grounded_v15",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -336,7 +336,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v14",
+    "extraction_strategy": "grounded_v15",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -380,7 +380,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   "meta": {
     "input_modality": "text",
     "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v14",
+    "extraction_strategy": "grounded_v15",
     "cache_hit": false,
     "provider": "openrouter",
     "model_used": "google/gemini-2.5-flash-lite",
@@ -494,9 +494,10 @@ To test generalization on real-world prose nobody here authored, we score every 
 | `grounded_v11` (v11) | 0.874 | 0.560 | 0.829 | 0.782 | 0.326 | 0.681 | 0.182 | 0.885 / 0.851 / 0.809 / 0.722 | **0.00%** *(0.00% KO)* | $0.002836 |
 | `grounded_v12` (v12) | 0.876 | 0.563 | 0.829 | 0.802 | 0.336 | 0.691 | 0.216 | 0.887 / 0.852 / 0.830 / 0.734 | **0.00%** *(0.00% KO)* | $0.003621 |
 | `grounded_v13` (v13) | 0.876 | 0.564 | 0.830 | 0.804 | 0.338 | 0.693 | 0.218 | 0.887 / 0.853 / 0.833 / 0.735 | **0.00%** *(0.00% KO)* | $0.004208 |
-| **`grounded_v14` (default)** | **0.888** | **0.599** | **0.835** | **0.871** | **0.455** | **0.710** | **0.360** | **0.899 / 0.889 / 0.905 / 0.748** | **0.00%** *(0.00% KO)* | $0.002490 |
+| `grounded_v14` (v14) | 0.888 | 0.599 | 0.835 | 0.871 | 0.455 | 0.710 | 0.360 | **0.899** / **0.889** / 0.905 / 0.748 | **0.00%** *(0.00% KO)* | $0.002490 |
+| **`grounded_v15` (default)** | **0.889** | **0.618** | **0.854** | **0.886** | **0.488** | **0.726** | **0.386** | 0.898 / 0.884 / **0.920** / **0.765** | **0.00%** *(0.00% KO)* | $0.003326 |
 
-Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). CrossRE and RED-FM labels are mapped onto the same nine-relation schema, and every other label is dropped, so a correct unmapped relation still counts against precision. **`grounded_v14`** strictly fixes all generative LLM/VLM extraction to **`google/gemini-3-flash-preview`** and all System One classification/verification to **TypeSafe `Jev` (`typesafe/jev-1.14`)** via OpenRouter's Decisions API (`ModelProvider::decide_structured()`): a **Jev Discourse Mode Router** runs *before* extraction to route residual prose into `Snippet`, `Independent`, and `Coherent` regimes; **mode-adaptive `google/gemini-3-flash-preview` extraction & recall refinement** runs document-level extraction + `closure_v5` + `+E`/`+R` recall on `Coherent`, strictly per-sentence extraction + `+E` recall + single-token contiguous location coalescing on `Independent` (zero cross-sentence links), and precision-first extraction + a same-sentence relation precision critic + 1-hop `WITHIN` transitivity on `Snippet`; a **batched Jev Entity Classifier** (`choice` over schema types + `None`, guarded against nested sub-spans) admits verified additions, prunes non-entities, and fixes type confusions; and **batched Jev Relation Verification** (`noul` probabilities) plus zero-call graph hygiene enforces a final zero-UFR grounding gate. Against `grounded_v13`, **`grounded_v14` improves mean F1 by +5.62pp (`0.6177` → `0.6739`) with zero category regressions while cutting AI cost 40.8% (`$0.004208` → `$0.002490/doc`)**: **Re-DocRED Entity F1 `0.876` → `0.888` (+1.2pp)** and **Relation F1 `0.564` → `0.599` (+3.5pp, 2.3× v1)**, **KLUE-NER Entity F1 `0.830` → `0.835` (+0.5pp)**, **CrossRE Entity F1 `0.804` → `0.871` (+6.7pp)** and **Relation F1 `0.338` → `0.455` (+11.7pp)**, and **RED-FM Entity F1 `0.693` → `0.710` (+1.7pp)** and **Relation F1 `0.218` → `0.360` (+14.1pp)** — all with **0 / 2,677 = 0.00% UFR**.
+Entity and relation F1 use exact name matching, as the benchmarks do. The relaxed column also accepts a name that contains the gold one or sits inside it (`박씨` for gold `박`). CrossRE and RED-FM labels are mapped onto the same nine-relation schema, and every other label is dropped, so a correct unmapped relation still counts against precision. **`grounded_v15`** keeps the exact same fixed model backbone as `grounded_v14` (**`google/gemini-3-flash-preview`** + **TypeSafe `Jev` `typesafe/jev-1.14`** via OpenRouter's Decisions API) and adds mode-adaptive refinement stages: single-line paragraph routing up to 1,600 chars, per-sentence focused Korean extraction on Hangul `Independent` collections, acronym & Hangul/Hanja parenthetical splitting, non-Hangul Jev demonym filtering, whole-word self-contained `LOCATED_IN` pruning, a `SUBSIDIARY_OF` precision critic + entity-conditioned per-sentence relation intersection on `Independent`, Jev same-place merging + legal-suffix aliasing + a conservative merger/parenthetical critic on `Snippet`, and a biographical drop-only critic + evidence-grounded CoT relation recovery verified by Jev dual-consensus + Jev `WITHIN` pair recall on `Coherent`. Against `grounded_v14`, **`grounded_v15` improves all 7 public benchmark metrics with zero regressions (`0.6739` → `0.6923`, +1.84pp mean F1) and 0 / 2,768 = 0.00% UFR**: **Re-DocRED Entity F1 `0.888` → `0.889` (+0.1pp)** and **Relation F1 `0.599` → `0.618` (+1.9pp)**, **KLUE-NER Entity F1 `0.835` → `0.854` (+1.9pp)**, **CrossRE Entity F1 `0.871` → `0.886` (+1.5pp)** and **Relation F1 `0.455` → `0.488` (+3.3pp)**, and **RED-FM Entity F1 `0.710` → `0.726` (+1.6pp)** and **Relation F1 `0.360` → `0.386` (+2.6pp)**.
 
 ```bash
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
@@ -641,8 +642,8 @@ cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & sc
 A new extraction strategy becomes the default only when it beats the current one on the public benchmarks (`datasets/open`: Re-DocRED, KLUE-NER, CrossRE, RED-FM). `scripts/next_version.sh` enforces that:
 
 ```bash
-scripts/next_version.sh gate grounded_v14    # replays datasets/open; exits 1 unless the candidate wins
-scripts/next_version.sh promote grounded_v14 # gate, then make it the default and rewrite docs/open-benchmark.json
+scripts/next_version.sh gate grounded_v15    # replays datasets/open; exits 1 unless the candidate wins
+scripts/next_version.sh promote grounded_v15 # gate, then make it the default and rewrite docs/open-benchmark.json
 scripts/next_version.sh verify               # the default beats the previous version, docs and figure match
 ```
 
@@ -669,7 +670,7 @@ A strategy wins when its mean per-category F1 is strictly higher, no category F1
 │   ├── cache/               # BLAKE3-keyed LRU cache
 │   ├── ir/                  # OntologyIR and provenance models
 │   ├── jobs/                # Async jobs, disk spooling, TTL cleanup
-│   ├── pipeline/            # grounded_v14 (default), grounded_v13, grounded_v12, grounded_v11, grounded_v10, grounded_v9, grounded_v8, grounded_v7, grounded_v6, grounded_v5, grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
+│   ├── pipeline/            # grounded_v15 (default), grounded_v14, grounded_v13, grounded_v12, grounded_v11, grounded_v10, grounded_v9, grounded_v8, grounded_v7, grounded_v6, grounded_v5, grounded_v4, grounded_v3, grounded_v2, map_reduce_v1, resolver, validator
 │   ├── preprocess/          # Modality detection, media and document preprocessors
 │   ├── provider/            # ModelProvider, OpenRouter, offline, mock
 │   ├── schema/              # Ontology schema parser

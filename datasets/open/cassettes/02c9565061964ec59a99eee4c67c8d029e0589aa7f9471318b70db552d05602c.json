@@ -1,0 +1,13 @@
+{
+  "key": "02c9565061964ec59a99eee4c67c8d029e0589aa7f9471318b70db552d05602c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cef320e930900327528601e740587c0066b643741e93640468d5b3e3a9233fe",
+  "content": "E|Organization|Bell System\nE|Location|USA\nE|Location|Canada\nE|Location|North American\nE|Location|United Kingdom\nR|LOCATED_IN|Bell System|USA\nR|LOCATED_IN|Bell System|Canada\nR|WITHIN|USA|North American\nR|WITHIN|Canada|North American",
+  "prompt_tokens": 1011,
+  "cached_tokens": 0,
+  "completion_tokens": 76,
+  "latency_ms": 1494,
+  "reported_cost_usd": 0.0007335,
+  "recorded_at": "2026-12-10T02:46:16.326516+00:00"
+}

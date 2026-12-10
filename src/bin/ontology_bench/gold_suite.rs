@@ -1721,7 +1721,7 @@ fn ablations(a: &Args) {
     write_json(&PathBuf::from(OUT_DIR).join("ablations.json"), &rows);
 }
 
-const COMPARE_STRATEGIES: [&str; 14] = [
+const COMPARE_STRATEGIES: [&str; 15] = [
     "map_reduce_v1",
     "grounded_v2",
     "grounded_v3",
@@ -1736,6 +1736,7 @@ const COMPARE_STRATEGIES: [&str; 14] = [
     "grounded_v12",
     "grounded_v13",
     "grounded_v14",
+    "grounded_v15",
 ];
 const COMPARE_PATH: &str = "docs/open-benchmark.json";
 

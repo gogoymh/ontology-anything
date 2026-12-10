@@ -1,0 +1,13 @@
+{
+  "key": "52fd74bac9e951310957da44f8ad0dcc107b9acc46702d5ad287c96edd3be94b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ac3fb9c2c056ebca25598e3038feedc04c4e271206a0d60ca63a96d490e9f975",
+  "content": "E|Person|윤\nE|Organization|인천유나이티드\nE|Location|서초구\nE|Location|경부고속도로\nE|Location|만남의광장 휴게소 주차장\nR|WORKS_FOR|윤|인천유나이티드\nR|WITHIN|만남의광장 휴게소 주차장|경부고속도로\nR|WITHIN|경부고속도로|서초구\nR|DIED_IN|윤|만남의광장 휴게소 주차장",
+  "prompt_tokens": 639,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 1739,
+  "reported_cost_usd": 0.0006975,
+  "recorded_at": "2026-12-10T02:59:35.999599+00:00"
+}
