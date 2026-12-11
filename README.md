@@ -11,15 +11,15 @@ with provenance for every fact, from one stateless Rust microservice.
 
 [![Rust](https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/) [![API](https://img.shields.io/badge/HTTP%20%2B%20gRPC-0ea5e9?style=for-the-badge)](#api) [![Modalities](https://img.shields.io/badge/Text%20%C2%B7%20Docs%20%C2%B7%20Image%20%C2%B7%20Audio%20%C2%B7%20Video-6366f1?style=for-the-badge)](#supported-inputs) [![License](https://img.shields.io/badge/License-Apache%202.0-d22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 
-[Quick Start](#quick-start) &nbsp;·&nbsp;
+[Quick&nbsp;Start](#quick-start) &nbsp;·&nbsp;
 [Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
 [Inputs](#supported-inputs) &nbsp;·&nbsp;
-[How It Works](#how-it-works) &nbsp;·&nbsp;
-[Swap Anything](#swap-anything) &nbsp;·&nbsp;
-[Output Formats](#output-formats) &nbsp;·&nbsp;
+[How&nbsp;It&nbsp;Works](#how-it-works) &nbsp;·&nbsp;
+[Swap](#swap-anything) &nbsp;·&nbsp;
+[Formats](#output-formats) &nbsp;·&nbsp;
 [Benchmarks](#benchmarks) &nbsp;·&nbsp;
 [API](#api) &nbsp;·&nbsp;
-[Extend It](#extend-it)
+[Extend](#extend-it)
 
 </div>
 

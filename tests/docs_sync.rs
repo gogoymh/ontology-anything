@@ -530,7 +530,7 @@ fn readme_sells_swappable_algorithms_and_formats() {
             .unwrap_or_else(|| panic!("no {start}"));
         rest.split("\n## ").next().unwrap().to_string()
     };
-    assert!(readme.contains("[Swap Anything](#swap-anything)"));
+    assert!(readme.contains("[Swap](#swap-anything)"));
     let swap = section("\n## Swap Anything\n");
     let highlights = section("\n## Highlights\n");
     let algo_row = highlights
