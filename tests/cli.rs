@@ -327,6 +327,12 @@ fn skill_install_supports_each_agent_and_all() {
         ("agents", ".agents/skills/ontology-anything/SKILL.md"),
         ("claude", ".claude/skills/ontology-anything/SKILL.md"),
         ("codex", ".codex/skills/ontology-anything/SKILL.md"),
+        (
+            "antigravity",
+            ".gemini/config/skills/ontology-anything/SKILL.md",
+        ),
+        ("grok", ".grok/skills/ontology-anything/SKILL.md"),
+        ("muse", ".muse/skills/ontology-anything/SKILL.md"),
         ("cursor", ".cursor/skills/ontology-anything/SKILL.md"),
         ("gemini", ".gemini/skills/ontology-anything/SKILL.md"),
         (
@@ -894,4 +900,141 @@ fn pin_models_flag_is_listed_in_help() {
     let help = String::from_utf8_lossy(&out.stdout);
     assert!(help.contains("--pin-models"), "{help}");
     assert!(help.contains("--model"));
+}
+
+#[test]
+fn skill_install_detects_antigravity_grok_muse() {
+    let expected = std::fs::read_to_string("skills/ontology-anything/SKILL.md").unwrap();
+    let home = tempfile::tempdir().unwrap();
+    let project = tempfile::tempdir().unwrap();
+    for dir in [".gemini/antigravity-cli", ".grok", ".muse"] {
+        std::fs::create_dir_all(home.path().join(dir)).unwrap();
+    }
+    let out = bin()
+        .current_dir(project.path())
+        .args(["skill", "install"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    for rel in [
+        ".agents/skills/ontology-anything/SKILL.md",
+        ".gemini/config/skills/ontology-anything/SKILL.md",
+        ".grok/skills/ontology-anything/SKILL.md",
+        ".muse/skills/ontology-anything/SKILL.md",
+    ] {
+        assert_eq!(
+            std::fs::read_to_string(home.path().join(rel)).unwrap(),
+            expected,
+            "{rel}"
+        );
+    }
+
+    let out = bin()
+        .current_dir(project.path())
+        .args(["doctor", "--json"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    let checks: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(checks[3]["name"], "agent_skill");
+    assert_eq!(checks[3]["ok"], true);
+    let detail = checks[3]["detail"].as_str().unwrap();
+    for dir in [".gemini/config/skills", ".grok/skills", ".muse/skills"] {
+        assert!(detail.contains(dir), "doctor misses {dir}: {detail}");
+    }
+
+    // Project installs for every agent write the shared `.agents/skills` folder once.
+    let out = bin()
+        .current_dir(project.path())
+        .args(["skill", "install", "--project", "--agent", "all"])
+        .env("HOME", home.path())
+        .env("USERPROFILE", home.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert_eq!(stdout.matches(".agents/skills/").count(), 1, "{stdout}");
+    for rel in [".grok/skills", ".muse/skills"] {
+        assert!(project
+            .path()
+            .join(rel)
+            .join("ontology-anything/SKILL.md")
+            .exists());
+    }
+}
+
+/// Agents the user ranks first, in order; every other agent follows.
+const AGENT_PRIORITY: [&str; 5] = ["claude", "codex", "antigravity", "grok", "muse"];
+
+fn priority_prefix_holds(found: &[String], what: &str) {
+    assert!(found.len() > AGENT_PRIORITY.len(), "{what}: {found:?}");
+    assert_eq!(&found[..AGENT_PRIORITY.len()], AGENT_PRIORITY, "{what}");
+}
+
+#[test]
+fn skill_help_lists_agents_in_priority_order() {
+    let out = bin().args(["skill", "install", "--help"]).output().unwrap();
+    assert!(out.status.success());
+    let help = String::from_utf8_lossy(&out.stdout);
+    let values = help
+        .lines()
+        .find_map(|l| l.split("[possible values: ").nth(1))
+        .map(|v| {
+            v.trim_end_matches(']')
+                .split(", ")
+                .map(String::from)
+                .collect::<Vec<_>>()
+        })
+        .or_else(|| {
+            // Long help lists one `- name: description` line per value.
+            let v: Vec<String> = help
+                .lines()
+                .filter_map(|l| l.trim().strip_prefix("- "))
+                .filter_map(|l| l.split(':').next())
+                .map(|s| s.trim().to_string())
+                .collect();
+            (!v.is_empty()).then_some(v)
+        })
+        .expect("agent values in help");
+    priority_prefix_holds(&values, "skill install --help");
+}
+
+#[test]
+fn readme_lists_agents_in_priority_order() {
+    let readme = std::fs::read_to_string("README.md").unwrap();
+    let rows: Vec<String> = readme
+        .lines()
+        .filter(|l| l.starts_with("| ") && l.contains("| `--agent "))
+        .filter_map(|l| l.split("`--agent ").nth(1))
+        .map(|s| s.split('`').next().unwrap().to_string())
+        .collect();
+    priority_prefix_holds(&rows, "README agent table");
+    for name in ["Google Antigravity", "xAI Grok", "Meta Muse"] {
+        assert!(
+            readme
+                .lines()
+                .any(|l| l.starts_with(&format!("| {name} |"))),
+            "README table misses {name}"
+        );
+    }
+    let example = readme
+        .lines()
+        .find(|l| l.contains("skill install --agent claude"))
+        .expect("install example for claude");
+    let listed: Vec<String> = example
+        .split("--agent ")
+        .nth(1)
+        .unwrap()
+        .split([' ', ',', '#'])
+        .filter(|s| !s.is_empty() && *s != "or")
+        .map(String::from)
+        .collect();
+    priority_prefix_holds(&listed, "README install example");
 }

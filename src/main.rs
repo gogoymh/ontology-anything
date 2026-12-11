@@ -84,12 +84,16 @@ enum SkillCmd {
 
 #[derive(Clone, Copy, ValueEnum)]
 enum AgentTarget {
-    /// Cross-agent Agent Skills standard (~/.agents/skills or .agents/skills)
-    Agents,
     /// Claude Code (~/.claude/skills or .claude/skills)
     Claude,
     /// OpenAI Codex (~/.codex/skills or .codex/skills)
     Codex,
+    /// Google Antigravity (~/.gemini/config/skills or .agents/skills)
+    Antigravity,
+    /// xAI Grok (~/.grok/skills or .grok/skills)
+    Grok,
+    /// Meta Muse (~/.muse/skills or .muse/skills)
+    Muse,
     /// Cursor (~/.cursor/skills or .cursor/skills)
     Cursor,
     /// Gemini CLI (~/.gemini/skills or .gemini/skills)
@@ -100,6 +104,8 @@ enum AgentTarget {
     Copilot,
     /// Windsurf (~/.codeium/windsurf/skills or .windsurf/skills)
     Windsurf,
+    /// Cross-agent Agent Skills standard (~/.agents/skills or .agents/skills)
+    Agents,
     /// Every supported agent folder
     All,
 }
@@ -110,6 +116,9 @@ impl AgentTarget {
             AgentTarget::Agents => Some(cli::SkillAgent::Agents),
             AgentTarget::Claude => Some(cli::SkillAgent::Claude),
             AgentTarget::Codex => Some(cli::SkillAgent::Codex),
+            AgentTarget::Antigravity => Some(cli::SkillAgent::Antigravity),
+            AgentTarget::Grok => Some(cli::SkillAgent::Grok),
+            AgentTarget::Muse => Some(cli::SkillAgent::Muse),
             AgentTarget::Cursor => Some(cli::SkillAgent::Cursor),
             AgentTarget::Gemini => Some(cli::SkillAgent::Gemini),
             AgentTarget::Opencode => Some(cli::SkillAgent::Opencode),
@@ -552,8 +561,14 @@ fn skill(cmd: SkillCmd) -> AnyResult<ExitCode> {
                     Some(target) => vec![target.to_skill_agent().unwrap().personal_dir(&home)],
                 }
             };
+            let mut done: Vec<PathBuf> = Vec::new();
             for dir in dirs {
+                // Antigravity shares `.agents/skills` with the Agent Skills standard.
+                if done.contains(&dir) {
+                    continue;
+                }
                 let path = cli::install_skill(&dir)?;
+                done.push(dir);
                 println!("installed {}", path.display());
             }
         }
