@@ -280,7 +280,7 @@ ontology-anything extract notes.txt --strategy ./my_algo.py -f auto_ontology_mcp
 | **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
 | **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `auto_ontology_mcp` |
 | **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `property_graph` unless the request names another |
-| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant. No strategy changes. |
+| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant and its `-f` value. HTTP and gRPC take it by name, and no strategy changes. |
 
 Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all three formats, offline, on every CI run.
 
