@@ -8,6 +8,7 @@ pub mod error;
 pub mod ir;
 pub mod jobs;
 pub mod metrics;
+pub mod ontologybench;
 pub mod pipeline;
 pub mod preprocess;
 pub mod provider;

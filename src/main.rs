@@ -45,6 +45,23 @@ enum Cmd {
     /// Install or print the agent skill (SKILL.md) for coding agents
     #[command(subcommand)]
     Skill(SkillCmd),
+    /// Build an Apache Ossie + EOB ontology (OntologyBench T1) from a data-lake folder
+    Ossie {
+        /// Data-lake unit folder (CSV, TSV, JSON, JSONL and Parquet files)
+        lake: PathBuf,
+        /// Unit name, used as the file prefix [default: the folder name]
+        #[arg(long)]
+        unit: Option<String>,
+        /// OntologyBench dataset recorded in the EOB source (bi-bench, fdabench, relbench, kramabench)
+        #[arg(long)]
+        dataset: Option<String>,
+        /// Output folder for <unit>.{semantic_model,ontology,mapping}.yaml
+        #[arg(short, long)]
+        out: PathBuf,
+        /// Log progress to stderr
+        #[arg(short, long)]
+        verbose: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -189,6 +206,16 @@ fn main() -> ExitCode {
             init_logs("warn", false);
             skill(cmd)
         }
+        Cmd::Ossie {
+            lake,
+            unit,
+            dataset,
+            out,
+            verbose,
+        } => {
+            init_logs(if verbose { "info" } else { "warn" }, false);
+            ossie(&lake, unit, dataset.as_deref(), &out)
+        }
     };
     match res {
         Ok(code) => code,
@@ -201,6 +228,25 @@ fn main() -> ExitCode {
 }
 
 type AnyResult<T> = Result<T, Box<dyn std::error::Error>>;
+
+fn ossie(
+    lake: &Path,
+    unit: Option<String>,
+    dataset: Option<&str>,
+    out: &Path,
+) -> AnyResult<ExitCode> {
+    use ontology_engine::ontologybench;
+    let unit = unit.unwrap_or_else(|| {
+        lake.file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "unit".into())
+    });
+    let docs = ontologybench::build_unit(lake, &unit, dataset)?;
+    for p in ontologybench::write_unit(&docs, &unit, out)? {
+        println!("{}", p.display());
+    }
+    Ok(ExitCode::SUCCESS)
+}
 
 /// Logs go to stderr so stdout stays clean JSON for pipes.
 fn init_logs(default_level: &str, json: bool) {

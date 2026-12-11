@@ -532,6 +532,21 @@ Entity and relation F1 use exact name matching, as the benchmarks do. The relaxe
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
 ```
 
+### OntologyBench T1 (data lake → Apache Ossie ontology)
+
+`ontology-anything ossie` turns a masked enterprise data lake (CSV, TSV, JSON, JSONL, Parquet) into the three-layer [Apache Ossie](https://github.com/apache/ossie) + EOB ontology that [OntologyBench](https://arxiv.org/abs/2612.10226v1) T1 asks for, with zero model calls. Every output passes the official Ossie validator and `check_eob.py`, and two runs are byte-identical. Scored by the official 11-metric scorer on 12 units (10 BI-Bench, RelBench `rel-f1`, KramaBench `legal`):
+
+| Objective | S (semantic) | M (mapping) | O (ontology) | BI-Bench | RelBench | KramaBench |
+|---:|---:|---:|---:|---:|---:|---:|
+| **0.400** | 0.407 | 0.481 | 0.313 | 0.469 | 0.679 | 0.052 |
+
+The comparison with the paper's 12 released builders on the same units, per-metric scores and known limits are in [docs/ontologybench-results.md](docs/ontologybench-results.md).
+
+```bash
+ontology-anything ossie eob-lake/relbench/rel-f1 --dataset relbench -o out/   # one unit
+scripts/ontologybench/run_t1.sh                                              # rebuild the lake and score every unit
+```
+
 ### Runtime, Scale & Stress Microbenchmarks (10 Suites)
 
 `cargo run --release --bin ontology_bench -- --check` on Apple M5 Max (offline deterministic provider, `simulated_ai_ms=5ms`):
