@@ -417,6 +417,8 @@ fn readme_badges_fit_on_one_line() {
     for banned in ["workflow/status", "Unsupported%20facts"] {
         assert!(!row.contains(banned), "badge row must not show {banned}");
     }
+}
+
 #[test]
 fn docs_describe_schema_driven_extraction_and_model_choice() {
     let readme = read("README.md");
