@@ -1,0 +1,13 @@
+{
+  "key": "f317e4660ecd85887575fdbce2981036e8083f7d5c249bd17b2dfdf1bcb069fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aeba11ac3051e2d20f689026916d8b96f7f20248b51e04d0b0e339d6374c00bc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"보수대연합\",\"properties\":{},\"aliases\":[],\"evidence\":\"보수대연합\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"미디어워치\",\"properties\":{},\"aliases\":[],\"evidence\":\"미디어워치\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"뉴욕주\",\"properties\":{},\"aliases\":[],\"evidence\":\"뉴욕주\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"부산시\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산시\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"사하구\",\"properties\":{},\"aliases\":[],\"evidence\":\"사하구\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"하단동\",\"properties\":{},\"aliases\":[],\"evidence\":\"하단동\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"산타바바라\",\"properties\":{},\"aliases\":[],\"evidence\":\"산타바바라\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"미국 일간 USA투데이 등 외신들은 28일(현지시간) 뉴욕주에서\"},{\"type\":\"상위_지역\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"부산시 사하구\"},{\"type\":\"상위_지역\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"사하구 하단동\"}]}",
+  "prompt_tokens": 1353,
+  "cached_tokens": 0,
+  "completion_tokens": 352,
+  "latency_ms": 2962,
+  "reported_cost_usd": 0.0017325,
+  "recorded_at": "2026-12-11T02:46:00.455446+00:00"
+}

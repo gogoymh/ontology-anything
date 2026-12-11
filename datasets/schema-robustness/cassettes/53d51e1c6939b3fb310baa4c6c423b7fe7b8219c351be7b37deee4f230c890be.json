@@ -1,0 +1,13 @@
+{
+  "key": "53d51e1c6939b3fb310baa4c6c423b7fe7b8219c351be7b37deee4f230c890be",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6800880bf0792b4546072c8f2757350f58d5074ac0a535947e5ad4c7919c8bb9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall) at the University of Chicago\"},{\"type\":\"PART_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"It is located in Chicago's Hyde Park community\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"}]}",
+  "prompt_tokens": 1270,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 3960,
+  "reported_cost_usd": 0.001778,
+  "recorded_at": "2026-12-11T02:41:56.734529+00:00"
+}

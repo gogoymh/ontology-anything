@@ -1,0 +1,13 @@
+{
+  "key": "1682f7a8b0985d9b1063bdc6508ed1b5966e711edd2918524504e425fce61b60",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "763872d0c2a9a7a8820517004a5b8c74f8d3df4d08bba4b3445afb7b26dd21d7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"based in the United States.\"},{\"id\":\"e3\",\"type\":\"CreativeWork\",\"name\":\"Of Pandas and People\",\"properties\":{},\"aliases\":[],\"evidence\":\"Of Pandas and People, a 1989 creationist textbook\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"Edwards v. Aguillard\",\"properties\":{},\"aliases\":[],\"evidence\":\"1987 United States Supreme Court's Edwards v. Aguillard decision\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"Kitzmiller v. Dover Area School District trial\",\"properties\":{},\"aliases\":[],\"evidence\":\"2005 Kitzmiller v. Dover Area School District trial\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Discovery Institute... based in the United States.\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Kitzmiller v. Dover Area School District trial in which U.S. District Judge John E. Jones III found\"}]}",
+  "prompt_tokens": 1820,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 2858,
+  "reported_cost_usd": 0.0019,
+  "recorded_at": "2026-12-11T02:58:15.754755+00:00"
+}

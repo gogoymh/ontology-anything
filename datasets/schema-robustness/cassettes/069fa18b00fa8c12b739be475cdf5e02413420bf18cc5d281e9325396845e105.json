@@ -1,0 +1,13 @@
+{
+  "key": "069fa18b00fa8c12b739be475cdf5e02413420bf18cc5d281e9325396845e105",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3de585df995e3e9d5e4da4c8c74d164448778b46c4d2e468cbf87375256a9464",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Consort Mei\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e2\",\"name\":\"Tang Dynasty\",\"properties\":{},\"type\":\"Organization\"},{\"id\":\"e3\",\"name\":\"Emperor Xuanzong\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e4\",\"name\":\"Jiang Caipin\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e5\",\"name\":\"Gao Lishi\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e6\",\"name\":\"Consort Wu\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e7\",\"name\":\"Yang Yuhuan\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e8\",\"name\":\"Li Mao\",\"properties\":{},\"type\":\"Person\"},{\"id\":\"e9\",\"name\":\"An Lushan Rebellion\",\"properties\":{},\"type\":\"Event\"},{\"id\":\"e10\",\"name\":\"Chang'an\",\"properties\":{},\"type\":\"Location\"},{\"id\":\"e11\",\"name\":\"Chengdu\",\"properties\":{},\"type\":\"Location\"}],\"relations\":[{\"evidence\":\"Consort Mei (died 755) was an imperial consort of the Chinese dynasty Tang Dynasty\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"WORKS_FOR\"},{\"evidence\":\"Consort Mei (died 755) was an imperial consort of the Chinese dynasty Tang Dynasty during the reign of Emperor Xuanzong of Tang.\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"WORKS_FOR\"},{\"evidence\":\"Consort Mei was initially selected by Gao Lishi, an eunuch official of Emperor Xuanzong\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"type\":\"WORKS_FOR\"},{\"evidence\":\"Emperor Xuanzong decided to bring Yang Guifei and his cortege along to flee from the capital Chang'an to Chengdu.\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"type\":\"HELD_IN\"},{\"evidence\":\"Emperor Xuanzong decided to bring Yang Guifei and his cortege along to flee from the capital Chang'an to Chengdu.\",\"source_id\":\"e3\",\"target_id\":\"e10\",\"type\":\"DIED_IN\"},{\"evidence\":\"Consort Mei was left behind then murdered during the rebellion.\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"PARTICIPATED_IN\"}]}",
+  "prompt_tokens": 1336,
+  "cached_tokens": 0,
+  "completion_tokens": 504,
+  "latency_ms": 13970,
+  "reported_cost_usd": 0.00218,
+  "recorded_at": "2026-12-11T02:58:25.501513+00:00"
+}

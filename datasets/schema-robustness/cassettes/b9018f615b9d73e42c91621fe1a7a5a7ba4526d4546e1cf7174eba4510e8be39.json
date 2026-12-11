@@ -1,0 +1,13 @@
+{
+  "key": "b9018f615b9d73e42c91621fe1a7a5a7ba4526d4546e1cf7174eba4510e8be39",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f75858035e0f2d02bbeef0343e29578a874e6505b543d3f269642f1a01242ed4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ozuna\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"portoricani\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Wisin\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myke Towers\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arcángel\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"statunitense\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cosculluela\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juanka\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"cantante statunitense Arcángel\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"cantanti portoricani Cosculluela\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e8\",\"target_id\":\"e2\",\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"}]}",
+  "prompt_tokens": 1145,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 3258,
+  "reported_cost_usd": 0.0018895,
+  "recorded_at": "2026-12-11T02:40:27.062417+00:00"
+}

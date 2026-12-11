@@ -1,0 +1,13 @@
+{
+  "key": "15896755fb1976732356295fe0a60f625434a25e963e06aeba1c01126c5b8e97",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cab8abd9fcc62047761ef80433eb646fcdaa1c3cb23facabcdc4ee6e823c45a3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"경남 진해\"},{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"국악예술단 단장을 맡아\"}]}",
+  "prompt_tokens": 1225,
+  "cached_tokens": 0,
+  "completion_tokens": 314,
+  "latency_ms": 3071,
+  "reported_cost_usd": 0.0015545,
+  "recorded_at": "2026-12-11T02:34:41.711304+00:00"
+}

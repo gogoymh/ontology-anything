@@ -1,0 +1,13 @@
+{
+  "key": "b79e349c9b809c5765b1c34bd801927ee31f3fd27e988c6b03ec4b28b4b7ff32",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b9be2517197c08557274379d49e4f410a0ede06642dd499e78c89dce67016247",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"Czech National Library (Národní knihovna Ceské republiky)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"Velislav the Canon\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Holy Roman Emperor\"],\"evidence\":\"Charles IV, Holy Roman Emperor\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of John I of Bohemia\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of John I of Bohemia and his son Charles IV\"}]}",
+  "prompt_tokens": 1172,
+  "cached_tokens": 0,
+  "completion_tokens": 301,
+  "latency_ms": 2276,
+  "reported_cost_usd": 0.001489,
+  "recorded_at": "2026-12-11T02:53:26.458008+00:00"
+}

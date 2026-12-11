@@ -1,0 +1,13 @@
+{
+  "key": "9a2065444cb49a38c1e91ea5a500eaff046e0deeff55248659a97d650afc674d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6819a1a0ad1c43ed3dff0fa4e3ef0cc7c5d10968ec2075306605d372b93a20e2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Jorge Herralde\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jorge Herralde\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Busqued\",\"properties\":{},\"aliases\":[],\"evidence\":\"Busqued\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Javier Cetarti\",\"properties\":{},\"aliases\":[],\"evidence\":\"Javier Cetarti\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Daniel Molina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Molina\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Duarte\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duarte\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Lapachito\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lapachito\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Chaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chaco\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Lapachito, provincia de Chaco\"},{\"type\":\"상위_지역\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Chaco, Argentina\"}]}",
+  "prompt_tokens": 1294,
+  "cached_tokens": 0,
+  "completion_tokens": 293,
+  "latency_ms": 2436,
+  "reported_cost_usd": 0.001526,
+  "recorded_at": "2026-12-11T02:47:39.631975+00:00"
+}

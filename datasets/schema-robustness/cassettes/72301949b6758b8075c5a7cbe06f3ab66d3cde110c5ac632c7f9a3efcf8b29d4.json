@@ -1,0 +1,13 @@
+{
+  "key": "72301949b6758b8075c5a7cbe06f3ab66d3cde110c5ac632c7f9a3efcf8b29d4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3067e4db6581a2f3ffe3c8247f6fccea7235b4b2370603f73ea52e985a5afa1a",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"장소\",\"name\":\"Derby\",\"properties\":{},\"aliases\":[],\"evidence\":\"Derby (' dər-bē) is a city in New Haven County, Connecticut, United States\"},{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"New Haven County\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Haven County\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Connecticut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connecticut\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"New Haven\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Haven, Connecticut\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Ansonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ansonia\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Shelton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shelton\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Orange\",\"properties\":{},\"aliases\":[],\"evidence\":\"Orange\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Seymour\",\"properties\":{},\"aliases\":[],\"evidence\":\"Seymour\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"Woodbridge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Woodbridge\"},{\"id\":\"e10\",\"type\":\"장소\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"},{\"id\":\"e11\",\"type\":\"장소\",\"name\":\"Derby, England\",\"properties\":{},\"aliases\":[],\"evidence\":\"Derby, England\"},{\"id\":\"e12\",\"type\":\"조직\",\"name\":\"Shore Line Trolley Museum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shore Line Trolley Museum\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"evidence\":\"Derby (' dər-bē) is a city in New Haven County\"},{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"New Haven County, Connecticut\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Connecticut, United States\"},{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"New Haven, Connecticut\"},{\"type\":\"상위_지역\",\"source_id\":\"e11\",\"target_id\":\"e10\",\"evidence\":\"Derby, England\"}]}",
+  "prompt_tokens": 1382,
+  "cached_tokens": 0,
+  "completion_tokens": 545,
+  "latency_ms": 4368,
+  "reported_cost_usd": 0.002326,
+  "recorded_at": "2026-12-11T02:45:15.684891+00:00"
+}

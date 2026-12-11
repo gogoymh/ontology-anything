@@ -597,3 +597,85 @@ fn readme_intro_leads_with_what_an_ontology_is_for() {
         "README intro should name knowledge graph, then agent memory, then RAG"
     );
 }
+
+/// The README's schema robustness table and the full table in
+/// `docs/benchmark-results.md` quote `docs/schema-robustness.json`, the file
+/// `ontology_bench --schema-robustness --check --write-results` writes.
+#[test]
+fn docs_quote_the_recorded_schema_robustness_results() {
+    let report: serde_json::Value =
+        serde_json::from_str(&read("docs/schema-robustness.json")).expect("valid JSON");
+    let readme = read("README.md");
+    let section = readme
+        .split("### Seven Ways to Write the Schema")
+        .nth(1)
+        .and_then(|s| s.split("\n### ").next())
+        .expect("README.md has the schema robustness section");
+    let results = read("docs/benchmark-results.md");
+    let full = results
+        .split("## 0-schema.")
+        .nth(1)
+        .and_then(|s| s.split("\n## ").next())
+        .expect("docs/benchmark-results.md has the 0-schema section");
+    let f3 = |v: &serde_json::Value| format!("{:.3}", v.as_f64().unwrap());
+    let mut rows = vec![report["reference"].clone()];
+    rows.extend(report["variants"].as_array().unwrap().iter().cloned());
+    assert!(
+        rows.len() >= 7,
+        "reference plus at least six schema variants"
+    );
+    for row in &rows {
+        let id = row["id"].as_str().unwrap();
+        let ent = f3(&row["entities"]["f1"]);
+        let rel = f3(&row["relations"]["f1"]);
+        let ufr = format!("{:.2}%", row["ufr"].as_f64().unwrap() * 100.0);
+        let breaks = row["schema_violations"].to_string();
+        let line = section
+            .lines()
+            .find(|l| {
+                l.starts_with('|')
+                    && if id == "tuned_reference" {
+                        l.contains("*reference:*")
+                    } else {
+                        l.starts_with(&format!("| `{id}` |"))
+                    }
+            })
+            .unwrap_or_else(|| panic!("README schema robustness table has no row for {id}"));
+        let cells: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
+        assert_eq!(
+            &cells[2..6],
+            &[ent.as_str(), rel.as_str(), ufr.as_str(), breaks.as_str()],
+            "README row for {id} drifts from docs/schema-robustness.json"
+        );
+        let full_line = full
+            .lines()
+            .find(|l| l.starts_with(&format!("| `{id}` |")))
+            .unwrap_or_else(|| {
+                panic!("docs/benchmark-results.md 0-schema table has no row for {id}")
+            });
+        for want in [&ent, &rel] {
+            assert!(
+                full_line.contains(&format!("/ {want} |")),
+                "docs/benchmark-results.md row for {id} lacks F1 {want}"
+            );
+        }
+    }
+    for (key, label) in [("entity_f1", "entity"), ("relation_f1", "relation")] {
+        let s = &report[key];
+        let spread = format!("{:.1}", s["spread"].as_f64().unwrap() * 100.0);
+        let share = format!(
+            "{:.1}%",
+            s["worst_share_of_canonical"].as_f64().unwrap() * 100.0
+        );
+        for (doc, text) in [("README.md", section), ("docs/benchmark-results.md", full)] {
+            assert!(
+                text.contains(&spread),
+                "{doc} lacks the {label} F1 spread {spread}"
+            );
+            assert!(
+                text.contains(&share),
+                "{doc} lacks the {label} worst share {share}"
+            );
+        }
+    }
+}

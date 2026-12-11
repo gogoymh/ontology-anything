@@ -1,0 +1,13 @@
+{
+  "key": "763dc257c4d4a47975604a05bcf49f5029b66045f491d5e2d0d069a6572f4cf1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e0fcdfa383a13c9f6acc76d4ef0788dae0ff1284ec9e4e72c4064e1dcdfaecff",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"australiano\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Nick Launay\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nick Launay\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"grupo australiano de rock INXS\"}]}",
+  "prompt_tokens": 1203,
+  "cached_tokens": 0,
+  "completion_tokens": 185,
+  "latency_ms": 1561,
+  "reported_cost_usd": 0.0011565,
+  "recorded_at": "2026-12-11T02:47:38.757292+00:00"
+}

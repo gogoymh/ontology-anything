@@ -1,0 +1,13 @@
+{
+  "key": "7612ef4a66659890f86d357d9a5aa051be465c26e6a546d22f7700f5c83e7586",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "78fdc594e2d84b1d94ca2c46529c46d3e9dedd46672cf3371968a05b61af08b9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Don Quixote\",\"properties\":{},\"aliases\":[],\"evidence\":\"Don Quixote\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Robinson Crusoe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Robinson Crusoe\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Kim Stanley Robinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kim Stanley Robinson\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"The Years of Rice and Salt\",\"properties\":{},\"aliases\":[]},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Europe\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"H. G. Wells\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. G. Wells\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"Growth of the Soil\",\"properties\":{},\"aliases\":[],\"evidence\":\"Growth of the Soil\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Hamsun\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamsun\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"Nobel Prize in Literature\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nobel Prize in Literature\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"C. S. Lewis\",\"properties\":{},\"aliases\":[],\"evidence\":\"C. S. Lewis\"},{\"id\":\"e11\",\"type\":\"CreativeWork\",\"name\":\"Draumkvedet\",\"properties\":{},\"aliases\":[],\"evidence\":\"Draumkvedet\"},{\"id\":\"e12\",\"type\":\"CreativeWork\",\"name\":\"Poetic Edda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Poetic Edda\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Kim Stanley Robinson' s novel, The Years of Rice and Salt\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"Hamsun was awarded the Nobel Prize in Literature\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"C. S. Lewis even nominated him for the Nobel Prize in Literature\"}]}",
+  "prompt_tokens": 1475,
+  "cached_tokens": 0,
+  "completion_tokens": 479,
+  "latency_ms": 3571,
+  "reported_cost_usd": 0.0021745,
+  "recorded_at": "2026-12-11T03:00:22.808387+00:00"
+}

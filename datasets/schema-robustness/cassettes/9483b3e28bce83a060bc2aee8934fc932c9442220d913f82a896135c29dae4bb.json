@@ -1,0 +1,13 @@
+{
+  "key": "9483b3e28bce83a060bc2aee8934fc932c9442220d913f82a896135c29dae4bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3c871bb7c033cbe10ef15b40b8fcfc611a538e0532564e9bf5344013142105b9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Katha Pollitt\",\"properties\":{},\"aliases\":[],\"evidence\":\"reviewer Katha Pollitt\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"The Nation\",\"properties\":{},\"aliases\":[],\"evidence\":\"In The Nation\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Gibson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gibson has violated\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"United States Conference of Catholic Bishops\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Conference of Catholic Bishops\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"H. Rider Haggard\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. Rider Haggard\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Iceland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Iceland\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Donald Spoto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donald Spoto\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Roger Ebert\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roger Ebert\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"In The Nation, reviewer Katha Pollitt said\"}]}",
+  "prompt_tokens": 1336,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 1939,
+  "reported_cost_usd": 0.001469,
+  "recorded_at": "2026-12-11T02:43:37.593679+00:00"
+}

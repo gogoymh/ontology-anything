@@ -1,0 +1,13 @@
+{
+  "key": "d01ec7387e8e526805c62d25985da611674421f496d2cc60ae30ef3332e0e6c8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "feeebcf126392b486e121b6d93d88e6123713891accc6bdada80ee5db47b8788",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"두산 베어스\",\"properties\":{},\"aliases\":[],\"evidence\":\"두산 베어스\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"삼성\",\"properties\":{},\"aliases\":[],\"evidence\":\"삼성\"},{\"id\":\"e3\",\"type\":\"Event\",\"name\":\"한국시리즈\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국시리즈\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"2NE1\",\"properties\":{},\"aliases\":[],\"evidence\":\"2NE1\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"산다라박\",\"properties\":{},\"aliases\":[],\"evidence\":\"산다라박\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"공민지\",\"properties\":{},\"aliases\":[],\"evidence\":\"공민지\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"팔달산\",\"properties\":{},\"aliases\":[],\"evidence\":\"팔달산\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"장혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"장혁\"},{\"id\":\"e9\",\"type\":\"CreativeWork\",\"name\":\"똥개\",\"properties\":{},\"aliases\":[],\"evidence\":\"똥개\"},{\"id\":\"e10\",\"type\":\"CreativeWork\",\"name\":\"색즉시공2\",\"properties\":{},\"aliases\":[],\"evidence\":\"색즉시공2\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"홍지영\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍지영\"},{\"id\":\"e12\",\"type\":\"Person\",\"name\":\"유오성\",\"properties\":{},\"aliases\":[],\"evidence\":\"유오성\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"2NE1 산다라박\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"2NE1 ... 공민지\"},{\"type\":\"CREATED\",\"source_id\":\"e11\",\"target_id\":\"e9\",\"evidence\":\"영화 똥개 ... 연기를 보여 준 홍지영\"},{\"type\":\"CREATED\",\"source_id\":\"e11\",\"target_id\":\"e10\",\"evidence\":\"색즉시공2 에서도 맛깔 나는 사투리 연기를 보여 준 홍지영\"}]}",
+  "prompt_tokens": 1527,
+  "cached_tokens": 0,
+  "completion_tokens": 487,
+  "latency_ms": 3341,
+  "reported_cost_usd": 0.0022245,
+  "recorded_at": "2026-12-11T02:58:45.100920+00:00"
+}

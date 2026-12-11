@@ -1,0 +1,13 @@
+{
+  "key": "b058b2e51693e18f91f69b1404a8a760c5c1b1452969166ab45b687eacea8df5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ed9ee0355100401145c8f3482bb786b19b1f4cdf7ecf0852c484645778ac85ea",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"경부고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"경부고속도로\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"윤 선수는 프로축구 구단 인천유나이티드의 주전 골키퍼\"},{\"type\":\"died_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"윤 선수는 ... 서초구 ... 주검으로 발견됐다.\"},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"서초구 경부고속도로\"}]}",
+  "prompt_tokens": 1323,
+  "cached_tokens": 0,
+  "completion_tokens": 323,
+  "latency_ms": 2303,
+  "reported_cost_usd": 0.0016305,
+  "recorded_at": "2026-12-11T02:50:06.661770+00:00"
+}

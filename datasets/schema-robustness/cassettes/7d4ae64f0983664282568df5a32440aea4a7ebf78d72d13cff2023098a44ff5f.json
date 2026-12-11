@@ -1,0 +1,13 @@
+{
+  "key": "7d4ae64f0983664282568df5a32440aea4a7ebf78d72d13cff2023098a44ff5f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "359f08b410858d32d2ed2ec0d08cfa8688a6b39fba8f963a7ba6e6b21783b571",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"미디어워치\",\"properties\":{},\"aliases\":[],\"evidence\":\"미디어워치\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"뉴욕주\",\"properties\":{},\"aliases\":[],\"evidence\":\"뉴욕주\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"부산시\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산시\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"사하구\",\"properties\":{},\"aliases\":[],\"evidence\":\"사하구\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"하단동\",\"properties\":{},\"aliases\":[],\"evidence\":\"하단동\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"산타바바라\",\"properties\":{},\"aliases\":[],\"evidence\":\"산타바바라\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"미국 일간 USA투데이 등 외신들은 28일(현지시간) 뉴욕주\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"부산시 사하구 하단동\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"부산시 사하구\"}]}",
+  "prompt_tokens": 1156,
+  "cached_tokens": 0,
+  "completion_tokens": 307,
+  "latency_ms": 2037,
+  "reported_cost_usd": 0.001499,
+  "recorded_at": "2026-12-11T02:54:38.164794+00:00"
+}

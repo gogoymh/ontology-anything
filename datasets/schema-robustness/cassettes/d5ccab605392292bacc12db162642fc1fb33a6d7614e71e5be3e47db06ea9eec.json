@@ -1,0 +1,13 @@
+{
+  "key": "d5ccab605392292bacc12db162642fc1fb33a6d7614e71e5be3e47db06ea9eec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e6e2355085122300eb3044606194ef805343cfb812c3b6d6e1b6c144a27963c3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Partido Conservador Colombiano\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Biblioteca y el Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biblioteca y el Museo Nacional\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e9\",\"type\":\"organization\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Sociedad de Americanistas de París\"},{\"type\":\"located_in\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"Academia Nacional de la Historia de Venezuela\"}]}",
+  "prompt_tokens": 1215,
+  "cached_tokens": 0,
+  "completion_tokens": 388,
+  "latency_ms": 2810,
+  "reported_cost_usd": 0.0017715,
+  "recorded_at": "2026-12-11T02:52:20.490239+00:00"
+}

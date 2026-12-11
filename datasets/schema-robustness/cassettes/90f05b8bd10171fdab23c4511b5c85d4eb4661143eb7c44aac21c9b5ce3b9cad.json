@@ -1,0 +1,13 @@
+{
+  "key": "90f05b8bd10171fdab23c4511b5c85d4eb4661143eb7c44aac21c9b5ce3b9cad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a282bc2b3d31f6c1349ba687851a60d0223103f06bbba4bf9e429c605359c8aa",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"SpaceX\",\"properties\":{},\"aliases\":[],\"evidence\":\"SpaceX\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Mars\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mars\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Earth\",\"properties\":{},\"aliases\":[],\"evidence\":\"Earth\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1567,
+  "cached_tokens": 0,
+  "completion_tokens": 105,
+  "latency_ms": 1471,
+  "reported_cost_usd": 0.0010985,
+  "recorded_at": "2026-12-11T02:49:06.838533+00:00"
+}

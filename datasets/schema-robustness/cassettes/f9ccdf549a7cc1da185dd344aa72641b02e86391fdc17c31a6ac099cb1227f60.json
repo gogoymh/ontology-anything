@@ -1,0 +1,13 @@
+{
+  "key": "f9ccdf549a7cc1da185dd344aa72641b02e86391fdc17c31a6ac099cb1227f60",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "55d3ac32279de30e02d9b955f71a74ea4054e3d602749466ce48ce233fe52a80",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Mercè Rodoreda\",\"properties\":{},\"aliases\":[],\"evidence\":\"exiled Catalan writer Mercè Rodoreda\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Barcelona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barcelona\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Gràcia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gràcia district\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Catalonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Catalonia\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Catalan writer Mercè Rodoreda\"},{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Barcelona's Gràcia district\"}]}",
+  "prompt_tokens": 1341,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 2335,
+  "reported_cost_usd": 0.0012195,
+  "recorded_at": "2026-12-11T03:02:08.767771+00:00"
+}

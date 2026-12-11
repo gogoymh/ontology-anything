@@ -1,0 +1,13 @@
+{
+  "key": "2c772da6b725f5ac13589c55e0c0e163c02614b18507de2b1c5d8b2331ecfb57",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2bb72f0b06c0651fedaa80346b39aec0f67df2c6b8efec0019dcdcdb57741e20",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Partido Conservador Colombiano\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Biblioteca y el Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biblioteca y el Museo Nacional\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Sociedad de Americanistas de París\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"type\":\"CONTAINS\",\"source_id\":\"e11\",\"target_id\":\"e2\",\"evidence\":\"alcalde de Bogotá\"}]}",
+  "prompt_tokens": 1262,
+  "cached_tokens": 0,
+  "completion_tokens": 442,
+  "latency_ms": 3289,
+  "reported_cost_usd": 0.001957,
+  "recorded_at": "2026-12-11T03:04:40.812421+00:00"
+}

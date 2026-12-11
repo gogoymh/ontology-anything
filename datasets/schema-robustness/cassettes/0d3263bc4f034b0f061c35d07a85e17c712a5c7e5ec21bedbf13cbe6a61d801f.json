@@ -1,0 +1,13 @@
+{
+  "key": "0d3263bc4f034b0f061c35d07a85e17c712a5c7e5ec21bedbf13cbe6a61d801f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d40d2d5a33af391525c40116efc2e93789c2f86a9fc94b70d15716d63f5daea3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Consort Mei\",\"properties\":{},\"aliases\":[\"Mei fei\",\"Jiang Caipin\",\"Consort Jiang\"],\"evidence\":\"Consort Mei (died 755) was an imperial consort... Her actual name was Jiang Caipin (江采蘋), originally called Consort Jiang.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Tang Dynasty\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chinese dynasty Tang Dynasty\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Emperor Xuanzong\",\"properties\":{},\"aliases\":[\"Xuanzong\"],\"evidence\":\"reign of Emperor Xuanzong of Tang\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Gao Lishi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gao Lishi, an eunuch official of Emperor Xuanzong\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Consort Wu\",\"properties\":{},\"aliases\":[],\"evidence\":\"death of Consort Wu, another favorite concubine of Xuanzong\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Yang Yuhuan\",\"properties\":{},\"aliases\":[\"Yang Guifei\"],\"evidence\":\"Yang Yuhuan-the wife of prince Li Mao... Xuanzong eventually offered Yuhuan honorable title as Yang Guifei\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Li Mao\",\"properties\":{},\"aliases\":[],\"evidence\":\"prince Li Mao, Xuanzong son\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"An Lushan\",\"properties\":{},\"aliases\":[],\"evidence\":\"An Lushan began to create a rebellion\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Chang'an\",\"properties\":{},\"aliases\":[],\"evidence\":\"flee from the capital Chang'an\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Chengdu\",\"properties\":{},\"aliases\":[],\"evidence\":\"flee from the capital Chang'an to Chengdu\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Gao Lishi, an eunuch official of Emperor Xuanzong\"},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"evidence\":\"Consort Mei was left behind then murdered during the rebellion.\"}]}",
+  "prompt_tokens": 1623,
+  "cached_tokens": 0,
+  "completion_tokens": 487,
+  "latency_ms": 3077,
+  "reported_cost_usd": 0.0022725,
+  "recorded_at": "2026-12-11T03:02:43.993826+00:00"
+}

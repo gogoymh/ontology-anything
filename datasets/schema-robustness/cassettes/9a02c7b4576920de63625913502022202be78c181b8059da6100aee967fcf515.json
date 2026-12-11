@@ -1,0 +1,13 @@
+{
+  "key": "9a02c7b4576920de63625913502022202be78c181b8059da6100aee967fcf515",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d45ef38a3fd419f352e71b4b74525cfae0323fd43e03ddb850f14d4196afa1e1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Fredriksson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fredriksson's\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Phair\",\"properties\":{},\"aliases\":[],\"evidence\":\"Phair\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Brad Wood\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brad Wood\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Diane Keaton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Diane Keaton\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Woody Allen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Woody Allen\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"DJ Hurricane\",\"properties\":{},\"aliases\":[],\"evidence\":\"DJ Hurricane\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"Red Hot Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red Hot Organization\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Timberlake\",\"properties\":{},\"aliases\":[],\"evidence\":\"Timberlake\"},{\"id\":\"e9\",\"type\":\"Institution\",\"name\":\"Songwriters Hall of Fame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Songwriters Hall of Fame\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Berklee College of Music\",\"properties\":{},\"aliases\":[],\"evidence\":\"Berklee College of Music\"}],\"relations\":[{\"type\":\"ALUMNUS_OF\",\"source_id\":\"e8\",\"target_id\":\"e10\",\"evidence\":\"an honorary Doctor of Music degree from the Berklee College of Music\"}]}",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 327,
+  "latency_ms": 3001,
+  "reported_cost_usd": 0.0016555,
+  "recorded_at": "2026-12-11T02:43:17.036666+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "86cc410a7ac39b2ecea71795650d0307205929309981079a40067d115965fd67",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3fbac21538767d7f973abce3bfea69e6d49ef61bcf0f732ad265d53941b2eb65",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"WHTV\",\"properties\":{},\"aliases\":[],\"evidence\":\"WHTV was a television station\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson, Michigan\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Michigan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michigan\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Lansing\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lansing\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lyndon Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lyndon Township\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Washtenaw County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Washtenaw County\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Venture Technologies Group\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venture Technologies Group\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Federal Communications Commission\",\"properties\":{},\"aliases\":[],\"evidence\":\"Federal Communications Commission (FCC)\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"WHTV was a television station licensed to Jackson\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Jackson, Michigan\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Michigan, United States\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Lyndon Township, Washtenaw County\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"evidence\":\"Owned by Venture Technologies Group, WHTV\"}]}",
+  "prompt_tokens": 1126,
+  "cached_tokens": 0,
+  "completion_tokens": 409,
+  "latency_ms": 2476,
+  "reported_cost_usd": 0.00179,
+  "recorded_at": "2026-12-11T02:53:21.270760+00:00"
+}

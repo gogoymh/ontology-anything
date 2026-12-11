@@ -1,0 +1,13 @@
+{
+  "key": "9fd00b4498f6e2cb445ed9c47702f18fa3a0b91841fd15956cf107f7ff9cfc50",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9d5d8ae79d4c72b6dce1f60121491ba2eb1631db37b50dcd851271062bc5fafe",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ticino\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Monte Ceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monte Ceneri\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Bellinzona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bellinzona\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Locarno\",\"properties\":{},\"aliases\":[],\"evidence\":\"Locarno\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Sopraceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sopraceneri\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lugano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lugano\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Mendrisio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mendrisio\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Chiasso\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chiasso\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Sottoceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sottoceneri\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Bellinzona\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Locarno\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye Lugano\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Mendrisio\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Chiasso\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Sopraceneri... incluye... Bellinzona\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Sopraceneri... incluye... Locarno\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e9\",\"evidence\":\"Sottoceneri... incluye Lugano\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e9\",\"evidence\":\"Sottoceneri... incluye... Mendrisio\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"Sottoceneri... incluye... Chiasso\"}]}",
+  "prompt_tokens": 1026,
+  "cached_tokens": 0,
+  "completion_tokens": 570,
+  "latency_ms": 3561,
+  "reported_cost_usd": 0.002223,
+  "recorded_at": "2026-12-11T02:56:19.909972+00:00"
+}

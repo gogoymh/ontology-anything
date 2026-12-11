@@ -1,0 +1,13 @@
+{
+  "key": "f97f8d0aa12920d4c97976d94db07d99c3b7eae97e26e0f8eedc173c18375a5d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7a2b072e800af533c0c4cb6f8cfd52e9b105b33934fd236feee758b36efb5b34",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"한병태\",\"properties\":{},\"aliases\":[],\"evidence\":\"한병태\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"송새벽\",\"properties\":{},\"aliases\":[],\"evidence\":\"송새벽\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"A씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"A씨\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"수원지법 평택지원\",\"properties\":{},\"aliases\":[],\"evidence\":\"수원지법 평택지원\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[],\"evidence\":\"베이징\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"공산당\",\"properties\":{},\"aliases\":[],\"evidence\":\"공산당\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"사재혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"사재혁\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"송도 23호 근린공원\",\"properties\":{},\"aliases\":[],\"evidence\":\"송도 23호 근린공원\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"중국 베이징\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"한국 남자 역도 사재혁\"},{\"type\":\"CONTAINS\",\"source_id\":\"e10\",\"target_id\":\"e11\",\"evidence\":\"인천 송도 23호 근린공원\"}]}",
+  "prompt_tokens": 1216,
+  "cached_tokens": 0,
+  "completion_tokens": 424,
+  "latency_ms": 3934,
+  "reported_cost_usd": 0.00188,
+  "recorded_at": "2026-12-11T03:03:09.864990+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bf163622c7a23bb0bb90489971b4acdb3c138884be8baa8cdc5ba62b49f2d1e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9d1e167ae6bebbe054f9bb541399628f171ac23f0b06e2912ea4e2a14ce7c74d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Paradise Cracked\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paradise Cracked () is a cyberpunk single-player turn-based strategy video game.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"Microsoft Windows\",\"properties\":{},\"aliases\":[],\"evidence\":\"for Microsoft Windows and released in 2002.\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Hacker\",\"properties\":{},\"aliases\":[],\"evidence\":\"The player starts as a character named \\\"Hacker\\\"\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"It was created by MiST Land South\",\"id\":\"r1\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"MiST Land South ... for Microsoft Windows\",\"id\":\"r2\",\"properties\":{}}]}",
+  "prompt_tokens": 1634,
+  "cached_tokens": 0,
+  "completion_tokens": 248,
+  "latency_ms": 2980,
+  "reported_cost_usd": 0.001561,
+  "recorded_at": "2026-12-11T02:57:08.296784+00:00"
+}

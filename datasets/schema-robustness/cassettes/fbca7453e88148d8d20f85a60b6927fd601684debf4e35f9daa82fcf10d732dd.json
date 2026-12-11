@@ -1,0 +1,13 @@
+{
+  "key": "fbca7453e88148d8d20f85a60b6927fd601684debf4e35f9daa82fcf10d732dd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "84a5df6e862d4314bf3816252ab34cfc146a4f7800a9fe65d02991686cf726c1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sean Beavan\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jonathan Glazer\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead\"},{\"id\":\"e11\",\"type\":\"person\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matthew Rolston\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rock band Marilyn Manson\"},{\"type\":\"located_in\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"type\":\"works_for\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"evidence\":\"Sneaker Pimps' Kelli Ali\"}]}",
+  "prompt_tokens": 1395,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 3359,
+  "reported_cost_usd": 0.0019365,
+  "recorded_at": "2026-12-11T02:34:38.428576+00:00"
+}

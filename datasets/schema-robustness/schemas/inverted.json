@@ -1,0 +1,122 @@
+{
+ "entity_types": [
+  {
+   "name": "Person",
+   "description": "A named real person",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "singer",
+    "actor",
+    "player",
+    "politician",
+    "author"
+   ]
+  },
+  {
+   "name": "Organization",
+   "description": "A named company, institution, team, band, party or agency",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "company",
+    "university",
+    "team",
+    "band",
+    "party",
+    "agency"
+   ]
+  },
+  {
+   "name": "Location",
+   "description": "A named place: country, region, city, river, mountain or nationality of a place",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "country",
+    "city",
+    "region",
+    "state",
+    "river"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "LOCATED_IN",
+   "source": "Organization",
+   "target": "Location",
+   "description": "Organization is based, headquartered or located in Location"
+  },
+  {
+   "name": "CONTAINS",
+   "source": "Location",
+   "target": "Location",
+   "description": "Location contains a smaller Location (country contains state, state contains city)"
+  },
+  {
+   "name": "CITIZEN_OF",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person is a citizen or national of the country Location"
+  },
+  {
+   "name": "BORN_IN",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person was born in Location"
+  },
+  {
+   "name": "DIED_IN",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person died in Location"
+  },
+  {
+   "name": "EMPLOYS",
+   "source": "Organization",
+   "target": "Person",
+   "description": "Organization employs, fields or has as a member Person"
+  },
+  {
+   "name": "EDUCATED_AT",
+   "source": "Person",
+   "target": "Organization",
+   "description": "Person studied at Organization"
+  },
+  {
+   "name": "PARENT_OF",
+   "source": "Organization",
+   "target": "Organization",
+   "description": "Organization owns or contains a child Organization"
+  },
+  {
+   "name": "FOUNDED",
+   "source": "Person",
+   "target": "Organization",
+   "description": "Person founded Organization"
+  }
+ ],
+ "constraints": []
+}

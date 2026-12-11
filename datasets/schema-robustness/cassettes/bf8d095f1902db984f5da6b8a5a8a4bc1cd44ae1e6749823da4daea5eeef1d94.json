@@ -1,0 +1,13 @@
+{
+  "key": "bf8d095f1902db984f5da6b8a5a8a4bc1cd44ae1e6749823da4daea5eeef1d94",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fad4a46408fd029c2423f3dda1a02144554491abcfd1f00a06064767d3869b66",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"protecting the Northern Territory during World War II.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australian Army units were rotated through northern Australia\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"northern Australia\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Darwin and were responsible for defending the important naval and air bases in and around the town\"}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 357,
+  "latency_ms": 3449,
+  "reported_cost_usd": 0.0017045,
+  "recorded_at": "2026-12-11T02:37:28.001241+00:00"
+}

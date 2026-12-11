@@ -1,0 +1,13 @@
+{
+  "key": "150a6d8af71e4f8d613040406d3dd82c854882d81f1fadc5f6b1cfde585bf506",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26b93cabc298e326c51cc82c5a3c8d8dac01ea9ac9bd5881df45da4c46b6e915",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state of Michoacán.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez and Susupuato\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"the state of México\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the west by Tiquicheo and Tzitzio.\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"}]}",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 3062,
+  "reported_cost_usd": 0.001646,
+  "recorded_at": "2026-12-11T02:54:15.515862+00:00"
+}

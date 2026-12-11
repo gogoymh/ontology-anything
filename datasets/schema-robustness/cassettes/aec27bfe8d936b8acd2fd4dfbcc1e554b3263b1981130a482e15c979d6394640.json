@@ -1,0 +1,13 @@
+{
+  "key": "aec27bfe8d936b8acd2fd4dfbcc1e554b3263b1981130a482e15c979d6394640",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "86b19d5f05890dbf24ed76fcf5f56d22322416338f805352b8da4803117fdb12",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"Organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"protecting the Northern Territory\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"based near Darwin\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"northern Australia\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"7th Military District\",\"properties\":{},\"aliases\":[],\"evidence\":\"it was converted back to the 7th Military District.\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e1\",\"target_id\":\"e0\",\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e0\",\"target_id\":\"e2\",\"evidence\":\"protecting the Northern Territory\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e0\",\"target_id\":\"e3\",\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory... northern Australia\"}]}",
+  "prompt_tokens": 1253,
+  "cached_tokens": 0,
+  "completion_tokens": 328,
+  "latency_ms": 3363,
+  "reported_cost_usd": 0.0016105,
+  "recorded_at": "2026-12-11T03:02:19.904521+00:00"
+}

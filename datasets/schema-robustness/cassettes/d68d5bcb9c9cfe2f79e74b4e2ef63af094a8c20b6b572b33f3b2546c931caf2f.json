@@ -1,0 +1,13 @@
+{
+  "key": "d68d5bcb9c9cfe2f79e74b4e2ef63af094a8c20b6b572b33f3b2546c931caf2f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0fb266394d5819cf96c2bdce261fc48ff47114c0dd0f93c772e787006cc1b9c2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Tocibai Machine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tocibai Machine\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Toshiba\",\"properties\":{},\"aliases\":[],\"evidence\":\"Toshiba\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Soviet Union\",\"properties\":{},\"aliases\":[],\"evidence\":\"Soviet Union\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Engelberger\",\"properties\":{},\"aliases\":[],\"evidence\":\"Engelberger's\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dalton\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"ISO\",\"properties\":{},\"aliases\":[],\"evidence\":\"ISO\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tocibai Machine, a subsidiary of Toshiba\"}]}",
+  "prompt_tokens": 1283,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 1821,
+  "reported_cost_usd": 0.0012445,
+  "recorded_at": "2026-12-11T02:39:43.455866+00:00"
+}

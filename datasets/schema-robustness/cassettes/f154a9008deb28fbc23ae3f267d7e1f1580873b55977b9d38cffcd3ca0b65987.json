@@ -1,0 +1,13 @@
+{
+  "key": "f154a9008deb28fbc23ae3f267d7e1f1580873b55977b9d38cffcd3ca0b65987",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1525de8abf713cac5f126dcc3418e4f8c4108eb80d7272977d1ff9d12da2fc95",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Kat Bjelland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kat Bjelland\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Pagan Babies\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pagan Babies\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Edmund Spenser\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmund Spenser\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"The New Yorker\",\"properties\":{},\"aliases\":[],\"evidence\":\"The New Yorker\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Pauline Kael\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pauline Kael\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Gérard de Nerval\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gérard de Nerval\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Paul Verlaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paul Verlaine\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Charles Baudelaire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles Baudelaire\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Andersson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andersson\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Ulvaeus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ulvaeus\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"formed the Pagan Babies with friend Kat Bjelland\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"The New Yorker' s Pauline Kael\"}]}",
+  "prompt_tokens": 1315,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 3245,
+  "reported_cost_usd": 0.0018245,
+  "recorded_at": "2026-12-11T02:43:43.383669+00:00"
+}

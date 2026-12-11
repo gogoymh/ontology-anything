@@ -1,0 +1,13 @@
+{
+  "key": "1586c64e384c53bacbc113e3412c8b80698eaf9a8a359fcb3b990b372d111170",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dd9a0b473600f3b632c800ff95c865d15ba8c8a5175a7f72ab64673f5b9957c8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"박씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"박씨\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"김모\",\"properties\":{},\"aliases\":[],\"evidence\":\"김모\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"B 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"B 씨\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"A 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"A 씨\"},{\"id\":\"e5\",\"type\":\"CreativeWork\",\"name\":\"변호인\",\"properties\":{},\"aliases\":[],\"evidence\":\"'변호인'\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"부산\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산\"},{\"id\":\"e7\",\"type\":\"Event\",\"name\":\"부림사건\",\"properties\":{},\"aliases\":[],\"evidence\":\"'부림사건'\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"유시진\",\"properties\":{},\"aliases\":[],\"evidence\":\"유시진\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"송중기\",\"properties\":{},\"aliases\":[],\"evidence\":\"송중기\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"강모연\",\"properties\":{},\"aliases\":[],\"evidence\":\"강모연\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"송혜교\",\"properties\":{},\"aliases\":[],\"evidence\":\"송혜교\"}],\"relations\":[{\"type\":\"HELD_IN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"부산 지역에서 벌어진 최대 공안 사건인 '부림사건'\"}]}",
+  "prompt_tokens": 1539,
+  "cached_tokens": 0,
+  "completion_tokens": 351,
+  "latency_ms": 2520,
+  "reported_cost_usd": 0.0018225,
+  "recorded_at": "2026-12-11T02:35:41.878331+00:00"
+}

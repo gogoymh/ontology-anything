@@ -1,0 +1,13 @@
+{
+  "key": "f8e7fc403c55c67baf6df920e3cce044b7ae06d0a7d06c5dce9f59ed5219e946",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2a364a92983f1065166430ee05366a56aba545a02cae5c9142838a4b314262e3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"타마로드\",\"properties\":{},\"aliases\":[\"반란\"],\"evidence\":\"야권과 시민단체가 주축이 된 '타마로드'(반란)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"타흐리르 광장\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현(구속기소) CJ 회장\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"CJ 회장\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"허씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"허씨\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"사이버의병\",\"properties\":{},\"aliases\":[],\"evidence\":\"사이버의병\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"이재현(구속기소) CJ 회장\"}]}",
+  "prompt_tokens": 1274,
+  "cached_tokens": 0,
+  "completion_tokens": 315,
+  "latency_ms": 6584,
+  "reported_cost_usd": 0.001582,
+  "recorded_at": "2026-12-11T02:38:25.577684+00:00"
+}

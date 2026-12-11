@@ -1,0 +1,13 @@
+{
+  "key": "9dfaf19bfef44020a2e152e1004e4b6d92ce394ef97523e181c1ea550739c718",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "90ea9e93dc948bbd42121d701258b23ad9f45d55da3d21aab9d9b8683f207fd7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"The Game\",\"properties\":{},\"aliases\":[\"Das Spiel\"],\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Reinhold Wittig\",\"properties\":{},\"aliases\":[\"Diego Rodriguez\"],\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Germany\",\"properties\":{},\"aliases\":[],\"evidence\":\"It was first published in Germany in 1979\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Göttingen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Göttingen, in 1979.\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"1980 Spiel des Jahres\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Game won the 1980 Spiel des Jahres special award\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"type\":\"HELD_IN\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"It was first published in Germany in 1979... The Game won the 1980 Spiel des Jahres\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"The Game won the 1980 Spiel des Jahres special award... In his preface Wittig writes\"}]}",
+  "prompt_tokens": 1542,
+  "cached_tokens": 0,
+  "completion_tokens": 329,
+  "latency_ms": 2680,
+  "reported_cost_usd": 0.001758,
+  "recorded_at": "2026-12-11T02:58:02.636508+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "54c3ec3d6cef500d8b8706ba6cbec0db1c6117a20a9c208b3bede42464ca2ae6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e592c44cac2ccff7b7ee29bc5bd97e86b1213d74272a89fa24d8e13547cea6c9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sherman Oaks, California\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Walter Newman... was an American radio writer\"},{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Newman was born in New York City.\"},{\"type\":\"DEATHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"He died in Sherman Oaks, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Sherman Oaks, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"Sherman Oaks, California, a suburb of Los Angeles\"}]}",
+  "prompt_tokens": 1302,
+  "cached_tokens": 0,
+  "completion_tokens": 394,
+  "latency_ms": 3042,
+  "reported_cost_usd": 0.001833,
+  "recorded_at": "2026-12-11T02:41:43.598340+00:00"
+}

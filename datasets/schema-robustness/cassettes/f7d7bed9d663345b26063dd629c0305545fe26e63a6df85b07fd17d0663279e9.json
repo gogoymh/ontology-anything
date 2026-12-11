@@ -1,0 +1,13 @@
+{
+  "key": "f7d7bed9d663345b26063dd629c0305545fe26e63a6df85b07fd17d0663279e9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e90fcc84d44089317366b922156afa5d4ddbfdd466482987b532f942fd31abc7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"바스코\",\"properties\":{},\"aliases\":[],\"evidence\":\"바스코\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"허진호\",\"properties\":{},\"aliases\":[],\"evidence\":\"허진호\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"한석규\",\"properties\":{},\"aliases\":[],\"evidence\":\"한석규\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"심은하\",\"properties\":{},\"aliases\":[],\"evidence\":\"심은하\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"유오성\",\"properties\":{},\"aliases\":[],\"evidence\":\"유오성\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"박진희\",\"properties\":{},\"aliases\":[],\"evidence\":\"박진희\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"김형완\",\"properties\":{},\"aliases\":[],\"evidence\":\"김형완\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"인권정책연구소\",\"properties\":{},\"aliases\":[],\"evidence\":\"인권정책연구소\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"이연숙\",\"properties\":{},\"aliases\":[],\"evidence\":\"이연숙\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"한국지역사회교육협의회\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국지역사회교육협의회\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"김영화\",\"properties\":{},\"aliases\":[],\"evidence\":\"김영화\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"강동신경정신과의원\",\"properties\":{},\"aliases\":[],\"evidence\":\"강동신경정신과의원\"},{\"id\":\"e13\",\"type\":\"Person\",\"name\":\"이금형\",\"properties\":{},\"aliases\":[],\"evidence\":\"이금형\"},{\"id\":\"e14\",\"type\":\"Organization\",\"name\":\"청소년폭력예방재단\",\"properties\":{},\"aliases\":[],\"evidence\":\"청소년폭력예방재단\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"김형완 인권정책연구소장\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"이연숙 한국지역사회교육협의회 회장\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e11\",\"target_id\":\"e12\",\"evidence\":\"김영화 강동신경정신과의원 원장\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e13\",\"target_id\":\"e14\",\"evidence\":\"이금형 청소년폭력예방재단 고문\"}]}",
+  "prompt_tokens": 1155,
+  "cached_tokens": 0,
+  "completion_tokens": 575,
+  "latency_ms": 5193,
+  "reported_cost_usd": 0.0023025,
+  "recorded_at": "2026-12-11T02:55:00.645037+00:00"
+}

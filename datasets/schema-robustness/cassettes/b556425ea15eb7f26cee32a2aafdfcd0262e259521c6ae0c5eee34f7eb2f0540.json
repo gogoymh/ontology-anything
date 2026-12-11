@@ -1,0 +1,13 @@
+{
+  "key": "b556425ea15eb7f26cee32a2aafdfcd0262e259521c6ae0c5eee34f7eb2f0540",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "897295ae31da6dbaed52449dc51bd46b9b72abe759c6bb303702dd211438fa67",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Low Pass\",\"properties\":{},\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon, United States\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Lane County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon, United States\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oregon, United States\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Long Tom River\",\"properties\":{},\"aliases\":[],\"evidence\":\"on the Long Tom River\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bureau of Land Management\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Board on Geographic Names\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1309,
+  "cached_tokens": 0,
+  "completion_tokens": 312,
+  "latency_ms": 2415,
+  "reported_cost_usd": 0.0015905,
+  "recorded_at": "2026-12-11T02:44:51.101659+00:00"
+}

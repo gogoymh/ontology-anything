@@ -1,0 +1,13 @@
+{
+  "key": "1e1191986ed6690929873efad84fc5944675ed72df8619574e918c5a1d4db8f3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddd2b5bfbec9bf365ebe418728ec5abdfd5d59ce4938fe9171771e3f793fbe01",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Portland Golf Club\",\"properties\":{},\"aliases\":[\"PGC\"],\"evidence\":\"The Portland Golf Club is a private golf club\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"northwest United States\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"suburban Portland, Oregon\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland, Oregon\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Raleigh Hills\",\"properties\":{},\"aliases\":[],\"evidence\":\"unincorporated Raleigh Hills area\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Washington County\",\"properties\":{},\"aliases\":[],\"evidence\":\"eastern Washington County\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Beaverton\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of Beaverton\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Ben Hogan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ben Hogan, age 34\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"The Portland Golf Club is a private golf club in the northwest United States\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"The Portland Golf Club is a private golf club... in suburban Portland\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"The Portland Golf Club is a private golf club... in suburban Portland, Oregon\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"It is located in the unincorporated Raleigh Hills area\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"It is located in... eastern Washington County\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Portland, Oregon\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Raleigh Hills area of eastern Washington County\"}]}",
+  "prompt_tokens": 1191,
+  "cached_tokens": 0,
+  "completion_tokens": 475,
+  "latency_ms": 3345,
+  "reported_cost_usd": 0.0020205,
+  "recorded_at": "2026-12-11T02:53:26.201360+00:00"
+}

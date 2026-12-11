@@ -1,0 +1,13 @@
+{
+  "key": "b25bf278bf3d7c8ac3bc07dbe15cc225c34b9dd332364d128a7297bd2a42cdc9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "356dc2c65232f5521bba29c87a2cb612a06cf8e9037b2b1267f3128829b4a52a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Bob Jaroc\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bob Jaroc\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Ludacris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ludacris\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"T.I.\",\"properties\":{},\"aliases\":[],\"evidence\":\"T.I.\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"DJ Drama\",\"properties\":{},\"aliases\":[],\"evidence\":\"DJ Drama\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Malaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Malaco label\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Z. Z. Hill\",\"properties\":{},\"aliases\":[],\"evidence\":\"Z. Z. Hill\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Little Milton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Milton\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"Technotronic\",\"properties\":{},\"aliases\":[],\"evidence\":\"Technotronic\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Francis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Francis\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Jackson-based Malaco label\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"Belgium group Technotronic\"}]}",
+  "prompt_tokens": 1217,
+  "cached_tokens": 0,
+  "completion_tokens": 366,
+  "latency_ms": 2807,
+  "reported_cost_usd": 0.0017065,
+  "recorded_at": "2026-12-11T02:55:33.301682+00:00"
+}

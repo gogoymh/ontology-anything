@@ -1,0 +1,13 @@
+{
+  "key": "f1385beeb6b07cca661dc47b0fd5d9a8c7192e9a6670193e954d5a2ba79b0373",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "874fb3164de50fc12f1638c0311ad5af122a0b2334184a09d7d221ff633cc74a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state of Michoacán\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipalities of Jungapeo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hidalgo\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juárez\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"Susupuato\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tiquicheo\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"state of México\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tzitzio\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Mexican state of Michoacán\"}]}",
+  "prompt_tokens": 1481,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 3363,
+  "reported_cost_usd": 0.0018685,
+  "recorded_at": "2026-12-11T02:58:11.528944+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "ae1a53d2da700430810a68b4194c6f1263c33ca1e5b2a17fc66a4b825240d30b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f3c3428e2e36197194b9dffa320da04b21f6f3db7b615367bc5c1f842fd6ecf3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Rihanna\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rihanna\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Barbadian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barbadian\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Americas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Americas\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Europe\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"London\",\"properties\":{},\"aliases\":[],\"evidence\":\"London\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"The O2 Arena\",\"properties\":{},\"aliases\":[],\"evidence\":\"The O2 Arena\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Barbadian recording artist Rihanna\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"In London, Rihanna played a record breaking 10 dates at The O2 Arena.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"In London, Rihanna played a record breaking 10 dates at The O2 Arena.\"}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 300,
+  "latency_ms": 3185,
+  "reported_cost_usd": 0.0015335,
+  "recorded_at": "2026-12-11T02:33:06.933764+00:00"
+}

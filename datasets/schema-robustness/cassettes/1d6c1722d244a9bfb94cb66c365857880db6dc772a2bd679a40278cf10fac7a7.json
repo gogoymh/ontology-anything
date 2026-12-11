@@ -1,0 +1,13 @@
+{
+  "key": "1d6c1722d244a9bfb94cb66c365857880db6dc772a2bd679a40278cf10fac7a7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2d8b993d8147af5cdb8310d5f4ee92a024b8dda2dde46b3ac75fb00621a53f9f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"James L. Brooks\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"Al Jean\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Price\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matt Groening\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"... is a 2012 American... short film\"}]}",
+  "prompt_tokens": 1306,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 2712,
+  "reported_cost_usd": 0.001715,
+  "recorded_at": "2026-12-11T02:49:00.187281+00:00"
+}

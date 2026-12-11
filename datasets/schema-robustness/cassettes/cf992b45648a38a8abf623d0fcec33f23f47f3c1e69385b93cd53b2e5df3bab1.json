@@ -1,0 +1,13 @@
+{
+  "key": "cf992b45648a38a8abf623d0fcec33f23f47f3c1e69385b93cd53b2e5df3bab1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "415038d9f27d70b2783fa91986418b03738ad2595b578f2233cceeb716da1846",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Vampiros\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vampiros è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Vampiros è un singolo del rapper argentino Duki\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"rapper argentino Duki\"}]}",
+  "prompt_tokens": 1322,
+  "cached_tokens": 0,
+  "completion_tokens": 154,
+  "latency_ms": 2095,
+  "reported_cost_usd": 0.001123,
+  "recorded_at": "2026-12-11T03:01:26.478271+00:00"
+}

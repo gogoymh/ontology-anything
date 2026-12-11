@@ -1,0 +1,13 @@
+{
+  "key": "2017f4eadc337352ea3e480fd37377a25607558248fce4b4b4623b565fa30a27",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ac8301fe3596f251484c411321bbb1e267972808ff61c658a16d410756e95a51",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Chang’e 4\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chang’e 4 () ist eine Raumsonde\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Nationalen Raumfahrtbehörde Chinas\",\"properties\":{},\"aliases\":[\"CNSA\"],\"evidence\":\"Nationalen Raumfahrtbehörde Chinas (CNSA)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Chinas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chinas\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"Chang’e 3\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chang’e 3\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Chang’e 4 () ist eine Raumsonde der Nationalen Raumfahrtbehörde Chinas (CNSA)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Nationalen Raumfahrtbehörde Chinas\"}]}",
+  "prompt_tokens": 1426,
+  "cached_tokens": 0,
+  "completion_tokens": 225,
+  "latency_ms": 2542,
+  "reported_cost_usd": 0.001388,
+  "recorded_at": "2026-12-11T02:36:03.795184+00:00"
+}

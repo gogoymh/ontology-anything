@@ -1,0 +1,13 @@
+{
+  "key": "2779d9a41f7f0c311b9e519b4361e0c34cc8d1952db93bc393769c417feb7189",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5b014fd74d0b4c56297f9dadc95ffb8ae852273388111eda51974d885dd41cd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Lemmon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lemmon\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Lucian K. Truscott IV\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucian K. Truscott IV\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Led Zeppelin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Led Zeppelin\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Village Voice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Village Voice\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Blue Cheer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Blue Cheer\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"Vanilla Fudge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vanilla Fudge\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Edmonton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmonton\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Academy of Country Music\",\"properties\":{},\"aliases\":[\"ACM\"],\"evidence\":\"Academy of Country Music (ACM)\"},{\"id\":\"e9\",\"type\":\"Institution\",\"name\":\"Country Music Association\",\"properties\":{},\"aliases\":[\"CMA\"],\"evidence\":\"Country Music Association (CMA)\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Marc Almond\",\"properties\":{},\"aliases\":[],\"evidence\":\"Marc Almond\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Donna Summer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donna Summer\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II for the Village Voice\"}]}",
+  "prompt_tokens": 1296,
+  "cached_tokens": 0,
+  "completion_tokens": 363,
+  "latency_ms": 2889,
+  "reported_cost_usd": 0.001737,
+  "recorded_at": "2026-12-11T02:43:34.036322+00:00"
+}

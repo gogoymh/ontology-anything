@@ -1,0 +1,13 @@
+{
+  "key": "1a7f08d366ca92191bcfd2c8d3ba0a17bb527556bb5ae49e9ce21a63717ad6b8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b78bbb05b1f30ce22fc6ea03a39e2f387902387601a444a4cb2c76b2a8e20adb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"The leading proponents of ID are associated with the Discovery Institute\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"based in the United States.\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Dover Area School District\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kitzmiller v. Dover Area School District trial\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"type\":\"국적\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"U.S. District Judge John E. Jones III\"}]}",
+  "prompt_tokens": 1656,
+  "cached_tokens": 0,
+  "completion_tokens": 229,
+  "latency_ms": 2225,
+  "reported_cost_usd": 0.001515,
+  "recorded_at": "2026-12-11T02:45:46.632995+00:00"
+}

@@ -568,6 +568,27 @@ Entity and relation F1 use exact name matching, as the benchmarks do. The relaxe
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
 ```
 
+### Seven Ways to Write the Schema (same documents, same gold)
+
+Nobody will hand the engine the benchmark's schema word for word. So we take the same 200 public benchmark documents and extract them under seven schemas that ask for the same three entity types and nine relations, each written differently. Every output is mapped back to the benchmark labels and scored against the same human gold, so the only thing that changes between rows is how the schema is written. All seven take the schema-driven path, the one every non-benchmark schema takes. The first row is the benchmark-tuned regime on the benchmark's own schema, for reference. Scores are pooled over all 200 documents (1,942 gold entities, 822 gold relations).
+
+| Schema | How it is written | Ent F1 | Rel F1 | Unsupported facts | Off-schema facts |
+|---|---|---:|---:|---:|---:|
+| *reference:* `grounded_v17` tuned | Benchmark schema on the benchmark-tuned regime (reference) | 0.876 | 0.602 | 0.00% | 0 |
+| `canonical` | The benchmark schema as is | 0.777 | 0.328 | 1.20% | 0 |
+| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.780 | 0.320 | 1.25% | 0 |
+| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.773 | 0.335 | 1.97% | 0 |
+| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.775 | 0.332 | 1.17% | 0 |
+| `minimal` | Names only, every description and synonym removed | 0.768 | 0.297 | 1.49% | 0 |
+| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.787 | 0.305 | 1.32% | 0 |
+| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.784 | 0.305 | 1.16% | 0 |
+
+Across the seven schemas, entity F1 stays between 0.768 and 0.787 (a 2.0-point spread) and relation F1 between 0.297 and 0.335 (3.8 points). The worst schema keeps 98.8% of the canonical entity F1 and 90.6% of its relation F1, and not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the reference row is the tuning that only the benchmark schema gets.
+
+```bash
+cargo run --release --bin ontology_bench -- --schema-robustness --check   # offline replay, under a second
+```
+
 ### OntologyBench T1 (data lake → Apache Ossie ontology)
 
 `ontology-anything ossie` turns a masked enterprise data lake (CSV, TSV, JSON, JSONL, Parquet) into the three-layer [Apache Ossie](https://github.com/apache/ossie) + EOB ontology that [OntologyBench](https://arxiv.org/abs/2612.10226v1) T1 asks for, with zero model calls. Every output passes the official Ossie validator and `check_eob.py`, and two runs are byte-identical. Scored by the official 11-metric scorer on 12 units (10 BI-Bench, RelBench `rel-f1`, KramaBench `legal`):
@@ -743,6 +764,7 @@ cargo test --workspace                                   # unit, integration, CL
 cargo test --test cli                                    # the ontology-anything binary, end to end
 cargo test --test dataset_benchmark                      # 7-sample multimodal dataset
 cargo run --release --bin ontology_bench -- --check      # 10-suite runtime & scale benchmark with thresholds
+cargo run --release --bin ontology_bench -- --schema-robustness --check  # same 200 docs under 7 schema rewrites
 ```
 
 ### Shipping a new version

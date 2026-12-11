@@ -1,0 +1,13 @@
+{
+  "key": "e6f8f32e558587dfb85afb4c2d597ec991ec5685d465d268b0a8310f720bb0d6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9e17970b546ad7c4850c5a33dd7bc347b53fefcdb2271b40e4cd53909b6a32ff",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Just Keep Walking\",\"properties\":{},\"aliases\":[],\"evidence\":\"Just Keep Walking es el segundo disco sencillo\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"australiano\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"álbum de debut INXS\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }, {\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }, {\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"properties\":{}  }]}",
+  "prompt_tokens": 1335,
+  "cached_tokens": 0,
+  "completion_tokens": 202,
+  "latency_ms": 2538,
+  "reported_cost_usd": 0.0012735,
+  "recorded_at": "2026-12-11T03:00:57.974253+00:00"
+}

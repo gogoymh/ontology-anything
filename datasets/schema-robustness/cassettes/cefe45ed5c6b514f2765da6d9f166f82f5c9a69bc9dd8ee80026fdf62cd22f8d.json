@@ -1,0 +1,13 @@
+{
+  "key": "cefe45ed5c6b514f2765da6d9f166f82f5c9a69bc9dd8ee80026fdf62cd22f8d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7438aa007fab1d740a0584721933468251ae46ab60eb54acbe32720e89c11e76",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"우즈베키스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"우즈베키스탄\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"멕시코\",\"properties\":{},\"aliases\":[],\"evidence\":\"멕시코\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"가나\",\"properties\":{},\"aliases\":[],\"evidence\":\"가나\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"존 메이어\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 메이어\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"잠실 보조경기장\",\"properties\":{},\"aliases\":[],\"evidence\":\"잠실 보조경기장\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"오릭스\",\"properties\":{},\"aliases\":[],\"evidence\":\"오릭스\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"이대호\",\"properties\":{},\"aliases\":[],\"evidence\":\"이대호\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"가네코 지히로\",\"properties\":{},\"aliases\":[],\"evidence\":\"가네코 지히로\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"마크 월버그\",\"properties\":{},\"aliases\":[],\"evidence\":\"마크 월버그\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"네이버\",\"properties\":{},\"aliases\":[],\"evidence\":\"네이버\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"오릭스는 이대호의 결승포\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e9\",\"target_id\":\"e7\",\"evidence\":\"오릭스는 ... 가네코 지히로의 완투\"}]}",
+  "prompt_tokens": 1310,
+  "cached_tokens": 0,
+  "completion_tokens": 402,
+  "latency_ms": 3069,
+  "reported_cost_usd": 0.001861,
+  "recorded_at": "2026-12-11T02:42:09.690480+00:00"
+}

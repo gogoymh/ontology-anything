@@ -1,0 +1,13 @@
+{
+  "key": "8511b1a2a17bdc6cb65fd1df955274acc7a6c44f902953a032ba3a6d3990390e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3960a8f8026bb52767bbb1b7e87539593e63c12cd0816c89888973c58f44091c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke turned 65 in the spring of 1964\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Minneapolis\",\"properties\":{},\"aliases\":[],\"evidence\":\"based on his Minneapolis sound\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Some managers in Europe\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"New Kids on the Block\",\"properties\":{},\"aliases\":[],\"evidence\":\"inspired by New Kids on the Block\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That in the UK\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"followed by Tom Watkins\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"success with Bros\"},{\"id\":\"e12\",\"type\":\"Institution\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"formed East 17\"},{\"id\":\"e13\",\"type\":\"Human\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks' signature song\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Prince formed the Time\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"Take That in the UK\"},{\"type\":\"FOUNDER\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"type\":\"FOUNDER\",\"source_id\":\"e12\",\"target_id\":\"e10\",\"evidence\":\"Tom Watkins... formed East 17\"}]}",
+  "prompt_tokens": 1352,
+  "cached_tokens": 0,
+  "completion_tokens": 522,
+  "latency_ms": 3066,
+  "reported_cost_usd": 0.002242,
+  "recorded_at": "2026-12-11T02:43:28.185584+00:00"
+}

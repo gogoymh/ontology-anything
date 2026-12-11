@@ -1,0 +1,13 @@
+{
+  "key": "e95f6600b553fcb39b837fbc9c73f44134081fa1ca99e0e105ee36ba5ffd9665",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c132944a1e2615867fba47646190735331910d8297ce1ed23d2c04b29237b64",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"이란\",\"properties\":{},\"aliases\":[],\"evidence\":\"이란\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"양희종\",\"properties\":{},\"aliases\":[],\"evidence\":\"양희종\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"KGC인삼공사\",\"properties\":{},\"aliases\":[],\"evidence\":\"KGC인삼공사\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"김종규\",\"properties\":{},\"aliases\":[],\"evidence\":\"김종규\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"양희종(KGC인삼공사)\"}]}",
+  "prompt_tokens": 1221,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 2187,
+  "reported_cost_usd": 0.0011475,
+  "recorded_at": "2026-12-11T02:42:41.757874+00:00"
+}

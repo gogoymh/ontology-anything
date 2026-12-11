@@ -1,0 +1,13 @@
+{
+  "key": "b685f63603586d5157190ad28f0b4fe9609cf6ddb945480afbe21f0a5bbae02c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f8be52cf0a1765e0130193f6236ec1c30df6d1207f408f7bfa18707439a8110",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ubisoft Montreal\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Ubisoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ubisoft\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arno Victor Dorian\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"developed by Ubisoft Montreal and published by Ubisoft\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Ubisoft Montreal\"}]}",
+  "prompt_tokens": 1449,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 2318,
+  "reported_cost_usd": 0.0013155,
+  "recorded_at": "2026-12-11T03:02:23.638344+00:00"
+}

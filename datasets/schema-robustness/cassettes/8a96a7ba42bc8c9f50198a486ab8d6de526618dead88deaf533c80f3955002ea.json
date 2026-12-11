@@ -1,0 +1,13 @@
+{
+  "key": "8a96a7ba42bc8c9f50198a486ab8d6de526618dead88deaf533c80f3955002ea",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c064585c6a91a93a9c5694dbc00e2bf53f49817885be7e13e090214788a0eadf",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Hamilton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamilton\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Harvard University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harvard University\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Royal Geographical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Geographical Society\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"University of São Paulo\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of São Paulo\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Rose Nadler\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rose Nadler\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"L. Scott Caldwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"L. Scott Caldwell\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Bernard Nadler\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bernard Nadler\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Sam Anderson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sam Anderson\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Hamilton was a visiting professor at Harvard University\"},{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Hamilton ... as a visiting professor at the University of São Paulo\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Hamilton ... spent nine months with the Royal Society' s\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Hamilton ... spent nine months with ... the Royal Geographical Society' s\"}]}",
+  "prompt_tokens": 1274,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 2993,
+  "reported_cost_usd": 0.00181,
+  "recorded_at": "2026-12-11T03:03:43.902473+00:00"
+}

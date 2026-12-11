@@ -1,0 +1,13 @@
+{
+  "key": "f088a1c832d76fa66ec58f349a99f90281b9d2eb18f1eacc0a39cba8f31c1915",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a3b6c8360b4210ba2dab087421340014826e7d07e153ee0ff055efc68c78c37b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"김씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"김씨\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"홍경민\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍경민\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"김성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"김성동\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"부평근린장애인자립생활센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평근린장애인자립생활센터\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"부평역 광장 오거리\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평역 광장 오거리\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"민주당\",\"properties\":{},\"aliases\":[],\"evidence\":\"민주당\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"김성동(54) 부평근린장애인자립생활센터 소장\"},{\"type\":\"상위_지역\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"인천 부평역 광장 오거리\"}]}",
+  "prompt_tokens": 1298,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 2376,
+  "reported_cost_usd": 0.001645,
+  "recorded_at": "2026-12-11T02:46:10.686274+00:00"
+}

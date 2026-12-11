@@ -1,0 +1,13 @@
+{
+  "key": "a27726ee33a62089d4f208b4a393d511918ea770d5e91950dd38084b32f0182c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0be27b053e120792753489d53435451e72bfb1826f8444570633deb035923758",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Eminem\",\"properties\":{},\"aliases\":[],\"evidence\":\"Eminem\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Aftermath Entertainment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Aftermath Entertainment\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Shady Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shady Records\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Interscope Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Interscope Records\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"RIAA\",\"properties\":{},\"aliases\":[],\"evidence\":\"RIAA\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rapper Eminem\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"RIAA, making it Eminem's second album to go Diamond in the United States\"}]}",
+  "prompt_tokens": 1326,
+  "cached_tokens": 0,
+  "completion_tokens": 340,
+  "latency_ms": 2891,
+  "reported_cost_usd": 0.001683,
+  "recorded_at": "2026-12-11T03:02:13.259192+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bbf1d1fd176c58142550609e2c7ef562fbd4b9b1b17398d2ef489258f0bf1aef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6398ce69b7cd2401a7323c48f3906f1acc8b27faf420bbcc3ada6ca5dd30887a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Nick Kamen\",\"properties\":{},\"aliases\":[],\"evidence\":\"British singer Nick Kamen\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Sire Records\",\"properties\":{},\"aliases\":[\"Sire\"],\"evidence\":\"released by Sire Records\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Madonna\",\"properties\":{},\"aliases\":[],\"evidence\":\"written and produced by Madonna\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Stephen Bray\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stephen Bray\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Jean-Baptiste Mondino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jean-Baptiste Mondino\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Germany\",\"properties\":{},\"aliases\":[],\"evidence\":\"Germany\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Ireland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ireland\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Italy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Italy\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Netherlands\",\"properties\":{},\"aliases\":[],\"evidence\":\"Netherlands\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"Sweden\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sweden\"},{\"id\":\"e12\",\"type\":\"Location\",\"name\":\"Switzerland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Switzerland\"},{\"id\":\"e13\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e14\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"signed a record deal with Sire\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e13\",\"evidence\":\"British singer Nick Kamen\"}]}",
+  "prompt_tokens": 1215,
+  "cached_tokens": 0,
+  "completion_tokens": 434,
+  "latency_ms": 3106,
+  "reported_cost_usd": 0.0019095,
+  "recorded_at": "2026-12-11T02:53:57.564618+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b05a4cf24f0de34f7874f04de2bf7b3cbe4ba9634ad970390319d12862728e76",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0e7732256d3ee13765ad70edf9b8fbd060af4aab6efdd47b7d3fc843c4290a19",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Bengio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bengio\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Geoffrey Hinton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Geoffrey Hinton\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Yann LeCun\",\"properties\":{},\"aliases\":[],\"evidence\":\"Yann LeCun\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"IEEE\",\"properties\":{},\"aliases\":[],\"evidence\":\"IEEE\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"NSA Bethesda\",\"properties\":{},\"aliases\":[],\"evidence\":\"NSA Bethesda\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Walter Reed National Military Medical Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Reed National Military Medical Center\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"He is a Life Fellow of IEEE.\"}]}",
+  "prompt_tokens": 1243,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 1832,
+  "reported_cost_usd": 0.0012575,
+  "recorded_at": "2026-12-11T02:47:31.545728+00:00"
+}

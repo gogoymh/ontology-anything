@@ -1,0 +1,13 @@
+{
+  "key": "463385ef025222f095970ee82619d7254180621fe447453ae30c7819fadcc5c5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9928e255bb67047a9b72f1301bdaf8a635055f0eb93e5092a74f858820aaab44",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Lorde\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New Zealand\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Lava Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lava Records\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Republic Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republic Records\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Joel Little\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel Little\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"New Zealand singer Lorde\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"released on 11 March 2014 as the album's fifth single by Lava Records\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"released on 11 March 2014 as the album's fifth single by... Republic Records\"}]}",
+  "prompt_tokens": 1113,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 2984,
+  "reported_cost_usd": 0.0014175,
+  "recorded_at": "2026-12-11T02:53:51.354233+00:00"
+}

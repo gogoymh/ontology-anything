@@ -1,0 +1,13 @@
+{
+  "key": "64d490bf83c634c03099df3f455bb07aa1220407ff9f291ef4cde560e986d7f2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3b79b298142d074538a8aaaa1369361348c0d6f25a3907559e2fa3bf7e38ddc5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"黑眼豆豆\",\"properties\":{},\"aliases\":[],\"evidence\":\"黑眼豆豆（）是一支来自美国洛杉矶的嘻哈（Hip-hop）流行音乐团体\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"美国\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"洛杉矶\",\"properties\":{},\"aliases\":[],\"evidence\":\"洛杉矶\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"will.i.am\",\"properties\":{},\"aliases\":[],\"evidence\":\"will.i.am\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"apl.de.ap\",\"properties\":{},\"aliases\":[],\"evidence\":\"apl.de.ap\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Taboo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Taboo\"},{\"id\":\"e7\",\"type\":\"Event\",\"name\":\"葛萊美獎\",\"properties\":{},\"aliases\":[],\"evidence\":\"葛萊美獎\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"一支来自美国洛杉矶的嘻哈（Hip-hop）流行音乐团体\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"美国洛杉矶\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e7\",\"evidence\":\"該組合於2007年首季時取得葛萊美獎\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"該組合於2007年首季時取得葛萊美獎\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"該組合於2007年首季時取得葛萊美獎\"}]}",
+  "prompt_tokens": 1375,
+  "cached_tokens": 0,
+  "completion_tokens": 557,
+  "latency_ms": 3502,
+  "reported_cost_usd": 0.0023585,
+  "recorded_at": "2026-12-11T03:01:35.917501+00:00"
+}

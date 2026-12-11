@@ -1,0 +1,13 @@
+{
+  "key": "f41106829cd91b38f5e0ca61564db496cb26d941fe7df927199b0debca7afe54",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "172a2445e1c6d8a3803c99200b30295f6c80d33af7ca29704e91fcecdf4fabd2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"김씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"김씨\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"홍경민\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍경민\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"긴급조치\",\"properties\":{},\"aliases\":[],\"evidence\":\"긴급조치\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"After Dark Horrorfest 2006\",\"properties\":{},\"aliases\":[],\"evidence\":\"After Dark Horrorfest 2006\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"김성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"김성동\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"부평근린장애인자립생활센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평근린장애인자립생활센터\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"부평역 광장 오거리\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평역 광장 오거리\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"민주당\",\"properties\":{},\"aliases\":[],\"evidence\":\"민주당\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"김성동(54) 부평근린장애인자립생활센터 소장\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"부평근린장애인자립생활센터 소장은 인천\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"인천 부평역 광장 오거리\"},{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"홍경민 긴급조치\"}]}",
+  "prompt_tokens": 1462,
+  "cached_tokens": 0,
+  "completion_tokens": 461,
+  "latency_ms": 3334,
+  "reported_cost_usd": 0.002114,
+  "recorded_at": "2026-12-11T02:58:56.884976+00:00"
+}

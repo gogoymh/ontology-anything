@@ -1,0 +1,13 @@
+{
+  "key": "f6359a78d0b2b334f8e1dbc6dfa4053b819f1d271755498ce03e150c52ce69ea",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "116d15d137b87fbbe4fe9fba487432a3d8f80afca657317882d07086a0bd1e66",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\"},{\"type\":\"CONTAINS\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"capital colombiana\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e9\",\"target_id\":\"e6\",\"evidence\":\"Academia Colombiana de Historia\"}]}",
+  "prompt_tokens": 1226,
+  "cached_tokens": 0,
+  "completion_tokens": 353,
+  "latency_ms": 3671,
+  "reported_cost_usd": 0.001672,
+  "recorded_at": "2026-12-11T03:04:41.193804+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "07d50b997da1296b7a58f70d246bb95898f77de8c11b84ba10e06e7b1984ca8c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "93e1f556b0cb2d1a032b5910824186c8dda8764efc97aab20b53a56e1b65c3ce",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kern County, California\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"California, United States.\"},{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"type\":\"소재지\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"United States Census Bureau\"}]}",
+  "prompt_tokens": 1303,
+  "cached_tokens": 0,
+  "completion_tokens": 418,
+  "latency_ms": 3155,
+  "reported_cost_usd": 0.0019055,
+  "recorded_at": "2026-12-11T02:44:59.259678+00:00"
+}

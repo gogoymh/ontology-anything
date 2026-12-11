@@ -1,0 +1,13 @@
+{
+  "key": "3188cf1c6ee3d3c3f937ebb59535bf636b159d898d7ce803e1dae8c3420dccfe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a11b5f44517cc7ad9ace79bcaad77ad683d6e02fb16da7bda034b6852ebcebc8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"줄리앤 무어\",\"properties\":{},\"aliases\":[],\"evidence\":\"줄리앤 무어\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"tvN\",\"properties\":{},\"aliases\":[],\"evidence\":\"tvN\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"조정석\",\"properties\":{},\"aliases\":[],\"evidence\":\"조정석\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"이상민\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상민\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"이연복\",\"properties\":{},\"aliases\":[],\"evidence\":\"이연복\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"샘킴\",\"properties\":{},\"aliases\":[],\"evidence\":\"샘킴\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"코레일\",\"properties\":{},\"aliases\":[],\"evidence\":\"코레일\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"tvN 드라마 '오 나의 귀신님'에 등장하는 강선우(조정석 씨)\"}]}",
+  "prompt_tokens": 1256,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 2229,
+  "reported_cost_usd": 0.001366,
+  "recorded_at": "2026-12-11T02:42:23.410011+00:00"
+}

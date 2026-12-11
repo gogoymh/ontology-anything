@@ -1,0 +1,13 @@
+{
+  "key": "c2f172dbeecf4be97a4fe444187ecabaef193c172a84969142ae1109f29292df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "684bdad2b98058a9e72ede015af5ee8ac94677e162f8d72a825e95c687cc0119",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Robert William Taylor\",\"properties\":{},\"aliases\":[\"Bob Taylor\",\"Taylor\"],\"evidence\":\"Robert William Taylor (February 10, 1932   – April 13, 2017), known as Bob Taylor\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"ARPA's Information Processing Techniques Office\",\"properties\":{},\"aliases\":[],\"evidence\":\"ARPA's Information Processing Techniques Office\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Xerox PARC's Computer Science Laboratory\",\"properties\":{},\"aliases\":[],\"evidence\":\"Xerox PARC's Computer Science Laboratory\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Digital Equipment Corporation's Systems Research Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Digital Equipment Corporation's Systems Research Center\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Severo Ornstein\",\"properties\":{},\"aliases\":[],\"evidence\":\"Severo Ornstein\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Leslie Berlin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Leslie Berlin\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Robert William Taylor ... was an American Internet pioneer\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"He was director of ARPA's Information Processing Techniques Office\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center\"}]}",
+  "prompt_tokens": 1376,
+  "cached_tokens": 0,
+  "completion_tokens": 407,
+  "latency_ms": 3319,
+  "reported_cost_usd": 0.001909,
+  "recorded_at": "2026-12-11T02:37:40.633277+00:00"
+}

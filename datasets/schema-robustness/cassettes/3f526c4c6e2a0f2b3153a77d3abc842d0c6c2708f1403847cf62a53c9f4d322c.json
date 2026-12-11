@@ -1,0 +1,13 @@
+{
+  "key": "3f526c4c6e2a0f2b3153a77d3abc842d0c6c2708f1403847cf62a53c9f4d322c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c40011415440499132f44a97fb90d48af358d12ed0db840d12ae4e25fc9a074",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"프랑크푸르터알게마이네차이퉁\",\"properties\":{},\"aliases\":[\"FAZ\"],\"evidence\":\"프랑크푸르터알게마이네차이퉁(FAZ)\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"북아프리카\",\"properties\":{},\"aliases\":[],\"evidence\":\"북아프리카\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"바르셀로나\",\"properties\":{},\"aliases\":[],\"evidence\":\"바르셀로나는\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"스페인\",\"properties\":{},\"aliases\":[],\"evidence\":\"스페인\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"마드리드\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"산티아고 베르나베우\",\"properties\":{},\"aliases\":[],\"evidence\":\"산티아고 베르나베우\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"레알 마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레알 마드리드\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"메시\",\"properties\":{},\"aliases\":[],\"evidence\":\"메시\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"제주도\",\"properties\":{},\"aliases\":[],\"evidence\":\"제주도\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"울릉도\",\"properties\":{},\"aliases\":[],\"evidence\":\"울릉도\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"서해5도\",\"properties\":{},\"aliases\":[],\"evidence\":\"서해5도\"},{\"id\":\"e12\",\"type\":\"organization\",\"name\":\"서울중앙지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울중앙지법\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"스페인 마드리드\"},{\"type\":\"works_for\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"evidence\":\"바르셀로나는 ... 메시를 앞세워\"},{\"type\":\"located_in\",\"source_id\":\"e12\",\"target_id\":\"e5\",\"evidence\":\"서울중앙지법\"}]}",
+  "prompt_tokens": 1292,
+  "cached_tokens": 0,
+  "completion_tokens": 489,
+  "latency_ms": 2847,
+  "reported_cost_usd": 0.002113,
+  "recorded_at": "2026-12-11T02:50:18.599257+00:00"
+}

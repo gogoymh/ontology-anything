@@ -1,0 +1,13 @@
+{
+  "key": "23b79c99adffec4cb9590268ca28363e388d82937a51e286ea9a32399377cb34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "074e35a7051ce6ab430a901c85cb27f8fec5c5f8afe9b35a65af8f3def8fb583",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"존 캐머런 밋첼\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 캐머런 밋첼\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"해드윅\",\"properties\":{},\"aliases\":[],\"evidence\":\"해드윅\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"류지\",\"properties\":{},\"aliases\":[],\"evidence\":\"류지\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"돌프룬드그렌\",\"properties\":{},\"aliases\":[],\"evidence\":\"돌프룬드그렌\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"데일리메일\",\"properties\":{},\"aliases\":[],\"evidence\":\"데일리메일\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"존 캐머런 밋첼의 영화\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"영국 일간지 데일리메일\"}]}",
+  "prompt_tokens": 1555,
+  "cached_tokens": 0,
+  "completion_tokens": 273,
+  "latency_ms": 2925,
+  "reported_cost_usd": 0.0015965,
+  "recorded_at": "2026-12-11T02:59:03.604830+00:00"
+}

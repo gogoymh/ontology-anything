@@ -1,0 +1,13 @@
+{
+  "key": "71bfca56042e1fd7f6e4656bdedaf48b17602ebc8840dbff4718bb900a97dd4d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8d18eb62eaffe6251386dd11168412c086895c19826b4c63f643637d26e1021e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Mikhail Rabinovich\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mikhail Rabinovich\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Science\",\"properties\":{},\"aliases\":[],\"evidence\":\"Science\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Neuron\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neuron\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Journal of Neuroscience\",\"properties\":{},\"aliases\":[],\"evidence\":\"Journal of Neuroscience\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"PLoS Computational Biology\",\"properties\":{},\"aliases\":[],\"evidence\":\"PLoS Computational Biology\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Reviews of Modern Physics\",\"properties\":{},\"aliases\":[],\"evidence\":\"Reviews of Modern Physics\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Physics of Fluids\",\"properties\":{},\"aliases\":[],\"evidence\":\"Physics of Fluids\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Physical Review Letters\",\"properties\":{},\"aliases\":[],\"evidence\":\"Physical Review Letters\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"properties\":{}  }]}",
+  "prompt_tokens": 1148,
+  "cached_tokens": 0,
+  "completion_tokens": 407,
+  "latency_ms": 2786,
+  "reported_cost_usd": 0.001795,
+  "recorded_at": "2026-12-11T02:55:28.681869+00:00"
+}

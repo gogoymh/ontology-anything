@@ -1,0 +1,13 @@
+{
+  "key": "e51475da56977d40da9efe9026050364e5dfacb913467d912cd1ef153bb6052d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "13eddfd9e0233a9ec4cd9a7318549d3a24cb64008b889e12a29c558acb25da65",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"薩爾曼·魯西迪\",\"properties\":{},\"aliases\":[],\"evidence\":\"薩爾曼·魯西迪\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"印度\",\"properties\":{},\"aliases\":[],\"evidence\":\"印度\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"撒利姆·撒奈伊\",\"properties\":{},\"aliases\":[],\"evidence\":\"撒利姆·撒奈伊\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"魯西迪的出生地印度\"}]}",
+  "prompt_tokens": 1196,
+  "cached_tokens": 0,
+  "completion_tokens": 134,
+  "latency_ms": 2011,
+  "reported_cost_usd": 0.001,
+  "recorded_at": "2026-12-11T02:40:35.287570+00:00"
+}

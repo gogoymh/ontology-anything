@@ -1,0 +1,13 @@
+{
+  "key": "52393dbdb12c7f7af75130860d4a392c6dd9c0a95ffabaed7b88a36c84e89c50",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e2e84d93165080c864af357de238becadd0ae5692eeda4a108db7523e2556787",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Cessna\",\"properties\":{},\"aliases\":[],\"evidence\":\"société américaine Cessna\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"américaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"américaine\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1116,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1804,
+  "reported_cost_usd": 0.000825,
+  "recorded_at": "2026-12-11T03:04:50.049626+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "17060b538f38359b3cc7e3b86f790408082e144a2c380b56a92a8911e099e786",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "73040a02f26a8cefd794437c5698a14e467180657b8e6789ff2d30cdf4b2e26c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jon A. Lund\",\"properties\":{},\"aliases\":[\"Lund\"],\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Maine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Kennebec County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lund was an assistant country attorney for Kennebec County\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Augusta City Council\",\"properties\":{},\"aliases\":[],\"evidence\":\"member of the Augusta City Council\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Maine House of Representatives\",\"properties\":{},\"aliases\":[],\"evidence\":\"He was also elected to the Maine House of Representatives\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Maine Senate\",\"properties\":{},\"aliases\":[],\"evidence\":\"and Maine Senate\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Bowdoin College\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lund is a graduate of Bowdoin College\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Harvard Law School\",\"properties\":{},\"aliases\":[],\"evidence\":\"and Harvard Law School.\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"member of the Augusta City Council\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"He was also elected to the Maine House of Representatives\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"and Maine Senate\"},{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"Lund is a graduate of Bowdoin College\"},{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"evidence\":\"and Harvard Law School.\"}]}",
+  "prompt_tokens": 1171,
+  "cached_tokens": 0,
+  "completion_tokens": 507,
+  "latency_ms": 3414,
+  "reported_cost_usd": 0.0021065,
+  "recorded_at": "2026-12-11T02:54:10.770308+00:00"
+}

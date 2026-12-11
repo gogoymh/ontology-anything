@@ -1,0 +1,13 @@
+{
+  "key": "862d34e8c00b888670486d0eae83bf1db2fe3932cff9acd584b7c709909318f0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30045d69630ca44fd945a4c20d338509430d3687c43962403a96bcc0624faa14",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e9\",\"type\":\"조직\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\"},{\"type\":\"상위_지역\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Bogotá... Colombia\"},{\"type\":\"상위_지역\",\"source_id\":\"e8\",\"target_id\":\"e6\",\"evidence\":\"Cundinamarca... Colombia\"}]}",
+  "prompt_tokens": 1281,
+  "cached_tokens": 0,
+  "completion_tokens": 364,
+  "latency_ms": 2624,
+  "reported_cost_usd": 0.0017325,
+  "recorded_at": "2026-12-11T02:47:42.428505+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a9351a8dedb547a2d7a69d0e5a6cc56f0c89fc1df78e416a48bc4c335408410e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b25bb8b08134d7c401641153f7e0caca3f36b6828ccbf0f0ee3ff2986c50e3d2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ticino\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Monte Ceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monte Ceneri\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Bellinzona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bellinzona\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Locarno\",\"properties\":{},\"aliases\":[],\"evidence\":\"Locarno\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Sopraceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sopraceneri\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lugano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lugano\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Mendrisio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mendrisio\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Chiasso\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chiasso\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Sottoceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sottoceneri\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... las ciudades de Bellinzona\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... las ciudades de... Locarno\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye Lugano\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Mendrisio\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Chiasso\"}]}",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 416,
+  "latency_ms": 2988,
+  "reported_cost_usd": 0.001839,
+  "recorded_at": "2026-12-11T02:40:00.519998+00:00"
+}

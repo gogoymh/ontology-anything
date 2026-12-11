@@ -273,6 +273,36 @@ cargo run --release --bin ontology_bench -- --live --include-v1 --budget-usd 6 -
 cargo run --release --bin ontology_bench -- --compare --write --gold datasets/open/manifest.json --cassettes datasets/open/cassettes
 ```
 
+## 0-schema. Schema Robustness: one document set, seven ways to write the schema
+
+The public benchmark scores one schema, and users bring their own. This suite measures how much the score depends on the schema's wording. All 200 test documents of `datasets/open` are extracted under seven schemas (`datasets/schema-robustness/schemas/`) that ask for the same three entity types and nine relations in different words. `datasets/schema-robustness/manifest.json` maps each schema's types and relations back to the benchmark labels (flipping inverse relations), types the benchmark doesn't ask for are left out of the score, and every output is scored against the same human gold with the same exact-match scorer as the public benchmark. Entity scores are pooled over all 200 documents (1,942 gold entities); relation scores over Re-DocRED, CrossRE and RED-FM (822 gold relations), since KLUE-NER has no relation labels.
+
+All seven variants run the schema-driven path (`src/pipeline/schema_driven.rs`), the path the default strategy takes for every schema that isn't the benchmark's own, on `google/gemini-3-flash-preview` with `typesafe/jev-1.14` relation checks. The reference row is the benchmark-tuned regime on the benchmark schema. "Off-schema facts" counts output entities whose type, and relations whose type or endpoint types, the requested schema doesn't define.
+
+| Schema | Rewrite | Entity P / R / F1 | Relation P / R / F1 | Unsupported facts | Off-schema facts | AI calls | AI cost / doc |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `tuned_reference` | The benchmark schema on the benchmark-tuned regime (`grounded_v17`, pinned models), replayed from `datasets/open/cassettes` | 0.870 / 0.882 / 0.876 | 0.615 / 0.589 / 0.602 | 0 / 2,757 (0.00%) | 0 | 4,046 | $0.007389 |
+| `canonical` | The benchmark schema as is | 0.808 / 0.748 / 0.777 | 0.454 / 0.257 / 0.328 | 28 / 2,327 (1.20%) | 0 | 361 | $0.001800 |
+| `renamed` | Every type and relation renamed (Human, Institution, Place; MEMBER_OF, BIRTHPLACE, ...) | 0.812 / 0.751 / 0.780 | 0.444 / 0.251 / 0.320 | 29 / 2,316 (1.25%) | 0 | 363 | $0.001782 |
+| `korean` | Type names, relation names, descriptions and synonyms in Korean (인물, 조직, 장소; 소속, 출생지, ...) | 0.803 / 0.745 / 0.773 | 0.456 / 0.265 / 0.335 | 46 / 2,341 (1.97%) | 0 | 358 | $0.001857 |
+| `snake_case_yaml` | Written in YAML with lowercase snake_case names (person, works_for, ...) | 0.812 / 0.742 / 0.775 | 0.452 / 0.263 / 0.332 | 27 / 2,308 (1.17%) | 0 | 359 | $0.001832 |
+| `minimal` | Names only: every description and synonym removed | 0.814 / 0.727 / 0.768 | 0.441 / 0.224 / 0.297 | 33 / 2,213 (1.49%) | 0 | 350 | $0.001648 |
+| `extended` | Three distractor types (CreativeWork, Event, Product), four extra relations and an optional Person.occupation property | 0.822 / 0.755 / 0.787 | 0.443 / 0.232 / 0.305 | 30 / 2,274 (1.32%) | 0 | 379 | $0.002318 |
+| `inverted` | Four relations asked in the opposite direction (CONTAINS, EMPLOYS, PARENT_OF, FOUNDED) | 0.810 / 0.760 / 0.784 | 0.440 / 0.234 / 0.305 | 27 / 2,318 (1.16%) | 0 | 359 | $0.001793 |
+
+- Entity F1 across the seven schemas: mean `0.778`, range `0.768`-`0.787`, spread **2.0 points**; the worst keeps **98.8%** of `canonical`.
+- Relation F1: mean `0.318`, range `0.297`-`0.335`, spread **3.8 points**; the worst keeps **90.6%** of `canonical`.
+- No variant produced a fact outside its own schema.
+- `--check` fails on a cassette miss, an extraction error, an off-schema fact, any drift from `docs/schema-robustness.json`, an entity F1 spread above 5 points, a relation F1 spread above 10 points, or a variant below 90% of `canonical` on either F1.
+
+```bash
+# Replay offline (under a second) and enforce the limits above
+cargo run --release --bin ontology_bench -- --schema-robustness --check
+# Record missing answers with the live provider (needs OPENROUTER_API_KEY), then store the new numbers
+cargo run --release --bin ontology_bench -- --schema-robustness --live --budget-usd 6
+cargo run --release --bin ontology_bench -- --schema-robustness --check --write-results
+```
+
 ## 1. Overview and Test Environment (Sample Suite)
 
 | Item | Value |

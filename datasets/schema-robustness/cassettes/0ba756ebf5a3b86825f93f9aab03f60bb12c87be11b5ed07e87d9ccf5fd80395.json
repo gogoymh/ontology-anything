@@ -1,0 +1,13 @@
+{
+  "key": "0ba756ebf5a3b86825f93f9aab03f60bb12c87be11b5ed07e87d9ccf5fd80395",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c92c777f3ebcb9f966d94cea145942bf42200c82360e14c867cf572c54f089a9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Battlefield 2142\",\"properties\":{},\"aliases\":[],\"evidence\":\"Battlefield 2142\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Digital Illusions CE\",\"properties\":{},\"aliases\":[],\"evidence\":\"Digital Illusions CE\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1344,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1773,
+  "reported_cost_usd": 0.00096,
+  "recorded_at": "2026-12-11T02:36:02.336017+00:00"
+}

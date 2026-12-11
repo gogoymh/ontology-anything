@@ -1,0 +1,13 @@
+{
+  "key": "98135e59f10b5eb55a86391da5a396a7817aa2e2411a72b50a27681866d07cc5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d23b12e251397f4fcb298a1dc543f93cb678ac679b0cfa75172cdbc85deddb00",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Taiwan\",\"properties\":{},\"aliases\":[\"Taiwan-Rundfahrt\"],\"evidence\":\"Taiwan\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Republik China\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republik China\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Taiwan, Republik China\"}]}",
+  "prompt_tokens": 1128,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1544,
+  "reported_cost_usd": 0.000834,
+  "recorded_at": "2026-12-11T02:39:57.121589+00:00"
+}

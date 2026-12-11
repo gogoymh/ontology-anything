@@ -1,0 +1,13 @@
+{
+  "key": "1d987bda8ddacfa0eaa747f82745fc7ff9a305cd61eb28aec087283e81b0ceb3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bdaa6e3719f2819a338008c465990313858d422136061015001c666f82094169",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"베아트리체 달\",\"properties\":{},\"aliases\":[],\"evidence\":\"베아트리체 달\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"엠마\",\"properties\":{},\"aliases\":[],\"evidence\":\"엠마\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"덱스터\",\"properties\":{},\"aliases\":[],\"evidence\":\"덱스터\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"동방불패 속편\",\"properties\":{},\"aliases\":[],\"evidence\":\"동방불패 속편\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"허관걸\",\"properties\":{},\"aliases\":[],\"evidence\":\"허관걸\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"이란\",\"properties\":{},\"aliases\":[],\"evidence\":\"이란\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"양희종\",\"properties\":{},\"aliases\":[],\"evidence\":\"양희종\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"KGC인삼공사\",\"properties\":{},\"aliases\":[],\"evidence\":\"KGC인삼공사\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"김종규\",\"properties\":{},\"aliases\":[],\"evidence\":\"김종규\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"양희종(KGC인삼공사)\"}]}",
+  "prompt_tokens": 1430,
+  "cached_tokens": 0,
+  "completion_tokens": 326,
+  "latency_ms": 2753,
+  "reported_cost_usd": 0.001693,
+  "recorded_at": "2026-12-11T02:59:06.530350+00:00"
+}

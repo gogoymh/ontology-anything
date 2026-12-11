@@ -1,0 +1,13 @@
+{
+  "key": "bdbc309b4b20a88bac56644ddd8b5709756ea6e63cf04b60f0dbdeea679a0976",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c55e0bd7cffe46106ebe2c7db40b5fe88ce9b9c77edeb2bbafa760deec02d7df",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Jorge Herralde\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jorge Herralde\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Busqued\",\"properties\":{},\"aliases\":[],\"evidence\":\"Busqued\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Javier Cetarti\",\"properties\":{},\"aliases\":[],\"evidence\":\"Javier Cetarti\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Lapachito\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lapachito\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Chaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chaco\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Daniel Molina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Molina\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Duarte\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duarte\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Lapachito, provincia de Chaco\"},{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"provincia de Chaco, Argentina\"}]}",
+  "prompt_tokens": 1192,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 2018,
+  "reported_cost_usd": 0.001442,
+  "recorded_at": "2026-12-11T02:52:16.543014+00:00"
+}

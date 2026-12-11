@@ -1,0 +1,13 @@
+{
+  "key": "d871725f87f6d13f8520d73ccffd7c1e2ce1f1828c87eba371232c8b8668e27d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "399617a1e060dc2722c039191aeea0044f1cfad5ef7dbac0a3206c1753ff6877",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"타흐리르 광장\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"CJ\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }]}",
+  "prompt_tokens": 1118,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 2095,
+  "reported_cost_usd": 0.001066,
+  "recorded_at": "2026-12-11T02:54:44.054141+00:00"
+}

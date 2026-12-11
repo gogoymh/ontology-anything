@@ -1,0 +1,13 @@
+{
+  "key": "691c2783ade3e4a2920841fac153d294781b299051b575f9209406e3a9bb3879",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "081248b74ba8625cf94bca6a1f586d6a8a1b5a138d99a7b23c8ce64fed3ed825",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sean Beavan\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jonathan Glazer\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead\"},{\"id\":\"e11\",\"type\":\"인물\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matthew Rolston\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"American rock band Marilyn Manson\"},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"type\":\"소속\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"Marilyn Manson and Twiggy Ramirez and produced by Manson\"},{\"type\":\"소속\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"evidence\":\"written by Marilyn Manson and Twiggy Ramirez\"},{\"type\":\"소속\",\"source_id\":\"e8\",\"target_id\":\"e4\",\"evidence\":\"Sneaker Pimps' Kelli Ali\"}]}",
+  "prompt_tokens": 1497,
+  "cached_tokens": 0,
+  "completion_tokens": 489,
+  "latency_ms": 3044,
+  "reported_cost_usd": 0.0022155,
+  "recorded_at": "2026-12-11T02:34:03.836791+00:00"
+}

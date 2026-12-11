@@ -1,0 +1,13 @@
+{
+  "key": "4d52a9f5a1e7f75332482d2ef5ec092a90d89482c39d2c960ce1e1d3f57d2537",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7723b1a3a10ec99956d63ef71e7ecaaad79c263a9f402abde42b0ada9005bd39",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state of Michoacán\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipalities of Jungapeo\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hidalgo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juárez\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"Susupuato\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tiquicheo\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"state of México\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tzitzio\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"}]}",
+  "prompt_tokens": 1262,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 2063,
+  "reported_cost_usd": 0.001558,
+  "recorded_at": "2026-12-11T03:02:40.263850+00:00"
+}

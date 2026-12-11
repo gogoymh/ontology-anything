@@ -1,0 +1,13 @@
+{
+  "key": "6bb0ccaec3b911a2fc99c01c374d29ab0622530dbfd85bf75d7b9af91b8eb2ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "647f25c14eaebe3c87253170a18a8c7c5ce2c12fec6623863a98780590fbba8d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"aliases\":[],\"evidence\":\"developed by Ubisoft Montreal\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Ubisoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"published by Ubisoft\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"The story is set in Paris\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"aliases\":[],\"evidence\":\"follows Arno Victor Dorian\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"takes place in Victorian England\"}],\"relations\":[{\"type\":\"subsidiary_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"developed by Ubisoft Montreal and published by Ubisoft\"},{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"The story is set in Paris during the French Revolution; the single-player story follows Arno Victor Dorian\"}]}",
+  "prompt_tokens": 1402,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 2280,
+  "reported_cost_usd": 0.001379,
+  "recorded_at": "2026-12-11T02:49:02.638149+00:00"
+}

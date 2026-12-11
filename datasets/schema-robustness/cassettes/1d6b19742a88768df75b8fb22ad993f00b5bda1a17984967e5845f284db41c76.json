@@ -1,0 +1,13 @@
+{
+  "key": "1d6b19742a88768df75b8fb22ad993f00b5bda1a17984967e5845f284db41c76",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "69c955a574bea25826080ede19a71c4d3fe62d64779a2a3000b8de84426a7616",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"Organization\",\"name\":\"Bell System\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bell System\"},{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"evidence\":\"Bell System in the USA\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e0\",\"target_id\":\"e2\",\"evidence\":\"Bell System in the USA and Canada\"}]}",
+  "prompt_tokens": 1339,
+  "cached_tokens": 0,
+  "completion_tokens": 167,
+  "latency_ms": 1833,
+  "reported_cost_usd": 0.0011705,
+  "recorded_at": "2026-12-11T03:02:45.736779+00:00"
+}

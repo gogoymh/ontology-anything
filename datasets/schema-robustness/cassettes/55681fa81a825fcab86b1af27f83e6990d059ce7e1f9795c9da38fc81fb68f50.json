@@ -1,0 +1,13 @@
+{
+  "key": "55681fa81a825fcab86b1af27f83e6990d059ce7e1f9795c9da38fc81fb68f50",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0d45b097d82d395ce43e31c480c00487fc58d4e19c0287e04ebd57d294d65e76",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"레이디스코드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레이디스코드\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"영동고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"영동고속도로\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"신갈분기점\",\"properties\":{},\"aliases\":[],\"evidence\":\"신갈분기점\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"버거킹\",\"properties\":{},\"aliases\":[],\"evidence\":\"버거킹\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"정재영\",\"properties\":{},\"aliases\":[],\"evidence\":\"정재영\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"서울북부지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울북부지법\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"정호건\",\"properties\":{},\"aliases\":[],\"evidence\":\"정호건\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"강씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"강씨\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"김경도\",\"properties\":{},\"aliases\":[],\"evidence\":\"김경도\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"길림신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"길림신문\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"서울북부지법 형사1부(정호건 부장판사)\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"영동고속도로... 신갈분기점 부근\"}]}",
+  "prompt_tokens": 1147,
+  "cached_tokens": 0,
+  "completion_tokens": 432,
+  "latency_ms": 3274,
+  "reported_cost_usd": 0.0018695,
+  "recorded_at": "2026-12-11T02:55:04.109117+00:00"
+}

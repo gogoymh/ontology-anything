@@ -1,0 +1,13 @@
+{
+  "key": "d7cfca834472deab9c9acbac4e1919881c2ead9e9653c0727795d383f0379230",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "76ab24190c8ce6b9f705c4150f2e98201717f992098a64eacec9c06f17cd2532",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"시 인권센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"시 인권센터\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"러셀 크로우\",\"properties\":{},\"aliases\":[],\"evidence\":\"러셀 크로우\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"방송문화진흥회\",\"properties\":{},\"aliases\":[],\"evidence\":\"방송문화진흥회\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"김재철\",\"properties\":{},\"aliases\":[],\"evidence\":\"김재철\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"김재철 MBC 사장\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"MBC 대주주인 방송문화진흥회\"}]}",
+  "prompt_tokens": 1127,
+  "cached_tokens": 0,
+  "completion_tokens": 215,
+  "latency_ms": 1789,
+  "reported_cost_usd": 0.0012085,
+  "recorded_at": "2026-12-11T02:54:40.786399+00:00"
+}

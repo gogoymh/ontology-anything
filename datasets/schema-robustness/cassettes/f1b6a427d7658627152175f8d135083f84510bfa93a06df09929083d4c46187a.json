@@ -1,0 +1,13 @@
+{
+  "key": "f1b6a427d7658627152175f8d135083f84510bfa93a06df09929083d4c46187a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e9b624ee3f586e4d928bf583827cd75e2fd1eefe3873cd5ee0dd6de9e492a5c5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Bles\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bles\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Dellaflame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dellaflame\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1166,
+  "cached_tokens": 0,
+  "completion_tokens": 144,
+  "latency_ms": 2202,
+  "reported_cost_usd": 0.001015,
+  "recorded_at": "2026-12-11T02:47:54.517001+00:00"
+}

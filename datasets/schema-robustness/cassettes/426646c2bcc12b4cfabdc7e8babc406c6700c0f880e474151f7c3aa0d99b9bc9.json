@@ -1,0 +1,13 @@
+{
+  "key": "426646c2bcc12b4cfabdc7e8babc406c6700c0f880e474151f7c3aa0d99b9bc9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "739981c12183f947fd8bbd17934bcfdb2fbe98211e35121dd63e423538cf19b1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"줄리앤 무어\",\"properties\":{},\"aliases\":[],\"evidence\":\"줄리앤 무어\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"머니투데이\",\"properties\":{},\"aliases\":[],\"evidence\":\"머니투데이\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"tvN\",\"properties\":{},\"aliases\":[],\"evidence\":\"tvN\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"오 나의 귀신님\",\"properties\":{},\"aliases\":[],\"evidence\":\"오 나의 귀신님\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"조정석\",\"properties\":{},\"aliases\":[],\"evidence\":\"조정석\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"이상민\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상민\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"이연복\",\"properties\":{},\"aliases\":[\"이연복 셰프\"],\"evidence\":\"이연복 셰프\"},{\"id\":\"e8\",\"type\":\"CreativeWork\",\"name\":\"샤부의 샐러드\",\"properties\":{},\"aliases\":[],\"evidence\":\"샤부의 샐러드\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"샘킴\",\"properties\":{},\"aliases\":[\"샘킴 셰프\"],\"evidence\":\"샘킴 셰프\"},{\"id\":\"e10\",\"type\":\"CreativeWork\",\"name\":\"연어를 찾아~사바\",\"properties\":{},\"aliases\":[],\"evidence\":\"연어를 찾아~사바\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"코레일\",\"properties\":{},\"aliases\":[],\"evidence\":\"코레일\"},{\"id\":\"e12\",\"type\":\"Product\",\"name\":\"KTX\",\"properties\":{},\"aliases\":[],\"evidence\":\"KTX\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"'오 나의 귀신님'에 등장하는 강선우(조정석 씨)\"},{\"type\":\"CREATED\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"이연복 셰프가 '샤부의 샐러드'를 ... 요리를 만들었다\"},{\"type\":\"CREATED\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"샘킴 셰프가 '연어를 찾아~사바' 요리를 만들었다\"},{\"type\":\"MAKES\",\"source_id\":\"e11\",\"target_id\":\"e12\",\"evidence\":\"코레일은 ... KTX를 투입해\"}]}",
+  "prompt_tokens": 1465,
+  "cached_tokens": 0,
+  "completion_tokens": 538,
+  "latency_ms": 4129,
+  "reported_cost_usd": 0.0023465,
+  "recorded_at": "2026-12-11T02:58:49.398701+00:00"
+}

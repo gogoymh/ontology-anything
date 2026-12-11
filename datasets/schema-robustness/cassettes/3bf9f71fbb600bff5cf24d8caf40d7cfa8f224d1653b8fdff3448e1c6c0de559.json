@@ -1,0 +1,13 @@
+{
+  "key": "3bf9f71fbb600bff5cf24d8caf40d7cfa8f224d1653b8fdff3448e1c6c0de559",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4392e8c8d52bd19cc66c41ce4cd538876b0d73d3ba9b761312079a638925df70",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"입센 로랑\",\"properties\":{},\"aliases\":[],\"evidence\":\"입센 로랑\"},{\"id\":\"e2\",\"type\":\"Product\",\"name\":\"입센 로랑 담배\",\"properties\":{},\"aliases\":[],\"evidence\":\"입센 로랑 담배\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"여수\",\"properties\":{},\"aliases\":[],\"evidence\":\"여수\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"거문도\",\"properties\":{},\"aliases\":[],\"evidence\":\"거문도\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"몽골\",\"properties\":{},\"aliases\":[],\"evidence\":\"몽골\"},{\"id\":\"e7\",\"type\":\"Product\",\"name\":\"그랜드포춘1호\",\"properties\":{},\"aliases\":[],\"evidence\":\"그랜드포춘1호\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"서울시립미술관\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울시립미술관\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"입센 로랑 담배\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"여수 거문도\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e9\",\"target_id\":\"e3\",\"evidence\":\"서울시립미술관\"}]}",
+  "prompt_tokens": 1524,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 3525,
+  "reported_cost_usd": 0.001824,
+  "recorded_at": "2026-12-11T02:58:33.814292+00:00"
+}

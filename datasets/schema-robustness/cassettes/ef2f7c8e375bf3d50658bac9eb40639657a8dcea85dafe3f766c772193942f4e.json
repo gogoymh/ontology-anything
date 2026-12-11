@@ -1,0 +1,13 @@
+{
+  "key": "ef2f7c8e375bf3d50658bac9eb40639657a8dcea85dafe3f766c772193942f4e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "de4de0b0e78adcdaf0b86affc7ed1cb482c4a7e7b5636cdc41b6298d88056e9f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sean Beavan\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jonathan Glazer\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matthew Rolston\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rock band Marilyn Manson\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"written by Marilyn Manson\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e8\",\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"Glazer later used his concept for the video for Radiohead's \\\"Karma Police\\\"\"}]}",
+  "prompt_tokens": 1442,
+  "cached_tokens": 0,
+  "completion_tokens": 484,
+  "latency_ms": 2848,
+  "reported_cost_usd": 0.002173,
+  "recorded_at": "2026-12-11T02:36:09.789536+00:00"
+}

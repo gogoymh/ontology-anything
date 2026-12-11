@@ -1,0 +1,27 @@
+# Same benchmark schema, written the way many teams write YAML: snake_case names, short notes.
+entity_types:
+  - name: person
+    description: "a named real person"
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: organization
+    description: "a named company, institution, team, band, party or agency"
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: location
+    description: "a named place: country, region, city, river, mountain or nationality of a place"
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - { name: located_in, source: organization, target: location, description: "organization is based, headquartered or located in location" }
+  - { name: within, source: location, target: location, description: "location lies inside a larger location (city in state, state in country)" }
+  - { name: citizen_of, source: person, target: location, description: "person is a citizen or national of the country location" }
+  - { name: born_in, source: person, target: location, description: "person was born in location" }
+  - { name: died_in, source: person, target: location, description: "person died in location" }
+  - { name: works_for, source: person, target: organization, description: "person works for, plays for or is a member of organization" }
+  - { name: educated_at, source: person, target: organization, description: "person studied at organization" }
+  - { name: subsidiary_of, source: organization, target: organization, description: "organization is owned by or part of a parent organization" }
+  - { name: founded_by, source: organization, target: person, description: "organization was founded by person" }

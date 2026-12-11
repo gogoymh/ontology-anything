@@ -1,0 +1,13 @@
+{
+  "key": "e825395c4b212e91efad176695abff333c6d861c06e227b3d773c8c2ed3c50c4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "70798718e16a24af2a5cf406e89fd3cf326f35f9c18a3680c891a37d52f90bdd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"강원\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"동해안\",\"properties\":{},\"aliases\":[],\"evidence\":\"동해안\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"산간\",\"properties\":{},\"aliases\":[],\"evidence\":\"산간\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"강원 동해안\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"강원 ... 산간\"}]}",
+  "prompt_tokens": 1145,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1808,
+  "reported_cost_usd": 0.0009955,
+  "recorded_at": "2026-12-11T02:54:43.553831+00:00"
+}

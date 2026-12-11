@@ -1,0 +1,13 @@
+{
+  "key": "1b876fbe96f3515e2817749cd9821058825931885069a541731e042513a519cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "604e3d15587dcdfbb9b9f54ae71bd09929be30e3726a172d189cb7c3b1cfa16a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"엠비씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"엠비씨\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"알파치노\",\"properties\":{},\"aliases\":[],\"evidence\":\"알파치노\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"김재원\",\"properties\":{},\"aliases\":[],\"evidence\":\"김재원\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"이아현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이아현\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"김원준\",\"properties\":{},\"aliases\":[],\"evidence\":\"김원준\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"박소현\",\"properties\":{},\"aliases\":[],\"evidence\":\"박소현\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"한수원\",\"properties\":{},\"aliases\":[],\"evidence\":\"한수원\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"서울\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"삼성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"삼성동\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"그랜드 인터콘티넨탈\",\"properties\":{},\"aliases\":[],\"evidence\":\"그랜드 인터콘티넨탈\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"CNNP\",\"properties\":{},\"aliases\":[],\"evidence\":\"CNNP\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"한수원은 서울 삼성동 그랜드 인터콘티넨탈에서\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"서울 삼성동\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"삼성동 그랜드 인터콘티넨탈\"}]}",
+  "prompt_tokens": 1125,
+  "cached_tokens": 0,
+  "completion_tokens": 416,
+  "latency_ms": 3130,
+  "reported_cost_usd": 0.0018105,
+  "recorded_at": "2026-12-11T02:35:19.480887+00:00"
+}

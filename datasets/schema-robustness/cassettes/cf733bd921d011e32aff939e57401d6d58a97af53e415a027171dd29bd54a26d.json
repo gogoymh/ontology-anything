@@ -1,0 +1,13 @@
+{
+  "key": "cf733bd921d011e32aff939e57401d6d58a97af53e415a027171dd29bd54a26d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bab67cfbf077f36a0df676c91e37797077ec576065649f72327474f29709a203",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"responsible for protecting the Northern Territory\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australian Army units were rotated through northern Australia\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"7th Military District\",\"properties\":{},\"aliases\":[],\"evidence\":\"it was converted back to the 7th Military District.\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"protecting the Northern Territory during World War II... rotated through northern Australia\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Darwin and were responsible for defending the important naval and air bases in and around the town\"}]}",
+  "prompt_tokens": 1263,
+  "cached_tokens": 0,
+  "completion_tokens": 369,
+  "latency_ms": 3297,
+  "reported_cost_usd": 0.0017385,
+  "recorded_at": "2026-12-11T02:41:33.975054+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7416e2c4e7839fac28003168ac96c5f36ecc9bee33da8e89ded3ec17643c32bf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3d5211530c5196a615d37bb095918924f1a2a9fe3e9bf6a93c27fd0a3ec92735",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baltic sea\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipality of Vaasa\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Finland\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"islands around Replot\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Gulf of Bothnia in the northern part of the Baltic sea\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"municipality of Vaasa. ... Swedish dominion over Finland\"}]}",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 372,
+  "latency_ms": 2963,
+  "reported_cost_usd": 0.001776,
+  "recorded_at": "2026-12-11T02:45:47.370954+00:00"
+}

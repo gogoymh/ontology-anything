@@ -1,0 +1,13 @@
+{
+  "key": "17b145e76ae0303413f22531aaec10b29aede55f1bba1a5d12e5cc81acf2d502",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2046dd4d7b48f93b38fde273c72a7134bd64e8c8773113c747820f80d40caa07",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"德尔芬·莫雷拉·达科斯塔·里贝罗\",\"properties\":{},\"aliases\":[\"Delfim Moreira da Costa Ribeiro\",\"莫雷拉\"],\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，）\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"巴西\",\"properties\":{},\"aliases\":[],\"evidence\":\"巴西政治家\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"米纳斯吉拉斯州\",\"properties\":{},\"aliases\":[],\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"罗德里格斯·阿尔维斯\",\"properties\":{},\"aliases\":[],\"evidence\":\"当选总统罗德里格斯·阿尔维斯\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"巴西政治家\"},{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"他出生于米纳斯吉拉斯州\"}]}",
+  "prompt_tokens": 1232,
+  "cached_tokens": 0,
+  "completion_tokens": 249,
+  "latency_ms": 2427,
+  "reported_cost_usd": 0.001363,
+  "recorded_at": "2026-12-11T02:40:47.603289+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "cb533238fb06f46256f7fcf1909a654281eb156303f6e3134248c6c716ae7df3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1560a6106302b0c2f7be31b1831528eb36cb21df0d97ad6f2d5ff6d66ffb0143",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Tocibai Machine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tocibai Machine\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Toshiba\",\"properties\":{},\"aliases\":[],\"evidence\":\"Toshiba\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Soviet Union\",\"properties\":{},\"aliases\":[],\"evidence\":\"Soviet Union\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Engelberger\",\"properties\":{},\"aliases\":[],\"evidence\":\"Engelberger\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"Unimate\",\"properties\":{},\"aliases\":[],\"evidence\":\"Unimate industrial robotic arm\"},{\"id\":\"e6\",\"type\":\"Event\",\"name\":\"Robot Hall of Fame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Robot Hall of Fame\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dalton\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"ISO\",\"properties\":{},\"aliases\":[],\"evidence\":\"ISO\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"LREC conferences\",\"properties\":{},\"aliases\":[],\"evidence\":\"LREC conferences\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tocibai Machine, a subsidiary of Toshiba\"},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Engelberger's most famous co-invention, the Unimate industrial robotic arm\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"Engelberger's most famous co-invention, the Unimate industrial robotic arm, was among the first inductees into the Robot Hall of Fame\"}]}",
+  "prompt_tokens": 1488,
+  "cached_tokens": 0,
+  "completion_tokens": 378,
+  "latency_ms": 3120,
+  "reported_cost_usd": 0.001878,
+  "recorded_at": "2026-12-11T03:00:32.767890+00:00"
+}

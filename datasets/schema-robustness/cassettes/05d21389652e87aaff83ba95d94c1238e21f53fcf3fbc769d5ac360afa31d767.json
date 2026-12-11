@@ -1,0 +1,13 @@
+{
+  "key": "05d21389652e87aaff83ba95d94c1238e21f53fcf3fbc769d5ac360afa31d767",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "002f2c0e31f4fe5e329d9588baac051dfd9f0c6af7808821fe1f736a7f350af3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Gebel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gebel (2009)\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Johnson-Laird\",\"properties\":{},\"aliases\":[],\"evidence\":\"Johnson-Laird\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"American Philosophical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"American Philosophical Society\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"British Academy\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Academy\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Association for Psychological Science\",\"properties\":{},\"aliases\":[],\"evidence\":\"Association for Psychological Science\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Cognitive Science Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cognitive Science Society\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Rui Hu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rui Hu\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Mark Banard\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mark Banard\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"John Collomosse\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Collomosse\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Johnson-Laird is a Fellow of the American Philosophical Society\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"a Fellow of the Royal Society\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"a Fellow of the British Academy\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e6\",\"evidence\":\"a William James Fellow of the Association for Psychological Science\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"evidence\":\"a Fellow of the Cognitive Science Society\"}]}",
+  "prompt_tokens": 1298,
+  "cached_tokens": 0,
+  "completion_tokens": 457,
+  "latency_ms": 3807,
+  "reported_cost_usd": 0.00202,
+  "recorded_at": "2026-12-11T02:47:29.545856+00:00"
+}
