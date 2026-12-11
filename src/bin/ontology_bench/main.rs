@@ -805,6 +805,7 @@ async fn run_sample_bench() {
                     ExtractionOptions {
                         schema_mode: SchemaMode::Auto,
                         output_format: OutputFormat::PropertyGraph,
+                        pin_models: true,
                         ..Default::default()
                     },
                 )
@@ -1038,6 +1039,7 @@ async fn run_sample_bench() {
         ontology_schema: Some(gold_schema.clone()),
         source_title: Some("inc_doc".to_string()),
         source_author: None,
+        pin_models: true,
     };
     let inc_pre_cfg = PreprocessingConfig {
         text_chunk_chars: 4000,
@@ -1340,6 +1342,7 @@ async fn run_sample_bench() {
         ontology_schema: Some(gold_schema.clone()),
         source_title: Some("heap_test".to_string()),
         source_author: None,
+        pin_models: true,
     };
     let mut mem_opts_v3 = mem_opts_v2.clone();
     mem_opts_v3.extraction_strategy = "grounded_v3".to_string();

@@ -402,3 +402,32 @@ fn docs_quote_the_recorded_open_benchmark_results() {
         );
     }
 }
+
+#[test]
+fn docs_describe_schema_driven_extraction_and_model_choice() {
+    let readme = read("README.md");
+    let skill = read("skills/ontology-anything/SKILL.md");
+    for doc in [&readme, &skill] {
+        for kind in ontology_engine::schema::ConstraintKind::NAMES {
+            assert!(doc.contains(kind), "constraint kind `{kind}` is not documented");
+        }
+        for card in ["one_to_one", "one_to_many", "many_to_one", "many_to_many"] {
+            assert!(doc.contains(card), "cardinality `{card}` is not documented");
+        }
+        assert!(doc.contains("schema_violation"));
+        assert!(doc.contains("--pin-models"));
+    }
+    assert!(readme.contains("### Your schema, your model"));
+    assert!(readme.contains("**schema-driven path**"));
+    assert!(readme.contains("decisions_enabled = false"));
+    assert!(readme.contains("OPENROUTER_DECISION_MODEL=off"));
+    assert!(readme.contains("\"provider\": {\"model\": ...}"));
+
+    // The configuration excerpt and the example file parse into the engine's config.
+    let example: ontology_engine::config::EngineConfig =
+        toml::from_str(&read("config.example.toml")).unwrap();
+    let defaults = ontology_engine::config::OpenRouterConfig::default();
+    assert_eq!(example.provider.openrouter.decision_model, defaults.decision_model);
+    assert!(example.provider.openrouter.decisions_enabled);
+    assert!(readme.contains(&format!("decision_model = \"{}\"", defaults.decision_model)));
+}

@@ -126,6 +126,7 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
             ontology_schema: Some(gold_schema()),
             source_title: Some("adv_v3".to_string()),
             source_author: None,
+            pin_models: false,
         };
         let out: Value = engine
             .extract_sync(

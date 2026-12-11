@@ -262,6 +262,10 @@ impl ModelProvider for CassetteProvider {
         self.inner.default_model_for(modality)
     }
 
+    fn decision_model(&self) -> Option<String> {
+        self.inner.decision_model()
+    }
+
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse> {
         let model = self.resolve_model(&request);
         let key = Self::request_key(&model, &request);

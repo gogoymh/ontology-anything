@@ -34,7 +34,8 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
-- `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`.
+- `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`. Without it, `text_model` from the config is used.
+- `--pin-models`: keep the benchmark backbone (`google/gemini-3-flash-preview` + `typesafe/jev-1.14`) for reproducible runs; ignores `--model`.
 - `--strategy`: extraction strategy, `grounded_v17` by default (see below).
 
 A schema file is JSON or YAML:
@@ -49,9 +50,17 @@ A schema file is JSON or YAML:
 }
 ```
 
+Any domain works. Properties can carry `type`, `required`, `description` and `enum_values`;
+relations can carry `properties` and `cardinality` (`one_to_one`, `one_to_many`, `many_to_one`,
+`many_to_many`); `constraints` take `unique`, `required`, `enum`, `range`, `pattern`,
+`cardinality`, `irreflexive` and `relation_count`. Unless the schema is exactly the benchmark one
+(`Person`/`Organization`/`Location` and its nine relations), extraction is schema-driven: the prompt
+comes from your schema, values are coerced to the declared types, and facts that still break it are
+listed under `held` as `schema_violation`.
+
 ## How facts are found
 
-The default strategy is `grounded_v17`. It keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` —
+The default strategy is `grounded_v17`. On the benchmark schema, or with `--pin-models`, it keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` —
 `google/gemini-3-flash-preview` for all generative LLM/VLM extraction and TypeSafe
 `Jev` (`typesafe/jev-1.14`, via OpenRouter's Decisions API `ModelProvider::decide_structured()` supporting `Choice`, `Noul`, and ordinal `Score`)
 for all System One classification/verification decisions.

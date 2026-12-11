@@ -71,6 +71,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         ontology_schema: Some(schema()),
         source_title: None,
         source_author: None,
+        pin_models: false,
     }
 }
 
@@ -580,13 +581,14 @@ async fn output_formats_stay_backward_compatible() {
 }
 
 #[test]
-fn grounded_v15_is_the_default_strategy_and_earlier_versions_stay_available() {
+fn grounded_v17_is_the_default_strategy_and_earlier_versions_stay_available() {
     assert_eq!(
         ExtractionOptions::default().extraction_strategy,
-        "grounded_v15"
+        "grounded_v17"
     );
     let reg = ontology_engine::pipeline::StrategyRegistry::default();
-    assert_eq!(reg.get("").unwrap().name(), "grounded_v15");
+    assert_eq!(reg.get("").unwrap().name(), "grounded_v17");
+    assert_eq!(reg.get("grounded_v16").unwrap().name(), "grounded_v16");
     assert_eq!(reg.get("grounded_v15").unwrap().name(), "grounded_v15");
     assert_eq!(reg.get("grounded_v14").unwrap().name(), "grounded_v14");
     assert_eq!(reg.get("grounded_v13").unwrap().name(), "grounded_v13");

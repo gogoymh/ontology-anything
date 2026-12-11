@@ -3,6 +3,7 @@ use base64::Engine as _;
 use rand::Rng;
 use reqwest::{Client, StatusCode};
 use serde_json::{json, Value};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 use tracing::{debug, warn};
 
@@ -19,6 +20,9 @@ use std::collections::BTreeMap;
 pub struct OpenRouterProvider {
     config: OpenRouterConfig,
     client: Client,
+    /// Set after the gateway answers a Decisions API call with "not available" (HTTP 400,
+    /// 401, 403, 404, 405 or 501), so later calls fail fast instead of retrying.
+    decisions_unavailable: AtomicBool,
 }
 
 impl OpenRouterProvider {
@@ -27,7 +31,11 @@ impl OpenRouterProvider {
             .timeout(Duration::from_secs(config.timeout_secs.max(1)))
             .build()
             .map_err(|e| EngineError::Config(format!("failed to build HTTP client: {e}")))?;
-        Ok(Self { config, client })
+        Ok(Self {
+            config,
+            client,
+            decisions_unavailable: AtomicBool::new(false),
+        })
     }
 
     fn candidate_models(&self, req: &CompletionRequest) -> Vec<String> {
@@ -377,6 +385,15 @@ impl OpenRouterProvider {
             )));
         }
 
+        if matches!(status.as_u16(), 400 | 401 | 403 | 404 | 405 | 501) {
+            return Err(CallFailure::Unavailable(format!(
+                "OpenRouter HTTP {} for structured decision model '{}': {}",
+                status.as_u16(),
+                model,
+                truncate(&text, 300)
+            )));
+        }
+
         if !status.is_success() {
             return Err(CallFailure::Fatal(format!(
                 "OpenRouter HTTP {} for structured decision model '{}': {}",
@@ -423,6 +440,8 @@ impl OpenRouterProvider {
 }
 
 enum CallFailure {
+    /// The Decisions API is not offered for this account, key or model.
+    Unavailable(String),
     Retryable(String),
     InFlightBudget(String),
     Fatal(String),
@@ -451,6 +470,13 @@ impl ModelProvider for OpenRouterProvider {
             audio,
             structured_output: true,
         }
+    }
+
+    fn decision_model(&self) -> Option<String> {
+        (self.config.decisions_enabled
+            && !self.config.decision_model.trim().is_empty()
+            && !self.decisions_unavailable.load(Ordering::Relaxed))
+        .then(|| self.config.decision_model.clone())
     }
 
     fn default_model_for(&self, modality: Modality) -> String {
@@ -502,7 +528,7 @@ impl ModelProvider for OpenRouterProvider {
                         let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
                         tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
                     }
-                    Err(CallFailure::Fatal(msg)) => {
+                    Err(CallFailure::Fatal(msg)) | Err(CallFailure::Unavailable(msg)) => {
                         model_err = msg.clone();
                         warn!(model = %model, error = %msg, "fatal OpenRouter error on model");
                         break;
@@ -562,7 +588,7 @@ impl ModelProvider for OpenRouterProvider {
                     let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
                     tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
                 }
-                Err(CallFailure::Fatal(msg)) => {
+                Err(CallFailure::Fatal(msg)) | Err(CallFailure::Unavailable(msg)) => {
                     return Err(EngineError::Provider(msg));
                 }
             }
@@ -578,6 +604,12 @@ impl ModelProvider for OpenRouterProvider {
         &self,
         request: StructuredDecisionRequest,
     ) -> Result<StructuredDecisionResponse> {
+        if !self.config.decisions_enabled || self.decisions_unavailable.load(Ordering::Relaxed) {
+            return Err(EngineError::Provider(format!(
+                "Decisions API is not available for '{}'; continuing without it",
+                request.model
+            )));
+        }
         let api_key = self.config.resolve_api_key().ok_or_else(|| {
             EngineError::Provider(format!(
                 "OpenRouter API key not configured (set {} env var)",
@@ -615,6 +647,11 @@ impl ModelProvider for OpenRouterProvider {
                     let exp = base_ms.saturating_mul(1u64 << (attempt - 1).min(6));
                     let jitter = rand::thread_rng().gen_range(0..=(base_ms / 2).max(1));
                     tokio::time::sleep(Duration::from_millis(exp + jitter)).await;
+                }
+                Err(CallFailure::Unavailable(msg)) => {
+                    self.decisions_unavailable.store(true, Ordering::Relaxed);
+                    warn!(model = %request.model, error = %msg, "Decisions API unavailable; later calls skip it and extraction continues LLM-only");
+                    return Err(EngineError::Provider(msg));
                 }
                 Err(CallFailure::Fatal(msg)) => {
                     return Err(EngineError::Provider(msg));

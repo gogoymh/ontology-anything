@@ -137,6 +137,7 @@ async fn run(
         ontology_schema: Some(schema()),
         source_title: Some(file.into()),
         source_author: None,
+        pin_models: false,
     };
     let out = engine
         .extract_sync(text.as_bytes(), file.into(), Some(mime.into()), opts)

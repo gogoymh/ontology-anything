@@ -442,6 +442,7 @@ async fn run_doc(
         ontology_schema: Some(split.schema.clone()),
         source_title: Some(d.id.clone()),
         source_author: None,
+        pin_models: true,
     };
     // Built before the memory window, so adding a strategy leaves the allocation counts
     // (and so the virtual-clock latency) of the strategies recorded before it unchanged.

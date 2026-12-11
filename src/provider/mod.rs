@@ -186,6 +186,19 @@ pub trait ModelProvider: Send + Sync {
 
     fn default_model_for(&self, modality: Modality) -> String;
 
+    /// Model this provider sends Decisions API calls to (`decide_structured`), or `None`
+    /// when it has no Decisions API or it is turned off. Strategies skip the calibrated
+    /// decision stages and keep their LLM-only path when this is `None`.
+    fn decision_model(&self) -> Option<String> {
+        None
+    }
+
+    /// True for the per-request backbone router (`pipeline::backbone`), so it is not
+    /// wrapped twice when one strategy delegates to another.
+    fn routes_backbone(&self) -> bool {
+        false
+    }
+
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
 
     /// Closed-set decision / verification / calibrated logprob scoring call.

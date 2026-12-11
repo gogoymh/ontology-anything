@@ -119,6 +119,7 @@ impl SampleItem {
             ontology_schema,
             source_title: self.source_title.clone(),
             source_author: self.source_author.clone(),
+            pin_models: false,
         })
     }
 }

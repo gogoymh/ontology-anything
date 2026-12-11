@@ -1,9 +1,12 @@
 //! `grounded_v14`: Fixed-model (`google/gemini-3-flash-preview` + TypeSafe `Jev`)
 //! discourse-routed hybrid ontology extraction pipeline.
 //!
-//! Strictly pins ALL generative LLM/VLM/audio extraction to `google/gemini-3-flash-preview`
-//! and ALL System One classification/verification decisions to TypeSafe `Jev`
-//! (`typesafe/jev-1.14` via OpenRouter `POST /api/alpha/decisions`).
+//! Calibrated on `google/gemini-3-flash-preview` for generative LLM/VLM/audio extraction
+//! and TypeSafe `Jev` (`typesafe/jev-1.14` via OpenRouter `POST /api/alpha/decisions`) for
+//! System One decisions. Those names are kept only on pinned runs
+//! (`ExtractionOptions::pin_models`, set by `ontology_bench`); every other run maps them to
+//! the request's or configured models through `pipeline::backbone`, and schemas other than
+//! the benchmark one go to `pipeline::schema_driven` instead of these tuned stages.
 //!
 //! Architecture on residual prose (non-text modalities, structured tables, and 100%-symbolic
 //! prose use zero-LLM / VLM fast paths inherited from `grounded_v12` with all models pinned
@@ -58,7 +61,7 @@ use crate::pipeline::grounded_v6::hygiene as hygiene_v6;
 use crate::pipeline::grounded_v7::glean;
 use crate::pipeline::grounded_v8::boundary as boundary_v8;
 use crate::pipeline::grounded_v9::prune as prune_v9;
-use crate::pipeline::{ExtractionStrategy, PipelineContext};
+use crate::pipeline::{backbone, schema_driven, ExtractionStrategy, PipelineContext};
 use crate::preprocess::PreprocessedInput;
 use crate::provider::{
     CompletionRequest, StructuredDecisionAnswer, StructuredDecisionRequest,
@@ -68,10 +71,10 @@ use crate::schema::{ExtractionOptions, OntologySchema, SchemaMode};
 
 pub const NAME: &str = "grounded_v14";
 
-/// Strictly fixed LLM/VLM/audio model for all generative extraction stages.
+/// Benchmark LLM/VLM/audio model the tuned stages were calibrated on (kept on pinned runs).
 pub const FIXED_LLM_MODEL: &str = "google/gemini-3-flash-preview";
 
-/// Strictly fixed System One Decision Model (TypeSafe Jev via OpenRouter Decisions API).
+/// Benchmark System One Decision Model (TypeSafe Jev via OpenRouter Decisions API, kept on pinned runs).
 pub const FIXED_DECISION_MODEL: &str = "typesafe/jev-1.14";
 
 #[derive(Debug, Clone)]
@@ -226,6 +229,11 @@ impl GroundedV14Strategy {
         ir: &mut OntologyIR,
         ctx: &PipelineContext,
     ) -> Option<StructuredDecisionResponse> {
+        if ctx.provider.routes_backbone() && ctx.provider.decision_model().is_none() {
+            // No Decisions API for this request: the calibrated stage is skipped and the
+            // caller keeps its LLM-only result.
+            return None;
+        }
         let resp = {
             let _permit = match ctx.ai_semaphore.acquire().await {
                 Ok(p) => p,
@@ -843,26 +851,9 @@ fn rename_strategy(bytes: Vec<u8>) -> Vec<u8> {
     }
 }
 
-#[async_trait]
-impl ExtractionStrategy for GroundedV14Strategy {
-    fn name(&self) -> &str {
-        NAME
-    }
-
-    async fn extract_json_direct(
-        &self,
-        input: &PreprocessedInput,
-        options: &ExtractionOptions,
-        ctx: &PipelineContext,
-    ) -> Result<Option<Vec<u8>>> {
-        Ok(self
-            .v12
-            .extract_json_direct(input, options, ctx)
-            .await?
-            .map(rename_strategy))
-    }
-
-    async fn extract(
+impl GroundedV14Strategy {
+    /// The benchmark-tuned regimes (see the module docs), on the routed backbone.
+    pub(crate) async fn extract_tuned(
         &self,
         input: &PreprocessedInput,
         options: &ExtractionOptions,
@@ -881,6 +872,47 @@ impl ExtractionStrategy for GroundedV14Strategy {
         ir.meta.extraction_strategy = NAME.to_string();
         Ok(ir)
     }
+}
+
+#[async_trait]
+impl ExtractionStrategy for GroundedV14Strategy {
+    fn name(&self) -> &str {
+        NAME
+    }
+
+    async fn extract_json_direct(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<Option<Vec<u8>>> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return Ok(None);
+        }
+        Ok(self
+            .v12
+            .extract_json_direct(input, options, ctx)
+            .await?
+            .map(rename_strategy)
+            .map(|b| backbone::relabel_bytes(b, options, ctx, input.modality)))
+    }
+
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return schema_driven::extract(input, options, ctx, NAME).await;
+        }
+        let mut ir = self.extract_tuned(input, options, ctx).await?;
+        backbone::relabel(&mut ir, options, ctx, input.modality);
+        Ok(ir)
+    }
+
 }
 
 #[cfg(test)]
