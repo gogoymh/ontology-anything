@@ -1,0 +1,13 @@
+{
+  "key": "a867fd59cdbc90bac3afd5f50d81b8dc974f770f0aed2f8182de2ebd07a88ec5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "744e18b349d9769d22dda5716bfcc8a32e1cf038280306bb8c1db8c290a40b61",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"James L. Brooks\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"Al Jean\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Price\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matt Groening\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e2\",\"target_id\":\"e9\",\"evidence\":\"The short originated with Simpsons producer James L. Brooks, who enlisted long-time veteran of the series... attached to screenings of the 20th Century Fox release.\"}]}",
+  "prompt_tokens": 1211,
+  "cached_tokens": 0,
+  "completion_tokens": 340,
+  "latency_ms": 2790,
+  "reported_cost_usd": 0.0016255,
+  "recorded_at": "2026-12-11T02:53:55.935146+00:00"
+}

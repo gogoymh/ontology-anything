@@ -1,0 +1,13 @@
+{
+  "key": "ef281318d4745ee2e4c80c3ab95b77fedbe91afd9214737c5f13255dfb8cf29c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30365f9fbc387fecb66302f8f593c59e67bd1ea41362fdc64871f1e81fe4256f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Arlex Hurtado\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Tumaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tumaco\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Nariño\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nariño\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Deportivo Pasto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Deportivo Pasto\"}],\"relations\":[{\"type\":\"출생지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Arlex Hurtado (Tumaco\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Tumaco, Nariño\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Nariño, Colombia\"},{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"es un futbolista colombiano\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Arlex Hurtado ... actualmente milita en el Deportivo Pasto\"}]}",
+  "prompt_tokens": 1190,
+  "cached_tokens": 0,
+  "completion_tokens": 300,
+  "latency_ms": 1987,
+  "reported_cost_usd": 0.001495,
+  "recorded_at": "2026-12-11T02:47:41.790782+00:00"
+}

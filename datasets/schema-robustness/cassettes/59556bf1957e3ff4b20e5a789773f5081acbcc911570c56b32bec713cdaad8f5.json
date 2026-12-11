@@ -1,0 +1,13 @@
+{
+  "key": "59556bf1957e3ff4b20e5a789773f5081acbcc911570c56b32bec713cdaad8f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e12adfdf885fd9dc1a3c0f2fc456ff2dfb9f108bea5ef261c6b3533a51003cd7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Partido Conservador Colombiano\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Biblioteca y el Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biblioteca y el Museo Nacional\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Sociedad de Americanistas de París\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Academia Nacional de la Historia de Venezuela\"}]}",
+  "prompt_tokens": 1272,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 3923,
+  "reported_cost_usd": 0.001803,
+  "recorded_at": "2026-12-11T02:44:09.752434+00:00"
+}

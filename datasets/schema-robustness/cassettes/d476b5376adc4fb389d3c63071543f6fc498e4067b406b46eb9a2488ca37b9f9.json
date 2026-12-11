@@ -1,0 +1,13 @@
+{
+  "key": "d476b5376adc4fb389d3c63071543f6fc498e4067b406b46eb9a2488ca37b9f9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "01e699770d5b0c66f0c7afc57ed51811535cbb6a383e60dc8273d2cab1bbc241",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"존 캐머런 밋첼\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 캐머런 밋첼\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"류지\",\"properties\":{},\"aliases\":[],\"evidence\":\"류지\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"돌프룬드그렌\",\"properties\":{},\"aliases\":[],\"evidence\":\"돌프룬드그렌\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"룬드그렌\",\"properties\":{},\"aliases\":[],\"evidence\":\"룬드그렌\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"데일리메일\",\"properties\":{},\"aliases\":[],\"evidence\":\"데일리메일\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"영국 일간지 데일리메일\"}]}",
+  "prompt_tokens": 1336,
+  "cached_tokens": 0,
+  "completion_tokens": 268,
+  "latency_ms": 1944,
+  "reported_cost_usd": 0.001472,
+  "recorded_at": "2026-12-11T03:03:20.742469+00:00"
+}

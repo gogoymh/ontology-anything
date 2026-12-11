@@ -1,0 +1,13 @@
+{
+  "key": "88d2b4ef5b2776ab1e8bdd0fbf39fe1b58482b8d218f89ab41d58d06cf49faa8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4872b79d20d789000a1ddd6eb1105f98aaff601fbe77f041c20e6ab9a256982d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"FK Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"FK Sluzk\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stadt Sluzk\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Weißrussland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Weißrusslands\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1346,
+  "cached_tokens": 0,
+  "completion_tokens": 145,
+  "latency_ms": 2102,
+  "reported_cost_usd": 0.001108,
+  "recorded_at": "2026-12-11T02:36:01.251455+00:00"
+}

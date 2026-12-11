@@ -1,0 +1,13 @@
+{
+  "key": "093cae0a6fb7c70aa197fa1d570730f88f72da2d8d2818d9cf715699128087fb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7edeb4e33afd47301867d95c6a511e7d9ab68fc8ee67b586cb3db0017d1433b5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Adolfo Nicolás Pachón\",\"properties\":{},\"aliases\":[\"Nicolás\"],\"evidence\":\"Adolfo Nicolás Pachón (born 29 April 1936), is a Spanish priest of the Roman Catholic Church.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Spanish\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spanish\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Roman Catholic Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roman Catholic Church\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Society of Jesus\",\"properties\":{},\"aliases\":[\"Jesuit\"],\"evidence\":\"Society of Jesus\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Pope Francis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pope Francis\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Peter Hans Kolvenbach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Peter Hans Kolvenbach\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Benedict XVI\",\"properties\":{},\"aliases\":[],\"evidence\":\"Benedict XVI\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Arturo Sosa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arturo Sosa\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Adolfo Nicolás Pachón... is a Spanish priest\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Adolfo Nicolás Pachón... is a Spanish priest of the Roman Catholic Church.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"He was the thirtieth Superior General of the Society of Jesus\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"Until the resignation of his predecessor, Peter Hans Kolvenbach, it was not the norm for a Jesuit Superior General to resign\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e4\",\"evidence\":\"the thirty-sixth General Congregation of the Society of Jesus appointed his successor, Arturo Sosa\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"Arturo Sosa from Venezuela\"}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 511,
+  "latency_ms": 3315,
+  "reported_cost_usd": 0.0021665,
+  "recorded_at": "2026-12-11T02:37:31.509196+00:00"
+}

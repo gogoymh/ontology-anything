@@ -1,0 +1,13 @@
+{
+  "key": "9959896a4bfadbd0ae19d4982899ebf4f5420d4773c0b773a9ec31e1b9b9aafd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a79c86c84a931bee6b2d410aac41e0f224bab5ef964599b8bb7dc007c80b3c9d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"GFI Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"renamed as GFI Russia in 2006\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"GFI Russia\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"MiST Land South (renamed as GFI Russia in 2006)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"GFI Russia\"}]}",
+  "prompt_tokens": 1429,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 2619,
+  "reported_cost_usd": 0.0012875,
+  "recorded_at": "2026-12-11T02:36:56.660038+00:00"
+}

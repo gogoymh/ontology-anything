@@ -1,0 +1,13 @@
+{
+  "key": "a4b990e275e32f44632299c354affd615d6c825a9defcfd3dea4b0b8a5e4cb1c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4e078f7266417b216c977ba43505b99ae4b7d7f46e73ee4f25f6a009696eba15",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"YouTube\",\"properties\":{},\"aliases\":[],\"evidence\":\"la plataforma digital YouTube\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"YouTube FanFest\",\"properties\":{},\"aliases\":[\"YTFF\"],\"evidence\":\"El YouTube FanFest (abreviado como YTFF)\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Asia-Pacífico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Asia-Pacífico\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"organizado por la plataforma digital YouTube\"}]}",
+  "prompt_tokens": 1157,
+  "cached_tokens": 0,
+  "completion_tokens": 133,
+  "latency_ms": 2201,
+  "reported_cost_usd": 0.0009775,
+  "recorded_at": "2026-12-11T02:44:03.192347+00:00"
+}

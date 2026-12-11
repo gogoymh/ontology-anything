@@ -1,0 +1,13 @@
+{
+  "key": "adcb9ffa17015963ef27e90c0c0093214ed4ab54a7f7f8ee2c650286c9997fdb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "07f12e81b03b01250cf8033ab68a2e2c32e6aca9c01959da7db446885b604968",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ticino\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Monte Ceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monte Ceneri\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Bellinzona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bellinzona\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Locarno\",\"properties\":{},\"aliases\":[],\"evidence\":\"Locarno\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Sopraceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sopraceneri\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Lugano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lugano\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Mendrisio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mendrisio\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Chiasso\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chiasso\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"Sottoceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sottoceneri\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Bellinzona\"},{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Locarno\"},{\"type\":\"상위_지역\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye Lugano\"},{\"type\":\"상위_지역\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Mendrisio\"},{\"type\":\"상위_지역\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Chiasso\"},{\"type\":\"상위_지역\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"La mayor parte de Ticino... se conoce como Sopraceneri\"},{\"type\":\"상위_지역\",\"source_id\":\"e9\",\"target_id\":\"e1\",\"evidence\":\"La parte más pequeña al sur... de Ticino... toma el nombre de Sottoceneri\"}]}",
+  "prompt_tokens": 1223,
+  "cached_tokens": 0,
+  "completion_tokens": 510,
+  "latency_ms": 3463,
+  "reported_cost_usd": 0.0021415,
+  "recorded_at": "2026-12-11T02:47:37.020671+00:00"
+}

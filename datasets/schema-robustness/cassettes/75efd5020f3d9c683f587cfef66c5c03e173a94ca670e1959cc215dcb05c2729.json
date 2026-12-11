@@ -1,0 +1,13 @@
+{
+  "key": "75efd5020f3d9c683f587cfef66c5c03e173a94ca670e1959cc215dcb05c2729",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "88af6d1cd3411c60cb23f09ab0521b2d5eed74e9df34f2432cf2584609ca1477",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Boljoon\",\"properties\":{},\"aliases\":[\"Boljo-on\"],\"evidence\":\"Boljoon is bordered to the north by the town of Alcoy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Alcoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"town of Alcoy\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Malabuyoc\",\"properties\":{},\"aliases\":[],\"evidence\":\"towns of Malabuyoc\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Cebu Strait\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cebu Strait\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Oslob\",\"properties\":{},\"aliases\":[],\"evidence\":\"town of Oslob\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"Boljoon Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Boljoon Church is currently in the tentative list\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Sites\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Philippines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Philippines\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Old Centre of Boljoon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Old Centre of Boljoon\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e1\",\"evidence\":\"Old Centre of Boljoon which includes the Boljoon Church\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Old Centre of Boljoon which includes the Boljoon Church\"}]}",
+  "prompt_tokens": 1483,
+  "cached_tokens": 0,
+  "completion_tokens": 350,
+  "latency_ms": 2754,
+  "reported_cost_usd": 0.0017915,
+  "recorded_at": "2026-12-11T02:57:32.366794+00:00"
+}

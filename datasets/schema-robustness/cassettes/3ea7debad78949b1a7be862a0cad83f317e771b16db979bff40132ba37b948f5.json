@@ -1,0 +1,13 @@
+{
+  "key": "3ea7debad78949b1a7be862a0cad83f317e771b16db979bff40132ba37b948f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "905c0d49d69cc957f7a1888ad07bdb4ad98924705f53e1e1830a9261eed77a99",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"LG G3\",\"properties\":{},\"aliases\":[],\"evidence\":\"LG G3\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"LG\",\"properties\":{},\"aliases\":[],\"evidence\":\"LG\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"LG G2\",\"properties\":{},\"aliases\":[],\"evidence\":\"LG G2\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"LG G4\",\"properties\":{},\"aliases\":[],\"evidence\":\"LG G4\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"LG G3 Beat\",\"properties\":{},\"aliases\":[\"G3 S\",\"G3 Mini\"],\"evidence\":\"LG G3 Beat, aussi dénommé G3 S ou G3 Mini\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"LG G3 Stylus\",\"properties\":{},\"aliases\":[],\"evidence\":\"LG G3 Stylus\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1358,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2243,
+  "reported_cost_usd": 0.001333,
+  "recorded_at": "2026-12-11T03:01:11.007980+00:00"
+}

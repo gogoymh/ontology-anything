@@ -1,0 +1,13 @@
+{
+  "key": "a94d9e72fbd9c68b46315d3199a806c87d8a2049909efc4997e0f67fcdc47aa6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "288d4e9effcba2cdb6a44d9e2a28c9d48c8f163521fb75439d68f14e43e93708",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"天堂陌影\",\"properties\":{},\"aliases\":[],\"evidence\":\"《天堂陌影》是1984年的一部美国荒诞喜剧电影\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"美国\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"吉姆·贾木许\",\"properties\":{},\"aliases\":[],\"evidence\":\"由吉姆·贾木许编剧及导演\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"约翰·卢瑞尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"前爵士乐手约翰·卢瑞尔\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"理查德·埃德森\",\"properties\":{},\"aliases\":[],\"evidence\":\"理查德·埃德森\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"艾斯特·巴林特\",\"properties\":{},\"aliases\":[],\"evidence\":\"匈牙利裔演员艾斯特·巴林特\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"由吉姆·贾木许编剧及导演\"},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"约翰·卢瑞尔...主演\"},{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"理查德·埃德森...主演\"},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"艾斯特·巴林特主演\"}]}",
+  "prompt_tokens": 1372,
+  "cached_tokens": 0,
+  "completion_tokens": 344,
+  "latency_ms": 2620,
+  "reported_cost_usd": 0.001718,
+  "recorded_at": "2026-12-11T03:01:29.451571+00:00"
+}

@@ -1,0 +1,191 @@
+{
+ "entity_types": [
+  {
+   "name": "Person",
+   "description": "A named real person",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "occupation": {
+     "type": "string"
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "singer",
+    "actor",
+    "player",
+    "politician",
+    "author"
+   ]
+  },
+  {
+   "name": "Organization",
+   "description": "A named company, institution, team, band, party or agency",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "company",
+    "university",
+    "team",
+    "band",
+    "party",
+    "agency"
+   ]
+  },
+  {
+   "name": "Location",
+   "description": "A named place: country, region, city, river, mountain or nationality of a place",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "country",
+    "city",
+    "region",
+    "state",
+    "river"
+   ]
+  },
+  {
+   "name": "CreativeWork",
+   "description": "A named book, film, album, song, game or artwork",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "year": {
+     "type": "integer"
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  },
+  {
+   "name": "Event",
+   "description": "A named event: war, election, festival, tournament or award ceremony",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  },
+  {
+   "name": "Product",
+   "description": "A named commercial product, vehicle or software",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "LOCATED_IN",
+   "source": "Organization",
+   "target": "Location",
+   "description": "Organization is based, headquartered or located in Location"
+  },
+  {
+   "name": "WITHIN",
+   "source": "Location",
+   "target": "Location",
+   "description": "Location lies inside a larger Location (city in state, state in country)"
+  },
+  {
+   "name": "CITIZEN_OF",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person is a citizen or national of the country Location"
+  },
+  {
+   "name": "BORN_IN",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person was born in Location"
+  },
+  {
+   "name": "DIED_IN",
+   "source": "Person",
+   "target": "Location",
+   "description": "Person died in Location"
+  },
+  {
+   "name": "WORKS_FOR",
+   "source": "Person",
+   "target": "Organization",
+   "description": "Person works for, plays for or is a member of Organization"
+  },
+  {
+   "name": "EDUCATED_AT",
+   "source": "Person",
+   "target": "Organization",
+   "description": "Person studied at Organization"
+  },
+  {
+   "name": "SUBSIDIARY_OF",
+   "source": "Organization",
+   "target": "Organization",
+   "description": "Organization is owned by or part of a parent Organization"
+  },
+  {
+   "name": "FOUNDED_BY",
+   "source": "Organization",
+   "target": "Person",
+   "description": "Organization was founded by Person"
+  },
+  {
+   "name": "CREATED",
+   "source": "Person",
+   "target": "CreativeWork",
+   "description": "Person wrote, directed, composed or performed CreativeWork"
+  },
+  {
+   "name": "PARTICIPATED_IN",
+   "source": "Person",
+   "target": "Event",
+   "description": "Person took part in Event"
+  },
+  {
+   "name": "HELD_IN",
+   "source": "Event",
+   "target": "Location",
+   "description": "Event took place in Location"
+  },
+  {
+   "name": "MAKES",
+   "source": "Organization",
+   "target": "Product",
+   "description": "Organization makes or sells Product"
+  }
+ ],
+ "constraints": []
+}

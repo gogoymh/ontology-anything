@@ -1,0 +1,13 @@
+{
+  "key": "4cc90e9e98eae5dc8b90ed5e9fe2d5574aca5b9b669c547637cf97c9ae2dd809",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45baa356ca995e834077bf6dceea2c824088f75399b9d91f1243ba09eb076bd8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"LIGO Scientific Collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Virgo interferometer collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Frederika Theodora Ernestina Camper\",\"properties\":{},\"aliases\":[],\"evidence\":\"Frederika Theodora Ernestina Camper\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Georges Cuvier\",\"properties\":{},\"aliases\":[],\"evidence\":\"Georges Cuvier\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Humphry Davy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Humphry Davy\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Klein Lankum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Klein Lankum\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Georges Cuvier in France\"},{\"type\":\"소재지\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Humphry Davy in England\"}]}",
+  "prompt_tokens": 1416,
+  "cached_tokens": 0,
+  "completion_tokens": 304,
+  "latency_ms": 3105,
+  "reported_cost_usd": 0.00162,
+  "recorded_at": "2026-12-11T02:46:41.494544+00:00"
+}

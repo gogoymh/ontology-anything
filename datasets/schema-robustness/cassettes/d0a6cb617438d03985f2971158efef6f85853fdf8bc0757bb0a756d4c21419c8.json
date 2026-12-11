@@ -1,0 +1,13 @@
+{
+  "key": "d0a6cb617438d03985f2971158efef6f85853fdf8bc0757bb0a756d4c21419c8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "13919ce1d4c025b0cdbce40550245739e115d22236f5a2356f4eeb11ea227ac6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ecuadorian Constituent Assembly\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ecuador\"},{\"id\":\"e3\",\"type\":\"CreativeWork\",\"name\":\"2008 Constitution of Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"2008 Constitution of Ecuador\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"Ecuadorian constitutional referendum, 2008\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ecuadorian constitutional referendum, 2008\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rafael Correa\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"PAIS Alliance\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Montecristi\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"assembly first convened on November 29, 2007 in Montecristi [Ecuador]\"},{\"type\":\"HELD_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"referendum... approved by the registered voters of Ecuador\"}]}",
+  "prompt_tokens": 1561,
+  "cached_tokens": 0,
+  "completion_tokens": 420,
+  "latency_ms": 2999,
+  "reported_cost_usd": 0.0020405,
+  "recorded_at": "2026-12-11T02:35:38.496565+00:00"
+}

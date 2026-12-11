@@ -1,0 +1,13 @@
+{
+  "key": "eb9e7acb9c6a6776679e624943023cb978ab9ab5ce175ac97807178ef6736e63",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "740cae09526c0952683ff21a71f7df24760568428044b18d1f5e9276233d2897",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Nationalen Raumfahrtbehörde Chinas\",\"properties\":{},\"aliases\":[\"CNSA\"],\"evidence\":\"Nationalen Raumfahrtbehörde Chinas (CNSA)\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"China\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chinas\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1262,
+  "cached_tokens": 0,
+  "completion_tokens": 102,
+  "latency_ms": 2359,
+  "reported_cost_usd": 0.000937,
+  "recorded_at": "2026-12-11T02:34:30.484769+00:00"
+}

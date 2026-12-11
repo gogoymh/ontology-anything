@@ -1,0 +1,13 @@
+{
+  "key": "f1fad17bf80067400e36c4d777a154874704ad69f5aec2426608b721f752fb15",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e12ce345cac27b975621e61cb3e423865f50c4db77d2863975fe8c73ac0fd955",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"奧得河\",\"properties\":{},\"aliases\":[],\"evidence\":\"奧得河\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"中歐\",\"properties\":{},\"aliases\":[],\"evidence\":\"中歐\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"捷克\",\"properties\":{},\"aliases\":[],\"evidence\":\"捷克\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"波蘭\",\"properties\":{},\"aliases\":[],\"evidence\":\"波蘭\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"德國\",\"properties\":{},\"aliases\":[],\"evidence\":\"德國\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"什切青\",\"properties\":{},\"aliases\":[],\"evidence\":\"什切青\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"什切青潟湖\",\"properties\":{},\"aliases\":[],\"evidence\":\"什切青潟湖\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"濟夫納河\",\"properties\":{},\"aliases\":[],\"evidence\":\"濟夫納河\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"斯維納河\",\"properties\":{},\"aliases\":[],\"evidence\":\"斯維納河\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"佩內河\",\"properties\":{},\"aliases\":[],\"evidence\":\"佩內河\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"波羅的海\",\"properties\":{},\"aliases\":[],\"evidence\":\"波羅的海\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"奧得河...是一條位於中歐的河流\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"什切青\"}]}",
+  "prompt_tokens": 1398,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 2978,
+  "reported_cost_usd": 0.001818,
+  "recorded_at": "2026-12-11T03:01:35.392533+00:00"
+}

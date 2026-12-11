@@ -1,0 +1,13 @@
+{
+  "key": "0121fe6198fb6180819c93f88dac554a8357c1a25e0ca505ef4b309f7b46a828",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2312eb07c1dd36df9f60d77a963e0a3cfbecdd1f539e92e92334f70c647bc5ed",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"SpaceX\",\"properties\":{},\"aliases\":[],\"evidence\":\"privately funded orbital launch vehicle planned to be developed by SpaceX.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Mars\",\"properties\":{},\"aliases\":[],\"evidence\":\"missions to Mars\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }]}",
+  "prompt_tokens": 1669,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 1503,
+  "reported_cost_usd": 0.0011225,
+  "recorded_at": "2026-12-11T02:45:24.924015+00:00"
+}

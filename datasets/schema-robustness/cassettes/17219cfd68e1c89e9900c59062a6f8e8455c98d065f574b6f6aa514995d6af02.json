@@ -1,0 +1,13 @@
+{
+  "key": "17219cfd68e1c89e9900c59062a6f8e8455c98d065f574b6f6aa514995d6af02",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bed0ba756e0fca51ce263b0192f0e1ed7d721daafade31955a76c0ebf218422d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"KBS\",\"properties\":{},\"aliases\":[],\"evidence\":\"KBS\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"이상화\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상화\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"연방 하원\",\"properties\":{},\"aliases\":[],\"evidence\":\"연방 하원\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"KBS 뉴스에 소개된 이상화\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"미국 연방 하원\"}]}",
+  "prompt_tokens": 1307,
+  "cached_tokens": 0,
+  "completion_tokens": 205,
+  "latency_ms": 10476,
+  "reported_cost_usd": 0.0012685,
+  "recorded_at": "2026-12-11T02:46:16.224006+00:00"
+}

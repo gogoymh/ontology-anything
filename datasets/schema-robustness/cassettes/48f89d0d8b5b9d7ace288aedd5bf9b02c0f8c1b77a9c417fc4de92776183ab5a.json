@@ -1,0 +1,13 @@
+{
+  "key": "48f89d0d8b5b9d7ace288aedd5bf9b02c0f8c1b77a9c417fc4de92776183ab5a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b1a6da8ed6ce101b466db281ba61606e4b91f7de0c1ce08a0f5f366cbb63c582",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Latourell Falls\",\"properties\":{},\"aliases\":[],\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Columbia River Gorge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Columbia River Gorge in the U.S. state of Oregon\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. state of Oregon\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Guy W. Talbot State Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"within Guy W. Talbot State Park\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Multnomah Falls\",\"properties\":{},\"aliases\":[],\"evidence\":\"famous Multnomah Falls\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Columbia River Gorge in the U.S. state of Oregon\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Latourell Falls ... within Guy W. Talbot State Park\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"Columbia Gorge waterfalls ... Multnomah Falls\"}]}",
+  "prompt_tokens": 1239,
+  "cached_tokens": 0,
+  "completion_tokens": 318,
+  "latency_ms": 2341,
+  "reported_cost_usd": 0.0015735,
+  "recorded_at": "2026-12-11T02:41:09.977932+00:00"
+}

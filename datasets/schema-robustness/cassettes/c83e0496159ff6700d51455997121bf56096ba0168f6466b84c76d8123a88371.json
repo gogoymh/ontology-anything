@@ -1,0 +1,13 @@
+{
+  "key": "c83e0496159ff6700d51455997121bf56096ba0168f6466b84c76d8123a88371",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a63f4289a4905788fff09d6561ee953986956a968d8aa7f8aa35b2940a638283",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"美国\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"吉姆·贾木许\",\"properties\":{},\"aliases\":[],\"evidence\":\"吉姆·贾木许\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"约翰·卢瑞尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"约翰·卢瑞尔\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"理查德·埃德森\",\"properties\":{},\"aliases\":[],\"evidence\":\"理查德·埃德森\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"艾斯特·巴林特\",\"properties\":{},\"aliases\":[],\"evidence\":\"艾斯特·巴林特\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"匈牙利\",\"properties\":{},\"aliases\":[],\"evidence\":\"匈牙利\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"匈牙利裔演员艾斯特·巴林特\"}]}",
+  "prompt_tokens": 1208,
+  "cached_tokens": 0,
+  "completion_tokens": 234,
+  "latency_ms": 2382,
+  "reported_cost_usd": 0.001306,
+  "recorded_at": "2026-12-11T02:48:10.454489+00:00"
+}

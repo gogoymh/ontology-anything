@@ -1,0 +1,13 @@
+{
+  "key": "592538ae65d22f758305696e649ad7b12627ca7c2b2075b8bd2829ec23fdab5d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "afdbb01aea9ec200998c67b7f8b0d0b271b45caef91276652ac0ae2c69123ce1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"경부고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"경부고속도로\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"만남의광장 휴게소\",\"properties\":{},\"aliases\":[],\"evidence\":\"만남의광장 휴게소\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"1대 100\",\"properties\":{},\"aliases\":[],\"evidence\":\"1대 100\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부\"},{\"id\":\"e10\",\"type\":\"Product\",\"name\":\"스마트폰\",\"properties\":{},\"aliases\":[],\"evidence\":\"스마트폰\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"윤 선수는 프로축구 구단 인천유나이티드의 주전 골키퍼\"},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"윤 선수는 ... 서초구 ... 주검으로 발견됐다.\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"경부고속도로 만남의광장 휴게소\"},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"진 씨가 출연한 '1대 100'\"}]}",
+  "prompt_tokens": 1589,
+  "cached_tokens": 0,
+  "completion_tokens": 465,
+  "latency_ms": 3406,
+  "reported_cost_usd": 0.0021895,
+  "recorded_at": "2026-12-11T02:58:45.166600+00:00"
+}

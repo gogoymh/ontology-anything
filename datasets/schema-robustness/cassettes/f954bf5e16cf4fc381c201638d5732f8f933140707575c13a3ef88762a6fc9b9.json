@@ -1,0 +1,13 @@
+{
+  "key": "f954bf5e16cf4fc381c201638d5732f8f933140707575c13a3ef88762a6fc9b9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "71a07938d29d1899435d59e97c4df8bc6c7e2f560a61e356ce368d081e220bad",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Albemarle County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Virginia\",\"properties\":{},\"aliases\":[\"Commonwealth of Virginia\"],\"evidence\":\"Commonwealth of Virginia\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Charlottesville\",\"properties\":{},\"aliases\":[],\"evidence\":\"Its county seat is Charlottesville\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Goochland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County was created in 1744 from the western portion of Goochland County\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Willem Anne van Keppel\",\"properties\":{},\"aliases\":[\"2nd Earl of Albemarle\"],\"evidence\":\"Albemarle County was named in honor of Willem Anne van Keppel, 2nd Earl of Albemarle.\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Thomas Jefferson\",\"properties\":{},\"aliases\":[],\"evidence\":\"its most famous inhabitant was Thomas Jefferson\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1313,
+  "cached_tokens": 0,
+  "completion_tokens": 306,
+  "latency_ms": 2732,
+  "reported_cost_usd": 0.0015745,
+  "recorded_at": "2026-12-11T02:44:48.075288+00:00"
+}

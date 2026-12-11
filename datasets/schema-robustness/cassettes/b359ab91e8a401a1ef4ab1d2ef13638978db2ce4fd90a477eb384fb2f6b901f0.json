@@ -1,0 +1,13 @@
+{
+  "key": "b359ab91e8a401a1ef4ab1d2ef13638978db2ce4fd90a477eb384fb2f6b901f0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "44f94bafdd5f7a3cf621932d550da3848f4f5495c21071e65451f178cf248c49",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"조선중앙방송\",\"properties\":{},\"aliases\":[\"조중방\"],\"evidence\":\"조중방(조선중앙방송)\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"노동신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"노동신문\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"홈플러스\",\"properties\":{},\"aliases\":[],\"evidence\":\"홈플러스\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"북한이 조중방(조선중앙방송)과 노동신문 등 관영매체를 통해\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"북한이 조중방(조선중앙방송)과 노동신문 등 관영매체를 통해\"}]}",
+  "prompt_tokens": 1202,
+  "cached_tokens": 0,
+  "completion_tokens": 251,
+  "latency_ms": 2403,
+  "reported_cost_usd": 0.001354,
+  "recorded_at": "2026-12-11T02:54:35.897779+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f51b77e19613b523b0a36c47dd5ea4a3fb547fe024f1c306e35b3b86ac21e4a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "adc6be54e54f2b8adcf7492f957ab9423fa8066e5125a1f935b92e4930629007",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Google LLC\",\"properties\":{},\"aliases\":[],\"evidence\":\"Google LLC\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"US-amerikanischen\",\"properties\":{},\"aliases\":[],\"evidence\":\"US-amerikanischen\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"US-amerikanischen Unternehmen Google LLC\"}]}",
+  "prompt_tokens": 1118,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 1809,
+  "reported_cost_usd": 0.000841,
+  "recorded_at": "2026-12-11T03:04:32.014864+00:00"
+}

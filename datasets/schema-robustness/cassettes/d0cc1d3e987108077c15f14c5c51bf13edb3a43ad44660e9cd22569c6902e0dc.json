@@ -1,0 +1,13 @@
+{
+  "key": "d0cc1d3e987108077c15f14c5c51bf13edb3a43ad44660e9cd22569c6902e0dc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7d01446dcd9fc5c2e51fd5f5efd0b828fb20aa47857120d50f1304553b4c1b85",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"최운정\",\"properties\":{},\"aliases\":[],\"evidence\":\"최운정은\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"LPGA\",\"properties\":{},\"aliases\":[],\"evidence\":\"LPGA\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"장하나\",\"properties\":{},\"aliases\":[],\"evidence\":\"장하나를\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"신동빈\",\"properties\":{},\"aliases\":[],\"evidence\":\"신동빈 회장이\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"롯데그룹\",\"properties\":{},\"aliases\":[],\"evidence\":\"롯데그룹\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"저우쉰\",\"properties\":{},\"aliases\":[],\"evidence\":\"저우쉰과\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"탕웨이\",\"properties\":{},\"aliases\":[],\"evidence\":\"탕웨이\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"최운정은... LPGA 투어 첫 우승\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"신동빈 회장이... 롯데그룹 사태\"}]}",
+  "prompt_tokens": 1283,
+  "cached_tokens": 0,
+  "completion_tokens": 271,
+  "latency_ms": 2574,
+  "reported_cost_usd": 0.0014545,
+  "recorded_at": "2026-12-11T02:33:14.264856+00:00"
+}

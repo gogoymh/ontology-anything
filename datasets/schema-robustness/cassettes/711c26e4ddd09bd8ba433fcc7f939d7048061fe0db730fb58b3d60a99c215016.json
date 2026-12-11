@@ -1,0 +1,13 @@
+{
+  "key": "711c26e4ddd09bd8ba433fcc7f939d7048061fe0db730fb58b3d60a99c215016",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "78fed07a4472c836bf5f0aca5f0cbb7ea3af0ee5c210992f82a8c5b0ea0ee5bb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"University of Chicago ... located in Chicago\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"}]}",
+  "prompt_tokens": 1260,
+  "cached_tokens": 0,
+  "completion_tokens": 302,
+  "latency_ms": 2555,
+  "reported_cost_usd": 0.001536,
+  "recorded_at": "2026-12-11T03:02:39.729557+00:00"
+}

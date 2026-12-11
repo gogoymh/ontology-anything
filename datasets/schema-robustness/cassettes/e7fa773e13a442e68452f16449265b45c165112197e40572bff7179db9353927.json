@@ -1,0 +1,13 @@
+{
+  "key": "e7fa773e13a442e68452f16449265b45c165112197e40572bff7179db9353927",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "588d261f1f8319df9f32aa24b179af0c5b001fd112cb2526e99b2b633f5b536a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sean Beavan\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"John Milton\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Milton\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jonathan Glazer\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead\"},{\"id\":\"e12\",\"type\":\"Human\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matthew Rolston\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"American rock band Marilyn Manson\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"written by Marilyn Manson\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e9\",\"target_id\":\"e4\",\"evidence\":\"Sneaker Pimps' Kelli Ali\"}]}",
+  "prompt_tokens": 1452,
+  "cached_tokens": 0,
+  "completion_tokens": 475,
+  "latency_ms": 3332,
+  "reported_cost_usd": 0.002151,
+  "recorded_at": "2026-12-11T02:33:37.871032+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e96dc107aedae8319fb418dd5f291b00ea0e53705aa4f39aed580141d4dcd648",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "650968c3c822ac4770b2589e2c3e1df537f931b8f8890e40a6ea494551fab728",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Ysy A\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ysy A\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1110,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 1825,
+  "reported_cost_usd": 0.0009,
+  "recorded_at": "2026-12-11T03:05:03.252954+00:00"
+}

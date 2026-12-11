@@ -1,0 +1,13 @@
+{
+  "key": "bf91120fb0af1eab5bd82f6590673cda0636073508f54c881d95a207a85bd4df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1e3bc487b3be9120d70e338e34faed3e41ae05ed57a792ed3f0eb8b69058d754",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"에우제비우 다 실바 페헤이라\",\"properties\":{},\"aliases\":[\"에우제비우\"],\"evidence\":\"에우제비우 다 실바 페헤이라(72)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"킥스타터\",\"properties\":{},\"aliases\":[],\"evidence\":\"소셜 펀딩 업체 '킥스타터'\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"히프노스 슬립 후드\",\"properties\":{},\"aliases\":[],\"evidence\":\"'히프노스 슬립 후드'\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"카자흐스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"카자흐스탄\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"히말라야산맥\",\"properties\":{},\"aliases\":[],\"evidence\":\"히말라야산맥\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"신장위구르자치구\",\"properties\":{},\"aliases\":[],\"evidence\":\"신장위구르자치구\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"칭짱고원\",\"properties\":{},\"aliases\":[],\"evidence\":\"칭짱(靑藏)고원\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"최배달\",\"properties\":{},\"aliases\":[],\"evidence\":\"최배달\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"'킥스타터'에서 '히프노스 슬립 후드'를 ... 판매하고 있다.\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"중국 신장위구르자치구\"}]}",
+  "prompt_tokens": 1510,
+  "cached_tokens": 0,
+  "completion_tokens": 401,
+  "latency_ms": 3204,
+  "reported_cost_usd": 0.001958,
+  "recorded_at": "2026-12-11T02:58:37.213886+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7395045476d34585360ff73fecee09bb1572abe6328563b1874ba899e951eee4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d174d1991cea2dd464f75ae8cc568253257e86529ea9c8fe04152259dd8ad896",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Myra Clark Gaines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States court system\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"New Orleans\",\"properties\":{},\"aliases\":[],\"evidence\":\"recover valuable land in New Orleans\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Supreme Court\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gaines cases appeared before the Supreme Court\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Louisiana\",\"properties\":{},\"aliases\":[],\"evidence\":\"Louisiana state and federal court\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\"},{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Gaines cases appeared before the Supreme Court seventeen times and Louisiana state and federal court at least seventy times.\"},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"recover valuable land in New Orleans\"}]}",
+  "prompt_tokens": 1209,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 1984,
+  "reported_cost_usd": 0.0015315,
+  "recorded_at": "2026-12-11T02:48:20.618881+00:00"
+}

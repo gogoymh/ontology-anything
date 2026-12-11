@@ -1,0 +1,13 @@
+{
+  "key": "81ddaed670548aa6fca6b92a30854d35c221ea6ee3ea0431105630abc6551497",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7085407805f0ac6b9ed6885bba507d3610632a5493c18f237f84ef04fe8662b1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"California, United States.\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States.\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kern County, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"California, United States.\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"United States Census Bureau\"}]}",
+  "prompt_tokens": 1258,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 3729,
+  "reported_cost_usd": 0.001757,
+  "recorded_at": "2026-12-11T02:41:18.100229+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fa2bc11bf72c6b4c56f5b9ecd76635ba48a9660f2f7852c897b2d6678e9fe124",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cc065534f68c2a6cf5a7debf087f10223c3b2a1e87c044e3c1e92f83adeba01",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"5 Stars\",\"properties\":{},\"aliases\":[],\"evidence\":\"5 Stars è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"C. Tangana\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper colombiano C. Tangana\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Neo Pistea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neo Pistea\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"colombiano\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"5 Stars è un singolo del rapper colombiano C. Tangana\"},{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"5 Stars è un singolo ... del rapper argentino Duki\"},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"5 Stars è un singolo ... di Neo Pistea\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"rapper colombiano C. Tangana\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e6\",\"evidence\":\"rapper argentino Duki\"}]}",
+  "prompt_tokens": 1335,
+  "cached_tokens": 0,
+  "completion_tokens": 335,
+  "latency_ms": 2717,
+  "reported_cost_usd": 0.0016725,
+  "recorded_at": "2026-12-11T03:01:24.198312+00:00"
+}

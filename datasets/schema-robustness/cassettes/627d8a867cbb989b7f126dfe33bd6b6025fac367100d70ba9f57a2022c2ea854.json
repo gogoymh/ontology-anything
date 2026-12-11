@@ -1,0 +1,13 @@
+{
+  "key": "627d8a867cbb989b7f126dfe33bd6b6025fac367100d70ba9f57a2022c2ea854",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41f1e8cf6e01bc16681a1d36958625eff053137196148b4e82942dc527afa6a5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Perrea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Perrea è un singolo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Perrea è un singolo del rapper argentino Duki\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"rapper argentino Duki\"}]}",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 2133,
+  "reported_cost_usd": 0.001113,
+  "recorded_at": "2026-12-11T03:01:21.809534+00:00"
+}

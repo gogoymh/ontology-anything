@@ -1,0 +1,13 @@
+{
+  "key": "57fd418dbc7526dea5056e73f9d426727cfa60a6d49a50b3c3bf93b83c2131a8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7d7f1bbf181ae9d7fd27ef1e7c5a231f837c25925dbf46fbd26842ec0015718c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Microsoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"la société américaine Microsoft\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"américaine\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1200,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1991,
+  "reported_cost_usd": 0.000867,
+  "recorded_at": "2026-12-11T02:47:44.916311+00:00"
+}

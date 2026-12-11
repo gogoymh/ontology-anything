@@ -1,0 +1,13 @@
+{
+  "key": "48a57255fadea1a60cba5e6c0d8428ee291435177c7daaf9e9803c9fac063f22",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ff5cba3000c1904c3b3565d1ee21bcfefe7e3e40340d8b059da5b87bc078f140",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baltic sea\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipality of Vaasa\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Finland\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"Replot\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Gulf of Bothnia in the northern part of the Baltic sea\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"municipality of Vaasa ... dominion over Finland\"}]}",
+  "prompt_tokens": 1279,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 3471,
+  "reported_cost_usd": 0.0017765,
+  "recorded_at": "2026-12-11T02:38:00.006144+00:00"
+}

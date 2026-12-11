@@ -1,0 +1,13 @@
+{
+  "key": "2d11318f82e8054e0f3386fb8b8d016d22c0aec247f4253e69d4775174019273",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31ec0841973a61dbb84c7ddaba3ff94938eb7bd33d5d88621490007463b6833f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Remos en el agua\",\"properties\":{},\"aliases\":[],\"evidence\":\"Remos en el agua\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Horacio Salinas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Horacio Salinas\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Inti-Illimani\",\"properties\":{},\"aliases\":[],\"evidence\":\"Inti-Illimani\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"FOUNDED_BY\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }]}",
+  "prompt_tokens": 1337,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 2265,
+  "reported_cost_usd": 0.0011875,
+  "recorded_at": "2026-12-11T03:01:26.647590+00:00"
+}

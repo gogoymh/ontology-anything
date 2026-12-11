@@ -1,0 +1,13 @@
+{
+  "key": "fb43d74f61dfd2b16eb7e1a75279ca3d79e60613fcc9f1906198846ec0914666",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1f5c796e210eb0825a5e55afa252b97785110793aad85711c8b536122e248881",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Mikolov\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mikolov\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"CVPR\",\"properties\":{},\"aliases\":[],\"evidence\":\"CVPR\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"International Conference on Computer Vision\",\"properties\":{},\"aliases\":[\"ICCV\"],\"evidence\":\"International Conference on Computer Vision (ICCV)\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"Scheinman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Scheinman\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Unimation\",\"properties\":{},\"aliases\":[],\"evidence\":\"Unimation\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"General Motors\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Motors\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Scheinman, after receiving a fellowship from Unimation to develop his designs, sold those designs to Unimation\"}]}",
+  "prompt_tokens": 1193,
+  "cached_tokens": 0,
+  "completion_tokens": 222,
+  "latency_ms": 2297,
+  "reported_cost_usd": 0.0012625,
+  "recorded_at": "2026-12-11T02:51:52.061720+00:00"
+}

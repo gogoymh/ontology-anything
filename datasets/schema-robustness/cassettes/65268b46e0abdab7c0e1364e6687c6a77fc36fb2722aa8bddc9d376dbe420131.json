@@ -1,0 +1,13 @@
+{
+  "key": "65268b46e0abdab7c0e1364e6687c6a77fc36fb2722aa8bddc9d376dbe420131",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c7c2e795ae014ff246c5051742df275291fe35c1d313504bfe0faf19a46f7357",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Tehachapi\",\"properties\":{},\"aliases\":[],\"evidence\":\"part of the greater Tehachapi area.\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County\"},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Kern County, California\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"California, United States.\"},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"type\":\"CONTAINS\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Bear Valley Springs ... is part of the greater Tehachapi area.\"}]}",
+  "prompt_tokens": 1248,
+  "cached_tokens": 0,
+  "completion_tokens": 417,
+  "latency_ms": 3048,
+  "reported_cost_usd": 0.001875,
+  "recorded_at": "2026-12-11T03:02:03.594694+00:00"
+}

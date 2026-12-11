@@ -1,0 +1,13 @@
+{
+  "key": "fa9af5724d4935afb5882bdc18429c8a6ad870d3e713458f9635ecc01eead3fc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "39cc4c30e707542baefd97d2c29875942385db39cc520dccd54734f3d73ab168",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"경남 진해\"},{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"국악예술단 단장을 맡아 국악을 가르치던 최씨\"}]}",
+  "prompt_tokens": 1327,
+  "cached_tokens": 0,
+  "completion_tokens": 334,
+  "latency_ms": 3938,
+  "reported_cost_usd": 0.0016655,
+  "recorded_at": "2026-12-11T02:34:08.708304+00:00"
+}

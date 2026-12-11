@@ -1,0 +1,13 @@
+{
+  "key": "e1e303dc8e05864632a831f910d118028a7b463ca54aaa4eb2e20ef7a85d1353",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b8b39876496176e2bd5199670780d70bc582fcf3dc71bf819ee4eb425050b75a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"C. Tangana\",\"properties\":{},\"aliases\":[],\"evidence\":\"C. Tangana\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"colombiano\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duki\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Neo Pistea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neo Pistea\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 3254,
+  "reported_cost_usd": 0.001078,
+  "recorded_at": "2026-12-11T02:56:41.057964+00:00"
+}

@@ -1,4 +1,5 @@
 mod gold_suite;
+mod schema_suite;
 
 #[global_allocator]
 static GLOBAL: ontology_engine::bench::heap::CountingAlloc =
@@ -101,7 +102,8 @@ fn parse_args() -> CliArgs {
                      \t--concurrency <N>        Concurrent requests for load test (default: 24)\n\
                      \t--simulated-ai-ms <MS>   Simulated AI latency in ms for E2E/load tests (default: 5)\n\
                      \t--json-out <PATH>        Write structured JSON report to file\n\
-                     \t--check                  Enforce performance & correctness thresholds"
+                     \t--check                  Enforce performance & correctness thresholds\n\
+                     \t--schema-robustness      Score the public benchmark under 7 rewrites of its schema (see --schema-robustness --help)"
                 );
                 std::process::exit(0);
             }
@@ -470,6 +472,14 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
 
 fn main() {
     let raw: Vec<String> = std::env::args().skip(1).collect();
+    if schema_suite::is_invocation(&raw) {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .expect("build multi_thread runtime");
+        rt.block_on(schema_suite::run(&raw));
+        return;
+    }
     if gold_suite::is_gold_invocation(&raw) {
         let rt = if raw.iter().any(|a| a == "--worker") {
             tokio::runtime::Builder::new_current_thread()

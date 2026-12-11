@@ -1,0 +1,13 @@
+{
+  "key": "af4aadd36b352887dbe19d211c0e96e204c3041d5f86d4d39afef9e8383a5c0d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3ab8a9537ad2809115e7cec6dc60eb721196a7706eec5a31b33d46989fd89bc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"protecting the Northern Territory\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"World War II\",\"properties\":{},\"aliases\":[\"war\"],\"evidence\":\"during World War II.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"based near Darwin\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"northern Australia\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"7th Military District\",\"properties\":{},\"aliases\":[],\"evidence\":\"it was converted back to the 7th Military District.\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"responsible for protecting the Northern Territory\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Northern Territory Force were based near Darwin\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e6\",\"evidence\":\"northern Australia\"}]}",
+  "prompt_tokens": 1472,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 2714,
+  "reported_cost_usd": 0.001798,
+  "recorded_at": "2026-12-11T02:57:39.669425+00:00"
+}

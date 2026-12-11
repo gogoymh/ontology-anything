@@ -1,0 +1,13 @@
+{
+  "key": "703bc30e6abafcb41e16c58c98b02d64ac9bd6c420b168b409d5899e0c9af62c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f616a9215dac605beb0fe3029dbe8378405347c41cde4eb293bd43e9a24bc607",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[\"가수 이현도\"],\"evidence\":\"가수 이현도\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"황금어장 라디오스타\",\"properties\":{},\"aliases\":[],\"evidence\":\"황금어장 라디오스타\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"듀스\",\"properties\":{},\"aliases\":[],\"evidence\":\"듀스\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학 재학생\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"이현도 씨가 지난 7일 방송된 MBC '황금어장 라디오스타’에 출연\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e8\",\"evidence\":\"듀스 해체와 관련된 루머\"}]}",
+  "prompt_tokens": 1494,
+  "cached_tokens": 0,
+  "completion_tokens": 390,
+  "latency_ms": 3290,
+  "reported_cost_usd": 0.001917,
+  "recorded_at": "2026-12-11T02:58:37.299518+00:00"
+}

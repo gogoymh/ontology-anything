@@ -1,0 +1,13 @@
+{
+  "key": "e2d4a27938181f24fb78e0f586f12acc1c5a40d7d72c133d14600a1b34faa9ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "80052e3466afef1e9c9c29533882e2f77f1d7c6cc8c245c3821e08951ec0009a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"The Time Of The Doves\",\"properties\":{},\"aliases\":[\"The Pigeon Girl\",\"In Diamond Square\",\"La plaça del Diamant\"],\"evidence\":\"The Time Of The Doves (also translated as The Pigeon Girl or In Diamond Square; original Catalan-language: La plaça del Diamant\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Mercè Rodoreda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mercè Rodoreda\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Barcelona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barcelona\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Gràcia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gràcia\"},{\"id\":\"e5\",\"type\":\"CreativeWork\",\"name\":\"The Western Canon\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Western Canon\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Harold Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harold Bloom\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Catalonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Catalonia\"},{\"id\":\"e8\",\"type\":\"Event\",\"name\":\"Second Spanish Republic\",\"properties\":{},\"aliases\":[],\"evidence\":\"Second Spanish Republic\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"Spanish Civil War\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spanish Civil War\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"novel written by exiled Catalan writer Mercè Rodoreda\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Barcelona's Gràcia district\"},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Harold Bloom's The Western Canon\"}]}",
+  "prompt_tokens": 1560,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 3083,
+  "reported_cost_usd": 0.001947,
+  "recorded_at": "2026-12-11T02:57:29.422018+00:00"
+}

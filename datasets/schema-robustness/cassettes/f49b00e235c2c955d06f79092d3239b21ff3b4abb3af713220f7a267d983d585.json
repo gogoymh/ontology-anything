@@ -1,0 +1,13 @@
+{
+  "key": "f49b00e235c2c955d06f79092d3239b21ff3b4abb3af713220f7a267d983d585",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26e97b81b7695d439f858398ae2f4d95e7d37110078107fa25cfc459270e602f",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"Organization\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"aliases\":[],\"evidence\":\"developed by Ubisoft Montreal\"},{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ubisoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"published by Ubisoft\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"The story is set in Paris\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"aliases\":[],\"evidence\":\"follows Arno Victor Dorian\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"Victorian England\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"evidence\":\"Ubisoft Montreal and published by Ubisoft\"}]}",
+  "prompt_tokens": 1463,
+  "cached_tokens": 0,
+  "completion_tokens": 180,
+  "latency_ms": 2721,
+  "reported_cost_usd": 0.0012715,
+  "recorded_at": "2026-12-11T02:37:31.466420+00:00"
+}

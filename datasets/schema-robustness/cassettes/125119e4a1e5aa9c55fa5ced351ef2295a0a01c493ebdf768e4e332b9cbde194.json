@@ -1,0 +1,13 @@
+{
+  "key": "125119e4a1e5aa9c55fa5ced351ef2295a0a01c493ebdf768e4e332b9cbde194",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "39cff12e2f48abba9cfa44d341fd50b63fc858442faa4360a43ba501c62d5340",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"경남 진해\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"진해에서 국악예술단 단장을 맡아\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"국악예술단 단장을 맡아 국악을 가르치던 최씨\"}]}",
+  "prompt_tokens": 1272,
+  "cached_tokens": 0,
+  "completion_tokens": 360,
+  "latency_ms": 2849,
+  "reported_cost_usd": 0.001716,
+  "recorded_at": "2026-12-11T02:36:13.818766+00:00"
+}

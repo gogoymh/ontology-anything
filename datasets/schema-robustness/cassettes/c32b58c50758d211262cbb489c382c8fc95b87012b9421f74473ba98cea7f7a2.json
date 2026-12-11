@@ -1,0 +1,13 @@
+{
+  "key": "c32b58c50758d211262cbb489c382c8fc95b87012b9421f74473ba98cea7f7a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aa1c191a779d7dbffc83534e18674519b27e89f3178c2936a768730b90101a61",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Arcade Fire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Canadian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"US\",\"properties\":{},\"aliases\":[],\"evidence\":\"US\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Mathieu Samaille\",\"properties\":{},\"aliases\":[],\"evidence\":\"starring Mathieu Samaille\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Olivier Groulx\",\"properties\":{},\"aliases\":[],\"evidence\":\"made by Olivier Groulx\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Tracy Maurice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tracy Maurice\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Vincent Morisset\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vincent Morisset\"},{\"id\":\"e9\",\"type\":\"조직\",\"name\":\"Merge Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Merge Records\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Canadian indie rock band Arcade Fire\"}]}",
+  "prompt_tokens": 1284,
+  "cached_tokens": 0,
+  "completion_tokens": 289,
+  "latency_ms": 2475,
+  "reported_cost_usd": 0.001509,
+  "recorded_at": "2026-12-11T02:45:06.656475+00:00"
+}

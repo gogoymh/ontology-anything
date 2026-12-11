@@ -1,0 +1,13 @@
+{
+  "key": "edf903258af3d65cf6140398e18508a5857750cea6cc259c4cf3d7d380bcd4a4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eebdc3a6009dd1c9c49b1efa5a4ff0082fd633c4aec220de96fc498ded1dae09",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Lemmon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lemmon\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Lucian K. Truscott IV\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucian K. Truscott IV\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Village Voice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Village Voice\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Edmonton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmonton\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Academy of Country Music\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academy of Country Music\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"ACM\",\"properties\":{},\"aliases\":[],\"evidence\":\"ACM\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"Country Music Association\",\"properties\":{},\"aliases\":[],\"evidence\":\"Country Music Association\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"CMA\",\"properties\":{},\"aliases\":[],\"evidence\":\"CMA\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"Marc Almond\",\"properties\":{},\"aliases\":[],\"evidence\":\"Marc Almond\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"Donna Summer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donna Summer\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II for the Village Voice\"},{\"type\":\"subsidiary_of\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Academy of Country Music (ACM)\"},{\"type\":\"subsidiary_of\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"Country Music Association (CMA)\"}]}",
+  "prompt_tokens": 1239,
+  "cached_tokens": 0,
+  "completion_tokens": 386,
+  "latency_ms": 2366,
+  "reported_cost_usd": 0.0017775,
+  "recorded_at": "2026-12-11T02:51:34.491898+00:00"
+}

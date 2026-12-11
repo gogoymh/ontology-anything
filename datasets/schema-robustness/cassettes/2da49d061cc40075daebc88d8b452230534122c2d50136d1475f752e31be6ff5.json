@@ -1,0 +1,13 @@
+{
+  "key": "2da49d061cc40075daebc88d8b452230534122c2d50136d1475f752e31be6ff5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "07a1da6fabfb0338f56f18499d61ab47358c40c1853f93dc832fb060ae1340a8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"박씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"박씨\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"김모\",\"properties\":{},\"aliases\":[],\"evidence\":\"김모\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"B 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"B 씨\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"A 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"A 씨\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"부산\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"유시진\",\"properties\":{},\"aliases\":[],\"evidence\":\"유시진\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"송중기\",\"properties\":{},\"aliases\":[],\"evidence\":\"송중기\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"강모연\",\"properties\":{},\"aliases\":[],\"evidence\":\"강모연\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"송혜교\",\"properties\":{},\"aliases\":[],\"evidence\":\"송혜교\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e5\",\"evidence\":\"부산 지역\"}]}",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 273,
+  "latency_ms": 2586,
+  "reported_cost_usd": 0.001479,
+  "recorded_at": "2026-12-11T02:36:09.692061+00:00"
+}

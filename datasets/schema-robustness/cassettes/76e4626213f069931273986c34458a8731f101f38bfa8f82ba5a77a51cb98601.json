@@ -1,0 +1,13 @@
+{
+  "key": "76e4626213f069931273986c34458a8731f101f38bfa8f82ba5a77a51cb98601",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ec7d91f8b7f474342afe5bbb6db5ed1825e21596222a318f06ac8f2d616a2b0f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"FIFA 15\",\"properties\":{},\"aliases\":[],\"evidence\":\"FIFA 15 est un jeu vidéo de football\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Electronic Arts\",\"properties\":{},\"aliases\":[],\"evidence\":\"développé par Electronic Arts\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"EA Sports\",\"properties\":{},\"aliases\":[],\"evidence\":\"édité par EA Sports\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"FIFA 14\",\"properties\":{},\"aliases\":[],\"evidence\":\"la suite de \\\"FIFA 14\\\"\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Lionel Messi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lionel Messi\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Premier League\",\"properties\":{},\"aliases\":[],\"evidence\":\"Premier League\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1396,
+  "cached_tokens": 0,
+  "completion_tokens": 215,
+  "latency_ms": 2233,
+  "reported_cost_usd": 0.001343,
+  "recorded_at": "2026-12-11T03:01:10.997954+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "0c789c763a5c742d42dce34c23c902eebbfef4cd5267a0329af03017eb7df55e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a1f9a8a2ea8968a2cdd928ce2ed855ad7e567e7d37b03e9f29e836a108cee5a4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"protecting the Northern Territory during World War II.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australian Army units were rotated through northern Australia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"northern Australia\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory Force was an Australian Army force\"}]}",
+  "prompt_tokens": 1111,
+  "cached_tokens": 0,
+  "completion_tokens": 318,
+  "latency_ms": 2716,
+  "reported_cost_usd": 0.0015095,
+  "recorded_at": "2026-12-11T02:53:54.246847+00:00"
+}

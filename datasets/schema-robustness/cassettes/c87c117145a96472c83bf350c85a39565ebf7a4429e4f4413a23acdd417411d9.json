@@ -1,0 +1,13 @@
+{
+  "key": "c87c117145a96472c83bf350c85a39565ebf7a4429e4f4413a23acdd417411d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ac22a64b4594e3bd1382874d2cf5280ef1ec7818cb964557686349633440def1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Eminem\",\"properties\":{},\"aliases\":[],\"evidence\":\"Eminem\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Aftermath Entertainment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Aftermath Entertainment\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Shady Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shady Records\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Interscope Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Interscope Records\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"RIAA\",\"properties\":{},\"aliases\":[],\"evidence\":\"RIAA\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rapper Eminem\"},{\"type\":\"located_in\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"RIAA, making it Eminem's second album to go Diamond in the United States\"}]}",
+  "prompt_tokens": 1279,
+  "cached_tokens": 0,
+  "completion_tokens": 337,
+  "latency_ms": 2890,
+  "reported_cost_usd": 0.0016505,
+  "recorded_at": "2026-12-11T02:48:53.097274+00:00"
+}

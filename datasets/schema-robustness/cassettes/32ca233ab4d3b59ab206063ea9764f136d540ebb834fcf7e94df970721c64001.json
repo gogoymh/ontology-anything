@@ -1,0 +1,13 @@
+{
+  "key": "32ca233ab4d3b59ab206063ea9764f136d540ebb834fcf7e94df970721c64001",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7cf5590bfabccb27cc43148871bda8e55d73e255acfa95ad62120688dc7b8821",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨는\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모(32)씨는\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"경남 진해\"}]}",
+  "prompt_tokens": 1491,
+  "cached_tokens": 0,
+  "completion_tokens": 258,
+  "latency_ms": 2000,
+  "reported_cost_usd": 0.0015195,
+  "recorded_at": "2026-12-11T02:35:46.613610+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "df975d130259bde566addc5ace49eeeab83290333a9470c12ff7fa8d95e96c07",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c3d039573b4e326fe3143589bb3ec4de9d2c079e8bf781bc24a4809254fa8df",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Fredriksson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fredriksson's\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Phair\",\"properties\":{},\"aliases\":[],\"evidence\":\"Phair\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Brad Wood\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brad Wood\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Diane Keaton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Diane Keaton\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Woody Allen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Woody Allen\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"DJ Hurricane\",\"properties\":{},\"aliases\":[],\"evidence\":\"DJ Hurricane\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Red Hot Organization\",\"properties\":{},\"aliases\":[],\"evidence\":\"Red Hot Organization\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Timberlake\",\"properties\":{},\"aliases\":[],\"evidence\":\"Timberlake\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Songwriters Hall of Fame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Songwriters Hall of Fame\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"Berklee College of Music\",\"properties\":{},\"aliases\":[],\"evidence\":\"Berklee College of Music\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e8\",\"target_id\":\"e10\",\"properties\":{}}]}",
+  "prompt_tokens": 1353,
+  "cached_tokens": 0,
+  "completion_tokens": 314,
+  "latency_ms": 2697,
+  "reported_cost_usd": 0.0016185,
+  "recorded_at": "2026-12-11T02:39:12.706409+00:00"
+}

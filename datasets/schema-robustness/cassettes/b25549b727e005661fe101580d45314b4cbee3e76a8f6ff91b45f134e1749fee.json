@@ -1,0 +1,13 @@
+{
+  "key": "b25549b727e005661fe101580d45314b4cbee3e76a8f6ff91b45f134e1749fee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0b2cc0e55ebab3eecd959fd2bc92f294c5e7be6f7725c7b25ca5530f7da6de3c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Low Pass\",\"properties\":{},\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon, United States\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Lane County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oregon, United States\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Long Tom River\",\"properties\":{},\"aliases\":[],\"evidence\":\"on the Long Tom River\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Blachly\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of Blachly\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Cheshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"west of Cheshire\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"aliases\":[],\"evidence\":\"owned by the Bureau of Land Management\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Board on Geographic Names decision of 1985\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Low Pass is an unincorporated community in Lane County\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Lane County, Oregon\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Oregon, United States\"}]}",
+  "prompt_tokens": 1268,
+  "cached_tokens": 0,
+  "completion_tokens": 375,
+  "latency_ms": 2652,
+  "reported_cost_usd": 0.001759,
+  "recorded_at": "2026-12-11T02:37:01.788471+00:00"
+}

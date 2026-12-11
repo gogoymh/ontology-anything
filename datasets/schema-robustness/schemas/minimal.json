@@ -1,0 +1,88 @@
+{
+ "entity_types": [
+  {
+   "name": "Person",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  },
+  {
+   "name": "Organization",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  },
+  {
+   "name": "Location",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "LOCATED_IN",
+   "source": "Organization",
+   "target": "Location"
+  },
+  {
+   "name": "WITHIN",
+   "source": "Location",
+   "target": "Location"
+  },
+  {
+   "name": "CITIZEN_OF",
+   "source": "Person",
+   "target": "Location"
+  },
+  {
+   "name": "BORN_IN",
+   "source": "Person",
+   "target": "Location"
+  },
+  {
+   "name": "DIED_IN",
+   "source": "Person",
+   "target": "Location"
+  },
+  {
+   "name": "WORKS_FOR",
+   "source": "Person",
+   "target": "Organization"
+  },
+  {
+   "name": "EDUCATED_AT",
+   "source": "Person",
+   "target": "Organization"
+  },
+  {
+   "name": "SUBSIDIARY_OF",
+   "source": "Organization",
+   "target": "Organization"
+  },
+  {
+   "name": "FOUNDED_BY",
+   "source": "Organization",
+   "target": "Person"
+  }
+ ],
+ "constraints": []
+}

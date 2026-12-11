@@ -1,0 +1,13 @@
+{
+  "key": "b9636bd43c9db2da8357ed72aa57079679b72c9af322c9fb10c962f1b3415ca7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c9f7d992a7994ad579eb037277f261c2c365806a1bf396afbdfaa5de6c511ef4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Myra Clark Gaines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States court system\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"New Orleans\",\"properties\":{},\"aliases\":[],\"evidence\":\"recover valuable land in New Orleans\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Supreme Court\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gaines cases appeared before the Supreme Court\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Louisiana\",\"properties\":{},\"aliases\":[],\"evidence\":\"Louisiana state and federal court\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Myra Clark Gaines... was an American socialite\"}]}",
+  "prompt_tokens": 1114,
+  "cached_tokens": 0,
+  "completion_tokens": 218,
+  "latency_ms": 2542,
+  "reported_cost_usd": 0.001211,
+  "recorded_at": "2026-12-11T02:53:21.337242+00:00"
+}

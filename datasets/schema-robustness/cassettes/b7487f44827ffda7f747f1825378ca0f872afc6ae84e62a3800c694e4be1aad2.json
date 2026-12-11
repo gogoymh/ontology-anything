@@ -1,0 +1,13 @@
+{
+  "key": "b7487f44827ffda7f747f1825378ca0f872afc6ae84e62a3800c694e4be1aad2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fbe2a1d85faa08979157332e3c20aba75c35b84bd3e3b9397e9bbdb28261ef1b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Cristian Godoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristian Godoy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"San Nicolás\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Nicolás\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Buenos Aires\",\"properties\":{},\"aliases\":[],\"evidence\":\"Buenos Aires\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Talleres (RdE)\",\"properties\":{},\"aliases\":[],\"evidence\":\"Talleres (RdE)\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Cristian Godoy (San Nicolás\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"San Nicolás, Buenos Aires\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Buenos Aires, Argentina\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"es un futbolista argentino\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"se desempeña en Talleres (RdE)\"}]}",
+  "prompt_tokens": 990,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 2457,
+  "reported_cost_usd": 0.001371,
+  "recorded_at": "2026-12-11T02:56:28.577145+00:00"
+}

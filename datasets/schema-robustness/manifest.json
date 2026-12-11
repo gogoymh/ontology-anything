@@ -1,0 +1,295 @@
+{
+ "name": "schema-robustness",
+ "version": "1.0.0",
+ "about": "One set of public benchmark documents extracted under seven schemas that ask for the same facts in different words. Each output is mapped back to the benchmark labels and scored against the same human gold.",
+ "gold": "../open/manifest.json",
+ "split": "test",
+ "docs_per_source": 60,
+ "model": "google/gemini-3-flash-preview",
+ "reference": {
+  "id": "tuned_reference",
+  "schema": "../open/schema.json",
+  "cassettes": "../open/cassettes",
+  "strategy": "grounded_v17"
+ },
+ "cassettes": "cassettes",
+ "variants": [
+  {
+   "id": "canonical",
+   "schema": "schemas/canonical.json",
+   "rewrite": "The benchmark schema as is",
+   "entity_map": {
+    "Person": "Person",
+    "Organization": "Organization",
+    "Location": "Location"
+   },
+   "relation_map": {
+    "LOCATED_IN": {
+     "to": "LOCATED_IN"
+    },
+    "WITHIN": {
+     "to": "WITHIN"
+    },
+    "CITIZEN_OF": {
+     "to": "CITIZEN_OF"
+    },
+    "BORN_IN": {
+     "to": "BORN_IN"
+    },
+    "DIED_IN": {
+     "to": "DIED_IN"
+    },
+    "WORKS_FOR": {
+     "to": "WORKS_FOR"
+    },
+    "EDUCATED_AT": {
+     "to": "EDUCATED_AT"
+    },
+    "SUBSIDIARY_OF": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "FOUNDED_BY": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "renamed",
+   "schema": "schemas/renamed.json",
+   "rewrite": "Every type and relation renamed (Human, Institution, Place; MEMBER_OF, BIRTHPLACE, ...)",
+   "entity_map": {
+    "Human": "Person",
+    "Institution": "Organization",
+    "Place": "Location"
+   },
+   "relation_map": {
+    "HEADQUARTERED_IN": {
+     "to": "LOCATED_IN"
+    },
+    "CONTAINED_IN": {
+     "to": "WITHIN"
+    },
+    "HAS_NATIONALITY": {
+     "to": "CITIZEN_OF"
+    },
+    "BIRTHPLACE": {
+     "to": "BORN_IN"
+    },
+    "DEATHPLACE": {
+     "to": "DIED_IN"
+    },
+    "MEMBER_OF": {
+     "to": "WORKS_FOR"
+    },
+    "ALUMNUS_OF": {
+     "to": "EDUCATED_AT"
+    },
+    "PART_OF": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "FOUNDER": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "korean",
+   "schema": "schemas/korean.json",
+   "rewrite": "Type names, relation names, descriptions and synonyms in Korean (인물, 조직, 장소; 소속, 출생지, ...)",
+   "entity_map": {
+    "인물": "Person",
+    "조직": "Organization",
+    "장소": "Location"
+   },
+   "relation_map": {
+    "소재지": {
+     "to": "LOCATED_IN"
+    },
+    "상위_지역": {
+     "to": "WITHIN"
+    },
+    "국적": {
+     "to": "CITIZEN_OF"
+    },
+    "출생지": {
+     "to": "BORN_IN"
+    },
+    "사망지": {
+     "to": "DIED_IN"
+    },
+    "소속": {
+     "to": "WORKS_FOR"
+    },
+    "출신_학교": {
+     "to": "EDUCATED_AT"
+    },
+    "모회사": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "설립자": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "snake_case_yaml",
+   "schema": "schemas/snake_case.yaml",
+   "rewrite": "Written in YAML with lowercase snake_case names (person, works_for, ...)",
+   "entity_map": {
+    "person": "Person",
+    "organization": "Organization",
+    "location": "Location"
+   },
+   "relation_map": {
+    "located_in": {
+     "to": "LOCATED_IN"
+    },
+    "within": {
+     "to": "WITHIN"
+    },
+    "citizen_of": {
+     "to": "CITIZEN_OF"
+    },
+    "born_in": {
+     "to": "BORN_IN"
+    },
+    "died_in": {
+     "to": "DIED_IN"
+    },
+    "works_for": {
+     "to": "WORKS_FOR"
+    },
+    "educated_at": {
+     "to": "EDUCATED_AT"
+    },
+    "subsidiary_of": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "founded_by": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "minimal",
+   "schema": "schemas/minimal.json",
+   "rewrite": "Names only: every description and synonym removed",
+   "entity_map": {
+    "Person": "Person",
+    "Organization": "Organization",
+    "Location": "Location"
+   },
+   "relation_map": {
+    "LOCATED_IN": {
+     "to": "LOCATED_IN"
+    },
+    "WITHIN": {
+     "to": "WITHIN"
+    },
+    "CITIZEN_OF": {
+     "to": "CITIZEN_OF"
+    },
+    "BORN_IN": {
+     "to": "BORN_IN"
+    },
+    "DIED_IN": {
+     "to": "DIED_IN"
+    },
+    "WORKS_FOR": {
+     "to": "WORKS_FOR"
+    },
+    "EDUCATED_AT": {
+     "to": "EDUCATED_AT"
+    },
+    "SUBSIDIARY_OF": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "FOUNDED_BY": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "extended",
+   "schema": "schemas/extended.json",
+   "rewrite": "Three distractor types (CreativeWork, Event, Product), four extra relations and an optional Person.occupation property",
+   "entity_map": {
+    "Person": "Person",
+    "Organization": "Organization",
+    "Location": "Location"
+   },
+   "relation_map": {
+    "LOCATED_IN": {
+     "to": "LOCATED_IN"
+    },
+    "WITHIN": {
+     "to": "WITHIN"
+    },
+    "CITIZEN_OF": {
+     "to": "CITIZEN_OF"
+    },
+    "BORN_IN": {
+     "to": "BORN_IN"
+    },
+    "DIED_IN": {
+     "to": "DIED_IN"
+    },
+    "WORKS_FOR": {
+     "to": "WORKS_FOR"
+    },
+    "EDUCATED_AT": {
+     "to": "EDUCATED_AT"
+    },
+    "SUBSIDIARY_OF": {
+     "to": "SUBSIDIARY_OF"
+    },
+    "FOUNDED_BY": {
+     "to": "FOUNDED_BY"
+    }
+   }
+  },
+  {
+   "id": "inverted",
+   "schema": "schemas/inverted.json",
+   "rewrite": "Four relations asked in the opposite direction (CONTAINS, EMPLOYS, PARENT_OF, FOUNDED)",
+   "entity_map": {
+    "Person": "Person",
+    "Organization": "Organization",
+    "Location": "Location"
+   },
+   "relation_map": {
+    "LOCATED_IN": {
+     "to": "LOCATED_IN"
+    },
+    "CITIZEN_OF": {
+     "to": "CITIZEN_OF"
+    },
+    "BORN_IN": {
+     "to": "BORN_IN"
+    },
+    "DIED_IN": {
+     "to": "DIED_IN"
+    },
+    "EDUCATED_AT": {
+     "to": "EDUCATED_AT"
+    },
+    "CONTAINS": {
+     "to": "WITHIN",
+     "inverse": true
+    },
+    "EMPLOYS": {
+     "to": "WORKS_FOR",
+     "inverse": true
+    },
+    "PARENT_OF": {
+     "to": "SUBSIDIARY_OF",
+     "inverse": true
+    },
+    "FOUNDED": {
+     "to": "FOUNDED_BY",
+     "inverse": true
+    }
+   }
+  }
+ ]
+}

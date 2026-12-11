@@ -1,0 +1,13 @@
+{
+  "key": "35987f4be8985090b9c0294cd0adde0dd2bab06675a21d63797f7b8c78268cce",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c47914692d99d87a2c6487dd47df4ce84077ca2972e4eec3433dca1e8984a518",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Vladimir Mitrofanovich Orlov\",\"properties\":{},\"aliases\":[\"Orlov\"],\"evidence\":\"Vladimir Mitrofanovich Orlov () (July 15, 1895-July 28, 1938) was a Russian military leader\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kherson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Orlov was born in Kherson\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"St Petersburg University\",\"properties\":{},\"aliases\":[],\"evidence\":\"studied in the Legal faculty of St Petersburg University\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Baltic Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"He joined the Baltic Fleet in 1916\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Nikolai Yudenich\",\"properties\":{},\"aliases\":[],\"evidence\":\"white General Nikolai Yudenich\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Petrograd\",\"properties\":{},\"aliases\":[],\"evidence\":\"defence of Petrograd\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Black Sea Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"he commanded the Black Sea Fleet\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Soviet Navy\",\"properties\":{},\"aliases\":[],\"evidence\":\"appointed commander of the Soviet Navy\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Soviet Naval Forces\",\"properties\":{},\"aliases\":[],\"evidence\":\"Commander-in-Chief of the Soviet Naval Forces\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"properties\":{}  }]}",
+  "prompt_tokens": 1578,
+  "cached_tokens": 0,
+  "completion_tokens": 483,
+  "latency_ms": 3395,
+  "reported_cost_usd": 0.002238,
+  "recorded_at": "2026-12-11T02:35:38.892695+00:00"
+}

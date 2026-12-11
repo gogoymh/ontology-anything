@@ -1,0 +1,13 @@
+{
+  "key": "9b6299f812e2284118c60e221b38401dc06e26b8cba91c5a70fb629998e3b8a6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "47a90d6ff515107fa60270815ed105774330e7532fe12740becd69ffc9a298d5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"FK Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"FK Sluzk\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stadt Sluzk\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Weißrussland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Weißrusslands\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Fußballverein aus der weißrussischen Stadt Sluzk\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"weißrussischen Stadt Sluzk\"}]}",
+  "prompt_tokens": 1137,
+  "cached_tokens": 0,
+  "completion_tokens": 166,
+  "latency_ms": 2028,
+  "reported_cost_usd": 0.0010665,
+  "recorded_at": "2026-12-11T02:33:54.220378+00:00"
+}

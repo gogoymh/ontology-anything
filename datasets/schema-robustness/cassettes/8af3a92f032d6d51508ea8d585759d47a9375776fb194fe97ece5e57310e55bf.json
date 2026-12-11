@@ -1,0 +1,13 @@
+{
+  "key": "8af3a92f032d6d51508ea8d585759d47a9375776fb194fe97ece5e57310e55bf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c1fdd5cb77e25b8c5e795e260576a70cf15638961b5b3a5a1b703b342df0050d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"전자제품 대기업\",\"properties\":{},\"aliases\":[],\"evidence\":\"전자제품 대기업\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"경남 진해\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"전자제품 대기업에서 일하는 최모\"}]}",
+  "prompt_tokens": 1130,
+  "cached_tokens": 0,
+  "completion_tokens": 255,
+  "latency_ms": 2712,
+  "reported_cost_usd": 0.00133,
+  "recorded_at": "2026-12-11T02:35:19.062274+00:00"
+}

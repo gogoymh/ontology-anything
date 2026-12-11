@@ -1,0 +1,13 @@
+{
+  "key": "51e229d2a71a3d33781494af07dcb229753989403aff5040d65f3c4ea0d4ac00",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41cb30b0b6b90ee0313a36d967db353bae1398b4cc74a8fde5113ba0d4bba839",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"타마로드\",\"properties\":{},\"aliases\":[\"반란\"],\"evidence\":\"'타마로드'(반란)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"타흐리르 광장\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"CJ\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"허씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"허씨\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"전 전 청장\",\"properties\":{},\"aliases\":[],\"evidence\":\"전 전 청장\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"사이버의병\",\"properties\":{},\"aliases\":[],\"evidence\":\"사이버의병\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"8.15 광복절\",\"properties\":{},\"aliases\":[],\"evidence\":\"8.15 광복절\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"이재현(구속기소) CJ 회장\"}]}",
+  "prompt_tokens": 1479,
+  "cached_tokens": 0,
+  "completion_tokens": 349,
+  "latency_ms": 3716,
+  "reported_cost_usd": 0.0017865,
+  "recorded_at": "2026-12-11T02:58:53.277946+00:00"
+}

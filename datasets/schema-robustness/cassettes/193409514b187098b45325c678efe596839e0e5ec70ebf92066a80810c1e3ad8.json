@@ -1,0 +1,13 @@
+{
+  "key": "193409514b187098b45325c678efe596839e0e5ec70ebf92066a80810c1e3ad8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f8f5bb2cfe1c8d65044a0f4aa91d69f489c4121c90df4c27f3f9d3dece6866ba",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ozuna\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"portoricani\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Wisin\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myke Towers\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arcángel\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"statunitense\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cosculluela\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juanka\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna\"},{\"type\":\"국적\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"type\":\"국적\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"type\":\"국적\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"cantante statunitense Arcángel\"},{\"type\":\"국적\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"cantanti portoricani Cosculluela\"},{\"type\":\"국적\",\"source_id\":\"e8\",\"target_id\":\"e2\",\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"}]}",
+  "prompt_tokens": 1186,
+  "cached_tokens": 0,
+  "completion_tokens": 429,
+  "latency_ms": 2709,
+  "reported_cost_usd": 0.00188,
+  "recorded_at": "2026-12-11T02:47:53.958366+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b59c356cd5fc9a8cf319f8dde86af7a861132c2fb2c980ca5a0d205ea12d5097",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a39242440cf3a305f34880c32b23b25161c992dff0b8738b19e019b54eb19bb1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"Czech National Library (Národní knihovna Ceské republiky)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"Velislav the Canon\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Holy Roman Emperor\"],\"evidence\":\"Charles IV, Holy Roman Emperor\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"John I of Bohemia ... based in Prague.\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"Charles IV, Holy Roman Emperor, who were both based in Prague.\"}]}",
+  "prompt_tokens": 1314,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 2072,
+  "reported_cost_usd": 0.001503,
+  "recorded_at": "2026-12-11T03:01:49.507704+00:00"
+}

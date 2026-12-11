@@ -1,0 +1,13 @@
+{
+  "key": "6b712dd203a9b7001528bd094f36aefcf12e4447ad933340920246517b8ae154",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a4df684f2900dedebc1f1f1f489a03f82cdc5eb2cd2ece50fe2440b47aaf9011",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ecuadorian Constituent Assembly\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ecuador\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rafael Correa\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"PAIS Alliance\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Montecristi\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"type\":\"founded_by\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"},{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi, and was given six months to write a new constitution... in Ecuador\"}]}",
+  "prompt_tokens": 1295,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 3100,
+  "reported_cost_usd": 0.0017125,
+  "recorded_at": "2026-12-11T02:34:33.762726+00:00"
+}

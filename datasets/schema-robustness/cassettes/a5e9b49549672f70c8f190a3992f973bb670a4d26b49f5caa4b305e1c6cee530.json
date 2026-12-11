@@ -1,0 +1,13 @@
+{
+  "key": "a5e9b49549672f70c8f190a3992f973bb670a4d26b49f5caa4b305e1c6cee530",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cd0ab097c28705b71b77d5b5fc00bf4e20f91faaa9259c018c4a1651cce27cd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Schuylkill County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Schuylkill County\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Northumberland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northumberland County\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Pennsylvania\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pennsylvania\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Schuylkill County ... in Pennsylvania\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Northumberland County ... in Pennsylvania\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Pennsylvania, in the United States\"}]}",
+  "prompt_tokens": 1378,
+  "cached_tokens": 0,
+  "completion_tokens": 213,
+  "latency_ms": 2062,
+  "reported_cost_usd": 0.001328,
+  "recorded_at": "2026-12-11T02:44:54.899484+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1323072f84a159399b0163936a1e44634e3aee7e21d2d5aec24829d24ad54a96",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d5b04a223e35cbbb7f159ae27dea6a215b800f0a8d03818cbe97ac5e2d4dab76",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"최운정\",\"properties\":{},\"aliases\":[],\"evidence\":\"최운정은\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"장하나\",\"properties\":{},\"aliases\":[],\"evidence\":\"장하나를\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"LPGA\",\"properties\":{},\"aliases\":[],\"evidence\":\"LPGA\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"신동빈\",\"properties\":{},\"aliases\":[],\"evidence\":\"신동빈 회장이\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"롯데그룹\",\"properties\":{},\"aliases\":[],\"evidence\":\"롯데그룹\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"저우쉰\",\"properties\":{},\"aliases\":[],\"evidence\":\"저우쉰과\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"탕웨이\",\"properties\":{},\"aliases\":[],\"evidence\":\"탕웨이\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"신동빈 회장이 ... 롯데그룹 사태\"}]}",
+  "prompt_tokens": 1488,
+  "cached_tokens": 0,
+  "completion_tokens": 236,
+  "latency_ms": 2181,
+  "reported_cost_usd": 0.001452,
+  "recorded_at": "2026-12-11T02:35:45.929626+00:00"
+}

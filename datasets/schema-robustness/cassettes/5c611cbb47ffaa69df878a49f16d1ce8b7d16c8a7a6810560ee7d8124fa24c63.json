@@ -1,0 +1,13 @@
+{
+  "key": "5c611cbb47ffaa69df878a49f16d1ce8b7d16c8a7a6810560ee7d8124fa24c63",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cfff05c18b457a8f82af6aa36a303cb5cd766f6755ef40c22ff82e57e98ffb58",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Arlex Hurtado\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Tumaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tumaco\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Nariño\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nariño\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Deportivo Pasto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Deportivo Pasto\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Arlex Hurtado (Tumaco\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Tumaco, Nariño\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Nariño, Colombia\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"es un futbolista colombiano\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"milita en el Deportivo Pasto\"}]}",
+  "prompt_tokens": 993,
+  "cached_tokens": 0,
+  "completion_tokens": 290,
+  "latency_ms": 2420,
+  "reported_cost_usd": 0.0013665,
+  "recorded_at": "2026-12-11T02:56:25.243013+00:00"
+}

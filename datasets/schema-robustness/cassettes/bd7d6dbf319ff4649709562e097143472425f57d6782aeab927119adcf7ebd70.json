@@ -1,0 +1,13 @@
+{
+  "key": "bd7d6dbf319ff4649709562e097143472425f57d6782aeab927119adcf7ebd70",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "44cfe09aeaf9b5a20898e1e6face1d7fdf155aea762c530c9a913ce1be6c8177",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Time\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Minneapolis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Minneapolis\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Europe\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"New Kids on the Block\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Kids on the Block\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bros\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"East 17\"},{\"id\":\"e13\",\"type\":\"Person\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Prince formed the Time\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"the Time ... based on his Minneapolis sound\"},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"Take That in the UK\"},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e12\",\"target_id\":\"e10\",\"evidence\":\"Tom Watkins ... formed East 17\"}]}",
+  "prompt_tokens": 1200,
+  "cached_tokens": 0,
+  "completion_tokens": 509,
+  "latency_ms": 3774,
+  "reported_cost_usd": 0.002127,
+  "recorded_at": "2026-12-11T02:55:51.281085+00:00"
+}

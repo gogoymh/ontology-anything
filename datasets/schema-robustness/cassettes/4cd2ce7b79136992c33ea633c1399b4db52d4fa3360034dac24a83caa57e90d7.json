@@ -1,0 +1,13 @@
+{
+  "key": "4cd2ce7b79136992c33ea633c1399b4db52d4fa3360034dac24a83caa57e90d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aaccd8b31604cb0c2d1b45b523d8662f5d072ba75fcd7b3bd98c59d3202c7468",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국에선\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"여수\",\"properties\":{},\"aliases\":[],\"evidence\":\"여수\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"거문도\",\"properties\":{},\"aliases\":[],\"evidence\":\"거문도\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"몽골\",\"properties\":{},\"aliases\":[],\"evidence\":\"몽골\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"서울시립미술관\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울시립미술관\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"서울\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울시립미술관\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"여수 거문도\"},{\"type\":\"소재지\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"서울시립미술관\"}]}",
+  "prompt_tokens": 1360,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2642,
+  "reported_cost_usd": 0.001481,
+  "recorded_at": "2026-12-11T02:45:50.546406+00:00"
+}

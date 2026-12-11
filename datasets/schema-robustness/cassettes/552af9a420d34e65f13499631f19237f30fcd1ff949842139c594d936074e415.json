@@ -1,0 +1,13 @@
+{
+  "key": "552af9a420d34e65f13499631f19237f30fcd1ff949842139c594d936074e415",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2cb421f86ab60eecc267b037a4e390f48d3ca1ce0fc2b33673445c45f7a40ad8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Ferrari\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ferrari\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"italien\",\"properties\":{},\"aliases\":[],\"evidence\":\"italien\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1105,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1481,
+  "reported_cost_usd": 0.0007955,
+  "recorded_at": "2026-12-11T02:52:36.948443+00:00"
+}

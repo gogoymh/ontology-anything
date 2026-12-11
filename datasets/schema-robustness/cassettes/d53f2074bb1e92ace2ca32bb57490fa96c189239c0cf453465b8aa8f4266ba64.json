@@ -1,0 +1,13 @@
+{
+  "key": "d53f2074bb1e92ace2ca32bb57490fa96c189239c0cf453465b8aa8f4266ba64",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8fd9d63fd9df6edf8d6d94316cecc5e914f41bfcdd9bfb0c80371af57869a6de",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Latourell Falls\",\"properties\":{},\"aliases\":[],\"evidence\":\"Latourell Falls is a waterfall\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Columbia River Gorge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Columbia River Gorge\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"U.S.\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S.\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oregon\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Guy W. Talbot State Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Guy W. Talbot State Park\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge in the U.S. state of Oregon\"},{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Latourell Falls is a waterfall... within Guy W. Talbot State Park\"},{\"type\":\"within\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Oregon, within Guy W. Talbot State Park. The Historic Columbia River Highway passes nearby, and at certain locations the Lower falls are visible from the road.\"},{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"Oregon, within Guy W. Talbot State Park\"}]}",
+  "prompt_tokens": 1182,
+  "cached_tokens": 0,
+  "completion_tokens": 349,
+  "latency_ms": 2260,
+  "reported_cost_usd": 0.001638,
+  "recorded_at": "2026-12-11T02:48:34.930836+00:00"
+}

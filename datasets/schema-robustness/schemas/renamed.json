@@ -1,0 +1,122 @@
+{
+ "entity_types": [
+  {
+   "name": "Human",
+   "description": "A named real person",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "singer",
+    "actor",
+    "player",
+    "politician",
+    "author"
+   ]
+  },
+  {
+   "name": "Institution",
+   "description": "A named company, institution, team, band, party or agency",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "company",
+    "university",
+    "team",
+    "band",
+    "party",
+    "agency"
+   ]
+  },
+  {
+   "name": "Place",
+   "description": "A named place: country, region, city, river, mountain or nationality of a place",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "country",
+    "city",
+    "region",
+    "state",
+    "river"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "HEADQUARTERED_IN",
+   "source": "Institution",
+   "target": "Place",
+   "description": "Institution is based, headquartered or located in Place"
+  },
+  {
+   "name": "CONTAINED_IN",
+   "source": "Place",
+   "target": "Place",
+   "description": "Place lies inside a larger Place (city in state, state in country)"
+  },
+  {
+   "name": "HAS_NATIONALITY",
+   "source": "Human",
+   "target": "Place",
+   "description": "Human is a citizen or national of the country Place"
+  },
+  {
+   "name": "BIRTHPLACE",
+   "source": "Human",
+   "target": "Place",
+   "description": "Human was born in Place"
+  },
+  {
+   "name": "DEATHPLACE",
+   "source": "Human",
+   "target": "Place",
+   "description": "Human died in Place"
+  },
+  {
+   "name": "MEMBER_OF",
+   "source": "Human",
+   "target": "Institution",
+   "description": "Human works for, plays for or is a member of Institution"
+  },
+  {
+   "name": "ALUMNUS_OF",
+   "source": "Human",
+   "target": "Institution",
+   "description": "Human studied at Institution"
+  },
+  {
+   "name": "PART_OF",
+   "source": "Institution",
+   "target": "Institution",
+   "description": "Institution is owned by or part of a parent Institution"
+  },
+  {
+   "name": "FOUNDER",
+   "source": "Institution",
+   "target": "Human",
+   "description": "Institution was founded by Human"
+  }
+ ],
+ "constraints": []
+}

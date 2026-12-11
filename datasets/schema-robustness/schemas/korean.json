@@ -1,0 +1,122 @@
+{
+ "entity_types": [
+  {
+   "name": "인물",
+   "description": "이름이 있는 실존 인물",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "가수",
+    "배우",
+    "선수",
+    "정치인",
+    "작가"
+   ]
+  },
+  {
+   "name": "조직",
+   "description": "이름이 있는 회사, 기관, 팀, 밴드, 정당 또는 단체",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "회사",
+    "대학",
+    "팀",
+    "밴드",
+    "정당",
+    "기관"
+   ]
+  },
+  {
+   "name": "장소",
+   "description": "이름이 있는 장소: 국가, 지역, 도시, 강, 산 또는 장소를 가리키는 국적 표현",
+   "properties": {
+    "name": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "keys": [
+    "name"
+   ],
+   "synonyms": [
+    "국가",
+    "도시",
+    "지역",
+    "주",
+    "강"
+   ]
+  }
+ ],
+ "relation_types": [
+  {
+   "name": "소재지",
+   "source": "조직",
+   "target": "장소",
+   "description": "조직의 본사나 소재지가 장소에 있다"
+  },
+  {
+   "name": "상위_지역",
+   "source": "장소",
+   "target": "장소",
+   "description": "장소가 더 큰 장소 안에 있다(도시가 주에, 주가 국가에)"
+  },
+  {
+   "name": "국적",
+   "source": "인물",
+   "target": "장소",
+   "description": "인물이 국가 장소의 시민이거나 국민이다"
+  },
+  {
+   "name": "출생지",
+   "source": "인물",
+   "target": "장소",
+   "description": "인물이 장소에서 태어났다"
+  },
+  {
+   "name": "사망지",
+   "source": "인물",
+   "target": "장소",
+   "description": "인물이 장소에서 사망했다"
+  },
+  {
+   "name": "소속",
+   "source": "인물",
+   "target": "조직",
+   "description": "인물이 조직에서 일하거나, 뛰거나, 그 구성원이다"
+  },
+  {
+   "name": "출신_학교",
+   "source": "인물",
+   "target": "조직",
+   "description": "인물이 조직에서 공부했다"
+  },
+  {
+   "name": "모회사",
+   "source": "조직",
+   "target": "조직",
+   "description": "조직이 상위 조직의 소유이거나 그 일부다"
+  },
+  {
+   "name": "설립자",
+   "source": "조직",
+   "target": "인물",
+   "description": "조직을 인물이 설립했다"
+  }
+ ],
+ "constraints": []
+}

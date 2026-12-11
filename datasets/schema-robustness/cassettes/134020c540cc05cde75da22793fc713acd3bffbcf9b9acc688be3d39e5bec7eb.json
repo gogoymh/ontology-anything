@@ -1,0 +1,13 @@
+{
+  "key": "134020c540cc05cde75da22793fc713acd3bffbcf9b9acc688be3d39e5bec7eb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "505f2ac444fba19db8970708c14efba5e2899e189aec4d8f921229bdf2b0a297",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Kat Bjelland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kat Bjelland\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Pagan Babies\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pagan Babies\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Satyricon club\",\"properties\":{},\"aliases\":[],\"evidence\":\"Satyricon club\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Edmund Spenser\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmund Spenser\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"The New Yorker\",\"properties\":{},\"aliases\":[],\"evidence\":\"The New Yorker\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Pauline Kael\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pauline Kael\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Smith\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Gérard de Nerval\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gérard de Nerval\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Paul Verlaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paul Verlaine\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Charles Baudelaire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles Baudelaire\"},{\"id\":\"e12\",\"type\":\"Person\",\"name\":\"Andersson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andersson\"},{\"id\":\"e13\",\"type\":\"Person\",\"name\":\"Ulvaeus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ulvaeus\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Satyricon club in Portland\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"The New Yorker' s Pauline Kael\"}]}",
+  "prompt_tokens": 1163,
+  "cached_tokens": 0,
+  "completion_tokens": 443,
+  "latency_ms": 3584,
+  "reported_cost_usd": 0.0019105,
+  "recorded_at": "2026-12-11T02:56:02.358945+00:00"
+}

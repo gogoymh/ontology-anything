@@ -1,0 +1,13 @@
+{
+  "key": "28135577e5f9cdcc8b28e9dde14d4516a36f6561ff22f20273cbe8007ee93888",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "167d6e6c9dfc85168c36936da7c699bb7c7070f1bc8c072779cc82149e9d2038",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Velislaus Bible\",\"properties\":{},\"aliases\":[\"Velislav's Bible\",\"Velislai biblia picta\"],\"evidence\":\"The Velislaus Bible or Velislav's Bible (Latin Velislai biblia picta) is an illuminated manuscript of 1325 – 1349\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"Velislav the Canon (d. 1367)\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Holy Roman Emperor\"],\"evidence\":\"Charles IV, Holy Roman Emperor\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bohemia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of John I of Bohemia\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"Velislav the Canon (d. 1367), the notary of ... his son Charles IV\"}]}",
+  "prompt_tokens": 1533,
+  "cached_tokens": 0,
+  "completion_tokens": 417,
+  "latency_ms": 4127,
+  "reported_cost_usd": 0.0020175,
+  "recorded_at": "2026-12-11T02:57:05.313573+00:00"
+}
