@@ -18,6 +18,16 @@ pub struct EngineConfig {
     pub cache: CacheConfig,
     pub preprocessing: PreprocessingConfig,
     pub provider: ProviderConfig,
+    pub pipeline: PipelineConfig,
+    /// Your own algorithms, run as external commands (`[[strategies]]`).
+    pub strategies: Vec<crate::pipeline::plugin::PluginStrategyConfig>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PipelineConfig {
+    /// Strategy used when a request names none. Built-in or from `[[strategies]]`.
+    pub default_strategy: Option<String>,
 }
 
 impl EngineConfig {
@@ -26,13 +36,25 @@ impl EngineConfig {
             .map_err(|e| EngineError::Config(format!("failed to read config file: {e}")))?;
         let yaml = is_yaml_path(path.as_ref());
         tracing::debug!(path = %path.as_ref().display(), format = if yaml { "yaml" } else { "toml" }, "config file read");
-        if yaml {
+        let mut cfg: Self = if yaml {
             serde_yaml::from_str(&content)
-                .map_err(|e| EngineError::Config(format!("invalid YAML config: {e}")))
+                .map_err(|e| EngineError::Config(format!("invalid YAML config: {e}")))?
         } else {
             toml::from_str(&content)
-                .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}")))
+                .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}")))?
+        };
+        // Plugin commands resolve against the config file's folder, not the caller's.
+        let base = path
+            .as_ref()
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let base = std::fs::canonicalize(&base).unwrap_or(base);
+        for s in &mut cfg.strategies {
+            s.resolve_paths(&base);
         }
+        Ok(cfg)
     }
 
     pub fn from_env_or_file() -> Result<Self> {
@@ -42,6 +64,11 @@ impl EngineConfig {
             Self::default()
         };
 
+        if let Ok(v) = std::env::var("ONTOLOGY_DEFAULT_STRATEGY") {
+            if !v.trim().is_empty() {
+                cfg.pipeline.default_strategy = Some(v.trim().to_string());
+            }
+        }
         if let Ok(v) = std::env::var("ONTOLOGY_HTTP_ADDR") {
             cfg.server.http_addr = v;
         }
