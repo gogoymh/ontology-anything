@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the README section order: core usage first, integrations later.
 
-Usage: check_readme_order.py {order|hero|nav|anchors}
+Usage: check_readme_order.py {order|hero|nav|nav_width|nav_unbroken|anchors|content}
 Exits 0 only when the named check holds.
 """
 import re
@@ -99,10 +99,45 @@ def check_content() -> bool:
     return True
 
 
+NAV_BUDGET_PX = 720  # 16px Arial; GitHub's README column wraps near 830px
+
+
+def nav_items() -> list[str]:
+    head = lines[: next(i for i, l in enumerate(lines) if l.startswith("## "))]
+    return [m for l in head for m in re.findall(r"^\[([^\]]+)\]\(#[^)]+\)", l)]
+
+
+def check_nav_width() -> bool:
+    try:
+        from PIL import ImageFont
+
+        font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 16)
+        measure = font.getlength
+    except Exception:  # no Pillow or no Arial: ~8.2px per character at 16px
+        measure = lambda s: len(s) * 8.2
+    shown = " \u00a0\u00b7\u00a0 ".join(i.replace("&nbsp;", "\u00a0") for i in nav_items())
+    width = measure(shown)
+    if width > NAV_BUDGET_PX:
+        print(f"[readme-order] nav is {width:.0f}px wide, budget {NAV_BUDGET_PX}px; it will wrap on GitHub")
+        return False
+    print(f"[readme-order] nav width {width:.0f}px of {NAV_BUDGET_PX}px")
+    return True
+
+
+def check_nav_unbroken() -> bool:
+    split = [i for i in nav_items() if " " in i]
+    if split:
+        print(f"[readme-order] nav labels can break mid-label, join words with &nbsp;: {split}")
+        return False
+    return True
+
+
 CHECKS = {
     "order": check_order,
     "hero": check_hero,
     "nav": check_nav,
+    "nav_width": check_nav_width,
+    "nav_unbroken": check_nav_unbroken,
     "anchors": check_anchors,
     "content": check_content,
 }
