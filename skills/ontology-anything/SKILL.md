@@ -36,7 +36,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`. Without it, `text_model` from the config is used.
 - `--pin-models`: keep the benchmark backbone (`google/gemini-3-flash-preview` + `typesafe/jev-1.14`) for reproducible runs; ignores `--model`.
-- `--strategy`: extraction strategy, `grounded_v17` by default (see below).
+- `--strategy`: extraction strategy, `grounded_v17` by default (see below). Also takes the path to your own algorithm script (`--strategy ./my_algo.py`); `ontology-anything strategies` lists every name.
 
 A schema file is JSON or YAML:
 

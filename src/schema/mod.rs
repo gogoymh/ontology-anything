@@ -53,6 +53,9 @@ pub struct ProviderOptions {
 pub struct ExtractionOptions {
     pub schema_mode: SchemaMode,
     pub output_format: OutputFormat,
+    /// Registered strategy name. Left out of a request, the server's default is used
+    /// (`grounded_v17`, or `[pipeline] default_strategy` from the config).
+    #[serde(default)]
     pub extraction_strategy: String,
     pub provider: Option<ProviderOptions>,
     pub ontology_schema: Option<OntologySchema>,
@@ -81,6 +84,14 @@ impl Default for ExtractionOptions {
 }
 
 impl ExtractionOptions {
+    /// Defaults for an API request: no strategy named, so the engine's default is used.
+    pub fn for_request() -> Self {
+        Self {
+            extraction_strategy: String::new(),
+            ..Self::default()
+        }
+    }
+
     pub fn validate(&self) -> Result<()> {
         match self.schema_mode {
             SchemaMode::Strict | SchemaMode::Hybrid => {

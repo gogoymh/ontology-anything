@@ -55,7 +55,7 @@ fn to_proto_status(s: &JobStatus) -> JobStatusResponse {
 #[allow(clippy::result_large_err)]
 fn parse_grpc_options(raw: &str) -> Result<ExtractionOptions, Status> {
     if raw.trim().is_empty() {
-        return Ok(ExtractionOptions::default());
+        return Ok(ExtractionOptions::for_request());
     }
     serde_json::from_str(raw)
         .or_else(|_| serde_yaml::from_str(raw))
@@ -126,7 +126,7 @@ impl OntologyService for GrpcOntologyService {
 
         let mut filename = "grpc_stream".to_string();
         let mut content_type: Option<String> = None;
-        let mut options = ExtractionOptions::default();
+        let mut options = ExtractionOptions::for_request();
 
         let mut file = tokio::fs::File::create(&spool_path)
             .await

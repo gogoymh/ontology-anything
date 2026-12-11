@@ -15,7 +15,8 @@ use crate::config::EngineConfig;
 use crate::error::{EngineError, Result};
 use crate::jobs::{JobManager, JobState, JobStatus};
 use crate::metrics::EngineMetrics;
-use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyRegistry};
+use crate::pipeline::plugin::{CommandStrategy, PluginStrategyConfig};
+use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyInfo, StrategyRegistry};
 use crate::preprocess::preprocess_parts;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
@@ -50,10 +51,19 @@ impl OntologyEngine {
             None,
         )?);
 
+        let mut strategies = StrategyRegistry::default();
+        for plugin in &config.strategies {
+            strategies.register(Arc::new(CommandStrategy::new(plugin.clone())?));
+            info!(strategy = %plugin.name, command = %plugin.command.join(" "), "plugin strategy registered");
+        }
+        if let Some(name) = &config.pipeline.default_strategy {
+            strategies.set_default(name)?;
+        }
+
         Ok(Self {
             config,
             providers: std::sync::RwLock::new(providers),
-            strategies: std::sync::RwLock::new(StrategyRegistry::default()),
+            strategies: std::sync::RwLock::new(strategies),
             cache,
             request_semaphore,
             ai_semaphore,
@@ -74,6 +84,24 @@ impl OntologyEngine {
     pub fn register_strategy(&self, strategy: Arc<dyn ExtractionStrategy>) {
         let mut reg = self.strategies.write().unwrap();
         reg.register(strategy);
+    }
+
+    /// Registers an external program as a strategy and returns its name.
+    pub fn register_plugin(&self, plugin: PluginStrategyConfig) -> Result<String> {
+        let name = plugin.name.clone();
+        info!(strategy = %name, command = %plugin.command.join(" "), "plugin strategy registered");
+        self.register_strategy(Arc::new(CommandStrategy::new(plugin)?));
+        Ok(name)
+    }
+
+    /// Makes a registered strategy the one used when a request names none.
+    pub fn set_default_strategy(&self, name: &str) -> Result<()> {
+        self.strategies.write().unwrap().set_default(name)
+    }
+
+    /// Every registered strategy, custom ones first.
+    pub fn list_strategies(&self) -> Vec<StrategyInfo> {
+        self.strategies.read().unwrap().list()
     }
 
     /// Synchronous extraction with concurrency backpressure, size/duration limits,

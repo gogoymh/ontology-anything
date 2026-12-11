@@ -16,6 +16,7 @@ pub mod grounded_v15;
 pub mod grounded_v16;
 pub mod grounded_v17;
 pub mod map_reduce_v1;
+pub mod plugin;
 pub mod resolver;
 pub mod schema_driven;
 pub mod validator;
@@ -44,6 +45,11 @@ pub struct PipelineContext {
 #[async_trait]
 pub trait ExtractionStrategy: Send + Sync {
     fn name(&self) -> &str;
+
+    /// One line for `ontology-anything strategies` and `GET /v1/strategies`.
+    fn describe(&self) -> Option<String> {
+        None
+    }
 
     async fn extract(
         &self,
@@ -143,8 +149,29 @@ impl SchemaValidator for DefaultSchemaValidator {
 /// moves it to a new version only after that version beats it on both benchmarks.
 pub const DEFAULT_STRATEGY: &str = "grounded_v17";
 
+/// Where a registered strategy comes from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StrategyKind {
+    /// Ships with the engine.
+    Builtin,
+    /// Added at runtime: a Rust `ExtractionStrategy` or an external command.
+    Custom,
+}
+
+/// One row of [`StrategyRegistry::list`].
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct StrategyInfo {
+    pub name: String,
+    pub kind: StrategyKind,
+    pub default: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+}
+
 pub struct StrategyRegistry {
     strategies: HashMap<String, Arc<dyn ExtractionStrategy>>,
+    builtin: std::collections::HashSet<String>,
     default_name: String,
 }
 
@@ -152,6 +179,7 @@ impl Default for StrategyRegistry {
     fn default() -> Self {
         let mut reg = Self {
             strategies: HashMap::new(),
+            builtin: Default::default(),
             default_name: DEFAULT_STRATEGY.to_string(),
         };
         reg.register(Arc::new(map_reduce_v1::MapReduceV1Strategy::default()));
@@ -171,25 +199,88 @@ impl Default for StrategyRegistry {
         reg.register(Arc::new(grounded_v15::GroundedV15Strategy::default()));
         reg.register(Arc::new(grounded_v16::GroundedV16Strategy::default()));
         reg.register(Arc::new(grounded_v17::GroundedV17Strategy::default()));
+        reg.builtin = reg.strategies.keys().cloned().collect();
         reg
     }
 }
 
 impl StrategyRegistry {
+    /// Adds a strategy, replacing any strategy of the same name.
     pub fn register(&mut self, strategy: Arc<dyn ExtractionStrategy>) {
-        self.strategies
-            .insert(strategy.name().to_string(), strategy);
+        let name = strategy.name().to_string();
+        if self.builtin.remove(&name) {
+            tracing::warn!(strategy = %name, "custom strategy replaces the built-in one");
+        }
+        tracing::debug!(strategy = %name, "strategy registered");
+        self.strategies.insert(name, strategy);
     }
 
+    /// Makes `name` the strategy used when a request names none.
+    pub fn set_default(&mut self, name: &str) -> Result<()> {
+        if !self.strategies.contains_key(name) {
+            return Err(EngineError::Config(format!(
+                "default strategy '{name}' is not registered; known: {}",
+                self.names().join(", ")
+            )));
+        }
+        tracing::info!(strategy = %name, "default strategy set");
+        self.default_name = name.to_string();
+        Ok(())
+    }
+
+    pub fn default_name(&self) -> &str {
+        &self.default_name
+    }
+
+    /// Every registered name, sorted.
+    pub fn names(&self) -> Vec<String> {
+        let mut names: Vec<String> = self.strategies.keys().cloned().collect();
+        names.sort_by_key(|n| natural_key(n));
+        names
+    }
+
+    /// Every strategy with where it comes from, custom ones first.
+    pub fn list(&self) -> Vec<StrategyInfo> {
+        let mut rows: Vec<StrategyInfo> = self
+            .names()
+            .into_iter()
+            .map(|name| {
+                let s = &self.strategies[&name];
+                StrategyInfo {
+                    kind: if self.builtin.contains(&name) {
+                        StrategyKind::Builtin
+                    } else {
+                        StrategyKind::Custom
+                    },
+                    default: name == self.default_name,
+                    description: s.describe(),
+                    name,
+                }
+            })
+            .collect();
+        rows.sort_by_key(|r| r.kind == StrategyKind::Builtin);
+        rows
+    }
+
+    /// Looks up a strategy; an empty name means the default one.
     pub fn get(&self, name: &str) -> Result<Arc<dyn ExtractionStrategy>> {
         let key = if name.trim().is_empty() {
             &self.default_name
         } else {
             name
         };
-        self.strategies
-            .get(key)
-            .cloned()
-            .ok_or_else(|| EngineError::BadRequest(format!("unknown extraction_strategy: '{key}'")))
+        self.strategies.get(key).cloned().ok_or_else(|| {
+            EngineError::BadRequest(format!(
+                "unknown extraction_strategy: '{key}' (known: {})",
+                self.names().join(", ")
+            ))
+        })
     }
+}
+
+/// Sorts `grounded_v9` before `grounded_v10`.
+fn natural_key(s: &str) -> (String, u64) {
+    let digits: String = s.chars().rev().take_while(|c| c.is_ascii_digit()).collect();
+    let n = digits.chars().rev().collect::<String>().parse().unwrap_or(0);
+    (s[..s.len() - digits.len()].to_string(), n)
 }

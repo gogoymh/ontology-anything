@@ -45,7 +45,7 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev) and pipelines with `ExtractionStrategy` (`grounded_v17` default; `grounded_v16`, `grounded_v15`, `grounded_v14`, `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included). |
+| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev) and pipelines with `ExtractionStrategy` (`grounded_v17` default; `grounded_v16`, `grounded_v15`, `grounded_v14`, `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included), or [bring your own algorithm](#bring-your-own-algorithm) in any language. |
 
 ## Quick Start
 
@@ -579,6 +579,7 @@ Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-resu
 | `GET` | `/healthz` | Liveness probe |
 | `GET` | `/readyz` | Readiness, default provider, cache entry count |
 | `GET` | `/metrics` | Prometheus metrics |
+| `GET` | `/v1/strategies` | Extraction strategies, built-in and yours, with the default |
 | `POST` | `/v1/ontology/extract` | Synchronous extraction (`multipart/form-data`: `file`, `options`) |
 | `POST` | `/v1/ontology/jobs` | Submit an async job (streamed spool, returns `job_id`) |
 | `GET` | `/v1/ontology/jobs/{job_id}` | Job status and stage progress |
@@ -652,6 +653,31 @@ base_backoff_ms = 200
 
 ## Extend It
 
+### Bring your own algorithm
+
+Have your own extraction idea? Write it in any language and swap it in for the built-in pipeline. Your program reads one JSON request on stdin (chunks of text, images or audio, plus the schema) and prints entities and relations on stdout. The engine still handles everything around it: file detection, preprocessing, caching, output formats, and the same checks a built-in strategy gets.
+
+```bash
+ontology-anything extract notes.txt --strategy examples/plugins/cooccurrence.py   # .py, .js, .rb, .sh or a binary
+ontology-anything strategies                                                      # built-in and yours, default marked
+```
+
+Name it once in the config and it works by name from the CLI, HTTP and gRPC, or becomes the default for everyone:
+
+```toml
+[pipeline]
+default_strategy = "my_algo"     # or ONTOLOGY_DEFAULT_STRATEGY=my_algo
+
+[[strategies]]
+name = "my_algo"
+command = ["python3", "plugins/my_algo.py"]   # relative to this config file
+timeout_secs = 300
+```
+
+Your algorithm doesn't get a free pass. Each `evidence` quote must appear in the source, `strict` mode holds anything that breaks the schema, and relations need both ends; whatever fails moves to `held` with a reason. Bad JSON, a non-zero exit or a timeout fails the request and the error names the cause. Requests can pick a registered name but can never run a path. The full protocol and a working example are in [`examples/plugins/`](examples/plugins/README.md).
+
+### Rust traits
+
 Both the AI backend and the pipeline are async traits. Add Ollama, vLLM, a native cloud API, or a local ONNX/Candle runtime without touching the server or serializers.
 
 ```rust
@@ -664,7 +690,7 @@ pub trait ModelProvider: Send + Sync {
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse>;
 }
 
-// src/pipeline/mod.rs: register with StrategyRegistry
+// src/pipeline/mod.rs: engine.register_strategy(Arc::new(MyStrategy)); engine.set_default_strategy("mine")?;
 #[async_trait]
 pub trait ExtractionStrategy: Send + Sync {
     fn name(&self) -> &str;
