@@ -16,7 +16,7 @@
 //!    Invoked **only** when Stage-5A raises disputed prunable relations (`-R`), avoiding
 //!    unnecessary calls on clean documents. Scores each disputed relation `R<k>=Y|N` and
 //!    extracts the exact calibrated probability from token logprobs:
-//!      `P(KEEP | text, R_k) = sigmoid(logprob("Y") - logprob("N"))`
+//!    `P(KEEP | text, R_k) = sigmoid(logprob("Y") - logprob("N"))`
 //!    A disputed relation is moved to `ir.held` (`HeldReason::LowAgreement`) **iff**
 //!    `P(KEEP) < relation_drop_threshold` (dev-calibrated), eliminating single-model
 //!    over-pruning while removing unsupported co-occurrence false positives.
@@ -341,12 +341,16 @@ fn trailing_r_equals_index(buf: &str) -> Option<usize> {
 /// Checks if `buf` ends with `R<digits>` (ignoring trailing spaces) and returns 0-based index.
 fn trailing_r_index(buf: &str) -> Option<usize> {
     let s = buf.trim_end();
-    let r_pos = s.rfind(|c| c == 'R' || c == 'r')?;
+    let r_pos = s.rfind(['R', 'r'])?;
     let digits = &s[r_pos + 1..];
     if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
         return None;
     }
-    digits.parse::<usize>().ok().filter(|&n| n > 0).map(|n| n - 1)
+    digits
+        .parse::<usize>()
+        .ok()
+        .filter(|&n| n > 0)
+        .map(|n| n - 1)
 }
 
 /// Applies Stage-5A + Stage-5B dual-model decisions to `ir` with strict schema and
@@ -611,10 +615,7 @@ mod tests {
         assert_eq!(p.remove_entities, vec![3]);
         assert_eq!(
             p.add_relations,
-            vec![
-                ("SUBSIDIARY_OF".into(), 0, 2),
-                ("EDUCATED_AT".into(), 1, 4),
-            ]
+            vec![("SUBSIDIARY_OF".into(), 0, 2), ("EDUCATED_AT".into(), 1, 4),]
         );
     }
 

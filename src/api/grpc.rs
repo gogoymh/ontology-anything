@@ -54,12 +54,7 @@ fn to_proto_status(s: &JobStatus) -> JobStatusResponse {
 // tonic::Status is large by design; boxing it would only add an allocation per error.
 #[allow(clippy::result_large_err)]
 fn parse_grpc_options(raw: &str) -> Result<ExtractionOptions, Status> {
-    if raw.trim().is_empty() {
-        return Ok(ExtractionOptions::for_request());
-    }
-    serde_json::from_str(raw)
-        .or_else(|_| serde_yaml::from_str(raw))
-        .map_err(|e| Status::invalid_argument(format!("invalid options JSON/YAML: {e}")))
+    ExtractionOptions::parse(raw).map_err(Status::invalid_argument)
 }
 
 #[allow(clippy::result_large_err)]

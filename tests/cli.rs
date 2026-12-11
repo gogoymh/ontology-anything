@@ -672,7 +672,13 @@ fn extracts_every_supported_file_in_a_folder() {
 fn empty_or_unsupported_folder_fails() {
     let dir = tempfile::tempdir().unwrap();
     std::fs::write(dir.path().join("x.bin"), [0u8]).unwrap();
-    let out = run(&["extract", dir.path().to_str().unwrap(), "--offline"]);
+    let out = run(&[
+        "extract",
+        dir.path().to_str().unwrap(),
+        "--offline",
+        "--schema",
+        "examples/team.schema.yaml",
+    ]);
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stderr).contains("could not extract any file in"));
 }
@@ -782,7 +788,9 @@ fn fake_openrouter() -> (
                 } else {
                     let model = req["model"].as_str().unwrap_or_default().to_string();
                     m.lock().unwrap().push(model.clone());
-                    let user = req["messages"][1]["content"][0]["text"].as_str().unwrap_or_default();
+                    let user = req["messages"][1]["content"][0]["text"]
+                        .as_str()
+                        .unwrap_or_default();
                     let mut ents = vec![];
                     let mut rels = vec![];
                     for (_, text, ticket, eng) in TICKET_DOCS {
@@ -796,9 +804,13 @@ fn fake_openrouter() -> (
                         rels.push(serde_json::json!({"type": "ASSIGNED_TO", "source_id": "t", "target_id": "e",
                             "properties": {"since": "May 2, 2024"}, "evidence": format!("is assigned to {eng}")}));
                     }
-                    let content = serde_json::json!({"entities": ents, "relations": rels}).to_string();
-                    ("200 OK", serde_json::json!({"model": model, "choices": [{"message": {"content": content}}],
-                        "usage": {"prompt_tokens": 20, "completion_tokens": 10}}))
+                    let content =
+                        serde_json::json!({"entities": ents, "relations": rels}).to_string();
+                    (
+                        "200 OK",
+                        serde_json::json!({"model": model, "choices": [{"message": {"content": content}}],
+                        "usage": {"prompt_tokens": 20, "completion_tokens": 10}}),
+                    )
                 };
                 let body = reply.to_string();
                 let _ = write!(
@@ -838,7 +850,11 @@ fn extract_follows_a_custom_schema_and_the_model_flag_over_a_folder() {
         ])
         .output()
         .unwrap();
-    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     let rows: Vec<Value> = String::from_utf8_lossy(&out.stdout)
         .lines()
         .map(|l| serde_json::from_str(l).unwrap())
@@ -848,18 +864,34 @@ fn extract_follows_a_custom_schema_and_the_model_flag_over_a_folder() {
         assert_eq!(row["file"], name);
         let doc = &row["ontology"];
         assert_eq!(doc["meta"]["model_used"], "acme/cli-model");
-        let t = doc["entities"].as_array().unwrap().iter().find(|e| e["type"] == "Ticket").unwrap();
+        let t = doc["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["type"] == "Ticket")
+            .unwrap();
         assert_eq!(t["properties"]["ticket_id"], ticket);
-        assert_eq!(t["properties"]["priority"], if ticket == "T-1" { "p1" } else { "p3" });
+        assert_eq!(
+            t["properties"]["priority"],
+            if ticket == "T-1" { "p1" } else { "p3" }
+        );
         assert_eq!(t["properties"]["hours"], serde_json::json!(3.5));
-        let e = doc["entities"].as_array().unwrap().iter().find(|e| e["type"] == "Engineer").unwrap();
+        let e = doc["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["type"] == "Engineer")
+            .unwrap();
         assert_eq!(e["properties"]["name"], eng);
         let r = &doc["relations"][0];
         assert_eq!(r["type"], "ASSIGNED_TO");
         assert_eq!(r["properties"]["since"], "2024-05-02");
     }
     let seen = models.lock().unwrap().clone();
-    assert!(!seen.is_empty() && seen.iter().all(|m| m == "acme/cli-model"), "{seen:?}");
+    assert!(
+        !seen.is_empty() && seen.iter().all(|m| m == "acme/cli-model"),
+        "{seen:?}"
+    );
     // The Decisions API answered 404 on the first document; the second skipped it.
     assert_eq!(decisions.load(std::sync::atomic::Ordering::SeqCst), 1);
 }
@@ -883,14 +915,23 @@ fn extract_uses_the_config_file_model_when_no_flag_is_given() {
     std::fs::write(&input, TICKET_DOCS[0].1).unwrap();
     let out = bin_no_proxy()
         .env("ONTOLOGY_CONFIG", &cfg)
-        .args(["extract", input.to_str().unwrap(), "--schema", schema.to_str().unwrap()])
+        .args([
+            "extract",
+            input.to_str().unwrap(),
+            "--schema",
+            schema.to_str().unwrap(),
+        ])
         .output()
         .unwrap();
     let doc = json(&out);
     assert_eq!(doc["meta"]["model_used"], "acme/config-model");
     assert_eq!(doc["meta"]["schema_mode"], "hybrid");
     assert_eq!(doc["relations"][0]["type"], "ASSIGNED_TO");
-    assert!(models.lock().unwrap().iter().all(|m| m == "acme/config-model"));
+    assert!(models
+        .lock()
+        .unwrap()
+        .iter()
+        .all(|m| m == "acme/config-model"));
     assert_eq!(decisions.load(std::sync::atomic::Ordering::SeqCst), 0);
 }
 

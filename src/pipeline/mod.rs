@@ -1,12 +1,4 @@
 pub mod backbone;
-pub mod grounded_v2;
-pub mod grounded_v3;
-pub mod grounded_v4;
-pub mod grounded_v5;
-pub mod grounded_v6;
-pub mod grounded_v7;
-pub mod grounded_v8;
-pub mod grounded_v9;
 pub mod grounded_v10;
 pub mod grounded_v11;
 pub mod grounded_v12;
@@ -15,6 +7,14 @@ pub mod grounded_v14;
 pub mod grounded_v15;
 pub mod grounded_v16;
 pub mod grounded_v17;
+pub mod grounded_v2;
+pub mod grounded_v3;
+pub mod grounded_v4;
+pub mod grounded_v5;
+pub mod grounded_v6;
+pub mod grounded_v7;
+pub mod grounded_v8;
+pub mod grounded_v9;
 pub mod map_reduce_v1;
 pub mod plugin;
 pub mod resolver;
@@ -281,6 +281,11 @@ impl StrategyRegistry {
 /// Sorts `grounded_v9` before `grounded_v10`.
 fn natural_key(s: &str) -> (String, u64) {
     let digits: String = s.chars().rev().take_while(|c| c.is_ascii_digit()).collect();
-    let n = digits.chars().rev().collect::<String>().parse().unwrap_or(0);
+    let n = digits
+        .chars()
+        .rev()
+        .collect::<String>()
+        .parse()
+        .unwrap_or(0);
     (s[..s.len() - digits.len()].to_string(), n)
 }

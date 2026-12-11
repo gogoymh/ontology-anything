@@ -494,7 +494,12 @@ fn shop_reply(req: &CompletionRequest) -> String {
             .unwrap()
             .iter()
             .map(|f| {
-                let missing: Vec<&str> = f["missing"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+                let missing: Vec<&str> = f["missing"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .collect();
                 let mut props = serde_json::Map::new();
                 if missing.contains(&"quantity") {
                     props.insert("quantity".into(), json!("1"));
@@ -507,10 +512,15 @@ fn shop_reply(req: &CompletionRequest) -> String {
             .collect();
         return json!({ "items": items }).to_string();
     }
-    assert!(sys.starts_with("SCHEMA_EXTRACTION"), "unexpected prompt: {sys}");
+    assert!(
+        sys.starts_with("SCHEMA_EXTRACTION"),
+        "unexpected prompt: {sys}"
+    );
     let has = |s: &str| u.contains(s);
-    let mut ents = vec![json!({"id": "chair", "type": "Product", "name": "Quantum Chair",
-        "properties": {"sku": "QC-1"}, "evidence": "Quantum Chair in stock"})];
+    let mut ents = vec![
+        json!({"id": "chair", "type": "Product", "name": "Quantum Chair",
+        "properties": {"sku": "QC-1"}, "evidence": "Quantum Chair in stock"}),
+    ];
     let mut rels = vec![];
     if has("ORD-1001") {
         ents.push(json!({"id": "o", "type": "order", "name": "ORD-1001",
@@ -545,8 +555,10 @@ fn shop_reply(req: &CompletionRequest) -> String {
         rels.push(json!({"type": "PLACED_BY", "source_id": "o", "target_id": "mark", "evidence": "Mark placed the order"}));
     }
     if has("contains 2 units of the Aurora Desk") {
-        rels.push(json!({"type": "CONTAINS", "source_id": "o", "target_id": "desk",
-            "properties": {"Quantity": "2"}, "evidence": "contains 2 units of the Aurora Desk"}));
+        rels.push(
+            json!({"type": "CONTAINS", "source_id": "o", "target_id": "desk",
+            "properties": {"Quantity": "2"}, "evidence": "contains 2 units of the Aurora Desk"}),
+        );
     }
     if has("contains one Lumen Lamp") {
         // Reversed direction and no quantity.
@@ -575,14 +587,24 @@ fn shop_engine(chunk_chars: usize) -> (Arc<OntologyEngine>, Recorder) {
     let prompts = Arc::new(Mutex::new(Vec::new()));
     let (m, p) = (models.clone(), prompts.clone());
     let mock = MockModelProvider::new("shop").with_handler(move |req, _| {
-        m.lock().unwrap().push(req.model_override.clone().unwrap_or_else(|| "<provider default>".into()));
+        m.lock().unwrap().push(
+            req.model_override
+                .clone()
+                .unwrap_or_else(|| "<provider default>".into()),
+        );
         if req.system_prompt.starts_with("SCHEMA_EXTRACTION") {
             p.lock().unwrap().push(req.system_prompt.clone());
         }
         Ok(shop_reply(req))
     });
     engine.register_provider(Arc::new(mock), true);
-    (engine, Recorder { models, extraction_prompts: prompts })
+    (
+        engine,
+        Recorder {
+            models,
+            extraction_prompts: prompts,
+        },
+    )
 }
 
 fn shop_opts(mode: SchemaMode, format: OutputFormat) -> ExtractionOptions {
@@ -630,7 +652,10 @@ fn edge<'a>(doc: &'a Value, ty: &str, from: &str, to: &str) -> Option<&'a Value>
 fn held(doc: &Value, reason: &str, name: &str) -> bool {
     doc["held"]
         .as_array()
-        .map(|h| h.iter().any(|x| x["reason"] == reason && x["name"].as_str().unwrap_or("").contains(name)))
+        .map(|h| {
+            h.iter()
+                .any(|x| x["reason"] == reason && x["name"].as_str().unwrap_or("").contains(name))
+        })
         .unwrap_or(false)
 }
 
@@ -650,7 +675,11 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
     assert_eq!(doc["meta"]["extraction_strategy"], "grounded_v17");
     // The text was split, every chunk was asked, and every prompt carried the user's schema.
     let prompts = rec.extraction_prompts.lock().unwrap().clone();
-    assert!(prompts.len() >= 3, "expected one call per chunk, got {}", prompts.len());
+    assert!(
+        prompts.len() >= 3,
+        "expected one call per chunk, got {}",
+        prompts.len()
+    );
     for p in &prompts {
         for want in [
             "Product: A sellable item",
@@ -664,8 +693,19 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
         ] {
             assert!(p.contains(want), "prompt lacks `{want}`");
         }
-        for benchmark_rule in ["Person", "Organization", "Location", "WORKS_FOR", "CITIZEN_OF", "movies", "books"] {
-            assert!(!p.contains(benchmark_rule), "prompt still carries `{benchmark_rule}`");
+        for benchmark_rule in [
+            "Person",
+            "Organization",
+            "Location",
+            "WORKS_FOR",
+            "CITIZEN_OF",
+            "movies",
+            "books",
+        ] {
+            assert!(
+                !p.contains(benchmark_rule),
+                "prompt still carries `{benchmark_rule}`"
+            );
         }
     }
 
@@ -677,19 +717,34 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
     assert_eq!(desk["properties"]["sku"], "AD-100");
     let lamp = entity(&doc, "Lumen Lamp");
     assert_eq!(lamp["properties"]["stock_status"], "back_order");
-    assert!(lamp["properties"].get("price").is_none(), "negative price breaks range and is dropped");
+    assert!(
+        lamp["properties"].get("price").is_none(),
+        "negative price breaks range and is dropped"
+    );
     let order = entity(&doc, "ORD-1001");
     assert_eq!(order["type"], "Order");
     assert_eq!(order["properties"]["order_id"], "ORD-1001");
     assert_eq!(order["properties"]["placed_on"], "2024-03-03");
     let clause = entity(&doc, "Clause 7");
     assert_eq!(clause["properties"]["kind"], "payment");
-    assert_eq!(clause["properties"]["number"], "7", "required property filled by repair");
+    assert_eq!(
+        clause["properties"]["number"], "7",
+        "required property filled by repair"
+    );
 
     // One node per real-world thing across overlapping chunks.
-    let names: Vec<&str> = doc["entities"].as_array().unwrap().iter().filter_map(|e| e["properties"]["name"].as_str()).collect();
+    let names: Vec<&str> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
     for n in ["Aurora Desk", "ORD-1001", "Dana Whitfield"] {
-        assert_eq!(names.iter().filter(|x| **x == n).count(), 1, "{n} duplicated: {names:?}");
+        assert_eq!(
+            names.iter().filter(|x| **x == n).count(),
+            1,
+            "{n} duplicated: {names:?}"
+        );
     }
 
     // Relations: typed properties, flipped direction, repaired quantity, cardinality.
@@ -698,12 +753,22 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
     let c2 = edge(&doc, "CONTAINS", "ORD-1001", "Lumen Lamp").expect("reversed edge flipped");
     assert_eq!(c2["properties"]["quantity"], json!(1));
     assert!(edge(&doc, "PLACED_BY", "ORD-1001", "Dana Whitfield").is_some());
-    assert!(edge(&doc, "PLACED_BY", "ORD-1001", "Mark Rivera").is_none(), "many_to_one keeps one owner");
+    assert!(
+        edge(&doc, "PLACED_BY", "ORD-1001", "Mark Rivera").is_none(),
+        "many_to_one keeps one owner"
+    );
     assert!(edge(&doc, "BINDS", "Clause 7", "Dana Whitfield").is_some());
-    assert!(edge(&doc, "REPLACES", "Aurora Desk", "Aurora Desk").is_none(), "irreflexive");
+    assert!(
+        edge(&doc, "REPLACES", "Aurora Desk", "Aurora Desk").is_none(),
+        "irreflexive"
+    );
 
     // Strict: undeclared types and hallucinations are held, with the reason.
-    assert!(doc["entities"].as_array().unwrap().iter().all(|e| e["type"] != "Warehouse"));
+    assert!(doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|e| e["type"] != "Warehouse"));
     assert!(held(&doc, "evidence_not_found", "Quantum Chair"));
     assert!(held(&doc, "type_conflict", "Oslo Warehouse"));
     assert!(held(&doc, "schema_violation", "Mark Rivera"));
@@ -718,7 +783,11 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
     for e in &ents {
         let p = &e.provenance[0];
         assert_eq!(p.verified, Some(true), "{e:?}");
-        let span: String = SHOP_TEXT.chars().skip(p.char_start.unwrap()).take(p.char_end.unwrap() - p.char_start.unwrap()).collect();
+        let span: String = SHOP_TEXT
+            .chars()
+            .skip(p.char_start.unwrap())
+            .take(p.char_end.unwrap() - p.char_start.unwrap())
+            .collect();
         assert!(!span.is_empty());
     }
 }
@@ -727,40 +796,76 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
 async fn hybrid_and_auto_modes_keep_the_user_schema_and_handle_new_types() {
     let (engine, _) = shop_engine(220);
     let hybrid = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Hybrid, OutputFormat::PropertyGraph))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Hybrid, OutputFormat::PropertyGraph),
+        )
         .await
         .unwrap();
-    assert!(hybrid["entities"].as_array().unwrap().iter().all(|e| e["type"] != "Warehouse"));
+    assert!(hybrid["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|e| e["type"] != "Warehouse"));
     let proposed = &hybrid["proposed_extensions"];
-    assert!(proposed["entity_types"].as_array().unwrap().iter().any(|t| t["name"] == "Warehouse"));
-    assert!(proposed["relation_types"].as_array().unwrap().iter().any(|t| t["name"] == "STORED_AT"));
+    assert!(proposed["entity_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|t| t["name"] == "Warehouse"));
+    assert!(proposed["relation_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|t| t["name"] == "STORED_AT"));
     let (ents, rels) = graph_of(&hybrid);
     assert!(validate_graph(&shop_schema(), SchemaMode::Hybrid, &ents, &rels).is_empty());
-    assert_eq!(entity(&hybrid, "Aurora Desk")["properties"]["price"], json!(1299.0));
+    assert_eq!(
+        entity(&hybrid, "Aurora Desk")["properties"]["price"],
+        json!(1299.0)
+    );
 
     let auto = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Auto, OutputFormat::PropertyGraph))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Auto, OutputFormat::PropertyGraph),
+        )
         .await
         .unwrap();
     assert_eq!(entity(&auto, "Oslo Warehouse")["type"], "Warehouse");
     assert!(edge(&auto, "STORED_AT", "Aurora Desk", "Oslo Warehouse").is_some());
     let schema: OntologySchema = serde_json::from_value(auto["schema"].clone()).unwrap();
-    assert!(schema.entity_types.iter().any(|t| t.name == "Warehouse"), "auto adds discovered types");
+    assert!(
+        schema.entity_types.iter().any(|t| t.name == "Warehouse"),
+        "auto adds discovered types"
+    );
     assert!(schema.relation_types.iter().any(|t| t.name == "STORED_AT"));
     // Declared types keep every user rule in auto mode too.
-    assert_eq!(entity(&auto, "Lumen Lamp")["properties"]["stock_status"], "back_order");
+    assert_eq!(
+        entity(&auto, "Lumen Lamp")["properties"]["stock_status"],
+        "back_order"
+    );
     assert!(edge(&auto, "PLACED_BY", "ORD-1001", "Mark Rivera").is_none());
-    assert_eq!(edge(&auto, "CONTAINS", "ORD-1001", "Aurora Desk").unwrap()["properties"]["quantity"], json!(2));
+    assert_eq!(
+        edge(&auto, "CONTAINS", "ORD-1001", "Aurora Desk").unwrap()["properties"]["quantity"],
+        json!(2)
+    );
 }
 
 #[tokio::test]
 async fn custom_properties_reach_every_output_format() {
     let (engine, _) = shop_engine(3000);
     let ld = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Strict, OutputFormat::JsonLd))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Strict, OutputFormat::JsonLd),
+        )
         .await
         .unwrap();
     let graph = ld["@graph"].as_array().unwrap();
@@ -770,20 +875,53 @@ async fn custom_properties_reach_every_output_format() {
     assert_eq!(desk["stock_status"], "in_stock");
     let order = graph.iter().find(|n| n["name"] == "ORD-1001").unwrap();
     let contains = order["contains"].as_array().expect("two CONTAINS edges");
-    assert!(contains.iter().any(|e| e["@annotation"]["quantity"] == json!(2)));
+    assert!(contains
+        .iter()
+        .any(|e| e["@annotation"]["quantity"] == json!(2)));
 
     let mcp = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Strict, OutputFormat::AutoOntologyMcp))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Strict, OutputFormat::AutoOntologyMcp),
+        )
         .await
         .unwrap();
-    let product_def = mcp["entities"].as_array().unwrap().iter().find(|e| e["name"] == "Product").unwrap();
-    let stock_col = product_def["columns"].as_array().unwrap().iter().find(|c| c["name"] == "stock_status").unwrap();
+    let product_def = mcp["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["name"] == "Product")
+        .unwrap();
+    let stock_col = product_def["columns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["name"] == "stock_status")
+        .unwrap();
     assert_eq!(stock_col["enum_values"], json!(["in_stock", "back_order"]));
-    let rows = mcp["records"].as_array().unwrap().iter().find(|r| r["entity"] == "Product").unwrap()["rows"].as_array().unwrap();
-    assert!(rows.iter().any(|r| r["price"] == json!(1299.0) && r["sku"] == "AD-100"));
-    let order_concept = mcp["concepts"].as_array().unwrap().iter().find(|c| c["name"] == "ORD-1001").unwrap();
-    assert!(order_concept["relations"].as_array().unwrap().iter()
+    let rows = mcp["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["entity"] == "Product")
+        .unwrap()["rows"]
+        .as_array()
+        .unwrap();
+    assert!(rows
+        .iter()
+        .any(|r| r["price"] == json!(1299.0) && r["sku"] == "AD-100"));
+    let order_concept = mcp["concepts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["name"] == "ORD-1001")
+        .unwrap();
+    assert!(order_concept["relations"]
+        .as_array()
+        .unwrap()
+        .iter()
         .any(|r| r["relation"] == "contains" && r["properties"]["quantity"] == json!(2)));
 }
 
@@ -791,25 +929,45 @@ async fn custom_properties_reach_every_output_format() {
 async fn request_model_reaches_the_provider_on_the_default_strategy() {
     let (engine, rec) = shop_engine(3000);
     let mut opts = shop_opts(SchemaMode::Strict, OutputFormat::PropertyGraph);
-    opts.provider = Some(ProviderOptions { name: None, model: Some("acme/contract-large".into()) });
+    opts.provider = Some(ProviderOptions {
+        name: None,
+        model: Some("acme/contract-large".into()),
+    });
     let doc = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()), opts)
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            opts,
+        )
         .await
         .unwrap();
     assert_eq!(doc["meta"]["model_used"], "acme/contract-large");
     let models = rec.models.lock().unwrap().clone();
     assert!(!models.is_empty());
-    assert!(models.iter().all(|m| m == "acme/contract-large"), "{models:?}");
+    assert!(
+        models.iter().all(|m| m == "acme/contract-large"),
+        "{models:?}"
+    );
 
     // Without a request model the provider's configured model is used.
     rec.models.lock().unwrap().clear();
     let doc = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order2.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Hybrid, OutputFormat::PropertyGraph))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order2.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Hybrid, OutputFormat::PropertyGraph),
+        )
         .await
         .unwrap();
     assert_eq!(doc["meta"]["model_used"], "mock/ontology-v1");
-    assert!(rec.models.lock().unwrap().iter().all(|m| m == "<provider default>"));
+    assert!(rec
+        .models
+        .lock()
+        .unwrap()
+        .iter()
+        .all(|m| m == "<provider default>"));
 }
 
 /// A mock with a Decisions API model whose calls either fail or score relations.
@@ -833,11 +991,16 @@ impl ModelProvider for Judge {
     async fn complete(&self, r: CompletionRequest) -> Result<CompletionResponse> {
         self.inner.complete(r).await
     }
-    async fn decide_structured(&self, r: StructuredDecisionRequest) -> Result<StructuredDecisionResponse> {
+    async fn decide_structured(
+        &self,
+        r: StructuredDecisionRequest,
+    ) -> Result<StructuredDecisionResponse> {
         self.calls.fetch_add(1, Ordering::SeqCst);
         assert_eq!(r.model, "acme/judge");
         if self.fail {
-            return Err(ontology_engine::error::EngineError::Provider("HTTP 404 decisions not found".into()));
+            return Err(ontology_engine::error::EngineError::Provider(
+                "HTTP 404 decisions not found".into(),
+            ));
         }
         // Doubt only the BINDS edge.
         let answers = r
@@ -874,8 +1037,12 @@ async fn decisions_api_is_optional_and_calibrates_when_present() {
             true,
         );
         let doc = engine
-            .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-                shop_opts(SchemaMode::Strict, OutputFormat::PropertyGraph))
+            .extract_sync(
+                SHOP_TEXT.as_bytes(),
+                "order.txt".into(),
+                Some("text/plain".into()),
+                shop_opts(SchemaMode::Strict, OutputFormat::PropertyGraph),
+            )
             .await
             .expect("extraction must not fail on the Decisions API");
         assert!(calls.load(Ordering::SeqCst) >= 1);
@@ -894,7 +1061,12 @@ async fn decisions_api_is_optional_and_calibrates_when_present() {
 
 /// A local stand-in for OpenRouter: answers chat completions with the shop facts, and
 /// the Decisions API with 404, recording the models it was asked for.
-async fn fake_openrouter() -> (String, Arc<Mutex<Vec<String>>>, Arc<AtomicUsize>, tokio::task::JoinHandle<()>) {
+async fn fake_openrouter() -> (
+    String,
+    Arc<Mutex<Vec<String>>>,
+    Arc<AtomicUsize>,
+    tokio::task::JoinHandle<()>,
+) {
     let models = Arc::new(Mutex::new(Vec::new()));
     let decisions = Arc::new(AtomicUsize::new(0));
     let (m, d) = (models.clone(), decisions.clone());
@@ -906,8 +1078,14 @@ async fn fake_openrouter() -> (String, Arc<Mutex<Vec<String>>>, Arc<AtomicUsize>
                 async move {
                     let model = body["model"].as_str().unwrap_or_default().to_string();
                     m.lock().unwrap().push(model.clone());
-                    let system = body["messages"][0]["content"].as_str().unwrap_or_default().to_string();
-                    let user = body["messages"][1]["content"][0]["text"].as_str().unwrap_or_default().to_string();
+                    let system = body["messages"][0]["content"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_string();
+                    let user = body["messages"][1]["content"][0]["text"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_string();
                     let req = CompletionRequest {
                         modality: Modality::Text,
                         system_prompt: system.clone(),
@@ -918,7 +1096,11 @@ async fn fake_openrouter() -> (String, Arc<Mutex<Vec<String>>>, Arc<AtomicUsize>
                         model_override: None,
                         temperature: None,
                     };
-                    let content = if system.starts_with("SCHEMA_") { shop_reply(&req) } else { "NONE".to_string() };
+                    let content = if system.starts_with("SCHEMA_") {
+                        shop_reply(&req)
+                    } else {
+                        "NONE".to_string()
+                    };
                     Json(json!({
                         "model": model,
                         "choices": [{"message": {"content": content}}],
@@ -933,7 +1115,10 @@ async fn fake_openrouter() -> (String, Arc<Mutex<Vec<String>>>, Arc<AtomicUsize>
                 let d = d.clone();
                 async move {
                     d.fetch_add(1, Ordering::SeqCst);
-                    (StatusCode::NOT_FOUND, Json(json!({"error": "decisions are not enabled for this key"})))
+                    (
+                        StatusCode::NOT_FOUND,
+                        Json(json!({"error": "decisions are not enabled for this key"})),
+                    )
                 }
             }),
         );
@@ -986,20 +1171,32 @@ async fn openrouter_uses_request_or_config_model_and_survives_missing_decisions_
             axum::http::Request::builder()
                 .method("POST")
                 .uri("/v1/ontology/extract")
-                .header("content-type", format!("multipart/form-data; boundary={boundary}"))
+                .header(
+                    "content-type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
                 .body(axum::body::Body::from(body))
                 .unwrap(),
         )
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
-    let bytes = http_body_util::BodyExt::collect(resp.into_body()).await.unwrap().to_bytes();
+    let bytes = http_body_util::BodyExt::collect(resp.into_body())
+        .await
+        .unwrap()
+        .to_bytes();
     let doc: Value = serde_json::from_slice(&bytes).unwrap();
     assert_eq!(doc["meta"]["model_used"], "acme/request-model");
-    assert!(edge(&doc, "CONTAINS", "ORD-1001", "Aurora Desk").is_some(), "{doc:#}");
+    assert!(
+        edge(&doc, "CONTAINS", "ORD-1001", "Aurora Desk").is_some(),
+        "{doc:#}"
+    );
     {
         let seen = models.lock().unwrap();
-        assert!(!seen.is_empty() && seen.iter().all(|m| m == "acme/request-model"), "{seen:?}");
+        assert!(
+            !seen.is_empty() && seen.iter().all(|m| m == "acme/request-model"),
+            "{seen:?}"
+        );
     }
     // The Decisions API answered 404 once; extraction went on without it.
     assert_eq!(decisions.load(Ordering::SeqCst), 1);
@@ -1009,22 +1206,35 @@ async fn openrouter_uses_request_or_config_model_and_survives_missing_decisions_
     use ontology_engine::api::grpc::pb::ontology_service_server::OntologyService;
     let svc = ontology_engine::api::grpc::GrpcOntologyService::new(engine.clone());
     let resp = svc
-        .extract_ontology(tonic::Request::new(ontology_engine::api::grpc::pb::ExtractOntologyRequest {
-            data: format!("{SHOP_TEXT} Order ORD-1001 ships soon.").into_bytes(),
-            filename: "order-grpc.txt".into(),
-            content_type: "text/plain".into(),
-            options_json: json!({"schema_mode": "hybrid", "ontology_schema": shop_schema()}).to_string(),
-        }))
+        .extract_ontology(tonic::Request::new(
+            ontology_engine::api::grpc::pb::ExtractOntologyRequest {
+                data: format!("{SHOP_TEXT} Order ORD-1001 ships soon.").into_bytes(),
+                filename: "order-grpc.txt".into(),
+                content_type: "text/plain".into(),
+                options_json: json!({"schema_mode": "hybrid", "ontology_schema": shop_schema()})
+                    .to_string(),
+            },
+        ))
         .await
         .unwrap()
         .into_inner();
     assert_eq!(resp.model_used, "acme/config-model");
-    assert!(models.lock().unwrap().iter().all(|m| m == "acme/config-model"));
-    assert_eq!(decisions.load(Ordering::SeqCst), 1, "unavailable Decisions API is not retried");
+    assert!(models
+        .lock()
+        .unwrap()
+        .iter()
+        .all(|m| m == "acme/config-model"));
+    assert_eq!(
+        decisions.load(Ordering::SeqCst),
+        1,
+        "unavailable Decisions API is not retried"
+    );
 
     // 3. The benchmark-profile schema (tuned regimes) also honours the request model.
     models.lock().unwrap().clear();
-    let open: OntologySchema = serde_json::from_str(&std::fs::read_to_string("datasets/open/schema.json").unwrap()).unwrap();
+    let open: OntologySchema =
+        serde_json::from_str(&std::fs::read_to_string("datasets/open/schema.json").unwrap())
+            .unwrap();
     let doc = engine
         .extract_sync(
             b"Ada Lovelace worked for the Analytical Society in London. She was born in London, England.",
@@ -1056,7 +1266,10 @@ async fn openrouter_uses_request_or_config_model_and_survives_missing_decisions_
             ExtractionOptions {
                 schema_mode: SchemaMode::Strict,
                 ontology_schema: Some(open),
-                provider: Some(ProviderOptions { name: None, model: Some("acme/request-model".into()) }),
+                provider: Some(ProviderOptions {
+                    name: None,
+                    model: Some("acme/request-model".into()),
+                }),
                 pin_models: true,
                 ..Default::default()
             },
@@ -1065,7 +1278,10 @@ async fn openrouter_uses_request_or_config_model_and_survives_missing_decisions_
     {
         let seen = models.lock().unwrap();
         assert!(!seen.is_empty());
-        assert!(seen.iter().all(|m| m == "google/gemini-3-flash-preview"), "{seen:?}");
+        assert!(
+            seen.iter().all(|m| m == "google/gemini-3-flash-preview"),
+            "{seen:?}"
+        );
     }
     server.abort();
 }
@@ -1085,8 +1301,12 @@ async fn disabled_decisions_api_is_never_called() {
     };
     let engine = Arc::new(OntologyEngine::new(cfg).unwrap());
     let doc = engine
-        .extract_sync(SHOP_TEXT.as_bytes(), "order.txt".into(), Some("text/plain".into()),
-            shop_opts(SchemaMode::Strict, OutputFormat::PropertyGraph))
+        .extract_sync(
+            SHOP_TEXT.as_bytes(),
+            "order.txt".into(),
+            Some("text/plain".into()),
+            shop_opts(SchemaMode::Strict, OutputFormat::PropertyGraph),
+        )
         .await
         .unwrap();
     assert!(edge(&doc, "PLACED_BY", "ORD-1001", "Dana Whitfield").is_some());

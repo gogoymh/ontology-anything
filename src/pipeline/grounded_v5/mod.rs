@@ -269,9 +269,9 @@ impl GroundedV5Strategy {
                     self.cfg.v11_symbolic_fixes,
                     self.cfg.v12_symbolic_fixes,
                 )
-                    .outcomes
-                    .iter()
-                    .all(|o| *o != SentenceOutcome::Residual);
+                .outcomes
+                .iter()
+                .all(|o| *o != SentenceOutcome::Residual);
         }
         if self.cfg.enable_symbolic_fast_path && options.schema_mode == SchemaMode::Strict {
             let sents = collect_prose_sentences(&text);
@@ -705,7 +705,7 @@ impl GroundedV5Strategy {
             .trim_start_matches("```")
             .trim_end_matches("```")
             .trim();
-        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| {
+        let schema = OntologySchema::from_model_text(raw).map_err(|e| {
             EngineError::Provider(format!("schema induction returned invalid JSON: {e}"))
         })?;
         schema.validate()?;

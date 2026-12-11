@@ -204,7 +204,11 @@ fn continues_discourse(s: &str) -> bool {
 
 /// Builds connected components over sentences `0..n_sents`: two sentences are linked when
 /// they share an extracted entity or when sentence `i + 1` opens with an anaphoric cue.
-fn discourse_components(n_sents: usize, mentions: &[Vec<usize>], sents_raw: &[String]) -> Vec<usize> {
+fn discourse_components(
+    n_sents: usize,
+    mentions: &[Vec<usize>],
+    sents_raw: &[String],
+) -> Vec<usize> {
     let mut parent: Vec<usize> = (0..n_sents).collect();
     fn find(p: &mut [usize], mut x: usize) -> usize {
         while p[x] != x {
@@ -334,9 +338,7 @@ pub fn apply_with_bridge_all(
         let near = mentions[*s].iter().find_map(|&a| {
             mentions[*t]
                 .iter()
-                .find(|&&b| {
-                    a.abs_diff(b) <= gap && (!need_bridge || a == b || comp[a] == comp[b])
-                })
+                .find(|&&b| a.abs_diff(b) <= gap && (!need_bridge || a == b || comp[a] == comp[b]))
                 .map(|&b| (a.min(b), a.max(b)))
         });
         let Some((lo, hi)) = near else {

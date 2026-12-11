@@ -28,9 +28,29 @@ pub const PROMPT_VERSION_KO_ADJUDICATE_V16: &str = "grounded-v16.3-ko-adjudicate
 /// when the bare stem is >= 2 chars and verbatim-grounded.
 pub fn strip_korean_person_titles(ir: &mut OntologyIR, norm_sents: &[Vec<char>]) -> usize {
     const TITLES: &[&str] = &[
-        " 국장", " 대위", " 총리", " 차관", " 감독", " 선수", " 회장", " 대표", " 의원",
-        " 장관", " 대통령", " 교수", " 기자", " 박사", " 판사", " 검사", " 청장", " 시장",
-        " 지사", " 원장", " 위원장", " 부총리", " 대변인",
+        " 국장",
+        " 대위",
+        " 총리",
+        " 차관",
+        " 감독",
+        " 선수",
+        " 회장",
+        " 대표",
+        " 의원",
+        " 장관",
+        " 대통령",
+        " 교수",
+        " 기자",
+        " 박사",
+        " 판사",
+        " 검사",
+        " 청장",
+        " 시장",
+        " 지사",
+        " 원장",
+        " 위원장",
+        " 부총리",
+        " 대변인",
     ];
     let mut fixed = 0usize;
     for e in &mut ir.entities {
@@ -42,8 +62,10 @@ pub fn strip_korean_person_titles(ir: &mut OntologyIR, norm_sents: &[Vec<char>])
             if let Some(stem) = nm.strip_suffix(t) {
                 let stem = stem.trim();
                 if stem.chars().count() >= 2 && is_grounded_name(norm_sents, stem).is_some() {
-                    e.properties
-                        .insert("name".to_string(), serde_json::Value::String(stem.to_string()));
+                    e.properties.insert(
+                        "name".to_string(),
+                        serde_json::Value::String(stem.to_string()),
+                    );
                     fixed += 1;
                     break;
                 }
@@ -191,7 +213,7 @@ pub fn enumerate_sentence_pairs(
         .filter(|&&ei| ir.entities[ei].entity_type == "Organization")
         .map(|&ei| entity_name(&ir.entities[ei]).to_lowercase())
         .collect();
-    org_names_lower.sort_by(|a, b| b.len().cmp(&a.len()));
+    org_names_lower.sort_by_key(|n| std::cmp::Reverse(n.len()));
 
     let allowed = ["WORKS_FOR", "SUBSIDIARY_OF", "LOCATED_IN", "WITHIN"];
     let mut pairs = Vec::new();
@@ -234,11 +256,7 @@ pub fn enumerate_sentence_pairs(
                     continue;
                 }
                 if rt.name == "LOCATED_IN"
-                    && loc_only_inside_org(
-                        &sent_lower,
-                        &raw_t.to_lowercase(),
-                        &org_names_lower,
-                    )
+                    && loc_only_inside_org(&sent_lower, &raw_t.to_lowercase(), &org_names_lower)
                 {
                     continue;
                 }
@@ -323,9 +341,16 @@ pub fn sent_pair_matrix_user_prompt(
     let mut u = format!("Sentence:\n{sent}\n\nEntities:\n");
     for (k, &ei) in local_ents.iter().enumerate() {
         let e = &ir.entities[ei];
-        u.push_str(&format!("E{}|{}|{}\n", k + 1, e.entity_type, entity_name(e)));
+        u.push_str(&format!(
+            "E{}|{}|{}\n",
+            k + 1,
+            e.entity_type,
+            entity_name(e)
+        ));
     }
-    u.push_str("\nCandidate pairs (output +P<n>|<brief quote/reason> ONLY if explicitly stated):\n");
+    u.push_str(
+        "\nCandidate pairs (output +P<n>|<brief quote/reason> ONLY if explicitly stated):\n",
+    );
     for (k, p) in pairs.iter().enumerate() {
         u.push_str(&format!(
             "P{}|{}|E{} ({}) -> E{} ({})\n",
@@ -490,7 +515,11 @@ pub fn apply_ko_adjudicate(
     norm_sents: &[Vec<char>],
     parsed: &ParsedKoAdjudicate,
 ) -> usize {
-    let valid_types: HashSet<&str> = schema.entity_types.iter().map(|t| t.name.as_str()).collect();
+    let valid_types: HashSet<&str> = schema
+        .entity_types
+        .iter()
+        .map(|t| t.name.as_str())
+        .collect();
     let mut changes = 0usize;
     let mut drop_ids: HashSet<String> = HashSet::new();
 

@@ -38,7 +38,8 @@ pub fn en_gloss_system_prompt() -> String {
     "Translate the given short encyclopedic snippet into faithful, literal English.\n\
 Keep every original proper name in parentheses right after its English translation \
 (e.g. `Spijkenisse (斯派克尼瑟) is a town in South Holland (南荷兰省), Netherlands (荷兰)`).\n\
-Do NOT add outside facts or omit any entity. Output ONLY the English translation.\n".to_string()
+Do NOT add outside facts or omit any entity. Output ONLY the English translation.\n"
+        .to_string()
 }
 
 /// Coherent Pronoun & Coreference Resolver: rewrites the document replacing ambiguous
@@ -269,9 +270,9 @@ pub fn cluster_tri_entities(
             if names.is_empty() {
                 continue;
             }
-            let hit = clusters
-                .iter_mut()
-                .find(|(ce, cnames, _, _, _)| ce.entity_type == e.entity_type && !cnames.is_disjoint(&names));
+            let hit = clusters.iter_mut().find(|(ce, cnames, _, _, _)| {
+                ce.entity_type == e.entity_type && !cnames.is_disjoint(&names)
+            });
             if let Some((ce, cnames, fa, fb, fc)) = hit {
                 match vid {
                     0 => *fa = true,
@@ -340,7 +341,11 @@ R|<RelType>|E<src>|E<dst>\n\
 
 /// Parse `R|<RelType>|E<src>|E<dst>` into 0-based `(rel_type, src_idx, dst_idx)`.
 pub fn parse_indexed_e_rels(raw: &str, schema: &OntologySchema) -> Vec<(String, usize, usize)> {
-    let valid: HashSet<&str> = schema.relation_types.iter().map(|r| r.name.as_str()).collect();
+    let valid: HashSet<&str> = schema
+        .relation_types
+        .iter()
+        .map(|r| r.name.as_str())
+        .collect();
     let mut out = Vec::new();
     for line in strip_reasoning(raw).lines() {
         let l = line.trim().trim_start_matches(['-', '*', '`', ' ']).trim();
@@ -353,8 +358,14 @@ pub fn parse_indexed_e_rels(raw: &str, schema: &OntologySchema) -> Vec<(String, 
             if !valid.contains(rt) {
                 continue;
             }
-            let s = parts[2].trim_start_matches(['E', 'e']).parse::<usize>().ok();
-            let t = parts[3].trim_start_matches(['E', 'e']).parse::<usize>().ok();
+            let s = parts[2]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
+            let t = parts[3]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
             if let (Some(si), Some(ti)) = (s, t) {
                 if si > 0 && ti > 0 && si != ti {
                     out.push((rt.to_string(), si - 1, ti - 1));

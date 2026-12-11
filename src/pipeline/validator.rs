@@ -199,7 +199,10 @@ fn enum_allows(allowed: &[String], val: &Value) -> bool {
     match val {
         Value::String(s) => allowed.iter().any(|a| a == s),
         Value::Array(items) => items.iter().all(|v| enum_allows(allowed, v)),
-        other => allowed.iter().any(|a| *a == other.to_string()),
+        other => {
+            let s = other.to_string();
+            allowed.contains(&s)
+        }
     }
 }
 

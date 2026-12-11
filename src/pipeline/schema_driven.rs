@@ -552,7 +552,7 @@ fn coerce(v: Value, p: &PropertyDef) -> Option<Value> {
                             .map(Value::String)
                     })
                     .collect();
-                (!snapped.is_empty()).then(|| Value::Array(snapped))
+                (!snapped.is_empty()).then_some(Value::Array(snapped))
             }
             other => snap_enum(allowed, &other.to_string()).map(Value::String),
         },
@@ -591,10 +591,10 @@ fn normalize_properties(
                     debug!(ty = type_name, property = %name, value = %v, expected = %def.prop_type, "property value does not fit the declared type; dropped");
                 }
             },
-            None if k == "name" || mode != SchemaMode::Strict => {
-                if idx.value_ok(type_name, &k, &v) {
-                    out.insert(k, v);
-                }
+            None if (k == "name" || mode != SchemaMode::Strict)
+                && idx.value_ok(type_name, &k, &v) =>
+            {
+                out.insert(k, v);
             }
             None => {}
         }
@@ -736,8 +736,17 @@ async fn induce_schema(
         resp.reported_cost_usd,
         ctx,
     );
-    let schema: OntologySchema =
-        parse_json_object(&resp.content).and_then(|v| serde_json::from_value(v).ok())?;
+    let Some(raw) = parse_json_object(&resp.content) else {
+        warn!(file = %ctx.filename, "schema induction reply is not a JSON object; extracting without a schema");
+        return None;
+    };
+    let schema = match OntologySchema::from_model_value(raw) {
+        Ok(s) => s,
+        Err(e) => {
+            warn!(file = %ctx.filename, error = %e, "induced schema has an unexpected shape; extracting without a schema");
+            return None;
+        }
+    };
     match schema.validate() {
         Ok(()) => Some(schema),
         Err(e) => {
@@ -1490,8 +1499,10 @@ async fn repair_required(
             let ty = run.entities[e].entity_type.clone();
             let defs = run.idx.entity_type(&ty).map(|d| &d.properties);
             for (k, val) in normalize_properties(&run.idx, &ty, defs, props.clone(), run.mode) {
-                if !run.entities[e].properties.contains_key(&k) {
-                    run.entities[e].properties.insert(k, val);
+                if let std::collections::btree_map::Entry::Vacant(e) =
+                    run.entities[e].properties.entry(k)
+                {
+                    e.insert(val);
                     filled += 1;
                 }
             }
@@ -1499,8 +1510,10 @@ async fn repair_required(
             let ty = run.relations[r].relation_type.clone();
             let defs = run.idx.relation_type(&ty).map(|d| &d.properties);
             for (k, val) in normalize_properties(&run.idx, &ty, defs, props.clone(), run.mode) {
-                if !run.relations[r].properties.contains_key(&k) {
-                    run.relations[r].properties.insert(k, val);
+                if let std::collections::btree_map::Entry::Vacant(e) =
+                    run.relations[r].properties.entry(k)
+                {
+                    e.insert(val);
                     filled += 1;
                 }
             }

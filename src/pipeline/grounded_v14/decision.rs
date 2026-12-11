@@ -486,7 +486,10 @@ pub fn norm_name(s: &str) -> String {
 /// Check if an entity name appears verbatim in `norm_sents` via `glean::mention_sentences`.
 pub fn is_grounded_name(norm_sents: &[Vec<char>], name: &str) -> Option<usize> {
     let mut props = BTreeMap::new();
-    props.insert("name".to_string(), serde_json::Value::String(name.to_string()));
+    props.insert(
+        "name".to_string(),
+        serde_json::Value::String(name.to_string()),
+    );
     let probe = Entity {
         id: String::new(),
         entity_type: String::new(),
@@ -495,7 +498,9 @@ pub fn is_grounded_name(norm_sents: &[Vec<char>], name: &str) -> Option<usize> {
         confidence: None,
         provenance: Vec::new(),
     };
-    glean::mention_sentences(norm_sents, &probe).first().copied()
+    glean::mention_sentences(norm_sents, &probe)
+        .first()
+        .copied()
 }
 
 /// Check if two entities co-occur within `max_gap` sentences (0 = same sentence).
@@ -586,13 +591,17 @@ pub fn apply_entity_decisions(
     norm_sents: &[Vec<char>],
     raw_sents: &[String],
     mode: DiscourseMode,
-    existing_ids: &[usize], // indices into ir.entities
+    existing_ids: &[usize],              // indices into ir.entities
     new_candidates: &[(String, String)], // (proposed_type, verbatim_name)
     answers: &BTreeMap<String, StructuredDecisionAnswer>,
     thresholds: &DecisionThresholds,
     report: &mut V14StageReport,
 ) {
-    let valid_types: HashSet<&str> = schema.entity_types.iter().map(|e| e.name.as_str()).collect();
+    let valid_types: HashSet<&str> = schema
+        .entity_types
+        .iter()
+        .map(|e| e.name.as_str())
+        .collect();
     let drop_thresh = thresholds.entity_drop_for(mode);
 
     let mut to_remove_entity_ids: HashSet<String> = HashSet::new();
@@ -633,7 +642,8 @@ pub fn apply_entity_decisions(
     }
 
     if !to_remove_entity_ids.is_empty() {
-        ir.entities.retain(|e| !to_remove_entity_ids.contains(&e.id));
+        ir.entities
+            .retain(|e| !to_remove_entity_ids.contains(&e.id));
         ir.relations.retain(|r| {
             !to_remove_entity_ids.contains(&r.source_id)
                 && !to_remove_entity_ids.contains(&r.target_id)
@@ -778,7 +788,13 @@ pub fn resolve_proposed_relations(
     let mut existing_triples: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
 
     let mut resolved = Vec::new();

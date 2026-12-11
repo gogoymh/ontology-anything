@@ -76,7 +76,11 @@ pub fn entity_recall_user_prompt(raw_sents: &[String], ir: &OntologyIR) -> Strin
 
 /// Parse `+E|<Type>|<Name>` lines.
 pub fn parse_entity_adds(raw: &str, schema: &OntologySchema) -> Vec<(String, String)> {
-    let valid_types: HashSet<&str> = schema.entity_types.iter().map(|t| t.name.as_str()).collect();
+    let valid_types: HashSet<&str> = schema
+        .entity_types
+        .iter()
+        .map(|t| t.name.as_str())
+        .collect();
     let mut out = Vec::new();
     let mut seen = HashSet::new();
     for line in raw.lines() {
@@ -88,7 +92,10 @@ pub fn parse_entity_adds(raw: &str, schema: &OntologySchema) -> Vec<(String, Str
         if parts.len() >= 3 && (parts[0] == "+E" || parts[0] == "E") {
             let ty = parts[1];
             let nm = parts[2];
-            if valid_types.contains(ty) && !nm.is_empty() && seen.insert((ty.to_string(), norm_name(nm))) {
+            if valid_types.contains(ty)
+                && !nm.is_empty()
+                && seen.insert((ty.to_string(), norm_name(nm)))
+            {
                 out.push((ty.to_string(), nm.to_string()));
             }
         }
@@ -161,7 +168,11 @@ pub fn all_pair_candidates(
     norm_sents: &[Vec<char>],
     max_new: usize,
 ) -> Vec<PairCandidate> {
-    let all_types: Vec<&str> = schema.relation_types.iter().map(|r| r.name.as_str()).collect();
+    let all_types: Vec<&str> = schema
+        .relation_types
+        .iter()
+        .map(|r| r.name.as_str())
+        .collect();
     pair_recall::candidates(
         ir,
         schema,
@@ -258,7 +269,9 @@ pub fn matrix_adjudicator_user_prompt(
         }
     }
     if !shortlist.is_empty() {
-        u.push_str("\nUnlinked candidate pairs (admit with +C<n>|<reason> ONLY if clearly true):\n");
+        u.push_str(
+            "\nUnlinked candidate pairs (admit with +C<n>|<reason> ONLY if clearly true):\n",
+        );
         for (k, (_, c, _p)) in shortlist.iter().enumerate() {
             u.push_str(&format!(
                 "C{}|{}|E{} ({}) -> E{} ({}) [S{}]\n",
@@ -368,7 +381,13 @@ pub fn apply_matrix_fusion(
     let mut present: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
     let mut added = 0usize;
     let mut next_id = ir.relations.len() + 1;

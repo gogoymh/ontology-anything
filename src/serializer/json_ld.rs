@@ -35,7 +35,10 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     // Relation properties ride along as a JSON-LD-star `@annotation` on the edge.
     let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
     for rel in &ir.relations {
-        outgoing.entry(rel.source_id.as_str()).or_default().push(rel);
+        outgoing
+            .entry(rel.source_id.as_str())
+            .or_default()
+            .push(rel);
     }
 
     let mut graph: Vec<Value> = Vec::with_capacity(ir.entities.len());

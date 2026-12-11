@@ -166,7 +166,7 @@ impl MapReduceV1Strategy {
         };
 
         let clean = strip_markdown_fences(&resp.content);
-        let schema: OntologySchema = serde_json::from_str(clean).map_err(|e| {
+        let schema = OntologySchema::from_model_text(clean).map_err(|e| {
             EngineError::Provider(format!(
                 "Pass 1 schema induction returned invalid JSON: {e}"
             ))

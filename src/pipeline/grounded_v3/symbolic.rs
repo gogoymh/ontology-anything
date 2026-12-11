@@ -328,7 +328,13 @@ pub fn extract_sentences_with_flags(
     preserve_ko_stems: bool,
     v11_symbolic_fixes: bool,
 ) -> SymbolicResult {
-    extract_sentences_with_v12_flags(sentences, schema, preserve_ko_stems, v11_symbolic_fixes, false)
+    extract_sentences_with_v12_flags(
+        sentences,
+        schema,
+        preserve_ko_stems,
+        v11_symbolic_fixes,
+        false,
+    )
 }
 
 pub fn extract_sentences_with_v12_flags(

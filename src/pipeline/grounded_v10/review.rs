@@ -259,8 +259,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str) -> ReviewReport {
             // Also check dotted initialism variant (`U.S` -> `U.S.`)
             if !p.ends_with('.') && p.chars().all(|c| c.is_ascii_uppercase() || c == '.') {
                 let dotted = format!("{p}. {name}");
-                if has_bounded_occurrence(text, &dotted)
-                    && push_alias(&mut e.aliases, name, dotted)
+                if has_bounded_occurrence(text, &dotted) && push_alias(&mut e.aliases, name, dotted)
                 {
                     report.stacked += 1;
                 }
@@ -296,7 +295,10 @@ mod tests {
                 {"id": "r1", "type": "LEADS", "source_id": "p", "target_id": "x"}
             ]),
         );
-        let r = apply(&mut g, "Engineer Ingrid Holm leads the project. 그는 그것을 맡았다.");
+        let r = apply(
+            &mut g,
+            "Engineer Ingrid Holm leads the project. 그는 그것을 맡았다.",
+        );
         assert_eq!(r.pronouns_held, 1);
         assert_eq!(r.held_relations, 1);
         assert_eq!(r.leading_titles, 1);

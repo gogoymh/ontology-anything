@@ -22,6 +22,14 @@ use ontology_engine::bench::prices::PriceTable;
 use ontology_engine::config::{EngineConfig, OpenRouterConfig};
 use ontology_engine::error::EngineError;
 use ontology_engine::ir::Modality;
+use ontology_engine::pipeline::grounded_v10::{GroundedV10Config, GroundedV10Strategy};
+use ontology_engine::pipeline::grounded_v11::{GroundedV11Config, GroundedV11Strategy};
+use ontology_engine::pipeline::grounded_v12::{GroundedV12Config, GroundedV12Strategy};
+use ontology_engine::pipeline::grounded_v13::{GroundedV13Config, GroundedV13Strategy};
+use ontology_engine::pipeline::grounded_v14::{GroundedV14Config, GroundedV14Strategy};
+use ontology_engine::pipeline::grounded_v15::{GroundedV15Config, GroundedV15Strategy};
+use ontology_engine::pipeline::grounded_v16::{GroundedV16Config, GroundedV16Strategy};
+use ontology_engine::pipeline::grounded_v17::{GroundedV17Config, GroundedV17Strategy};
 use ontology_engine::pipeline::grounded_v2::{
     Calibration, DocStats, GroundedV2Config, GroundedV2Strategy, Levers,
 };
@@ -32,14 +40,6 @@ use ontology_engine::pipeline::grounded_v6::{GroundedV6Config, GroundedV6Strateg
 use ontology_engine::pipeline::grounded_v7::{GroundedV7Config, GroundedV7Strategy};
 use ontology_engine::pipeline::grounded_v8::{GroundedV8Config, GroundedV8Strategy};
 use ontology_engine::pipeline::grounded_v9::{GroundedV9Config, GroundedV9Strategy};
-use ontology_engine::pipeline::grounded_v10::{GroundedV10Config, GroundedV10Strategy};
-use ontology_engine::pipeline::grounded_v11::{GroundedV11Config, GroundedV11Strategy};
-use ontology_engine::pipeline::grounded_v12::{GroundedV12Config, GroundedV12Strategy};
-use ontology_engine::pipeline::grounded_v13::{GroundedV13Config, GroundedV13Strategy};
-use ontology_engine::pipeline::grounded_v14::{GroundedV14Config, GroundedV14Strategy};
-use ontology_engine::pipeline::grounded_v15::{GroundedV15Config, GroundedV15Strategy};
-use ontology_engine::pipeline::grounded_v16::{GroundedV16Config, GroundedV16Strategy};
-use ontology_engine::pipeline::grounded_v17::{GroundedV17Config, GroundedV17Strategy};
 use ontology_engine::preprocess::ffmpeg;
 use ontology_engine::provider::cassette::{CassetteMode, CassetteProvider};
 use ontology_engine::provider::openrouter::OpenRouterProvider;
@@ -515,7 +515,18 @@ async fn run_doc(
     lane.engine.register_strategy(v15.clone());
     let mut g16cfg = GroundedV16Config::default();
     if let Some(t) = a.threshold {
-        g16cfg.v15.v14.v12.v11.v10.v9.v8.v7.v6.v5.confidence_threshold = t;
+        g16cfg
+            .v15
+            .v14
+            .v12
+            .v11
+            .v10
+            .v9
+            .v8
+            .v7
+            .v6
+            .v5
+            .confidence_threshold = t;
     }
     if let Ok(levers) = std::env::var("GROUNDED_V16_LEVERS") {
         g16cfg.apply_levers(&levers);
@@ -524,7 +535,18 @@ async fn run_doc(
     lane.engine.register_strategy(v16.clone());
     let mut g17cfg = GroundedV17Config::default();
     if let Some(t) = a.threshold {
-        g17cfg.v15.v14.v12.v11.v10.v9.v8.v7.v6.v5.confidence_threshold = t;
+        g17cfg
+            .v15
+            .v14
+            .v12
+            .v11
+            .v10
+            .v9
+            .v8
+            .v7
+            .v6
+            .v5
+            .confidence_threshold = t;
     }
     if let Ok(levers) = std::env::var("GROUNDED_V17_LEVERS") {
         g17cfg.apply_levers(&levers);
@@ -1297,7 +1319,10 @@ fn dev_report(a: &Args) {
     let run = spawn_worker(a, &a.strategy, "dev", "full", None, None, false, true);
     let m = metrics(&split, &run, None);
     let mut f1s = Vec::new();
-    println!("{:<10} {:>8} {:>8} {:>8} {:>8}", "category", "ent F1", "rel F1", "rel P", "rel R");
+    println!(
+        "{:<10} {:>8} {:>8} {:>8} {:>8}",
+        "category", "ent F1", "rel F1", "rel P", "rel R"
+    );
     for (cat, c) in &m.accuracy.by_category {
         f1s.push(c.entities.f1);
         if c.relations.tp + c.relations.fn_ > 0 {
@@ -1305,8 +1330,14 @@ fn dev_report(a: &Args) {
         }
         println!(
             "{:<10} {:>8.4} {:>8.4} {:>8.4} {:>8.4}  ent P {:.4} R {:.4}  unsupported {}",
-            cat, c.entities.f1, c.relations.f1, c.relations.precision, c.relations.recall,
-            c.entities.precision, c.entities.recall, c.unsupported
+            cat,
+            c.entities.f1,
+            c.relations.f1,
+            c.relations.precision,
+            c.relations.recall,
+            c.entities.precision,
+            c.entities.recall,
+            c.unsupported
         );
     }
     println!(

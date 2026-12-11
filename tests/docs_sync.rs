@@ -33,7 +33,9 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("**Media consensus (VLM path).**"));
         assert!(readme.contains("transcript-only"));
         assert!(readme.contains("third hearing"));
-        assert!(readme.contains("**Two-pass prose extraction, `closure_v5` & Stage-4 adjudication.**"));
+        assert!(
+            readme.contains("**Two-pass prose extraction, `closure_v5` & Stage-4 adjudication.**")
+        );
         assert!(readme.contains("`closure_v5`"));
         assert!(readme.contains("**Graph hygiene, nested names & mention review.**"));
         assert!(readme.contains("`박씨의 딸` → `박`"));
@@ -41,7 +43,9 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("`Engineer Ingrid Holm`"));
         assert!(readme.contains("**Jev Discourse Mode Router (Stage-5A).**"));
         if d == "grounded_v17" || d == "grounded_v16" {
-            assert!(readme.contains("**Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).**"));
+            assert!(readme.contains(
+                "**Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).**"
+            ));
             assert!(readme.contains("Dual-View Diverse Extraction"));
             assert!(readme.contains("Sentence-Local Jev Fusion"));
         } else {
@@ -53,7 +57,9 @@ fn readme_names_the_default_strategy_everywhere() {
             assert!(readme.contains("3-View Coherent Consensus"));
         }
         assert!(readme.contains("**Jev Calibrated Entity Classifier (Stage-5C).**"));
-        assert!(readme.contains("**Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).**"));
+        assert!(readme.contains(
+            "**Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).**"
+        ));
         assert!(readme.contains("google/gemini-3-flash-preview"));
         assert!(readme.contains("typesafe/jev-1.14"));
         assert!(readme.contains("scripts/next_version.sh"));
@@ -72,7 +78,9 @@ fn readme_names_the_default_strategy_everywhere() {
         assert!(readme.contains("`Canada` inside `Liberal Party of Canada`"));
         assert!(readme.contains("`Engineer Ingrid Holm`"));
         assert!(readme.contains("**Stage-4 adversarial evidence adjudication.**"));
-        assert!(readme.contains("**Stage-5 cross-family adjudication & calibrated logprob Decision Model.**"));
+        assert!(readme.contains(
+            "**Stage-5 cross-family adjudication & calibrated logprob Decision Model.**"
+        ));
         assert!(readme.contains("scripts/next_version.sh"));
     }
 }
@@ -98,7 +106,9 @@ fn skill_names_the_default_strategy() {
             assert!(skill.contains("3-View Coherent Consensus"));
         }
         assert!(skill.contains("Jev Entity Classifier"));
-        assert!(skill.contains("Jev Relation\nVerifier") || skill.contains("Jev Relation Verifier"));
+        assert!(
+            skill.contains("Jev Relation\nVerifier") || skill.contains("Jev Relation Verifier")
+        );
         assert!(skill.contains("low_agreement"));
         assert!(skill.contains("hygiene"));
         assert!(skill.contains("speech hearings"));
@@ -146,12 +156,24 @@ fn how_it_works_figure_shows_the_default_strategy() {
             assert!(html.contains(stage), "figure lacks {stage}");
         }
         if d == "grounded_v17" || d == "grounded_v16" {
-            assert!(html.contains("Dual-View Few-Shot CoT"), "figure lacks Dual-View Few-Shot CoT");
-            assert!(html.contains("Sentence-Local"), "figure lacks Sentence-Local");
+            assert!(
+                html.contains("Dual-View Few-Shot CoT"),
+                "figure lacks Dual-View Few-Shot CoT"
+            );
+            assert!(
+                html.contains("Sentence-Local"),
+                "figure lacks Sentence-Local"
+            );
         }
         if d == "grounded_v17" {
-            assert!(html.contains("Entity-First Contrastive"), "figure lacks Entity-First Contrastive");
-            assert!(html.contains("Translate-and-Align"), "figure lacks Translate-and-Align");
+            assert!(
+                html.contains("Entity-First Contrastive"),
+                "figure lacks Entity-First Contrastive"
+            );
+            assert!(
+                html.contains("Translate-and-Align"),
+                "figure lacks Translate-and-Align"
+            );
         }
     } else if d == "grounded_v13" {
         for stage in [
@@ -279,11 +301,31 @@ fn docs_quote_the_recorded_open_benchmark_results() {
         "unexpected README public benchmark row layout: {readme_row}"
     );
     let expected_cols = [
-        (2, "Re-DocRED Ent F1", f3(&by_cat["redocred"]["entities"]["f1"])),
-        (3, "Re-DocRED Rel F1", f3(&by_cat["redocred"]["relations"]["f1"])),
-        (4, "KLUE-NER Ent F1", f3(&by_cat["klue_ner"]["entities"]["f1"])),
-        (5, "CrossRE Ent F1", f3(&by_cat["crossre"]["entities"]["f1"])),
-        (6, "CrossRE Rel F1", f3(&by_cat["crossre"]["relations"]["f1"])),
+        (
+            2,
+            "Re-DocRED Ent F1",
+            f3(&by_cat["redocred"]["entities"]["f1"]),
+        ),
+        (
+            3,
+            "Re-DocRED Rel F1",
+            f3(&by_cat["redocred"]["relations"]["f1"]),
+        ),
+        (
+            4,
+            "KLUE-NER Ent F1",
+            f3(&by_cat["klue_ner"]["entities"]["f1"]),
+        ),
+        (
+            5,
+            "CrossRE Ent F1",
+            f3(&by_cat["crossre"]["entities"]["f1"]),
+        ),
+        (
+            6,
+            "CrossRE Rel F1",
+            f3(&by_cat["crossre"]["relations"]["f1"]),
+        ),
         (7, "RED-FM Ent F1", f3(&by_cat["redfm"]["entities"]["f1"])),
         (8, "RED-FM Rel F1", f3(&by_cat["redfm"]["relations"]["f1"])),
     ];
@@ -375,7 +417,10 @@ fn docs_quote_the_recorded_open_benchmark_results() {
             cols[4]
         );
         if cell["relations"].is_null() {
-            assert_eq!(cols[5], "—", "section 0-open {cat} Relation P/R/F1 should be —");
+            assert_eq!(
+                cols[5], "—",
+                "section 0-open {cat} Relation P/R/F1 should be —"
+            );
         } else {
             let want_rel = format!(
                 "{} / {} / {}",
@@ -408,10 +453,18 @@ fn docs_quote_the_recorded_open_benchmark_results() {
 #[test]
 fn readme_badges_fit_on_one_line() {
     let readme = read("README.md");
-    let rows: Vec<&str> = readme.lines().filter(|l| l.contains("img.shields.io")).collect();
+    let rows: Vec<&str> = readme
+        .lines()
+        .filter(|l| l.contains("img.shields.io"))
+        .collect();
     assert_eq!(rows.len(), 1, "README badges must sit on one line");
     let row = rows[0];
-    for badge in ["badge/Rust", "HTTP%20%2B%20gRPC", "Audio%20%C2%B7%20Video", "License-Apache"] {
+    for badge in [
+        "badge/Rust",
+        "HTTP%20%2B%20gRPC",
+        "Audio%20%C2%B7%20Video",
+        "License-Apache",
+    ] {
         assert!(row.contains(badge), "badge row is missing {badge}");
     }
     for banned in ["workflow/status", "Unsupported%20facts"] {
@@ -425,7 +478,10 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
     let skill = read("skills/ontology-anything/SKILL.md");
     for doc in [&readme, &skill] {
         for kind in ontology_engine::schema::ConstraintKind::NAMES {
-            assert!(doc.contains(kind), "constraint kind `{kind}` is not documented");
+            assert!(
+                doc.contains(kind),
+                "constraint kind `{kind}` is not documented"
+            );
         }
         for card in ["one_to_one", "one_to_many", "many_to_one", "many_to_many"] {
             assert!(doc.contains(card), "cardinality `{card}` is not documented");
@@ -443,7 +499,10 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
     let example: ontology_engine::config::EngineConfig =
         toml::from_str(&read("config.example.toml")).unwrap();
     let defaults = ontology_engine::config::OpenRouterConfig::default();
-    assert_eq!(example.provider.openrouter.decision_model, defaults.decision_model);
+    assert_eq!(
+        example.provider.openrouter.decision_model,
+        defaults.decision_model
+    );
     assert!(example.provider.openrouter.decisions_enabled);
     assert!(readme.contains(&format!("decision_model = \"{}\"", defaults.decision_model)));
 }

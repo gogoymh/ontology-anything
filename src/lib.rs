@@ -1,3 +1,11 @@
+// Tuned pipeline configs derive from their predecessors' defaults field by field, and the
+// benchmark stages pass many explicit knobs; both read better as written than restructured.
+#![allow(
+    clippy::field_reassign_with_default,
+    clippy::too_many_arguments,
+    clippy::needless_range_loop
+)]
+
 pub mod api;
 pub mod bench;
 pub mod cache;

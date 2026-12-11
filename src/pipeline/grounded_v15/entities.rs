@@ -35,7 +35,9 @@ fn is_cjk_parenthetical_of_hangul(base: &str, alias: &str) -> bool {
     let n = alias.chars().count();
     base_has_hangul
         && (2..=8).contains(&n)
-        && alias.chars().all(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))
+        && alias
+            .chars()
+            .all(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))
 }
 
 /// 5B: split acronym aliases (and Hangul/Hanja parentheticals) into their own entities.
@@ -102,7 +104,11 @@ fn locations(ir: &OntologyIR) -> Vec<usize> {
 }
 
 /// 5C (Independent): one Jev `choice` per Location, keyed `l_<k>` over [`locations`].
-pub fn demonym_requests(model: &str, text: &str, ir: &OntologyIR) -> (Vec<usize>, Vec<StructuredDecisionRequest>) {
+pub fn demonym_requests(
+    model: &str,
+    text: &str,
+    ir: &OntologyIR,
+) -> (Vec<usize>, Vec<StructuredDecisionRequest>) {
     let locs = locations(ir);
     let mut criteria = BTreeMap::new();
     criteria.insert(
@@ -160,7 +166,8 @@ pub fn same_place_requests(
     let mut pairs = Vec::new();
     for (x, &a) in locs.iter().enumerate() {
         for &b in &locs[x + 1..] {
-            if norm_name(&entity_name(&ir.entities[a])) != norm_name(&entity_name(&ir.entities[b])) {
+            if norm_name(&entity_name(&ir.entities[a])) != norm_name(&entity_name(&ir.entities[b]))
+            {
                 pairs.push((a, b));
             }
         }
@@ -217,7 +224,7 @@ pub fn merge_pairs(ir: &mut OntologyIR, pairs: &[(usize, usize)]) -> usize {
         let moved = ir.entities[g].clone();
         let keep = &mut ir.entities[k];
         let own = norm_name(&entity_name(keep));
-        for n in std::iter::once(entity_name(&moved)).chain(moved.aliases.into_iter()) {
+        for n in std::iter::once(entity_name(&moved)).chain(moved.aliases) {
             let nn = norm_name(&n);
             if nn != own && !keep.aliases.iter().any(|a| norm_name(a) == nn) {
                 keep.aliases.push(n);
@@ -237,7 +244,11 @@ pub fn merge_pairs(ir: &mut OntologyIR, pairs: &[(usize, usize)]) -> usize {
     let mut seen = HashSet::new();
     ir.relations.retain(|r| {
         r.source_id != r.target_id
-            && seen.insert((r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+            && seen.insert((
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            ))
     });
     let n = gone.len();
     let mut i = 0;
@@ -318,8 +329,10 @@ pub fn fix_korean_surname_locations(ir: &mut OntologyIR, norm_sents: &[Vec<char>
                     .is_some()
             {
                 e.entity_type = "Person".to_string();
-                e.properties
-                    .insert("name".to_string(), serde_json::Value::String(stem.to_string()));
+                e.properties.insert(
+                    "name".to_string(),
+                    serde_json::Value::String(stem.to_string()),
+                );
                 fixed += 1;
             }
         }
@@ -346,7 +359,7 @@ pub fn prune_self_contained_located_in(ir: &mut OntologyIR, raw_sents: &[String]
         .filter(|n| !n.is_empty())
         .collect();
     // Longest first so stripping removes full org names cleanly.
-    org_names.sort_by(|a, b| b.len().cmp(&a.len()));
+    org_names.sort_by_key(|n| std::cmp::Reverse(n.len()));
     let mut dropped = 0usize;
     ir.relations.retain(|r| {
         if r.relation_type != "LOCATED_IN" {
@@ -397,11 +410,11 @@ fn contains_whole_word(haystack: &str, needle: &str) -> bool {
         let before_ok = haystack[..abs]
             .chars()
             .next_back()
-            .map_or(true, |c| !c.is_alphanumeric());
+            .is_none_or(|c| !c.is_alphanumeric());
         let after_ok = haystack[abs + needle.len()..]
             .chars()
             .next()
-            .map_or(true, |c| !c.is_alphanumeric());
+            .is_none_or(|c| !c.is_alphanumeric());
         if before_ok && after_ok {
             return true;
         }
@@ -460,13 +473,15 @@ pub fn merge_coherent_ensemble(
             if primary.entities[pi].entity_type == se.entity_type {
                 for cand in std::iter::once(&sname).chain(se.aliases.iter()) {
                     let cn = norm_name(cand);
-                    if !cn.is_empty() && !name_to_idx.contains_key(&cn) {
-                        if crate::pipeline::grounded_v14::decision::is_grounded_name(norm_sents, cand)
-                            .is_some()
-                        {
-                            primary.entities[pi].aliases.push(cand.clone());
-                            name_to_idx.insert(cn, pi);
-                        }
+                    if !cn.is_empty()
+                        && !name_to_idx.contains_key(&cn)
+                        && crate::pipeline::grounded_v14::decision::is_grounded_name(
+                            norm_sents, cand,
+                        )
+                        .is_some()
+                    {
+                        primary.entities[pi].aliases.push(cand.clone());
+                        name_to_idx.insert(cn, pi);
                     }
                 }
             }
@@ -499,7 +514,13 @@ pub fn merge_coherent_ensemble(
     let mut seen_rels: HashSet<(String, String, String)> = primary
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
     let mut added_rels = 0usize;
     let mut next_rel = primary.relations.len() + 1;

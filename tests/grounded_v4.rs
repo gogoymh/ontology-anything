@@ -378,7 +378,9 @@ mod oa120 {
             e.push(json!({"id": "d", "type": "Drug", "name": "Warfarin", "properties": {"dose_mg": "5 mg"}, "evidence": "Warfarin 5 mg"}));
             e.push(json!({"id": "ev", "type": "Event", "name": "nosebleed", "properties": {"severity": "Severe", "date": "2024-02-11"}, "evidence": "severe nosebleed"}));
             e.push(json!({"id": "c", "type": "Chart", "name": "chart C-88", "properties": {"chart_no": "C-88"}, "evidence": "chart C-88"}));
-            e.push(json!({"id": "h", "type": "Hospital", "name": "St. Olav", "evidence": "St. Olav"}));
+            e.push(
+                json!({"id": "h", "type": "Hospital", "name": "St. Olav", "evidence": "St. Olav"}),
+            );
             r.push(json!({"type": "PRESCRIBED", "source_id": "p", "target_id": "d", "properties": {"daily": "yes"}, "evidence": "prescribed Warfarin 5 mg daily"}));
             r.push(json!({"type": "EXPERIENCED", "source_id": "p", "target_id": "ev", "evidence": "had a severe nosebleed"}));
             r.push(json!({"type": "CAUSED", "source_id": "d", "target_id": "ev", "evidence": "caused by Warfarin"}));
@@ -398,13 +400,23 @@ mod oa120 {
         json!({"entities": e, "relations": r}).to_string()
     }
 
-    fn clinic_engine() -> (Arc<OntologyEngine>, Arc<Mutex<Vec<(String, String)>>>) {
+    type Calls = Arc<Mutex<Vec<(String, String)>>>;
+
+    fn clinic_engine() -> (Arc<OntologyEngine>, Calls) {
         let engine = Arc::new(OntologyEngine::new(EngineConfig::default()).unwrap());
         let seen = Arc::new(Mutex::new(Vec::new()));
         let s = seen.clone();
         let mock = MockModelProvider::new("clinic").with_handler(move |req, _| {
-            let model = req.model_override.clone().unwrap_or_else(|| "<default>".into());
-            let head = req.system_prompt.split(':').next().unwrap_or_default().to_string();
+            let model = req
+                .model_override
+                .clone()
+                .unwrap_or_else(|| "<default>".into());
+            let head = req
+                .system_prompt
+                .split(':')
+                .next()
+                .unwrap_or_default()
+                .to_string();
             s.lock().unwrap().push((head.clone(), model));
             if head == "SCHEMA_INDUCTION" {
                 return Ok(serde_json::to_string(&clinic_schema()).unwrap());
@@ -415,9 +427,19 @@ mod oa120 {
         (engine, seen)
     }
 
-    async fn run(engine: &Arc<OntologyEngine>, text: &str, name: &str, opts: ExtractionOptions) -> Value {
+    async fn run(
+        engine: &Arc<OntologyEngine>,
+        text: &str,
+        name: &str,
+        opts: ExtractionOptions,
+    ) -> Value {
         engine
-            .extract_sync(text.as_bytes(), name.into(), Some("text/plain".into()), opts)
+            .extract_sync(
+                text.as_bytes(),
+                name.into(),
+                Some("text/plain".into()),
+                opts,
+            )
             .await
             .unwrap_or_else(|e| panic!("{name}: {e}"))
     }
@@ -439,7 +461,11 @@ mod oa120 {
     }
 
     fn named<'a>(doc: &'a Value, n: &str) -> Option<&'a Value> {
-        doc["entities"].as_array().unwrap().iter().find(|e| e["properties"]["name"] == n)
+        doc["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["properties"]["name"] == n)
     }
 
     #[test]
@@ -477,16 +503,25 @@ mod oa120 {
                     assert!(mina["properties"].get("age").is_none(), "{mode:?}");
                     let nausea = named(&doc, "nausea").unwrap();
                     assert!(nausea["properties"].get("severity").is_none(), "{mode:?}");
-                    let charts = rels.iter().filter(|r| r.relation_type == "HAS_CHART").count();
+                    let charts = rels
+                        .iter()
+                        .filter(|r| r.relation_type == "HAS_CHART")
+                        .count();
                     assert_eq!(charts, 1, "{mode:?}: one_to_one keeps one chart");
                 } else {
                     let jonas = named(&doc, "Jonas Berg").unwrap();
                     assert_eq!(jonas["properties"]["age"], json!(67));
-                    assert_eq!(named(&doc, "Warfarin").unwrap()["properties"]["dose_mg"], json!(5.0));
+                    assert_eq!(
+                        named(&doc, "Warfarin").unwrap()["properties"]["dose_mg"],
+                        json!(5.0)
+                    );
                     let ev = named(&doc, "nosebleed").unwrap();
                     assert_eq!(ev["properties"]["severity"], "severe");
                     assert_eq!(ev["properties"]["date"], "2024-02-11");
-                    let rx = rels.iter().find(|r| r.relation_type == "PRESCRIBED").unwrap();
+                    let rx = rels
+                        .iter()
+                        .find(|r| r.relation_type == "PRESCRIBED")
+                        .unwrap();
                     assert_eq!(rx.properties["daily"], json!(true));
                     assert_eq!(rels.len(), 4, "{mode:?}: {rels:?}");
                 }
@@ -498,20 +533,31 @@ mod oa120 {
     async fn auto_mode_without_a_schema_induces_one_and_follows_it() {
         let (engine, seen) = clinic_engine();
         let doc = run(&engine, DOC_A, "a.txt", opts(SchemaMode::Auto, None)).await;
-        let heads: Vec<String> = seen.lock().unwrap().iter().map(|(h, _)| h.clone()).collect();
+        let heads: Vec<String> = seen
+            .lock()
+            .unwrap()
+            .iter()
+            .map(|(h, _)| h.clone())
+            .collect();
         assert_eq!(heads.first().map(String::as_str), Some("SCHEMA_INDUCTION"));
         let schema: OntologySchema = serde_json::from_value(doc["schema"].clone()).unwrap();
         assert!(schema.entity_types.iter().any(|t| t.name == "Drug"));
         let (ents, rels) = graph(&doc);
         assert!(validate_graph(&clinic_schema(), SchemaMode::Auto, &ents, &rels).is_empty());
-        assert_eq!(named(&doc, "nosebleed").unwrap()["properties"]["severity"], "severe");
+        assert_eq!(
+            named(&doc, "nosebleed").unwrap()["properties"]["severity"],
+            "severe"
+        );
     }
 
     #[tokio::test]
     async fn model_override_reaches_every_call_and_meta() {
         let (engine, seen) = clinic_engine();
         let mut o = opts(SchemaMode::Strict, Some(clinic_schema()));
-        o.provider = Some(ProviderOptions { name: None, model: Some("acme/med-xl".into()) });
+        o.provider = Some(ProviderOptions {
+            name: None,
+            model: Some("acme/med-xl".into()),
+        });
         let doc = run(&engine, DOC_A, "a.txt", o).await;
         assert_eq!(doc["meta"]["model_used"], "acme/med-xl");
         let seen = seen.lock().unwrap();
@@ -522,12 +568,21 @@ mod oa120 {
     #[tokio::test]
     async fn every_grounded_strategy_version_routes_custom_schemas_the_same_way() {
         let (engine, _) = clinic_engine();
-        for v in ["grounded_v14", "grounded_v15", "grounded_v16", "grounded_v17"] {
+        for v in [
+            "grounded_v14",
+            "grounded_v15",
+            "grounded_v16",
+            "grounded_v17",
+        ] {
             let mut o = opts(SchemaMode::Strict, Some(clinic_schema()));
             o.extraction_strategy = v.into();
             let doc = run(&engine, DOC_A, &format!("{v}.txt"), o).await;
             assert_eq!(doc["meta"]["extraction_strategy"], v);
-            assert_eq!(named(&doc, "Warfarin").unwrap()["properties"]["dose_mg"], json!(5.0), "{v}");
+            assert_eq!(
+                named(&doc, "Warfarin").unwrap()["properties"]["dose_mg"],
+                json!(5.0),
+                "{v}"
+            );
         }
     }
 }

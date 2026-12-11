@@ -164,11 +164,7 @@ pub fn is_only_in_life_date_parens(text: &str, name: &str) -> bool {
 
 /// Zero-call multilingual snippet hygiene:
 /// runs `grounded_v16::snippet::clean_snippet_graph` plus parenthetical life-date place removal.
-pub fn clean_snippet_graph_v17(
-    ir: &mut OntologyIR,
-    text: &str,
-    norm_sents: &[Vec<char>],
-) -> usize {
+pub fn clean_snippet_graph_v17(ir: &mut OntologyIR, text: &str, norm_sents: &[Vec<char>]) -> usize {
     let mut changes = snippet_v16::clean_snippet_graph(ir, text, norm_sents);
 
     // Drop Location entities that ONLY appear inside parenthetical life-date spans (* ... ; † ...).

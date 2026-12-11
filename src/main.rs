@@ -6,7 +6,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
-use tracing::{error, info, warn};
+use tracing::{info, warn};
 use tracing_subscriber::EnvFilter;
 
 use ontology_engine::api::grpc::GrpcOntologyService;
@@ -242,7 +242,7 @@ fn main() -> ExitCode {
     match res {
         Ok(code) => code,
         Err(e) => {
-            error!(error = %e, "command failed");
+            info!(error = %e, "command failed");
             eprintln!("error: {e}");
             ExitCode::FAILURE
         }
@@ -318,6 +318,13 @@ async fn serve() -> AnyResult<ExitCode> {
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
+    if args.offline && schema.is_none() {
+        return Err(
+            "--offline needs --schema: offline mode has no model to induce a schema \
+             with, so pass the types your table maps to (see examples/team.schema.yaml)"
+                .into(),
+        );
+    }
     let schema_mode = match (args.mode, schema.is_some()) {
         (Some(Mode::Strict), _) => SchemaMode::Strict,
         (Some(Mode::Hybrid), _) => SchemaMode::Hybrid,

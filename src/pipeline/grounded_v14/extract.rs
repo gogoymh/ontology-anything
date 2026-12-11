@@ -144,10 +144,7 @@ pub fn primary_user_prompt(sentences: &[String]) -> String {
 pub fn parse_primary(raw: &str) -> ParsedPrimary {
     let mut out = ParsedPrimary::default();
     for line in raw.lines() {
-        let l = line
-            .trim()
-            .trim_start_matches(['-', '*', '`', ' '])
-            .trim();
+        let l = line.trim().trim_start_matches(['-', '*', '`', ' ']).trim();
         if l.is_empty()
             || l.starts_with("```")
             || l.eq_ignore_ascii_case("NONE")
@@ -206,7 +203,11 @@ pub fn build_grounded_ir(
     mode: DiscourseMode,
     parsed: &ParsedPrimary,
 ) -> OntologyIR {
-    let valid_types: HashSet<&str> = schema.entity_types.iter().map(|e| e.name.as_str()).collect();
+    let valid_types: HashSet<&str> = schema
+        .entity_types
+        .iter()
+        .map(|e| e.name.as_str())
+        .collect();
 
     // Map normalized name -> entity index in base_ir.entities
     let mut name_to_idx: HashMap<String, usize> = HashMap::new();
@@ -430,7 +431,13 @@ pub fn apply_coherent_closure(
     let mut seen: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
     let mut next_rel = ir.relations.len() + 1;
     let mut added = 0usize;
@@ -513,9 +520,12 @@ pub fn apply_snippet_within_transitivity(
             let (Some(&ai), Some(&ci)) = (id_to_idx.get(a), id_to_idx.get(c)) else {
                 continue;
             };
-            if let Some(sidx) =
-                share_sentence_window(norm_sents, &ir.entities[ai], &ir.entities[ci], MAX_SENTENCE_GAP)
-            {
+            if let Some(sidx) = share_sentence_window(
+                norm_sents,
+                &ir.entities[ai],
+                &ir.entities[ci],
+                MAX_SENTENCE_GAP,
+            ) {
                 existing.insert((a.clone(), c.clone()));
                 to_add.push((a.clone(), c.clone(), sidx));
             }
@@ -588,10 +598,9 @@ pub fn coalesce_contiguous_locations(ir: &mut OntologyIR, text: &str) -> usize {
         };
         let keep_id = ir.entities[i].id.clone();
         let drop_id = ir.entities[j].id.clone();
-        ir.entities[i].properties.insert(
-            "name".to_string(),
-            serde_json::Value::String(combined),
-        );
+        ir.entities[i]
+            .properties
+            .insert("name".to_string(), serde_json::Value::String(combined));
         // Remap relations pointing to `drop_id` -> `keep_id`.
         for r in &mut ir.relations {
             if r.source_id == drop_id {
@@ -660,6 +669,10 @@ pub fn enforce_strict_grounding(
         if share_sentence_window(norm_sents, src, dst, max_gap).is_none() {
             return false;
         }
-        seen.insert((r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        seen.insert((
+            r.relation_type.clone(),
+            r.source_id.clone(),
+            r.target_id.clone(),
+        ))
     });
 }
