@@ -571,3 +571,29 @@ fn readme_sells_swappable_algorithms_and_formats() {
         std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/swap_matrix.rs")).exists()
     );
 }
+
+#[test]
+/// The intro explains what an ontology is for before naming any use case, and
+/// lists the uses in the order people reach for an ontology: knowledge graph
+/// first, then agent memory, then retrieval (RAG) built on top of it.
+fn readme_intro_leads_with_what_an_ontology_is_for() {
+    let readme = read("README.md");
+    let intro = readme
+        .lines()
+        .find(|l| l.contains("**Ontology Anything** does the whole thing"))
+        .expect("README intro paragraph");
+    assert!(
+        intro.starts_with("An ontology gives a domain one shared model"),
+        "README intro should open with what an ontology is for, got: {intro}"
+    );
+    let pos = |w: &str| {
+        intro
+            .find(w)
+            .unwrap_or_else(|| panic!("README intro misses {w}"))
+    };
+    let (kg, mem, rag) = (pos("knowledge graph"), pos("agent memory"), pos("RAG"));
+    assert!(
+        kg < mem && mem < rag,
+        "README intro should name knowledge graph, then agent memory, then RAG"
+    );
+}
