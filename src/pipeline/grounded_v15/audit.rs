@@ -96,8 +96,14 @@ pub fn parse_indexed_rels(raw: &str) -> Vec<(String, usize, usize)> {
         let parts: Vec<&str> = l.split('|').map(str::trim).collect();
         if parts.len() >= 4 && (parts[0] == "+R" || parts[0] == "R") {
             let rt = parts[1];
-            let s = parts[2].trim_start_matches(['E', 'e']).parse::<usize>().ok();
-            let t = parts[3].trim_start_matches(['E', 'e']).parse::<usize>().ok();
+            let s = parts[2]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
+            let t = parts[3]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
             if let (Some(si), Some(ti)) = (s, t) {
                 if !rt.is_empty() && si > 0 && ti > 0 && si != ti {
                     out.push((rt.to_string(), si - 1, ti - 1));
@@ -141,12 +147,18 @@ pub fn parse_ko_boundary(raw: &str) -> ParsedKoBoundary {
         if parts.len() >= 4 && parts[0].eq_ignore_ascii_case("FIX") {
             if let Ok(n) = parts[1].trim_start_matches(['E', 'e']).parse::<usize>() {
                 if n > 0 && !parts[2].is_empty() && !parts[3].is_empty() {
-                    out.fixes.push((n - 1, parts[2].to_string(), parts[3].to_string()));
+                    out.fixes
+                        .push((n - 1, parts[2].to_string(), parts[3].to_string()));
                 }
             }
         } else if parts.len() >= 6 && parts[0].eq_ignore_ascii_case("SPLIT") {
             if let Ok(n) = parts[1].trim_start_matches(['E', 'e']).parse::<usize>() {
-                if n > 0 && !parts[2].is_empty() && !parts[3].is_empty() && !parts[4].is_empty() && !parts[5].is_empty() {
+                if n > 0
+                    && !parts[2].is_empty()
+                    && !parts[3].is_empty()
+                    && !parts[4].is_empty()
+                    && !parts[5].is_empty()
+                {
                     out.splits.push((
                         n - 1,
                         parts[2].to_string(),
@@ -156,10 +168,12 @@ pub fn parse_ko_boundary(raw: &str) -> ParsedKoBoundary {
                     ));
                 }
             }
-        } else if parts.len() >= 3 && parts[0] == "+E" {
-            if !parts[1].is_empty() && !parts[2].is_empty() {
-                out.adds.push((parts[1].to_string(), parts[2].to_string()));
-            }
+        } else if parts.len() >= 3
+            && parts[0] == "+E"
+            && !parts[1].is_empty()
+            && !parts[2].is_empty()
+        {
+            out.adds.push((parts[1].to_string(), parts[2].to_string()));
         }
     }
     out
@@ -199,8 +213,14 @@ pub fn parse_coherent_cot(raw: &str) -> Vec<(String, usize, usize)> {
             if !matches!(rt, "WITHIN" | "LOCATED_IN" | "CITIZEN_OF") {
                 continue;
             }
-            let s = parts[2].trim_start_matches(['E', 'e']).parse::<usize>().ok();
-            let t = parts[3].trim_start_matches(['E', 'e']).parse::<usize>().ok();
+            let s = parts[2]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
+            let t = parts[3]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
             if let (Some(si), Some(ti)) = (s, t) {
                 if si > 0 && ti > 0 && si != ti {
                     out.push((rt.to_string(), si - 1, ti - 1));
@@ -430,7 +450,12 @@ pub fn user_prompt(
         .map(|(i, e)| (e.id.as_str(), i))
         .collect();
     for (i, e) in ir.entities.iter().enumerate() {
-        u.push_str(&format!("E{}|{}|{}\n", i + 1, e.entity_type, entity_label(ir, i)));
+        u.push_str(&format!(
+            "E{}|{}|{}\n",
+            i + 1,
+            e.entity_type,
+            entity_label(ir, i)
+        ));
     }
 
     u.push_str("\nExisting relations (candidate for -R<n>):\n");
@@ -446,7 +471,13 @@ pub fn user_prompt(
                 .get(r.target_id.as_str())
                 .map(|&i| entity_label(ir, i))
                 .unwrap_or_else(|| r.target_id.clone());
-            u.push_str(&format!("R{}|{}|{} -> {}\n", k + 1, r.relation_type, sn, tn));
+            u.push_str(&format!(
+                "R{}|{}|{} -> {}\n",
+                k + 1,
+                r.relation_type,
+                sn,
+                tn
+            ));
         }
     }
 
@@ -471,10 +502,7 @@ pub fn user_prompt(
 pub fn parse_audit(raw: &str) -> ParsedAudit {
     let mut out = ParsedAudit::default();
     for line in raw.lines() {
-        let l = line
-            .trim()
-            .trim_start_matches(['*', '`', ' '])
-            .trim();
+        let l = line.trim().trim_start_matches(['*', '`', ' ']).trim();
         if l.is_empty()
             || l.starts_with("```")
             || l.eq_ignore_ascii_case("OK")
@@ -486,35 +514,53 @@ pub fn parse_audit(raw: &str) -> ParsedAudit {
         let compact = l.replace('|', " ");
         let first = compact.split_whitespace().next().unwrap_or("");
         let rest = compact.split_whitespace().nth(1).unwrap_or("");
-        if let Some(num) = first.strip_prefix("+C").or_else(|| first.strip_prefix("+c")) {
+        if let Some(num) = first
+            .strip_prefix("+C")
+            .or_else(|| first.strip_prefix("+c"))
+        {
             let num_s = if num.is_empty() {
                 rest.trim_start_matches(['C', 'c'])
             } else {
                 num
             };
-            if let Ok(n) = num_s.trim_end_matches(|c: char| !c.is_ascii_digit()).parse::<usize>() {
+            if let Ok(n) = num_s
+                .trim_end_matches(|c: char| !c.is_ascii_digit())
+                .parse::<usize>()
+            {
                 if n > 0 {
                     out.admit_cands.insert(n - 1);
                 }
             }
-        } else if let Some(num) = first.strip_prefix("-R").or_else(|| first.strip_prefix("-r")) {
+        } else if let Some(num) = first
+            .strip_prefix("-R")
+            .or_else(|| first.strip_prefix("-r"))
+        {
             let num_s = if num.is_empty() {
                 rest.trim_start_matches(['R', 'r'])
             } else {
                 num
             };
-            if let Ok(n) = num_s.trim_end_matches(|c: char| !c.is_ascii_digit()).parse::<usize>() {
+            if let Ok(n) = num_s
+                .trim_end_matches(|c: char| !c.is_ascii_digit())
+                .parse::<usize>()
+            {
                 if n > 0 {
                     out.drop_rels.insert(n - 1);
                 }
             }
-        } else if let Some(num) = first.strip_prefix("-E").or_else(|| first.strip_prefix("-e")) {
+        } else if let Some(num) = first
+            .strip_prefix("-E")
+            .or_else(|| first.strip_prefix("-e"))
+        {
             let num_s = if num.is_empty() {
                 rest.trim_start_matches(['E', 'e'])
             } else {
                 num
             };
-            if let Ok(n) = num_s.trim_end_matches(|c: char| !c.is_ascii_digit()).parse::<usize>() {
+            if let Ok(n) = num_s
+                .trim_end_matches(|c: char| !c.is_ascii_digit())
+                .parse::<usize>()
+            {
                 if n > 0 {
                     out.drop_ents.insert(n - 1);
                 }
@@ -562,7 +608,13 @@ pub fn apply_audit(
     let mut seen: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
 
     let mut added = 0usize;

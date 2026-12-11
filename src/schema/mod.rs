@@ -48,8 +48,10 @@ pub struct ProviderOptions {
     pub model: Option<String>,
 }
 
+/// Unknown keys are rejected, so a misspelled option (`schema` instead of `ontology_schema`)
+/// fails with a 400 instead of being silently ignored.
 #[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct ExtractionOptions {
     pub schema_mode: SchemaMode,
     pub output_format: OutputFormat,
@@ -81,6 +83,22 @@ impl Default for ExtractionOptions {
 }
 
 impl ExtractionOptions {
+    /// Parses the `options` field of an API request (JSON, or YAML). Empty means defaults.
+    /// JSON input reports the JSON error rather than the YAML fallback's.
+    pub fn parse(raw: &str) -> std::result::Result<Self, String> {
+        let t = raw.trim();
+        if t.is_empty() {
+            return Ok(Self::default());
+        }
+        match serde_json::from_str(t) {
+            Ok(o) => Ok(o),
+            Err(e) if t.starts_with('{') => Err(format!("invalid options JSON: {e}")),
+            Err(_) => {
+                serde_yaml::from_str(t).map_err(|e| format!("invalid options JSON/YAML: {e}"))
+            }
+        }
+    }
+
     pub fn validate(&self) -> Result<()> {
         match self.schema_mode {
             SchemaMode::Strict | SchemaMode::Hybrid => {
@@ -159,6 +177,62 @@ pub struct SchemaConstraint {
 }
 
 impl OntologySchema {
+    /// Parses a schema a model wrote, accepting the shapes models commonly return besides the
+    /// canonical one: `properties` as a list of `{name, type, ...}` objects, a property given
+    /// as a bare type string (`"age": "number"`), a schema wrapped in `{"schema": {...}}`, and
+    /// `entities` / `relations` instead of `entity_types` / `relation_types`.
+    /// [`Self::from_model_value`] on a model's raw reply: code fences and text around the
+    /// JSON object are ignored.
+    pub fn from_model_text(raw: &str) -> std::result::Result<Self, String> {
+        let t = raw.trim();
+        let v = serde_json::from_str::<Value>(t).or_else(|e| {
+            let (Some(a), Some(b)) = (t.find('{'), t.rfind('}')) else {
+                return Err(e);
+            };
+            if b <= a {
+                return Err(e);
+            }
+            serde_json::from_str::<Value>(&t[a..=b])
+        });
+        Self::from_model_value(v.map_err(|e| e.to_string())?)
+    }
+
+    pub fn from_model_value(mut v: Value) -> std::result::Result<Self, String> {
+        if let Some(inner) = v
+            .get("schema")
+            .or_else(|| v.get("ontology_schema"))
+            .filter(|x| x.is_object())
+        {
+            v = inner.clone();
+        }
+        if let Value::Object(root) = &mut v {
+            for (alias, canon) in [
+                ("entities", "entity_types"),
+                ("relations", "relation_types"),
+            ] {
+                if !root.contains_key(canon) {
+                    if let Some(x) = root.remove(alias) {
+                        root.insert(canon.to_string(), x);
+                    }
+                }
+            }
+            for list in ["entity_types", "relation_types"] {
+                let Some(Value::Array(items)) = root.get_mut(list) else {
+                    continue;
+                };
+                for item in items.iter_mut() {
+                    let Some(obj) = item.as_object_mut() else {
+                        continue;
+                    };
+                    if let Some(props) = obj.get_mut("properties") {
+                        *props = normalize_model_properties(std::mem::take(props));
+                    }
+                }
+            }
+        }
+        serde_json::from_value(v).map_err(|e| e.to_string())
+    }
+
     pub fn validate(&self) -> Result<()> {
         if self.entity_types.is_empty() {
             return Err(EngineError::InvalidSchema(
@@ -352,7 +426,12 @@ impl OntologySchema {
             .iter()
             .filter(|c| ConstraintKind::parse(&c.kind) == Some(ConstraintKind::Cardinality))
             .filter(|c| c.target == relation)
-            .find_map(|c| c.params.get("cardinality").and_then(Value::as_str).and_then(Cardinality::parse))
+            .find_map(|c| {
+                c.params
+                    .get("cardinality")
+                    .and_then(Value::as_str)
+                    .and_then(Cardinality::parse)
+            })
             .or_else(|| {
                 self.relation_types
                     .iter()
@@ -400,10 +479,11 @@ impl OntologySchema {
                 "type": "array",
                 "items": {
                     "type": "object",
-                    "required": ["id", "type", "properties"],
+                    "required": ["id", "type", "name", "properties"],
                     "properties": {
                         "id": { "type": "string" },
                         "type": entity_type_schema,
+                        "name": { "type": "string" },
                         "properties": { "type": "object" },
                         "aliases": { "type": "array", "items": { "type": "string" } },
                         "evidence": { "type": "string" }
@@ -585,4 +665,41 @@ pub fn is_valid_property_type(t: &str) -> bool {
             | "array"
             | "object"
     )
+}
+
+/// `properties` in the canonical map form, from a list of `{name, type}` objects or a map whose
+/// values are bare type strings. Entries without a usable name are dropped.
+fn normalize_model_properties(props: Value) -> Value {
+    let to_def = |d: Value| -> Value {
+        match d {
+            Value::String(t) => json!({ "type": t }),
+            Value::Object(mut m) => {
+                m.remove("name");
+                if !m.get("type").is_some_and(Value::is_string) {
+                    m.insert("type".into(), Value::String("string".into()));
+                }
+                Value::Object(m)
+            }
+            _ => json!({ "type": "string" }),
+        }
+    };
+    match props {
+        Value::Array(items) => Value::Object(
+            items
+                .into_iter()
+                .filter_map(|it| match it {
+                    Value::String(n) if !n.trim().is_empty() => {
+                        Some((n, json!({"type": "string"})))
+                    }
+                    Value::Object(ref m) => {
+                        let n = m.get("name").and_then(Value::as_str)?.to_string();
+                        (!n.trim().is_empty()).then(|| (n, to_def(it)))
+                    }
+                    _ => None,
+                })
+                .collect(),
+        ),
+        Value::Object(m) => Value::Object(m.into_iter().map(|(k, d)| (k, to_def(d))).collect()),
+        _ => Value::Object(Default::default()),
+    }
 }

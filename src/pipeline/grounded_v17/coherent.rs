@@ -244,8 +244,8 @@ pub fn split_country_demonym_aliases(
             let bare_p = primary.to_lowercase();
             let bare_a = alias.to_lowercase();
             let starts_with_the = bare_a.starts_with("the ");
-            let only_article_diff = bare_p == format!("the {bare_a}")
-                || bare_a == format!("the {bare_p}");
+            let only_article_diff =
+                bare_p == format!("the {bare_a}") || bare_a == format!("the {bare_p}");
             if same_grp
                 && !starts_with_the
                 && !only_article_diff
@@ -269,7 +269,13 @@ pub fn split_country_demonym_aliases(
     let mut existing_rel_keys: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
 
     for (orig_idx, name, sidx) in to_add {
@@ -378,7 +384,8 @@ pub fn enumerate_coherent_recall_pairs(
         .collect();
     let mut linked: HashSet<(String, usize, usize)> = HashSet::new();
     for r in &ir.relations {
-        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str())) {
+        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str()))
+        {
             linked.insert((r.relation_type.clone(), s, t));
         }
     }
@@ -400,7 +407,8 @@ pub fn enumerate_coherent_recall_pairs(
         ) {
             continue;
         }
-        let (Some(&si), Some(&ti)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str())) else {
+        let (Some(&si), Some(&ti)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str()))
+        else {
             continue;
         };
         if let Some(tg) = demonym_group_id(&entity_name(&ir.entities[ti])) {
@@ -436,7 +444,11 @@ pub fn enumerate_coherent_recall_pairs(
         .iter()
         .map(|e| glean::mention_sentences(norm_sents, e))
         .collect();
-    let names: Vec<String> = ir.entities.iter().map(|e| norm_name(&entity_name(e))).collect();
+    let names: Vec<String> = ir
+        .entities
+        .iter()
+        .map(|e| norm_name(&entity_name(e)))
+        .collect();
 
     let mut out = Vec::new();
     let target_types = ["WITHIN", "LOCATED_IN", "CITIZEN_OF"];
@@ -466,9 +478,7 @@ pub fn enumerate_coherent_recall_pairs(
                         }
                     }
                 }
-                if let Some(sent) =
-                    share_sentence_window(norm_sents, s, t, MAX_SENTENCE_GAP)
-                {
+                if let Some(sent) = share_sentence_window(norm_sents, s, t, MAX_SENTENCE_GAP) {
                     let gap = mentions[si]
                         .iter()
                         .flat_map(|&a| mentions[ti].iter().map(move |&b| a.abs_diff(b)))
@@ -641,8 +651,18 @@ mod tests {
             confidence: None,
             provenance: vec![],
         };
-        assert!(!is_nested_same_type(&norm_sents, "Location", "Russian", &[org.clone()]));
-        assert!(is_nested_same_type(&norm_sents, "Organization", "Russian", &[org]));
+        assert!(!is_nested_same_type(
+            &norm_sents,
+            "Location",
+            "Russian",
+            std::slice::from_ref(&org)
+        ));
+        assert!(is_nested_same_type(
+            &norm_sents,
+            "Organization",
+            "Russian",
+            &[org]
+        ));
     }
 
     #[test]

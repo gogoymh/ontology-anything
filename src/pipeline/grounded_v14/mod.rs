@@ -186,15 +186,11 @@ impl GroundedV14Strategy {
                 (!t.is_empty()).then_some((t, 0usize))
             })
             .collect();
-        if !sents.is_empty()
+        !sents.is_empty()
             && symbolic::extract_sentences(&sents, schema)
                 .outcomes
                 .iter()
                 .all(|o| *o != SentenceOutcome::Residual)
-        {
-            return true;
-        }
-        false
     }
 
     pub(crate) fn record_usage_llm(
@@ -296,7 +292,7 @@ impl GroundedV14Strategy {
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
                 input_modality: Modality::Text,
-                schema_mode: options.schema_mode.clone(),
+                schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
                 cache_hit: false,
                 provider: ctx.provider.name().to_string(),
@@ -366,7 +362,9 @@ impl GroundedV14Strategy {
             ir = v12_ir;
         } else {
             let primary_ver = match mode {
-                decision::DiscourseMode::Independent => extract::PROMPT_VERSION_EXTRACT_INDEPENDENT_V14,
+                decision::DiscourseMode::Independent => {
+                    extract::PROMPT_VERSION_EXTRACT_INDEPENDENT_V14
+                }
                 decision::DiscourseMode::Snippet => extract::PROMPT_VERSION_EXTRACT_SNIPPET_V14,
                 decision::DiscourseMode::Coherent => unreachable!(),
             };
@@ -462,16 +460,15 @@ impl GroundedV14Strategy {
                 .collect();
             let mut listed_rels: Vec<(String, usize, usize)> = Vec::new();
             for r in &ir.relations {
-                if let (Some(&si), Some(&ti)) = (
-                    pos.get(r.source_id.as_str()),
-                    pos.get(r.target_id.as_str()),
-                ) {
+                if let (Some(&si), Some(&ti)) =
+                    (pos.get(r.source_id.as_str()), pos.get(r.target_id.as_str()))
+                {
                     listed_rels.push((r.relation_type.clone(), si, ti));
                 }
             }
 
-            let include_rels = mode == decision::DiscourseMode::Coherent
-                && !schema.relation_types.is_empty();
+            let include_rels =
+                mode == decision::DiscourseMode::Coherent && !schema.relation_types.is_empty();
             let (prompt_ver, sys_prompt) = if mode == decision::DiscourseMode::Coherent {
                 (
                     decision::PROMPT_VERSION_RECALL_COHERENT_V14,
@@ -662,7 +659,11 @@ impl GroundedV14Strategy {
                         .and_then(|a| a.as_noul())
                     {
                         jev_rel_prob_by_key.insert(
-                            (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()),
+                            (
+                                r.relation_type.clone(),
+                                r.source_id.clone(),
+                                r.target_id.clone(),
+                            ),
                             p,
                         );
                     }
@@ -699,15 +700,20 @@ impl GroundedV14Strategy {
                 let listed_ents: Vec<(String, String, Vec<String>)> = ir
                     .entities
                     .iter()
-                    .map(|e| (e.entity_type.clone(), glean::entity_name(e), e.aliases.clone()))
+                    .map(|e| {
+                        (
+                            e.entity_type.clone(),
+                            glean::entity_name(e),
+                            e.aliases.clone(),
+                        )
+                    })
                     .collect();
                 let mut rel_map: Vec<usize> = Vec::new();
                 let mut listed_rels: Vec<(String, usize, usize)> = Vec::new();
                 for (ri, r) in ir.relations.iter().enumerate() {
-                    if let (Some(&si), Some(&ti)) = (
-                        pos.get(r.source_id.as_str()),
-                        pos.get(r.target_id.as_str()),
-                    ) {
+                    if let (Some(&si), Some(&ti)) =
+                        (pos.get(r.source_id.as_str()), pos.get(r.target_id.as_str()))
+                    {
                         rel_map.push(ri);
                         listed_rels.push((r.relation_type.clone(), si, ti));
                     }
@@ -733,11 +739,9 @@ impl GroundedV14Strategy {
                         temperature: Some(0.0),
                     };
                     let critic_resp = {
-                        let _permit = ctx
-                            .ai_semaphore
-                            .acquire()
-                            .await
-                            .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
+                        let _permit = ctx.ai_semaphore.acquire().await.map_err(|_| {
+                            EngineError::Internal("AI semaphore closed".to_string())
+                        })?;
                         ctx.provider.complete(critic_req).await
                     };
                     if let Ok(r) = critic_resp {
@@ -912,7 +916,6 @@ impl ExtractionStrategy for GroundedV14Strategy {
         backbone::relabel(&mut ir, options, ctx, input.modality);
         Ok(ir)
     }
-
 }
 
 #[cfg(test)]

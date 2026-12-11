@@ -48,7 +48,10 @@ pub fn parse_pair_matrix_yes(raw: &str, max_n: usize) -> HashSet<usize> {
         }
         let parts: Vec<&str> = l.split('|').map(str::trim).collect();
         if parts.len() >= 2 && parts[0].eq_ignore_ascii_case("YES") {
-            if let Some(rest) = parts[1].strip_prefix('P').or_else(|| parts[1].strip_prefix('p')) {
+            if let Some(rest) = parts[1]
+                .strip_prefix('P')
+                .or_else(|| parts[1].strip_prefix('p'))
+            {
                 if let Ok(n) = rest.parse::<usize>() {
                     if n > 0 && n <= max_n {
                         yes.insert(n - 1);
@@ -139,7 +142,8 @@ pub fn sent_rel_score_requests(
         .collect();
     let mut by_sent: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for (k, (_, si, ti)) in rel_keys.iter().enumerate() {
-        let sidx = share_sentence_window(norm_sents, &entities[*si], &entities[*ti], 0).unwrap_or(0);
+        let sidx =
+            share_sentence_window(norm_sents, &entities[*si], &entities[*ti], 0).unwrap_or(0);
         by_sent.entry(sidx).or_default().push(k);
     }
     let criteria = vec![
@@ -284,7 +288,11 @@ pub fn parse_entity_first_rels(
     local_to_global: &[usize],
     schema: &OntologySchema,
 ) -> Vec<(String, usize, usize)> {
-    let valid_rels: HashSet<&str> = schema.relation_types.iter().map(|r| r.name.as_str()).collect();
+    let valid_rels: HashSet<&str> = schema
+        .relation_types
+        .iter()
+        .map(|r| r.name.as_str())
+        .collect();
     let body = if let Some(pos) = raw.find("Output:") {
         &raw[pos + "Output:".len()..]
     } else {

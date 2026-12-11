@@ -9,7 +9,7 @@
 //!   Wikidata-Core) fused by English-glossed TypeSafe Jev `Score` (`0..3`), `Choice`, and `Noul`.
 //! - **`Independent` EN (`CrossRE`, 5 domains)**:
 //!   3-View Sentence Entity Voting (View A direct, View B Few-Shot CoT, View C Precision CrossNER)
-//!   + Entity-First 2-Stage Contrastive Relation Extraction (View D) fused by Sentence-Local
+//!   plus Entity-First 2-Stage Contrastive Relation Extraction (View D) fused by Sentence-Local
 //!   TypeSafe Jev `Choice`, `Noul`, and `Score` (`0..3`).
 //! - **`Independent` KO (`KLUE-NER`)**:
 //!   Zero-Call Korean Title, Case-Particle & Parenthetical Normalization + 3-View Native Korean
@@ -333,7 +333,7 @@ impl GroundedV17Strategy {
         OntologyIR {
             meta: ExtractionMeta {
                 input_modality: Modality::Text,
-                schema_mode: options.schema_mode.clone(),
+                schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
                 cache_hit: false,
                 provider: ctx.provider.name().to_string(),
@@ -476,7 +476,10 @@ impl GroundedV17Strategy {
                 by_sent.entry(sidx).or_default().push(k);
             }
             for (sidx, group) in by_sent {
-                let sent_text = raw_sents.get(sidx).map(String::as_str).unwrap_or(state_text);
+                let sent_text = raw_sents
+                    .get(sidx)
+                    .map(String::as_str)
+                    .unwrap_or(state_text);
                 let mut reqs = Vec::new();
                 for (b, chunk) in group.chunks(JEV_BATCH_SIZE).enumerate() {
                     let mut questions = BTreeMap::new();
@@ -586,13 +589,7 @@ impl GroundedV17Strategy {
                         _ => cl.4 = true,
                     }
                 } else {
-                    clusters.push((
-                        e.clone(),
-                        nms,
-                        view_idx == 0,
-                        view_idx == 1,
-                        view_idx == 2,
-                    ));
+                    clusters.push((e.clone(), nms, view_idx == 0, view_idx == 1, view_idx == 2));
                 }
             }
         }
@@ -675,7 +672,12 @@ impl GroundedV17Strategy {
             &parsed_b,
         );
         let _ = snippet::clean_snippet_graph_v17(&mut ir_b, text, &norm_sents);
-        extract_v14::enforce_strict_grounding(&mut ir_b, schema, &norm_sents, DiscourseMode::Snippet);
+        extract_v14::enforce_strict_grounding(
+            &mut ir_b,
+            schema,
+            &norm_sents,
+            DiscourseMode::Snippet,
+        );
 
         // S3: 2-View Entity Fusion (View A + View B Translate-and-Align) + English-Glossed Jev `Score`
         let (consensus, only_a, only_b) = dual_view::partition_entities(&ir_a, &ir_b);
@@ -683,7 +685,13 @@ impl GroundedV17Strategy {
         if !only_a.is_empty() && self.cfg.snip_ent_v1_a_score > 0.0 {
             let indexed_a: Vec<(usize, String, String)> = only_a
                 .iter()
-                .map(|&ai| (ai, ir_a.entities[ai].entity_type.clone(), entity_name(&ir_a.entities[ai])))
+                .map(|&ai| {
+                    (
+                        ai,
+                        ir_a.entities[ai].entity_type.clone(),
+                        entity_name(&ir_a.entities[ai]),
+                    )
+                })
                 .collect();
             let sreqs = snippet::snippet_salience_score_requests(
                 FIXED_DECISION_MODEL,
@@ -701,7 +709,13 @@ impl GroundedV17Strategy {
         if !only_b.is_empty() && self.cfg.snip_ent_v1_bc_score <= 3.0 {
             let indexed_b: Vec<(usize, String, String)> = only_b
                 .iter()
-                .map(|&bi| (bi, ir_b.entities[bi].entity_type.clone(), entity_name(&ir_b.entities[bi])))
+                .map(|&bi| {
+                    (
+                        bi,
+                        ir_b.entities[bi].entity_type.clone(),
+                        entity_name(&ir_b.entities[bi]),
+                    )
+                })
                 .collect();
             let sreqs = snippet::snippet_salience_score_requests(
                 FIXED_DECISION_MODEL,
@@ -898,9 +912,15 @@ impl GroundedV17Strategy {
             let p = jev_rels.get(&key).copied().unwrap_or(0.5);
             let p_core = core_probs.get(&key).copied().unwrap_or(1.0);
             let keep = match (in_a, in_b) {
-                (true, true) => p >= self.cfg.snip_rel_v3 && p_core >= self.cfg.snip_core_triple_min,
-                (true, false) => p >= self.cfg.snip_rel_v1_a && p_core >= self.cfg.snip_core_triple_min,
-                (false, true) => p >= self.cfg.snip_rel_v1_bc && p_core >= self.cfg.snip_core_triple_min,
+                (true, true) => {
+                    p >= self.cfg.snip_rel_v3 && p_core >= self.cfg.snip_core_triple_min
+                }
+                (true, false) => {
+                    p >= self.cfg.snip_rel_v1_a && p_core >= self.cfg.snip_core_triple_min
+                }
+                (false, true) => {
+                    p >= self.cfg.snip_rel_v1_bc && p_core >= self.cfg.snip_core_triple_min
+                }
                 (false, false) => {
                     in_tw
                         && p >= self.cfg.snip_trans_within_noul
@@ -988,7 +1008,12 @@ impl GroundedV17Strategy {
         );
         let _ = entities_v15::split_acronyms(&mut ir_b, &norm_sents);
         let _ = ind_v16::add_leading_article_aliases(&mut ir_b, &norm_sents);
-        extract_v14::enforce_strict_grounding(&mut ir_b, schema, &norm_sents, DiscourseMode::Independent);
+        extract_v14::enforce_strict_grounding(
+            &mut ir_b,
+            schema,
+            &norm_sents,
+            DiscourseMode::Independent,
+        );
         let ir_c = self.empty_ir(text, schema, options, ctx);
 
         // Stage 17E-1: 3-View Entity Clustering + Sentence-Local Jev Choice & Score
@@ -1020,7 +1045,11 @@ impl GroundedV17Strategy {
         ) {
             if let Some(resp) = self.v14.call_jev(req, &mut ir_a, ctx).await {
                 for (j, ci) in ids.into_iter().enumerate() {
-                    if let Some(sc) = resp.answers.get(&format!("es_{j}")).and_then(|a| a.as_score()) {
+                    if let Some(sc) = resp
+                        .answers
+                        .get(&format!("es_{j}"))
+                        .and_then(|a| a.as_score())
+                    {
                         escore.insert(ci, sc);
                     }
                 }
@@ -1057,7 +1086,8 @@ impl GroundedV17Strategy {
         }
 
         // Stage 17E-2: Entity-First 2-Stage Contrastive Relation Extraction (View D)
-        let by_sent = independent_en::entities_by_sentence(&fused_entities, &raw_sents, &norm_sents);
+        let by_sent =
+            independent_en::entities_by_sentence(&fused_entities, &raw_sents, &norm_sents);
         let sys_d = format!(
             "[{}]\n{}",
             independent_en::PROMPT_VERSION_IND_EN_ENTFIRST_V17,
@@ -1074,7 +1104,12 @@ impl GroundedV17Strategy {
             let mut u = format!("Sentence:\n{sent}\n\nEntities:\n");
             for (k, &gi) in local_ents.iter().enumerate() {
                 let e = &fused_entities[gi];
-                u.push_str(&format!("E{}|{}|{}\n", k + 1, e.entity_type, entity_name(e)));
+                u.push_str(&format!(
+                    "E{}|{}|{}\n",
+                    k + 1,
+                    e.entity_type,
+                    entity_name(e)
+                ));
             }
             let req = CompletionRequest {
                 modality: Modality::Text,
@@ -1147,7 +1182,11 @@ impl GroundedV17Strategy {
         ) {
             if let Some(resp) = self.v14.call_jev(req, &mut ir_a, ctx).await {
                 for (j, rk_idx) in ids.into_iter().enumerate() {
-                    if let Some(sc) = resp.answers.get(&format!("rs_{j}")).and_then(|a| a.as_score()) {
+                    if let Some(sc) = resp
+                        .answers
+                        .get(&format!("rs_{j}"))
+                        .and_then(|a| a.as_score())
+                    {
                         rscore_map.insert(all_rel_keys[rk_idx].clone(), sc);
                     }
                 }
@@ -1284,7 +1323,12 @@ impl GroundedV17Strategy {
         let _ = entities_v15::split_acronyms(&mut ir_b, &norm_sents);
         let _ = independent_ko::normalize_korean_entities(&mut ir_b, &norm_sents);
         let _ = entities_v15::fix_korean_surname_locations(&mut ir_b, &norm_sents);
-        extract_v14::enforce_strict_grounding(&mut ir_b, schema, &norm_sents, DiscourseMode::Independent);
+        extract_v14::enforce_strict_grounding(
+            &mut ir_b,
+            schema,
+            &norm_sents,
+            DiscourseMode::Independent,
+        );
 
         // Keep 2-View Native Korean (iter6 proven winner: +2.4pp on test!)
         let mut ir_c = self.empty_ir(text, schema, options, ctx);
@@ -1432,7 +1476,12 @@ impl GroundedV17Strategy {
             DiscourseMode::Coherent,
             &parsed_b,
         );
-        extract_v14::enforce_strict_grounding(&mut ir_b, schema, &norm_sents, DiscourseMode::Coherent);
+        extract_v14::enforce_strict_grounding(
+            &mut ir_b,
+            schema,
+            &norm_sents,
+            DiscourseMode::Coherent,
+        );
 
         // Stage 17C-1: High-Precision Type-Aware Entity Recovery
         let (_, _, only_b) = dual_view::partition_entities(&ir, &ir_b);
@@ -1501,8 +1550,7 @@ impl GroundedV17Strategy {
 
         let mut rels_a: HashSet<(String, usize, usize)> = HashSet::new();
         for r in &ir.relations {
-            if let Some(k) =
-                dual_view::map_relation_to_fused(r, &ir, &fused_entities, &fused_names)
+            if let Some(k) = dual_view::map_relation_to_fused(r, &ir, &fused_entities, &fused_names)
             {
                 rels_a.insert(k);
             }
@@ -1623,37 +1671,36 @@ impl GroundedV17Strategy {
                 .map(|(_, s, t)| (*s, *t))
                 .collect();
 
-            let try_add = |set: &mut HashSet<(String, usize, usize)>,
-                           rt: &str,
-                           si: usize,
-                           ti: usize| {
-                if si == ti {
-                    return;
-                }
-                let Some(&(es, et)) = schema_rels.get(rt) else {
-                    return;
+            let try_add =
+                |set: &mut HashSet<(String, usize, usize)>, rt: &str, si: usize, ti: usize| {
+                    if si == ti {
+                        return;
+                    }
+                    let Some(&(es, et)) = schema_rels.get(rt) else {
+                        return;
+                    };
+                    if fused_entities[si].entity_type != es || fused_entities[ti].entity_type != et
+                    {
+                        return;
+                    }
+                    let k = (rt.to_string(), si, ti);
+                    if existing_set.contains(&k) {
+                        return;
+                    }
+                    if rt == "WITHIN" && existing_set.contains(&("WITHIN".to_string(), ti, si)) {
+                        return;
+                    }
+                    if share_sentence_window(
+                        &norm_sents,
+                        &fused_entities[si],
+                        &fused_entities[ti],
+                        MAX_SENTENCE_GAP,
+                    )
+                    .is_some()
+                    {
+                        set.insert(k);
+                    }
                 };
-                if fused_entities[si].entity_type != es || fused_entities[ti].entity_type != et {
-                    return;
-                }
-                let k = (rt.to_string(), si, ti);
-                if existing_set.contains(&k) {
-                    return;
-                }
-                if rt == "WITHIN" && existing_set.contains(&("WITHIN".to_string(), ti, si)) {
-                    return;
-                }
-                if share_sentence_window(
-                    &norm_sents,
-                    &fused_entities[si],
-                    &fused_entities[ti],
-                    MAX_SENTENCE_GAP,
-                )
-                .is_some()
-                {
-                    set.insert(k);
-                }
-            };
 
             for &(a, b) in &within_edges {
                 for &(b2, c) in &within_edges {
@@ -1712,8 +1759,13 @@ impl GroundedV17Strategy {
                         {
                             continue;
                         }
-                        if share_sentence_window(&norm_sents, &fused_entities[a], &fused_entities[b], 1)
-                            .is_some()
+                        if share_sentence_window(
+                            &norm_sents,
+                            &fused_entities[a],
+                            &fused_entities[b],
+                            1,
+                        )
+                        .is_some()
                         {
                             scan_cands.insert(k);
                         }
@@ -1727,8 +1779,13 @@ impl GroundedV17Strategy {
                         if existing_set.contains(&k) || closure_cands.contains(&k) {
                             continue;
                         }
-                        if share_sentence_window(&norm_sents, &fused_entities[o], &fused_entities[l], 1)
-                            .is_some()
+                        if share_sentence_window(
+                            &norm_sents,
+                            &fused_entities[o],
+                            &fused_entities[l],
+                            1,
+                        )
+                        .is_some()
                         {
                             scan_cands.insert(k);
                         }
@@ -1742,8 +1799,13 @@ impl GroundedV17Strategy {
                         if existing_set.contains(&k) || closure_cands.contains(&k) {
                             continue;
                         }
-                        if share_sentence_window(&norm_sents, &fused_entities[p], &fused_entities[l], 1)
-                            .is_some()
+                        if share_sentence_window(
+                            &norm_sents,
+                            &fused_entities[p],
+                            &fused_entities[l],
+                            1,
+                        )
+                        .is_some()
                         {
                             scan_cands.insert(k);
                         }
@@ -1822,9 +1884,7 @@ impl GroundedV17Strategy {
             let keep = match (in_a, votes) {
                 (_, 3) => p >= self.cfg.coh_rel_v3,
                 (true, 2) => true,
-                (false, 2) => {
-                    p >= self.cfg.coh_rel_v2_bc && sc >= self.cfg.coh_rel_v2_bc_score
-                }
+                (false, 2) => p >= self.cfg.coh_rel_v2_bc && sc >= self.cfg.coh_rel_v2_bc_score,
                 (true, 1) => {
                     let thr = if rt == "WORKS_FOR" {
                         self.cfg.coh_rel_v1_a_works
@@ -1833,9 +1893,7 @@ impl GroundedV17Strategy {
                     };
                     p >= thr
                 }
-                (false, 1) => {
-                    p >= self.cfg.coh_rel_v1_bc && sc >= self.cfg.coh_rel_v1_bc_score
-                }
+                (false, 1) => p >= self.cfg.coh_rel_v1_bc && sc >= self.cfg.coh_rel_v1_bc_score,
                 (false, 0) => {
                     if closure_cands.contains(&key) {
                         p >= self.cfg.coh_closure_noul && sc >= self.cfg.coh_closure_score
@@ -1925,7 +1983,8 @@ impl GroundedV17Strategy {
 
                 let mut out = match mode {
                     DiscourseMode::Snippet if self.cfg.enable_snippet => {
-                        self.run_snippet_v17(ir_a, &text, schema, options, ctx).await
+                        self.run_snippet_v17(ir_a, &text, schema, options, ctx)
+                            .await
                     }
                     DiscourseMode::Independent if !has_hangul && self.cfg.enable_ind_en => {
                         self.run_independent_en_v17(ir_a, &text, schema, options, ctx)
@@ -1999,7 +2058,6 @@ impl ExtractionStrategy for GroundedV17Strategy {
         backbone::relabel(&mut ir, options, ctx, input.modality);
         Ok(ir)
     }
-
 }
 
 #[cfg(test)]

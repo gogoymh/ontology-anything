@@ -36,20 +36,26 @@ pub fn normalize_korean_entities(ir: &mut OntologyIR, norm_sents: &[Vec<char>]) 
                 let left = nm[..open].trim();
                 let right = nm[open + 1..close].trim();
                 let left_hangul = left.chars().any(|c| ('\u{AC00}'..='\u{D7A3}').contains(&c));
-                let right_ascii = right.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ' || c == '.');
+                let right_ascii = right
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == ' ' || c == '.');
                 if left_hangul
                     && right_ascii
                     && right.len() >= 2
                     && is_grounded_name(norm_sents, left).is_some()
                     && is_grounded_name(norm_sents, right).is_some()
                 {
-                    e.properties
-                        .insert("name".to_string(), serde_json::Value::String(left.to_string()));
+                    e.properties.insert(
+                        "name".to_string(),
+                        serde_json::Value::String(left.to_string()),
+                    );
                     let mut extra = e.clone();
                     extra.id = format!("ent_v17k_par_{next_id}");
                     next_id += 1;
-                    extra.properties
-                        .insert("name".to_string(), serde_json::Value::String(right.to_string()));
+                    extra.properties.insert(
+                        "name".to_string(),
+                        serde_json::Value::String(right.to_string()),
+                    );
                     extra.aliases.clear();
                     extras.push(extra);
                     fixed += 1;
@@ -85,8 +91,10 @@ pub fn normalize_korean_entities(ir: &mut OntologyIR, norm_sents: &[Vec<char>]) 
                     {
                         continue;
                     }
-                    e.properties
-                        .insert("name".to_string(), serde_json::Value::String(stem.to_string()));
+                    e.properties.insert(
+                        "name".to_string(),
+                        serde_json::Value::String(stem.to_string()),
+                    );
                     fixed += 1;
                     break;
                 }
@@ -100,10 +108,38 @@ pub fn normalize_korean_entities(ir: &mut OntologyIR, norm_sents: &[Vec<char>]) 
 /// Jev `Choice` for sports-team / government `Organization` reclassification.
 pub fn country_location_indices(ir: &OntologyIR) -> Vec<usize> {
     const COUNTRIES: &[&str] = &[
-        "한국", "대한민국", "미국", "일본", "중국", "이탈리아", "프랑스", "독일", "영국",
-        "러시아", "스페인", "북한", "호주", "캐나다", "브라질", "네덜란드", "스위스",
-        "스웨덴", "벨기에", "포르투갈", "멕시코", "아르헨티나", "인도", "베트남", "태국",
-        "말레이시아", "싱가포르", "인도네시아", "필리핀", "터키", "그리스", "폴란드",
+        "한국",
+        "대한민국",
+        "미국",
+        "일본",
+        "중국",
+        "이탈리아",
+        "프랑스",
+        "독일",
+        "영국",
+        "러시아",
+        "스페인",
+        "북한",
+        "호주",
+        "캐나다",
+        "브라질",
+        "네덜란드",
+        "스위스",
+        "스웨덴",
+        "벨기에",
+        "포르투갈",
+        "멕시코",
+        "아르헨티나",
+        "인도",
+        "베트남",
+        "태국",
+        "말레이시아",
+        "싱가포르",
+        "인도네시아",
+        "필리핀",
+        "터키",
+        "그리스",
+        "폴란드",
     ];
     ir.entities
         .iter()
@@ -208,7 +244,10 @@ mod tests {
         let (_, norm_sents) = glean::sentences(text);
         let mk = |id: &str, ty: &str, name: &str| {
             let mut props = BTreeMap::new();
-            props.insert("name".to_string(), serde_json::Value::String(name.to_string()));
+            props.insert(
+                "name".to_string(),
+                serde_json::Value::String(name.to_string()),
+            );
             Entity {
                 id: id.to_string(),
                 entity_type: ty.to_string(),

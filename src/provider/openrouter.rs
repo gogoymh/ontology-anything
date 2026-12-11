@@ -351,7 +351,9 @@ impl OpenRouterProvider {
         let url = self.decisions_url();
         let model = &req.model;
         let payload = serde_json::to_value(req).map_err(|e| {
-            CallFailure::Fatal(format!("failed serializing structured decision request: {e}"))
+            CallFailure::Fatal(format!(
+                "failed serializing structured decision request: {e}"
+            ))
         })?;
 
         let resp = self
@@ -403,8 +405,9 @@ impl OpenRouterProvider {
             )));
         }
 
-        let parsed: Value = serde_json::from_str(&text)
-            .map_err(|e| CallFailure::Fatal(format!("invalid JSON from OpenRouter decisions: {e}")))?;
+        let parsed: Value = serde_json::from_str(&text).map_err(|e| {
+            CallFailure::Fatal(format!("invalid JSON from OpenRouter decisions: {e}"))
+        })?;
 
         let answers_val = parsed.get("answers").ok_or_else(|| {
             CallFailure::Fatal("OpenRouter decisions response missing 'answers'".to_string())

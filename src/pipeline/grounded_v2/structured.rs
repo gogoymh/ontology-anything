@@ -71,7 +71,7 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
         }
     }
     if mime.contains("csv") || mime.contains("tab-separated") {
-        if let Some(t) = parse_csv(text) {
+        if let Some(t) = parse_csv_min_width(text, 1) {
             return Some(ParsedStructured {
                 kind: StructuredKind::Csv,
                 tables: vec![t],
@@ -119,6 +119,13 @@ fn detect_delimiter(first_line: &str) -> char {
 
 /// RFC 4180 CSV with quote handling and char offsets. Requires a consistent shape.
 pub fn parse_csv(text: &str) -> Option<Table> {
+    parse_csv_min_width(text, 2)
+}
+
+/// [`parse_csv`] that accepts tables of at least `min_width` columns. A single-column table
+/// (a plain list of names) is only accepted when the input is declared as CSV/TSV, since
+/// any prose would otherwise parse as one.
+pub fn parse_csv_min_width(text: &str, min_width: usize) -> Option<Table> {
     let first_line = text.lines().find(|l| !l.trim().is_empty())?;
     let delim = detect_delimiter(first_line);
     let chars: Vec<char> = text.chars().collect();
@@ -204,7 +211,7 @@ pub fn parse_csv(text: &str) -> Option<Table> {
         return None;
     }
     let width = records[0].len();
-    if width < 2 {
+    if width < min_width.max(1) {
         return None;
     }
     let consistent = records.iter().filter(|r| r.len() == width).count();
@@ -478,7 +485,7 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
 
     let build =
         |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
-            if items.len() < 2 || !items.iter().all(|v| v.is_object()) {
+            if items.is_empty() || !items.iter().all(|v| v.is_object()) {
                 return None;
             }
             let mut headers: Vec<String> = context.iter().map(|(k, _)| k.clone()).collect();
@@ -558,6 +565,12 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
                     if let Some(t) = build(&context, items, &mut cursor) {
                         tables.push(t);
                     }
+                }
+            }
+            // A single record (`name: ...\nrole: ...`) is a one-row table, as in JSON.
+            if tables.is_empty() && context.len() >= 2 {
+                if let Some(t) = build(&[], std::slice::from_ref(&root), &mut cursor) {
+                    tables.push(t);
                 }
             }
         }

@@ -29,6 +29,12 @@ All notable changes to this project are listed here. The format follows
 - `scripts/next_version.sh` and `ontology_bench --gate`: a new strategy becomes the default only when it beats the current one on both the synthetic gold set and the public set (strictly higher mean per-category F1, no category F1 lower, no more unsupported facts). `promote` switches the default and rewrites the benchmark records, `verify` checks that the README tables, results page, skill and How It Works figure match the default, and `start` / `finish` run an attempt in its own worktree that is merged only when it passes. `ontology_bench --live --candidate <name>` records cassettes for one new strategy.
 
 ### Fixed
+- Auto mode (no `--schema`) returned entities with empty `properties`: the structured-output schema never asked for `name`, so models dropped it. Every entity now carries `name`.
+- Schema induction accepts the shapes models commonly reply with (`properties` as a list, bare type strings, a `schema` wrapper, `entities`/`relations` keys, code fences). Before, a CSV without `--schema` could fail with `schema induction returned invalid JSON`, and the schema-driven path silently fell back to no schema.
+- `--offline` reads a YAML file holding a single record (wrapped in a key or a bare mapping) and a single-column CSV/TSV, as it already did for JSON.
+- `--offline` without `--schema` fails at once with `--offline needs --schema` instead of a provider error, and CLI errors print once instead of twice.
+- HTTP and gRPC reject unknown `options` keys (such as `schema` for `ontology_schema`) with `400 BAD_REQUEST` naming the valid keys, instead of ignoring them.
+- `cargo fmt --check` and `cargo clippy -D warnings`, both run by CI, pass again.
 - PDF conversion leaves out pinyin ruby shorter than its two ideographs (`āyí` over 阿姨) and capitalised pinyin for proper nouns (`Běijīng`, `Àomén`), which used to leak into Chrome-printed Chinese text.
 
 ### Added

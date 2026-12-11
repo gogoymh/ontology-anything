@@ -28,11 +28,7 @@ pub const PROMPT_VERSION_SNIPPET_JOINT_V16: &str = "grounded-v16.3-snippet-cot";
 /// 3. Add verbatim-grounded multilingual leading-article aliases (`Le `, `La `, `El `, `Der `, etc.).
 /// 4. Drop non-geographic celestial bodies (`Earth`, `Moon`, `Terre`, `Lune`, `Tierra`, `Mars`).
 /// 5. Drop `WORKS_FOR` in short encyclopedic lead snippets.
-pub fn clean_snippet_graph(
-    ir: &mut OntologyIR,
-    text: &str,
-    norm_sents: &[Vec<char>],
-) -> usize {
+pub fn clean_snippet_graph(ir: &mut OntologyIR, text: &str, norm_sents: &[Vec<char>]) -> usize {
     let mut changes = 0usize;
 
     // 1. Bilingual parenthetical merge: `A (B)` or `A（B）` where A and B have the same entity_type
@@ -43,7 +39,7 @@ pub fn clean_snippet_graph(
         if ni.is_empty() {
             continue;
         }
-        let i_non_ascii = ni.chars().any(|c| !c.is_ascii());
+        let i_non_ascii = !ni.is_ascii();
         for j in (i + 1)..ir.entities.len() {
             if ir.entities[i].entity_type != ir.entities[j].entity_type {
                 continue;
@@ -52,7 +48,7 @@ pub fn clean_snippet_graph(
             if nj.is_empty() {
                 continue;
             }
-            let j_non_ascii = nj.chars().any(|c| !c.is_ascii());
+            let j_non_ascii = !nj.is_ascii();
             let bilingual_paren = (i_non_ascii != j_non_ascii)
                 && (text.contains(&format!("{ni}（{nj}）"))
                     || text.contains(&format!("{ni}({nj})"))
@@ -173,7 +169,11 @@ pub fn snippet_pair_candidates(
     norm_sents: &[Vec<char>],
     max_new: usize,
 ) -> Vec<PairCandidate> {
-    let all_types: Vec<&str> = schema.relation_types.iter().map(|r| r.name.as_str()).collect();
+    let all_types: Vec<&str> = schema
+        .relation_types
+        .iter()
+        .map(|r| r.name.as_str())
+        .collect();
     pair_recall::candidates(
         ir,
         schema,
@@ -301,8 +301,14 @@ pub fn parse_snippet_joint(raw: &str) -> ParsedSnippetJoint {
         }
         let parts: Vec<&str> = l.split('|').map(str::trim).collect();
         if parts.len() >= 3 && parts[0].eq_ignore_ascii_case("MERGE") {
-            let a = parts[1].trim_start_matches(['E', 'e']).parse::<usize>().ok();
-            let b = parts[2].trim_start_matches(['E', 'e']).parse::<usize>().ok();
+            let a = parts[1]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
+            let b = parts[2]
+                .trim_start_matches(['E', 'e'])
+                .parse::<usize>()
+                .ok();
             if let (Some(ai), Some(bi)) = (a, b) {
                 if ai > 0 && bi > 0 && ai != bi {
                     out.merges.push((ai - 1, bi - 1));
@@ -377,10 +383,7 @@ pub fn apply_snippet_joint(
             c.rel_type.as_str(),
             "WORKS_FOR" | "BORN_IN" | "DIED_IN" | "EDUCATED_AT"
         );
-        if (flagged && *p < t.drop_veto)
-            || *p < t.hard_drop
-            || (is_non_core_type && *p < 0.98)
-        {
+        if (flagged && *p < t.drop_veto) || *p < t.hard_drop || (is_non_core_type && *p < 0.98) {
             drop_rel_indices.insert(rel_idx);
         }
     }
@@ -398,7 +401,13 @@ pub fn apply_snippet_joint(
     let mut present: HashSet<(String, String, String)> = ir
         .relations
         .iter()
-        .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+        .map(|r| {
+            (
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            )
+        })
         .collect();
     let mut added_rels = 0usize;
     let mut next_id = ir.relations.len() + 1;

@@ -56,12 +56,7 @@ async fn metrics(State(engine): State<Arc<OntologyEngine>>) -> impl IntoResponse
 }
 
 fn parse_options(raw: &str) -> Result<ExtractionOptions> {
-    if raw.trim().is_empty() {
-        return Ok(ExtractionOptions::default());
-    }
-    serde_json::from_str(raw)
-        .or_else(|_| serde_yaml::from_str(raw))
-        .map_err(|e| EngineError::InvalidSchema(format!("invalid options JSON/YAML: {e}")))
+    ExtractionOptions::parse(raw).map_err(EngineError::BadRequest)
 }
 
 async fn extract_sync(

@@ -133,8 +133,14 @@ fn handoff_succeeds_without_moving_protected_branch() {
     assert!(handoff_file.exists(), "handoff manifest must be written");
     let content = fs::read_to_string(&handoff_file).unwrap();
     assert!(content.contains(&format!("branch={branch}\n")), "{content}");
-    assert!(content.contains(&format!("commit={cand_head}\n")), "{content}");
-    assert!(content.contains(&format!("base={initial_head}\n")), "{content}");
+    assert!(
+        content.contains(&format!("commit={cand_head}\n")),
+        "{content}"
+    );
+    assert!(
+        content.contains(&format!("base={initial_head}\n")),
+        "{content}"
+    );
     assert!(content.contains("before=grounded_v13\n"), "{content}");
     assert!(content.contains("after=grounded_v14\n"), "{content}");
 
@@ -199,7 +205,12 @@ fn handoff_rejects_unpromoted_attempt_and_cleans_up() {
 
     let branch_check = Command::new("git")
         .current_dir(root)
-        .args(["show-ref", "--verify", "--quiet", &format!("refs/heads/{branch}")])
+        .args([
+            "show-ref",
+            "--verify",
+            "--quiet",
+            &format!("refs/heads/{branch}"),
+        ])
         .status()
         .expect("git show-ref");
     assert!(!branch_check.success(), "rejected branch must be deleted");

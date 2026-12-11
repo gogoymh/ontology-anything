@@ -176,10 +176,9 @@ impl GroundedV13Strategy {
         let mut rel_order: Vec<usize> = Vec::new();
         let mut listed_rels: Vec<(String, usize, usize)> = Vec::new();
         for (ri, r) in ir.relations.iter().enumerate() {
-            if let (Some(&si), Some(&ti)) = (
-                pos.get(r.source_id.as_str()),
-                pos.get(r.target_id.as_str()),
-            ) {
+            if let (Some(&si), Some(&ti)) =
+                (pos.get(r.source_id.as_str()), pos.get(r.target_id.as_str()))
+            {
                 rel_order.push(ri);
                 listed_rels.push((r.relation_type.clone(), si, ti));
             }

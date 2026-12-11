@@ -162,10 +162,9 @@ impl GroundedV12Strategy {
         let mut rel_order: Vec<usize> = Vec::new();
         let mut listed_rels: Vec<(String, usize, usize)> = Vec::new();
         for (ri, r) in ir.relations.iter().enumerate() {
-            if let (Some(&si), Some(&ti)) = (
-                pos.get(r.source_id.as_str()),
-                pos.get(r.target_id.as_str()),
-            ) {
+            if let (Some(&si), Some(&ti)) =
+                (pos.get(r.source_id.as_str()), pos.get(r.target_id.as_str()))
+            {
                 rel_order.push(ri);
                 listed_rels.push((r.relation_type.clone(), si, ti));
             }
@@ -227,9 +226,7 @@ impl GroundedV12Strategy {
         m.cost_usd = Some(m.cost_usd.unwrap_or(0.0) + cost);
 
         let parsed = adjudicate::parse(&r.content);
-        let rep = adjudicate::apply(
-            ir, &schema, &norm, &raw, &ent_order, &rel_order, &parsed,
-        );
+        let rep = adjudicate::apply(ir, &schema, &norm, &raw, &ent_order, &rel_order, &parsed);
         // Re-apply strict zero-UFR grounding & demonym-WITHIN hygiene gate.
         let _ = review_v11::apply(ir, text, &norm);
         info!(

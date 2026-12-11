@@ -302,7 +302,7 @@ impl GroundedV15Strategy {
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
                 input_modality: Modality::Text,
-                schema_mode: options.schema_mode.clone(),
+                schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
                 cache_hit: false,
                 provider: ctx.provider.name().to_string(),
@@ -430,8 +430,14 @@ impl GroundedV15Strategy {
                     (
                         k,
                         r.relation_type.clone(),
-                        id_to_name.get(r.source_id.as_str()).cloned().unwrap_or_default(),
-                        id_to_name.get(r.target_id.as_str()).cloned().unwrap_or_default(),
+                        id_to_name
+                            .get(r.source_id.as_str())
+                            .cloned()
+                            .unwrap_or_default(),
+                        id_to_name
+                            .get(r.target_id.as_str())
+                            .cloned()
+                            .unwrap_or_default(),
                     )
                 })
                 .collect();
@@ -501,11 +507,10 @@ impl GroundedV15Strategy {
                     temperature: Some(0.0),
                 };
                 let critic_resp = {
-                    let _permit = ctx
-                        .ai_semaphore
-                        .acquire()
-                        .await
-                        .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
+                    let _permit =
+                        ctx.ai_semaphore.acquire().await.map_err(|_| {
+                            EngineError::Internal("AI semaphore closed".to_string())
+                        })?;
                     ctx.provider.complete(critic_req).await
                 };
                 if let Ok(r) = critic_resp {
@@ -563,85 +568,83 @@ impl GroundedV15Strategy {
         let mut report = decision::V14StageReport::default();
         report.mode = Some(mode);
 
-        let parsed = if self.cfg.per_sentence_independent {
-            let has_hangul = text.chars().any(|c| ('\u{AC00}'..='\u{D7A3}').contains(&c));
-            let sys = format!(
-                "[{}]\n{}",
-                prompts::PROMPT_VERSION_SENT_INDEPENDENT_V15,
-                prompts::sent_independent_system_prompt(schema, has_hangul)
-            );
-            let mut merged = extract_v14::ParsedPrimary::default();
-            for s in &raw_sents {
-                let s = s.trim();
-                if s.is_empty() {
-                    continue;
+        let parsed =
+            if self.cfg.per_sentence_independent {
+                let has_hangul = text.chars().any(|c| ('\u{AC00}'..='\u{D7A3}').contains(&c));
+                let sys = format!(
+                    "[{}]\n{}",
+                    prompts::PROMPT_VERSION_SENT_INDEPENDENT_V15,
+                    prompts::sent_independent_system_prompt(schema, has_hangul)
+                );
+                let mut merged = extract_v14::ParsedPrimary::default();
+                for s in &raw_sents {
+                    let s = s.trim();
+                    if s.is_empty() {
+                        continue;
+                    }
+                    let req = CompletionRequest {
+                        modality: Modality::Text,
+                        system_prompt: sys.clone(),
+                        user_prompt: format!("Sentence:\n{s}\n"),
+                        images: vec![],
+                        audio: None,
+                        json_schema: None,
+                        model_override: Some(FIXED_LLM_MODEL.to_string()),
+                        temperature: Some(0.0),
+                    };
+                    let resp = {
+                        let _permit = ctx.ai_semaphore.acquire().await.map_err(|_| {
+                            EngineError::Internal("AI semaphore closed".to_string())
+                        })?;
+                        ctx.provider.complete(req).await
+                    }?;
+                    self.v14.record_usage_llm(
+                        &mut ir,
+                        ctx,
+                        &resp.model_used,
+                        resp.prompt_tokens,
+                        resp.cached_tokens,
+                        resp.completion_tokens,
+                        resp.reported_cost_usd,
+                    );
+                    let p = extract_v14::parse_primary(&resp.content);
+                    merged.entities.extend(p.entities);
+                    merged.relations.extend(p.relations);
                 }
-                let req = CompletionRequest {
+                merged
+            } else {
+                let primary_req = CompletionRequest {
                     modality: Modality::Text,
-                    system_prompt: sys.clone(),
-                    user_prompt: format!("Sentence:\n{s}\n"),
+                    system_prompt: format!(
+                        "[{}]\n{}",
+                        prompts::PROMPT_VERSION_EXTRACT_INDEPENDENT_V15,
+                        prompts::independent_primary_system_prompt(schema)
+                    ),
+                    user_prompt: extract_v14::primary_user_prompt(&raw_sents),
                     images: vec![],
                     audio: None,
                     json_schema: None,
                     model_override: Some(FIXED_LLM_MODEL.to_string()),
                     temperature: Some(0.0),
                 };
-                let resp = {
-                    let _permit = ctx
-                        .ai_semaphore
-                        .acquire()
-                        .await
-                        .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
-                    ctx.provider.complete(req).await
+                let primary_resp = {
+                    let _permit =
+                        ctx.ai_semaphore.acquire().await.map_err(|_| {
+                            EngineError::Internal("AI semaphore closed".to_string())
+                        })?;
+                    ctx.provider.complete(primary_req).await
                 }?;
                 self.v14.record_usage_llm(
                     &mut ir,
                     ctx,
-                    &resp.model_used,
-                    resp.prompt_tokens,
-                    resp.cached_tokens,
-                    resp.completion_tokens,
-                    resp.reported_cost_usd,
+                    &primary_resp.model_used,
+                    primary_resp.prompt_tokens,
+                    primary_resp.cached_tokens,
+                    primary_resp.completion_tokens,
+                    primary_resp.reported_cost_usd,
                 );
-                let p = extract_v14::parse_primary(&resp.content);
-                merged.entities.extend(p.entities);
-                merged.relations.extend(p.relations);
-            }
-            merged
-        } else {
-            let primary_req = CompletionRequest {
-                modality: Modality::Text,
-                system_prompt: format!(
-                    "[{}]\n{}",
-                    prompts::PROMPT_VERSION_EXTRACT_INDEPENDENT_V15,
-                    prompts::independent_primary_system_prompt(schema)
-                ),
-                user_prompt: extract_v14::primary_user_prompt(&raw_sents),
-                images: vec![],
-                audio: None,
-                json_schema: None,
-                model_override: Some(FIXED_LLM_MODEL.to_string()),
-                temperature: Some(0.0),
+                extract_v14::parse_primary(&primary_resp.content)
             };
-            let primary_resp = {
-                let _permit = ctx
-                    .ai_semaphore
-                    .acquire()
-                    .await
-                    .map_err(|_| EngineError::Internal("AI semaphore closed".to_string()))?;
-                ctx.provider.complete(primary_req).await
-            }?;
-            self.v14.record_usage_llm(
-                &mut ir,
-                ctx,
-                &primary_resp.model_used,
-                primary_resp.prompt_tokens,
-                primary_resp.cached_tokens,
-                primary_resp.completion_tokens,
-                primary_resp.reported_cost_usd,
-            );
-            extract_v14::parse_primary(&primary_resp.content)
-        };
         ir = extract_v14::build_grounded_ir(ir, schema, &raw_sents, &norm_sents, mode, &parsed);
 
         // Stage 2B: Independent per-sentence recall audit (+E)
@@ -774,8 +777,14 @@ impl GroundedV15Strategy {
                         (
                             k,
                             r.relation_type.clone(),
-                            id_to_name.get(r.source_id.as_str()).cloned().unwrap_or_default(),
-                            id_to_name.get(r.target_id.as_str()).cloned().unwrap_or_default(),
+                            id_to_name
+                                .get(r.source_id.as_str())
+                                .cloned()
+                                .unwrap_or_default(),
+                            id_to_name
+                                .get(r.target_id.as_str())
+                                .cloned()
+                                .unwrap_or_default(),
                         )
                     })
                     .collect();
@@ -1035,8 +1044,14 @@ impl GroundedV15Strategy {
                 rel_candidates.push((
                     k,
                     r.relation_type.clone(),
-                    id_to_name.get(r.source_id.as_str()).cloned().unwrap_or_default(),
-                    id_to_name.get(r.target_id.as_str()).cloned().unwrap_or_default(),
+                    id_to_name
+                        .get(r.source_id.as_str())
+                        .cloned()
+                        .unwrap_or_default(),
+                    id_to_name
+                        .get(r.target_id.as_str())
+                        .cloned()
+                        .unwrap_or_default(),
                 ));
             }
             for (j, (rt, _, _, sn, tn, _)) in proposed_resolved.iter().enumerate() {
@@ -1064,7 +1079,8 @@ impl GroundedV15Strategy {
                 }
             }
             if report.added_relations > 0 {
-                let _ = extract_v14::apply_coherent_closure(&mut ir, schema, &raw_sents, &norm_sents);
+                let _ =
+                    extract_v14::apply_coherent_closure(&mut ir, schema, &raw_sents, &norm_sents);
             }
         }
 
@@ -1097,7 +1113,11 @@ impl GroundedV15Strategy {
 
     fn dump_line(&self, line: serde_json::Value) {
         if let Some(path) = &self.cfg.dump {
-            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+            if let Ok(mut f) = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(path)
+            {
                 let _ = writeln!(f, "{line}");
             }
         }
@@ -1141,7 +1161,12 @@ impl GroundedV15Strategy {
         entities::drop_entities(ir, &drop)
     }
 
-    async fn merge_same_places(&self, ir: &mut OntologyIR, text: &str, ctx: &PipelineContext) -> usize {
+    async fn merge_same_places(
+        &self,
+        ir: &mut OntologyIR,
+        text: &str,
+        ctx: &PipelineContext,
+    ) -> usize {
         let (pairs, reqs) = entities::same_place_requests(
             FIXED_DECISION_MODEL,
             text,
@@ -1205,15 +1230,7 @@ impl GroundedV15Strategy {
         let add_cands = if drop_only {
             Vec::new()
         } else {
-            pair_recall::candidates(
-                ir,
-                schema,
-                norm_sents,
-                mode,
-                cand_types,
-                &[],
-                max_cands,
-            )
+            pair_recall::candidates(ir, schema, norm_sents, mode, cand_types, &[], max_cands)
         };
         let existing_rel_indices: Vec<usize> = if mode == DiscourseMode::Independent && drop_only {
             // Laser-focused SUBSIDIARY_OF-only critic on Independent mode.
@@ -1340,7 +1357,9 @@ impl GroundedV15Strategy {
             }
             let mut verified = std::collections::HashSet::new();
             for (j, &orig_k) in proposed_indices.iter().enumerate() {
-                let Some(c) = add_cands.get(orig_k) else { continue };
+                let Some(c) = add_cands.get(orig_k) else {
+                    continue;
+                };
                 let thresh = match c.rel_type.as_str() {
                     "WITHIN" => 0.55,
                     "LOCATED_IN" => 0.70,
@@ -1353,13 +1372,8 @@ impl GroundedV15Strategy {
             }
             parsed.admit_cands = verified;
         }
-        let (added, dropped) = audit::apply_audit(
-            ir,
-            raw_sents,
-            &existing_rel_indices,
-            &add_cands,
-            &parsed,
-        );
+        let (added, dropped) =
+            audit::apply_audit(ir, raw_sents, &existing_rel_indices, &add_cands, &parsed);
         (added, dropped)
     }
 
@@ -1388,7 +1402,12 @@ impl GroundedV15Strategy {
             return 0;
         }
         let mut probs: HashMap<usize, f64> = HashMap::new();
-        let world = self.cfg.pair_world.get(mode.as_str()).copied().unwrap_or(false);
+        let world = self
+            .cfg
+            .pair_world
+            .get(mode.as_str())
+            .copied()
+            .unwrap_or(false);
         for req in pair_recall::requests(world, FIXED_DECISION_MODEL, text, schema, ir, &cands) {
             if let Some(resp) = self.v14.call_jev(req, ir, ctx).await {
                 for (k, a) in &resp.answers {
@@ -1423,8 +1442,11 @@ impl GroundedV15Strategy {
         if ir.entities.is_empty() {
             return 0;
         }
-        let valid_types: std::collections::HashSet<&str> =
-            schema.entity_types.iter().map(|e| e.name.as_str()).collect();
+        let valid_types: std::collections::HashSet<&str> = schema
+            .entity_types
+            .iter()
+            .map(|e| e.name.as_str())
+            .collect();
         let req = CompletionRequest {
             modality: Modality::Text,
             system_prompt: format!(
@@ -1564,7 +1586,13 @@ impl GroundedV15Strategy {
         let existing_set: std::collections::HashSet<(String, String, String)> = ir
             .relations
             .iter()
-            .map(|r| (r.relation_type.clone(), r.source_id.clone(), r.target_id.clone()))
+            .map(|r| {
+                (
+                    r.relation_type.clone(),
+                    r.source_id.clone(),
+                    r.target_id.clone(),
+                )
+            })
             .collect();
         let mut cands: Vec<pair_recall::PairCandidate> = Vec::new();
         let mut seen_cand: std::collections::HashSet<(String, usize, usize)> =
@@ -1586,12 +1614,9 @@ impl GroundedV15Strategy {
             {
                 continue;
             }
-            let Some(sent) = decision::share_sentence_window(
-                norm_sents,
-                src,
-                dst,
-                glean::MAX_SENTENCE_GAP,
-            ) else {
+            let Some(sent) =
+                decision::share_sentence_window(norm_sents, src, dst, glean::MAX_SENTENCE_GAP)
+            else {
                 continue;
             };
             cands.push(pair_recall::PairCandidate {
@@ -1694,7 +1719,12 @@ impl GroundedV15Strategy {
             let mut u = format!("Sentence:\n{sent}\n\nEntities in this sentence:\n");
             for (k, &ei) in local_ents.iter().enumerate() {
                 let e = &ir.entities[ei];
-                u.push_str(&format!("E{}|{}|{}\n", k + 1, e.entity_type, entity_name(e)));
+                u.push_str(&format!(
+                    "E{}|{}|{}\n",
+                    k + 1,
+                    e.entity_type,
+                    entity_name(e)
+                ));
             }
             let req = CompletionRequest {
                 modality: Modality::Text,
@@ -1773,8 +1803,13 @@ impl GroundedV15Strategy {
             .map(|r| (r.relation_type, r.source_id, r.target_id))
             .collect();
         let before = ir.relations.len();
-        ir.relations
-            .retain(|r| confirm.contains(&(r.relation_type.clone(), r.source_id.clone(), r.target_id.clone())));
+        ir.relations.retain(|r| {
+            confirm.contains(&(
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            ))
+        });
         before.saturating_sub(ir.relations.len())
     }
 
@@ -1857,12 +1892,9 @@ impl GroundedV15Strategy {
             if !schema_ok {
                 continue;
             }
-            let Some(sidx) = decision::share_sentence_window(
-                norm_sents,
-                src,
-                dst,
-                glean::MAX_SENTENCE_GAP,
-            ) else {
+            let Some(sidx) =
+                decision::share_sentence_window(norm_sents, src, dst, glean::MAX_SENTENCE_GAP)
+            else {
                 continue;
             };
             if !seen.insert((rt.clone(), src.id.clone(), dst.id.clone())) {
@@ -1889,8 +1921,13 @@ impl GroundedV15Strategy {
             .map(|r| (r.relation_type, r.source_id, r.target_id))
             .collect();
         let before = ir.relations.len();
-        ir.relations
-            .retain(|r| confirm.contains(&(r.relation_type.clone(), r.source_id.clone(), r.target_id.clone())));
+        ir.relations.retain(|r| {
+            confirm.contains(&(
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            ))
+        });
         before.saturating_sub(ir.relations.len())
     }
 
@@ -2033,7 +2070,7 @@ impl GroundedV15Strategy {
                         let mut router_ir = OntologyIR {
                             meta: ExtractionMeta {
                                 input_modality: Modality::Text,
-                                schema_mode: options.schema_mode.clone(),
+                                schema_mode: options.schema_mode,
                                 extraction_strategy: NAME.to_string(),
                                 cache_hit: false,
                                 provider: ctx.provider.name().to_string(),
@@ -2076,8 +2113,10 @@ impl GroundedV15Strategy {
                         };
                         if m == DiscourseMode::Independent {
                             routed_ind = Some(
-                                self.extract_independent_v15(&text, schema, options, ctx, router_ir)
-                                    .await?,
+                                self.extract_independent_v15(
+                                    &text, schema, options, ctx, router_ir,
+                                )
+                                .await?,
                             );
                         }
                     }
@@ -2093,7 +2132,7 @@ impl GroundedV15Strategy {
                             let empty_ir = OntologyIR {
                                 meta: ExtractionMeta {
                                     input_modality: Modality::Text,
-                                    schema_mode: options.schema_mode.clone(),
+                                    schema_mode: options.schema_mode,
                                     extraction_strategy: NAME.to_string(),
                                     cache_hit: false,
                                     provider: ctx.provider.name().to_string(),
@@ -2204,7 +2243,6 @@ impl ExtractionStrategy for GroundedV15Strategy {
         backbone::relabel(&mut ir, options, ctx, input.modality);
         Ok(ir)
     }
-
 }
 
 #[cfg(test)]

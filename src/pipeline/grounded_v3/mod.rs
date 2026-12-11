@@ -916,7 +916,7 @@ impl GroundedV3Strategy {
             .trim_start_matches("```")
             .trim_end_matches("```")
             .trim();
-        let schema: OntologySchema = serde_json::from_str(raw).map_err(|e| {
+        let schema = OntologySchema::from_model_text(raw).map_err(|e| {
             EngineError::Provider(format!("schema induction returned invalid JSON: {e}"))
         })?;
         schema.validate()?;

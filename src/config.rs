@@ -61,7 +61,10 @@ impl EngineConfig {
             cfg.provider.openrouter.audio_model = v;
         }
         if let Ok(v) = std::env::var("OPENROUTER_DECISION_MODEL") {
-            if v.trim().is_empty() || v.eq_ignore_ascii_case("off") || v.eq_ignore_ascii_case("none") {
+            if v.trim().is_empty()
+                || v.eq_ignore_ascii_case("off")
+                || v.eq_ignore_ascii_case("none")
+            {
                 cfg.provider.openrouter.decisions_enabled = false;
             } else {
                 cfg.provider.openrouter.decision_model = v;

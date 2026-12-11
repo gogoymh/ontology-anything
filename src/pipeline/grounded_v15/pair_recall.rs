@@ -37,7 +37,7 @@ fn closest(a: &[usize], b: &[usize], max_gap: usize) -> Option<(usize, usize)> {
     for &x in a {
         for &y in b {
             let g = x.abs_diff(y);
-            if g <= max_gap && best.map_or(true, |(bg, _)| g < bg) {
+            if g <= max_gap && best.is_none_or(|(bg, _)| g < bg) {
                 best = Some((g, x.min(y)));
             }
         }
@@ -77,18 +77,24 @@ pub fn candidates(
     // the same two entities is rarely right, and the verifier already judged the first.
     let mut linked: HashSet<(usize, usize)> = HashSet::new();
     for r in &ir.relations {
-        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str())) {
+        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str()))
+        {
             linked.insert((s, t));
             linked.insert((t, s));
         }
     }
-    let names: Vec<String> = ir.entities.iter().map(|e| norm_name(&entity_name(e))).collect();
+    let names: Vec<String> = ir
+        .entities
+        .iter()
+        .map(|e| norm_name(&entity_name(e)))
+        .collect();
     let mut existing = Vec::new();
     for (k, r) in ir.relations.iter().enumerate() {
         if !verify.contains(&r.relation_type.as_str()) {
             continue;
         }
-        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str())) {
+        if let (Some(&s), Some(&t)) = (idx.get(r.source_id.as_str()), idx.get(r.target_id.as_str()))
+        {
             let (gap, sent) = closest(&mentions[s], &mentions[t], usize::MAX).unwrap_or((0, 0));
             existing.push(PairCandidate {
                 rel_type: r.relation_type.clone(),

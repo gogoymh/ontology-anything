@@ -237,7 +237,7 @@ impl GroundedV16Strategy {
         OntologyIR {
             meta: ExtractionMeta {
                 input_modality: Modality::Text,
-                schema_mode: options.schema_mode.clone(),
+                schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
                 cache_hit: false,
                 provider: ctx.provider.name().to_string(),
@@ -592,39 +592,36 @@ impl GroundedV16Strategy {
         };
 
         // Multilingual English-Glossed state for TypeSafe Jev on non-English Snippets (`RED-FM`)
-        let snip_jev_text: String = if mode == DiscourseMode::Snippet
-            && self.cfg.snip_en_gloss
-            && !text.is_ascii()
-        {
-            let gloss_req = CompletionRequest {
-                modality: Modality::Text,
-                system_prompt: format!(
-                    "[{}]\n{}",
-                    dual_view::PROMPT_VERSION_EN_GLOSS_V16_9,
-                    dual_view::en_gloss_system_prompt()
-                ),
-                user_prompt: format!("Snippet:\n{text}\n"),
-                images: vec![],
-                audio: None,
-                json_schema: None,
-                model_override: Some(FIXED_LLM_MODEL.to_string()),
-                temperature: Some(0.0),
-            };
-            match self.call_llm(gloss_req, &mut ir_a, ctx).await {
-                Some(gloss) if !gloss.trim().is_empty() => {
-                    format!("{text}\n\nEnglish translation:\n{}", gloss.trim())
+        let snip_jev_text: String =
+            if mode == DiscourseMode::Snippet && self.cfg.snip_en_gloss && !text.is_ascii() {
+                let gloss_req = CompletionRequest {
+                    modality: Modality::Text,
+                    system_prompt: format!(
+                        "[{}]\n{}",
+                        dual_view::PROMPT_VERSION_EN_GLOSS_V16_9,
+                        dual_view::en_gloss_system_prompt()
+                    ),
+                    user_prompt: format!("Snippet:\n{text}\n"),
+                    images: vec![],
+                    audio: None,
+                    json_schema: None,
+                    model_override: Some(FIXED_LLM_MODEL.to_string()),
+                    temperature: Some(0.0),
+                };
+                match self.call_llm(gloss_req, &mut ir_a, ctx).await {
+                    Some(gloss) if !gloss.trim().is_empty() => {
+                        format!("{text}\n\nEnglish translation:\n{}", gloss.trim())
+                    }
+                    _ => text.to_string(),
                 }
-                _ => text.to_string(),
-            }
-        } else {
-            text.to_string()
-        };
+            } else {
+                text.to_string()
+            };
 
         // 1. Partition entities into Consensus (A ∩ B) vs Disagreement (only_a, only_b)
         let (consensus, only_a, only_b) = dual_view::partition_entities(&ir_a, &ir_b);
-        let need_ent_jev = thresh.keep_ent_a > 0.0
-            || thresh.drop_none_a <= 1.0
-            || thresh.admit_ent_b <= 1.0;
+        let need_ent_jev =
+            thresh.keep_ent_a > 0.0 || thresh.drop_none_a <= 1.0 || thresh.admit_ent_b <= 1.0;
 
         let mut jev_a = HashMap::new();
         let mut jev_b = HashMap::new();
@@ -863,7 +860,8 @@ impl GroundedV16Strategy {
             snip_jev_text.clone()
         };
 
-        let mut all_rel_keys: Vec<(String, usize, usize)> = rels_a.union(&rels_b).cloned().collect();
+        let mut all_rel_keys: Vec<(String, usize, usize)> =
+            rels_a.union(&rels_b).cloned().collect();
         all_rel_keys.sort();
         let mut jev_rels = if has_hangul && mode == DiscourseMode::Independent {
             HashMap::new()
@@ -883,11 +881,9 @@ impl GroundedV16Strategy {
         };
 
         // Leap 2: Single-Sentence Contrastive Relation Judge on disputed non-Hangul Independent relations!
-        if mode == DiscourseMode::Independent
-            && !has_hangul
-            && self.cfg.ind_sent_rel_judge
-        {
-            let mut disputed_by_sent: BTreeMap<usize, Vec<(String, usize, usize)>> = BTreeMap::new();
+        if mode == DiscourseMode::Independent && !has_hangul && self.cfg.ind_sent_rel_judge {
+            let mut disputed_by_sent: BTreeMap<usize, Vec<(String, usize, usize)>> =
+                BTreeMap::new();
             for rk in &all_rel_keys {
                 if rels_a.contains(rk) != rels_b.contains(rk) {
                     let sidx = decision::share_sentence_window(
@@ -906,7 +902,9 @@ impl GroundedV16Strategy {
                 dual_view::sent_rel_judge_system_prompt()
             );
             for (sidx, group) in disputed_by_sent {
-                let Some(sent) = raw_sents.get(sidx) else { continue };
+                let Some(sent) = raw_sents.get(sidx) else {
+                    continue;
+                };
                 let mut u = format!("Sentence:\n{sent}\n\nDisputed relations (KEEP or DROP):\n");
                 for (k, (rt, si, ti)) in group.iter().enumerate() {
                     u.push_str(&format!(
@@ -1088,7 +1086,6 @@ impl ExtractionStrategy for GroundedV16Strategy {
         backbone::relabel(&mut ir, options, ctx, input.modality);
         Ok(ir)
     }
-
 }
 
 #[cfg(test)]
