@@ -60,6 +60,19 @@ impl EngineConfig {
         if let Ok(v) = std::env::var("OPENROUTER_AUDIO_MODEL") {
             cfg.provider.openrouter.audio_model = v;
         }
+        if let Ok(v) = std::env::var("OPENROUTER_DECISION_MODEL") {
+            if v.trim().is_empty() || v.eq_ignore_ascii_case("off") || v.eq_ignore_ascii_case("none") {
+                cfg.provider.openrouter.decisions_enabled = false;
+            } else {
+                cfg.provider.openrouter.decision_model = v;
+            }
+        }
+        tracing::debug!(
+            text_model = %cfg.provider.openrouter.text_model,
+            decision_model = %cfg.provider.openrouter.decision_model,
+            decisions_enabled = cfg.provider.openrouter.decisions_enabled,
+            "provider models resolved"
+        );
 
         Ok(cfg)
     }
@@ -169,6 +182,11 @@ pub struct OpenRouterConfig {
     pub vision_model: String,
     pub audio_model: String,
     pub fallback_models: Vec<String>,
+    /// System One model for the Decisions API (`/api/alpha/decisions`).
+    pub decision_model: String,
+    /// Set to `false` when the account or gateway has no Decisions API; extraction then
+    /// runs LLM-only instead of failing.
+    pub decisions_enabled: bool,
     pub timeout_secs: u64,
     pub max_retries: usize,
     pub base_backoff_ms: u64,
@@ -187,6 +205,8 @@ impl Default for OpenRouterConfig {
                 "openai/gpt-4o-mini".to_string(),
                 "google/gemini-2.5-flash-lite".to_string(),
             ],
+            decision_model: "typesafe/jev-1.14".to_string(),
+            decisions_enabled: true,
             timeout_secs: 60,
             max_retries: 3,
             base_backoff_ms: 200,

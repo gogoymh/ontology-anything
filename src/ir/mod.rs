@@ -274,15 +274,18 @@ pub enum HeldReason {
     LowAgreement,
     InferredOnly,
     EscalationCap,
+    /// Broke the user's schema (missing required property, cardinality, constraint).
+    SchemaViolation,
 }
 
 impl HeldReason {
-    pub const ALL: [HeldReason; 5] = [
+    pub const ALL: [HeldReason; 6] = [
         HeldReason::EvidenceNotFound,
         HeldReason::TypeConflict,
         HeldReason::LowAgreement,
         HeldReason::InferredOnly,
         HeldReason::EscalationCap,
+        HeldReason::SchemaViolation,
     ];
 
     pub fn as_str(&self) -> &'static str {
@@ -292,6 +295,7 @@ impl HeldReason {
             HeldReason::LowAgreement => "low_agreement",
             HeldReason::InferredOnly => "inferred_only",
             HeldReason::EscalationCap => "escalation_cap",
+            HeldReason::SchemaViolation => "schema_violation",
         }
     }
 }

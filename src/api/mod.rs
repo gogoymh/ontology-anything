@@ -165,6 +165,12 @@ impl OntologyEngine {
             .as_ref()
             .and_then(|p| p.model.clone())
             .unwrap_or_else(|| provider.default_model_for(detected_modality));
+        // A pinned (benchmark) run uses other models than an unpinned one.
+        let model_key = if options.pin_models {
+            format!("{model_key}+pinned")
+        } else {
+            model_key
+        };
 
         let cache_key = ContentCache::compute_key(
             &content_hash,

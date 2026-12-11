@@ -33,7 +33,7 @@ use crate::pipeline::grounded_v15::{
 use crate::pipeline::grounded_v2::{DocStats, Route};
 use crate::pipeline::grounded_v5::borrow_full_text;
 use crate::pipeline::grounded_v7::glean::{self, entity_name};
-use crate::pipeline::{ExtractionStrategy, PipelineContext};
+use crate::pipeline::{backbone, schema_driven, ExtractionStrategy, PipelineContext};
 use crate::preprocess::PreprocessedInput;
 use crate::provider::{
     CompletionRequest, StructuredDecisionAnswer, StructuredDecisionQuestion,
@@ -995,26 +995,9 @@ fn rename_strategy(bytes: Vec<u8>) -> Vec<u8> {
     }
 }
 
-#[async_trait]
-impl ExtractionStrategy for GroundedV16Strategy {
-    fn name(&self) -> &str {
-        NAME
-    }
-
-    async fn extract_json_direct(
-        &self,
-        input: &PreprocessedInput,
-        options: &ExtractionOptions,
-        ctx: &PipelineContext,
-    ) -> Result<Option<Vec<u8>>> {
-        Ok(self
-            .v15
-            .extract_json_direct(input, options, ctx)
-            .await?
-            .map(rename_strategy))
-    }
-
-    async fn extract(
+impl GroundedV16Strategy {
+    /// The benchmark-tuned regimes (see the module docs), on the routed backbone.
+    pub(crate) async fn extract_tuned(
         &self,
         input: &PreprocessedInput,
         options: &ExtractionOptions,
@@ -1065,6 +1048,47 @@ impl ExtractionStrategy for GroundedV16Strategy {
         ir.meta.extraction_strategy = NAME.to_string();
         Ok(ir)
     }
+}
+
+#[async_trait]
+impl ExtractionStrategy for GroundedV16Strategy {
+    fn name(&self) -> &str {
+        NAME
+    }
+
+    async fn extract_json_direct(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<Option<Vec<u8>>> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return Ok(None);
+        }
+        Ok(self
+            .v15
+            .extract_json_direct(input, options, ctx)
+            .await?
+            .map(rename_strategy)
+            .map(|b| backbone::relabel_bytes(b, options, ctx, input.modality)))
+    }
+
+    async fn extract(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<OntologyIR> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return schema_driven::extract(input, options, ctx, NAME).await;
+        }
+        let mut ir = self.extract_tuned(input, options, ctx).await?;
+        backbone::relabel(&mut ir, options, ctx, input.modality);
+        Ok(ir)
+    }
+
 }
 
 #[cfg(test)]

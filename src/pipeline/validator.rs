@@ -1,9 +1,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use crate::ir::{Entity, Relation};
-use crate::schema::{EntityTypeDef, OntologySchema, RelationTypeDef, SchemaMode};
+use crate::schema::{
+    Cardinality, ConstraintKind, EntityTypeDef, OntologySchema, PropertyDef, RelationTypeDef,
+    SchemaConstraint, SchemaMode,
+};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ValidationViolation {
@@ -13,8 +16,18 @@ pub struct ValidationViolation {
     pub message: String,
 }
 
-/// Deterministic O(V + E) validator checking entity types, required properties,
-/// property types/enums, dangling edges, and relation source/target constraints.
+fn violation(kind: &str, id: &str, code: &str, message: String) -> ValidationViolation {
+    ValidationViolation {
+        item_kind: kind.to_string(),
+        item_id: id.to_string(),
+        code: code.to_string(),
+        message,
+    }
+}
+
+/// Deterministic O(V + E) validator. Checks entity and relation types, required
+/// properties, property types and enums on entities *and* relations, dangling edges,
+/// relation source/target types, relation cardinality and every `SchemaConstraint`.
 pub fn validate_graph(
     schema: &OntologySchema,
     mode: SchemaMode,
@@ -41,60 +54,24 @@ pub fn validate_graph(
         entity_type_by_id.insert(ent.id.as_str(), ent.entity_type.as_str());
 
         if let Some(def) = entity_defs.get(ent.entity_type.as_str()) {
-            for (prop_name, prop_def) in &def.properties {
-                match ent.properties.get(prop_name) {
-                    None | Some(Value::Null) if prop_def.required => {
-                        violations.push(ValidationViolation {
-                            item_kind: "entity".to_string(),
-                            item_id: ent.id.clone(),
-                            code: "MISSING_REQUIRED_PROPERTY".to_string(),
-                            message: format!(
-                                "entity '{}' of type '{}' is missing required property '{}'",
-                                ent.id, ent.entity_type, prop_name
-                            ),
-                        });
-                    }
-                    Some(val) if !val.is_null() => {
-                        if !value_matches_type(val, &prop_def.prop_type) {
-                            violations.push(ValidationViolation {
-                                item_kind: "entity".to_string(),
-                                item_id: ent.id.clone(),
-                                code: "PROPERTY_TYPE_MISMATCH".to_string(),
-                                message: format!(
-                                    "entity '{}' property '{}' expected type '{}' but got {}",
-                                    ent.id, prop_name, prop_def.prop_type, val
-                                ),
-                            });
-                        }
-                        if let Some(ref allowed) = prop_def.enum_values {
-                            if let Some(s) = val.as_str() {
-                                if !allowed.iter().any(|a| a == s) {
-                                    violations.push(ValidationViolation {
-                                        item_kind: "entity".to_string(),
-                                        item_id: ent.id.clone(),
-                                        code: "ENUM_VIOLATION".to_string(),
-                                        message: format!(
-                                            "entity '{}' property '{}' value '{}' not in allowed enum {:?}",
-                                            ent.id, prop_name, s, allowed
-                                        ),
-                                    });
-                                }
-                            }
-                        }
-                    }
-                    _ => {}
-                }
-            }
+            check_properties(
+                "entity",
+                &ent.id,
+                &ent.entity_type,
+                &def.properties,
+                &ent.properties,
+                &mut violations,
+            );
         } else if mode == SchemaMode::Strict {
-            violations.push(ValidationViolation {
-                item_kind: "entity".to_string(),
-                item_id: ent.id.clone(),
-                code: "UNKNOWN_ENTITY_TYPE".to_string(),
-                message: format!(
+            violations.push(violation(
+                "entity",
+                &ent.id,
+                "UNKNOWN_ENTITY_TYPE",
+                format!(
                     "entity '{}' has type '{}' which is not defined in strict schema",
                     ent.id, ent.entity_type
                 ),
-            });
+            ));
         }
     }
 
@@ -103,61 +80,410 @@ pub fn validate_graph(
         let src_type = entity_type_by_id.get(rel.source_id.as_str()).copied();
         let dst_type = entity_type_by_id.get(rel.target_id.as_str()).copied();
 
-        if src_type.is_none() || dst_type.is_none() {
-            violations.push(ValidationViolation {
-                item_kind: "relation".to_string(),
-                item_id: rel.id.clone(),
-                code: "DANGLING_EDGE".to_string(),
-                message: format!(
+        let (Some(st), Some(dt)) = (src_type, dst_type) else {
+            violations.push(violation(
+                "relation",
+                &rel.id,
+                "DANGLING_EDGE",
+                format!(
                     "relation '{}' references missing entity (source='{}', target='{}')",
                     rel.id, rel.source_id, rel.target_id
                 ),
-            });
+            ));
             continue;
-        }
+        };
 
         if let Some(def) = relation_defs.get(rel.relation_type.as_str()) {
-            let st = src_type.unwrap();
-            let dt = dst_type.unwrap();
             if def.source != "*" && def.source != st {
-                violations.push(ValidationViolation {
-                    item_kind: "relation".to_string(),
-                    item_id: rel.id.clone(),
-                    code: "INVALID_RELATION_SOURCE".to_string(),
-                    message: format!(
+                violations.push(violation(
+                    "relation",
+                    &rel.id,
+                    "INVALID_RELATION_SOURCE",
+                    format!(
                         "relation '{}' of type '{}' expects source type '{}' but got '{}'",
                         rel.id, rel.relation_type, def.source, st
                     ),
-                });
+                ));
             }
             if def.target != "*" && def.target != dt {
-                violations.push(ValidationViolation {
-                    item_kind: "relation".to_string(),
-                    item_id: rel.id.clone(),
-                    code: "INVALID_RELATION_TARGET".to_string(),
-                    message: format!(
+                violations.push(violation(
+                    "relation",
+                    &rel.id,
+                    "INVALID_RELATION_TARGET",
+                    format!(
                         "relation '{}' of type '{}' expects target type '{}' but got '{}'",
                         rel.id, rel.relation_type, def.target, dt
                     ),
-                });
+                ));
             }
+            check_properties(
+                "relation",
+                &rel.id,
+                &rel.relation_type,
+                &def.properties,
+                &rel.properties,
+                &mut violations,
+            );
         } else if mode == SchemaMode::Strict {
-            violations.push(ValidationViolation {
-                item_kind: "relation".to_string(),
-                item_id: rel.id.clone(),
-                code: "UNKNOWN_RELATION_TYPE".to_string(),
-                message: format!(
+            violations.push(violation(
+                "relation",
+                &rel.id,
+                "UNKNOWN_RELATION_TYPE",
+                format!(
                     "relation '{}' has type '{}' which is not defined in strict schema",
                     rel.id, rel.relation_type
                 ),
-            });
+            ));
         }
+    }
+
+    check_cardinality(schema, relations, &mut violations);
+    for c in &schema.constraints {
+        check_constraint(c, entities, relations, &mut violations);
     }
 
     violations
 }
 
-fn value_matches_type(val: &Value, prop_type: &str) -> bool {
+fn check_properties(
+    kind: &str,
+    id: &str,
+    type_name: &str,
+    defs: &BTreeMap<String, PropertyDef>,
+    props: &BTreeMap<String, Value>,
+    out: &mut Vec<ValidationViolation>,
+) {
+    for (prop_name, prop_def) in defs {
+        match props.get(prop_name) {
+            None | Some(Value::Null) if prop_def.required => {
+                out.push(violation(
+                    kind,
+                    id,
+                    "MISSING_REQUIRED_PROPERTY",
+                    format!(
+                        "{kind} '{id}' of type '{type_name}' is missing required property '{prop_name}'"
+                    ),
+                ));
+            }
+            Some(val) if !val.is_null() => {
+                if !value_matches_type(val, &prop_def.prop_type) {
+                    out.push(violation(
+                        kind,
+                        id,
+                        "PROPERTY_TYPE_MISMATCH",
+                        format!(
+                            "{kind} '{id}' property '{prop_name}' expected type '{}' but got {val}",
+                            prop_def.prop_type
+                        ),
+                    ));
+                }
+                if let Some(ref allowed) = prop_def.enum_values {
+                    if !enum_allows(allowed, val) {
+                        out.push(violation(
+                            kind,
+                            id,
+                            "ENUM_VIOLATION",
+                            format!(
+                                "{kind} '{id}' property '{prop_name}' value {val} not in allowed enum {allowed:?}"
+                            ),
+                        ));
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+fn enum_allows(allowed: &[String], val: &Value) -> bool {
+    match val {
+        Value::String(s) => allowed.iter().any(|a| a == s),
+        Value::Array(items) => items.iter().all(|v| enum_allows(allowed, v)),
+        other => allowed.iter().any(|a| *a == other.to_string()),
+    }
+}
+
+fn check_cardinality(
+    schema: &OntologySchema,
+    relations: &[Relation],
+    out: &mut Vec<ValidationViolation>,
+) {
+    let mut cards: HashMap<&str, Option<Cardinality>> = HashMap::new();
+    // (relation type, source) -> distinct targets; (relation type, target) -> distinct sources
+    let mut by_source: HashMap<(&str, &str), Vec<&Relation>> = HashMap::new();
+    let mut by_target: HashMap<(&str, &str), Vec<&Relation>> = HashMap::new();
+    for rel in relations {
+        let card = *cards
+            .entry(rel.relation_type.as_str())
+            .or_insert_with(|| schema.cardinality_of(&rel.relation_type));
+        let Some(card) = card else { continue };
+        if card.single_target() {
+            by_source
+                .entry((rel.relation_type.as_str(), rel.source_id.as_str()))
+                .or_default()
+                .push(rel);
+        }
+        if card.single_source() {
+            by_target
+                .entry((rel.relation_type.as_str(), rel.target_id.as_str()))
+                .or_default()
+                .push(rel);
+        }
+    }
+    let mut report = |groups: HashMap<(&str, &str), Vec<&Relation>>, side: &str| {
+        let mut groups: Vec<_> = groups.into_iter().collect();
+        groups.sort_by(|a, b| a.0.cmp(&b.0));
+        for ((rt, end), rels) in groups {
+            let distinct = |r: &&Relation| {
+                if side == "source" {
+                    r.target_id.clone()
+                } else {
+                    r.source_id.clone()
+                }
+            };
+            let mut others: Vec<String> = rels.iter().map(distinct).collect();
+            others.sort();
+            others.dedup();
+            if others.len() <= 1 {
+                continue;
+            }
+            for rel in rels.iter().skip(1) {
+                out.push(violation(
+                    "relation",
+                    &rel.id,
+                    "CARDINALITY_VIOLATION",
+                    format!(
+                        "relation type '{rt}' allows one edge per {side} but {side} '{end}' has {}",
+                        others.len()
+                    ),
+                ));
+            }
+        }
+    };
+    report(by_source, "source");
+    report(by_target, "target");
+}
+
+/// Items an entity/relation constraint applies to: `(kind, id, properties)`.
+fn items_of<'a>(
+    ty: &str,
+    entities: &'a [Entity],
+    relations: &'a [Relation],
+) -> Vec<(&'static str, &'a str, &'a BTreeMap<String, Value>)> {
+    let mut v: Vec<(&'static str, &'a str, &'a BTreeMap<String, Value>)> = entities
+        .iter()
+        .filter(|e| e.entity_type == ty)
+        .map(|e| ("entity", e.id.as_str(), &e.properties))
+        .collect();
+    v.extend(
+        relations
+            .iter()
+            .filter(|r| r.relation_type == ty)
+            .map(|r| ("relation", r.id.as_str(), &r.properties)),
+    );
+    v
+}
+
+fn check_constraint(
+    c: &SchemaConstraint,
+    entities: &[Entity],
+    relations: &[Relation],
+    out: &mut Vec<ValidationViolation>,
+) {
+    let Some(kind) = ConstraintKind::parse(&c.kind) else {
+        return;
+    };
+    let (ty, _) = c.split_target();
+    let prop = c.property();
+    match kind {
+        ConstraintKind::Unique => {
+            let Some(p) = prop else { return };
+            let mut seen: HashMap<String, &str> = HashMap::new();
+            for (k, id, props) in items_of(ty, entities, relations) {
+                let Some(v) = props.get(p).filter(|v| !v.is_null()) else {
+                    continue;
+                };
+                let key = unique_key(v);
+                if let Some(first) = seen.get(&key) {
+                    out.push(violation(
+                        k,
+                        id,
+                        "CONSTRAINT_UNIQUE",
+                        format!("'{ty}.{p}' value {v} is also used by '{first}'"),
+                    ));
+                } else {
+                    seen.insert(key, id);
+                }
+            }
+        }
+        ConstraintKind::Required => {
+            let Some(p) = prop else { return };
+            for (k, id, props) in items_of(ty, entities, relations) {
+                if props.get(p).is_none_or(Value::is_null) {
+                    out.push(violation(
+                        k,
+                        id,
+                        "CONSTRAINT_REQUIRED",
+                        format!("{k} '{id}' of type '{ty}' is missing required '{p}'"),
+                    ));
+                }
+            }
+        }
+        ConstraintKind::Enum => {
+            let Some(p) = prop else { return };
+            let allowed: Vec<String> = c
+                .params
+                .get("values")
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .map(|v| {
+                            v.as_str()
+                                .map(str::to_string)
+                                .unwrap_or_else(|| v.to_string())
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            for (k, id, props) in items_of(ty, entities, relations) {
+                if let Some(v) = props.get(p).filter(|v| !v.is_null()) {
+                    if !enum_allows(&allowed, v) {
+                        out.push(violation(
+                            k,
+                            id,
+                            "CONSTRAINT_ENUM",
+                            format!("'{ty}.{p}' value {v} not in {allowed:?}"),
+                        ));
+                    }
+                }
+            }
+        }
+        ConstraintKind::Range => {
+            let Some(p) = prop else { return };
+            for (k, id, props) in items_of(ty, entities, relations) {
+                if let Some(v) = props.get(p).filter(|v| !v.is_null()) {
+                    if !in_range(v, c.params.get("min"), c.params.get("max")) {
+                        out.push(violation(
+                            k,
+                            id,
+                            "CONSTRAINT_RANGE",
+                            format!(
+                                "'{ty}.{p}' value {v} outside range [{}, {}]",
+                                c.params.get("min").unwrap_or(&Value::Null),
+                                c.params.get("max").unwrap_or(&Value::Null)
+                            ),
+                        ));
+                    }
+                }
+            }
+        }
+        ConstraintKind::Pattern => {
+            let Some(p) = prop else { return };
+            let Some(re) = c
+                .params
+                .get("pattern")
+                .and_then(Value::as_str)
+                .and_then(|s| regex::Regex::new(s).ok())
+            else {
+                return;
+            };
+            for (k, id, props) in items_of(ty, entities, relations) {
+                if let Some(v) = props.get(p).filter(|v| !v.is_null()) {
+                    let s = v
+                        .as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| v.to_string());
+                    if !re.is_match(&s) {
+                        out.push(violation(
+                            k,
+                            id,
+                            "CONSTRAINT_PATTERN",
+                            format!("'{ty}.{p}' value {v} does not match /{}/", re.as_str()),
+                        ));
+                    }
+                }
+            }
+        }
+        // Checked once per relation type in `check_cardinality`.
+        ConstraintKind::Cardinality => {}
+        ConstraintKind::Irreflexive => {
+            for r in relations.iter().filter(|r| r.relation_type == ty) {
+                if r.source_id == r.target_id {
+                    out.push(violation(
+                        "relation",
+                        &r.id,
+                        "CONSTRAINT_IRREFLEXIVE",
+                        format!(
+                            "relation '{}' of type '{ty}' links '{}' to itself",
+                            r.id, r.source_id
+                        ),
+                    ));
+                }
+            }
+        }
+        ConstraintKind::RelationCount => {
+            let Some(rel) = c.params.get("relation").and_then(Value::as_str) else {
+                return;
+            };
+            let incoming = c.params.get("direction").and_then(Value::as_str) == Some("in");
+            let min = c.params.get("min").and_then(Value::as_u64);
+            let max = c.params.get("max").and_then(Value::as_u64);
+            let mut counts: HashMap<&str, u64> = HashMap::new();
+            for r in relations.iter().filter(|r| r.relation_type == rel) {
+                let end = if incoming { &r.target_id } else { &r.source_id };
+                *counts.entry(end.as_str()).or_default() += 1;
+            }
+            for e in entities.iter().filter(|e| e.entity_type == ty) {
+                let n = counts.get(e.id.as_str()).copied().unwrap_or(0);
+                let low = min.is_some_and(|m| n < m);
+                let high = max.is_some_and(|m| n > m);
+                if low || high {
+                    out.push(violation(
+                        "entity",
+                        &e.id,
+                        "CONSTRAINT_RELATION_COUNT",
+                        format!(
+                            "entity '{}' of type '{ty}' has {n} '{rel}' edges ({}), allowed {}..={}",
+                            e.id,
+                            if incoming { "in" } else { "out" },
+                            min.map(|m| m.to_string()).unwrap_or_else(|| "0".into()),
+                            max.map(|m| m.to_string()).unwrap_or_else(|| "∞".into())
+                        ),
+                    ));
+                }
+            }
+        }
+    }
+}
+
+fn unique_key(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.trim().to_lowercase(),
+        other => other.to_string(),
+    }
+}
+
+/// Numbers compare numerically; strings (e.g. ISO dates) compare lexicographically.
+pub(crate) fn in_range(v: &Value, min: Option<&Value>, max: Option<&Value>) -> bool {
+    let ok = |bound: &Value, cmp: fn(std::cmp::Ordering) -> bool| -> bool {
+        match (v, bound) {
+            (Value::Number(a), Value::Number(b)) => match (a.as_f64(), b.as_f64()) {
+                (Some(a), Some(b)) => a.partial_cmp(&b).map(cmp).unwrap_or(false),
+                _ => true,
+            },
+            (Value::String(a), Value::String(b)) => cmp(a.as_str().cmp(b.as_str())),
+            (Value::String(a), Value::Number(b)) => match (a.trim().parse::<f64>(), b.as_f64()) {
+                (Ok(a), Some(b)) => a.partial_cmp(&b).map(cmp).unwrap_or(false),
+                _ => false,
+            },
+            _ => true,
+        }
+    };
+    min.is_none_or(|m| m.is_null() || ok(m, |o| o != std::cmp::Ordering::Less))
+        && max.is_none_or(|m| m.is_null() || ok(m, |o| o != std::cmp::Ordering::Greater))
+}
+
+pub(crate) fn value_matches_type(val: &Value, prop_type: &str) -> bool {
     if prop_type.starts_with("ref:") {
         return val.is_string();
     }
@@ -169,5 +495,201 @@ fn value_matches_type(val: &Value, prop_type: &str) -> bool {
         "array" => val.is_array(),
         "object" => val.is_object(),
         _ => true,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn ent(id: &str, ty: &str, props: Value) -> Entity {
+        serde_json::from_value(json!({"id": id, "type": ty, "properties": props})).unwrap()
+    }
+    fn rel(id: &str, ty: &str, s: &str, t: &str, props: Value) -> Relation {
+        serde_json::from_value(
+            json!({"id": id, "type": ty, "source_id": s, "target_id": t, "properties": props}),
+        )
+        .unwrap()
+    }
+
+    fn shop_schema() -> OntologySchema {
+        serde_json::from_value(json!({
+            "entity_types": [
+                {"name": "Order", "properties": {"order_id": {"type": "string", "required": true}}},
+                {"name": "Product", "properties": {
+                    "name": {"type": "string", "required": true},
+                    "sku": {"type": "string"},
+                    "price": {"type": "number"},
+                    "status": {"type": "string", "enum_values": ["active", "discontinued"]}
+                }},
+                {"name": "Customer", "properties": {"name": {"type": "string", "required": true}}}
+            ],
+            "relation_types": [
+                {"name": "CONTAINS", "source": "Order", "target": "Product",
+                 "properties": {"quantity": {"type": "integer", "required": true},
+                                "unit": {"type": "string", "enum_values": ["pcs", "box"]}}},
+                {"name": "PLACED_BY", "source": "Order", "target": "Customer", "cardinality": "many_to_one"},
+                {"name": "REPLACES", "source": "Product", "target": "Product"}
+            ],
+            "constraints": [
+                {"kind": "unique", "target": "Product.sku"},
+                {"kind": "range", "target": "Product.price", "params": {"min": 0}},
+                {"kind": "pattern", "target": "Order.order_id", "params": {"pattern": "^ORD-\\d+$"}},
+                {"kind": "irreflexive", "target": "REPLACES"},
+                {"kind": "relation_count", "target": "Order", "params": {"relation": "CONTAINS", "min": 1}}
+            ]
+        }))
+        .unwrap()
+    }
+
+    fn codes(v: &[ValidationViolation]) -> Vec<&str> {
+        let mut c: Vec<&str> = v.iter().map(|v| v.code.as_str()).collect();
+        c.sort();
+        c
+    }
+
+    #[test]
+    fn schema_with_constraints_and_cardinality_validates() {
+        shop_schema().validate().unwrap();
+        let mut bad = shop_schema();
+        bad.relation_types[1].cardinality = Some("sometimes".into());
+        assert!(bad.validate().is_err());
+        let mut bad = shop_schema();
+        bad.constraints[0].kind = "frobnicate".into();
+        assert!(bad.validate().is_err());
+        let mut bad = shop_schema();
+        bad.constraints[2].params = json!({"pattern": "("});
+        assert!(bad.validate().is_err());
+        let mut bad = shop_schema();
+        bad.constraints[0].target = "Ghost.sku".into();
+        assert!(bad.validate().is_err());
+    }
+
+    #[test]
+    fn clean_graph_has_no_violations() {
+        let s = shop_schema();
+        let ents = vec![
+            ent("o1", "Order", json!({"order_id": "ORD-1"})),
+            ent(
+                "p1",
+                "Product",
+                json!({"name": "Desk", "sku": "D-1", "price": 99.5, "status": "active"}),
+            ),
+            ent("c1", "Customer", json!({"name": "Ann"})),
+        ];
+        let rels = vec![
+            rel(
+                "r1",
+                "CONTAINS",
+                "o1",
+                "p1",
+                json!({"quantity": 2, "unit": "pcs"}),
+            ),
+            rel("r2", "PLACED_BY", "o1", "c1", json!({})),
+        ];
+        let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
+        assert!(v.is_empty(), "{v:?}");
+    }
+
+    #[test]
+    fn flags_relation_properties_cardinality_and_constraints() {
+        let s = shop_schema();
+        let ents = vec![
+            ent("o1", "Order", json!({"order_id": "12"})),
+            ent("o2", "Order", json!({"order_id": "ORD-2"})),
+            ent(
+                "p1",
+                "Product",
+                json!({"name": "Desk", "sku": "D-1", "price": -1}),
+            ),
+            ent(
+                "p2",
+                "Product",
+                json!({"name": "Desk v2", "sku": "d-1", "status": "gone"}),
+            ),
+            ent("c1", "Customer", json!({"name": "Ann"})),
+            ent("c2", "Customer", json!({"name": "Bob"})),
+        ];
+        let rels = vec![
+            rel(
+                "r1",
+                "CONTAINS",
+                "o1",
+                "p1",
+                json!({"quantity": "two", "unit": "crate"}),
+            ),
+            rel("r2", "CONTAINS", "o1", "p2", json!({})),
+            rel("r3", "PLACED_BY", "o1", "c1", json!({})),
+            rel("r4", "PLACED_BY", "o1", "c2", json!({})),
+            rel("r5", "REPLACES", "p1", "p1", json!({})),
+        ];
+        let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
+        assert_eq!(
+            codes(&v),
+            vec![
+                "CARDINALITY_VIOLATION",
+                "CONSTRAINT_IRREFLEXIVE",
+                "CONSTRAINT_PATTERN",
+                "CONSTRAINT_RANGE",
+                "CONSTRAINT_RELATION_COUNT",
+                "CONSTRAINT_UNIQUE",
+                "ENUM_VIOLATION",
+                "ENUM_VIOLATION",
+                "MISSING_REQUIRED_PROPERTY",
+                "PROPERTY_TYPE_MISMATCH",
+            ],
+            "{v:#?}"
+        );
+        let card = v
+            .iter()
+            .find(|x| x.code == "CARDINALITY_VIOLATION")
+            .unwrap();
+        assert_eq!(card.item_id, "r4");
+        let count = v
+            .iter()
+            .find(|x| x.code == "CONSTRAINT_RELATION_COUNT")
+            .unwrap();
+        assert_eq!(count.item_id, "o2");
+        let missing = v
+            .iter()
+            .find(|x| x.code == "MISSING_REQUIRED_PROPERTY")
+            .unwrap();
+        assert_eq!(
+            (missing.item_kind.as_str(), missing.item_id.as_str()),
+            ("relation", "r2")
+        );
+    }
+
+    #[test]
+    fn cardinality_parses_common_spellings() {
+        assert_eq!(
+            Cardinality::parse("One-To-Many"),
+            Some(Cardinality::OneToMany)
+        );
+        assert_eq!(Cardinality::parse("N:1"), Some(Cardinality::ManyToOne));
+        assert_eq!(Cardinality::parse("1:1"), Some(Cardinality::OneToOne));
+        assert_eq!(Cardinality::parse("many"), None);
+    }
+
+    #[test]
+    fn one_to_one_flags_both_sides() {
+        let s: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{"name": "Person"}, {"name": "Passport"}],
+            "relation_types": [{"name": "HOLDS", "source": "Person", "target": "Passport", "cardinality": "one_to_one"}]
+        }))
+        .unwrap();
+        let ents = vec![
+            ent("a", "Person", json!({})),
+            ent("b", "Person", json!({})),
+            ent("x", "Passport", json!({})),
+        ];
+        let rels = vec![
+            rel("r1", "HOLDS", "a", "x", json!({})),
+            rel("r2", "HOLDS", "b", "x", json!({})),
+        ];
+        let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
+        assert_eq!(codes(&v), vec!["CARDINALITY_VIOLATION"]);
+        assert_eq!(v[0].item_id, "r2");
     }
 }

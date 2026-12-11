@@ -1,3 +1,4 @@
+pub mod backbone;
 pub mod grounded_v2;
 pub mod grounded_v3;
 pub mod grounded_v4;
@@ -16,6 +17,7 @@ pub mod grounded_v16;
 pub mod grounded_v17;
 pub mod map_reduce_v1;
 pub mod resolver;
+pub mod schema_driven;
 pub mod validator;
 
 use async_trait::async_trait;
@@ -31,6 +33,7 @@ use crate::preprocess::{MultimodalChunk, PreprocessedInput};
 use crate::provider::ModelProvider;
 use crate::schema::{ExtractionOptions, OntologySchema, SchemaMode};
 
+#[derive(Clone)]
 pub struct PipelineContext {
     pub provider: Arc<dyn ModelProvider>,
     pub ai_semaphore: Arc<Semaphore>,

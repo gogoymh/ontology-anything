@@ -58,6 +58,11 @@ pub struct ExtractionOptions {
     pub ontology_schema: Option<OntologySchema>,
     pub source_title: Option<String>,
     pub source_author: Option<String>,
+    /// Pins the benchmark backbone (`google/gemini-3-flash-preview` + `typesafe/jev-1.14`)
+    /// and the benchmark-tuned regimes for reproducible runs. Off by default, so the
+    /// requested `provider.model` and the configured models are used.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub pin_models: bool,
 }
 
 impl Default for ExtractionOptions {
@@ -70,6 +75,7 @@ impl Default for ExtractionOptions {
             ontology_schema: None,
             source_title: None,
             source_author: None,
+            pin_models: false,
         }
     }
 }
@@ -216,9 +222,144 @@ impl OntologySchema {
                     rt.name, rt.target
                 )));
             }
+            if let Some(ref c) = rt.cardinality {
+                if Cardinality::parse(c).is_none() {
+                    return Err(EngineError::InvalidSchema(format!(
+                        "relation '{}' has unsupported cardinality '{}' (use one_to_one, one_to_many, many_to_one or many_to_many)",
+                        rt.name, c
+                    )));
+                }
+            }
+            for (prop_name, prop_def) in &rt.properties {
+                if prop_name.trim().is_empty() {
+                    return Err(EngineError::InvalidSchema(format!(
+                        "empty property name in relation type '{}'",
+                        rt.name
+                    )));
+                }
+                if !is_valid_property_type(&prop_def.prop_type) {
+                    return Err(EngineError::InvalidSchema(format!(
+                        "unsupported property type '{}' on '{}.{}'",
+                        prop_def.prop_type, rt.name, prop_name
+                    )));
+                }
+            }
+        }
+
+        for c in &self.constraints {
+            self.check_constraint(c, &entity_names, &rel_names)?;
         }
 
         Ok(())
+    }
+
+    fn check_constraint(
+        &self,
+        c: &SchemaConstraint,
+        entity_names: &HashSet<String>,
+        rel_names: &HashSet<String>,
+    ) -> Result<()> {
+        let bad = |why: String| {
+            Err(EngineError::InvalidSchema(format!(
+                "constraint '{}' on '{}': {why}",
+                c.kind, c.target
+            )))
+        };
+        let Some(kind) = ConstraintKind::parse(&c.kind) else {
+            return bad(format!(
+                "unsupported kind (use one of {})",
+                ConstraintKind::NAMES.join(", ")
+            ));
+        };
+        let (ty, prop) = c.split_target();
+        let is_entity = entity_names.contains(ty);
+        let is_rel = rel_names.contains(ty);
+        if !is_entity && !is_rel {
+            return bad(format!("unknown entity or relation type '{ty}'"));
+        }
+        let needs_prop = matches!(
+            kind,
+            ConstraintKind::Unique
+                | ConstraintKind::Required
+                | ConstraintKind::Enum
+                | ConstraintKind::Range
+                | ConstraintKind::Pattern
+        );
+        if needs_prop && c.property().is_none() && prop.is_none() {
+            return bad("needs a property: target `Type.property` or params.property".into());
+        }
+        match kind {
+            ConstraintKind::Enum => {
+                if c.params.get("values").and_then(Value::as_array).is_none() {
+                    return bad("params.values must be an array".into());
+                }
+            }
+            ConstraintKind::Range => {
+                if c.params.get("min").is_none() && c.params.get("max").is_none() {
+                    return bad("params needs min and/or max".into());
+                }
+            }
+            ConstraintKind::Pattern => {
+                let Some(p) = c.params.get("pattern").and_then(Value::as_str) else {
+                    return bad("params.pattern must be a string".into());
+                };
+                if let Err(e) = regex::Regex::new(p) {
+                    return bad(format!("invalid pattern: {e}"));
+                }
+            }
+            ConstraintKind::Cardinality => {
+                if !is_rel {
+                    return bad("target must be a relation type".into());
+                }
+                let raw = c.params.get("cardinality").and_then(Value::as_str);
+                if raw.and_then(Cardinality::parse).is_none() {
+                    return bad("params.cardinality must be one_to_one, one_to_many, many_to_one or many_to_many".into());
+                }
+            }
+            ConstraintKind::Irreflexive => {
+                if !is_rel {
+                    return bad("target must be a relation type".into());
+                }
+            }
+            ConstraintKind::RelationCount => {
+                if !is_entity {
+                    return bad("target must be an entity type".into());
+                }
+                let rel = c.params.get("relation").and_then(Value::as_str);
+                match rel {
+                    Some(r) if rel_names.contains(r) => {}
+                    _ => return bad("params.relation must name a relation type".into()),
+                }
+                if c.params.get("min").and_then(Value::as_u64).is_none()
+                    && c.params.get("max").and_then(Value::as_u64).is_none()
+                {
+                    return bad("params needs integer min and/or max".into());
+                }
+                if let Some(d) = c.params.get("direction").and_then(Value::as_str) {
+                    if !matches!(d, "out" | "in") {
+                        return bad("params.direction must be 'out' or 'in'".into());
+                    }
+                }
+            }
+            ConstraintKind::Unique | ConstraintKind::Required => {}
+        }
+        Ok(())
+    }
+
+    /// Relation cardinality, from `RelationTypeDef.cardinality` or a `cardinality` constraint.
+    pub fn cardinality_of(&self, relation: &str) -> Option<Cardinality> {
+        self.constraints
+            .iter()
+            .filter(|c| ConstraintKind::parse(&c.kind) == Some(ConstraintKind::Cardinality))
+            .filter(|c| c.target == relation)
+            .find_map(|c| c.params.get("cardinality").and_then(Value::as_str).and_then(Cardinality::parse))
+            .or_else(|| {
+                self.relation_types
+                    .iter()
+                    .find(|r| r.name == relation)
+                    .and_then(|r| r.cardinality.as_deref())
+                    .and_then(Cardinality::parse)
+            })
     }
 
     pub fn canonical_hash(&self) -> String {
@@ -307,6 +448,121 @@ impl OntologySchema {
             "required": ["entities", "relations"],
             "properties": Value::Object(root_props)
         })
+    }
+}
+
+/// How many edges of one relation type an entity may have on each side.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Cardinality {
+    OneToOne,
+    /// Each source has at most one target (e.g. `Order -PLACED_BY-> Customer`).
+    ManyToOne,
+    /// Each target has at most one source (e.g. `Customer -PLACED-> Order`).
+    OneToMany,
+    ManyToMany,
+}
+
+impl Cardinality {
+    pub fn parse(raw: &str) -> Option<Self> {
+        let k: String = raw
+            .trim()
+            .to_lowercase()
+            .chars()
+            .map(|c| if c == '-' || c == ' ' { '_' } else { c })
+            .collect();
+        Some(match k.as_str() {
+            "one_to_one" | "1:1" | "1_1" | "1..1" => Self::OneToOne,
+            "many_to_one" | "n:1" | "m:1" | "*:1" | "n_1" => Self::ManyToOne,
+            "one_to_many" | "1:n" | "1:m" | "1:*" | "1_n" => Self::OneToMany,
+            "many_to_many" | "n:m" | "m:n" | "n:n" | "*:*" | "n_m" => Self::ManyToMany,
+            _ => return None,
+        })
+    }
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::OneToOne => "one_to_one",
+            Self::ManyToOne => "many_to_one",
+            Self::OneToMany => "one_to_many",
+            Self::ManyToMany => "many_to_many",
+        }
+    }
+
+    /// At most one target per source.
+    pub fn single_target(&self) -> bool {
+        matches!(self, Self::OneToOne | Self::ManyToOne)
+    }
+
+    /// At most one source per target.
+    pub fn single_source(&self) -> bool {
+        matches!(self, Self::OneToOne | Self::OneToMany)
+    }
+}
+
+/// Supported `SchemaConstraint.kind` values.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConstraintKind {
+    /// `Type.prop` values are unique among items of that type.
+    Unique,
+    /// `Type.prop` must be present.
+    Required,
+    /// `Type.prop` is one of `params.values`.
+    Enum,
+    /// `Type.prop` lies in `[params.min, params.max]` (numbers, or ISO dates as strings).
+    Range,
+    /// `Type.prop` matches the regular expression `params.pattern`.
+    Pattern,
+    /// Relation `target` follows `params.cardinality`.
+    Cardinality,
+    /// Relation `target` never links an entity to itself.
+    Irreflexive,
+    /// Entities of type `target` have `params.min..=params.max` edges of `params.relation`
+    /// (`params.direction`: `out` (default) or `in`).
+    RelationCount,
+}
+
+impl ConstraintKind {
+    pub const NAMES: [&'static str; 8] = [
+        "unique",
+        "required",
+        "enum",
+        "range",
+        "pattern",
+        "cardinality",
+        "irreflexive",
+        "relation_count",
+    ];
+
+    pub fn parse(raw: &str) -> Option<Self> {
+        Some(match raw.trim().to_lowercase().replace('-', "_").as_str() {
+            "unique" => Self::Unique,
+            "required" | "not_null" => Self::Required,
+            "enum" | "one_of" => Self::Enum,
+            "range" | "min_max" => Self::Range,
+            "pattern" | "regex" => Self::Pattern,
+            "cardinality" => Self::Cardinality,
+            "irreflexive" | "no_self_loop" => Self::Irreflexive,
+            "relation_count" | "min_relations" | "max_relations" => Self::RelationCount,
+            _ => return None,
+        })
+    }
+}
+
+impl SchemaConstraint {
+    /// `Type.prop` -> (`Type`, Some(`prop`)); `Type` -> (`Type`, None).
+    pub fn split_target(&self) -> (&str, Option<&str>) {
+        match self.target.split_once('.') {
+            Some((t, p)) if !p.trim().is_empty() => (t.trim(), Some(p.trim())),
+            _ => (self.target.trim(), None),
+        }
+    }
+
+    /// The constrained property: `params.property`, else the `.prop` part of the target.
+    pub fn property(&self) -> Option<&str> {
+        self.params
+            .get("property")
+            .and_then(Value::as_str)
+            .or_else(|| self.split_target().1)
     }
 }
 

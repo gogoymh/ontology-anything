@@ -40,7 +40,7 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 |   |   |
 |---|---|
 | **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
-| **Schema-first** | `strict` enforces your schema, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you from the first chunk. |
+| **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). |
@@ -67,6 +67,7 @@ export OPENROUTER_API_KEY="sk-or-v1-..."
 
 ontology-anything extract meeting.txt                                    # induces a schema for you
 ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
+ontology-anything extract orders.txt --schema shop.yaml --model google/gemini-2.5-flash  # any OpenRouter model
 ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
 cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
 ontology-anything extract https://example.com/q4.pdf                      # downloads it, then detects the format
@@ -190,6 +191,37 @@ for seg in &doc.segments {
 
 Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v17` strategy keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` — **`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API `Choice`, `Noul`, and ordinal `Score`)** — sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`, with a single-line paragraph heuristic up to 1,600 chars) routes *before* extraction into four specialized regimes: `Coherent` narratives run two-pass extraction, `closure_v5`, Stage-4 adjudication, **3-View Coherent Consensus** (Direct + Coherent Few-Shot CoT + 3 Focused Entity-Anchored Geo/Org/Bio passes), and a deterministic 3-sentence geographic/nationality closure & same-window pair verifier scored by Jev `Noul` + `Score`; non-Hangul `Independent` collections run **Dual-View Diverse Extraction (Direct + Few-Shot CoT) + Entity-First 2-Stage Contrastive Relation Extraction with Sentence-Local Jev Fusion** (`Choice` + `Noul` + `Score`); Hangul `Independent` collections run zero-call Korean title/case-particle/parenthetical normalization, Native Korean Few-Shot CoT, and Sentence-Local Jev `Choice` entity fusion with Country→Organization reclassification; and `Snippet` paragraphs run **Translate-and-Align (English Gloss)** + zero-call multilingual hygiene (bilingual parentheticals, corporate suffixes, leading articles, celestial bodies, life-date places) + English-glossed Jev `Score` & `Noul` fusion. All modes finish with zero-call graph hygiene & mention review and a strict zero-UFR grounding gate — driving unsupported facts to **0.000%** while lifting public benchmark mean F1 to **`0.7131`** (**+1.10pp** over v16's `0.7020`, with CrossRE relation F1 jumping **+3.7pp** to `0.586`, KLUE-NER entity F1 **+2.7pp** to `0.880`, RED-FM entity F1 **+1.0pp** to `0.736`, and Re-DocRED relation F1 **+0.3pp** to `0.620`).
 
+### Your schema, your model
+
+The tuned regimes below were calibrated on one benchmark schema (`Person`, `Organization`, `Location` and nine relations), so they only run when your schema is exactly that, or when a run pins them. Every other schema (products, orders, contracts, clinical events, anything) takes the **schema-driven path**:
+
+- The prompt is built from your schema alone: types and their descriptions and synonyms, every property with its type, `required` flag and `enum_values`, relation endpoints, cardinality and constraints.
+- Values are coerced to the declared type (`"$1,299"` → `1299.0`, `"yes"` → `true`, `"March 3, 2024"` → `2024-03-03`) and enums snap to your spelling (`"In Stock"` → `in_stock`).
+- Every fact needs its quote in the source. Reversed edges are flipped, cardinality keeps the best-supported edge, one repair call fills missing required properties, and anything that still breaks the schema goes to `held` as `schema_violation`.
+- Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node.
+
+```yaml
+entity_types:
+  - name: Product
+    properties:
+      sku: { type: string }
+      price: { type: number }
+      stock_status: { type: string, enum_values: [in_stock, back_order] }
+relation_types:
+  - name: PLACED_BY
+    source: Order
+    target: Customer
+    cardinality: many_to_one        # one_to_one | one_to_many | many_to_one | many_to_many
+    properties:
+      placed_on: { type: date }
+constraints:                        # unique | required | enum | range | pattern | cardinality | irreflexive | relation_count
+  - { kind: unique, target: Product.sku }
+  - { kind: range, target: Product.price, params: { min: 0 } }
+  - { kind: relation_count, target: Order, params: { relation: CONTAINS, min: 1 } }
+```
+
+Calls go to the model you ask for (`--model`, or `"provider": {"model": ...}` in HTTP and gRPC options), else to `text_model` / `vision_model` / `audio_model` from your config. The Decisions API is optional: set `decision_model` (default `typesafe/jev-1.14`) to get a calibrated relation check, or `decisions_enabled = false` (env `OPENROUTER_DECISION_MODEL=off`). When the gateway has no Decisions API, the first 404 turns it off for the process and extraction continues LLM-only. Benchmark runs pass `pin_models` (`--pin-models` on the CLI, set by `ontology_bench`) to keep the fixed backbone below.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.png">
   <img src="docs/assets/how-it-works-light.png" alt="grounded_v17 pipeline: upload, backpressure and a BLAKE3 result cache; on a miss, preprocess, then a routing ladder of streaming structured parsers with qualified header resolution, a symbolic fast path with exact Korean stems and clause-boundary parsing, fixed google/gemini-3-flash-preview VLM media consensus with a transcript-only third hearing and two-pass prose extraction with closure_v5 and Stage-4 adjudication, TypeSafe Jev System One Decisions API stages (Discourse Mode Router, 4-regime multi-view self-consistency with Translate-and-Align on Snippet, Entity-First Contrastive + Dual-View Few-Shot CoT + Sentence-Local Jev fusion on Independent EN, Native Korean Few-Shot CoT + Country-to-Org Jev Choice on Independent KO, 3-View Coherent Consensus + geo/nationality pair verifier on Coherent, batched Entity Classifier, batched Relation Verifier, and ordinal Score rubrics), held facts with reasons, Union-Find resolution, zero-call graph hygiene, and a strict zero-UFR grounding gate, into the output format" width="100%">
@@ -208,7 +240,7 @@ Identical requests are served from a BLAKE3 result cache. On a miss, the default
 7. **Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).** Using fixed `google/gemini-3-flash-preview`, `Coherent` narratives run document-level missed verbatim entity (`+E`) and missed relation (`+R`) recovery plus CoT relation recovery verified by Jev dual-consensus; `Independent` collections run per-sentence missed verbatim entity (`+E`) recovery without cross-sentence links, and on non-Hangul collections add a diverse Few-Shot CoT View B whose consensus ($A \cap B$) is kept directly while disagreements ($A \triangle B$) are adjudicated sentence-locally by `typesafe/jev-1.14`; `Snippet` paragraphs skip broad recall passes to preserve precision.
 8. **Jev Calibrated Entity Classifier (Stage-5C).** Existing and newly proposed entities are scored in parallel batches of up to 20 `choice` questions over `[schema entity types..., None]` via `typesafe/jev-1.14`. New `+E` additions are admitted only when verbatim-grounded, non-nested inside an existing longer entity, and confirmed with high Jev probability; high-confidence non-entities move to `held` (`low_agreement`) and high-confidence type confusions are retyped.
 9. **Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).** On `Independent` collections, cross-sentence relations are dropped with zero AI calls. All remaining existing and newly proposed relations are scored in parallel batches of up to 20 `noul` questions via `typesafe/jev-1.14` using mode- and type-calibrated probability thresholds. Finally, `review_v11::apply` re-verifies grounding within the three-sentence window — achieving **0.000% UFR** across all public benchmarks.
-10. **Held facts, resolve & serialize.** Anything failing evidence, agreement, or confidence checks moves to `held` with a structured reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`), so nothing is dropped silently. Union-Find merges same-type names and aliases, and Rust-only graphs stream `property_graph` JSON straight from the arena.
+10. **Held facts, resolve & serialize.** Anything failing evidence, agreement, confidence or schema checks moves to `held` with a structured reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`, `schema_violation`), so nothing is dropped silently. Union-Find merges same-type names and aliases, and Rust-only graphs stream `property_graph` JSON straight from the arena.
 
 Earlier strategies stay registered as baselines: `grounded_v16` (Dual-View Few-Shot CoT + Sentence-Local Jev on `Independent` EN only, without v17's Entity-First Contrastive view, Native Korean Country→Org Jev Choice, Snippet Translate-and-Align, or Coherent 3-View + pair verifier), `grounded_v15` (single-view direct extraction on `Independent` collections without Dual-View Few-Shot CoT + Sentence-Local Jev fusion), `grounded_v14` (first fixed `gemini-3-flash-preview` + TypeSafe `Jev` pipeline before v15's mode-adaptive critics and v16's dual-view fusion), `grounded_v13` (single-family `gemini-3-flash-preview` prose + Stage-5 cross-family adjudicator and disputed-relation logprob verifier), `grounded_v12` (no Stage-5 cross-family adjudicator or calibrated logprob Decision Model), `grounded_v11` (no Stage-4 adversarial evidence adjudication, qualified table-header resolution, or Korean clause-boundary guard), `grounded_v10` (full-schema tie-break prompt, no Korean conjunction stem preservation or zero-UFR grounding gate), `grounded_v9` (no exact Korean symbolic stems, discourse-component gleaning or general mention review), `grounded_v8` (no nested-name check), `grounded_v7` (two-sentence window for every gleaned relation, no tie-break hearing and no possessive or former/current aliases), `grounded_v6` (no relation gleaning, Korean boundary aliases or near-match second hearing), `grounded_v5` (no graph hygiene, alphabetical JSONL columns), `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
 
@@ -591,6 +623,8 @@ text_model = "google/gemini-3-flash-preview"
 vision_model = "google/gemini-3-flash-preview"
 audio_model = "google/gemini-3-flash-preview"
 fallback_models = ["openai/gpt-4o-mini", "google/gemini-2.5-flash-lite"]
+decision_model = "typesafe/jev-1.14"   # Decisions API model; optional
+decisions_enabled = true               # false: never call the Decisions API
 timeout_secs = 60
 max_retries = 3
 base_backoff_ms = 200

@@ -64,12 +64,19 @@ pub fn serialize(ir: &OntologyIR) -> Value {
                 .properties
                 .iter()
                 .map(|(col_name, col_def)| {
-                    json!({
+                    let mut col = json!({
                         "name": to_snake_case(col_name),
                         "type": map_column_type(&col_def.prop_type),
                         "display_name": to_display_name(&to_snake_case(col_name)),
                         "required": col_def.required
-                    })
+                    });
+                    if let Some(ref vals) = col_def.enum_values {
+                        col["enum_values"] = json!(vals);
+                    }
+                    if let Some(ref d) = col_def.description {
+                        col["description"] = json!(d);
+                    }
+                    col
                 })
                 .collect();
 
@@ -157,12 +164,18 @@ pub fn serialize(ir: &OntologyIR) -> Value {
         rels_by_source
             .entry(rel.source_id.as_str())
             .or_default()
-            .push(json!({
-                "relation": verb,
-                "target": target_name,
-                "description": format!("{} -> {}", verb, target_name),
-                "evidence": evidence
-            }));
+            .push({
+                let mut r = json!({
+                    "relation": verb,
+                    "target": target_name,
+                    "description": format!("{} -> {}", verb, target_name),
+                    "evidence": evidence
+                });
+                if !rel.properties.is_empty() {
+                    r["properties"] = json!(rel.properties);
+                }
+                r
+            });
     }
 
     let concepts: Vec<Value> = ir

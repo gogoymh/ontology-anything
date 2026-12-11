@@ -72,6 +72,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         ontology_schema: Some(schema()),
         source_title: None,
         source_author: None,
+        pin_models: false,
     }
 }
 

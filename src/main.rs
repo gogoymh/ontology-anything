@@ -131,6 +131,9 @@ struct ExtractArgs {
     /// Source author (used by auto_ontology_mcp)
     #[arg(long)]
     author: Option<String>,
+    /// Pin the benchmark models and tuned regimes for reproducible runs (ignores --model)
+    #[arg(long)]
+    pin_models: bool,
     /// Parse tables only and never call a model; prose beside a table is skipped with a warning
     #[arg(long)]
     offline: bool,
@@ -268,6 +271,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         ontology_schema: schema,
         source_title: args.title.clone(),
         source_author: args.author.clone(),
+        pin_models: args.pin_models,
     };
 
     // A local run has no reason to keep the server's request-size guards.

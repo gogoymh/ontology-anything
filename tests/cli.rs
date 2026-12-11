@@ -697,3 +697,201 @@ fn new_extensions_map_to_mime_types() {
         );
     }
 }
+
+// ---------------------------------------------------------------------------------------
+// OA-120: custom schemas and model choice through the CLI, against a local fake OpenRouter.
+// ---------------------------------------------------------------------------------------
+
+const TICKET_SCHEMA: &str = r#"
+entity_types:
+  - name: Ticket
+    description: A support ticket
+    properties:
+      ticket_id: { type: string, required: true }
+      priority: { type: string, enum_values: [p1, p2, p3] }
+      hours: { type: number }
+    keys: [ticket_id]
+  - name: Engineer
+    properties:
+      name: { type: string, required: true }
+relation_types:
+  - name: ASSIGNED_TO
+    source: Ticket
+    target: Engineer
+    cardinality: many_to_one
+    properties:
+      since: { type: date }
+constraints:
+  - kind: pattern
+    target: Ticket.ticket_id
+    params: { pattern: "^T-\\d+$" }
+"#;
+
+const TICKET_DOCS: [(&str, &str, &str, &str); 2] = [
+    ("a.txt", "Ticket T-1 has priority P1 and took 3.5 hours. Ticket T-1 is assigned to Ana Silva since 2024-05-02.", "T-1", "Ana Silva"),
+    ("b.txt", "Ticket T-2 has priority P3. Ticket T-2 is assigned to Ben Ode.", "T-2", "Ben Ode"),
+];
+
+/// Fake OpenRouter on a local port: chat completions answer with ticket facts and record
+/// the requested model; the Decisions API answers 404. Returns (base URL, models, decision calls).
+fn fake_openrouter() -> (
+    String,
+    std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+    std::sync::Arc<std::sync::atomic::AtomicUsize>,
+) {
+    use std::io::{BufRead, BufReader, Read};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::{Arc, Mutex};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let models = Arc::new(Mutex::new(Vec::new()));
+    let decisions = Arc::new(AtomicUsize::new(0));
+    let (m, d) = (models.clone(), decisions.clone());
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            let (m, d) = (m.clone(), d.clone());
+            std::thread::spawn(move || {
+                let mut reader = BufReader::new(stream.try_clone().unwrap());
+                let mut first = String::new();
+                if reader.read_line(&mut first).is_err() {
+                    return;
+                }
+                let mut len = 0usize;
+                loop {
+                    let mut h = String::new();
+                    if reader.read_line(&mut h).unwrap_or(0) == 0 || h == "\r\n" {
+                        break;
+                    }
+                    if let Some(v) = h.to_ascii_lowercase().strip_prefix("content-length:") {
+                        len = v.trim().parse().unwrap_or(0);
+                    }
+                }
+                let mut body = vec![0u8; len];
+                let _ = reader.read_exact(&mut body);
+                let req: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
+                let (status, reply) = if first.contains("/alpha/decisions") {
+                    d.fetch_add(1, Ordering::SeqCst);
+                    ("404 Not Found", serde_json::json!({"error": "not enabled"}))
+                } else {
+                    let model = req["model"].as_str().unwrap_or_default().to_string();
+                    m.lock().unwrap().push(model.clone());
+                    let user = req["messages"][1]["content"][0]["text"].as_str().unwrap_or_default();
+                    let mut ents = vec![];
+                    let mut rels = vec![];
+                    for (_, text, ticket, eng) in TICKET_DOCS {
+                        if !user.contains(text) {
+                            continue;
+                        }
+                        let prio = if ticket == "T-1" { "P1" } else { "P3" };
+                        ents.push(serde_json::json!({"id": "t", "type": "Ticket", "name": ticket,
+                            "properties": {"ticket_id": ticket, "priority": prio, "hours": "3.5 h"}, "evidence": format!("Ticket {ticket}")}));
+                        ents.push(serde_json::json!({"id": "e", "type": "Engineer", "name": eng, "evidence": eng}));
+                        rels.push(serde_json::json!({"type": "ASSIGNED_TO", "source_id": "t", "target_id": "e",
+                            "properties": {"since": "May 2, 2024"}, "evidence": format!("is assigned to {eng}")}));
+                    }
+                    let content = serde_json::json!({"entities": ents, "relations": rels}).to_string();
+                    ("200 OK", serde_json::json!({"model": model, "choices": [{"message": {"content": content}}],
+                        "usage": {"prompt_tokens": 20, "completion_tokens": 10}}))
+                };
+                let body = reply.to_string();
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+            });
+        }
+    });
+    (format!("http://{addr}/api/v1"), models, decisions)
+}
+
+#[test]
+fn extract_follows_a_custom_schema_and_the_model_flag_over_a_folder() {
+    let (base, models, decisions) = fake_openrouter();
+    let dir = tempfile::tempdir().unwrap();
+    let docs = dir.path().join("docs");
+    std::fs::create_dir(&docs).unwrap();
+    for (name, text, _, _) in TICKET_DOCS {
+        std::fs::write(docs.join(name), text).unwrap();
+    }
+    let schema = dir.path().join("tickets.yaml");
+    std::fs::write(&schema, TICKET_SCHEMA).unwrap();
+    let out = bin_no_proxy()
+        .env("OPENROUTER_API_KEY", "sk-or-test")
+        .env("OPENROUTER_BASE_URL", &base)
+        .args([
+            "extract",
+            docs.to_str().unwrap(),
+            "--schema",
+            schema.to_str().unwrap(),
+            "-m",
+            "strict",
+            "--model",
+            "acme/cli-model",
+        ])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let rows: Vec<Value> = String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(rows.len(), 2, "one line per document");
+    for (row, (name, _, ticket, eng)) in rows.iter().zip(TICKET_DOCS) {
+        assert_eq!(row["file"], name);
+        let doc = &row["ontology"];
+        assert_eq!(doc["meta"]["model_used"], "acme/cli-model");
+        let t = doc["entities"].as_array().unwrap().iter().find(|e| e["type"] == "Ticket").unwrap();
+        assert_eq!(t["properties"]["ticket_id"], ticket);
+        assert_eq!(t["properties"]["priority"], if ticket == "T-1" { "p1" } else { "p3" });
+        assert_eq!(t["properties"]["hours"], serde_json::json!(3.5));
+        let e = doc["entities"].as_array().unwrap().iter().find(|e| e["type"] == "Engineer").unwrap();
+        assert_eq!(e["properties"]["name"], eng);
+        let r = &doc["relations"][0];
+        assert_eq!(r["type"], "ASSIGNED_TO");
+        assert_eq!(r["properties"]["since"], "2024-05-02");
+    }
+    let seen = models.lock().unwrap().clone();
+    assert!(!seen.is_empty() && seen.iter().all(|m| m == "acme/cli-model"), "{seen:?}");
+    // The Decisions API answered 404 on the first document; the second skipped it.
+    assert_eq!(decisions.load(std::sync::atomic::Ordering::SeqCst), 1);
+}
+
+#[test]
+fn extract_uses_the_config_file_model_when_no_flag_is_given() {
+    let (base, models, decisions) = fake_openrouter();
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = dir.path().join("engine.toml");
+    std::fs::write(
+        &cfg,
+        format!(
+            "[provider.openrouter]\nbase_url = \"{base}\"\napi_key = \"sk-or-test\"\n\
+             text_model = \"acme/config-model\"\nfallback_models = []\ndecisions_enabled = false\n"
+        ),
+    )
+    .unwrap();
+    let schema = dir.path().join("tickets.yaml");
+    std::fs::write(&schema, TICKET_SCHEMA).unwrap();
+    let input = dir.path().join("a.txt");
+    std::fs::write(&input, TICKET_DOCS[0].1).unwrap();
+    let out = bin_no_proxy()
+        .env("ONTOLOGY_CONFIG", &cfg)
+        .args(["extract", input.to_str().unwrap(), "--schema", schema.to_str().unwrap()])
+        .output()
+        .unwrap();
+    let doc = json(&out);
+    assert_eq!(doc["meta"]["model_used"], "acme/config-model");
+    assert_eq!(doc["meta"]["schema_mode"], "hybrid");
+    assert_eq!(doc["relations"][0]["type"], "ASSIGNED_TO");
+    assert!(models.lock().unwrap().iter().all(|m| m == "acme/config-model"));
+    assert_eq!(decisions.load(std::sync::atomic::Ordering::SeqCst), 0);
+}
+
+#[test]
+fn pin_models_flag_is_listed_in_help() {
+    let out = run(&["extract", "--help"]);
+    let help = String::from_utf8_lossy(&out.stdout);
+    assert!(help.contains("--pin-models"), "{help}");
+    assert!(help.contains("--model"));
+}

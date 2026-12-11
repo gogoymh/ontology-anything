@@ -32,12 +32,10 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     }
 
     // Group outgoing relations by source_id
-    let mut outgoing: HashMap<&str, Vec<(&str, &str)>> = HashMap::new();
+    // Relation properties ride along as a JSON-LD-star `@annotation` on the edge.
+    let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
     for rel in &ir.relations {
-        outgoing
-            .entry(rel.source_id.as_str())
-            .or_default()
-            .push((rel.relation_type.as_str(), rel.target_id.as_str()));
+        outgoing.entry(rel.source_id.as_str()).or_default().push(rel);
     }
 
     let mut graph: Vec<Value> = Vec::with_capacity(ir.entities.len());
@@ -62,12 +60,13 @@ pub fn serialize(ir: &OntologyIR) -> Value {
 
         if let Some(rels) = outgoing.get(ent.id.as_str()) {
             let mut by_verb: HashMap<String, Vec<Value>> = HashMap::new();
-            for (rtype, target_id) in rels {
-                let verb = to_snake_case(rtype);
-                by_verb
-                    .entry(verb)
-                    .or_default()
-                    .push(json!({ "@id": format!("urn:entity:{target_id}") }));
+            for rel in rels {
+                let verb = to_snake_case(&rel.relation_type);
+                let mut edge = json!({ "@id": format!("urn:entity:{}", rel.target_id) });
+                if !rel.properties.is_empty() {
+                    edge["@annotation"] = json!(rel.properties);
+                }
+                by_verb.entry(verb).or_default().push(edge);
             }
             for (verb, targets) in by_verb {
                 if targets.len() == 1 {
