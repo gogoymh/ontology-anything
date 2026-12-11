@@ -402,3 +402,19 @@ fn docs_quote_the_recorded_open_benchmark_results() {
         );
     }
 }
+
+/// The badge row stays one line of static badges: no live CI status (it shows
+/// "failing" whenever a run breaks) and no benchmark number that can go stale.
+#[test]
+fn readme_badges_fit_on_one_line() {
+    let readme = read("README.md");
+    let rows: Vec<&str> = readme.lines().filter(|l| l.contains("img.shields.io")).collect();
+    assert_eq!(rows.len(), 1, "README badges must sit on one line");
+    let row = rows[0];
+    for badge in ["badge/Rust", "HTTP%20%2B%20gRPC", "Audio%20%C2%B7%20Video", "License-Apache"] {
+        assert!(row.contains(badge), "badge row is missing {badge}");
+    }
+    for banned in ["workflow/status", "Unsupported%20facts"] {
+        assert!(!row.contains(banned), "badge row must not show {banned}");
+    }
+}
