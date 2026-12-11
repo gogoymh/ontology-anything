@@ -34,7 +34,7 @@ ontology-anything extract architecture_meeting.txt --schema org_project.json
         └─ provenance: text, chunk 0, chars 0-165 · 0 violations
 ```
 
-Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered across documents, diagrams, recordings, and videos. Turning it into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
+An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow. Data from different sources that fits that model joins into one **knowledge graph** that people and programs can query, check, and reason over, and the same graph serves as long-term **agent memory** and as grounded context for **RAG**. The facts for it are spread across documents, diagrams, recordings, and videos, though, and turning them into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
 
 ## Highlights
 

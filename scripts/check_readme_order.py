@@ -18,6 +18,7 @@ ORDER = [
     "Use it from your agent",
     "Supported inputs",
     "How It Works",
+    "Swap Anything",
     "Output Formats",
     "Works with auto-ontology-mcp",
     "Benchmarks",
