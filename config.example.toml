@@ -37,3 +37,14 @@ decisions_enabled = true               # false: never call the Decisions API
 timeout_secs = 60
 max_retries = 3
 base_backoff_ms = 200
+
+# Your own extraction algorithms (any language, JSON on stdin/stdout).
+# See examples/plugins/README.md for the protocol.
+# [pipeline]
+# default_strategy = "cooccurrence"     # used when a request names no strategy
+#
+# [[strategies]]
+# name = "cooccurrence"
+# command = ["python3", "examples/plugins/cooccurrence.py"]   # relative to this file
+# timeout_secs = 300
+# description = "Capitalized names, linked within a sentence"

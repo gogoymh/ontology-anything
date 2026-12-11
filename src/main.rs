@@ -14,6 +14,7 @@ use ontology_engine::api::http;
 use ontology_engine::api::OntologyEngine;
 use ontology_engine::cli;
 use ontology_engine::config::EngineConfig;
+use ontology_engine::pipeline::plugin::{looks_like_path, PluginStrategyConfig};
 use ontology_engine::provider::offline::OfflineProvider;
 use ontology_engine::schema::{ExtractionOptions, OutputFormat, ProviderOptions, SchemaMode};
 
@@ -39,6 +40,12 @@ enum Cmd {
     /// Check the config, API key, ffmpeg and agent skill
     Doctor {
         /// Print the checks as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the extraction strategies you can pass to `extract --strategy`
+    Strategies {
+        /// Print the list as JSON
         #[arg(long)]
         json: bool,
     },
@@ -142,9 +149,11 @@ struct ExtractArgs {
     /// Schema mode [default: hybrid with --schema, auto without]
     #[arg(short, long, value_enum)]
     mode: Option<Mode>,
-    /// Extraction strategy
-    #[arg(long, default_value = ontology_engine::pipeline::DEFAULT_STRATEGY)]
-    strategy: String,
+    /// Extraction strategy: a registered name (see `ontology-anything strategies`) or the
+    /// path to your own algorithm script (`.py`, `.js`, `.rb`, `.sh` or an executable)
+    /// [default: grounded_v17, or `[pipeline] default_strategy` from the config]
+    #[arg(long)]
+    strategy: Option<String>,
     /// Model id for the provider, e.g. google/gemini-2.5-flash
     #[arg(long)]
     model: Option<String>,
@@ -214,6 +223,10 @@ fn main() -> ExitCode {
         Cmd::Skill(cmd) => {
             init_logs("warn", false);
             skill(cmd)
+        }
+        Cmd::Strategies { json } => {
+            init_logs("warn", false);
+            strategies(json)
         }
         Cmd::Ossie {
             lake,
@@ -325,7 +338,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             Format::JsonLd => OutputFormat::JsonLd,
             Format::AutoOntologyMcp => OutputFormat::AutoOntologyMcp,
         },
-        extraction_strategy: args.strategy.clone(),
+        extraction_strategy: String::new(),
         provider: args.model.clone().map(|m| ProviderOptions {
             name: None,
             model: Some(m),
@@ -348,6 +361,16 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     if args.offline {
         engine.register_provider(Arc::new(OfflineProvider), true);
     }
+    let mut options = options;
+    if let Some(strategy) = args.strategy.as_deref().map(str::trim) {
+        options.extraction_strategy = if looks_like_path(strategy) {
+            let plugin = PluginStrategyConfig::from_path(Path::new(strategy))?;
+            engine.register_plugin(plugin)?
+        } else {
+            strategy.to_string()
+        };
+    }
+    let options = options;
 
     let input = args.file.to_string_lossy().into_owned();
     if cli::is_url(&input) {
@@ -391,6 +414,35 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
     let json = extract_one(&engine, &data, filename, content_type, options, &args).await?;
     write_json(&args, &json)
+}
+
+fn strategies(json: bool) -> AnyResult<ExitCode> {
+    let engine = OntologyEngine::new(EngineConfig::from_env_or_file()?)?;
+    let rows = engine.list_strategies();
+    if json {
+        println!("{}", serde_json::to_string_pretty(&rows)?);
+        return Ok(ExitCode::SUCCESS);
+    }
+    let width = rows.iter().map(|r| r.name.len()).max().unwrap_or(0);
+    let mut out = std::io::stdout().lock();
+    for r in &rows {
+        let kind = match r.kind {
+            ontology_engine::pipeline::StrategyKind::Builtin => "built-in",
+            ontology_engine::pipeline::StrategyKind::Custom => "yours",
+        };
+        let mark = if r.default { "  (default)" } else { "" };
+        let desc = r
+            .description
+            .as_deref()
+            .map(|d| format!("  {d}"))
+            .unwrap_or_default();
+        writeln!(out, "{:<width$}  {kind:<8}{desc}{mark}", r.name)?;
+    }
+    writeln!(
+        out,
+        "\nAdd your own: `extract --strategy ./my_algo.py`, or `[[strategies]]` in the config (see examples/plugins/)."
+    )?;
+    Ok(ExitCode::SUCCESS)
 }
 
 async fn extract_one(

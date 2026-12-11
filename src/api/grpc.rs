@@ -121,7 +121,7 @@ impl OntologyService for GrpcOntologyService {
 
         let mut filename = "grpc_stream".to_string();
         let mut content_type: Option<String> = None;
-        let mut options = ExtractionOptions::default();
+        let mut options = ExtractionOptions::for_request();
 
         let mut file = tokio::fs::File::create(&spool_path)
             .await

@@ -18,6 +18,7 @@ pub fn router(engine: Arc<OntologyEngine>) -> Router {
         .route("/healthz", get(healthz))
         .route("/readyz", get(readyz))
         .route("/metrics", get(metrics))
+        .route("/v1/strategies", get(list_strategies))
         .route("/v1/ontology/extract", post(extract_sync))
         .route("/v1/ontology/jobs", post(submit_job))
         .route("/v1/ontology/jobs/{job_id}", get(get_job_status))
@@ -40,6 +41,19 @@ async fn readyz(State(engine): State<Arc<OntologyEngine>>) -> impl IntoResponse 
             "default_provider": default_provider,
             "cache_entries": engine.cache.len()
         })),
+    )
+}
+
+/// Every extraction strategy the server can run, custom ones first.
+async fn list_strategies(State(engine): State<Arc<OntologyEngine>>) -> impl IntoResponse {
+    let strategies = engine.list_strategies();
+    let default = strategies
+        .iter()
+        .find(|s| s.default)
+        .map(|s| s.name.clone());
+    (
+        StatusCode::OK,
+        Json(json!({ "default": default, "strategies": strategies })),
     )
 }
 
@@ -67,7 +81,7 @@ async fn extract_sync(
     let mut file_bytes: Option<Vec<u8>> = None;
     let mut filename = "upload".to_string();
     let mut content_type: Option<String> = None;
-    let mut options = ExtractionOptions::default();
+    let mut options = ExtractionOptions::for_request();
 
     while let Some(mut field) = multipart
         .next_field()
@@ -133,7 +147,7 @@ async fn submit_job(
     let mut spooled = false;
     let mut filename = "upload".to_string();
     let mut content_type: Option<String> = None;
-    let mut options = ExtractionOptions::default();
+    let mut options = ExtractionOptions::for_request();
 
     let parse_res: Result<()> = async {
         while let Some(mut field) = multipart

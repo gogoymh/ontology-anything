@@ -55,6 +55,9 @@ pub struct ProviderOptions {
 pub struct ExtractionOptions {
     pub schema_mode: SchemaMode,
     pub output_format: OutputFormat,
+    /// Registered strategy name. Left out of a request, the server's default is used
+    /// (`grounded_v17`, or `[pipeline] default_strategy` from the config).
+    #[serde(default)]
     pub extraction_strategy: String,
     pub provider: Option<ProviderOptions>,
     pub ontology_schema: Option<OntologySchema>,
@@ -83,12 +86,20 @@ impl Default for ExtractionOptions {
 }
 
 impl ExtractionOptions {
-    /// Parses the `options` field of an API request (JSON, or YAML). Empty means defaults.
-    /// JSON input reports the JSON error rather than the YAML fallback's.
+    /// Defaults for an API request: no strategy named, so the engine's default is used.
+    pub fn for_request() -> Self {
+        Self {
+            extraction_strategy: String::new(),
+            ..Self::default()
+        }
+    }
+
+    /// Parses the `options` field of an API request (JSON, or YAML). Empty means
+    /// [`Self::for_request`]. JSON input reports the JSON error rather than the YAML fallback's.
     pub fn parse(raw: &str) -> std::result::Result<Self, String> {
         let t = raw.trim();
         if t.is_empty() {
-            return Ok(Self::default());
+            return Ok(Self::for_request());
         }
         match serde_json::from_str(t) {
             Ok(o) => Ok(o),
