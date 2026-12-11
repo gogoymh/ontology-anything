@@ -506,3 +506,68 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
     assert!(example.provider.openrouter.decisions_enabled);
     assert!(readme.contains(&format!("decision_model = \"{}\"", defaults.decision_model)));
 }
+
+/// Every output format, listed so that adding an `OutputFormat` variant fails to compile
+/// here until the README's swap section and Highlights row name it too.
+fn every_output_format() -> [ontology_engine::schema::OutputFormat; 3] {
+    use ontology_engine::schema::OutputFormat::*;
+    let all = [PropertyGraph, JsonLd, AutoOntologyMcp];
+    for f in all {
+        match f {
+            PropertyGraph | JsonLd | AutoOntologyMcp => {}
+        }
+    }
+    all
+}
+
+#[test]
+fn readme_sells_swappable_algorithms_and_formats() {
+    let readme = read("README.md");
+    let section = |start: &str| -> String {
+        let rest = readme
+            .split(start)
+            .nth(1)
+            .unwrap_or_else(|| panic!("no {start}"));
+        rest.split("\n## ").next().unwrap().to_string()
+    };
+    assert!(readme.contains("[Swap Anything](#swap-anything)"));
+    let swap = section("\n## Swap Anything\n");
+    let highlights = section("\n## Highlights\n");
+    let algo_row = highlights
+        .lines()
+        .find(|l| l.starts_with("| **Swap the algorithm**"))
+        .expect("Highlights row for swapping the algorithm");
+    let format_row = highlights
+        .lines()
+        .find(|l| l.starts_with("| **Swap the output format**"))
+        .expect("Highlights row for swapping the output format");
+
+    // The built-in count and the default stay true as versions ship.
+    let builtin = StrategyRegistry::default().names().len();
+    let count = format!("{builtin} built-in");
+    assert!(algo_row.contains(&count), "Highlights should say {count}");
+    assert!(swap.contains(&count), "Swap Anything should say {count}");
+    let d = default_strategy();
+    assert!(algo_row.contains(&format!("`{d}` default")));
+    assert!(swap.contains(&format!("{d} (default)")));
+
+    for f in every_output_format() {
+        let name = f.as_str();
+        assert!(
+            swap.contains(&format!("`{name}`")),
+            "Swap Anything misses {name}"
+        );
+        assert!(
+            format_row.contains(&format!("-f {name}")),
+            "Highlights misses {name}"
+        );
+        assert!(section("\n## Output Formats\n").contains(&format!("| `{name}` |")));
+    }
+    for flag in ["--strategy ./my_algo.py", "-f json_ld", "default_strategy"] {
+        assert!(swap.contains(flag), "Swap Anything misses {flag}");
+    }
+    assert!(swap.contains("tests/swap_matrix.rs"));
+    assert!(
+        std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/swap_matrix.rs")).exists()
+    );
+}

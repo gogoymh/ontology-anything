@@ -15,6 +15,7 @@ with provenance for every fact, from one stateless Rust microservice.
 [Agents](#use-it-from-your-agent) &nbsp;·&nbsp;
 [Inputs](#supported-inputs) &nbsp;·&nbsp;
 [How It Works](#how-it-works) &nbsp;·&nbsp;
+[Swap Anything](#swap-anything) &nbsp;·&nbsp;
 [Output Formats](#output-formats) &nbsp;·&nbsp;
 [Benchmarks](#benchmarks) &nbsp;·&nbsp;
 [API](#api) &nbsp;·&nbsp;
@@ -45,7 +46,9 @@ Knowledge for **RAG**, **knowledge graphs**, and **agent memory** is scattered a
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
-| **No lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev) and pipelines with `ExtractionStrategy` (`grounded_v17` default; `grounded_v16`, `grounded_v15`, `grounded_v14`, `grounded_v13`, `grounded_v12`, `grounded_v11`, `grounded_v10`, `grounded_v9`, `grounded_v8`, `grounded_v7`, `grounded_v6`, `grounded_v5`, `grounded_v4`, `grounded_v3`, `grounded_v2`, and `map_reduce_v1` included), or [bring your own algorithm](#bring-your-own-algorithm) in any language. |
+| **Swap the algorithm** | One flag changes how facts are found: `--strategy grounded_v16`, or `--strategy ./my_algo.py` for [your own algorithm](#bring-your-own-algorithm) in Python, JS, Ruby, shell or a binary. 17 built-in pipelines (`grounded_v17` default, back to `map_reduce_v1`) stay registered side by side. Input handling, caching, evidence checks and output stay the same. [How swapping works](#swap-anything) |
+| **Swap the output format** | One flag changes what you get: `-f property_graph` for Neo4j and RAG, `-f json_ld` for RDF stores, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
+| **No model lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev), or pin any model per request with `--model`. |
 
 ## Quick Start
 
@@ -250,6 +253,36 @@ Earlier strategies stay registered as baselines: `grounded_v16` (Dual-View Few-S
 Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-render it with `scripts/render_how_it_works.sh`. New versions ship through `scripts/next_version.sh` (see [Development](#development)).
 
 </details>
+
+## Swap Anything
+
+The algorithm and the output format are two separate dials. Everything between them stays put: file detection, preprocessing, the result cache, evidence checks, schema validation and `held` facts. Trying a new extraction idea or feeding a new store is one flag, not a migration.
+
+```text
+ any input                       any algorithm                                    any output
+ text · PDF · HWP · tables  ──▶  grounded_v17 (default)       ──▶  OntologyIR  ──▶  property_graph     → Neo4j, RAG, APIs
+ image · audio · video           grounded_v16 … map_reduce_v1                       json_ld            → RDF triple stores
+                                 ./my_algo.py · .js · binary                        auto_ontology_mcp  → MCP knowledge store
+```
+
+```bash
+# Same file, another algorithm
+ontology-anything extract notes.txt --strategy grounded_v16
+ontology-anything extract notes.txt --strategy ./my_algo.py
+
+# Same file, another output
+ontology-anything extract notes.txt -f json_ld
+ontology-anything extract notes.txt --strategy ./my_algo.py -f auto_ontology_mcp
+```
+
+| | Algorithm | Output format |
+|---|---|---|
+| **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
+| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `auto_ontology_mcp` |
+| **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `property_graph` unless the request names another |
+| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant. No strategy changes. |
+
+Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all three formats, offline, on every CI run.
 
 ## Output Formats
 
