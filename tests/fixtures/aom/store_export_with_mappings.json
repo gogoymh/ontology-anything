@@ -1,0 +1,1789 @@
+{
+  "format": "auto-ontology-mcp/v1",
+  "exported_at": "2026-12-12T12:25:53+00:00",
+  "datasource": {
+    "name": "knowledge",
+    "dialect": "sqlite",
+    "url": "sqlite:///<AUTO_ONTOLOGY_HOME>/knowledge.sqlite",
+    "description": "Personal knowledge store: entities, concepts and sources saved by the assistant."
+  },
+  "tables": [
+    {
+      "table": "employees",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "organizations",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "passage_terms",
+      "primary_key": [
+        "passage_id",
+        "term_id"
+      ],
+      "is_junction": true,
+      "description": null,
+      "columns": {
+        "term_id": "Id of the Term in the terms table."
+      }
+    },
+    {
+      "table": "passages",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id of the passage.",
+        "source_id": "The source the passage comes from (sources.id).",
+        "kind": "quote (words as written), summary (a section in other words) or note (the user's comment).",
+        "heading": "Section heading in the original, used for [[note#heading]] links.",
+        "locator": "Page, timestamp or line in the original."
+      }
+    },
+    {
+      "table": "passages_fts",
+      "primary_key": [],
+      "is_junction": false,
+      "description": null,
+      "columns": {}
+    },
+    {
+      "table": "persons",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "products",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "projects",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "sources",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store",
+        "kind": "pdf, image, web, note, conversation, email, ...",
+        "uri": "File path or URL of the original",
+        "content": "Transcribed text or excerpt",
+        "original": "Vault-relative path of the full original in the Obsidian vault; link it as [[path]]"
+      }
+    },
+    {
+      "table": "sources_fts",
+      "primary_key": [],
+      "is_junction": false,
+      "description": null,
+      "columns": {}
+    },
+    {
+      "table": "staffs",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "teams",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Row id in the knowledge store"
+      }
+    },
+    {
+      "table": "term_relations",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "relation": "snake_case verb such as is_a, part_of, causes.",
+        "source_id": "Source that supports the link (sources.id).",
+        "evidence": "Quote that supports the link."
+      }
+    },
+    {
+      "table": "term_sources",
+      "primary_key": [
+        "term_id",
+        "source_id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {}
+    },
+    {
+      "table": "terms",
+      "primary_key": [
+        "id"
+      ],
+      "is_junction": false,
+      "description": null,
+      "columns": {
+        "id": "Term id, the same as in get_term.",
+        "kind": "entity (has records) or concept (has a body).",
+        "status": "draft, certified or deprecated.",
+        "synonyms": "Comma-separated other names.",
+        "body": "Markdown page of the Term.",
+        "record_table": "For entities, the table that holds their records."
+      }
+    },
+    {
+      "table": "terms_fts",
+      "primary_key": [],
+      "is_junction": false,
+      "description": null,
+      "columns": {}
+    }
+  ],
+  "relationships": [
+    {
+      "source": "employees._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "organizations._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "passage_terms.passage_id",
+      "target": "passages.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "passage_terms.term_id",
+      "target": "terms.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "passages.source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "passages_fts.passage_id",
+      "target": "passages.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "passages_fts.source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "persons.name",
+      "target": "employees.name",
+      "status": "accepted",
+      "origin": "manual",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "one_to_one",
+      "description": "Same things: Person and Employee."
+    },
+    {
+      "source": "persons._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "products._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "projects._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "sources_fts.source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "staffs._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "teams._source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "term_relations.from_term_id",
+      "target": "terms.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "term_relations.to_term_id",
+      "target": "terms.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": false,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "term_relations.source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "term_sources.term_id",
+      "target": "terms.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "term_sources.source_id",
+      "target": "sources.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    },
+    {
+      "source": "terms_fts.term_id",
+      "target": "terms.id",
+      "status": "accepted",
+      "origin": "declared",
+      "confidence": 1.0,
+      "role": null,
+      "is_default": true,
+      "cardinality": "many_to_one",
+      "description": null
+    }
+  ],
+  "terms": [
+    {
+      "name": "AI Routing Team",
+      "table": null,
+      "status": "draft",
+      "description": "AI Routing Team (Team)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Team\nProperties: {\"name\":\"AI Routing Team\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Alex Chen",
+      "table": null,
+      "status": "draft",
+      "description": "Alex Chen (Employee)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Employee\nProperties: {\"name\":\"Alex Chen\",\"title\":\"CTO\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Core Platform Team",
+      "table": null,
+      "status": "draft",
+      "description": "Core Platform Team (Team)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Team\nProperties: {\"name\":\"Core Platform Team\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Developer Experience",
+      "table": null,
+      "status": "draft",
+      "description": "Developer Experience (Team)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Team\nProperties: {\"name\":\"Developer Experience\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Employee",
+      "table": "employees",
+      "status": "draft",
+      "description": "A staff member with a job title",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Employee ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        },
+        {
+          "column": "title",
+          "display_name": "Title"
+        }
+      ],
+      "sql_attributes": [],
+      "body": "## Ontology\n- IRI: https://schema.org/Person\n- Same as: http://xmlns.com/foaf/0.1/Person",
+      "spec": {
+        "table": "employees",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "display_name": "Title",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Evidence Verifier",
+      "table": null,
+      "status": "draft",
+      "description": "Evidence Verifier (Product)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Product\nProperties: {\"language\":\"Rust\",\"name\":\"Evidence Verifier\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Hana Kim",
+      "table": null,
+      "status": "draft",
+      "description": "Hana Kim (Employee)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Employee\nProperties: {\"name\":\"Hana Kim\",\"title\":\"Product Designer\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Mateo Alvarez",
+      "table": null,
+      "status": "draft",
+      "description": "Mateo Alvarez (Employee)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Employee\nProperties: {\"name\":\"Mateo Alvarez\",\"title\":\"ML Infra Lead\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Ontology Engine",
+      "table": null,
+      "status": "draft",
+      "description": "Ontology Engine (Product)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Product\nProperties: {\"language\":\"Rust\",\"name\":\"Ontology Engine\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Ontology Relation",
+      "table": "term_relations",
+      "status": "draft",
+      "description": "Typed links between Terms (is_a, part_of, causes, related_to, ...): one row per link from from_term to to_term, with the source that supports it. Walk chains with WITH RECURSIVE, e.g. every concept that is_a X directly or indirectly.",
+      "synonyms": [
+        "온톨로지 관계"
+      ],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Relation ID"
+        },
+        {
+          "column": "from_term_id",
+          "display_name": "From Term ID"
+        },
+        {
+          "column": "from_term",
+          "display_name": "From Term"
+        },
+        {
+          "column": "relation",
+          "display_name": "Relation",
+          "description": "snake_case verb such as is_a, part_of, causes."
+        },
+        {
+          "column": "to_term_id",
+          "display_name": "To Term ID"
+        },
+        {
+          "column": "to_term",
+          "display_name": "To Term"
+        },
+        {
+          "column": "description",
+          "display_name": "Relation Description"
+        },
+        {
+          "column": "source_id",
+          "display_name": "Source ID",
+          "description": "Source that supports the link (sources.id)."
+        },
+        {
+          "column": "evidence",
+          "display_name": "Evidence",
+          "description": "Quote that supports the link."
+        },
+        {
+          "column": "created_at",
+          "display_name": "Created At"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "term_relations",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "display_name": "Relation ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "from_term_id",
+            "type": "text",
+            "display_name": "From Term ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "from_term",
+            "type": "text",
+            "display_name": "From Term",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "relation",
+            "type": "text",
+            "display_name": "Relation",
+            "description": "snake_case verb such as is_a, part_of, causes.",
+            "required": false
+          },
+          {
+            "name": "to_term_id",
+            "type": "text",
+            "display_name": "To Term ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "to_term",
+            "type": "text",
+            "display_name": "To Term",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "display_name": "Relation Description",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "source_id",
+            "type": "integer",
+            "display_name": "Source ID",
+            "description": "Source that supports the link (sources.id).",
+            "required": false
+          },
+          {
+            "name": "evidence",
+            "type": "text",
+            "display_name": "Evidence",
+            "description": "Quote that supports the link.",
+            "required": false
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "display_name": "Created At",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Ontology Term",
+      "table": "terms",
+      "status": "draft",
+      "description": "Every entity and concept in the knowledge store, mirrored from the ontology so SQL can read it: name, kind (entity or concept), status, definition, synonyms and markdown body. Read-only; change Terms with save_concept, define_entity or update_term.",
+      "synonyms": [
+        "온톨로지 용어"
+      ],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Term ID",
+          "description": "Term id, the same as in get_term."
+        },
+        {
+          "column": "name",
+          "display_name": "Term Name"
+        },
+        {
+          "column": "kind",
+          "display_name": "Term Kind",
+          "description": "entity (has records) or concept (has a body)."
+        },
+        {
+          "column": "status",
+          "display_name": "Term Status",
+          "description": "draft, certified or deprecated."
+        },
+        {
+          "column": "description",
+          "display_name": "Definition"
+        },
+        {
+          "column": "synonyms",
+          "display_name": "Synonyms",
+          "description": "Comma-separated other names."
+        },
+        {
+          "column": "body",
+          "display_name": "Body",
+          "description": "Markdown page of the Term."
+        },
+        {
+          "column": "record_table",
+          "display_name": "Record Table",
+          "description": "For entities, the table that holds their records."
+        },
+        {
+          "column": "updated_at",
+          "display_name": "Updated At"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "terms",
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "display_name": "Term ID",
+            "description": "Term id, the same as in get_term.",
+            "required": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Term Name",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "kind",
+            "type": "text",
+            "display_name": "Term Kind",
+            "description": "entity (has records) or concept (has a body).",
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "display_name": "Term Status",
+            "description": "draft, certified or deprecated.",
+            "required": false
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "display_name": "Definition",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "synonyms",
+            "type": "text",
+            "display_name": "Synonyms",
+            "description": "Comma-separated other names.",
+            "required": false
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "display_name": "Body",
+            "description": "Markdown page of the Term.",
+            "required": false
+          },
+          {
+            "name": "record_table",
+            "type": "text",
+            "display_name": "Record Table",
+            "description": "For entities, the table that holds their records.",
+            "required": false
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "display_name": "Updated At",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Ontology Term Source",
+      "table": "term_sources",
+      "status": "draft",
+      "description": "Which sources a Term's definition or body came from, with locator and quote: one row per Term and source.",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "term_id",
+          "display_name": "Term ID"
+        },
+        {
+          "column": "term",
+          "display_name": "Term Name"
+        },
+        {
+          "column": "source_id",
+          "display_name": "Source ID"
+        },
+        {
+          "column": "locator",
+          "display_name": "Locator"
+        },
+        {
+          "column": "evidence",
+          "display_name": "Evidence"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "term_sources",
+        "columns": [
+          {
+            "name": "term_id",
+            "type": "text",
+            "display_name": "Term ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "term",
+            "type": "text",
+            "display_name": "Term Name",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "source_id",
+            "type": "integer",
+            "display_name": "Source ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "locator",
+            "type": "text",
+            "display_name": "Locator",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "evidence",
+            "type": "text",
+            "display_name": "Evidence",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "OpenRouter Adapter",
+      "table": null,
+      "status": "draft",
+      "description": "OpenRouter Adapter (Product)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Product\nProperties: {\"language\":\"Rust\",\"name\":\"OpenRouter Adapter\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Organization",
+      "table": "organizations",
+      "status": "draft",
+      "description": "Organization entity",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Organization ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "organizations",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Passage Search Index",
+      "table": "passages_fts",
+      "status": "draft",
+      "description": "Full-text index of passages (heading and text). Filter with passages_fts MATCH '\"word\"*' (quote each word and add * so 'word' also matches words with a Korean particle attached; several words separated by spaces must all match, join them with OR for any). Rank with ORDER BY bm25(passages_fts) and show where it matched with snippet(passages_fts, -1, '[', ']', '…', 12). MATCH finds whole words and their prefixes only; for a substring inside a compound (망각곡선) use LIKE '%곡선%' on the base table, or call search_text, which does both. Join passages_fts.passage_id = passages.id.",
+      "synonyms": [
+        "전문 검색"
+      ],
+      "columns": [
+        {
+          "column": "passage_id",
+          "display_name": "Passage ID"
+        },
+        {
+          "column": "source_id",
+          "display_name": "Source ID"
+        },
+        {
+          "column": "heading",
+          "display_name": "Indexed Heading"
+        },
+        {
+          "column": "text",
+          "display_name": "Indexed Text"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "passages_fts",
+        "columns": [
+          {
+            "name": "passage_id",
+            "type": "integer",
+            "display_name": "Passage ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "source_id",
+            "type": "integer",
+            "display_name": "Source ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "heading",
+            "type": "text",
+            "display_name": "Indexed Heading",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "display_name": "Indexed Text",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Passage Term Link",
+      "table": "passage_terms",
+      "status": "draft",
+      "description": "Which Terms a passage is about: one row per passage and Term. Join passage_terms.passage_id = passages.id and passage_terms.term_id = terms.id.",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "passage_id",
+          "display_name": "Passage ID"
+        },
+        {
+          "column": "term_id",
+          "display_name": "Term ID",
+          "description": "Id of the Term in the terms table."
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "passage_terms",
+        "columns": [
+          {
+            "name": "passage_id",
+            "type": "integer",
+            "display_name": "Passage ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "term_id",
+            "type": "text",
+            "display_name": "Term ID",
+            "description": "Id of the Term in the terms table.",
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Person",
+      "table": "persons",
+      "status": "draft",
+      "description": "Person entity",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Person ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        },
+        {
+          "column": "role",
+          "display_name": "Role"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "persons",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          },
+          {
+            "name": "role",
+            "type": "text",
+            "display_name": "Role",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Priya Natarajan",
+      "table": null,
+      "status": "draft",
+      "description": "Priya Natarajan (Employee)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Employee\nProperties: {\"name\":\"Priya Natarajan\",\"title\":\"Staff Engineer\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Product",
+      "table": "products",
+      "status": "draft",
+      "description": "Product entity",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Product ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "language",
+          "display_name": "Language"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "products",
+        "columns": [
+          {
+            "name": "language",
+            "type": "text",
+            "display_name": "Language",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Project",
+      "table": "projects",
+      "status": "draft",
+      "description": "Project entity",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Project ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "language",
+          "display_name": "Language"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "projects",
+        "columns": [
+          {
+            "name": "language",
+            "type": "text",
+            "display_name": "Language",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Review Console",
+      "table": null,
+      "status": "draft",
+      "description": "Review Console (Product)",
+      "synonyms": [],
+      "columns": [],
+      "sql_attributes": [],
+      "kind": "concept",
+      "body": "## Overview\nType: Product\nProperties: {\"language\":\"TypeScript\",\"name\":\"Review Console\"}\n\n## Lineage\n- Accepted by: symbolic_parser\n- Strategy: grounded_v17\n- Models: deterministic\n- Source BLAKE3: 333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc"
+    },
+    {
+      "name": "Source",
+      "table": "sources",
+      "status": "draft",
+      "description": "A document, image, web page, note or conversation that knowledge was taken from.",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Source ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "title",
+          "display_name": "Title"
+        },
+        {
+          "column": "kind",
+          "display_name": "Kind",
+          "description": "pdf, image, web, note, conversation, email, ..."
+        },
+        {
+          "column": "uri",
+          "display_name": "URI",
+          "description": "File path or URL of the original"
+        },
+        {
+          "column": "author",
+          "display_name": "Author"
+        },
+        {
+          "column": "published_on",
+          "display_name": "Published On"
+        },
+        {
+          "column": "captured_at",
+          "display_name": "Captured At"
+        },
+        {
+          "column": "summary",
+          "display_name": "Summary"
+        },
+        {
+          "column": "content",
+          "display_name": "Content",
+          "description": "Transcribed text or excerpt"
+        },
+        {
+          "column": "original",
+          "display_name": "Original in Obsidian",
+          "description": "Vault-relative path of the full original in the Obsidian vault; link it as [[path]]"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "sources",
+        "columns": [
+          {
+            "name": "title",
+            "type": "text",
+            "display_name": "Title",
+            "required": true
+          },
+          {
+            "name": "kind",
+            "type": "text",
+            "display_name": "Kind",
+            "description": "pdf, image, web, note, conversation, email, ..."
+          },
+          {
+            "name": "uri",
+            "type": "text",
+            "display_name": "URI",
+            "description": "File path or URL of the original"
+          },
+          {
+            "name": "author",
+            "type": "text",
+            "display_name": "Author"
+          },
+          {
+            "name": "published_on",
+            "type": "date",
+            "display_name": "Published On"
+          },
+          {
+            "name": "captured_at",
+            "type": "datetime",
+            "display_name": "Captured At"
+          },
+          {
+            "name": "summary",
+            "type": "text",
+            "display_name": "Summary"
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "display_name": "Content",
+            "description": "Transcribed text or excerpt"
+          },
+          {
+            "name": "original",
+            "type": "text",
+            "display_name": "Original in Obsidian",
+            "description": "Vault-relative path of the full original in the Obsidian vault; link it as [[path]]"
+          }
+        ],
+        "keys": [],
+        "label": "title",
+        "builtin": true
+      }
+    },
+    {
+      "name": "Source Passage",
+      "table": "passages",
+      "status": "draft",
+      "description": "An excerpt (kind quote) or a section summary (kind summary) of one source, saved with save_passages so it can be searched and cited. The full original stays in the Obsidian vault (sources.original); heading and locator say where in it. Join passages.source_id = sources.id.",
+      "synonyms": [
+        "발췌"
+      ],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Passage ID",
+          "description": "Row id of the passage."
+        },
+        {
+          "column": "source_id",
+          "display_name": "Source ID",
+          "description": "The source the passage comes from (sources.id)."
+        },
+        {
+          "column": "kind",
+          "display_name": "Passage Kind",
+          "description": "quote (words as written), summary (a section in other words) or note (the user's comment)."
+        },
+        {
+          "column": "heading",
+          "display_name": "Heading",
+          "description": "Section heading in the original, used for [[note#heading]] links."
+        },
+        {
+          "column": "locator",
+          "display_name": "Locator",
+          "description": "Page, timestamp or line in the original."
+        },
+        {
+          "column": "text",
+          "display_name": "Passage Text"
+        },
+        {
+          "column": "note",
+          "display_name": "Passage Note"
+        },
+        {
+          "column": "created_at",
+          "display_name": "Created At"
+        },
+        {
+          "column": "updated_at",
+          "display_name": "Updated At"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "passages",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "display_name": "Passage ID",
+            "description": "Row id of the passage.",
+            "required": false
+          },
+          {
+            "name": "source_id",
+            "type": "integer",
+            "display_name": "Source ID",
+            "description": "The source the passage comes from (sources.id).",
+            "required": false
+          },
+          {
+            "name": "kind",
+            "type": "text",
+            "display_name": "Passage Kind",
+            "description": "quote (words as written), summary (a section in other words) or note (the user's comment).",
+            "required": false
+          },
+          {
+            "name": "heading",
+            "type": "text",
+            "display_name": "Heading",
+            "description": "Section heading in the original, used for [[note#heading]] links.",
+            "required": false
+          },
+          {
+            "name": "locator",
+            "type": "text",
+            "display_name": "Locator",
+            "description": "Page, timestamp or line in the original.",
+            "required": false
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "display_name": "Passage Text",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "note",
+            "type": "text",
+            "display_name": "Passage Note",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "display_name": "Created At",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "display_name": "Updated At",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Source Search Index",
+      "table": "sources_fts",
+      "status": "draft",
+      "description": "Full-text index of source titles, summaries and content. Filter with sources_fts MATCH '\"word\"*' (quote each word and add * so 'word' also matches words with a Korean particle attached; several words separated by spaces must all match, join them with OR for any). Rank with ORDER BY bm25(sources_fts) and show where it matched with snippet(sources_fts, -1, '[', ']', '…', 12). MATCH finds whole words and their prefixes only; for a substring inside a compound (망각곡선) use LIKE '%곡선%' on the base table, or call search_text, which does both. Join sources_fts.source_id = sources.id.",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "source_id",
+          "display_name": "Source ID"
+        },
+        {
+          "column": "title",
+          "display_name": "Indexed Title"
+        },
+        {
+          "column": "summary",
+          "display_name": "Indexed Summary"
+        },
+        {
+          "column": "content",
+          "display_name": "Indexed Content"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "sources_fts",
+        "columns": [
+          {
+            "name": "source_id",
+            "type": "integer",
+            "display_name": "Source ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "display_name": "Indexed Title",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "summary",
+            "type": "text",
+            "display_name": "Indexed Summary",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "display_name": "Indexed Content",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    },
+    {
+      "name": "Staff",
+      "table": "staffs",
+      "status": "draft",
+      "description": "Anyone on the payroll",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Staff ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "staffs",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Team",
+      "table": "teams",
+      "status": "draft",
+      "description": "Team entity",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "id",
+          "display_name": "Team ID",
+          "description": "Row id in the knowledge store"
+        },
+        {
+          "column": "name",
+          "display_name": "Name"
+        }
+      ],
+      "sql_attributes": [],
+      "body": "## Ontology\n- IRI: https://schema.org/Organization",
+      "spec": {
+        "table": "teams",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Name",
+            "description": null,
+            "required": true
+          }
+        ],
+        "keys": [
+          "name"
+        ],
+        "label": "name"
+      }
+    },
+    {
+      "name": "Term Search Index",
+      "table": "terms_fts",
+      "status": "draft",
+      "description": "Full-text index of Term names, synonyms, definitions and bodies. Filter with terms_fts MATCH '\"word\"*' (quote each word and add * so 'word' also matches words with a Korean particle attached; several words separated by spaces must all match, join them with OR for any). Rank with ORDER BY bm25(terms_fts) and show where it matched with snippet(terms_fts, -1, '[', ']', '…', 12). MATCH finds whole words and their prefixes only; for a substring inside a compound (망각곡선) use LIKE '%곡선%' on the base table, or call search_text, which does both. Join terms_fts.term_id = terms.id.",
+      "synonyms": [],
+      "columns": [
+        {
+          "column": "term_id",
+          "display_name": "Term ID"
+        },
+        {
+          "column": "name",
+          "display_name": "Indexed Name"
+        },
+        {
+          "column": "synonyms",
+          "display_name": "Indexed Synonyms"
+        },
+        {
+          "column": "description",
+          "display_name": "Indexed Definition"
+        },
+        {
+          "column": "body",
+          "display_name": "Indexed Body"
+        }
+      ],
+      "sql_attributes": [],
+      "spec": {
+        "table": "terms_fts",
+        "columns": [
+          {
+            "name": "term_id",
+            "type": "text",
+            "display_name": "Term ID",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "display_name": "Indexed Name",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "synonyms",
+            "type": "text",
+            "display_name": "Indexed Synonyms",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "display_name": "Indexed Definition",
+            "description": null,
+            "required": false
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "display_name": "Indexed Body",
+            "description": null,
+            "required": false
+          }
+        ],
+        "keys": [],
+        "label": null,
+        "builtin": true
+      }
+    }
+  ],
+  "glossary": [],
+  "example_queries": [],
+  "term_relations": [
+    {
+      "source": "Alex Chen",
+      "relation": "leads",
+      "target": "Ontology Engine",
+      "description": "leads -> Ontology Engine (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Alex Chen",
+      "relation": "manages",
+      "target": "Ontology Engine",
+      "description": "manages -> Ontology Engine (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Alex Chen",
+      "relation": "member_of",
+      "target": "Core Platform Team",
+      "description": "member_of -> Core Platform Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Alex Chen",
+      "relation": "works_at",
+      "target": "Core Platform Team",
+      "description": "works_at -> Core Platform Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Employee",
+      "relation": "is_a",
+      "target": "Staff",
+      "description": "Employee is a subtype of Staff"
+    },
+    {
+      "source": "Employee",
+      "relation": "manages",
+      "target": "Product",
+      "description": "Relation type MANAGES from Employee to Product"
+    },
+    {
+      "source": "Employee",
+      "relation": "member_of",
+      "target": "Team",
+      "description": "Relation type MEMBER_OF from Employee to Team"
+    },
+    {
+      "source": "Hana Kim",
+      "relation": "leads",
+      "target": "Review Console",
+      "description": "leads -> Review Console (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Hana Kim",
+      "relation": "manages",
+      "target": "Review Console",
+      "description": "manages -> Review Console (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Hana Kim",
+      "relation": "member_of",
+      "target": "Developer Experience",
+      "description": "member_of -> Developer Experience (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Hana Kim",
+      "relation": "works_at",
+      "target": "Developer Experience",
+      "description": "works_at -> Developer Experience (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Mateo Alvarez",
+      "relation": "leads",
+      "target": "OpenRouter Adapter",
+      "description": "leads -> OpenRouter Adapter (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Mateo Alvarez",
+      "relation": "manages",
+      "target": "OpenRouter Adapter",
+      "description": "manages -> OpenRouter Adapter (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Mateo Alvarez",
+      "relation": "member_of",
+      "target": "AI Routing Team",
+      "description": "member_of -> AI Routing Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Mateo Alvarez",
+      "relation": "works_at",
+      "target": "AI Routing Team",
+      "description": "works_at -> AI Routing Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Person",
+      "relation": "is_a",
+      "target": "Staff",
+      "description": "Checked by meta-ontology: subtype"
+    },
+    {
+      "source": "Person",
+      "relation": "leads",
+      "target": "Project",
+      "description": "Relation type LEADS from Person to Project"
+    },
+    {
+      "source": "Person",
+      "relation": "same_as",
+      "target": "Employee",
+      "description": "Checked by meta-ontology: match"
+    },
+    {
+      "source": "Person",
+      "relation": "works_at",
+      "target": "Organization",
+      "description": "Relation type WORKS_AT from Person to Organization"
+    },
+    {
+      "source": "Priya Natarajan",
+      "relation": "leads",
+      "target": "Evidence Verifier",
+      "description": "leads -> Evidence Verifier (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Priya Natarajan",
+      "relation": "manages",
+      "target": "Evidence Verifier",
+      "description": "manages -> Evidence Verifier (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Priya Natarajan",
+      "relation": "member_of",
+      "target": "Core Platform Team",
+      "description": "member_of -> Core Platform Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc)"
+    },
+    {
+      "source": "Priya Natarajan",
+      "relation": "works_at",
+      "target": "Core Platform Team",
+      "description": "works_at -> Core Platform Team (lineage: accepted_by=symbolic_parser; strategy=grounded_v17; models=deterministic; source_blake3=7fc9e57e9174f11c976add7af2310a0df3d8a818a07379344dfb9a50b6518207)"
+    },
+    {
+      "source": "Product",
+      "relation": "built_by",
+      "target": "Team",
+      "description": "Relation type BUILT_BY from Product to Team"
+    },
+    {
+      "source": "Project",
+      "relation": "owned_by",
+      "target": "Organization",
+      "description": "Relation type OWNED_BY from Project to Organization"
+    }
+  ]
+}

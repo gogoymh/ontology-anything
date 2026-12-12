@@ -344,7 +344,7 @@ One internal `OntologyIR`, seven projections. Pick with `-f` on the CLI or `outp
 
 | Format | Built for | What you get |
 |---|---|---|
-| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions`. `meta.contract` and `meta.contract_version` name the shape ([pinned example](tests/fixtures/property_graph/example.json)) |
+| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions`. `meta.contract` and `meta.contract_version` name the shape ([pinned example](tests/fixtures/property_graph/example.json)). Since 1.1 each `schema.entity_types[]` also has `auto_ontology_mcp: {table, columns}`, the table and column names the same input gets in auto-ontology-mcp |
 | `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | JSON: `@context` `meta` `schema` `@graph` |
 | `turtle` | RDF triple stores, SPARQL endpoints (`--base-iri` sets the namespace) | Turtle text: an `oa:ExtractionRun` node for the run, one subject per entity, relations as predicates |
 | `neo4j_csv` | `neo4j-admin database import full` | `nodes.csv` (`id:ID`, `:LABEL`, typed properties) and `relationships.csv` (`:START_ID`, `:END_ID`, `:TYPE`), plus `meta.json`. With `-o DIR` the CLI writes the files and logs the import command. |
@@ -385,7 +385,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 {
   "meta": {
     "contract": "ontology-anything-property-graph",
-    "contract_version": "1.0",
+    "contract_version": "1.1",
     "input_modality": "text",
     "schema_mode": "hybrid",
     "extraction_strategy": "grounded_v17",
@@ -398,7 +398,8 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
   },
   "schema": {
     "entity_types": [
-      { "name": "Person", "iri": "https://schema.org/Person", "iri_source": "builtin", "keys": ["name"], "properties": { "name": { "type": "string", "required": true } } }
+      { "name": "Person", "iri": "https://schema.org/Person", "iri_source": "builtin", "keys": ["name"], "properties": { "name": { "type": "string", "required": true } },
+        "auto_ontology_mcp": { "table": "persons", "columns": { "name": "name" } } }
     ],
     "relation_types": [{ "name": "DESIGNS", "source": "Person", "target": "Project" }],
     "constraints": []
@@ -537,7 +538,7 @@ Every key maps to an IRI through `@context`, so an RDF parser keeps every value 
     "ai_calls": 1,
     "route": "small",
     "contract": "auto-ontology-mcp",
-    "contract_version": "1.0"
+    "contract_version": "1.2"
   },
   "source": {
     "title": "Architecture Review Note",
@@ -608,12 +609,12 @@ meeting.txt · diagram.png · standup.wav · demo.mp4
 |---|---|---|
 | `entities` | `define_entity` | Typed tables with natural keys |
 | `records` | `add_records` | Rows that upsert by key, each with `_locator` and `_evidence` |
-| `concepts` | `save_concept` | Linked concepts with typed relations |
+| `concepts` | `save_concept` | Linked concepts with typed relations, and on each entity Term its relation types, `is_a` for `subclass_of` and the IRIs you declared |
 | `passages` | `save_passages` | Full-text indexed excerpts |
 | `glossary` | `save_glossary` | Abbreviations and jargon |
 | `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
 
-**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.1"` (1.1 adds lineage notes and `source.tags`; every 1.0 field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
+**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.2"` (1.1 adds lineage notes and `source.tags`; 1.2 adds the schema on the entity Terms and lists in `meta.warnings` what the store cannot keep, such as cardinality and constraints, by kind and count; every older field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
 
 **Keys it already knows.** Pass the entities your store already holds and the same thing comes back under the same name and key, whatever the document called it:
 
@@ -629,7 +630,7 @@ ontology-anything extract minutes.pdf --known-entities known.yaml -f auto_ontolo
   keys: { ticker: ACME }
 ```
 
-Over HTTP and gRPC the same list goes in `"known_entities"` of the options. `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, or a list of `define_entity` objects): columns become properties, `keys` stay keys, and each `ref:<Entity>` column becomes a relation.
+Over HTTP and gRPC the same list goes in `"known_entities"` of the options. `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, a list of `define_entity` objects, or a whole `auto_ontology_mcp` response): columns become properties, `keys` stay keys, `enum_values` stay enum values, and each `ref:<Entity>` column becomes a relation. Links between entity Terms come back too: `is_a` as `subclass_of`, `same_as` as `same_as` (the mappings Meta Ontology Lean writes), and any other verb as a relation type. So a store that took this tool's output gives back the same relation types, and extracting again yields the same relations. Whatever the export holds that the reader skips, such as joins between tables or links between concepts, is listed in `meta.warnings` by kind and count.
 
 ```bash
 curl -X POST localhost:8080/v1/ontology/extract \

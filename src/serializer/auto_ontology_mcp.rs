@@ -16,7 +16,7 @@ use crate::pipeline::resolver::to_snake_case;
 /// The consumer this output is written for, stated in `meta.contract`.
 pub const CONTRACT: &str = "auto-ontology-mcp";
 /// Version of the tool-argument contract, stated in `meta.contract_version`.
-pub const CONTRACT_VERSION: &str = "1.1";
+pub const CONTRACT_VERSION: &str = "1.2";
 
 /// One line a downstream store can keep with a record: where the fact comes from and
 /// what accepted it.
@@ -165,15 +165,31 @@ fn observed_type(values: &[&Value]) -> &'static str {
     t.unwrap_or("text")
 }
 
-pub fn serialize(ir: &OntologyIR) -> Value {
-    // Every type that has records needs a `define_entity`, and every record key a
-    // column: schema types first (in schema order), then types and properties seen only
-    // in the extraction (hybrid and auto modes).
-    let mut seen_props: BTreeMap<&str, BTreeMap<&str, Vec<&Value>>> = BTreeMap::new();
+/// Table and column names auto-ontology-mcp gets for one entity type: what
+/// `define_entity` creates and what `property_graph` states under `auto_ontology_mcp`.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct StoreNames {
+    /// The entity type's name.
+    #[serde(skip)]
+    pub entity_type: String,
+    pub table: String,
+    /// Property name -> column name, for every schema property and every property seen
+    /// on a record of this type.
+    pub columns: BTreeMap<String, String>,
+    /// Properties in column order (schema first, then observed), for `define_entity`.
+    #[serde(skip)]
+    pub order: Vec<String>,
+}
+
+/// Store names for every type that gets a `define_entity`: schema types first (in
+/// schema order), then types seen only in the extraction (hybrid and auto modes).
+/// Both `auto_ontology_mcp` and `property_graph` call this, so the names agree.
+pub fn store_names(ir: &OntologyIR) -> Vec<StoreNames> {
+    let mut seen: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
     for ent in &ir.entities {
-        let slot = seen_props.entry(ent.entity_type.as_str()).or_default();
-        for (k, v) in &ent.properties {
-            slot.entry(k.as_str()).or_default().push(v);
+        let slot = seen.entry(ent.entity_type.as_str()).or_default();
+        for k in ent.properties.keys() {
+            slot.insert(k.as_str());
         }
     }
     let mut type_order: Vec<&str> = ir
@@ -182,52 +198,216 @@ pub fn serialize(ir: &OntologyIR) -> Value {
         .iter()
         .map(|t| t.name.as_str())
         .collect();
-    for t in seen_props.keys() {
+    for t in seen.keys() {
         if !type_order.contains(t) {
             type_order.push(t);
         }
     }
+    type_order
+        .into_iter()
+        .map(|type_name| {
+            let mut order: Vec<String> = Vec::new();
+            if let Some(et) = ir.schema.entity_types.iter().find(|t| t.name == type_name) {
+                order.extend(et.properties.keys().cloned());
+            }
+            for p in seen.get(type_name).into_iter().flatten() {
+                if !order.iter().any(|o| o == p) {
+                    order.push(p.to_string());
+                }
+            }
+            StoreNames {
+                entity_type: type_name.to_string(),
+                table: pluralize_table(type_name),
+                columns: order.iter().map(|p| (p.clone(), column_name(p))).collect(),
+                order,
+            }
+        })
+        .collect()
+}
+
+/// The snake_case verb auto-ontology-mcp accepts for a relation name (2 to 41 chars).
+fn relation_verb(name: &str) -> String {
+    let verb = ident(name, "rel", 41);
+    if verb.len() < 2 {
+        format!("{verb}_rel")
+    } else {
+        verb
+    }
+}
+
+/// Description of a type-level relation saved between entity Terms; the schema reader
+/// (`src/schema/aom.rs`) takes the relation type's exact name back from it.
+pub const RELATION_TYPE_PREFIX: &str = "Relation type ";
+
+/// Heading of the body section that keeps a type's declared IRIs on its entity Term.
+pub const ONTOLOGY_HEADING: &str = "## Ontology";
+
+/// `save_concept` arguments that keep the schema on the entity Terms `define_entity`
+/// created: each relation type as a relation from its source type to its target type,
+/// `subclass_of` as `is_a`, and the IRIs the user declared in the body.
+fn type_concepts(ir: &OntologyIR) -> Vec<Value> {
+    let schema = &ir.schema;
+    let mut out = Vec::new();
+    for et in &schema.entity_types {
+        let mut relations: Vec<Value> = Vec::new();
+        if let Some(parent) = &et.subclass_of {
+            relations.push(json!({
+                "relation": "is_a",
+                "target": parent,
+                "description": format!("{} is a subtype of {}", et.name, parent)
+            }));
+        }
+        for rt in schema.relation_types.iter().filter(|r| r.source == et.name) {
+            relations.push(json!({
+                "relation": relation_verb(&rt.name),
+                "target": rt.target,
+                "description": format!(
+                    "{RELATION_TYPE_PREFIX}{} from {} to {}",
+                    rt.name, rt.source, rt.target
+                )
+            }));
+        }
+        let user_iri = et
+            .iri
+            .as_ref()
+            .filter(|_| et.iri_source != Some(crate::schema::IriSource::Builtin));
+        let mut lines: Vec<String> = Vec::new();
+        if let Some(iri) = user_iri {
+            lines.push(format!("- IRI: {iri}"));
+        }
+        for s in &et.same_as {
+            lines.push(format!("- Same as: {s}"));
+        }
+        if relations.is_empty() && lines.is_empty() {
+            continue;
+        }
+        let mut c = json!({
+            "name": et.name,
+            "description": et
+                .description
+                .clone()
+                .unwrap_or_else(|| format!("{} entity", et.name)),
+            "relations": relations
+        });
+        if !lines.is_empty() {
+            c["body"] = json!(format!("{ONTOLOGY_HEADING}\n{}", lines.join("\n")));
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// One warning per kind of schema rule the store cannot keep, with its count and targets.
+fn store_loss_warnings(ir: &OntologyIR) -> Vec<String> {
+    let schema = &ir.schema;
+    let mut kinds: Vec<(&str, Vec<String>)> = Vec::new();
+    let card: Vec<String> = schema
+        .relation_types
+        .iter()
+        .filter_map(|r| r.cardinality.as_ref().map(|c| format!("{} {c}", r.name)))
+        .collect();
+    kinds.push(("cardinality", card));
+    kinds.push((
+        "constraints",
+        schema
+            .constraints
+            .iter()
+            .map(|c| format!("{} {}", c.kind, c.target))
+            .collect(),
+    ));
+    kinds.push((
+        "relation properties",
+        schema
+            .relation_types
+            .iter()
+            .flat_map(|r| r.properties.keys().map(move |p| format!("{}.{p}", r.name)))
+            .collect(),
+    ));
+    let mut rel_terms: Vec<String> = Vec::new();
+    for r in &schema.relation_types {
+        if let Some(iri) = r
+            .iri
+            .as_ref()
+            .filter(|_| r.iri_source != Some(crate::schema::IriSource::Builtin))
+        {
+            rel_terms.push(format!("{} iri {iri}", r.name));
+        }
+        for s in &r.same_as {
+            rel_terms.push(format!("{} same_as {s}", r.name));
+        }
+        if let Some(p) = &r.subclass_of {
+            rel_terms.push(format!("{} subclass_of {p}", r.name));
+        }
+    }
+    kinds.push(("relation type iri, same_as and subclass_of", rel_terms));
+    kinds
+        .into_iter()
+        .filter(|(_, items)| !items.is_empty())
+        .map(|(kind, items)| {
+            format!(
+                "auto_ontology_mcp: the store keeps no {kind} ({}): {}",
+                items.len(),
+                items.join("; ")
+            )
+        })
+        .collect()
+}
+
+pub fn serialize(ir: &OntologyIR) -> Value {
+    // Every type that has records needs a `define_entity`, and every record key a
+    // column (see [`store_names`]).
+    let mut seen_props: BTreeMap<&str, BTreeMap<&str, Vec<&Value>>> = BTreeMap::new();
+    for ent in &ir.entities {
+        let slot = seen_props.entry(ent.entity_type.as_str()).or_default();
+        for (k, v) in &ent.properties {
+            slot.entry(k.as_str()).or_default().push(v);
+        }
+    }
+    let names = store_names(ir);
 
     // 1. Entity schema definitions -> `define_entity` arguments
     let mut keys_by_type: HashMap<&str, Vec<String>> = HashMap::new();
-    let mut entity_defs: Vec<Value> = Vec::with_capacity(type_order.len());
-    for type_name in &type_order {
-        let et = ir.schema.entity_types.iter().find(|t| t.name == *type_name);
+    let mut entity_defs: Vec<Value> = Vec::with_capacity(names.len());
+    for sn in &names {
+        let type_name = sn.entity_type.as_str();
+        let et = ir.schema.entity_types.iter().find(|t| t.name == type_name);
         let mut columns: Vec<Value> = Vec::new();
         let mut col_names: BTreeSet<String> = BTreeSet::new();
-        if let Some(et) = et {
-            for (col_name, col_def) in &et.properties {
-                let name = column_name(col_name);
-                if !col_names.insert(name.clone()) {
-                    continue;
-                }
-                let mut col = json!({
-                    "name": name,
-                    "type": map_column_type(&col_def.prop_type),
-                    "display_name": to_display_name(&to_snake_case(col_name)),
-                    "required": col_def.required
-                });
-                if let Some(ref vals) = col_def.enum_values {
-                    col["enum_values"] = json!(vals);
-                }
-                if let Some(ref d) = col_def.description {
-                    col["description"] = json!(d);
-                }
-                columns.push(col);
+        for prop in &sn.order {
+            let name = sn.columns[prop].clone();
+            if !col_names.insert(name.clone()) {
+                continue;
             }
-        }
-        if let Some(props) = seen_props.get(type_name) {
-            for (prop, values) in props {
-                let name = column_name(prop);
-                if !col_names.insert(name.clone()) {
-                    continue;
+            let display_name = to_display_name(&to_snake_case(prop));
+            match et.and_then(|et| et.properties.get(prop)) {
+                Some(col_def) => {
+                    let mut col = json!({
+                        "name": name,
+                        "type": map_column_type(&col_def.prop_type),
+                        "display_name": display_name,
+                        "required": col_def.required
+                    });
+                    if let Some(ref vals) = col_def.enum_values {
+                        col["enum_values"] = json!(vals);
+                    }
+                    if let Some(ref d) = col_def.description {
+                        col["description"] = json!(d);
+                    }
+                    columns.push(col);
                 }
-                columns.push(json!({
-                    "name": name,
-                    "type": observed_type(values),
-                    "display_name": to_display_name(&to_snake_case(prop)),
-                    "required": false
-                }));
+                None => {
+                    let values = seen_props
+                        .get(type_name)
+                        .and_then(|p| p.get(prop.as_str()))
+                        .map(Vec::as_slice)
+                        .unwrap_or(&[]);
+                    columns.push(json!({
+                        "name": name,
+                        "type": observed_type(values),
+                        "display_name": display_name,
+                        "required": false
+                    }));
+                }
             }
         }
         if columns.is_empty() {
@@ -252,7 +432,7 @@ pub fn serialize(ir: &OntologyIR) -> Value {
 
         entity_defs.push(json!({
             "name": type_name,
-            "table": pluralize_table(type_name),
+            "table": sn.table,
             "description": et
                 .and_then(|et| et.description.clone())
                 .unwrap_or_else(|| format!("{type_name} entity")),
@@ -314,12 +494,7 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     // 3. Concepts with snake_case relation verbs -> `save_concept` arguments
     let mut rels_by_source: HashMap<&str, Vec<Value>> = HashMap::new();
     for rel in &ir.relations {
-        let verb = ident(&rel.relation_type, "rel", 41);
-        let verb = if verb.len() < 2 {
-            format!("{verb}_rel")
-        } else {
-            verb
-        };
+        let verb = relation_verb(&rel.relation_type);
         let target_name = entity_name_by_id
             .get(rel.target_id.as_str())
             .cloned()
@@ -352,10 +527,8 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             });
     }
 
-    let concepts: Vec<Value> = ir
-        .entities
-        .iter()
-        .map(|ent| {
+    let mut concepts: Vec<Value> = type_concepts(ir);
+    concepts.extend(ir.entities.iter().map(|ent| {
             let name = ent.display_name().unwrap_or_else(|| ent.id.clone());
             let locator = ent
                 .provenance
@@ -394,8 +567,7 @@ pub fn serialize(ir: &OntologyIR) -> Value {
                 "evidence": evidence,
                 "relations": relations
             })
-        })
-        .collect();
+        }));
 
     // 4. Passages -> `save_passages` items (kind is quote, summary or note)
     let passages: Vec<Value> = ir
@@ -419,6 +591,13 @@ pub fn serialize(ir: &OntologyIR) -> Value {
     if let Some(m) = meta.as_object_mut() {
         m.insert("contract".into(), json!(CONTRACT));
         m.insert("contract_version".into(), json!(CONTRACT_VERSION));
+        let lost = store_loss_warnings(ir);
+        if !lost.is_empty() {
+            let w = m.entry("warnings").or_insert_with(|| json!([]));
+            if let Some(a) = w.as_array_mut() {
+                a.extend(lost.into_iter().map(Value::String));
+            }
+        }
     }
     debug!(
         entities = entity_defs.len(),

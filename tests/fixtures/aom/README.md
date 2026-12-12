@@ -12,6 +12,18 @@ Copied from [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) at
   (with `employer: ref:Organization` and `leads: ref:Project`) plus one concept. The
   datasource URL is replaced with a placeholder.
 
+- `store_export_group_b.json`: what `export_ontology(format="json")` returned after the
+  `auto_ontology_mcp` output for `../property_graph/team.csv` with
+  `../property_graph/team.schema.yaml` (group B) was loaded into an empty store
+  (`define_entity`, `add_records`, then `save_concept`, each with the output's `source`).
+  Made with auto-ontology-mcp at commit `51157656b46afa2519ca0110070addad6dfd48b1`.
+- `store_export_with_mappings.json`: the same store with group A
+  (`Person`, `Project`, `Organization`) loaded too, then the mappings Meta Ontology Lean
+  writes back: `save_concept` `Person` with `same_as Employee` and `is_a Staff`, and
+  `set_relationship` `persons.name` = `employees.name`.
+
+Both have the datasource URL replaced with a placeholder.
+
 To refresh, run in the auto-ontology-mcp checkout (with `AUTO_ONTOLOGY_HOME` pointing at
 a scratch folder) and copy the results here with the new commit hash:
 

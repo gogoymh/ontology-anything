@@ -288,7 +288,7 @@
     "ai_calls": 0,
     "cache_hit": false,
     "contract": "ontology-anything-property-graph",
-    "contract_version": "1.0",
+    "contract_version": "1.1",
     "cost_usd": 0.0,
     "elapsed_ms": 0,
     "extraction_strategy": "grounded_v17",
@@ -519,6 +519,12 @@
     ],
     "entity_types": [
       {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name"
+          },
+          "table": "staffs"
+        },
         "description": "Anyone on the payroll",
         "keys": [
           "name"
@@ -535,6 +541,13 @@
         "synonyms": []
       },
       {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name",
+            "title": "title"
+          },
+          "table": "employees"
+        },
         "description": "A staff member with a job title",
         "iri": "https://schema.org/Person",
         "iri_source": "user",
@@ -563,6 +576,13 @@
         "synonyms": []
       },
       {
+        "auto_ontology_mcp": {
+          "columns": {
+            "language": "language",
+            "name": "name"
+          },
+          "table": "products"
+        },
         "description": null,
         "iri": "https://schema.org/Product",
         "iri_source": "builtin",
@@ -592,6 +612,12 @@
         "synonyms": []
       },
       {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name"
+          },
+          "table": "teams"
+        },
         "description": null,
         "iri": "https://schema.org/Organization",
         "iri_source": "user",

@@ -122,7 +122,21 @@ fn auto_ontology_mcp_hands_the_store_tags_and_lineage() {
         assert!(note.contains("accepted_by=symbolic_parser"), "{note}");
         assert!(note.contains(&hash()), "{note}");
     }
-    for c in doc["concepts"].as_array().unwrap() {
+    // Concepts named after an entity type carry the schema, not a fact; every fact has lineage.
+    let types: Vec<&Value> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| &e["name"])
+        .collect();
+    let facts: Vec<&Value> = doc["concepts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| !types.contains(&&c["name"]))
+        .collect();
+    assert!(!facts.is_empty());
+    for c in facts {
         assert!(c["body"].as_str().unwrap().contains("## Lineage"));
     }
 }

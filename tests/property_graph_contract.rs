@@ -1,7 +1,8 @@
 //! The `property_graph` output is a contract with the tools that read it (Meta Ontology
 //! Lean keeps `tests/fixtures/property_graph/example.json` as its copy). This file pins
 //! that example's shape, the contract name and version in `meta`, where every `iri` came
-//! from, and two schema rules checked on the same group's input: the JSON-LD output never
+//! from, the store names each entity type gets in auto-ontology-mcp (the same as the
+//! `auto_ontology_mcp` output's), and two schema rules checked on the same group's input: the JSON-LD output never
 //! states a rule about a public term, and an OWL schema's unread rules are reported in
 //! `meta.warnings`. Offline, no API key.
 
@@ -64,7 +65,9 @@ fn shape(v: &Value, path: &str, out: &mut BTreeSet<String>) {
     out.insert(format!("{path}: {ty}"));
     match v {
         Value::Array(a) => a.iter().for_each(|x| shape(x, &format!("{path}/[]"), out)),
-        Value::Object(m) if path.ends_with("/properties") => {
+        Value::Object(m)
+            if path.ends_with("/properties") || path.ends_with("/auto_ontology_mcp/columns") =>
+        {
             for x in m.values() {
                 shape(x, &format!("{path}/*"), out);
             }
@@ -90,7 +93,7 @@ fn the_example_states_its_contract() {
     assert_eq!(ex["meta"]["contract"], CONTRACT);
     assert_eq!(ex["meta"]["contract_version"], CONTRACT_VERSION);
     assert_eq!(CONTRACT, "ontology-anything-property-graph");
-    assert_eq!(CONTRACT_VERSION, "1.0");
+    assert_eq!(CONTRACT_VERSION, "1.1");
     for key in ["meta", "schema", "entities", "relations"] {
         assert!(ex.get(key).is_some(), "example has no {key}");
     }
@@ -262,4 +265,131 @@ fn owl_rules_the_schema_cannot_hold_are_reported() {
         "{restriction}"
     );
     assert_eq!(warnings.len(), 4, "{warnings:#?}");
+}
+
+/// Each `schema.entity_types[]` of the property graph against the `define_entity` the
+/// `auto_ontology_mcp` output makes for the same input: same table, and every property
+/// maps to a column that entity defines.
+fn assert_store_names_agree(input: &str, schema: &str) -> Value {
+    let pg = extract(&[input, "--schema", schema, "-f", "property_graph"]);
+    let aom = extract(&[input, "--schema", schema, "-f", "auto_ontology_mcp"]);
+    let types = pg["schema"]["entity_types"].as_array().unwrap();
+    assert!(!types.is_empty());
+    for t in types {
+        let name = t["name"].as_str().unwrap();
+        let def = aom["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["name"] == name)
+            .unwrap_or_else(|| panic!("{input}: no define_entity for {name}"));
+        let store = &t["auto_ontology_mcp"];
+        assert_eq!(store["table"], def["table"], "{input}: table of {name}");
+        let defined: BTreeSet<&str> = def["columns"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|c| c["name"].as_str())
+            .collect();
+        let columns = store["columns"].as_object().unwrap();
+        for prop in t["properties"].as_object().unwrap().keys() {
+            let col = columns[prop]
+                .as_str()
+                .unwrap_or_else(|| panic!("{name}.{prop}"));
+            assert!(
+                defined.contains(col),
+                "{input}: {name}.{prop} -> {col} is not a column"
+            );
+        }
+        for k in def["keys"].as_array().unwrap() {
+            assert!(
+                columns.values().any(|c| c == k),
+                "{input}: key column {k} of {name} has no property"
+            );
+        }
+    }
+    pg
+}
+
+#[test]
+fn store_names_match_the_auto_ontology_mcp_output() {
+    // Korean names have no ASCII left, so auto-ontology-mcp hashes them; a reader
+    // cannot guess these and must take them from the output.
+    let pg = assert_store_names_agree(
+        &format!("{DIR}/names-a.csv"),
+        &format!("{DIR}/names-a.schema.yaml"),
+    );
+    let staff = pg["schema"]["entity_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["name"] == "직원")
+        .unwrap();
+    assert_eq!(staff["auto_ontology_mcp"]["table"], "entity_9fb47775s");
+    assert_eq!(
+        staff["auto_ontology_mcp"]["columns"]["직함"],
+        "col_f4d600b7"
+    );
+    assert_eq!(staff["auto_ontology_mcp"]["columns"]["name"], "name");
+    let company = pg["schema"]["entity_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["name"] == "Company")
+        .unwrap();
+    assert_eq!(company["auto_ontology_mcp"]["table"], "companies");
+
+    // A key property named `id` is the column `external_id` in the store.
+    let dir = tempfile::tempdir().unwrap();
+    let (csv, yaml) = (dir.path().join("ids.csv"), dir.path().join("ids.yaml"));
+    std::fs::write(&csv, "id,name\nP-1,Alex Chen\nP-2,Priya Natarajan\n").unwrap();
+    std::fs::write(
+        &yaml,
+        "entity_types:\n  - {name: Person, properties: {id: {type: string, required: true}, name: {type: string}}, keys: [id]}\n",
+    )
+    .unwrap();
+    let pg = assert_store_names_agree(csv.to_str().unwrap(), yaml.to_str().unwrap());
+    let person = &pg["schema"]["entity_types"][0]["auto_ontology_mcp"];
+    assert_eq!(person["table"], "persons");
+    assert_eq!(person["columns"]["id"], "external_id");
+
+    assert_store_names_agree(
+        &format!("{DIR}/team.csv"),
+        &format!("{DIR}/team.schema.yaml"),
+    );
+}
+
+#[test]
+fn the_example_pins_the_store_names_shape() {
+    let ex = example();
+    let types = ex["schema"]["entity_types"].as_array().unwrap();
+    assert!(!types.is_empty());
+    for t in types {
+        let store = t["auto_ontology_mcp"]
+            .as_object()
+            .unwrap_or_else(|| panic!("{} has no auto_ontology_mcp", t["name"]));
+        assert_eq!(
+            store.keys().map(String::as_str).collect::<Vec<_>>(),
+            ["columns", "table"]
+        );
+        assert!(store["table"].is_string());
+        let columns = store["columns"].as_object().unwrap();
+        assert!(columns.values().all(Value::is_string));
+        // Every property has a column, and nothing else does.
+        assert_eq!(
+            columns.keys().collect::<Vec<_>>(),
+            t["properties"]
+                .as_object()
+                .unwrap()
+                .keys()
+                .collect::<Vec<_>>()
+        );
+    }
+    let emp = types.iter().find(|t| t["name"] == "Employee").unwrap();
+    assert_eq!(emp["auto_ontology_mcp"]["table"], "employees");
+    assert_eq!(emp["auto_ontology_mcp"]["columns"]["title"], "title");
+    // The 1.0 keys are still there.
+    for key in ["name", "properties", "keys", "synonyms", "description"] {
+        assert!(emp.get(key).is_some(), "Employee lost {key}");
+    }
 }
