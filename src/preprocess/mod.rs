@@ -4,6 +4,9 @@ pub mod document;
 pub mod ffmpeg;
 pub mod image;
 pub mod locator;
+pub mod parquet;
+#[cfg(feature = "documents")]
+pub mod structured;
 pub mod text;
 pub mod video;
 
@@ -59,6 +62,10 @@ pub fn detect_modality(
     }
 
     let detected = detect_magic_bytes(data)
+        .or_else(|| {
+            parquet::is_parquet(data)
+                .then(|| Ok((Modality::Text, parquet::PARQUET_MIME.to_string())))
+        })
         .or_else(|| detect_document(data, claimed_content_type))
         .transpose()?;
     let claimed_modality = claimed_content_type.and_then(modality_from_mime);
@@ -123,6 +130,13 @@ pub fn detect_modality(
                         .to_ascii_lowercase()
                 })
                 .unwrap_or_else(|| "text/plain".to_string());
+            // Code, notebooks, chat exports, calendars, contacts and maps have their own
+            // readers; a Slack export claimed as plain JSON is still a Slack export.
+            #[cfg(feature = "documents")]
+            let mime = match oa_convert::structured::sniff_text(&s, Some(&mime)) {
+                Some(kind) => kind.mime().to_string(),
+                None => mime,
+            };
             Ok((Modality::Text, mime))
         }
     }
@@ -153,7 +167,11 @@ fn modality_from_mime(mime: &str) -> Option<Modality> {
 /// `Subject:` stay text.
 #[cfg(feature = "documents")]
 fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modality, String)>> {
-    let format = oa_convert::sniff(data)?;
+    let Some(format) = oa_convert::sniff(data) else {
+        // Any other ZIP is an archive of files, each read on its own.
+        return oa_convert::archive::is_zip(data)
+            .then(|| Ok((Modality::Text, structured::ZIP_MIME.to_string())));
+    };
     if format == oa_convert::Format::Eml {
         let claimed_base = claimed.map(|c| {
             c.split(';')
@@ -278,6 +296,41 @@ pub struct LocatedInput {
     pub locator: Option<LocatorMap>,
     /// Document title (PDF metadata, e-mail subject, EPUB title), when known.
     pub title: Option<String>,
+    /// Facts read without a model (source code, chat exports, calendars, contacts,
+    /// GeoJSON, GPX). The engine uses them as the part's result and runs no strategy.
+    pub prebuilt: Option<Prebuilt>,
+    /// The file this part comes from inside a ZIP archive; set on every fact's locator.
+    pub file: Option<String>,
+    /// Problems met while reading the input (a skipped archive entry), for the result.
+    pub warnings: Vec<String>,
+}
+
+impl LocatedInput {
+    pub fn new(input: PreprocessedInput, locator: Option<LocatorMap>) -> Self {
+        LocatedInput {
+            input,
+            locator,
+            title: None,
+            prebuilt: None,
+            file: None,
+            warnings: Vec::new(),
+        }
+    }
+
+    /// True when the part is plain input with nothing to map or merge.
+    pub fn is_plain(&self) -> bool {
+        self.locator.is_none()
+            && self.prebuilt.is_none()
+            && self.file.is_none()
+            && self.warnings.is_empty()
+    }
+}
+
+/// Entities and relations read deterministically, each with its provenance.
+#[derive(Debug, Clone, Default)]
+pub struct Prebuilt {
+    pub entities: Vec<crate::ir::Entity>,
+    pub relations: Vec<crate::ir::Relation>,
 }
 
 /// Detects the input and preprocesses it into one or more parts.
@@ -286,11 +339,75 @@ pub fn preprocess_parts(
     claimed_content_type: Option<&str>,
     cfg: &PreprocessingConfig,
 ) -> Result<Vec<LocatedInput>> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    preprocess_parts_named(data, claimed_content_type, None, cfg)
+}
+
+/// [`preprocess_parts`] for a named file: the name becomes the module of source code and
+/// the `file` of facts read from code, notebooks, chats, calendars, contacts and maps.
+pub fn preprocess_parts_named(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    file: Option<&str>,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
     #[cfg(feature = "documents")]
+    {
+        let mut walk = structured::Walk::new();
+        parts_at(data, claimed_content_type, file, cfg, &mut walk)
+    }
+    #[cfg(not(feature = "documents"))]
+    {
+        let _ = file;
+        parts_at(data, claimed_content_type, cfg)
+    }
+}
+
+#[cfg(feature = "documents")]
+pub(crate) fn parts_at(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    file: Option<&str>,
+    cfg: &PreprocessingConfig,
+    walk: &mut structured::Walk,
+) -> Result<Vec<LocatedInput>> {
+    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    if detected_mime == parquet::PARQUET_MIME {
+        return parquet::preprocess_parquet(data, cfg);
+    }
+    if detected_mime == structured::ZIP_MIME {
+        return structured::preprocess_zip(data, file, cfg, walk);
+    }
     if let Some(format) = oa_convert::Format::from_mime(&detected_mime) {
         return document::preprocess_document(data, format, cfg);
     }
+    if let Some(kind) = oa_convert::Kind::from_mime(&detected_mime) {
+        let decoded = text::decode_text(data, claimed_content_type)
+            .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
+        return structured::preprocess_structured(&decoded, kind, file, cfg);
+    }
+    plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+}
+
+#[cfg(not(feature = "documents"))]
+fn parts_at(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
+    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    if detected_mime == parquet::PARQUET_MIME {
+        return parquet::preprocess_parquet(data, cfg);
+    }
+    plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+}
+
+fn plain_parts(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    modality: Modality,
+    detected_mime: String,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
     if modality == Modality::Text {
         let decoded = text::decode_text(data, claimed_content_type)
             .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
@@ -303,25 +420,13 @@ pub fn preprocess_parts(
                 "html converted to text"
             );
             let input = text::preprocess_text(md.as_bytes(), detected_mime, cfg)?;
-            return Ok(vec![LocatedInput {
-                input,
-                locator: None,
-                title: None,
-            }]);
+            return Ok(vec![LocatedInput::new(input, None)]);
         }
         let input = text::preprocess_text(decoded.as_bytes(), detected_mime, cfg)?;
-        return Ok(vec![LocatedInput {
-            input,
-            locator: None,
-            title: None,
-        }]);
+        return Ok(vec![LocatedInput::new(input, None)]);
     }
     let input = preprocess_media(data, modality, detected_mime, cfg)?;
-    Ok(vec![LocatedInput {
-        input,
-        locator: None,
-        title: None,
-    }])
+    Ok(vec![LocatedInput::new(input, None)])
 }
 
 /// Preprocesses one input. For a document this is its first part only (its text, or

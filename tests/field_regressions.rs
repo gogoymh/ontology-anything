@@ -926,7 +926,10 @@ async fn provenance_missing_quote_falls_back_to_the_sentence_naming_both_ends() 
     );
     let r = &relations(&out)[0];
     let ev = r["provenance"][0]["evidence"].as_str().unwrap_or_default();
-    assert!(ev.starts_with("Alice Park has worked for Acme Robotics"), "{r}");
+    assert!(
+        ev.starts_with("Alice Park has worked for Acme Robotics"),
+        "{r}"
+    );
     assert_eq!(r["provenance"][0]["verified"], json!(true), "{r}");
     let h = held(&out, "evidence_not_found");
     assert!(h.iter().any(|h| h["type"] == "ACQUIRED"), "{h:?}");

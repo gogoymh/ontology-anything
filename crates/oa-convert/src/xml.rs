@@ -44,6 +44,11 @@ fn local(qname: &[u8]) -> String {
 /// Walks every element and text node. Empty elements are reported as start + end.
 /// Stops at the first syntax error and returns it.
 pub(crate) fn walk(xml: &str, mut f: impl FnMut(Ev)) -> Result<(), String> {
+    walk_at(xml, |ev, _| f(ev))
+}
+
+/// [`walk`] that also passes the byte offset where each event starts.
+pub(crate) fn walk_at(xml: &str, mut f: impl FnMut(Ev, usize)) -> Result<(), String> {
     let mut reader = Reader::from_str(xml);
     {
         let cfg = reader.config_mut();
@@ -52,6 +57,8 @@ pub(crate) fn walk(xml: &str, mut f: impl FnMut(Ev)) -> Result<(), String> {
         cfg.expand_empty_elements = true;
     }
     loop {
+        let pos = reader.buffer_position() as usize;
+        let mut f = |ev: Ev| f(ev, pos);
         match reader.read_event() {
             Ok(Event::Start(e)) => {
                 let attrs = e

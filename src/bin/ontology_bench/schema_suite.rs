@@ -414,7 +414,11 @@ async fn run_docs(
                 (d.id.clone(), res)
             }
         })
-        .buffered(if live { LIVE_PARALLEL_DOCS } else { PARALLEL_DOCS })
+        .buffered(if live {
+            LIVE_PARALLEL_DOCS
+        } else {
+            PARALLEL_DOCS
+        })
         .collect()
         .await;
     let usage = provider.take_usage();

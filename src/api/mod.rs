@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::Semaphore;
-use tracing::info;
+use tracing::{info, warn};
 use uuid::Uuid;
 
 use crate::cache::ContentCache;
@@ -17,7 +17,7 @@ use crate::jobs::{JobManager, JobState, JobStatus};
 use crate::metrics::EngineMetrics;
 use crate::pipeline::plugin::{CommandStrategy, PluginStrategyConfig};
 use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyInfo, StrategyRegistry};
-use crate::preprocess::preprocess_parts;
+use crate::preprocess::preprocess_parts_named;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
@@ -166,6 +166,7 @@ impl OntologyEngine {
         enforce_sync_duration: bool,
     ) -> Result<Bytes> {
         options.validate()?;
+        let content_type = structured_type_from_name(content_type, &filename);
 
         // Resolve provider & strategy
         let provider_name = options.provider.as_ref().and_then(|p| p.name.as_deref());
@@ -178,7 +179,7 @@ impl OntologyEngine {
 
         // Fast magic-byte modality detection before heavy CPU/ffmpeg preprocessing
         // so BLAKE3 cache hits skip image resizing and video decoding entirely.
-        let (detected_modality, _) =
+        let (detected_modality, detected_mime) =
             crate::preprocess::detect_modality(data, content_type.as_deref())?;
 
         // Compute BLAKE3 cache key
@@ -203,6 +204,12 @@ impl OntologyEngine {
         let model_key = match &options.base_iri {
             Some(b) => format!("{model_key}+base={b}"),
             None => model_key,
+        };
+        // Code, chats, archives and the like name the file in every fact.
+        let model_key = if names_file(&detected_mime) {
+            format!("{model_key}+file={filename}")
+        } else {
+            model_key
         };
 
         let cache_key = ContentCache::compute_key(
@@ -233,8 +240,14 @@ impl OntologyEngine {
         let cfg_pre = self.config.preprocessing.clone();
         let data_owned = data.to_vec();
         let ct_owned = content_type.clone();
+        let name_owned = filename.clone();
         let parts = tokio::task::spawn_blocking(move || {
-            preprocess_parts(&data_owned, ct_owned.as_deref(), &cfg_pre)
+            preprocess_parts_named(
+                &data_owned,
+                ct_owned.as_deref(),
+                Some(name_owned.as_str()).filter(|n| !n.is_empty()),
+                &cfg_pre,
+            )
         })
         .await
         .map_err(|e| EngineError::Internal(format!("preprocess task panicked: {e}")))??;
@@ -263,10 +276,12 @@ impl OntologyEngine {
             options.source_title = parts.iter().find_map(|p| p.title.clone());
         }
         let n_parts = parts.len();
-        if n_parts == 1 && parts[0].locator.is_none() {
+        if n_parts == 1 && parts[0].is_plain() {
             let part = parts.into_iter().next().unwrap();
+            let diagram = crate::pipeline::diagram::context_for(&ctx, &part.input);
+            let ctx = diagram.as_ref().unwrap_or(&ctx);
             if let Some(direct_json) = strategy
-                .extract_json_direct(&part.input, &options, &ctx)
+                .extract_json_direct(&part.input, &options, ctx)
                 .await?
             {
                 drop(part);
@@ -277,7 +292,7 @@ impl OntologyEngine {
                 }
                 return Ok(serialized);
             }
-            let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
+            let mut ir = strategy.extract(&part.input, &options, ctx).await?;
             mark_cut_off(&mut ir, watch.cut_off());
             drop(part);
             let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
@@ -290,14 +305,59 @@ impl OntologyEngine {
             }
             return Ok(serialized);
         }
+        let user_schema = options.ontology_schema.clone();
+        let mut archive_failures: Vec<String> = Vec::new();
+        let has_prebuilt = parts.iter().any(|p| p.prebuilt.is_some());
         let mut irs = Vec::with_capacity(n_parts);
-        for (i, part) in parts.into_iter().enumerate() {
-            let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
+        for (i, mut part) in parts.into_iter().enumerate() {
+            // A file inside an archive is named in logs and prompts by its own path.
+            let mut part_ctx = ctx.clone();
+            if let Some(f) = &part.file {
+                part_ctx.filename = f.clone();
+            }
+            if let Some(d) = crate::pipeline::diagram::context_for(&part_ctx, &part.input) {
+                part_ctx = d;
+            }
+            let prebuilt = part.prebuilt.take();
+            let deterministic = prebuilt.is_some();
+            let mut ir = match prebuilt {
+                Some(p) => crate::pipeline::deterministic::prebuilt_ir(
+                    p,
+                    &options,
+                    user_schema.as_ref(),
+                    strategy.name(),
+                    ctx.provider.name(),
+                    &part_ctx.filename,
+                ),
+                None => match strategy.extract(&part.input, &options, &part_ctx).await {
+                    Ok(ir) => ir,
+                    // One unreadable file does not sink the rest of an archive, and prose
+                    // a model could not read (offline) keeps the facts read without one.
+                    Err(e) if n_parts > 1 && (part.file.is_some() || has_prebuilt) => {
+                        let f = part
+                            .file
+                            .clone()
+                            .unwrap_or_else(|| part_ctx.filename.clone());
+                        warn!(file = %f, error = %e, "archive file skipped: extraction failed");
+                        archive_failures.append(&mut part.warnings);
+                        archive_failures.push(format!("{f}: not extracted ({e})"));
+                        continue;
+                    }
+                    Err(e) => return Err(e),
+                },
+            };
             if let Some(map) = &part.locator {
                 map.apply(&mut ir);
             }
+            if let Some(f) = &part.file {
+                name_file(&mut ir, f);
+            }
+            if !part.warnings.is_empty() {
+                ir.meta.partial = true;
+                ir.meta.warnings.append(&mut part.warnings);
+            }
             // Later parts reuse the schema the first one used or induced.
-            if options.ontology_schema.is_none() && i + 1 < n_parts {
+            if options.ontology_schema.is_none() && i + 1 < n_parts && !deterministic {
                 options.ontology_schema = Some(ir.schema.clone());
             }
             if n_parts > 1 {
@@ -311,8 +371,20 @@ impl OntologyEngine {
             }
             irs.push(ir);
         }
-        let mut ir = crate::ir::merge_parts(irs)
-            .ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
+        let mut ir = match crate::ir::merge_parts(irs) {
+            Some(ir) => ir,
+            None if !archive_failures.is_empty() => {
+                return Err(EngineError::InvalidMedia(format!(
+                    "no file of the archive could be extracted: {}",
+                    archive_failures.join("; ")
+                )))
+            }
+            None => return Err(EngineError::Internal("no input parts".to_string())),
+        };
+        if !archive_failures.is_empty() {
+            ir.meta.partial = true;
+            ir.meta.warnings.extend(archive_failures);
+        }
         mark_cut_off(&mut ir, watch.cut_off());
         let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
             ir,
@@ -467,6 +539,76 @@ impl OntologyEngine {
                 jobs.cleanup_expired().await;
             }
         })
+    }
+}
+
+/// True for inputs whose facts name the uploaded file (so the file name is part of the
+/// cache key): ZIP archives and structured inputs such as source code.
+fn names_file(mime: &str) -> bool {
+    #[cfg(feature = "documents")]
+    {
+        mime == crate::preprocess::structured::ZIP_MIME
+            || oa_convert::Kind::from_mime(mime).is_some()
+    }
+    #[cfg(not(feature = "documents"))]
+    {
+        let _ = mime;
+        false
+    }
+}
+
+/// Source code is known by its file name only: an upload of `app.py` sent without a
+/// type (or as `application/octet-stream`) gets the type its extension names.
+fn structured_type_from_name(content_type: Option<String>, filename: &str) -> Option<String> {
+    let generic = content_type.as_deref().is_none_or(|c| {
+        let c = c
+            .split(';')
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        c.is_empty() || c == "application/octet-stream" || c == "binary/octet-stream"
+    });
+    if !generic {
+        return content_type;
+    }
+    #[cfg(feature = "documents")]
+    if let Some(mime) = crate::cli::content_type_for(std::path::Path::new(filename))
+        .filter(|m| oa_convert::Kind::from_mime(m).is_some())
+    {
+        tracing::debug!(
+            file = filename,
+            mime,
+            "content type taken from the file extension"
+        );
+        return Some(mime.to_string());
+    }
+    let _ = filename;
+    content_type
+}
+
+/// Sets `file` on every locator of a part read from inside an archive.
+fn name_file(ir: &mut crate::ir::OntologyIR, file: &str) {
+    let set = |p: &mut crate::ir::Provenance| {
+        if p.doc.file.is_none() {
+            p.doc.file = Some(file.to_string());
+        }
+    };
+    for e in &mut ir.entities {
+        e.provenance.iter_mut().for_each(set);
+    }
+    for r in &mut ir.relations {
+        r.provenance.iter_mut().for_each(set);
+    }
+    for h in &mut ir.held {
+        if let Some(p) = h.provenance.as_mut() {
+            set(p);
+        }
+    }
+    for ps in &mut ir.passages {
+        if !ps.locator.starts_with(file) {
+            ps.locator = format!("{file}, {}", ps.locator);
+        }
     }
 }
 
