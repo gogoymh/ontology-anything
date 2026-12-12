@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ontology-anything//example//EN
+BEGIN:VEVENT
+UID:launch-review@acme.example
+DTSTART:20261215T090000Z
+DTEND:20261215T100000Z
+SUMMARY:Ontology Engine launch review
+LOCATION:Seoul HQ
+ORGANIZER;CN=Alex Chen:mailto:alex@acme.example
+ATTENDEE;CN=Priya Natarajan:mailto:priya@acme.example
+ATTENDEE;CN=Mateo Alvarez:mailto:mateo@acme.example
+END:VEVENT
+END:VCALENDAR

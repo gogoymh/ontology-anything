@@ -25,13 +25,20 @@ ontology-anything extract table.csv --schema schema.json --offline  # no model, 
 ontology-anything extract meeting.mp4 -f auto_ontology_mcp --title "Weekly sync" -o sync.json
 ontology-anything extract report.pdf                              # also DOCX, PPTX, XLSX, HWP, HWPX, EPUB, EML
 ontology-anything extract inbox/ -o inbox.jsonl                   # every supported file in a folder
+ontology-anything extract repo.zip --offline                      # code, chats, calendars, contacts, maps: no model
+ontology-anything extract notes.md -f turtle -o notes.ttl         # or neo4j_csv, graphml, mermaid
+ontology-anything extract notes.md --known-entities known.yaml -f auto_ontology_mcp
 ontology-anything extract https://example.com/q4.xlsx --offline   # download, then extract
 ```
 
-- Input: text, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB, EML, PNG, JPEG, WebP, GIF, BMP, TIFF, WAV, MP3, OGG, MP4 and more, in UTF-8, UTF-16 or legacy encodings such as CP949. Use `-` to read stdin, and `--content-type` when the extension is missing.
+- Input: text, Markdown, CSV, TSV, JSON, JSONL, YAML, HTML, PDF, DOCX, PPTX, XLSX, HWP, HWPX, ODT, RTF, EPUB, EML, ZIP, Parquet, PNG, JPEG, WebP, GIF, BMP, TIFF, WAV, MP3, OGG, MP4 and more, in UTF-8, UTF-16 or legacy encodings such as CP949. Use `-` to read stdin, and `--content-type` when the extension is missing.
+- Read with zero model calls, so `--offline` works without `--schema`: source code (Python, JavaScript, TypeScript, Rust, Go, Java: modules, classes, functions, `CALLS`, `IMPORTS`), chat exports (Slack, Discord, KakaoTalk, WhatsApp: speakers, messages, replies, threads), ICS, vCard, GeoJSON, GPX, and the code cells of `.ipynb` notebooks. A ZIP is unpacked in memory (at most 10,000 entries, 512 MB, 3 levels; bombs and `../` paths are skipped) and each file inside is read as if uploaded alone.
+- An image whose file name says it is a diagram (`architecture.png`, `org-chart.jpg`, `flowchart.webp`, `조직도.png`) is read with its arrows and lines as relations.
 - A folder prints JSON Lines: `{"file": ..., "ontology": ...}` per file, or `{"file": ..., "error": ...}`. It skips hidden files and unknown types.
-- Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`. Quote it when you cite a fact.
-- `-f, --format`: `property_graph` (default), `json_ld`, or `auto_ontology_mcp`.
+- Document provenance adds `page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter` or `section`; code, chats and other files add `file`, `line`, `cell`, `timestamp`, `thread` or `pointer`. Quote it when you cite a fact.
+- `-f, --format`: `property_graph` (default), `json_ld`, `turtle`, `neo4j_csv`, `graphml`, `mermaid`, or `auto_ontology_mcp`. Turtle, GraphML and Mermaid print raw text; `neo4j_csv -o DIR` writes `nodes.csv`, `relationships.csv` and `meta.json` for `neo4j-admin database import full`.
+- `--known-entities FILE`: JSON or YAML list of entities the user's store already has, `[{type, name, aliases, keys}]`. A matching entity comes back under that name, key and id. HTTP and gRPC take the same list as `"known_entities"` in the options.
+- `--schema` also accepts a schema exported from auto-ontology-mcp (`export_ontology`, or a list of `define_entity` objects).
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`. Without it, `text_model` from the config is used.
@@ -91,7 +98,7 @@ kept as baselines. Pick one with `--strategy grounded_v16`, or with
 ## Read the result
 
 - `property_graph`: `entities[]` (`id`, `type`, `properties`, `provenance`) and `relations[]` (`source_id`, `target_id`, `type`). Facts that failed verification are listed under `held` with a reason; report them instead of dropping them.
-- `auto_ontology_mcp`: every top-level key is the argument of an auto-ontology-mcp tool (`entities` → `define_entity`, `records` → `add_records`, `concepts` → `save_concept`, `passages` → `save_passages`, `glossary` → `save_glossary`).
+- `auto_ontology_mcp`: every top-level key is the argument of an auto-ontology-mcp tool (`entities` → `define_entity`, `records` → `add_records`, `concepts` → `save_concept`, `passages` → `save_passages`, `glossary` → `save_glossary`). `meta.contract_version` names the contract version. The same entity gets the same key and id in every document; storing, merging across documents and SQL are auto-ontology-mcp's job, not this tool's.
 
 When you quote a fact to the user, cite its provenance so they can check the source.
 

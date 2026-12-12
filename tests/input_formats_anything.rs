@@ -1168,3 +1168,39 @@ fn new_extensions_are_registered_and_folders_pick_them_up() {
         assert_eq!(Some(got.as_str()), ct);
     }
 }
+
+/// The README's first example: one folder of mixed formats (calendar, chat export,
+/// contacts, code), read offline with no schema and no model call.
+#[test]
+fn readme_mixed_folder_example_runs_offline() {
+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("RUST_LOG")
+        .args(["extract", "examples/mixed/", "--offline"])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let lines: Vec<serde_json::Value> = String::from_utf8(out.stdout)
+        .unwrap()
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    let files: Vec<&str> = lines.iter().filter_map(|l| l["file"].as_str()).collect();
+    assert_eq!(files, ["launch.ics", "standup.txt", "team.vcf", "verifier.py"]);
+    for l in &lines {
+        let o = &l["ontology"];
+        assert_eq!(o["meta"]["ai_calls"], 0, "{l}");
+        let rels = o["relations"].as_array().unwrap();
+        assert!(!rels.is_empty(), "{l}");
+        for r in rels {
+            assert_eq!(r["provenance"][0]["file"], l["file"], "{r}");
+            assert!(r["provenance"][0]["line"].as_u64().is_some(), "{r}");
+        }
+    }
+}

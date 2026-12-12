@@ -145,6 +145,14 @@ pub fn walk_inputs(dir: &Path) -> Result<Vec<(PathBuf, Option<&'static str>)>> {
 pub fn reads_without_model(path: &Path) -> bool {
     #[cfg(feature = "documents")]
     {
+        // A folder qualifies when one of its files does; the others fail one by one.
+        if path.is_dir() {
+            let ok = walk_inputs(path)
+                .map(|files| files.iter().any(|(p, _)| p.is_file() && reads_without_model(p)))
+                .unwrap_or(false);
+            debug!(path = %path.display(), ok, "offline folder check");
+            return ok;
+        }
         if !path.is_file() {
             return false;
         }

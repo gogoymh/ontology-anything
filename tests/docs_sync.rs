@@ -687,3 +687,61 @@ fn docs_quote_the_recorded_schema_robustness_results() {
         }
     }
 }
+
+/// The README's five-domain table quotes `docs/domain-bench.json` (the run
+/// `tests/domain_bench.rs` replays) and the frozen `datasets/domains/baseline.json`.
+#[test]
+fn readme_quotes_the_recorded_domain_results() {
+    let now: serde_json::Value = serde_json::from_str(&read("docs/domain-bench.json")).unwrap();
+    let before: serde_json::Value =
+        serde_json::from_str(&read("datasets/domains/baseline.json")).unwrap();
+    let readme = read("README.md");
+    let section = readme
+        .split("\n### Your Schema, Five Domains")
+        .nth(1)
+        .expect("README.md has the five-domain section")
+        .split("\n### ")
+        .next()
+        .unwrap();
+    let rows: Vec<Vec<String>> = section
+        .lines()
+        .filter(|l| l.starts_with("| ") && !l.starts_with("| Domain") && !l.starts_with("|---"))
+        .map(|l| {
+            l.trim_matches('|')
+                .split('|')
+                .map(|c| c.trim().trim_matches('*').to_string())
+                .collect()
+        })
+        .collect();
+    let f3 = |v: &serde_json::Value| format!("{:.3}", v.as_f64().unwrap());
+    let pct = |v: &serde_json::Value| format!("{:.2}%", v.as_f64().unwrap() * 100.0);
+    let domains = now["domains"].as_array().unwrap();
+    assert_eq!(domains.len(), 5);
+    for d in domains {
+        let title = d["title"].as_str().unwrap();
+        let row = rows
+            .iter()
+            .find(|r| r[0] == title)
+            .unwrap_or_else(|| panic!("README five-domain table has no row for {title}"));
+        let b = before["domains"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|x| x["id"] == d["id"])
+            .unwrap();
+        assert_eq!(row[1], d["docs"].to_string(), "{title} docs");
+        assert_eq!(row[2], d["gold_relations"].to_string(), "{title} gold relations");
+        assert_eq!(row[3], f3(&d["entities"]["f1"]), "{title} entity F1");
+        assert_eq!(row[4], f3(&b["relations"]["f1"]), "{title} baseline relation F1");
+        assert_eq!(row[5], f3(&d["relations"]["f1"]), "{title} relation F1");
+        assert_eq!(row[6], pct(&d["ufr"]), "{title} unsupported facts");
+    }
+    let mean = rows.iter().find(|r| r[0] == "Mean").expect("mean row");
+    assert_eq!(mean[3], f3(&now["mean_entity_f1"]));
+    assert_eq!(mean[4], f3(&before["mean_relation_f1"]));
+    assert_eq!(mean[5], f3(&now["mean_relation_f1"]));
+    assert_eq!(
+        mean[6],
+        format!("{} (before {})", pct(&now["ufr"]), pct(&before["ufr"]))
+    );
+}
