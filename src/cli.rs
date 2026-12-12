@@ -231,8 +231,14 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
                 ))
             })?
         };
-        crate::schema::check_schema_keys(&value).map_err(bad)?;
-        serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
+        if crate::schema::aom::looks_like_aom_schema(&value) {
+            info!(path = %path.display(), "schema is an auto-ontology-mcp export");
+            crate::schema::aom::schema_from_aom(&value)
+                .map_err(|e| bad(format!("auto-ontology-mcp export: {e}")))?
+        } else {
+            crate::schema::check_schema_keys(&value).map_err(bad)?;
+            serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
+        }
     };
     schema.expand_inheritance();
     schema.validate()?;
@@ -244,6 +250,20 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
         "schema loaded"
     );
     Ok(schema)
+}
+
+/// Loads a `--known-entities` file (JSON or YAML; see [`crate::schema::KnownEntity`]).
+pub fn load_known_entities(path: &Path) -> Result<Vec<crate::schema::KnownEntity>> {
+    let raw = std::fs::read_to_string(path).map_err(|e| {
+        EngineError::BadRequest(format!(
+            "cannot read known entities {}: {e}",
+            path.display()
+        ))
+    })?;
+    let list = crate::schema::parse_known_entities(&raw)
+        .map_err(|e| EngineError::BadRequest(format!("{}: {e}", path.display())))?;
+    info!(path = %path.display(), known = list.len(), "known entities loaded");
+    Ok(list)
 }
 
 #[derive(Debug, Clone, Serialize)]

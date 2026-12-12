@@ -1060,6 +1060,7 @@ async fn run_sample_bench() {
         source_title: Some("inc_doc".to_string()),
         source_author: None,
         pin_models: true,
+        known_entities: Vec::new(),
     };
     let inc_pre_cfg = PreprocessingConfig {
         text_chunk_chars: 4000,
@@ -1366,6 +1367,7 @@ async fn run_sample_bench() {
         source_title: Some("heap_test".to_string()),
         source_author: None,
         pin_models: true,
+        known_entities: Vec::new(),
     };
     let mut mem_opts_v3 = mem_opts_v2.clone();
     mem_opts_v3.extraction_strategy = "grounded_v3".to_string();

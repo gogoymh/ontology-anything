@@ -446,7 +446,7 @@ async fn test_schema_modes_and_output_formats() {
     assert!(!records.is_empty());
     assert_eq!(records[0]["on_conflict"], "update");
     assert_eq!(records[0]["create_missing_refs"], true);
-    let first_row = &records[0]["rows"][0];
+    let first_row = &records[0]["records"][0];
     assert!(first_row["_locator"].is_string());
     assert!(first_row["_evidence"].is_string());
 

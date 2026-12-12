@@ -4,6 +4,8 @@ use std::collections::BTreeMap;
 
 use crate::schema::{OntologySchema, SchemaMode};
 
+pub mod known;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Modality {
@@ -589,4 +591,38 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         }
     }
     Some(base)
+}
+
+/// True for ids already made by [`stable_entity_id`] (`person_0123456789ab`).
+pub fn is_stable_id(id: &str) -> bool {
+    id.rsplit_once('_').is_some_and(|(p, h)| {
+        !p.is_empty() && h.len() == 12 && h.chars().all(|c| c.is_ascii_hexdigit())
+    })
+}
+
+/// Document-independent id of every entity, keyed by its id in `ir`: kept when already
+/// stable, else [`stable_entity_id`] of its type and identity, so run-local ids
+/// (`ent_1`, `ent_3_p2`) never leak into graph formats. Two entities that would share
+/// one id get `_2`, `_3`... in entity order, so ids stay unique within a result.
+pub fn stable_id_map(ir: &OntologyIR) -> std::collections::HashMap<String, String> {
+    let mut taken = std::collections::HashSet::with_capacity(ir.entities.len());
+    let mut out = std::collections::HashMap::with_capacity(ir.entities.len());
+    for e in &ir.entities {
+        if out.contains_key(&e.id) {
+            continue;
+        }
+        let base = if is_stable_id(&e.id) {
+            e.id.clone()
+        } else {
+            stable_entity_id(&e.entity_type, &entity_identity(&ir.schema, e))
+        };
+        let mut id = base.clone();
+        let mut k = 2;
+        while !taken.insert(id.clone()) {
+            id = format!("{base}_{k}");
+            k += 1;
+        }
+        out.insert(e.id.clone(), id);
+    }
+    out
 }

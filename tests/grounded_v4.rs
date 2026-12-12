@@ -205,6 +205,7 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
         source_title: Some("coref_closure_test".into()),
         source_author: None,
         pin_models: false,
+        known_entities: Vec::new(),
     };
 
     let out = engine
@@ -314,6 +315,7 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
         source_title: Some("ko_test".into()),
         source_author: None,
         pin_models: false,
+        known_entities: Vec::new(),
     };
 
     let out = engine

@@ -121,6 +121,7 @@ impl SampleItem {
             source_title: self.source_title.clone(),
             source_author: self.source_author.clone(),
             pin_models: false,
+            known_entities: Vec::new(),
         })
     }
 }

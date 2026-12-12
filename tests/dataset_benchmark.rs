@@ -138,6 +138,10 @@ async fn test_sample_dataset_manifest_and_e2e() {
                     sample.id
                 );
             }
+            text => {
+                assert_eq!(result["format"], text.as_str());
+                assert!(result["meta"].is_object());
+            }
         }
     }
 }
