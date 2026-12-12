@@ -730,9 +730,17 @@ fn readme_quotes_the_recorded_domain_results() {
             .find(|x| x["id"] == d["id"])
             .unwrap();
         assert_eq!(row[1], d["docs"].to_string(), "{title} docs");
-        assert_eq!(row[2], d["gold_relations"].to_string(), "{title} gold relations");
+        assert_eq!(
+            row[2],
+            d["gold_relations"].to_string(),
+            "{title} gold relations"
+        );
         assert_eq!(row[3], f3(&d["entities"]["f1"]), "{title} entity F1");
-        assert_eq!(row[4], f3(&b["relations"]["f1"]), "{title} baseline relation F1");
+        assert_eq!(
+            row[4],
+            f3(&b["relations"]["f1"]),
+            "{title} baseline relation F1"
+        );
         assert_eq!(row[5], f3(&d["relations"]["f1"]), "{title} relation F1");
         assert_eq!(row[6], pct(&d["ufr"]), "{title} unsupported facts");
     }

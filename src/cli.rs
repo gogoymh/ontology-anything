@@ -148,7 +148,11 @@ pub fn reads_without_model(path: &Path) -> bool {
         // A folder qualifies when one of its files does; the others fail one by one.
         if path.is_dir() {
             let ok = walk_inputs(path)
-                .map(|files| files.iter().any(|(p, _)| p.is_file() && reads_without_model(p)))
+                .map(|files| {
+                    files
+                        .iter()
+                        .any(|(p, _)| p.is_file() && reads_without_model(p))
+                })
                 .unwrap_or(false);
             debug!(path = %path.display(), ok, "offline folder check");
             return ok;

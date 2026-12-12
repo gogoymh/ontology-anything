@@ -1192,7 +1192,10 @@ fn readme_mixed_folder_example_runs_offline() {
         .map(|l| serde_json::from_str(l).unwrap())
         .collect();
     let files: Vec<&str> = lines.iter().filter_map(|l| l["file"].as_str()).collect();
-    assert_eq!(files, ["launch.ics", "standup.txt", "team.vcf", "verifier.py"]);
+    assert_eq!(
+        files,
+        ["launch.ics", "standup.txt", "team.vcf", "verifier.py"]
+    );
     for l in &lines {
         let o = &l["ontology"];
         assert_eq!(o["meta"]["ai_calls"], 0, "{l}");
