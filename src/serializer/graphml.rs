@@ -12,7 +12,7 @@ use std::fmt::Write;
 
 use super::neo4j_csv::Kind;
 use super::{meta_pairs, value_text};
-use crate::ir::{stable_id_map, stable_relation_id, OntologyIR, Provenance};
+use crate::ir::{stable_id_map, stable_relation_id, FactLineage, OntologyIR, Provenance};
 
 /// XML text with `& < > " '` escaped and characters XML 1.0 forbids dropped.
 pub(crate) fn esc(s: &str) -> String {
@@ -114,8 +114,30 @@ const NODE_FIXED: &[&str] = &[
     "confidence",
     "evidence",
     "locator",
+    "source_blake3",
+    "strategy",
+    "models",
+    "accepted_by",
 ];
-const EDGE_FIXED: &[&str] = &["type", "confidence", "evidence"];
+const EDGE_FIXED: &[&str] = &[
+    "type",
+    "confidence",
+    "evidence",
+    "source_blake3",
+    "strategy",
+    "models",
+    "accepted_by",
+];
+/// Lineage attributes, the same on nodes (`n_`) and edges (`e_`).
+const LINEAGE_KEYS: [&str; 4] = ["source_blake3", "strategy", "models", "accepted_by"];
+
+fn lineage_data(out: &mut String, prefix: &str, l: Option<&FactLineage>) {
+    if let Some(l) = l {
+        for (k, v) in l.pairs() {
+            data(out, "      ", &format!("{prefix}{k}"), &v);
+        }
+    }
+}
 
 pub fn serialize(ir: &OntologyIR) -> String {
     let ids = stable_id_map(ir);
@@ -146,6 +168,9 @@ pub fn serialize(ir: &OntologyIR) -> String {
     ] {
         key_decl(&mut out, id, "node", name, ty);
     }
+    for k in LINEAGE_KEYS {
+        key_decl(&mut out, &format!("n_{k}"), "node", k, "string");
+    }
     let mut nprops: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
     for e in &ir.entities {
         for (k, v) in &e.properties {
@@ -162,6 +187,9 @@ pub fn serialize(ir: &OntologyIR) -> String {
         ("e_evidence", "evidence", "string"),
     ] {
         key_decl(&mut out, id, "edge", name, ty);
+    }
+    for k in LINEAGE_KEYS {
+        key_decl(&mut out, &format!("e_{k}"), "edge", k, "string");
     }
     let mut eprops: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
     for r in &ir.relations {
@@ -206,6 +234,7 @@ pub fn serialize(ir: &OntologyIR) -> String {
         if let Some(p) = e.provenance.first() {
             data(&mut out, "      ", "n_locator", &p.to_locator());
         }
+        lineage_data(&mut out, "n_", e.lineage.as_ref());
         for (name, k) in &nkeys {
             if let Some(v) = e.properties.get(*name).filter(|v| !v.is_null()) {
                 data(&mut out, "      ", &k.id, &data_text(v, k.kind));
@@ -239,6 +268,7 @@ pub fn serialize(ir: &OntologyIR) -> String {
         if let Some(ev) = evidence(&r.provenance) {
             data(&mut out, "      ", "e_evidence", ev);
         }
+        lineage_data(&mut out, "e_", r.lineage.as_ref());
         for (name, k) in &ekeys {
             if let Some(v) = r.properties.get(*name).filter(|v| !v.is_null()) {
                 data(&mut out, "      ", &k.id, &data_text(v, k.kind));

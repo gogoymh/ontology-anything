@@ -17,11 +17,13 @@ pub mod grounded_v6;
 pub mod grounded_v7;
 pub mod grounded_v8;
 pub mod grounded_v9;
+pub mod lineage;
 pub mod map_reduce_v1;
 pub mod plugin;
 pub mod resolver;
 pub mod schema_driven;
 pub mod validator;
+pub mod verifier;
 
 use async_trait::async_trait;
 use std::collections::HashMap;
@@ -132,6 +134,8 @@ impl EntityResolver for DefaultEntityResolver {
         resolver::resolve_entities_and_relations(entities, relations)
     }
 }
+
+pub use verifier::Verifier;
 
 pub struct DefaultSchemaValidator;
 

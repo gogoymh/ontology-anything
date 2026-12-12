@@ -192,99 +192,108 @@ impl CommandStrategy {
     }
 
     async fn run(&self, request: Vec<u8>) -> Result<Vec<u8>> {
-        let cfg = &self.config;
-        let mut cmd = tokio::process::Command::new(&cfg.command[0]);
-        cmd.args(&cfg.command[1..])
-            .envs(&cfg.env)
-            .env("OA_STRATEGY_PROTOCOL", PROTOCOL_VERSION.to_string())
-            .env("OA_STRATEGY_NAME", &cfg.name)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .kill_on_drop(true);
-        if let Some(dir) = &cfg.cwd {
-            cmd.current_dir(dir);
-        }
-        let mut child = cmd.spawn().map_err(|e| {
-            EngineError::Internal(format!(
-                "strategy '{}': cannot start `{}`: {e}",
-                cfg.name,
-                cfg.command.join(" ")
-            ))
-        })?;
-
-        let mut stdin = child.stdin.take().expect("piped stdin");
-        let mut stdout = child.stdout.take().expect("piped stdout");
-        let mut stderr = child.stderr.take().expect("piped stderr");
-        // Write and read at once so a large request cannot deadlock on full pipes.
-        let writer = async move {
-            // A plugin may exit without reading its input; that is not an error here.
-            let _ = stdin.write_all(&request).await;
-            drop(stdin);
-        };
-        let read_out = async move {
-            let mut buf = Vec::new();
-            (&mut stdout)
-                .take(MAX_OUTPUT_BYTES + 1)
-                .read_to_end(&mut buf)
-                .await
-                .map(|_| buf)
-        };
-        let read_err = async move {
-            let mut buf = Vec::new();
-            let _ = (&mut stderr).take(64 * 1024).read_to_end(&mut buf).await;
-            buf
-        };
-        let all = async {
-            let (_, out, err) = tokio::join!(writer, read_out, read_err);
-            let status = child.wait().await;
-            (out, err, status)
-        };
-        let (out, err, status) = match tokio::time::timeout(
-            Duration::from_secs(cfg.timeout_secs),
-            all,
-        )
-        .await
-        {
-            Ok(r) => r,
-            Err(_) => {
-                warn!(strategy = %cfg.name, timeout_secs = cfg.timeout_secs, "plugin timed out; killed");
-                return Err(EngineError::Internal(format!(
-                    "strategy '{}' timed out after {}s",
-                    cfg.name, cfg.timeout_secs
-                )));
-            }
-        };
-        let stderr_tail = tail(&String::from_utf8_lossy(&err), 800);
-        if !stderr_tail.is_empty() {
-            info!(strategy = %cfg.name, stderr = %stderr_tail, "plugin stderr");
-        }
-        let status = status.map_err(|e| {
-            EngineError::Internal(format!("strategy '{}': wait failed: {e}", cfg.name))
-        })?;
-        if !status.success() {
-            return Err(EngineError::Internal(format!(
-                "strategy '{}' exited with {status}{}",
-                cfg.name,
-                if stderr_tail.is_empty() {
-                    String::new()
-                } else {
-                    format!(": {stderr_tail}")
-                }
-            )));
-        }
-        let out = out.map_err(|e| {
-            EngineError::Internal(format!("strategy '{}': cannot read stdout: {e}", cfg.name))
-        })?;
-        if out.len() as u64 > MAX_OUTPUT_BYTES {
-            return Err(EngineError::Internal(format!(
-                "strategy '{}' printed more than {} MB",
-                cfg.name,
-                MAX_OUTPUT_BYTES / (1024 * 1024)
-            )));
-        }
-        Ok(out)
+        let env = [
+            ("OA_STRATEGY_PROTOCOL", PROTOCOL_VERSION.to_string()),
+            ("OA_STRATEGY_NAME", self.config.name.clone()),
+        ];
+        run_command(&self.config, "strategy", &env, request).await
     }
+}
+
+/// Runs a plugin program once: `request` on stdin, its stdout back. `role` names it in
+/// errors (`strategy` or `verifier`); `env` adds the protocol variables.
+pub(crate) async fn run_command(
+    cfg: &PluginStrategyConfig,
+    role: &str,
+    env: &[(&str, String)],
+    request: Vec<u8>,
+) -> Result<Vec<u8>> {
+    let mut cmd = tokio::process::Command::new(&cfg.command[0]);
+    cmd.args(&cfg.command[1..])
+        .envs(&cfg.env)
+        .envs(env.iter().map(|(k, v)| (*k, v.as_str())))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .kill_on_drop(true);
+    if let Some(dir) = &cfg.cwd {
+        cmd.current_dir(dir);
+    }
+    let mut child = cmd.spawn().map_err(|e| {
+        EngineError::Internal(format!(
+            "{role} '{}': cannot start `{}`: {e}",
+            cfg.name,
+            cfg.command.join(" ")
+        ))
+    })?;
+
+    let mut stdin = child.stdin.take().expect("piped stdin");
+    let mut stdout = child.stdout.take().expect("piped stdout");
+    let mut stderr = child.stderr.take().expect("piped stderr");
+    // Write and read at once so a large request cannot deadlock on full pipes.
+    let writer = async move {
+        // A plugin may exit without reading its input; that is not an error here.
+        let _ = stdin.write_all(&request).await;
+        drop(stdin);
+    };
+    let read_out = async move {
+        let mut buf = Vec::new();
+        (&mut stdout)
+            .take(MAX_OUTPUT_BYTES + 1)
+            .read_to_end(&mut buf)
+            .await
+            .map(|_| buf)
+    };
+    let read_err = async move {
+        let mut buf = Vec::new();
+        let _ = (&mut stderr).take(64 * 1024).read_to_end(&mut buf).await;
+        buf
+    };
+    let all = async {
+        let (_, out, err) = tokio::join!(writer, read_out, read_err);
+        let status = child.wait().await;
+        (out, err, status)
+    };
+    let (out, err, status) = match tokio::time::timeout(Duration::from_secs(cfg.timeout_secs), all)
+        .await
+    {
+        Ok(r) => r,
+        Err(_) => {
+            warn!(role, plugin = %cfg.name, timeout_secs = cfg.timeout_secs, "plugin timed out; killed");
+            return Err(EngineError::Internal(format!(
+                "{role} '{}' timed out after {}s",
+                cfg.name, cfg.timeout_secs
+            )));
+        }
+    };
+    let stderr_tail = tail(&String::from_utf8_lossy(&err), 800);
+    if !stderr_tail.is_empty() {
+        info!(role, plugin = %cfg.name, stderr = %stderr_tail, "plugin stderr");
+    }
+    let status = status
+        .map_err(|e| EngineError::Internal(format!("{role} '{}': wait failed: {e}", cfg.name)))?;
+    if !status.success() {
+        return Err(EngineError::Internal(format!(
+            "{role} '{}' exited with {status}{}",
+            cfg.name,
+            if stderr_tail.is_empty() {
+                String::new()
+            } else {
+                format!(": {stderr_tail}")
+            }
+        )));
+    }
+    let out = out.map_err(|e| {
+        EngineError::Internal(format!("{role} '{}': cannot read stdout: {e}", cfg.name))
+    })?;
+    if out.len() as u64 > MAX_OUTPUT_BYTES {
+        return Err(EngineError::Internal(format!(
+            "{role} '{}' printed more than {} MB",
+            cfg.name,
+            MAX_OUTPUT_BYTES / (1024 * 1024)
+        )));
+    }
+    Ok(out)
 }
 
 fn tail(s: &str, max_chars: usize) -> String {
@@ -656,6 +665,8 @@ pub fn finish_response(
     );
 
     let source = resp.source.unwrap_or_else(|| SourceMetadata {
+        blake3: Default::default(),
+        tags: Default::default(),
         title: options.source_title.clone().unwrap_or_default(),
         kind: input.modality.as_str().to_string(),
         author: options.source_author.clone(),
@@ -664,6 +675,9 @@ pub fn finish_response(
     });
     Ok(OntologyIR {
         meta: ExtractionMeta {
+            source_blake3: Default::default(),
+            source_tags: Default::default(),
+            verifier: Default::default(),
             partial: false,
             warnings: Vec::new(),
             input_modality: input.modality,

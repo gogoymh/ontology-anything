@@ -549,6 +549,8 @@ pub async fn run(raw: &[String]) {
     // benchmark's cassettes (the same run the README's public table reports).
     let reference = {
         let opts = ExtractionOptions {
+            source_tags: Default::default(),
+            verifier: Default::default(),
             base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,
@@ -607,6 +609,8 @@ pub async fn run(raw: &[String]) {
     for v in &m.variants {
         let schema = load_schema(&base.join(&v.schema));
         let opts = ExtractionOptions {
+            source_tags: Default::default(),
+            verifier: Default::default(),
             base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,

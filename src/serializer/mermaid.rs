@@ -1,6 +1,7 @@
 //! A Mermaid flowchart (`graph LR`) that GitHub, GitLab, Notion and Obsidian render.
 //!
-//! The run's meta comes first as `%% meta.<key>: <value>` comments. Node ids are
+//! The run's meta comes first as `%% meta.<key>: <value>` comments, then each fact's
+//! lineage as `%% lineage.<node or edge>: accepted_by=...; strategy=...` comments. Node ids are
 //! `n_<stable id>` (ASCII letters, digits and `_` only); labels are quoted and their
 //! quotes, angle brackets, `#` and `|` written as Mermaid entity codes.
 
@@ -53,6 +54,39 @@ pub fn serialize(ir: &OntologyIR) -> String {
     out.push_str("%% ontology-anything Mermaid export\n");
     for (k, v) in meta_pairs(ir) {
         let _ = writeln!(out, "%% meta.{k}: {}", comment(&value_text(&v)));
+    }
+    // Lineage of each fact as comments, so the diagram stays auditable.
+    let mut lineage = |key: &str, l: Option<&crate::ir::FactLineage>| {
+        if let Some(l) = l {
+            let _ = writeln!(
+                out,
+                "%% lineage.{key}: accepted_by={}; strategy={}; models={}; source_blake3={}",
+                comment(&l.accepted_by),
+                comment(&l.strategy),
+                comment(&l.models.join(",")),
+                l.source_blake3
+            );
+        }
+    };
+    let mut seen: HashSet<String> = HashSet::new();
+    for e in &ir.entities {
+        if let Some(id) = ids.get(&e.id) {
+            let nid = node_id(id);
+            if seen.insert(nid.clone()) {
+                lineage(&nid, e.lineage.as_ref());
+            }
+        }
+    }
+    for r in &ir.relations {
+        if let (Some(s), Some(t)) = (ids.get(&r.source_id), ids.get(&r.target_id)) {
+            let key = format!(
+                "{}-{}->{}",
+                node_id(s),
+                comment(&r.relation_type),
+                node_id(t)
+            );
+            lineage(&key, r.lineage.as_ref());
+        }
     }
     out.push_str("graph LR\n");
     let mut written: HashSet<String> = HashSet::new();

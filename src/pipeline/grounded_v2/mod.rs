@@ -1268,7 +1268,7 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 })
             })
             .collect();
-        let source = SourceMetadata {
+        let source = SourceMetadata { blake3: Default::default(), tags: Default::default(),
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
             kind: input.modality.as_str().to_string(),
             author: options.source_author.clone(),
@@ -1284,6 +1284,9 @@ impl ExtractionStrategy for GroundedV2Strategy {
         };
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: input.modality,
@@ -2517,6 +2520,7 @@ fn resolve(
                 None => {
                     index.insert((tid, s, d), relations.len());
                     relations.push(Relation {
+                        lineage: Default::default(),
                         id: format!("rel_{}", relations.len() + 1),
                         relation_type: r.ty.clone(),
                         source_id: ent_id(s),
@@ -2588,6 +2592,7 @@ fn resolve(
             );
         }
         entities.push(Entity {
+            lineage: Default::default(),
             id: ent_id(ci),
             entity_type: st.ents[members[0]].ty.clone(),
             properties: props,

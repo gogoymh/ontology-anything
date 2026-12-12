@@ -367,6 +367,7 @@ mod tests {
         let mut properties = BTreeMap::new();
         properties.insert("name".into(), Value::String(name.into()));
         Entity {
+            lineage: Default::default(),
             id: id.into(),
             entity_type: ty.into(),
             properties,
@@ -378,6 +379,7 @@ mod tests {
 
     fn rel(id: &str, ty: &str, s: &str, t: &str) -> Relation {
         Relation {
+            lineage: Default::default(),
             id: id.into(),
             relation_type: ty.into(),
             source_id: s.into(),
@@ -391,6 +393,9 @@ mod tests {
     fn ir(entities: Vec<Entity>, relations: Vec<Relation>) -> OntologyIR {
         OntologyIR {
             meta: crate::ir::ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: crate::ir::Modality::Text,

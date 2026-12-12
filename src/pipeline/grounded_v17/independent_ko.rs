@@ -249,6 +249,7 @@ mod tests {
                 serde_json::Value::String(name.to_string()),
             );
             Entity {
+                lineage: Default::default(),
                 id: id.to_string(),
                 entity_type: ty.to_string(),
                 properties: props,
@@ -259,6 +260,9 @@ mod tests {
         };
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: Modality::Text,

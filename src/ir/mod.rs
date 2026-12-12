@@ -100,6 +100,13 @@ pub struct DocLocator {
     /// JSON pointer to the record in a JSON export, such as `/features/3`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pointer: Option<String>,
+    /// 1-based picture on a PDF page (a chart, diagram or photo read by the vision model).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image: Option<u32>,
+    /// Where that picture sits on the page, `[x, y, w, h]` in PDF points from the
+    /// bottom-left corner, when the page's drawing commands tell.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_bbox: Option<[u32; 4]>,
 }
 
 impl DocLocator {
@@ -112,6 +119,9 @@ impl DocLocator {
         let mut parts: Vec<String> = Vec::new();
         if let Some(p) = self.page {
             parts.push(format!("page {p}"));
+        }
+        if let Some(i) = self.image {
+            parts.push(format!("image {i}"));
         }
         if let Some(s) = self.slide {
             parts.push(format!("slide {s}"));
@@ -242,6 +252,50 @@ pub struct Entity {
     /// Calibrated probability (0..1) that this fact is supported by the source.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub confidence: Option<f32>,
+    /// Where the fact comes from and what let it through; set by the engine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lineage: Option<FactLineage>,
+}
+
+/// The audit trail of one fact: the source file, the algorithm and models that produced
+/// it, and the check that accepted it. Same shape in every output format.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct FactLineage {
+    /// BLAKE3 hash (hex) of the uploaded file's bytes.
+    pub source_blake3: String,
+    /// Extraction strategy name, such as `grounded_v17` or a plugin's name.
+    pub strategy: String,
+    /// Models that read the part this fact comes from (`deterministic` when none did).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub models: Vec<String>,
+    /// The check that accepted the fact: `exact_quote_verifier`, `fuzzy_quote_verifier`,
+    /// `symbolic_parser`, `decision_model`, `vision_model`, `model`, `plugin:<name>`,
+    /// or `unchecked` (verifier `off`).
+    pub accepted_by: String,
+}
+
+impl FactLineage {
+    /// `(key, value)` pairs for formats that write one attribute per field.
+    pub fn pairs(&self) -> [(&'static str, String); 4] {
+        [
+            ("source_blake3", self.source_blake3.clone()),
+            ("strategy", self.strategy.clone()),
+            ("models", self.models.join(",")),
+            ("accepted_by", self.accepted_by.clone()),
+        ]
+    }
+
+    /// Folds another part's lineage of the same fact in: models and checks are unioned.
+    pub fn absorb(&mut self, other: &FactLineage) {
+        for m in &other.models {
+            if !self.models.contains(m) {
+                self.models.push(m.clone());
+            }
+        }
+        if !self.accepted_by.split('+').any(|a| a == other.accepted_by) {
+            self.accepted_by = format!("{}+{}", self.accepted_by, other.accepted_by);
+        }
+    }
 }
 
 impl Entity {
@@ -270,6 +324,9 @@ pub struct Relation {
     pub provenance: Vec<Provenance>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub confidence: Option<f32>,
+    /// Where the fact comes from and what let it through; set by the engine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lineage: Option<FactLineage>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -333,6 +390,16 @@ pub struct ExtractionMeta {
     /// `chunk_failed` held facts): the result is incomplete.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub partial: bool,
+    /// BLAKE3 hash (hex) of the uploaded file, so a result can be tied to its bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_blake3: Option<String>,
+    /// Caller-supplied facts about the source (`kind`, `author`, `trust`...), passed
+    /// through unchanged. The engine never weighs or filters by them.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub source_tags: BTreeMap<String, String>,
+    /// Evidence verifier the run used (`exact`, `fuzzy`, `off` or a plugin's name).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verifier: Option<String>,
 }
 
 /// Why a candidate fact was withheld from the verified output.
@@ -415,6 +482,12 @@ pub struct SourceMetadata {
     pub published_on: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
+    /// BLAKE3 hash (hex) of the uploaded file.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub blake3: Option<String>,
+    /// Caller-supplied source tags, unchanged (see [`ExtractionMeta::source_tags`]).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub tags: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -560,6 +633,11 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
                     (Some(a), Some(b)) => Some(a.max(b)),
                     (a, b) => a.or(b),
                 };
+                match (&mut t.lineage, &e.lineage) {
+                    (Some(a), Some(b)) => a.absorb(b),
+                    (None, Some(b)) => t.lineage = Some(b.clone()),
+                    _ => {}
+                }
             } else {
                 let mut e = e;
                 let old = e.id.clone();
@@ -583,6 +661,11 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
                     && x.target_id == r.target_id
             }) {
                 t.provenance.extend(r.provenance);
+                match (&mut t.lineage, &r.lineage) {
+                    (Some(a), Some(b)) => a.absorb(b),
+                    (None, Some(b)) => t.lineage = Some(b.clone()),
+                    _ => {}
+                }
                 continue;
             }
             if rel_ids.contains(&r.id) {

@@ -325,6 +325,7 @@ fn test_preprocessing_and_entity_resolution_scale() {
         };
         props.insert("name".to_string(), Value::String(name));
         entities.push(Entity {
+            lineage: Default::default(),
             id: format!("e_{i}"),
             entity_type: "Service".to_string(),
             properties: props,
@@ -346,6 +347,7 @@ fn test_preprocessing_and_entity_resolution_scale() {
         });
         if i > 0 && i % 2 == 1 {
             relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("r_{i}"),
                 relation_type: "DEPENDS_ON".to_string(),
                 source_id: format!("e_{}", i - 1),

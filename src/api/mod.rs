@@ -16,6 +16,7 @@ use crate::error::{EngineError, Result};
 use crate::jobs::{JobManager, JobState, JobStatus};
 use crate::metrics::EngineMetrics;
 use crate::pipeline::plugin::{CommandStrategy, PluginStrategyConfig};
+use crate::pipeline::verifier::{CommandVerifier, Verifier, VerifierInfo, VerifierRegistry};
 use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyInfo, StrategyRegistry};
 use crate::preprocess::preprocess_parts_named;
 use crate::provider::openrouter::OpenRouterProvider;
@@ -27,6 +28,7 @@ pub struct OntologyEngine {
     pub config: EngineConfig,
     pub providers: std::sync::RwLock<ProviderRegistry>,
     pub strategies: std::sync::RwLock<StrategyRegistry>,
+    pub verifiers: std::sync::RwLock<VerifierRegistry>,
     pub cache: Arc<ContentCache>,
     pub request_semaphore: Arc<Semaphore>,
     pub ai_semaphore: Arc<Semaphore>,
@@ -59,11 +61,17 @@ impl OntologyEngine {
         if let Some(name) = &config.pipeline.default_strategy {
             strategies.set_default(name)?;
         }
+        let mut verifiers = VerifierRegistry::default();
+        for plugin in &config.verifiers {
+            verifiers.register(Arc::new(CommandVerifier::new(plugin.clone())?));
+            info!(verifier = %plugin.name, command = %plugin.command.join(" "), "plugin verifier registered");
+        }
 
         Ok(Self {
             config,
             providers: std::sync::RwLock::new(providers),
             strategies: std::sync::RwLock::new(strategies),
+            verifiers: std::sync::RwLock::new(verifiers),
             cache,
             request_semaphore,
             ai_semaphore,
@@ -97,6 +105,23 @@ impl OntologyEngine {
     /// Makes a registered strategy the one used when a request names none.
     pub fn set_default_strategy(&self, name: &str) -> Result<()> {
         self.strategies.write().unwrap().set_default(name)
+    }
+
+    pub fn register_verifier(&self, verifier: Arc<dyn Verifier>) {
+        self.verifiers.write().unwrap().register(verifier);
+    }
+
+    /// Registers an external program as an evidence verifier and returns its name.
+    pub fn register_verifier_plugin(&self, plugin: PluginStrategyConfig) -> Result<String> {
+        let name = plugin.name.clone();
+        info!(verifier = %name, command = %plugin.command.join(" "), "plugin verifier registered");
+        self.register_verifier(Arc::new(CommandVerifier::new(plugin)?));
+        Ok(name)
+    }
+
+    /// Every registered evidence verifier.
+    pub fn list_verifiers(&self) -> Vec<VerifierInfo> {
+        self.verifiers.read().unwrap().list()
     }
 
     /// Every registered strategy, custom ones first.
@@ -176,6 +201,7 @@ impl OntologyEngine {
             .read()
             .unwrap()
             .get(&options.extraction_strategy)?;
+        let verifier = self.verifiers.read().unwrap().get(&options.verifier)?;
 
         // Fast magic-byte modality detection before heavy CPU/ffmpeg preprocessing
         // so BLAKE3 cache hits skip image resizing and video decoding entirely.
@@ -217,6 +243,19 @@ impl OntologyEngine {
             format!("{model_key}+file={filename}")
         } else {
             model_key
+        };
+
+        // Another verifier, or other source tags, make another output.
+        let model_key = if verifier.keeps_strategy_verdicts() {
+            model_key
+        } else {
+            format!("{model_key}+verifier={}", verifier.name())
+        };
+        let model_key = if options.source_tags.is_empty() {
+            model_key
+        } else {
+            let tags = serde_json::to_vec(&options.source_tags).unwrap_or_default();
+            format!("{model_key}+tags={}", ContentCache::hash_bytes(&tags))
         };
 
         let cache_key = ContentCache::compute_key(
@@ -282,6 +321,22 @@ impl OntologyEngine {
         if options.source_title.is_none() {
             options.source_title = parts.iter().find_map(|p| p.title.clone());
         }
+        // The verifier reads the input's text; `exact` needs none, so nothing is copied.
+        let source_text: Vec<String> = if verifier.keeps_strategy_verdicts() {
+            Vec::new()
+        } else {
+            parts
+                .iter()
+                .flat_map(|p| p.input.chunks.iter())
+                .filter_map(|c| c.text.clone())
+                .collect()
+        };
+        let post = Post {
+            verifier: verifier.as_ref(),
+            source_text: &source_text,
+            source_blake3: &content_hash,
+            strategy: strategy.name(),
+        };
         let n_parts = parts.len();
         if n_parts == 1 && parts[0].is_plain() {
             let part = parts.into_iter().next().unwrap();
@@ -290,11 +345,10 @@ impl OntologyEngine {
             let direct = strategy
                 .extract_json_direct(&part.input, &options, ctx)
                 .await?;
-            // A strategy's own JSON is a property graph; text formats and known
-            // entities need it back as an IR.
-            let needs_ir = options.output_format.is_text() || !options.known_entities.is_empty();
+            // A strategy's own JSON is a property graph; lineage, the verifier and the
+            // output formats need it back as an IR.
             let ir = match direct {
-                Some(direct_json) if needs_ir => {
+                Some(direct_json) => {
                     match serde_json::from_slice::<crate::ir::OntologyIR>(&direct_json) {
                         Ok(ir) => {
                             info!(
@@ -320,11 +374,6 @@ impl OntologyEngine {
                         }
                     }
                 }
-                Some(direct_json) => {
-                    drop(part);
-                    let direct_json = mark_cut_off_json(direct_json, watch.cut_off());
-                    return Ok(self.store(cache_key, Bytes::from(direct_json)));
-                }
                 None => None,
             };
             let mut ir = match ir {
@@ -332,7 +381,15 @@ impl OntologyEngine {
                 None => strategy.extract(&part.input, &options, ctx).await?,
             };
             drop(part);
+            crate::pipeline::lineage::stamp(
+                &mut ir,
+                &content_hash,
+                strategy.name(),
+                watch.take_models(),
+                false,
+            );
             mark_cut_off(&mut ir, watch.cut_off());
+            post.run(&mut ir).await?;
             return Ok(self.store(cache_key, finish(ir, &options)));
         }
         let user_schema = options.ontology_schema.clone();
@@ -350,6 +407,25 @@ impl OntologyEngine {
             }
             let prebuilt = part.prebuilt.take();
             let deterministic = prebuilt.is_some();
+            // Offline there is no vision model: pictures beside text are skipped, not fatal.
+            if !deterministic
+                && n_parts > 1
+                && part.file.is_none()
+                && part.input.modality == crate::ir::Modality::Image
+                && ctx.provider.name() == crate::provider::offline::OFFLINE_PROVIDER
+            {
+                let n = part.input.chunks.len();
+                warn!(
+                    images = n,
+                    "offline: embedded pictures skipped; no vision model"
+                );
+                archive_failures.push(format!(
+                    "{n} embedded picture{} (charts, diagrams, photos) skipped: offline mode has no vision model",
+                    if n == 1 { "" } else { "s" }
+                ));
+                continue;
+            }
+            let _ = watch.take_models();
             let mut ir = match prebuilt {
                 Some(p) => crate::pipeline::deterministic::prebuilt_ir(
                     p,
@@ -376,6 +452,13 @@ impl OntologyEngine {
                     Err(e) => return Err(e),
                 },
             };
+            crate::pipeline::lineage::stamp(
+                &mut ir,
+                &content_hash,
+                strategy.name(),
+                watch.take_models(),
+                deterministic,
+            );
             if let Some(map) = &part.locator {
                 map.apply(&mut ir);
             }
@@ -416,6 +499,7 @@ impl OntologyEngine {
             ir.meta.warnings.extend(archive_failures);
         }
         mark_cut_off(&mut ir, watch.cut_off());
+        post.run(&mut ir).await?;
         Ok(self.store(cache_key, finish(ir, &options)))
     }
 
@@ -572,11 +656,41 @@ impl OntologyEngine {
     }
 }
 
+/// What every result goes through after its strategy: the evidence verifier and the
+/// source's hash, the same for every strategy and every part.
+struct Post<'a> {
+    verifier: &'a dyn Verifier,
+    source_text: &'a [String],
+    source_blake3: &'a str,
+    strategy: &'a str,
+}
+
+impl Post<'_> {
+    async fn run(&self, ir: &mut crate::ir::OntologyIR) -> Result<()> {
+        let models: Vec<String> = ir
+            .entities
+            .iter()
+            .find_map(|e| e.lineage.as_ref().map(|l| l.models.clone()))
+            .unwrap_or_else(|| vec![ir.meta.model_used.clone()]);
+        let base = crate::pipeline::lineage::base(self.source_blake3, self.strategy, models);
+        crate::pipeline::verifier::apply(ir, self.verifier, self.source_text, &base).await?;
+        ir.meta.source_blake3 = Some(self.source_blake3.to_string());
+        ir.source.blake3 = Some(self.source_blake3.to_string());
+        Ok(())
+    }
+}
+
 /// Steps every strategy's result goes through, then serialization: known entities,
-/// applied once here so they work the same for every strategy.
+/// schema.org IRIs for common types and the caller's source tags, applied once here so
+/// they work the same for every strategy.
 fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
     if !options.known_entities.is_empty() {
         crate::ir::known::apply_known_entities(&mut ir, &options.known_entities);
+    }
+    crate::schema::vocab::link_iris(&mut ir.schema);
+    if !options.source_tags.is_empty() {
+        ir.meta.source_tags = options.source_tags.clone();
+        ir.source.tags = options.source_tags.clone();
     }
     Bytes::from(serialize_ir_bytes_consuming_with(
         ir,

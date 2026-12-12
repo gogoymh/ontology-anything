@@ -80,6 +80,8 @@ fn gold_schema() -> OntologySchema {
 
 fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
     ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: fmt,

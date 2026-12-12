@@ -431,6 +431,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
         props.insert("name".to_string(), Value::String(name));
 
         entities.push(Entity {
+            lineage: Default::default(),
             id,
             entity_type: etype,
             properties: props,
@@ -455,6 +456,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
     let mut relations = Vec::with_capacity(raw_entities);
     for i in 0..person_ids.len().min(project_ids.len()) {
         relations.push(Relation {
+            lineage: Default::default(),
             id: format!("raw_r_{i}"),
             relation_type: "DESIGNS".to_string(),
             source_id: person_ids[i].clone(),
@@ -1059,6 +1061,8 @@ async fn run_sample_bench() {
     let doc_v2 = paras.join("\n\n");
 
     let inc_opts = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
@@ -1145,6 +1149,9 @@ async fn run_sample_bench() {
     let (ser_e, ser_r) = resolve_entities_and_relations(ser_raw_e, ser_raw_r);
     let sample_ir = OntologyIR {
         meta: ExtractionMeta {
+            source_blake3: Default::default(),
+            source_tags: Default::default(),
+            verifier: Default::default(),
             partial: false,
             warnings: Vec::new(),
             input_modality: Modality::Text,
@@ -1165,6 +1172,8 @@ async fn run_sample_bench() {
         relations: ser_r,
         proposed_extensions: Default::default(),
         source: SourceMetadata {
+            blake3: Default::default(),
+            tags: Default::default(),
             title: "Bench Graph".to_string(),
             kind: "text".to_string(),
             author: None,
@@ -1366,6 +1375,8 @@ async fn run_sample_bench() {
     let v2_mem_strat = GroundedV2Strategy::new(GroundedV2Config::default());
     let v3_mem_strat = GroundedV3Strategy::new(GroundedV3Config::default());
     let mem_opts_v2 = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,

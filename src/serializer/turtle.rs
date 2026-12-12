@@ -5,6 +5,8 @@
 //!   first verified quote as `oa:evidence`.
 //! * Each relation is a direct triple on its source, plus an `rdf:Statement` with its
 //!   evidence, confidence and properties when it has any.
+//! * Entities and statements carry their lineage: `oa:source_blake3`, `oa:strategy`,
+//!   `oa:model` and `oa:accepted_by`.
 //! * The run is an `oa:ExtractionRun` node whose properties are `meta`
 //!   (`oa:extraction_strategy "grounded_v17"`).
 
@@ -14,7 +16,7 @@ use std::fmt::Write;
 
 use super::json_ld::{xsd_range, Ns};
 use super::meta_pairs;
-use crate::ir::{stable_id_map, stable_relation_id, OntologyIR, Provenance};
+use crate::ir::{stable_id_map, stable_relation_id, FactLineage, OntologyIR, Provenance};
 use crate::pipeline::resolver::to_snake_case;
 
 const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
@@ -112,6 +114,20 @@ fn objects(v: &Value, xsd_hint: Option<&str>) -> Vec<String> {
         Value::Array(a) => a.iter().flat_map(|x| objects(x, xsd_hint)).collect(),
         Value::Object(_) => vec![format!("{}^^rdf:JSON", literal(&v.to_string()))],
     }
+}
+
+/// `oa:source_blake3`, `oa:strategy`, `oa:model` and `oa:accepted_by` of one fact.
+fn lineage_pos(l: Option<&FactLineage>) -> Vec<(String, Vec<String>)> {
+    let Some(l) = l else { return Vec::new() };
+    vec![
+        ("oa:source_blake3".into(), vec![literal(&l.source_blake3)]),
+        ("oa:strategy".into(), vec![literal(&l.strategy)]),
+        (
+            "oa:model".into(),
+            l.models.iter().map(|m| literal(m)).collect(),
+        ),
+        ("oa:accepted_by".into(), vec![literal(&l.accepted_by)]),
+    ]
 }
 
 fn evidence(prov: &[Provenance]) -> Option<&str> {
@@ -228,6 +244,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         if let Some(p) = e.provenance.first() {
             pos.push(("oa:locator".into(), vec![literal(&p.to_locator())]));
         }
+        pos.extend(lineage_pos(e.lineage.as_ref()));
         if let Some(rels) = outgoing.get(e.id.as_str()) {
             let mut by_verb: Vec<(String, Vec<String>)> = Vec::new();
             for r in rels {
@@ -250,7 +267,8 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
     // Statements keep each relation's evidence and properties.
     for r in &ir.relations {
         let ev = evidence(&r.provenance);
-        if ev.is_none() && r.confidence.is_none() && r.properties.is_empty() {
+        if ev.is_none() && r.confidence.is_none() && r.properties.is_empty() && r.lineage.is_none()
+        {
             continue;
         }
         let mut pos: Vec<(String, Vec<String>)> = vec![
@@ -271,6 +289,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         if let Some(ev) = ev {
             pos.push(("oa:evidence".into(), vec![literal(ev)]));
         }
+        pos.extend(lineage_pos(r.lineage.as_ref()));
         let stable = |id: &str| ids.get(id).cloned().unwrap_or_else(|| id.to_string());
         let rid = stable_relation_id(
             &r.relation_type,

@@ -2117,6 +2117,7 @@ impl GroundedV5Strategy {
             let id = format!("ent_{}", raw_entities.len() + 1);
             id_map.insert(i, id.clone());
             raw_entities.push(Entity {
+                lineage: Default::default(),
                 id,
                 entity_type: e.ty,
                 properties: e.props,
@@ -2135,6 +2136,7 @@ impl GroundedV5Strategy {
                 continue;
             };
             raw_relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("rel_{}", raw_relations.len() + 1),
                 relation_type: r.ty,
                 source_id: sid.clone(),
@@ -2195,6 +2197,9 @@ impl GroundedV5Strategy {
 
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: input.modality,
@@ -2211,6 +2216,8 @@ impl GroundedV5Strategy {
                 ai_calls: Some(l.ai_calls),
             },
             source: SourceMetadata {
+                blake3: Default::default(),
+                tags: Default::default(),
                 title: options
                     .source_title
                     .clone()

@@ -301,6 +301,9 @@ impl GroundedV15Strategy {
         let mode = DiscourseMode::Snippet;
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: Modality::Text,
@@ -317,6 +320,8 @@ impl GroundedV15Strategy {
                 route: Some(Route::Small.as_str().to_string()),
             },
             source: SourceMetadata {
+                blake3: Default::default(),
+                tags: Default::default(),
                 title: options
                     .source_title
                     .clone()
@@ -1527,6 +1532,7 @@ impl GroundedV15Strategy {
                 let mut props = BTreeMap::new();
                 props.insert("name".to_string(), serde_json::Value::String(s2));
                 ir.entities.push(crate::ir::Entity {
+                    lineage: Default::default(),
                     id,
                     entity_type: ty2,
                     properties: props,
@@ -1798,6 +1804,7 @@ impl GroundedV15Strategy {
                 prov.chunk_id = Some(0);
                 prov.evidence = Some(sent.clone());
                 new_rels.push(crate::ir::Relation {
+                    lineage: Default::default(),
                     id: format!("rel_v15s_{next_rel}"),
                     relation_type: rt,
                     source_id: src.id.clone(),
@@ -1918,6 +1925,7 @@ impl GroundedV15Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             new_rels.push(crate::ir::Relation {
+                lineage: Default::default(),
                 id: format!("rel_v15sn_{next_rel}"),
                 relation_type: rt,
                 source_id: src.id.clone(),
@@ -2083,6 +2091,9 @@ impl GroundedV15Strategy {
                     {
                         let mut router_ir = OntologyIR {
                             meta: ExtractionMeta {
+                                source_blake3: Default::default(),
+                                source_tags: Default::default(),
+                                verifier: Default::default(),
                                 partial: false,
                                 warnings: Vec::new(),
                                 input_modality: Modality::Text,
@@ -2099,6 +2110,8 @@ impl GroundedV15Strategy {
                                 route: Some(Route::Small.as_str().to_string()),
                             },
                             source: SourceMetadata {
+                                blake3: Default::default(),
+                                tags: Default::default(),
                                 title: options
                                     .source_title
                                     .clone()
@@ -2147,6 +2160,9 @@ impl GroundedV15Strategy {
                         if mode == DiscourseMode::Coherent && self.cfg.coherent_ensemble {
                             let empty_ir = OntologyIR {
                                 meta: ExtractionMeta {
+                                    source_blake3: Default::default(),
+                                    source_tags: Default::default(),
+                                    verifier: Default::default(),
                                     partial: false,
                                     warnings: Vec::new(),
                                     input_modality: Modality::Text,

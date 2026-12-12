@@ -109,3 +109,56 @@ engine.register_strategy(Arc::new(MyStrategy));
 engine.register_plugin(PluginStrategyConfig::from_path(Path::new("my_algo.py"))?)?;
 engine.set_default_strategy("my_algo")?;
 ```
+
+## Verifiers
+
+The evidence check swaps the same way. A verifier is a program that reads the source text
+and the facts a strategy found, and answers keep or reject for each one:
+
+```bash
+ontology-anything extract notes.txt --verifier ./quote_in_source.py
+```
+
+[`quote_in_source.py`](quote_in_source.py) keeps a fact when every word of its quote is in
+the source. Register one for HTTP and gRPC requests in the config, then ask for it by name
+(`"verifier": "quote_in_source"`):
+
+```toml
+[[verifiers]]
+name = "quote_in_source"
+command = ["python3", "examples/plugins/quote_in_source.py"]
+```
+
+The request on stdin (`OA_VERIFIER_PROTOCOL=1`, `OA_VERIFIER_NAME` in the environment):
+
+```json
+{
+  "protocol": 1,
+  "verifier": "quote_in_source",
+  "source": { "chunks": [ { "chunk_id": 0, "text": "Alex Chen leads Core Platform." } ] },
+  "claims": [
+    { "id": "e1", "kind": "entity", "type": "Person", "name": "Alex Chen", "evidence": "Alex Chen" },
+    { "id": "r1", "kind": "relation", "type": "LEADS", "name": "Alex Chen -> Core Platform",
+      "source": "Alex Chen", "target": "Core Platform", "evidence": "Alex Chen leads Core Platform." },
+    { "id": "hr1", "kind": "relation", "type": "LEADS", "name": "Alex Chen -> Ontology Engine",
+      "source": "Alex Chen", "target": "Ontology Engine", "evidence": "Alex runs the engine", "held": true }
+  ]
+}
+```
+
+Claims are the text facts of the result plus the ones the strategy held because their
+quote was not found (`"held": true`). Facts read from pictures, audio and video are not
+sent. The answer on stdout:
+
+```json
+{ "verdicts": [ { "id": "e1", "accept": true }, { "id": "r1", "accept": true },
+                { "id": "hr1", "accept": false, "reason": "not in the source: runs, the, engine" } ] }
+```
+
+- A rejected fact moves to `held` as `evidence_not_found`, with `detail.verifier` and
+  `detail.reason`. A relation whose end was rejected is held with it.
+- An accepted held claim comes back into the result.
+- A claim the answer leaves out is kept as it was.
+- Every kept fact gets `lineage.accepted_by: "plugin:<name>"`, and `meta.verifier` names
+  the verifier.
+

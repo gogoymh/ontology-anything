@@ -3101,6 +3101,9 @@ impl GroundedV3Strategy {
             }
         }
         let meta = ExtractionMeta {
+            source_blake3: Default::default(),
+            source_tags: Default::default(),
+            verifier: Default::default(),
             partial: false,
             warnings: Vec::new(),
             input_modality: input.modality,
@@ -3154,7 +3157,7 @@ impl GroundedV3Strategy {
                 })
             })
             .collect();
-        let source = SourceMetadata {
+        let source = SourceMetadata { blake3: Default::default(), tags: Default::default(),
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
             kind: input.modality.as_str().to_string(),
             author: options.source_author.clone(),
@@ -3221,6 +3224,7 @@ fn resolve_arena(
             prov.push(e.prov.into_prov());
             prov.extend(e.more_prov.into_iter().map(FastProv::into_prov));
             entities.push(Entity {
+                lineage: Default::default(),
                 id: format!("ent_{}", i + 1),
                 entity_type: ent_types[e.ty_id as usize].clone(),
                 properties: props,
@@ -3241,6 +3245,7 @@ fn resolve_arena(
             prov.push(r.prov.into_prov());
             prov.extend(r.more_prov.into_iter().map(FastProv::into_prov));
             relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("rel_{}", ri + 1),
                 relation_type: rel_types[r.ty_id as usize].clone(),
                 source_id: format!("ent_{}", r.src + 1),
@@ -3385,6 +3390,7 @@ fn resolve_arena(
                         }
                     }
                     relations.push(Relation {
+                        lineage: Default::default(),
                         id: format!("rel_{}", relations.len() + 1),
                         relation_type: arena.rel_types.get(r.ty_id).to_string(),
                         source_id: ent_id(s),
@@ -3446,6 +3452,7 @@ fn resolve_arena(
         props.insert("name".to_string(), Value::String(canonical));
         prov.shrink_to_fit();
         entities.push(Entity {
+            lineage: Default::default(),
             id: ent_id(ci),
             entity_type: arena
                 .ent_types

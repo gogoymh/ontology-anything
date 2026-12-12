@@ -6,6 +6,7 @@ use crate::error::{EngineError, Result};
 
 pub mod aom;
 pub mod turtle;
+pub mod vocab;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
@@ -186,6 +187,14 @@ pub struct ExtractionOptions {
     /// Entities the caller already knows; see [`KnownEntity`]. Applied after any strategy.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub known_entities: Vec<KnownEntity>,
+    /// Evidence verifier: `exact` (default), `fuzzy`, `off`, or a registered plugin's
+    /// name. Empty means `exact`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub verifier: String,
+    /// Caller-supplied source metadata (`kind`, `author`, `trust`...), attached unchanged
+    /// to the source in every output format. Never used to weigh or filter facts.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub source_tags: BTreeMap<String, String>,
 }
 
 impl Default for ExtractionOptions {
@@ -201,6 +210,8 @@ impl Default for ExtractionOptions {
             pin_models: false,
             base_iri: None,
             known_entities: Vec::new(),
+            verifier: String::new(),
+            source_tags: BTreeMap::new(),
         }
     }
 }

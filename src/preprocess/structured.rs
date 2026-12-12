@@ -209,6 +209,7 @@ pub fn prebuilt_from(g: &oa_convert::Graph) -> Prebuilt {
             properties.entry(k.clone()).or_insert_with(|| v.clone());
         }
         entities.push(Entity {
+            lineage: Default::default(),
             id,
             entity_type: n.kind.clone(),
             properties,
@@ -223,6 +224,7 @@ pub fn prebuilt_from(g: &oa_convert::Graph) -> Prebuilt {
         .filter_map(|e| {
             let (s, t) = (ids.get(e.from.as_str())?, ids.get(e.to.as_str())?);
             Some(Relation {
+                lineage: Default::default(),
                 id: stable_relation_id(&e.kind, s, t),
                 relation_type: e.kind.clone(),
                 source_id: s.clone(),

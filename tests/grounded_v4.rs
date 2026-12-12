@@ -196,6 +196,8 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
     })));
 
     let opts = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
@@ -306,6 +308,8 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
     })));
 
     let opts = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,

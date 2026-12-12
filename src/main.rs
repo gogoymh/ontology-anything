@@ -156,6 +156,14 @@ struct ExtractArgs {
     /// [default: grounded_v17, or `[pipeline] default_strategy` from the config]
     #[arg(long)]
     strategy: Option<String>,
+    /// Evidence verifier: `exact` (default), `fuzzy`, `off`, or the path to your own
+    /// verifier script (`.py`, `.js`, ...). Rejected facts go to `held` with a reason
+    #[arg(long)]
+    verifier: Option<String>,
+    /// Source metadata passed through unchanged to every output format, e.g.
+    /// `--source-tag kind=report --source-tag trust=high` (repeatable)
+    #[arg(long = "source-tag", value_name = "KEY=VALUE", value_parser = parse_source_tag)]
+    source_tags: Vec<(String, String)>,
     /// Model id for the provider, e.g. google/gemini-2.5-flash
     #[arg(long)]
     model: Option<String>,
@@ -380,6 +388,8 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             .map(cli::load_known_entities)
             .transpose()?
             .unwrap_or_default(),
+        verifier: String::new(),
+        source_tags: args.source_tags.iter().cloned().collect(),
     };
 
     // A local run has no reason to keep the server's request-size guards.
@@ -401,6 +411,14 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             engine.register_plugin(plugin)?
         } else {
             strategy.to_string()
+        };
+    }
+    if let Some(verifier) = args.verifier.as_deref().map(str::trim) {
+        options.verifier = if looks_like_path(verifier) {
+            let plugin = PluginStrategyConfig::from_path(Path::new(verifier))?;
+            engine.register_verifier_plugin(plugin)?
+        } else {
+            verifier.to_string()
         };
     }
     let options = options;
@@ -774,4 +792,12 @@ fn skill(cmd: SkillCmd) -> AnyResult<ExitCode> {
         }
     }
     Ok(ExitCode::SUCCESS)
+}
+
+/// `--source-tag key=value`: a non-empty key, any value.
+fn parse_source_tag(raw: &str) -> Result<(String, String), String> {
+    match raw.split_once('=') {
+        Some((k, v)) if !k.trim().is_empty() => Ok((k.trim().to_string(), v.to_string())),
+        _ => Err(format!("expected KEY=VALUE, got `{raw}`")),
+    }
 }

@@ -227,6 +227,7 @@ impl Builder<'_> {
         let id = format!("t{}", self.next);
         self.next += 1;
         self.out.entities.push(Entity {
+            lineage: Default::default(),
             id: id.clone(),
             entity_type: ty.to_string(),
             properties: props,
@@ -253,6 +254,7 @@ impl Builder<'_> {
     fn relation(&mut self, rel: &str, src: String, dst: String, prov: Provenance) {
         let id = format!("tr{}", self.out.relations.len());
         self.out.relations.push(Relation {
+            lineage: Default::default(),
             id,
             relation_type: rel.to_string(),
             source_id: src,

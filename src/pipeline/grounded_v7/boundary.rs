@@ -226,6 +226,7 @@ mod tests {
             let mut properties = std::collections::BTreeMap::new();
             properties.insert("name".to_string(), serde_json::json!(name));
             crate::ir::Entity {
+                lineage: Default::default(),
                 id: id.into(),
                 entity_type: ty.into(),
                 properties,

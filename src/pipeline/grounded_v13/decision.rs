@@ -578,6 +578,7 @@ pub fn apply(
             doc: Default::default(),
         };
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id: format!("rel_v13_{next_rel_num}"),
             relation_type: rel_ty.clone(),
             source_id: src_ent.id.clone(),

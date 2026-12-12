@@ -1,0 +1,287 @@
+{
+ "docs": [
+  {
+   "category": "charts",
+   "content_type": "application/pdf",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 16,
+      "char_start": 0
+     },
+     "key": "harborline group",
+     "name": "Harborline Group",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 127,
+      "char_start": 113
+     },
+     "key": "mara lindqvist",
+     "name": "Mara Lindqvist",
+     "type": "Person"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "harborline freight",
+     "name": "Harborline Freight",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "harborline air",
+     "name": "Harborline Air",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "kestrel ports",
+     "name": "Kestrel Ports",
+     "type": "Organization"
+    }
+   ],
+   "file": "files/figures_01.pdf",
+   "id": "figures_01",
+   "reference_text": "Harborline Group annual summary\nHarborline Group is a logistics company based in Rotterdam.\nIts chief executive, Mara Lindqvist, led the group through a record year.\nFigure 1 shows the operating companies the group owns.\n\nOutlook\nThe group expects steady volumes next year.\n\nFigure 1. Group structure. Harborline Group owns Harborline Freight, Harborline Air and Kestrel Ports.",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 127,
+      "char_start": 113
+     },
+     "source": "mara lindqvist",
+     "target": "harborline group",
+     "type": "CEO_OF"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "harborline freight",
+     "target": "harborline group",
+     "type": "SUBSIDIARY_OF"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "harborline air",
+     "target": "harborline group",
+     "type": "SUBSIDIARY_OF"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "kestrel ports",
+     "target": "harborline group",
+     "type": "SUBSIDIARY_OF"
+    }
+   ],
+   "source": "self-authored-figures"
+  },
+  {
+   "category": "charts",
+   "content_type": "application/pdf",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 15,
+      "char_start": 0
+     },
+     "key": "quillon systems",
+     "name": "Quillon Systems",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "aurora x2",
+     "name": "Aurora X2",
+     "type": "Product"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "nimbus 7",
+     "name": "Nimbus 7",
+     "type": "Product"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "vega lite",
+     "name": "Vega Lite",
+     "type": "Product"
+    }
+   ],
+   "file": "files/figures_02.pdf",
+   "id": "figures_02",
+   "reference_text": "Quillon Systems sales note\nQuillon Systems designs handheld scanners for warehouses.\nUnits sold per product line in 2025 are charted below.\n\nNotes\nFigures are unaudited.\n\nQuillon Systems units sold 2025: Aurora X2 420, Nimbus 7 310, Vega Lite 180.",
+   "relations": [
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "quillon systems",
+     "target": "aurora x2",
+     "type": "MAKES"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "quillon systems",
+     "target": "nimbus 7",
+     "type": "MAKES"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "quillon systems",
+     "target": "vega lite",
+     "type": "MAKES"
+    }
+   ],
+   "source": "self-authored-figures"
+  },
+  {
+   "category": "charts",
+   "content_type": "application/pdf",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 17,
+      "char_start": 0
+     },
+     "key": "brightwell energy",
+     "name": "Brightwell Energy",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 118,
+      "char_start": 106
+     },
+     "key": "tomas okafor",
+     "name": "Tomas Okafor",
+     "type": "Person"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "solenne grid",
+     "name": "Solenne Grid",
+     "type": "Organization"
+    }
+   ],
+   "file": "files/figures_03.pdf",
+   "id": "figures_03",
+   "reference_text": "Brightwell Energy briefing\nBrightwell Energy builds solar farms in northern Spain.\nIts chief executive is Tomas Okafor.\n\nPartnerships\nThe partnership map below was presented to investors in May.\n\nPartnership map: Brightwell Energy, partner, Solenne Grid.",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 118,
+      "char_start": 106
+     },
+     "source": "tomas okafor",
+     "target": "brightwell energy",
+     "type": "CEO_OF"
+    },
+    {
+     "evidence": {
+      "frame_index": 0
+     },
+     "source": "brightwell energy",
+     "target": "solenne grid",
+     "type": "PARTNERS_WITH"
+    }
+   ],
+   "source": "self-authored-figures"
+  },
+  {
+   "category": "charts",
+   "content_type": "application/pdf",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 38,
+      "char_start": 29
+     },
+     "key": "anika rao",
+     "name": "Anika Rao",
+     "type": "Person"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 78,
+      "char_start": 65
+     },
+     "key": "pelican dairy",
+     "name": "Pelican Dairy",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "orbital foods",
+     "name": "Orbital Foods",
+     "type": "Organization"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "frame_index": 0
+     },
+     "key": "greenfield mills",
+     "name": "Greenfield Mills",
+     "type": "Organization"
+    }
+   ],
+   "file": "files/figures_04.pdf",
+   "id": "figures_04",
+   "reference_text": "Regional dairy market review\nAnika Rao is the chief executive of Pelican Dairy.\nThe chart shows market share among the three largest dairies.\n\nMethod\nShares are by volume.\n\nMarket share 2025: Pelican Dairy 46%, Orbital Foods 31%, Greenfield Mills 23%.",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 38,
+      "char_start": 29
+     },
+     "source": "anika rao",
+     "target": "pelican dairy",
+     "type": "CEO_OF"
+    }
+   ],
+   "source": "self-authored-figures"
+  }
+ ],
+ "split": "test"
+}
