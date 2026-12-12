@@ -13,6 +13,7 @@ text = README.read_text(encoding="utf-8")
 lines = text.splitlines()
 
 ORDER = [
+    "The Ontology Trilogy",
     "Highlights",
     "Quick Start",
     "Use it from your agent",
