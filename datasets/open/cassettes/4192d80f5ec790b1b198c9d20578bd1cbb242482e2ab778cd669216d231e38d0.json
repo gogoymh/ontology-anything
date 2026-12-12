@@ -1,0 +1,13 @@
+{
+  "key": "4192d80f5ec790b1b198c9d20578bd1cbb242482e2ab778cd669216d231e38d0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "18bbc19c5b4927b3e2a12387bc5416e9d1fdb1df6d05883753c3761a9b916bb5",
+  "content": "Reasoning:\n- Entities: Johns Hopkins Carey Business School (Organization, with aliases), Johns Hopkins University (Organization), Baltimore (Location), Maryland (Location), America (Location), Maryland Institute College of Art (Organization), Association to Advance Collegiate Schools of Business (Organization), James Carey (Person), Johns Hopkins (Person), Gilman School (Organization), William P. Carey (Person).\n- Pronoun resolution: \"His\" in S5 refers to James Carey; \"his\" in S6 refers to William P. Carey.\n- Geographic containment: Baltimore is WITHIN Maryland and America; Maryland is WITHIN America.\n- Organization locations: Johns Hopkins University and Carey Business School are LOCATED_IN Baltimore, Maryland, and America.\n- Person relations: James Carey is a co-founder of Gilman School; Johns Hopkins founded Johns Hopkins University. William P. Carey is associated with Johns Hopkins University.\n\nOutput:\nE|Organization|Johns Hopkins Carey Business School|Carey Business School; JHUCarey; Carey\nE|Organization|Johns Hopkins University\nE|Location|Baltimore\nE|Location|Maryland\nE|Location|America\nE|Organization|Maryland Institute College of Art\nE|Organization|Association to Advance Collegiate Schools of Business|AACSB\nE|Person|James Carey\nE|Person|Johns Hopkins\nE|Organization|Gilman School\nE|Person|William P. Carey\nR|SUBSIDIARY_OF|Johns Hopkins Carey Business School|Johns Hopkins University\nR|LOCATED_IN|Johns Hopkins Carey Business School|Baltimore\nR|LOCATED_IN|Johns Hopkins Carey Business School|Maryland\nR|LOCATED_IN|Johns Hopkins Carey Business School|America\nR|LOCATED_IN|Johns Hopkins University|Baltimore\nR|LOCATED_IN|Johns Hopkins University|Maryland\nR|LOCATED_IN|Johns Hopkins University|America\nR|WITHIN|Baltimore|Maryland\nR|WITHIN|Baltimore|America\nR|WITHIN|Maryland|America\nR|FOUNDED_BY|Johns Hopkins University|Johns Hopkins\nR|FOUNDED_BY|Gilman School|James Carey\nR|WORKS_FOR|William P. Carey|Johns Hopkins University",
+  "prompt_tokens": 1177,
+  "cached_tokens": 0,
+  "completion_tokens": 473,
+  "latency_ms": 3331,
+  "reported_cost_usd": 0.0020075,
+  "recorded_at": "2026-12-10T12:17:56.812336+00:00"
+}

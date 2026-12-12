@@ -171,6 +171,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str) -> ReviewReport {
         if is_pronoun_alias(&name) {
             dropped.insert(e.id.clone());
             held.push(HeldFact {
+                detail: None,
                 kind: "entity".into(),
                 fact_type: e.entity_type.clone(),
                 name,
@@ -190,6 +191,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str) -> ReviewReport {
                 return true;
             }
             held.push(HeldFact {
+                detail: None,
                 kind: "relation".into(),
                 fact_type: r.relation_type.clone(),
                 name: format!(

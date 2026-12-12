@@ -1,0 +1,13 @@
+{
+  "key": "09593f5f4b4fc07c2f156787ae8ad6c1452dac43de4c92c441a842355d77dc8d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3b5402e4c200c54ed8747140861ab900cfbefe090a8e433658f2f40f6a233a78",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"김씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"김씨\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"홍경민\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍경민\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"긴급조치\",\"properties\":{},\"aliases\":[],\"evidence\":\"긴급조치\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"After Dark Horrorfest 2006\",\"properties\":{},\"aliases\":[],\"evidence\":\"After Dark Horrorfest 2006\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"김성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"김성동\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"부평근린장애인자립생활센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평근린장애인자립생활센터\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"부평역 광장 오거리\",\"properties\":{},\"aliases\":[],\"evidence\":\"부평역 광장 오거리\"},{\"id\":\"10\",\"type\":\"Organization\",\"name\":\"민주당\",\"properties\":{},\"aliases\":[],\"evidence\":\"민주당\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }  ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}  }  ,{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}  }  ,{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"properties\":{}  }]}",
+  "prompt_tokens": 1594,
+  "cached_tokens": 0,
+  "completion_tokens": 426,
+  "latency_ms": 3276,
+  "reported_cost_usd": 0.002075,
+  "recorded_at": "2026-12-12T01:52:05.780561+00:00"
+}

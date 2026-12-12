@@ -1,0 +1,13 @@
+{
+  "key": "ad89fda5de1fb9b4a291dd51d8cd62633d6d574dd7428a864bff97fdaa216eff",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "47acf92bdaede888f5e680ad9a52ed3a6b700fdf7a41c607dce053296c989768",
+  "content": "Reasoning: Burroughs and Allen Ginsberg are Persons. Free University of New York is an Organization located in New York. The sentence implies the subject (unnamed) lectured there, but Ginsberg is not explicitly stated as working for it here.\n\nOutput:\nE|Person|Burroughs\nE|Person|Allen Ginsberg\nE|Organization|Free University of New York\nE|Location|New York\nR|LOCATED_IN|Free University of New York|New York",
+  "prompt_tokens": 977,
+  "cached_tokens": 0,
+  "completion_tokens": 100,
+  "latency_ms": 2214,
+  "reported_cost_usd": 0.0007885,
+  "recorded_at": "2026-12-10T12:10:59.787534+00:00"
+}

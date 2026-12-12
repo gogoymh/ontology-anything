@@ -1,0 +1,13 @@
+{
+  "key": "318192e6d931797c27d1adb3888712c9c49a6b53ecd2f54383ec05847eed9d47",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fc8b9a075d85abeabda9e127b6c0ef6da4fabb7d97274451d49a981ae4553fb7",
+  "content": "E|e1|Person|Genc Ruli|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14|alias=Ruli\nE|e2|Location|Albanian|s1\nE|e3|Organization|Democratic Party of Albania|s2\nE|e4|Person|Sali Berisha|s2\nE|e5|Organization|University of Tirana|s3,s4,s5,s6\nE|e6|Location|Tirana|s3,s4,s5,s6\nE|e7|Organization|Faculty of Economics|s4,s5,s6\nE|e8|Organization|National Assembly|s9\nE|e9|Organization|Institute of Contemporary Studies|s10\nE|e10|Organization|Insurance Institute|s12|alias=INSIG\nE|e11|Organization|Parliamentary Commission of Economy and Finance|s12\nE|e12|Organization|Mountain Areas Development Programme|s13|alias=MADA\nE|e13|Organization|EBRD|s13\nE|e14|Location|Albania|s13\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1,s2\nR|EDUCATED_AT|e1|e5|s1,s3\nR|LOCATED_IN|e5|e6|s3\nR|SUBSIDIARY_OF|e7|e5|s4,s5,s6\nR|EDUCATED_AT|e1|e7|s1,s4\nR|WORKS_FOR|e1|e7|s1,s5,s6\nR|WORKS_FOR|e1|e8|s1,s9\nR|FOUNDED_BY|e9|e1|s10\nR|WORKS_FOR|e1|e9|s1,s10\nR|WORKS_FOR|e1|e10|s1,s12\nR|WORKS_FOR|e1|e11|s1,s12\nR|WORKS_FOR|e1|e12|s1,s13\nR|WORKS_FOR|e1|e13|s1,s13",
+  "prompt_tokens": 1816,
+  "cached_tokens": 0,
+  "completion_tokens": 561,
+  "latency_ms": 3576,
+  "reported_cost_usd": 0.002591,
+  "recorded_at": "2026-12-11T23:47:57.852459+00:00"
+}

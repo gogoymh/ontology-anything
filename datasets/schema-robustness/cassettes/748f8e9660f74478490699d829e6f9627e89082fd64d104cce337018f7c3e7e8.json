@@ -1,0 +1,13 @@
+{
+  "key": "748f8e9660f74478490699d829e6f9627e89082fd64d104cce337018f7c3e7e8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1fdcc5a01939c451803db800432042ce96d49e3a4e938157c27fb3ac33950a82",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典学院\"},{\"id\":\"e2\",\"type\":\"Event\",\"name\":\"诺贝尔文学奖\",\"properties\":{},\"aliases\":[],\"evidence\":\"诺贝尔文学奖\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"阿尔弗雷德·诺贝尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"阿尔弗雷德·诺贝尔\"}],\"relations\":[{\"type\":\"HELD_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1459,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 2322,
+  "reported_cost_usd": 0.0011075,
+  "recorded_at": "2026-12-12T02:01:53.348462+00:00"
+}

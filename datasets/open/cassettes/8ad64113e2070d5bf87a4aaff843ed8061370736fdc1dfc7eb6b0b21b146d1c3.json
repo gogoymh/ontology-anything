@@ -1,0 +1,26 @@
+{
+  "key": "8ad64113e2070d5bf87a4aaff843ed8061370736fdc1dfc7eb6b0b21b146d1c3",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "3c0ab7b0e250c941d067b69ffa64c1db858f342469ac4a4edddbd43129966a65",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.02,
+        "Organization": 0.0,
+        "Person": 0.98
+      },
+      "confidence": 0.97
+    }
+  },
+  "prompt_tokens": 516,
+  "cached_tokens": 0,
+  "completion_tokens": 47,
+  "latency_ms": 349,
+  "reported_cost_usd": 0.000021672,
+  "recorded_at": "2026-12-10T12:54:00.797602+00:00"
+}

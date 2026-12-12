@@ -1,0 +1,13 @@
+{
+  "key": "521a5af700a0a077e8f25e3e69ba619df16cd3a2f2515edd2cefd86438386d83",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "50507fc70923f1d718dee30f4600c0a1c5fa9e5639562e0deb1d0194b4222458",
+  "content": "+E|n1|Person|K.C. Constantine|s1,s2\n+E|n2|Location|American|s1\n+E|n3|Location|Serbo-Italian|s3\n+E|n4|Location|American|s3\n-E|E1\n-E|E8\n+R|CITIZEN_OF|n1|n2|s1\n+R|BORN_IN|n1|E4|s2\n+R|CITIZEN_OF|E7|n3|s3\n+R|CITIZEN_OF|E7|n4|s3\n+R|WITHIN|E6|E5|s2\n-R|R4\n-R|R5",
+  "prompt_tokens": 1378,
+  "cached_tokens": 0,
+  "completion_tokens": 171,
+  "latency_ms": 1933,
+  "reported_cost_usd": 0.001202,
+  "recorded_at": "2026-12-09T15:01:18.093605+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "24207f4a8f1977f27d56b0815dcf0905cc12d1326aa7700ee615ec2e7e2e4a55",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb443118d67748ad8525d2b7c44f6c80ec2efd904e439ad10233cb98592f090d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한이\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"조선중앙방송\",\"properties\":{},\"aliases\":[\"조중방\"],\"evidence\":\"조중방(조선중앙방송)\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"노동신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"노동신문\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국에\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"홈플러스\",\"properties\":{},\"aliases\":[],\"evidence\":\"홈플러스\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1429,
+  "cached_tokens": 0,
+  "completion_tokens": 208,
+  "latency_ms": 2493,
+  "reported_cost_usd": 0.0013385,
+  "recorded_at": "2026-12-12T01:29:50.115910+00:00"
+}

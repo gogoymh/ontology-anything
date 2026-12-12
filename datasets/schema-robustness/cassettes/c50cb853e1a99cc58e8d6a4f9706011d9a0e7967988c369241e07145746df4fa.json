@@ -1,0 +1,13 @@
+{
+  "key": "c50cb853e1a99cc58e8d6a4f9706011d9a0e7967988c369241e07145746df4fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e18b10f13e7e4eb144a6da569ade0a34f7be43f13e785fd9c234d68fb230cf2c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Nikon\",\"properties\":{},\"aliases\":[],\"evidence\":\"japanischen Herstellers Nikon\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Japan\",\"properties\":{},\"aliases\":[],\"evidence\":\"japanischen\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1686,
+  "reported_cost_usd": 0.0009005,
+  "recorded_at": "2026-12-12T01:12:00.102519+00:00"
+}

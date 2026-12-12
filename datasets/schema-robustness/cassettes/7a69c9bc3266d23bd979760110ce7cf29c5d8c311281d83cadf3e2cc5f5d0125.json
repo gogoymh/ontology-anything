@@ -1,0 +1,13 @@
+{
+  "key": "7a69c9bc3266d23bd979760110ce7cf29c5d8c311281d83cadf3e2cc5f5d0125",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9c1cb357057875e7b3dab6add34624f25afe7009b5b6d84ce6b7478a900568ce",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Hauts-de-France\",\"properties\":{},\"aliases\":[],\"evidence\":\"Les Hauts-de-France () sont une région administrative du nord de la France\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"nord de la France\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Nord-Pas-de-Calais\",\"properties\":{},\"aliases\":[],\"evidence\":\"fusion du Nord-Pas-de-Calais\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Picardie\",\"properties\":{},\"aliases\":[],\"evidence\":\"Picardie\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1301,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 2617,
+  "reported_cost_usd": 0.0011605,
+  "recorded_at": "2026-12-12T02:17:32.218257+00:00"
+}

@@ -1,0 +1,70 @@
+{
+  "key": "9cfcdd777143cc0c2d29cf9c6de0f5282dd5643200cdb6e464e3bad91b7bf8a6",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "7b705998f11792ad3ae068e9c6c288203b145e799cbb97a19c65456f18b80103",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.98,
+        "None": 0.01,
+        "Organization": 0.01,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.98,
+        "None": 0.01,
+        "Organization": 0.01,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.86,
+        "None": 0.12,
+        "Organization": 0.02,
+        "Person": 0.0
+      },
+      "confidence": 0.81
+    }
+  },
+  "prompt_tokens": 1590,
+  "cached_tokens": 0,
+  "completion_tokens": 223,
+  "latency_ms": 390,
+  "reported_cost_usd": 0.00006678,
+  "recorded_at": "2026-12-09T15:02:56.927682+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "0ca8f2dc88c78e94cdc47c81c6c3d200fbf8e151c74c583079b5fe2d2b272427",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7bc7e9447cb217847f3d3f595c6b69468bd9ca9f6c7f60c232d1d9aeb91e0afb",
+  "content": "E|e1|Location|Lemany|s1\nE|e2|Location|Gmina Szczytno|s1\nE|e3|Location|Szczytno County|s1\nE|e4|Location|Warmian-Masurian Voivodeship|s1\nE|e5|Location|Poland|s1\nE|e6|Location|Szczytno|s2\nE|e7|Location|Olsztyn|s2\nE|e8|Location|Germany|s3,s4|alias=East Prussia\nE|e9|Location|Poles|s4,s6|alias=Polish\nE|e10|Location|Soviet Union|s5,s6\nE|e11|Location|Germans|s6\nE|e12|Location|Ukrainians|s6\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e6|e3|s1,s2\nR|WITHIN|e7|e4|s2",
+  "prompt_tokens": 1617,
+  "cached_tokens": 0,
+  "completion_tokens": 280,
+  "latency_ms": 2867,
+  "reported_cost_usd": 0.0016485,
+  "recorded_at": "2026-12-11T23:48:46.910047+00:00"
+}

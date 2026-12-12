@@ -1,0 +1,13 @@
+{
+  "key": "ed218f132e70f8a6b48efbb45b32ec3d3d3ae4382d2378f05635af56f0add743",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1c52235438c88f76d2adf6b24f7864c8e910e10e191d50af70d46aec70745101",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"한국만화박물관\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국만화박물관\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"인천종합문화예술회관\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천종합문화예술회관\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"과천\",\"properties\":{},\"aliases\":[],\"evidence\":\"과천\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"인천종합문화예술회관\"}]}",
+  "prompt_tokens": 1459,
+  "cached_tokens": 0,
+  "completion_tokens": 166,
+  "latency_ms": 1936,
+  "reported_cost_usd": 0.0012275,
+  "recorded_at": "2026-12-12T00:55:10.855277+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1bac2edab950b15b6804a68f30c9b98bd0a3a113d8c9176768ef9a4ca4ea1c00",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d06f69cb6bad9b0773152526dbf18ff7b9ae52f7a1dc6da64b765393797f1e6e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典学院每年頒發诺贝尔文学奖\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"阿尔弗雷德·诺贝尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"以纪念阿尔弗雷德·诺贝尔\"}],\"relations\":[{\"type\":\"설립자\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1295,
+  "cached_tokens": 0,
+  "completion_tokens": 106,
+  "latency_ms": 1651,
+  "reported_cost_usd": 0.0009655,
+  "recorded_at": "2026-12-12T01:26:28.715445+00:00"
+}

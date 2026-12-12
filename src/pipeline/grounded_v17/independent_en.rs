@@ -334,6 +334,9 @@ mod tests {
     fn parses_entity_first_output() {
         let mut schema = OntologySchema::default();
         schema.relation_types.push(RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "WORKS_FOR".to_string(),
             source: "Person".to_string(),
             target: "Organization".to_string(),

@@ -1,0 +1,13 @@
+{
+  "key": "e109ff12ba6f895f6b7f1bfeb9adf490de44ea4ff20fa5078c7712ef32b69ade",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd227a3d25fe83d5ff80479d7d78b139d9cc8287bd0eaba9e07458ee509e089d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Portland Golf Club\",\"properties\":{},\"aliases\":[\"PGC\"],\"evidence\":\"The Portland Golf Club is a private golf club\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"suburban Portland, Oregon\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland, Oregon\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Raleigh Hills\",\"properties\":{},\"aliases\":[],\"evidence\":\"unincorporated Raleigh Hills area\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Washington County\",\"properties\":{},\"aliases\":[],\"evidence\":\"eastern Washington County\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Beaverton\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of Beaverton\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Spokane, Portland and Seattle Railway\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spokane, Portland and Seattle Railway's interurban railroad line\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Ben Hogan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ben Hogan, age 34\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"The Portland Golf Club is a private golf club in the northwest United States, in suburban Portland, Oregon.\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Portland, Oregon\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"It is located in the unincorporated Raleigh Hills area\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Raleigh Hills area of eastern Washington County\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"Washington County, southwest of downtown Portland and east of Beaverton.\"}]}",
+  "prompt_tokens": 1323,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 3562,
+  "reported_cost_usd": 0.0019275,
+  "recorded_at": "2026-12-12T01:38:36.722560+00:00"
+}

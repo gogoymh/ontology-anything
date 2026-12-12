@@ -58,6 +58,7 @@ impl ModelProvider for RecordingProvider {
             .unwrap()
             .push(format!("{}\n{}", req.system_prompt, req.user_prompt));
         Ok(CompletionResponse {
+            truncated: false,
             content: (self.respond)(&req),
             model_used: "google/gemini-3-flash-preview".to_string(),
             prompt_tokens: 100,
@@ -80,6 +81,9 @@ fn schema() -> OntologySchema {
         },
     );
     let ent = |n: &str| EntityTypeDef {
+        iri: None,
+        same_as: Vec::new(),
+        subclass_of: None,
         name: n.into(),
         description: None,
         properties: name_prop.clone(),
@@ -87,6 +91,9 @@ fn schema() -> OntologySchema {
         synonyms: vec![],
     };
     let rel = |n: &str, s: &str, t: &str| RelationTypeDef {
+        iri: None,
+        same_as: Vec::new(),
+        subclass_of: None,
         name: n.into(),
         description: None,
         source: s.into(),
@@ -130,6 +137,7 @@ async fn run(
         ..GroundedV4Config::default()
     })));
     let opts = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: "grounded_v4".to_string(),

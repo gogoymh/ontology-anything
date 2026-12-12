@@ -1,0 +1,13 @@
+{
+  "key": "91f3982a8a93fcc61f687839b23c079ce2bd55df30bd2b5d6e0ac812a574a744",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d9128ef904da4280e774992da27b074010e72e0e0c948202ddf8a6665e3130f9",
+  "content": "E|e1|Location|Celtic Park|s1,s6\nE|e2|Location|Scottish|s2,s7\nE|e3|Location|Hampden Park|s6\nE|e4|Person|Billy McNeill|s8\nE|e5|Person|Jimmy McGrory|s9\nR|LOCATED_IN|A1|e1|s1\nR|LOCATED_IN|A1|A2|s1\nR|WORKS_FOR|e4|A1|s8\nR|WORKS_FOR|e5|A1|s9",
+  "prompt_tokens": 1730,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 1632,
+  "reported_cost_usd": 0.00127,
+  "recorded_at": "2026-12-11T23:47:13.401977+00:00"
+}

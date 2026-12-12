@@ -1,0 +1,13 @@
+{
+  "key": "2399c0fa2ba8918cbd7ee569b3d93ae8767a93f891f1607f392e3b2efeabbad1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ed32a2743afe4ab8fa99d2730b122b24ef12fee8f97f4052b269f566e9b387ca",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"존 캐머런 밋첼\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 캐머런 밋첼\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"돌프룬드그렌\",\"properties\":{},\"aliases\":[\"룬드그렌\"],\"evidence\":\"돌프룬드그렌\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"데일리메일\",\"properties\":{},\"aliases\":[],\"evidence\":\"데일리메일\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}  }  ]  }",
+  "prompt_tokens": 1421,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 63079,
+  "reported_cost_usd": 0.0012715,
+  "recorded_at": "2026-12-12T01:32:58.469547+00:00"
+}

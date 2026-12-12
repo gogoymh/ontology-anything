@@ -1,0 +1,13 @@
+{
+  "key": "d311312c85d9eb6edf30eb6457c91a775312d91834c9ed2e5d2eb7c0c953b56b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "477ec15e83b518209848c91222ada75cf3427ca591121d8238d11269f6aaf711",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"레이디스코드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레이디스코드\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"영동고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"영동고속도로\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"신갈분기점\",\"properties\":{},\"aliases\":[],\"evidence\":\"신갈분기점\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"버거킹\",\"properties\":{},\"aliases\":[],\"evidence\":\"버거킹\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"와퍼주니어\",\"properties\":{},\"aliases\":[],\"evidence\":\"와퍼주니어\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"정재영\",\"properties\":{},\"aliases\":[],\"evidence\":\"정재영\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"서울북부지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울북부지법\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"정호건\",\"properties\":{},\"aliases\":[],\"evidence\":\"정호건\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"강씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"강씨\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"김경도\",\"properties\":{},\"aliases\":[],\"evidence\":\"김경도\"},{\"id\":\"e12\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e13\",\"type\":\"Organization\",\"name\":\"길림신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"길림신문\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"버거킹 와퍼주니어\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"서울북부지법 형사1부(정호건 부장판사)\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e11\",\"target_id\":\"e12\",\"evidence\":\"김경도는 ... 중국 축구계가 주목하고 있다\"}]}",
+  "prompt_tokens": 1640,
+  "cached_tokens": 0,
+  "completion_tokens": 496,
+  "latency_ms": 4030,
+  "reported_cost_usd": 0.002308,
+  "recorded_at": "2026-12-12T01:52:10.490486+00:00"
+}

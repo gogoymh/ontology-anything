@@ -1,0 +1,13 @@
+{
+  "key": "6b1ec56e54c920be8f33377fc0688a17311592d81a85791e5272336cea9c718c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "300a6ad27fcd1dd25a11e11c9081d8c0fcabc7b286b2b2fe66c331fcfd12b092",
+  "content": "Reasoning: Arduino is the organization/project name. IDE is a parenthetical acronym for the software, but per rules, acronyms are extracted as Organizations. Windows, macOS, and Linux are operating systems/platforms, not geographic locations. Java is a language, not an entity. No explicit relations are stated between the entities.\n\nOutput:\nE|Organization|Arduino\nE|Organization|IDE",
+  "prompt_tokens": 975,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1905,
+  "reported_cost_usd": 0.0007305,
+  "recorded_at": "2026-12-10T12:11:06.504951+00:00"
+}

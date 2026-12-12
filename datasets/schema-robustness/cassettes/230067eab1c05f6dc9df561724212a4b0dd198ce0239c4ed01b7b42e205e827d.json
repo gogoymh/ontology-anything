@@ -1,0 +1,13 @@
+{
+  "key": "230067eab1c05f6dc9df561724212a4b0dd198ce0239c4ed01b7b42e205e827d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "a6de9438fac4c496e0ce6aa523a53595a162a143e2ae6d04b4806960209981c2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Event\",\"name\":\"Tour de Taiwan\",\"properties\":{\"year\":0},\"aliases\":[\"Taiwan-Rundfahrt\"],\"evidence\":\"Die Tour de Taiwan, auch als „Taiwan-Rundfahrt“ bekannt, ist ein jährlich stattfindendes Etappenrennen im Straßenradsport auf Taiwan, Republik China.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Taiwan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Die Tour de Taiwan, auch als „Taiwan-Rundfahrt“ bekannt, ist ein jährlich stattfindendes Etappenrennen im Straßenradsport auf Taiwan, Republik China.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Republik China\",\"properties\":{},\"aliases\":[],\"evidence\":\"Die Tour de Taiwan, auch als „Taiwan-Rundfahrt“ bekannt, ist ein jährlich stattfindendes Etappenrennen im Straßenradsport auf Taiwan, Republik China.\"}],\"relations\":[{\"type\":\"HELD_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"Die Tour de Taiwan, auch als „Taiwan-Rundfahrt“ bekannt, ist ein jährlich stattfindendes Etappenrennen im Straßenradsport auf Taiwan, Republik China.\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{},\"evidence\":\"Die Tour de Taiwan, auch als „Taiwan-Rundfahrt“ bekannt, ist ein jährlich stattfindendes Etappenrennen im Straßenradsport auf Taiwan, Republik China.\"}]}",
+  "prompt_tokens": 1151,
+  "cached_tokens": 1024,
+  "completion_tokens": 325,
+  "latency_ms": 189668,
+  "reported_cost_usd": 0.00029085,
+  "recorded_at": "2026-12-12T01:58:45.060236+00:00"
+}

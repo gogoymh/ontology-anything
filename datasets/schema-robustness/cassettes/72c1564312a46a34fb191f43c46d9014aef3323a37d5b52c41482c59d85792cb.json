@@ -1,0 +1,13 @@
+{
+  "key": "72c1564312a46a34fb191f43c46d9014aef3323a37d5b52c41482c59d85792cb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d4ef0671527cb7af1938a806d93ff532ed3d009b6f3fc2ec1160a5dcebf74c7e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"전자제품 대기업\",\"properties\":{},\"aliases\":[],\"evidence\":\"전자제품 대기업\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1418,
+  "cached_tokens": 0,
+  "completion_tokens": 387,
+  "latency_ms": 3584,
+  "reported_cost_usd": 0.00187,
+  "recorded_at": "2026-12-12T00:55:04.733887+00:00"
+}

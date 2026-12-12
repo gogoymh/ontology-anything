@@ -241,7 +241,7 @@ fn parse(args: &[String]) -> Args {
                      \t--tune                              pick the confidence threshold on the dev split only\n\
                      \t--ablations                         replay each lever ablation of grounded_v2 on the test split\n\
                      \t--compare [--write] [--check]       replay v1, v2 and v3 on --gold and compare them per category (docs/open-benchmark.json)\n\
-                     \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on the public benchmark (datasets/open)\n\
+                     \t--gate --candidate <name> [--incumbent <name>]  pass only when the candidate beats the incumbent (default strategy) on the dev split of the public benchmark (datasets/open)\n\
                      \t--live --candidate <name>            record cassettes for that one strategy on --gold\n\
                      \t--dev-report --strategy <name> [--out <diffs.json>]  score one strategy on the dev split only (refuses test) and write per-fact diffs\n\
                      \t--split <dev|test> --strategy <name> --gold <manifest> --cassettes <dir> --no-latency --lanes <n>"
@@ -435,6 +435,7 @@ async fn run_doc(
         .unwrap_or("doc")
         .to_string();
     let opts = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: a.strategy.clone(),
@@ -2075,7 +2076,10 @@ fn compare(a: &Args) {
     }
 }
 
-/// The benchmark a new version must win: the public set (`datasets/open`).
+/// The benchmark a new version must win: the dev split of the public set (`datasets/open`,
+/// 150 documents). The test split stays the reported number and never decides a promotion,
+/// and `datasets/open-holdout` checks that it still generalizes.
+const GATE_SPLIT: &str = "dev";
 const GATE_SUITES: [(&str, &str, &str); 1] = [(
     "public",
     "datasets/open/manifest.json",
@@ -2171,7 +2175,7 @@ fn gate(a: &Args) {
         let sa = Args {
             gold: PathBuf::from(gold),
             cassettes: PathBuf::from(cassettes),
-            split: "test".into(),
+            split: GATE_SPLIT.into(),
             ..a.clone()
         };
         let split = LoadedSplit::load(&sa.gold, &sa.split, SplitPurpose::Verdict)
@@ -2200,7 +2204,7 @@ fn gate(a: &Args) {
             ));
         }
         println!(
-            "\n[{name}] {} ({} docs)",
+            "\n[{name}] {} / {GATE_SPLIT} split ({} docs)",
             split.manifest.dataset_name,
             split.split.docs.len()
         );

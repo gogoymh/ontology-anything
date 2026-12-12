@@ -1,0 +1,13 @@
+{
+  "key": "393a96e8285b3136c1edcc7988f365399dec65ca50ba544c51e727c5a6fb70db",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45ad6cb5211ed7953a15da0ea60755af2541338e7fe58eee4eb2ff047113d5c2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance won a landslide victory\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance won a landslide victory\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}} ,{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}} ,{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1427,
+  "cached_tokens": 0,
+  "completion_tokens": 321,
+  "latency_ms": 2662,
+  "reported_cost_usd": 0.0016765,
+  "recorded_at": "2026-12-12T01:27:31.881160+00:00"
+}

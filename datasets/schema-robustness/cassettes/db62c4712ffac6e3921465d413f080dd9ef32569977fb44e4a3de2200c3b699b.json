@@ -1,0 +1,13 @@
+{
+  "key": "db62c4712ffac6e3921465d413f080dd9ef32569977fb44e4a3de2200c3b699b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "166661d8aa22b5de40fd655a639eafb38743e165ae37edcecabe99459d1fa2a4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Tocibai Machine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tocibai Machine\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Toshiba\",\"properties\":{},\"aliases\":[],\"evidence\":\"Toshiba\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Soviet Union\",\"properties\":{},\"aliases\":[],\"evidence\":\"Soviet Union\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Engelberger\",\"properties\":{},\"aliases\":[],\"evidence\":\"Engelberger\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dalton\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"ISO\",\"properties\":{},\"aliases\":[],\"evidence\":\"ISO\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1415,
+  "cached_tokens": 0,
+  "completion_tokens": 191,
+  "latency_ms": 2244,
+  "reported_cost_usd": 0.0012805,
+  "recorded_at": "2026-12-12T01:00:38.538573+00:00"
+}

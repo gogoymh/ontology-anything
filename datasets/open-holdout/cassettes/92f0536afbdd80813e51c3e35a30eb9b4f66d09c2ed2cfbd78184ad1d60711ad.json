@@ -1,0 +1,13 @@
+{
+  "key": "92f0536afbdd80813e51c3e35a30eb9b4f66d09c2ed2cfbd78184ad1d60711ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1cc0d8786282dae99906024e58db553beb144607a26de31edb5cf69331d15295",
+  "content": "E|e1|Location|American|s1\nE|e2|Organization|New Riders of the Purple Sage|s1,s2,s3,s4,s5|alias=New Riders\nE|e3|Person|Jerry Garcia|s2,s4|alias=Garcia\nE|e4|Person|Bill Kreutzmann|s2\nE|e5|Organization|Grateful Dead|s2\nE|e6|Person|Nicky Hopkins|s2\nE|e7|Person|Buddy Cage|s4\nR|WORKS_FOR|e3|e5|s2\nR|WORKS_FOR|e4|e5|s2\nR|WORKS_FOR|e3|e2|s2,s4\nR|WORKS_FOR|e7|e2|s4",
+  "prompt_tokens": 1571,
+  "cached_tokens": 0,
+  "completion_tokens": 185,
+  "latency_ms": 1956,
+  "reported_cost_usd": 0.0013405,
+  "recorded_at": "2026-12-11T23:48:06.319950+00:00"
+}

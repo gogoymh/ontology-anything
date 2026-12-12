@@ -1,0 +1,13 @@
+{
+  "key": "b41566708927956505bc48709327f6aaa02c9fcb178d472ecfde5df611770122",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f5d4aa307aa9c25d73043851038947e6ba4abf95fb60fa97ec88d84bc516b690",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Canadian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Arcade Fire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"US\",\"properties\":{},\"aliases\":[],\"evidence\":\"US\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Merge Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Merge Records\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Mathieu Samaille\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mathieu Samaille\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Olivier Groulx\",\"properties\":{},\"aliases\":[],\"evidence\":\"Olivier Groulx\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Tracy Maurice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tracy Maurice\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Vincent Morisset\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vincent Morisset\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1361,
+  "cached_tokens": 0,
+  "completion_tokens": 299,
+  "latency_ms": 12679,
+  "reported_cost_usd": 0.0015775,
+  "recorded_at": "2026-12-12T02:06:22.671316+00:00"
+}

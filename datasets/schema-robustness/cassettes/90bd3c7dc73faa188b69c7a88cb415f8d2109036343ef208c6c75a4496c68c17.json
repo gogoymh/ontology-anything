@@ -1,0 +1,13 @@
+{
+  "key": "90bd3c7dc73faa188b69c7a88cb415f8d2109036343ef208c6c75a4496c68c17",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d751ce2f6d0e6aeaf51132b9dd3b66a94e9f9dd6a41ac70bdd82783b59402dad",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Museum of Army Flying\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Museum of Army Flying is a British military aviation museum\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Middle Wallop\",\"properties\":{},\"aliases\":[],\"evidence\":\"Middle Wallop\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Andover\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andover\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Hampshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hampshire\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Army Air Corps Centre\",\"properties\":{},\"aliases\":[],\"evidence\":\"Army Air Corps Centre\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"British Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Army\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Royal Engineers\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Engineers\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Royal Flying Corps\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Flying Corps\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"Army Air Corps\",\"properties\":{},\"aliases\":[],\"evidence\":\"Army Air Corps\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"Glider Pilot Regiment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Glider Pilot Regiment\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"It is located beside the Army Air Corps Centre in Middle Wallop\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"evidence\":\"Army Air Corps Centre in Middle Wallop\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Middle Wallop, close to Andover in Hampshire\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Andover in Hampshire\"},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"Hampshire, England\"}]}",
+  "prompt_tokens": 1385,
+  "cached_tokens": 0,
+  "completion_tokens": 470,
+  "latency_ms": 19909,
+  "reported_cost_usd": 0.0021025,
+  "recorded_at": "2026-12-12T02:07:48.501891+00:00"
+}

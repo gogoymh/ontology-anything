@@ -1,0 +1,13 @@
+{
+  "key": "1157ea13040c8cf5b11f2055566d4fa9add4155b7996d8a16c680e516491726c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b9a9561dc41d9fdd73c492996c1f81f301b075198579a424ed198c600e178324",
+  "content": "Reasoning: Jones is a Person (surname only). American Conservative Union, Conservative Review, and Club for Growth are Organizations. Republican is a political label (not an Org). No explicit WORKS_FOR or LOCATED_IN relations are stated.\n\nOutput:\nE|Organization|American Conservative Union\nE|Person|Jones\nE|Organization|Conservative Review\nE|Organization|Club for Growth",
+  "prompt_tokens": 977,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 2047,
+  "reported_cost_usd": 0.0007315,
+  "recorded_at": "2026-12-10T12:10:15.496783+00:00"
+}

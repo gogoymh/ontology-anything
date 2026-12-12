@@ -1,0 +1,13 @@
+{
+  "key": "7408a6dbfbc99b0a48e11ff287aa23c53173bdf70fb8b46b6bf7d5fcf132fd24",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f7f7fa46c43072684cdb1f1316a3e914b991a52fc25a549a246ca2b0c5ff71d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"德尔芬·莫雷拉·达科斯塔·里贝罗\",\"properties\":{},\"aliases\":[\"Delfim Moreira da Costa Ribeiro\",\"莫雷拉\"],\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，），巴西政治家\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"巴西\",\"properties\":{},\"aliases\":[],\"evidence\":\"巴西政治家\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"米纳斯吉拉斯州\",\"properties\":{},\"aliases\":[],\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"罗德里格斯·阿尔维斯\",\"properties\":{},\"aliases\":[],\"evidence\":\"当选总统罗德里格斯·阿尔维斯生病并去世\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，），巴西政治家\",\"properties\":{}},{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"他出生于米纳斯吉拉斯州\",\"properties\":{}}]}",
+  "prompt_tokens": 1344,
+  "cached_tokens": 0,
+  "completion_tokens": 289,
+  "latency_ms": 62821,
+  "reported_cost_usd": 0.001539,
+  "recorded_at": "2026-12-12T01:15:06.500697+00:00"
+}

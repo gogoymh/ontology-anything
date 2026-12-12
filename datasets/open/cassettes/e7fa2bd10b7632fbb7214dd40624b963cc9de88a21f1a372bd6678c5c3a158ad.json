@@ -1,0 +1,13 @@
+{
+  "key": "e7fa2bd10b7632fbb7214dd40624b963cc9de88a21f1a372bd6678c5c3a158ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7d0462e09a0d3c426d821f6eeeb85b2fcd7ff3aa1eb2a14b29aa1bbba48d8e8a",
+  "content": "E|e1|Location|Foix|s1,s3,s6\nE|e2|Location|Catalonia|s1\nE|e3|Location|Barcelona|s1,s3\nE|e4|Location|Spain|s1\nE|e5|Location|La Llacuna|s2\nE|e6|Location|Anoia|s2\nE|e7|Location|Alt Penedès|s3\nE|e8|Location|Parc del Foix|s3\nE|e9|Location|Tarragona|s3\nE|e10|Location|Garraf|s4\nE|e11|Location|Mediterranean Sea|s4\nE|e12|Location|Cubelles|s4\nE|e13|Organization|Camping Paradiso|s5\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e3|e2|s1\nR|WITHIN|e5|e6|s2\nR|WITHIN|e6|e2|s2\nR|WITHIN|e7|e2|s3\nR|WITHIN|e8|e7|s3\nR|WITHIN|e9|e2|s3\nR|WITHIN|e10|e2|s4\nR|LOCATED_IN|e13|e12|s4,s5",
+  "prompt_tokens": 1638,
+  "cached_tokens": 0,
+  "completion_tokens": 336,
+  "latency_ms": 3091,
+  "reported_cost_usd": 0.001827,
+  "recorded_at": "2026-12-09T15:00:34.786031+00:00"
+}

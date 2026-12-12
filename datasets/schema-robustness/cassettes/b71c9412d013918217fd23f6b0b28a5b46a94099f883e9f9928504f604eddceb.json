@@ -1,0 +1,13 @@
+{
+  "key": "b71c9412d013918217fd23f6b0b28a5b46a94099f883e9f9928504f604eddceb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ff43a49564ddb759220e1771c18942d0a44178aef36fbb41bf65750759ac93df",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Ferrari\",\"properties\":{},\"aliases\":[],\"evidence\":\"constructeur italien Ferrari\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"italien\",\"properties\":{},\"aliases\":[],\"evidence\":\"italien\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1339,
+  "cached_tokens": 0,
+  "completion_tokens": 86,
+  "latency_ms": 1806,
+  "reported_cost_usd": 0.0009275,
+  "recorded_at": "2026-12-12T01:26:23.590963+00:00"
+}

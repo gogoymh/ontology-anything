@@ -1,0 +1,13 @@
+{
+  "key": "ba251574a2967be22562a6bb3d344f61a4631d934a86f432a294c0a3a12e36ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab324b442bad08a4f37d1b2210fbdb799f8f0a17927db4a9db0b5a126d160835",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sean Beavan\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"John Milton\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Milton\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jonathan Glazer\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead\"},{\"id\":\"e12\",\"type\":\"Person\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matthew Rolston\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"properties\":{}  }]}",
+  "prompt_tokens": 1588,
+  "cached_tokens": 0,
+  "completion_tokens": 426,
+  "latency_ms": 3107,
+  "reported_cost_usd": 0.002072,
+  "recorded_at": "2026-12-12T00:47:27.467096+00:00"
+}

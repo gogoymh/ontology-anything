@@ -1,0 +1,13 @@
+{
+  "key": "38d5f19b988f8346818c874c3a95611dbcb48378712261615438b25d6bc3136b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "b6fdb3bd246450c34bbd76979e7bc7ef28839c23da866c7d5bf9c2923153f9a6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"法屬印度支那\",\"properties\":{\"valid_from\":\"1862\"},\"aliases\":[],\"evidence\":\"法屬印度支那的建立始於1862年越南割讓交趾支那地區（南圻）予法國\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{\"valid_from\":\"1887-10\"},\"evidence\":\"1887年10月，法国在已占领的越南分为东京、安南、交趾支那三个区域的基础上，加上已為法國保護國二十年的柬埔寨共四地拼凑成立法属“印度支那联邦”。\"},{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{\"valid_from\":\"1893\"},\"evidence\":\"而老挝与广州湾分别在1893年与1900年加入。\"},{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{\"valid_from\":\"1900\"},\"evidence\":\"而老挝与广州湾分别在1893年与1900年加入。\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{\"valid_from\":\"1862\"},\"evidence\":\"越南割讓交趾支那地區（南圻）予法國\"}],\"entities\":[{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"柬埔寨\",\"properties\":{\"valid_from\":\"1867\"},\"aliases\":[],\"evidence\":\"1867年柬埔寨沦为法国保护国\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"老挝\",\"properties\":{\"valid_from\":\"1893\"},\"aliases\":[],\"evidence\":\"而老挝与广州湾分别在1893年与1900年加入。\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"广州湾\",\"properties\":{\"valid_from\":\"1900\"},\"aliases\":[],\"evidence\":\"而老挝与广州湾分别在1893年与1900年加入。\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"越南\",\"properties\":{\"valid_from\":\"1862\"},\"aliases\":[],\"evidence\":\"越南割讓交趾支那地區（南圻）予法國\"}]}",
+  "prompt_tokens": 1253,
+  "cached_tokens": 0,
+  "completion_tokens": 514,
+  "latency_ms": 6014,
+  "reported_cost_usd": 0.00049635,
+  "recorded_at": "2026-12-12T03:10:04.638986+00:00"
+}

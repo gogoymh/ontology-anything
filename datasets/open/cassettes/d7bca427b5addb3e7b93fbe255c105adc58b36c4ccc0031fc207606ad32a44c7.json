@@ -1,0 +1,13 @@
+{
+  "key": "d7bca427b5addb3e7b93fbe255c105adc58b36c4ccc0031fc207606ad32a44c7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d770407af145ae42ba76ada439e515d707a089ec5cb585a865f27fa8d6e366f0",
+  "content": "Reasoning: Australia is a Location. Animal Justice Party, Dignity for Disability, Australian Motoring Enthusiast Party, and Australian Sex Party are Organizations. These parties are explicitly stated as being elected to parliaments in Australia, indicating they operate/are located there.\n\nOutput:\nE|Location|Australia\nE|Organization|Animal Justice Party\nE|Organization|Dignity for Disability\nE|Organization|Australian Motoring Enthusiast Party\nE|Organization|Australian Sex Party\nR|LOCATED_IN|Animal Justice Party|Australia\nR|LOCATED_IN|Dignity for Disability|Australia\nR|LOCATED_IN|Australian Motoring Enthusiast Party|Australia\nR|LOCATED_IN|Australian Sex Party|Australia",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 156,
+  "latency_ms": 1820,
+  "reported_cost_usd": 0.0009605,
+  "recorded_at": "2026-12-10T12:10:19.805404+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5990966c8421b357ceda36a025a1b11143910a5afd33918259aa234837553dda",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd7a14ba8a6b1076c40d3a2f9d72cf035f505b5dedc6cbb7d0ca937cfc162e2f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke turned 65 in the spring of 1964\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Minneapolis\",\"properties\":{},\"aliases\":[],\"evidence\":\"based on his Minneapolis sound\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Some managers in Europe\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That in the UK\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"success with Bros\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"formed East 17 in 1991\"},{\"id\":\"e12\",\"type\":\"Human\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks' signature song\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"FOUNDER\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"properties\":{}},{\"type\":\"FOUNDER\",\"source_id\":\"e11\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1484,
+  "cached_tokens": 0,
+  "completion_tokens": 504,
+  "latency_ms": 3542,
+  "reported_cost_usd": 0.002254,
+  "recorded_at": "2026-12-12T01:11:51.650154+00:00"
+}

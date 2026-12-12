@@ -1,0 +1,13 @@
+{
+  "key": "e65db3a23aa961d4246e2a2c356ef5e823ce919e3dd4e782bf5339f922f94239",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c0188e259835f4fea10c1a30bbe9cb544244b622aca523db69f3918125eda6ec",
+  "content": "Reasoning:\n- Entities: The Pittsburgh Catholic (Organization), Roman Catholic Diocese of Pittsburgh (Organization), Pittsburgh (Location), Michael O'Connor (Person), Donald Wuerl (Person), Pennsylvania (Location), Pittsburgh Business Times (Organization), Catholic Press Association (Organization), Robert P. Lockwood (Person).\n- Coreference: \"The newspaper\", \"the Catholic\", and \"it\" refer to The Pittsburgh Catholic. \"Pittsburgh's first bishop\" refers to Michael O'Connor. \"Its general manager\" refers to Robert P. Lockwood.\n- Geographic/Org relations: The Pittsburgh Catholic is located in Pittsburgh and Pennsylvania. The Diocese is located in Pittsburgh. Pittsburgh is within Pennsylvania.\n- Roles: Michael O'Connor founded the newspaper. Donald Wuerl was Bishop of Pittsburgh (Works for Diocese). Robert P. Lockwood works for The Pittsburgh Catholic.\n\nOutput:\nE|Organization|The Pittsburgh Catholic; the Catholic; the newspaper\nE|Organization|Roman Catholic Diocese of Pittsburgh; Diocese of Pittsburgh; diocese\nE|Location|Pittsburgh\nE|Person|Michael O'Connor\nE|Person|Donald Wuerl\nE|Location|Pennsylvania\nE|Organization|Pittsburgh Business Times\nE|Organization|Catholic Press Association\nE|Person|Robert P. Lockwood\nR|LOCATED_IN|The Pittsburgh Catholic|Pittsburgh\nR|LOCATED_IN|The Pittsburgh Catholic|Pennsylvania\nR|LOCATED_IN|Roman Catholic Diocese of Pittsburgh|Pittsburgh\nR|WITHIN|Pittsburgh|Pennsylvania\nR|FOUNDED_BY|The Pittsburgh Catholic|Michael O'Connor\nR|WORKS_FOR|Donald Wuerl|Roman Catholic Diocese of Pittsburgh\nR|LOCATED_IN|Pittsburgh Business Times|Pittsburgh\nR|WORKS_FOR|Robert P. Lockwood|The Pittsburgh Catholic\nR|WORKS_FOR|Robert P. Lockwood|Catholic Press Association",
+  "prompt_tokens": 1283,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 3408,
+  "reported_cost_usd": 0.0018085,
+  "recorded_at": "2026-12-10T12:18:04.061941+00:00"
+}

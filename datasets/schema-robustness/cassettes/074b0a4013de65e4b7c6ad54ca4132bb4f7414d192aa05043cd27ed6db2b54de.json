@@ -1,0 +1,13 @@
+{
+  "key": "074b0a4013de65e4b7c6ad54ca4132bb4f7414d192aa05043cd27ed6db2b54de",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "702db8bbf39f650c13f8f37385e14e31ea869e4211de57752d20af39ce2bea58",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Queensland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Queensland's Gold Coast\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Gold Coast\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gold Coast\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Baez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baez\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"CBS Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"CBS Records\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"New York\",\"properties\":{},\"aliases\":[],\"evidence\":\"New York\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"San Francisco\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Francisco\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Queensland's Gold Coast\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{ }  }  ]}",
+  "prompt_tokens": 1520,
+  "cached_tokens": 0,
+  "completion_tokens": 222,
+  "latency_ms": 2170,
+  "reported_cost_usd": 0.001426,
+  "recorded_at": "2026-12-12T01:11:48.851338+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "85d60750bbd5e9433278b00ce505fb9535284026783a0de1c80d3ec9bcd706c0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41bf562812b6b3c403099714692761834407772db56847a5878a17c829387935",
+  "content": "Reasoning: '신씨'에서 호칭 '씨'를 제거하여 '신' 추출; '수원지검'은 정부/공공기관이므로 Organization.\nOutput:\nE|Person|신\nE|Organization|수원지검\nE|Organization|수원지검 강력부\nE|Organization|수원지검",
+  "prompt_tokens": 780,
+  "cached_tokens": 0,
+  "completion_tokens": 75,
+  "latency_ms": 1557,
+  "reported_cost_usd": 0.000615,
+  "recorded_at": "2026-12-11T23:50:19.958038+00:00"
+}

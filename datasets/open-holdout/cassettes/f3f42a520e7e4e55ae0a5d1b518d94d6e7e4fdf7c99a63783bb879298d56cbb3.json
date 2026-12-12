@@ -1,0 +1,13 @@
+{
+  "key": "f3f42a520e7e4e55ae0a5d1b518d94d6e7e4fdf7c99a63783bb879298d56cbb3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fbb51aa82078ea895229dd5415e9525aea482f9b14ec06347da863f7a57e3eaa",
+  "content": "Reasoning: Jean Dujardin, Georges Picquart, and Alfred Dreyfus are Persons. French Army is an Organization. German Empire and Devil's Island are Locations. Picquart and Dreyfus are members of the French Army.\n\nOutput:\nE|Person|Jean Dujardin\nE|Person|Georges Picquart\nE|Person|Alfred Dreyfus\nE|Organization|French Army\nE|Location|German Empire\nE|Location|Devil's Island\nR|WORKS_FOR|Georges Picquart|French Army\nR|WORKS_FOR|Alfred Dreyfus|French Army",
+  "prompt_tokens": 1047,
+  "cached_tokens": 0,
+  "completion_tokens": 124,
+  "latency_ms": 1721,
+  "reported_cost_usd": 0.0008955,
+  "recorded_at": "2026-12-11T23:53:28.174537+00:00"
+}

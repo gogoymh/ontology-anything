@@ -1,0 +1,13 @@
+{
+  "key": "a03d9133e2c2607d4eb9315174be64fa74609226a31bc14158c2af1b29ea6dad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a0f3396e8e17b8c8eb0f0df7d55754d7ce7ef8fe98aedf69654c705ce10d3c88",
+  "content": "Reasoning: Paul Butterfield and Mike Bloomfield are persons. Paul Butterfield refers to the band (Organization) in this context, which is explicitly Chicago-based. British refers to the UK (Location).\n\nOutput:\nE|Location|Chicago\nE|Organization|Paul Butterfield\nE|Person|Mike Bloomfield\nE|Location|British\nR|LOCATED_IN|Paul Butterfield|Chicago\nR|WORKS_FOR|Mike Bloomfield|Paul Butterfield",
+  "prompt_tokens": 979,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 1928,
+  "reported_cost_usd": 0.0007805,
+  "recorded_at": "2026-12-11T23:52:46.201530+00:00"
+}

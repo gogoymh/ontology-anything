@@ -1,0 +1,13 @@
+{
+  "key": "b0385521efd04791d5ec160845a130250be2438cce7f02f03880bc6dea90adf2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "12e724ea2f70a69827042c9ac0958ce1b322b3e6af9906e206ac9841f8155a8d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Katha Pollitt\",\"properties\":{},\"aliases\":[],\"evidence\":\"reviewer Katha Pollitt\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"The Nation\",\"properties\":{},\"aliases\":[],\"evidence\":\"In The Nation, reviewer Katha Pollitt said\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Gibson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gibson has violated just about every precept\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"United States Conference of Catholic Bishops\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Conference of Catholic Bishops\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"H. Rider Haggard\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. Rider Haggard\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Iceland\",\"properties\":{},\"aliases\":[],\"evidence\":\"10th-century Iceland\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Donald Spoto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donald Spoto\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Roger Ebert\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roger Ebert\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"In The Nation, reviewer Katha Pollitt said\"}]}",
+  "prompt_tokens": 1316,
+  "cached_tokens": 0,
+  "completion_tokens": 281,
+  "latency_ms": 2558,
+  "reported_cost_usd": 0.001501,
+  "recorded_at": "2026-12-12T01:43:55.556861+00:00"
+}

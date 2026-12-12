@@ -1,0 +1,13 @@
+{
+  "key": "17f2a3ecad4e951d264287cac7a59d055ed48f923f8bb090f80f527c31185b65",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6e32c1ab266ed06e5cdc8f802c7619dd60c053b0e41194d918cda86532e86281",
+  "content": "E|e1|Location|Korean|s1\nE|e2|Location|South Korean|s3,s6,s7,s8,s9|alias=South Korea\nE|e3|Person|Kang Won-yong|s6\nE|e4|Person|Kim Won-yong|s7\nE|e5|Person|Wonyong Sung|s8\nE|e6|Person|Jung Won-yong|s9\nR|CITIZEN_OF|e3|e2|s6\nR|CITIZEN_OF|e4|e2|s7\nR|CITIZEN_OF|e5|e2|s8\nR|CITIZEN_OF|e6|e2|s9",
+  "prompt_tokens": 1633,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 1737,
+  "reported_cost_usd": 0.0013235,
+  "recorded_at": "2026-12-09T15:01:34.206532+00:00"
+}

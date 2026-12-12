@@ -1,0 +1,13 @@
+{
+  "key": "1ceab8884ac7e0ae19945bc8e8faa0b3550d9e2ef076008ec3184c6ebe039bb1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fc75d4cb3311100e31c4f1278a9c040e32f84524b88afba7a6f6dcb089471e27",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Stuart Beattie\",\"properties\":{},\"aliases\":[],\"evidence\":\"written and directed by Stuart Beattie\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Kevin Grevioux\",\"properties\":{},\"aliases\":[],\"evidence\":\"graphic novel by Kevin Grevioux\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Tom Rosenberg\",\"properties\":{},\"aliases\":[],\"evidence\":\"produced by Tom Rosenberg\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Gary Lucchesi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gary Lucchesi\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Richard Wright\",\"properties\":{},\"aliases\":[],\"evidence\":\"Richard Wright\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Andrew Mason\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Mason\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Sidney Kimmel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sidney Kimmel\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Aaron Eckhart\",\"properties\":{},\"aliases\":[],\"evidence\":\"stars Aaron Eckhart\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Bill Nighy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bill Nighy\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Yvonne Strahovski\",\"properties\":{},\"aliases\":[],\"evidence\":\"Yvonne Strahovski\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Miranda Otto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Miranda Otto\"},{\"id\":\"e12\",\"type\":\"Human\",\"name\":\"Jai Courtney\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jai Courtney\"},{\"id\":\"e13\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e14\",\"type\":\"Place\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e10\",\"target_id\":\"e14\",\"evidence\":\"Yvonne Strahovski ... Australian-American\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e12\",\"target_id\":\"e14\",\"evidence\":\"Jai Courtney ... Australian-American\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e8\",\"target_id\":\"e13\",\"evidence\":\"Aaron Eckhart ... Australian-American\"}]}",
+  "prompt_tokens": 1394,
+  "cached_tokens": 0,
+  "completion_tokens": 504,
+  "latency_ms": 3709,
+  "reported_cost_usd": 0.002209,
+  "recorded_at": "2026-12-12T01:08:08.696230+00:00"
+}

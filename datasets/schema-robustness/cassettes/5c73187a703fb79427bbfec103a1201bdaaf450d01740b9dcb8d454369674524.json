@@ -1,0 +1,13 @@
+{
+  "key": "5c73187a703fb79427bbfec103a1201bdaaf450d01740b9dcb8d454369674524",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8991dffe30928238ac32035da6943f42adc4f931f9e9228f98f9f91f1dc60508",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"第二國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"第一次世界大戰的爆發导致第二國際瓦解\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"共产国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"原第二国际的左、中、右三派分别建立了共产国际\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"维也纳国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"原第二国际的左、中、右三派分别建立了...维也纳国际\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"伯尔尼国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"原第二国际的左、中、右三派分别建立了...伯尔尼国际\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"社会主义工人国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"伯尔尼国际与维也纳国际合并为社会主义工人国际\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"社會黨國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"社会主义工人国际，是为社會黨國際的前身\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1159,
+  "cached_tokens": 0,
+  "completion_tokens": 271,
+  "latency_ms": 3246,
+  "reported_cost_usd": 0.0013925,
+  "recorded_at": "2026-12-12T01:44:35.801011+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "50378b02752a41225eebca278034a882bdd8e1c8b77c57e8e0bd1d169a164efc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "917f89973b1594e1d65bdef8e448d022a18f31360b5854955891eb5cc82b42bf",
+  "content": "Reasoning:\n- Entities: Raoul Walsh (Person), Jack Benny (Person; Benny), U.S. (Location), Franklin Delano Roosevelt (Person), Broadway (Location).\n- Raoul Walsh directed the film; Jack Benny starred in it and had a program.\n- Franklin Delano Roosevelt was the President of the U.S. (CITIZEN_OF).\n- Broadway is a location where the musical opened.\n- Pronoun resolution: \"Benny\" and \"his\" in S3/S4 refer to Jack Benny.\n\nOutput:\nE|Person|Raoul Walsh\nE|Person|Jack Benny|Benny\nE|Location|U.S.\nE|Person|Franklin Delano Roosevelt\nE|Location|Broadway\nR|CITIZEN_OF|Franklin Delano Roosevelt|U.S.\nR|CITIZEN_OF|Jack Benny|U.S.",
+  "prompt_tokens": 1180,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 2429,
+  "reported_cost_usd": 0.001172,
+  "recorded_at": "2026-12-11T23:48:00.209231+00:00"
+}

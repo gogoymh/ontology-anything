@@ -1,0 +1,26 @@
+{
+  "key": "6b2f8297c8567dc42fa60077f44c32f64f6938df62aca3d927d338030c1324bc",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "af16c4460087f9a2002ccdbd7218bbbfd201a5b77da5f4bdb2166bd5a07d7b0c",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.01,
+        "None": 0.01,
+        "Organization": 0.98,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    }
+  },
+  "prompt_tokens": 576,
+  "cached_tokens": 0,
+  "completion_tokens": 47,
+  "latency_ms": 170,
+  "reported_cost_usd": 0.000024192,
+  "recorded_at": "2026-12-11T23:49:53.178360+00:00"
+}

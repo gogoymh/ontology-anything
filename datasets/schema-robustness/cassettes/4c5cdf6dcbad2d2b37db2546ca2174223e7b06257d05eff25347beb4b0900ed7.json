@@ -1,0 +1,13 @@
+{
+  "key": "4c5cdf6dcbad2d2b37db2546ca2174223e7b06257d05eff25347beb4b0900ed7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d31f642a1ed4c70729bbeb81098f3aec0604023e7582993479dbe8e896bc1d9c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Metacomet Ridge\",\"properties\":{},\"aliases\":[\"Metacomet Ridge Mountains\",\"Metacomet Range\"],\"evidence\":\"The Metacomet Ridge, Metacomet Ridge Mountains, or Metacomet Range of southern New England\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"New England\",\"properties\":{},\"aliases\":[],\"evidence\":\"southern New England\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"New Haven\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Haven\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Connecticut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connecticut\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Branford\",\"properties\":{},\"aliases\":[],\"evidence\":\"Branford\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Long Island Sound\",\"properties\":{},\"aliases\":[],\"evidence\":\"Long Island Sound\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Massachusetts\",\"properties\":{},\"aliases\":[],\"evidence\":\"Massachusetts\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"Franklin County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Franklin County\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"Vermont\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vermont\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"New Hampshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Hampshire\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Metacomet Range of southern New England\"},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"New Haven, Connecticut\"},{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"Branford, Connecticut\"},{\"type\":\"within\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"Franklin County, Massachusetts\"}]}",
+  "prompt_tokens": 1428,
+  "cached_tokens": 0,
+  "completion_tokens": 400,
+  "latency_ms": 2943,
+  "reported_cost_usd": 0.001914,
+  "recorded_at": "2026-12-12T01:28:43.747168+00:00"
+}

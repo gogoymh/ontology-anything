@@ -1,0 +1,13 @@
+{
+  "key": "da449dd987402230c85f3da6ce046e754452e239fdee7299195e36e92876d106",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd45d1617a2ccb5513a04b001ba972ce6258783586b3e5d94c580f0c536f70b8",
+  "content": "E|e1|Location|Cloughton|s1,s2,s6,s8,s9,s10\nE|e2|Location|Scarborough|s1,s2\nE|e3|Location|North Yorkshire|s1\nE|e4|Location|England|s1\nE|e5|Location|London|s2\nE|e6|Organization|Blacksmiths Arms|s3\nE|e7|Organization|Red Lion|s3\nE|e8|Organization|Cober Hill|s4\nE|e9|Location|UK|s6\nE|e10|Organization|Cloughton Parish Council|s7\nE|e11|Person|Craig White|s8\nE|e12|Location|Yorkshire|s8,s10\nE|e13|Person|G P Taylor|s9\nE|e14|Person|Craig Hiley|s10\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|LOCATED_IN|e6|e1|s3\nR|LOCATED_IN|e7|e1|s3\nR|LOCATED_IN|e8|e1|s4\nR|WITHIN|e1|e9|s6\nR|CITIZEN_OF|e11|e12|s8\nR|CITIZEN_OF|e14|e12|s10",
+  "prompt_tokens": 1635,
+  "cached_tokens": 0,
+  "completion_tokens": 356,
+  "latency_ms": 2440,
+  "reported_cost_usd": 0.0018855,
+  "recorded_at": "2026-12-11T23:46:53.649690+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a871b4d0a581f15b56941cc1ade6605bf0b039f87af9145ff856a38e1d028781",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c155fccd65e452bda86fa7e275ee6075f8bee9f5706055536318c1a75df0f5c",
+  "content": "Reasoning: The sentence describes the merger of the Liberal Party of Australia and Nationals into the Liberal National Party of Queensland. Queensland is a location; the parties are organizations.\n\nOutput:\nE|Location|Queensland\nE|Organization|Liberal Party of Australia\nE|Organization|Nationals\nE|Organization|Liberal National Party of Queensland\nE|Organization|National Party\nE|Organization|Australian Labor Party\nR|SUBSIDIARY_OF|Liberal Party of Australia|Liberal National Party of Queensland\nR|SUBSIDIARY_OF|Nationals|Liberal National Party of Queensland\nR|LOCATED_IN|Liberal National Party of Queensland|Queensland",
+  "prompt_tokens": 989,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 2672,
+  "reported_cost_usd": 0.0008995,
+  "recorded_at": "2026-12-10T12:10:22.706234+00:00"
+}

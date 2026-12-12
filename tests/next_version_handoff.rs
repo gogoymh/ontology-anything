@@ -1,3 +1,6 @@
+//! Runs `scripts/next_version.sh` through bash with Unix file modes, so it only builds on Unix.
+#![cfg(unix)]
+
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};

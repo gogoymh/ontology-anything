@@ -1,0 +1,13 @@
+{
+  "key": "f57fb05db55794833d2c86ddfb0f75e755625bae5471c7ca3b4ab0401f2b2028",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c1066bb7c2058f4c9269ff341ea501e1edd38f97d1a6bac9b6433ada1c4c17d",
+  "content": "Reasoning:\nThe sentence lists awards won by Andrews. \"Andrews\" is a Person. \"Disney Legends\" is an award, but \"Disney\" refers to the Organization (The Walt Disney Company) associated with the award. No explicit relations like WORKS_FOR are stated in this specific sentence.\n\nOutput:\nE|Person|Andrews\nE|Organization|Disney",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 75,
+  "latency_ms": 1928,
+  "reported_cost_usd": 0.0007205,
+  "recorded_at": "2026-12-10T12:10:43.345169+00:00"
+}

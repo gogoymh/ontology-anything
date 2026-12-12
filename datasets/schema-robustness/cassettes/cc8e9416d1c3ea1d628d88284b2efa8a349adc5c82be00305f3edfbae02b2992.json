@@ -1,0 +1,13 @@
+{
+  "key": "cc8e9416d1c3ea1d628d88284b2efa8a349adc5c82be00305f3edfbae02b2992",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "386ec4529e2a8d41c52c879e7ea9f180f5e21cce8865922527e64a05a9bb4715",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"美国\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"吉姆·贾木许\",\"properties\":{},\"aliases\":[],\"evidence\":\"吉姆·贾木许\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"约翰·卢瑞尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"约翰·卢瑞尔\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"理查德·埃德森\",\"properties\":{},\"aliases\":[],\"evidence\":\"理查德·埃德森\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"艾斯特·巴林特\",\"properties\":{},\"aliases\":[],\"evidence\":\"艾斯特·巴林特\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"匈牙利\",\"properties\":{},\"aliases\":[],\"evidence\":\"匈牙利\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"citizen_of\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1238,
+  "cached_tokens": 0,
+  "completion_tokens": 244,
+  "latency_ms": 2468,
+  "reported_cost_usd": 0.001351,
+  "recorded_at": "2026-12-12T01:35:30.747406+00:00"
+}

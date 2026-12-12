@@ -1,0 +1,13 @@
+{
+  "key": "61b7b5b7a970852a2dc3c155cc70cb04629a5de4a69fa114c8f61543a3c367cb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "81308e2b337a770272c71e7c4784cc1e979ff373e8b996a96c7bf575ec037331",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"키이나\",\"properties\":{},\"aliases\":[],\"evidence\":\"키이나\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"맥어보이\",\"properties\":{},\"aliases\":[],\"evidence\":\"맥어보이\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"시 인권센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"시 인권센터\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"러셀 크로우\",\"properties\":{},\"aliases\":[],\"evidence\":\"러셀 크로우\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"방송문화진흥회\",\"properties\":{},\"aliases\":[],\"evidence\":\"방송문화진흥회\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"김재철\",\"properties\":{},\"aliases\":[],\"evidence\":\"김재철\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e5\",\"evidence\":\"김재철 MBC 사장\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"MBC 대주주인 방송문화진흥회\"}]}",
+  "prompt_tokens": 1620,
+  "cached_tokens": 0,
+  "completion_tokens": 271,
+  "latency_ms": 2481,
+  "reported_cost_usd": 0.001623,
+  "recorded_at": "2026-12-12T01:52:02.735363+00:00"
+}

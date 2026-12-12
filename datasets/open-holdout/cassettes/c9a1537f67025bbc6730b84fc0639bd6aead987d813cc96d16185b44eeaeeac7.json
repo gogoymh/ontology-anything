@@ -1,0 +1,13 @@
+{
+  "key": "c9a1537f67025bbc6730b84fc0639bd6aead987d813cc96d16185b44eeaeeac7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab1ebb0f1673f5e03967776f1cc9651f8ab0634838bed3cad04830b41aed6e12",
+  "content": "Reasoning:\nPercy is a Person. New Orleans is a Location. U.S. is a Location. No explicit Organization or employment/location relations are stated for the entities in this specific sentence fragment.\n\nOutput:\nE|Person|Percy\nE|Location|New Orleans\nE|Location|U.S.",
+  "prompt_tokens": 971,
+  "cached_tokens": 0,
+  "completion_tokens": 67,
+  "latency_ms": 1518,
+  "reported_cost_usd": 0.0006865,
+  "recorded_at": "2026-12-11T23:53:06.089676+00:00"
+}

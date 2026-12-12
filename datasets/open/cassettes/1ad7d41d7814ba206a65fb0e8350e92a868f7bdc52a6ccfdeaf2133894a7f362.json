@@ -1,0 +1,13 @@
+{
+  "key": "1ad7d41d7814ba206a65fb0e8350e92a868f7bdc52a6ccfdeaf2133894a7f362",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "15f453c2ba08b4781ca3c716587b1ed3567657c45fa1ddb91a2ceda29268a8e7",
+  "content": "Reasoning: Marsters performed at the Goodman Theatre, indicating a professional engagement (WORKS_FOR). The Goodman Theatre is explicitly stated to be in Chicago (LOCATED_IN). Ferdinand is a character name, not a person entity in a relational sense here.\n\nOutput:\nR|WORKS_FOR|E1|E3\nR|LOCATED_IN|E3|E2",
+  "prompt_tokens": 1128,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1784,
+  "reported_cost_usd": 0.000804,
+  "recorded_at": "2026-12-10T12:19:00.777978+00:00"
+}

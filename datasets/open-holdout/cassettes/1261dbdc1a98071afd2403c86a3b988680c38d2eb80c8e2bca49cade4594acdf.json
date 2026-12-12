@@ -1,0 +1,13 @@
+{
+  "key": "1261dbdc1a98071afd2403c86a3b988680c38d2eb80c8e2bca49cade4594acdf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30cbb64b64c4473dd73580691ce846fb96c8b4f84bb23d876061ea7a9f7c42c7",
+  "content": "Reasoning:\nBush and Clarence Thomas are Persons. Thurgood Marshall is a Person. The Supreme Court is the Organization. Clarence Thomas is a judge (WORKS_FOR) and Thurgood Marshall is a justice (WORKS_FOR) of the Supreme Court.\n\nOutput:\nE|Person|Bush\nE|Person|Clarence Thomas\nE|Organization|Supreme Court\nE|Person|Thurgood Marshall\nR|WORKS_FOR|Clarence Thomas|Supreme Court\nR|WORKS_FOR|Thurgood Marshall|Supreme Court",
+  "prompt_tokens": 965,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1818,
+  "reported_cost_usd": 0.0008245,
+  "recorded_at": "2026-12-11T23:51:19.795706+00:00"
+}

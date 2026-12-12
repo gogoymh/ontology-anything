@@ -1,0 +1,158 @@
+{
+  "key": "6711f735f7465688401f7849f38a518f4a4c821fc8978b357b56b9f8ed40d122",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "72d60ed75fa9f7ff85e3dfeae6cff0441a2fdcbd3710d017689f463df9dc1d0d",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_10": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.98,
+        "None": 0.02,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    },
+    "e_11": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_12": {
+      "type": "choice",
+      "choice": "None",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.94,
+        "Organization": 0.06,
+        "Person": 0.0
+      },
+      "confidence": 0.92
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.89,
+        "None": 0.02,
+        "Organization": 0.09,
+        "Person": 0.0
+      },
+      "confidence": 0.85
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.98,
+        "None": 0.02,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_7": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_8": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.12,
+        "None": 0.16,
+        "Organization": 0.72,
+        "Person": 0.0
+      },
+      "confidence": 0.63
+    },
+    "e_9": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.82,
+        "None": 0.18,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.76
+    }
+  },
+  "prompt_tokens": 3623,
+  "cached_tokens": 0,
+  "completion_tokens": 578,
+  "latency_ms": 184,
+  "reported_cost_usd": 0.000152166,
+  "recorded_at": "2026-12-11T23:52:37.425987+00:00"
+}

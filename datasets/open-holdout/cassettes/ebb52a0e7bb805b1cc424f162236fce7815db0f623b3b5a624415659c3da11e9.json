@@ -1,0 +1,13 @@
+{
+  "key": "ebb52a0e7bb805b1cc424f162236fce7815db0f623b3b5a624415659c3da11e9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e0b5bca451e6c01e4f1286f1ef99f10346b41d06c47268c2e70f42f904ce70b2",
+  "content": "Reasoning:\nFinland is a country (Location). The five listed universities are Organizations explicitly located in Finland.\n\nOutput:\nE|Location|Finland\nE|Organization|Aalto University\nE|Organization|University of Helsinki\nE|Organization|University of the Arts Helsinki\nE|Organization|Hanken School of Economics\nE|Organization|National Defence University\nR|LOCATED_IN|Aalto University|Finland\nR|LOCATED_IN|University of Helsinki|Finland\nR|LOCATED_IN|University of the Arts Helsinki|Finland\nR|LOCATED_IN|Hanken School of Economics|Finland\nR|LOCATED_IN|National Defence University|Finland",
+  "prompt_tokens": 988,
+  "cached_tokens": 0,
+  "completion_tokens": 144,
+  "latency_ms": 1888,
+  "reported_cost_usd": 0.000926,
+  "recorded_at": "2026-12-11T23:52:25.212947+00:00"
+}

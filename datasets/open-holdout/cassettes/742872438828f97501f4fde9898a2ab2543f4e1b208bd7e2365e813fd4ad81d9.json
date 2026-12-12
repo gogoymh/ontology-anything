@@ -1,0 +1,13 @@
+{
+  "key": "742872438828f97501f4fde9898a2ab2543f4e1b208bd7e2365e813fd4ad81d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c29bfb9822c0c3e0059488075d42e6079cdc0ab9ec1bb2f22ac7a664ba659d1",
+  "content": "+E|n1|Organization|Illinois|s4,s5\n+E|n2|Location|Cuba|s4\n-R|R6\n+R|WORKS_FOR|E1|n1|s4,s5\n+R|WITHIN|E7|E6|s3\n+R|LOCATED_IN|E5|E3|s2\n+R|LOCATED_IN|E2|E3|s1\n+R|WITHIN|E8|n2|s4",
+  "prompt_tokens": 1397,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 1662,
+  "reported_cost_usd": 0.0010495,
+  "recorded_at": "2026-12-11T23:47:17.974049+00:00"
+}

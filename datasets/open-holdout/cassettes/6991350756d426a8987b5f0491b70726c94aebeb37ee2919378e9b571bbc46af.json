@@ -1,0 +1,13 @@
+{
+  "key": "6991350756d426a8987b5f0491b70726c94aebeb37ee2919378e9b571bbc46af",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "afba7f2ecb1730c64022a596a76a2459e688f64e2596c48f105f17d11cb5a823",
+  "content": "Reasoning:\nEllsworth Land and Queen Alexandra Range are named geographic locations. Drewry Ice Stream and Mount Drewry are specific geographic features (locations). The sentence states the features are \"in\" the larger regions, establishing WITHIN relations.\n\nOutput:\nE|Location|Drewry Ice Stream\nE|Location|Ellsworth Land\nE|Location|Mount Drewry\nE|Location|Queen Alexandra Range\nR|WITHIN|Drewry Ice Stream|Ellsworth Land\nR|WITHIN|Mount Drewry|Queen Alexandra Range",
+  "prompt_tokens": 964,
+  "cached_tokens": 0,
+  "completion_tokens": 111,
+  "latency_ms": 1695,
+  "reported_cost_usd": 0.000815,
+  "recorded_at": "2026-12-11T23:52:25.030618+00:00"
+}

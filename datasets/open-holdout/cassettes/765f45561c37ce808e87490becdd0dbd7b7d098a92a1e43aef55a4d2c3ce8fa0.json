@@ -1,0 +1,13 @@
+{
+  "key": "765f45561c37ce808e87490becdd0dbd7b7d098a92a1e43aef55a4d2c3ce8fa0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37a49d082f2726cdc46ee4447c69c92e2ca45a9ec69733145d6d1afc847f70d2",
+  "content": "Reasoning: Lincoln Center and David Geffen Hall are organizations/venues. David Geffen Hall is located within Lincoln Center. Lincoln Center is located in New York City.\n\nOutput:\nE|Organization|Lincoln Center\nE|Organization|David Geffen Hall\nE|Location|New York City\nR|SUBSIDIARY_OF|David Geffen Hall|Lincoln Center\nR|LOCATED_IN|Lincoln Center|New York City",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 91,
+  "latency_ms": 1662,
+  "reported_cost_usd": 0.0007635,
+  "recorded_at": "2026-12-11T23:52:56.118253+00:00"
+}

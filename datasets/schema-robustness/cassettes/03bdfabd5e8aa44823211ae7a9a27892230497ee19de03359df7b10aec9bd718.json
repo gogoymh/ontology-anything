@@ -1,0 +1,13 @@
+{
+  "key": "03bdfabd5e8aa44823211ae7a9a27892230497ee19de03359df7b10aec9bd718",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c1146bc5448b429f0c93a999fcbba0144d39adb62763d9cfb6211cf41b23d55",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"薩爾曼·魯西迪\",\"properties\":{},\"aliases\":[],\"evidence\":\"薩爾曼·魯西迪\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"印度\",\"properties\":{},\"aliases\":[],\"evidence\":\"印度\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"撒利姆·撒奈伊\",\"properties\":{},\"aliases\":[],\"evidence\":\"撒利姆·撒奈伊\"}],\"relations\":[{\"type\":\"born_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"born_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1267,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 62563,
+  "reported_cost_usd": 0.0010895,
+  "recorded_at": "2026-12-12T01:38:29.842729+00:00"
+}

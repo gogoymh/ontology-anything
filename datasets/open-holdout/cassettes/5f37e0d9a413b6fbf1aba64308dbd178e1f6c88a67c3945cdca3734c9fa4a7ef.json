@@ -1,0 +1,13 @@
+{
+  "key": "5f37e0d9a413b6fbf1aba64308dbd178e1f6c88a67c3945cdca3734c9fa4a7ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45994b4139a21b189243473e8e3da4632f2873be7ed74b486e9114ae1cfde139",
+  "content": "Reasoning: Kennedy, Benazir Bhutto, and Patrice Lumumba are Persons. Pakistan and Democratic Republic of the Congo are Locations. The sentence identifies Bhutto and Lumumba as Prime Ministers of their respective countries, implying citizenship/nationality.\n\nOutput:\nE|Person|Kennedy\nE|Person|Benazir Bhutto\nE|Location|Pakistan\nE|Person|Patrice Lumumba\nE|Location|Democratic Republic of the Congo\nR|CITIZEN_OF|Benazir Bhutto|Pakistan\nR|CITIZEN_OF|Patrice Lumumba|Democratic Republic of the Congo",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 125,
+  "latency_ms": 1813,
+  "reported_cost_usd": 0.000868,
+  "recorded_at": "2026-12-11T23:51:37.547999+00:00"
+}

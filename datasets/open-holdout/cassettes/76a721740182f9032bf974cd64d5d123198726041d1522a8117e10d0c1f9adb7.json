@@ -1,0 +1,13 @@
+{
+  "key": "76a721740182f9032bf974cd64d5d123198726041d1522a8117e10d0c1f9adb7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0370363f2d02363d5ec115258b01c92e28c5d908093ea16711b65788ae440348",
+  "content": "Reasoning: Widdecombe, Sunetra Sarker, Wes Nelson, Matthew Wright, and Nikki Sanderson are Persons. Stand Up to Cancer is an Organization. The sentence describes them winning money for the initiative, which implies they are acting as members/participants for the cause.\n\nOutput:\nE|Person|Widdecombe\nE|Person|Sunetra Sarker\nE|Person|Wes Nelson\nE|Person|Matthew Wright\nE|Person|Nikki Sanderson\nE|Organization|Stand Up to Cancer\nR|WORKS_FOR|Widdecombe|Stand Up to Cancer\nR|WORKS_FOR|Sunetra Sarker|Stand Up to Cancer\nR|WORKS_FOR|Wes Nelson|Stand Up to Cancer\nR|WORKS_FOR|Matthew Wright|Stand Up to Cancer\nR|WORKS_FOR|Nikki Sanderson|Stand Up to Cancer",
+  "prompt_tokens": 989,
+  "cached_tokens": 0,
+  "completion_tokens": 180,
+  "latency_ms": 3197,
+  "reported_cost_usd": 0.0010345,
+  "recorded_at": "2026-12-11T23:51:21.709441+00:00"
+}

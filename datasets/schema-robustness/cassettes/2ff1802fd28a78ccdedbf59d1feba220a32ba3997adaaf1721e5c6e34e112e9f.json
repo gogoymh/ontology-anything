@@ -1,0 +1,13 @@
+{
+  "key": "2ff1802fd28a78ccdedbf59d1feba220a32ba3997adaaf1721e5c6e34e112e9f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0e8a19f12dde80d76b3a7016a1aae96940e0b9c5c29a8fc3e1b78fd1e077355f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Glory and Gore\",\"properties\":{},\"aliases\":[],\"evidence\":\"\\\"Glory and Gore\\\" is a song\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New Zealand\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Lorde\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"Pure Heroine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pure Heroine (2013)\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Lava Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lava Records\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Republic Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republic Records\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Joel Little\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel Little\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e9\",\"type\":\"CreativeWork\",\"name\":\"Vikings\",\"properties\":{},\"aliases\":[],\"evidence\":\"History television series Vikings\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"\\\"Glory and Gore\\\" is a song by New Zealand singer Lorde\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"New Zealand singer Lorde\"},{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Lorde from her debut studio album, Pure Heroine\"},{\"type\":\"CREATED\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"The track was written by Lorde and its producer, Joel Little.\"}]}",
+  "prompt_tokens": 1606,
+  "cached_tokens": 0,
+  "completion_tokens": 400,
+  "latency_ms": 3065,
+  "reported_cost_usd": 0.002003,
+  "recorded_at": "2026-12-12T01:49:41.701369+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7de5e95bbefdce94b9953ad444209ee2d8897e98c9b5d8fcb4b8c9428e3bc840",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4007209141b13d50f5dbb44319aa931816c129581b3f6cc9d4d9e802137aa366",
+  "content": "Reasoning: Joseph Stalin, Yevhen Konovalets, Ignace Poretsky, Rudolf Klement, Leon Trotsky, and Michael Ellman are Persons. NKVD, Organization of Ukrainian Nationalists, Fourth International, and Workers' Party of Marxist Unification (POUM) are Organizations. Soviet Union and Catalonia are Locations.\n\nOutput:\nE|Person|Joseph Stalin\nE|Organization|NKVD\nE|Location|Soviet Union\nE|Organization|Organization of Ukrainian Nationalists\nE|Person|Yevhen Konovalets\nE|Person|Ignace Poretsky\nE|Organization|Fourth International\nE|Person|Rudolf Klement\nE|Person|Leon Trotsky\nE|Organization|Workers' Party of Marxist Unification\nE|Organization|POUM\nE|Location|Catalonia\nE|Person|Michael Ellman\nR|WORKS_FOR|Joseph Stalin|NKVD\nR|WORKS_FOR|Yevhen Konovalets|Organization of Ukrainian Nationalists\nR|WORKS_FOR|Rudolf Klement|Fourth International\nR|LOCATED_IN|Workers' Party of Marxist Unification|Catalonia\nR|LOCATED_IN|POUM|Catalonia",
+  "prompt_tokens": 1029,
+  "cached_tokens": 0,
+  "completion_tokens": 253,
+  "latency_ms": 2771,
+  "reported_cost_usd": 0.0012735,
+  "recorded_at": "2026-12-11T23:51:30.664051+00:00"
+}

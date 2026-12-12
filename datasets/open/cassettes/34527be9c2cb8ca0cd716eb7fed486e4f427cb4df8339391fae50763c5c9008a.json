@@ -1,0 +1,13 @@
+{
+  "key": "34527be9c2cb8ca0cd716eb7fed486e4f427cb4df8339391fae50763c5c9008a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5c9ff279d2755e7bb2d43cddfb29d9460d2d0382f54753208d58f124fdc765df",
+  "content": "Reasoning:\n- Entities: Debub Gondar (Location), South Gondar (Location alias), Ethiopian (Location), Amhara Region (Location), Gondar (Location), Ethiopia (Location), Misraq Gojjam (Location), Mirab Gojjam (Location), Bahir Dar (Location), Lake Tana (Location), Semien Gondar (Location), Wag Hemra (Location), Semien Wollo (Location), Debub Wollo (Location), Abbay River (Location), Mount Guna (Location), Addis Zemen (Location), Debre Tabor (Location), Wereta (Location).\n- Geographic containment: Debub Gondar is in Amhara Region and Ethiopia/Ethiopian. Gondar is in Ethiopia. Addis Zemen, Debre Tabor, and Wereta are in Debub Gondar.\n- Coreference: \"This zone\" in S2 and S5 refers to Debub Gondar.\n\nOutput:\nE|Location|Debub Gondar; South Gondar\nE|Location|Ethiopian\nE|Location|Amhara Region\nE|Location|Gondar\nE|Location|Ethiopia\nE|Location|Misraq Gojjam\nE|Location|Mirab Gojjam\nE|Location|Bahir Dar\nE|Location|Lake Tana\nE|Location|Semien Gondar\nE|Location|Wag Hemra\nE|Location|Semien Wollo\nE|Location|Debub Wollo\nE|Location|Abbay River\nE|Location|Mount Guna\nE|Location|Addis Zemen\nE|Location|Debre Tabor\nE|Location|Wereta\nR|WITHIN|Debub Gondar|Amhara Region\nR|WITHIN|Debub Gondar|Ethiopian\nR|WITHIN|Amhara Region|Ethiopian\nR|WITHIN|Gondar|Ethiopia\nR|WITHIN|Addis Zemen|Debub Gondar\nR|WITHIN|Debre Tabor|Debub Gondar\nR|WITHIN|Wereta|Debub Gondar\nR|WITHIN|Mount Guna|Debub Gondar",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 455,
+  "latency_ms": 3541,
+  "reported_cost_usd": 0.0019355,
+  "recorded_at": "2026-12-10T12:17:58.409160+00:00"
+}

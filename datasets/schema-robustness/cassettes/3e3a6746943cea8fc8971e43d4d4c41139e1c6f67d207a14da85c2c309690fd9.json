@@ -1,0 +1,13 @@
+{
+  "key": "3e3a6746943cea8fc8971e43d4d4c41139e1c6f67d207a14da85c2c309690fd9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d2951ef1951e63ac5f385ed108a85f6dfbe314d3337d2ff41e23851ab8a1984d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Partido Conservador Colombiano\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Biblioteca Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biblioteca\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Museo Nacional\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e9\",\"type\":\"Institution\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e10\",\"type\":\"Place\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e11\",\"type\":\"Place\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e10\",\"target_id\":\"e8\",\"evidence\":\"Sociedad de Americanistas de París\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e11\",\"target_id\":\"e9\",\"evidence\":\"Academia Nacional de la Historia de Venezuela\"}]}",
+  "prompt_tokens": 1404,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 2833,
+  "reported_cost_usd": 0.001941,
+  "recorded_at": "2026-12-12T01:13:01.780707+00:00"
+}

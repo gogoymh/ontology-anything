@@ -1,0 +1,13 @@
+{
+  "key": "e28c8bb1b760c7262dc9547f0011a8c29a9eee41747534055fce26221f286db2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3bac0280c9f87dfff9e35cbdb609aeac74f2c267334b06c0fbb2818d8f59d4e1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state of Michoacán\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez and Susupuato\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"the state of México\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the west by Tiquicheo and Tzitzio.\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Mexican state of Michoacán\"}]}",
+  "prompt_tokens": 1394,
+  "cached_tokens": 0,
+  "completion_tokens": 434,
+  "latency_ms": 5033,
+  "reported_cost_usd": 0.001999,
+  "recorded_at": "2026-12-12T02:07:33.626362+00:00"
+}

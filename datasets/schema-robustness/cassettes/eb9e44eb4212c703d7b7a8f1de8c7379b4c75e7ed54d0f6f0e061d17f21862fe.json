@@ -1,0 +1,13 @@
+{
+  "key": "eb9e44eb4212c703d7b7a8f1de8c7379b4c75e7ed54d0f6f0e061d17f21862fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "055323f23b5a82058d168b7e2598b3807da1639669ff43d0915efb7a31eb396d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Nick Launay\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nick Launay\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }] }",
+  "prompt_tokens": 1294,
+  "cached_tokens": 0,
+  "completion_tokens": 177,
+  "latency_ms": 2962,
+  "reported_cost_usd": 0.001178,
+  "recorded_at": "2026-12-12T01:01:48.498252+00:00"
+}

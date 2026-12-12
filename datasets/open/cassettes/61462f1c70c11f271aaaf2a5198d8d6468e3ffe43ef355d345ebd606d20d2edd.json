@@ -1,0 +1,13 @@
+{
+  "key": "61462f1c70c11f271aaaf2a5198d8d6468e3ffe43ef355d345ebd606d20d2edd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3aa520761dcb311a37a791789cc446b17e699b19ccb1095fecdfc3da1d6f9528",
+  "content": "E|e1|Person|Paul Desmarais Jr.|s1,s2,s3,s5,s6,s7,s9|alias=Desmarais;Paul Desmarais\nE|e2|Location|Canadian|s2\nE|e3|Location|Montreal|s2,s7\nE|e4|Person|Paul Desmarais Sr.|s3\nE|e5|Person|Jacqueline (Maranger) Desmarais|s4\nE|e6|Organization|Power Corporation of Canada|s5\nE|e7|Location|Sudbury|s6\nE|e8|Location|Ontario|s6,s7\nE|e9|Organization|Lakefield College School|s7\nE|e10|Location|Lakefield|s7\nE|e11|Organization|McGill University|s7\nE|e12|Location|Quebec|s7\nE|e13|Organization|INSEAD|s7\nE|e14|Location|Fontainebleau|s7\nE|e15|Location|France|s7\nE|e16|Person|Hélène Desmarais|s9\nE|e17|Organization|Centre d’entreprises et d’innovation de Montréal|s9|alias=CEIM\nE|e18|Person|Paul|s10\nE|e19|Person|Alexandre|s10\nE|e20|Person|Nicolas|s10\nE|e21|Person|Charles-Édouard|s10\nR|CITIZEN_OF|e1|e2|s2\nR|WORKS_FOR|e1|e6|s1,s5\nR|BORN_IN|e1|e7|s1,s6\nR|WITHIN|e7|e8|s6\nR|EDUCATED_AT|e1|e9|s1,s7\nR|LOCATED_IN|e9|e10|s7\nR|WITHIN|e10|e8|s7\nR|EDUCATED_AT|e1|e11|s1,s7\nR|LOCATED_IN|e11|e3|s7\nR|WITHIN|e3|e12|s7\nR|EDUCATED_AT|e1|e13|s1,s7\nR|LOCATED_IN|e13|e14|s7\nR|WITHIN|e14|e15|s7\nR|WORKS_FOR|e16|e17|s9\nR|LOCATED_IN|e17|e3|s9",
+  "prompt_tokens": 1631,
+  "cached_tokens": 0,
+  "completion_tokens": 616,
+  "latency_ms": 4423,
+  "reported_cost_usd": 0.0026635,
+  "recorded_at": "2026-12-09T15:00:25.145841+00:00"
+}

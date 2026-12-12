@@ -1,0 +1,13 @@
+{
+  "key": "b8f02d56ab346c97f5ad89711ef7d099b1929f223e3f3c2fc3124c9fe4e9dd7f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8c723ddd28e327e8097009aebcf7e87bf75065a9c68fbe0425223b3fc7756889",
+  "content": "Reasoning:\nClarence Thomas is a Person. The Senate Judiciary Committee is an Organization. George W. is a Person (truncated name in sentence, but extracted as written). No explicit WORKS_FOR or LOCATED_IN relations are stated in this specific sentence fragment.\n\nOutput:\nE|Organization|Senate Judiciary Committee\nE|Person|Clarence Thomas\nE|Person|George W.",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 82,
+  "latency_ms": 1341,
+  "reported_cost_usd": 0.0007385,
+  "recorded_at": "2026-12-11T23:51:22.731102+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "8f9d854c60b1b0d5002da93516ee8e1d8df50d474dc43f2b6513f85be22a2677",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb4c69510737952ae738e8e34054018831d6031ca24e393ae9a87a23e85adaeb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"National Park Service\",\"properties\":{},\"aliases\":[\"NPS\"],\"evidence\":\"United States' National Park Service (NPS)\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Historic Scotland\",\"properties\":{},\"aliases\":[\"HS\"],\"evidence\":\"United Kingdom's Historic Scotland (HS)\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"World Monuments Fund\",\"properties\":{},\"aliases\":[],\"evidence\":\"World Monuments Fund\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexico\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Instituto Nacional de Antropología y Historia\",\"properties\":{},\"aliases\":[\"INAH\"],\"evidence\":\"Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"CyArk\",\"properties\":{},\"aliases\":[],\"evidence\":\"CyArk website\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"Brighton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brighton UK\"},{\"id\":\"e10\",\"type\":\"장소\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brighton UK\"},{\"id\":\"e11\",\"type\":\"장소\",\"name\":\"Brighton Centre\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brighton Centre\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"United States' National Park Service (NPS)\"},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"United Kingdom's Historic Scotland (HS)\"},{\"type\":\"소재지\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"type\":\"상위_지역\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"Brighton UK\"},{\"type\":\"상위_지역\",\"source_id\":\"e11\",\"target_id\":\"e9\",\"evidence\":\"Brighton Centre, Brighton UK\"}]}",
+  "prompt_tokens": 1461,
+  "cached_tokens": 0,
+  "completion_tokens": 512,
+  "latency_ms": 3186,
+  "reported_cost_usd": 0.0022665,
+  "recorded_at": "2026-12-12T01:24:15.970157+00:00"
+}

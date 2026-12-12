@@ -1,0 +1,13 @@
+{
+  "key": "637585f9f52a2b56267e649a0781b44d9c9b5c419fa2b8983079863d450ea802",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "395dc46cbaf3d6be787fb7732f32ff8824269d8bb1e6749e3e09f8eb61c1f628",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Rethink Robotics\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rethink Robotics\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Rodney Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rodney Brooks\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"iRobot\",\"properties\":{},\"aliases\":[],\"evidence\":\"iRobot\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"MEMBER_OF\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }]}",
+  "prompt_tokens": 1379,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1947,
+  "reported_cost_usd": 0.0011125,
+  "recorded_at": "2026-12-12T01:11:57.369080+00:00"
+}

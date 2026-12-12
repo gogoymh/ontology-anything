@@ -1,0 +1,13 @@
+{
+  "key": "88dbe4a42ef33ab04a9f393556f45307fa26182f094b5eb4e1b312c7559cf2ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "60602ee5878378aab6fe0cd108604fd63b0f595f398d9e3b0540d1b3f5a82a0e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Velislaus Bible\",\"properties\":{},\"aliases\":[\"Velislav's Bible\",\"Velislai biblia picta\"],\"evidence\":\"The Velislaus Bible or Velislav's Bible (Latin Velislai biblia picta) is an illuminated manuscript\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"Velislav the Canon (d. 1367)\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Holy Roman Emperor\"],\"evidence\":\"Charles IV, Holy Roman Emperor\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"St Wenceslas\",\"properties\":{},\"aliases\":[],\"evidence\":\"St Wenceslas\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"properties\":{}  }]}",
+  "prompt_tokens": 1665,
+  "cached_tokens": 0,
+  "completion_tokens": 378,
+  "latency_ms": 3888,
+  "reported_cost_usd": 0.0019665,
+  "recorded_at": "2026-12-12T01:45:33.383833+00:00"
+}

@@ -15,6 +15,9 @@ pub struct MockModelProvider {
     capabilities: ProviderCapabilities,
     call_count: Arc<AtomicUsize>,
     handler: Option<ResponseFn>,
+    /// Replies longer than this many characters are cut and flagged `truncated`, like a
+    /// model that hits its output token limit.
+    output_limit: Option<usize>,
 }
 
 impl MockModelProvider {
@@ -25,6 +28,7 @@ impl MockModelProvider {
             capabilities: ProviderCapabilities::default(),
             call_count: Arc::new(AtomicUsize::new(0)),
             handler: None,
+            output_limit: None,
         }
     }
 
@@ -38,6 +42,12 @@ impl MockModelProvider {
         F: Fn(&CompletionRequest, usize) -> Result<String> + Send + Sync + 'static,
     {
         self.handler = Some(Arc::new(f));
+        self
+    }
+
+    /// Cuts replies longer than `chars` characters and flags them `truncated`.
+    pub fn with_output_limit(mut self, chars: usize) -> Self {
+        self.output_limit = Some(chars);
         self
     }
 
@@ -183,7 +193,12 @@ impl ModelProvider for MockModelProvider {
             .to_string()
         };
 
+        let (content, truncated) = match self.output_limit {
+            Some(n) if content.chars().count() > n => (content.chars().take(n).collect(), true),
+            _ => (content, false),
+        };
         Ok(CompletionResponse {
+            truncated,
             content,
             model_used,
             prompt_tokens: 120,

@@ -1,0 +1,13 @@
+{
+  "key": "b5a57a4aee3eca1e433ac31de217ad3897c226c3670fa6d371b431d95868b4ed",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "91d7ea49033d7fa810fba7c77cc86c0acc4aa0fbc7b871fb8574193c457991ec",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Flash Video\",\"properties\":{},\"aliases\":[\"FLV\"],\"evidence\":\"Flash Video (FLV)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Adobe Inc.\",\"properties\":{},\"aliases\":[],\"evidence\":\"Adobe Inc.\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"Adobe Flash Player\",\"properties\":{},\"aliases\":[],\"evidence\":\"Adobe Flash Playern\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{    }    }    ,{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{    }    }    ]}",
+  "prompt_tokens": 1496,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 2217,
+  "reported_cost_usd": 0.001204,
+  "recorded_at": "2026-12-12T01:55:36.416446+00:00"
+}

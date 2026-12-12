@@ -87,7 +87,7 @@ impl OpenRouterProvider {
         let mut body = json!({
             "model": model,
             "temperature": req.temperature.unwrap_or(0.0),
-            "max_tokens": 2048,
+            "max_tokens": req.max_tokens.unwrap_or(crate::provider::LEGACY_MAX_TOKENS),
             "messages": [
                 { "role": "system", "content": req.system_prompt },
                 { "role": "user", "content": user_content }
@@ -187,6 +187,17 @@ impl OpenRouterProvider {
             .unwrap_or(0);
         let reported_cost_usd = parsed["usage"]["cost"].as_f64();
         let model_used = parsed["model"].as_str().unwrap_or(model).to_string();
+        let finish = parsed["choices"][0]["finish_reason"]
+            .as_str()
+            .or_else(|| parsed["choices"][0]["native_finish_reason"].as_str())
+            .unwrap_or("");
+        let truncated = matches!(
+            finish.to_ascii_lowercase().as_str(),
+            "length" | "max_tokens"
+        );
+        if truncated {
+            warn!(model = %model_used, completion_tokens, "reply stopped at the output token limit");
+        }
 
         Ok(CompletionResponse {
             content,
@@ -195,6 +206,7 @@ impl OpenRouterProvider {
             completion_tokens,
             cached_tokens,
             reported_cost_usd,
+            truncated,
         })
     }
 
@@ -480,6 +492,10 @@ impl ModelProvider for OpenRouterProvider {
             && !self.config.decision_model.trim().is_empty()
             && !self.decisions_unavailable.load(Ordering::Relaxed))
         .then(|| self.config.decision_model.clone())
+    }
+
+    fn max_output_tokens(&self) -> u32 {
+        self.config.max_output_tokens.max(256)
     }
 
     fn default_model_for(&self, modality: Modality) -> String {

@@ -1,0 +1,13 @@
+{
+  "key": "7d638c948b96c9ba13ade9713edcc96c3ec28437febb68eaeeb927e38f7edf57",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0271e894f1c4277dcc710e6b0d601ee9db538f580e4165698ebb3f1f85d8e901",
+  "content": "Reasoning:\nItaly is the location of the election event, not a location for an organization. ELDR and EDP are parenthetical acronyms and extracted as separate organizations. The Union for French Democracy and the unnamed \"new party\" (not extracted as it's a pronoun/generic) are founders of the EDP.\n\nOutput:\nE|Location|Italy\nE|Organization|Alliance of Liberals and Democrats for Europe Party\nE|Organization|ELDR\nE|Organization|European People's Party\nE|Organization|European Democratic Party\nE|Organization|EDP\nE|Organization|Union for French Democracy",
+  "prompt_tokens": 1005,
+  "cached_tokens": 0,
+  "completion_tokens": 128,
+  "latency_ms": 2135,
+  "reported_cost_usd": 0.0008865,
+  "recorded_at": "2026-12-10T12:10:20.033108+00:00"
+}

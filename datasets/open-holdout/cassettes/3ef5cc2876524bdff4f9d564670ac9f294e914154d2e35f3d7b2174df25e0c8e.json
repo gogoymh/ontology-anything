@@ -1,0 +1,13 @@
+{
+  "key": "3ef5cc2876524bdff4f9d564670ac9f294e914154d2e35f3d7b2174df25e0c8e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a34b202e3fbb90c1db517ce7f88fd83b774dae7db7a7a4fbe2af31a6fac27163",
+  "content": "Reasoning: '머니투데이'는 언론사(Organization); '서울'과 '강남'은 지명(Location); '강남경찰서'는 공공기관(Organization); 'A 씨'에서 호칭을 제외한 'A'는 익명 인명(Person)입니다.\nOutput:\nE|Organization|머니투데이\nE|Location|서울\nE|Location|강남\nE|Organization|강남경찰서\nE|Person|A",
+  "prompt_tokens": 785,
+  "cached_tokens": 0,
+  "completion_tokens": 106,
+  "latency_ms": 1635,
+  "reported_cost_usd": 0.0007105,
+  "recorded_at": "2026-12-11T23:50:56.795545+00:00"
+}

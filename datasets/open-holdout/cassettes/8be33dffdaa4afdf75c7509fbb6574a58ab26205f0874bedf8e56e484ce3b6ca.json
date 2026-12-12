@@ -1,0 +1,13 @@
+{
+  "key": "8be33dffdaa4afdf75c7509fbb6574a58ab26205f0874bedf8e56e484ce3b6ca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9f0f2fafd6e61d76dbba0822e998f577e201b9183776e7bf03279215ec026abf",
+  "content": "Reasoning:\nYoung is the person (honorifics/titles excluded). St Bartholomew's Hospital, University of Edinburgh Medical School, and University of Göttingen are organizations where he studied. London, Edinburgh (implied by school name but not standalone), Göttingen, Lower Saxony, and Germany are locations.\n\nOutput:\nE|Person|Young\nE|Location|London\nE|Organization|St Bartholomew's Hospital\nE|Organization|University of Edinburgh Medical School\nE|Location|Göttingen\nE|Location|Lower Saxony\nE|Location|Germany\nE|Organization|University of Göttingen\nR|EDUCATED_AT|Young|St Bartholomew's Hospital\nR|LOCATED_IN|St Bartholomew's Hospital|London\nR|EDUCATED_AT|Young|University of Edinburgh Medical School\nR|EDUCATED_AT|Young|University of Göttingen\nR|LOCATED_IN|University of Göttingen|Göttingen\nR|WITHIN|Göttingen|Lower Saxony\nR|WITHIN|Lower Saxony|Germany",
+  "prompt_tokens": 1012,
+  "cached_tokens": 0,
+  "completion_tokens": 220,
+  "latency_ms": 2504,
+  "reported_cost_usd": 0.001166,
+  "recorded_at": "2026-12-11T23:52:18.751535+00:00"
+}

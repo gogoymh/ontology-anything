@@ -1,0 +1,13 @@
+{
+  "key": "4ce07abb3668c96f1c7dfd8bccb7725fd3d78877072e4eaa577ac9bb21565ede",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "17a7b2fc2c1a3af353ff0abc0a81943afd65f23f2530c3322a32b0d10eb8f40d",
+  "content": "E|e1|Person|George Harrison|s1,s3,s5,s6\nE|e2|Location|English|s1\nE|e3|Location|England|s1,s6\nE|e4|Organization|Warner Bros. Records|s3,s4|alias=Warner's\nE|e5|Location|Friar Park|s6\nE|e6|Person|Ray Cooper|s6\nE|e7|Location|United States|s8\nR|CITIZEN_OF|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WORKS_FOR|e1|e4|s3,s4,s5\nR|LOCATED_IN|e4|e7|s3,s4,s8\nR|WITHIN|e5|e3|s6",
+  "prompt_tokens": 1630,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 1870,
+  "reported_cost_usd": 0.001415,
+  "recorded_at": "2026-12-11T23:48:20.882959+00:00"
+}

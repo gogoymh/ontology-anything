@@ -1,0 +1,13 @@
+{
+  "key": "5eaeef1244e64f331b219babe846125a75b66b765a85ed77d095d5e535fa956b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "db225c0d78f08219255a8958fc479f002e7bee271995c6eec7bf2ffd36d04b9d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"존 캐머런 밋첼\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 캐머런 밋첼\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"돌프룬드그렌\",\"properties\":{},\"aliases\":[\"룬드그렌\"],\"evidence\":\"돌프룬드그렌\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"데일리메일\",\"properties\":{},\"aliases\":[],\"evidence\":\"데일리메일\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"영국 일간지 데일리메일\"}]}",
+  "prompt_tokens": 1523,
+  "cached_tokens": 0,
+  "completion_tokens": 196,
+  "latency_ms": 3371,
+  "reported_cost_usd": 0.0013495,
+  "recorded_at": "2026-12-12T01:22:53.104535+00:00"
+}

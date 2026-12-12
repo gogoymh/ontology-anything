@@ -1,0 +1,13 @@
+{
+  "key": "399357e9f8f04bf023aa554111ca1967737fe343fcab15a0c207998fbb30309a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8172a690abbbf284f98a7164ad596fab8e850256e47bde0bd9e6f2448e903684",
+  "content": "E|e1|Location|Australia|s1,s4,s5,s6,s7,s9,s10,s12,s14,s15,s16,s17,s18\nE|e2|Location|Chile|s1,s3,s4,s5,s6,s7,s8,s9,s10,s11,s13,s16,s18\nE|e3|Organization|Australian Government|s14\nE|e4|Organization|Australian Parliament|s15\nE|e5|Person|Simon Crean|s17\nE|e6|Location|Australian|s14,s15,s16,s17\nR|LOCATED_IN|e4|e1|s15\nR|WORKS_FOR|e5|e3|s17\nR|CITIZEN_OF|e5|e1|s17",
+  "prompt_tokens": 1991,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 1747,
+  "reported_cost_usd": 0.0016735,
+  "recorded_at": "2026-12-09T15:00:55.271562+00:00"
+}

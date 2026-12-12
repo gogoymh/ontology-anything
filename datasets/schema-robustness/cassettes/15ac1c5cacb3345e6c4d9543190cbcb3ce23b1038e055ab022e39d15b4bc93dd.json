@@ -1,0 +1,13 @@
+{
+  "key": "15ac1c5cacb3345e6c4d9543190cbcb3ce23b1038e055ab022e39d15b4bc93dd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "25669c20c012ef7d6d93ada837b2bf6d1a05bc6c2833dc8f4e7bb802ca40c2b1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국으로 도주\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국으로 입국\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"의정부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"의정부경찰서를 방문\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"로벗드니로\",\"properties\":{},\"aliases\":[],\"evidence\":\"대배우 로벗드니로\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"유아인\",\"properties\":{},\"aliases\":[],\"evidence\":\"유아인\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"김해숙\",\"properties\":{},\"aliases\":[],\"evidence\":\"김해숙\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1354,
+  "cached_tokens": 0,
+  "completion_tokens": 213,
+  "latency_ms": 1988,
+  "reported_cost_usd": 0.001316,
+  "recorded_at": "2026-12-12T01:29:52.251095+00:00"
+}

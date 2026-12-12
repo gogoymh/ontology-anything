@@ -1,0 +1,13 @@
+{
+  "key": "43787d0d60aaac4b268f6060b17dedd0d61e35b7980203abdc3d70624c362fae",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "333686be6cfdee9a45d9e1c1c7a75b870dbd14cb9295f273a9e70af9d81f9069",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Queensland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Queensland's Gold Coast\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Gold Coast\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gold Coast\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Baez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baez\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"CBS Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"CBS Records\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"New York\",\"properties\":{},\"aliases\":[],\"evidence\":\"New York\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"San Francisco\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Francisco\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"Angel Orensanz Center for the Arts\",\"properties\":{},\"aliases\":[],\"evidence\":\"Angel Orensanz Center for the Arts\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"Knitting Factory\",\"properties\":{},\"aliases\":[],\"evidence\":\"Knitting Factory\"},{\"id\":\"e9\",\"type\":\"organization\",\"name\":\"CBGB\",\"properties\":{},\"aliases\":[],\"evidence\":\"CBGB\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"Clemente Soto Vélez Cultural Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Clemente Soto Vélez Cultural Center\"},{\"id\":\"e11\",\"type\":\"organization\",\"name\":\"Abrons Arts Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Abrons Arts Center\"},{\"id\":\"e12\",\"type\":\"organization\",\"name\":\"Roulette Intermedium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roulette Intermedium\"},{\"id\":\"e13\",\"type\":\"organization\",\"name\":\"Judson Memorial Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Judson Memorial Church\"},{\"id\":\"e14\",\"type\":\"location\",\"name\":\"U.S.\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S.\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}} ,{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1463,
+  "cached_tokens": 0,
+  "completion_tokens": 466,
+  "latency_ms": 3179,
+  "reported_cost_usd": 0.0021295,
+  "recorded_at": "2026-12-12T01:33:10.260021+00:00"
+}

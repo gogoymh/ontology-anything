@@ -1,0 +1,13 @@
+{
+  "key": "10c796a9e2a221be49851f9d1cb2eca95f04d610030cef395d9495f4105f1bf2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dde50a96a604e18bb23691996bf05515626c32208534cfe234f552ee688c97a6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Museum of Army Flying\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Museum of Army Flying is a British military aviation museum\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Middle Wallop\",\"properties\":{},\"aliases\":[],\"evidence\":\"Middle Wallop\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Andover\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andover\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Hampshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hampshire\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"British Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Army\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"Army Air Corps Centre\",\"properties\":{},\"aliases\":[],\"evidence\":\"Army Air Corps Centre\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Royal Engineers\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Engineers\"},{\"id\":\"e9\",\"type\":\"Institution\",\"name\":\"Royal Flying Corps\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Flying Corps\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Army Air Corps\",\"properties\":{},\"aliases\":[],\"evidence\":\"Army Air Corps\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"Glider Pilot Regiment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Glider Pilot Regiment\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}  }, {\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}  }]}",
+  "prompt_tokens": 1395,
+  "cached_tokens": 0,
+  "completion_tokens": 455,
+  "latency_ms": 3278,
+  "reported_cost_usd": 0.0020625,
+  "recorded_at": "2026-12-12T01:08:20.721953+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b7917f73b1f414e21bfcd880a2f8909e151e74603f046bbbddd20f820c3c9667",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "05555ab897167f6b19dbf0575e0f0f0416d263ff229fb1d63ecec5fbb7f5f8cc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Hollywood\",\"properties\":{},\"aliases\":[],\"evidence\":\"legendary status in Hollywood.\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"properties\":{}  }]}",
+  "prompt_tokens": 1438,
+  "cached_tokens": 0,
+  "completion_tokens": 343,
+  "latency_ms": 3001,
+  "reported_cost_usd": 0.001748,
+  "recorded_at": "2026-12-12T00:53:55.800618+00:00"
+}

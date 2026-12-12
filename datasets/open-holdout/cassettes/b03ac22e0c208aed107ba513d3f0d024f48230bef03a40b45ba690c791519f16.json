@@ -1,0 +1,13 @@
+{
+  "key": "b03ac22e0c208aed107ba513d3f0d024f48230bef03a40b45ba690c791519f16",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2acc10965a18093d2b95ccfa4b3221bfafe8190986e114f2a82dc3e35876cc80",
+  "content": "E|e1|Organization|Altsys Corporation|s1,s4,s8,s10,s11,s12|alias=Altsys\nE|e2|Location|Texas|s1\nE|e3|Person|James R. Von Ehr II|s1,s2,s13|alias=Von Ehr\nE|e4|Organization|Apple|s3\nE|e5|Organization|Aldus Corporation|s8,s10|alias=Aldus\nE|e6|Organization|Adobe|s8,s10|alias=Adobe Illustrator\nE|e7|Organization|Macromedia|s12,s13\nR|LOCATED_IN|e1|e2|s1\nR|FOUNDED_BY|e1|e3|s1,s2\nR|WORKS_FOR|e3|e7|s13\nR|SUBSIDIARY_OF|e1|e7|s12",
+  "prompt_tokens": 1710,
+  "cached_tokens": 0,
+  "completion_tokens": 223,
+  "latency_ms": 2110,
+  "reported_cost_usd": 0.001524,
+  "recorded_at": "2026-12-11T23:48:27.211133+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a919cd2f160f20f4eb13be32903ca9ccb5c782eba97fe3e87e4a7dbefd0c94a7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b4b75ddc712ad8654fe2b3a4adb67d13194e5d7b876b5599f9d12d301a98a747",
+  "content": "Reasoning:\n- Entities: Cambodia (Location), Vietnam (Location), Phnom Penh (Location), Botum Park (Location), Royal Palace (Location), Khmer Rouge (Organization), Vietnamese (Location/demonym), Cambodian (Location/demonym), Soviet Union (Location).\n- Geographic containment: Phnom Penh is the capital of Cambodia; Botum Park and Royal Palace are located in Phnom Penh.\n- Demonym/Country links: Vietnamese refers to Vietnam; Cambodian refers to Cambodia.\n- Organization locations: Khmer Rouge was a regime in Cambodia.\n\nOutput:\nE|Location|Cambodia\nE|Location|Vietnam\nE|Location|Phnom Penh\nE|Location|Botum Park\nE|Location|Royal Palace\nE|Organization|Khmer Rouge\nE|Location|Vietnamese\nE|Location|Cambodian\nE|Location|Soviet Union\nR|WITHIN|Phnom Penh|Cambodia\nR|WITHIN|Botum Park|Phnom Penh\nR|WITHIN|Botum Park|Cambodia\nR|WITHIN|Royal Palace|Phnom Penh\nR|WITHIN|Royal Palace|Cambodia\nR|LOCATED_IN|Khmer Rouge|Cambodia\nR|LOCATED_IN|Khmer Rouge|Cambodian",
+  "prompt_tokens": 1189,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 3213,
+  "reported_cost_usd": 0.0013955,
+  "recorded_at": "2026-12-10T12:17:46.545077+00:00"
+}

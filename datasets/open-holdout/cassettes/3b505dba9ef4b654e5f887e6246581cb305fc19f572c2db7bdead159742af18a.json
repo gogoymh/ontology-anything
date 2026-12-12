@@ -1,0 +1,13 @@
+{
+  "key": "3b505dba9ef4b654e5f887e6246581cb305fc19f572c2db7bdead159742af18a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "12abe3440687b6af5559611f64c3a2a7712728474a2969f505f5fcb8f96ab88e",
+  "content": "Reasoning: Bill Monroe, Lester Flatt, Earl Scruggs, and Roy Acuff are persons. Grand Ole Opry is a named organization/venue.\n\nOutput:\nE|Person|Bill Monroe\nE|Person|Lester Flatt\nE|Person|Earl Scruggs\nE|Person|Roy Acuff\nE|Organization|Grand Ole Opry\nR|WORKS_FOR|Bill Monroe|Grand Ole Opry\nR|WORKS_FOR|Lester Flatt|Grand Ole Opry\nR|WORKS_FOR|Earl Scruggs|Grand Ole Opry\nR|WORKS_FOR|Roy Acuff|Grand Ole Opry",
+  "prompt_tokens": 1008,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1616,
+  "reported_cost_usd": 0.000921,
+  "recorded_at": "2026-12-11T23:52:45.825524+00:00"
+}

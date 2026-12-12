@@ -1,0 +1,13 @@
+{
+  "key": "862239f7be697e79d641a7b4a7fe89e2a332df0750fb63069d0d2a0adcdde885",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "789d430f569f498e8b8868214dd28556eb08304f252699b7be9b99d403d03844",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Ludacris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ludacris's sixth studio album\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"T.I.\",\"properties\":{},\"aliases\":[],\"evidence\":\"T.I.' s sixth studio album\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"DJ Drama\",\"properties\":{},\"aliases\":[],\"evidence\":\"DJ Drama's album\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Z. Z. Hill\",\"properties\":{},\"aliases\":[],\"evidence\":\"Z. Z. Hill' s Down Home Blues\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Little Milton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Milton' s The Blues is Alright\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Malaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson-based Malaco label\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson-based Malaco label\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Technotronic\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Belgium group Technotronic\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Belgium group Technotronic\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Connie Francis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connie Francis Sings Jewish Favorites\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Bob Jaroc\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bob Jaroc\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Jackson-based Malaco label\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"evidence\":\"The Belgium group Technotronic\"}]}",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 3016,
+  "reported_cost_usd": 0.0019135,
+  "recorded_at": "2026-12-12T01:43:49.208641+00:00"
+}

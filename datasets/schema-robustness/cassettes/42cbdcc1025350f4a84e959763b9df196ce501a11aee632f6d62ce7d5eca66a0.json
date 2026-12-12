@@ -1,0 +1,13 @@
+{
+  "key": "42cbdcc1025350f4a84e959763b9df196ce501a11aee632f6d62ce7d5eca66a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f010e7e655c0332094ec1bd54c07fe9d4ba501fea1ad863074007b503281b670",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"David Lean\",\"properties\":{},\"aliases\":[],\"evidence\":\"a 1952 British film directed by David Lean.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"known in the United States, as Breaking Through the Sound Barrier\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Ann Todd\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Lean's third and final film with his wife Ann Todd\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Alexander Korda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda's London Films\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"London Films\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda's London Films\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"Cineguild\",\"properties\":{},\"aliases\":[],\"evidence\":\"following the break-up of Cineguild.\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Ralph Richardson\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Sound Barrier stars Ralph Richardson\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Nigel Patrick\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Sound Barrier stars Ralph Richardson, Ann Todd, and Nigel Patrick.\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"Alexander Korda's London Films\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1395,
+  "cached_tokens": 0,
+  "completion_tokens": 337,
+  "latency_ms": 124206,
+  "reported_cost_usd": 0.0017085,
+  "recorded_at": "2026-12-12T01:08:04.814568+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7f1b3244d6aa386bc3dc8b02de77d73d403d450cd6f2cf7d752c2f962dea7efd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "066bb525b7f79b76449aac1233ffd226525f7440bee0ef153944991002e40ca1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"LIGO Scientific Collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Virgo interferometer collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Frederika Theodora Ernestina Camper\",\"properties\":{},\"aliases\":[],\"evidence\":\"Frederika Theodora Ernestina Camper (1799-1834)\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Klein Lankum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Klein Lankum\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Georges Cuvier\",\"properties\":{},\"aliases\":[],\"evidence\":\"Georges Cuvier\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Humphry Davy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Humphry Davy\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"출생지\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"married in Klein Lankum with Camper's third child... Frederika Theodora Ernestina Camper\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Georges Cuvier in France\"},{\"type\":\"소재지\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Humphry Davy in England\"}]}",
+  "prompt_tokens": 1548,
+  "cached_tokens": 0,
+  "completion_tokens": 357,
+  "latency_ms": 3631,
+  "reported_cost_usd": 0.001845,
+  "recorded_at": "2026-12-12T01:23:01.290343+00:00"
+}

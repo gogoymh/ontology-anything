@@ -448,6 +448,7 @@ fn verify_provenance(prov: &mut [Provenance], chunks: &HashMap<usize, &str>, all
 
 fn held_entity(e: &Entity, reason: HeldReason) -> HeldFact {
     HeldFact {
+        detail: None,
         kind: "entity".into(),
         fact_type: e.entity_type.clone(),
         name: e.display_name().unwrap_or_else(|| e.id.clone()),
@@ -460,6 +461,7 @@ fn held_entity(e: &Entity, reason: HeldReason) -> HeldFact {
 fn held_relation(r: &Relation, names: &HashMap<String, String>, reason: HeldReason) -> HeldFact {
     let name_of = |id: &str| names.get(id).cloned().unwrap_or_else(|| id.to_string());
     HeldFact {
+        detail: None,
         kind: "relation".into(),
         fact_type: r.relation_type.clone(),
         name: format!("{} -> {}", name_of(&r.source_id), name_of(&r.target_id)),
@@ -478,6 +480,9 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
         type_of.insert(e.id.as_str(), e.entity_type.as_str());
         if seen.insert(e.entity_type.clone()) {
             schema.entity_types.push(EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: e.entity_type.clone(),
                 description: None,
                 properties: BTreeMap::new(),
@@ -496,6 +501,9 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
         };
         if seen_rel.insert((r.relation_type.clone(), *s, *t)) {
             schema.relation_types.push(RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: r.relation_type.clone(),
                 description: None,
                 source: s.to_string(),
@@ -656,6 +664,8 @@ pub fn finish_response(
     });
     Ok(OntologyIR {
         meta: ExtractionMeta {
+            partial: false,
+            warnings: Vec::new(),
             input_modality: input.modality,
             schema_mode: options.schema_mode,
             extraction_strategy: strategy.to_string(),

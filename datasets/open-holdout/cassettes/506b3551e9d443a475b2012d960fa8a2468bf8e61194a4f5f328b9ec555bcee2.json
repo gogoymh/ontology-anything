@@ -1,0 +1,13 @@
+{
+  "key": "506b3551e9d443a475b2012d960fa8a2468bf8e61194a4f5f328b9ec555bcee2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3e99c5c7d3427ae8233e0ce8213abe334dcd3092532012f23ec95b20e8d99c0b",
+  "content": "-R|R8\n-R|R9\n+E|n1|Organization|Yorkshire County Cricket Club|s8\n+R|WITHIN|E1|E3|s1\n+R|WITHIN|E2|E4|s1\n+R|WITHIN|E3|E9|s6\n+R|WITHIN|E4|E9|s6\n+R|LOCATED_IN|E10|E1|s7\n+R|WORKS_FOR|E11|n1|s8\n+R|WORKS_FOR|E14|E12|s10",
+  "prompt_tokens": 1531,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 1873,
+  "reported_cost_usd": 0.0011915,
+  "recorded_at": "2026-12-11T23:46:55.524188+00:00"
+}

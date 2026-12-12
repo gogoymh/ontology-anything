@@ -1,0 +1,13 @@
+{
+  "key": "0dcda213c6f8f4f25d10890708b1dc97c294bfc3a3e8569700ba19a030585415",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "52d3d45f19792d0a4358f3f522f584bb3cea975446e002d67fc232b86ff25c31",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"프랑스\",\"properties\":{},\"aliases\":[],\"evidence\":\"越南割讓交趾支那地區（南圻）予法國\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"베트남\",\"properties\":{},\"aliases\":[],\"evidence\":\"越南正式成為法國保護國\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"캄보디아\",\"properties\":{},\"aliases\":[],\"evidence\":\"柬埔寨沦为法国保护国\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"프랑스령 인도차이나 연방\",\"properties\":{},\"aliases\":[],\"evidence\":\"拼凑成立法属“印度支那联邦”\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"라오스\",\"properties\":{},\"aliases\":[],\"evidence\":\"老挝与广州湾分别在1893年与1900年加入\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"광저우만\",\"properties\":{},\"aliases\":[],\"evidence\":\"老挝与广州湾分别在1893年与1900年加入\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"사이공\",\"properties\":{},\"aliases\":[],\"evidence\":\"法属印度支那首府自交趾支那의 西贡\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"하노이\",\"properties\":{},\"aliases\":[],\"evidence\":\"迁至东京河内\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"달랏\",\"properties\":{},\"aliases\":[],\"evidence\":\"首府又由河内迁至安南大叻\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"비시 프랑스\",\"properties\":{},\"aliases\":[],\"evidence\":\"交给了维希法国\"},{\"id\":\"e11\",\"type\":\"장소\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"在日本的监督之下管理\"},{\"id\":\"e12\",\"type\":\"인물\",\"name\":\"호찌민\",\"properties\":{},\"aliases\":[],\"evidence\":\"由胡志明领导的越南獨立同盟會\"},{\"id\":\"e13\",\"type\":\"조직\",\"name\":\"베트남 독립동맹회\",\"properties\":{},\"aliases\":[],\"evidence\":\"由胡志明领导的越南獨立同盟會\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e7\",\"evidence\":\"法属印度支那首府自交趾支那的西贡\",\"properties\":{}},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e8\",\"evidence\":\"首府自交趾支那的西贡（今胡志明市）迁至东京河内\",\"properties\":{}},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e9\",\"evidence\":\"首府又由河内迁至安南大叻\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e12\",\"target_id\":\"e13\",\"evidence\":\"由胡志明领导的越南獨立同盟會\",\"properties\":{}},{\"type\":\"설립자\",\"source_id\":\"e13\",\"target_id\":\"e12\",\"evidence\":\"由胡志明领导的越南獨立同盟會\",\"properties\":{}}]}",
+  "prompt_tokens": 1581,
+  "cached_tokens": 0,
+  "completion_tokens": 712,
+  "latency_ms": 4400,
+  "reported_cost_usd": 0.0029265,
+  "recorded_at": "2026-12-12T01:26:32.490220+00:00"
+}

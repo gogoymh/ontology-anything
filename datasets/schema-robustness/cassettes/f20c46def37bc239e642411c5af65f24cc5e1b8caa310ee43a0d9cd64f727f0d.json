@@ -1,0 +1,13 @@
+{
+  "key": "f20c46def37bc239e642411c5af65f24cc5e1b8caa310ee43a0d9cd64f727f0d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "840712d18a2d2fd98f82d64a0879717966a984fb786c775b31cdfdb6cd39947c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Eminem\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rapper Eminem\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Aftermath Entertainment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Aftermath Entertainment\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Shady Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shady Records\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Interscope Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Interscope Records\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"RIAA\",\"properties\":{},\"aliases\":[],\"evidence\":\"RIAA\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rapper Eminem\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"released on May 26, 2002 by Aftermath Entertainment... Eminem\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"released on May 26, 2002 by... Shady Records... Eminem\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"released on May 26, 2002 by... Interscope Records... Eminem\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"RIAA... in the United States\"}]}",
+  "prompt_tokens": 1458,
+  "cached_tokens": 0,
+  "completion_tokens": 455,
+  "latency_ms": 63791,
+  "reported_cost_usd": 0.002094,
+  "recorded_at": "2026-12-12T02:07:13.782924+00:00"
+}

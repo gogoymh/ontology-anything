@@ -1,0 +1,13 @@
+{
+  "key": "8a29e9e0647931b694f02cc5f9b554c2403f7b1675439addd566e9f06ebf1ef4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f210e5a34dc15c289dc6b1a056d74d857b3ff320957ea03575b531d82896dfce",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Vladimir Mitrofanovich Orlov\",\"properties\":{},\"aliases\":[\"Orlov\"],\"evidence\":\"Vladimir Mitrofanovich Orlov () (July 15, 1895-July 28, 1938) was a Russian military leader\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Kherson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Orlov was born in Kherson\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"St Petersburg University\",\"properties\":{},\"aliases\":[],\"evidence\":\"initially studied in the Legal faculty of St Petersburg University\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Soviet Naval Forces\",\"properties\":{},\"aliases\":[\"Soviet Navy\"],\"evidence\":\"Commander-in-Chief of the Soviet Naval Forces\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Baltic Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"He joined the Baltic Fleet in 1916\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Nikolai Yudenich\",\"properties\":{},\"aliases\":[],\"evidence\":\"white General Nikolai Yudenich\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Petrograd\",\"properties\":{},\"aliases\":[],\"evidence\":\"defence of Petrograd\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"Black Sea Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"he commanded the Black Sea Fleet\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"Russian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Russian military leader\"}],\"relations\":[{\"type\":\"출생지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Orlov was born in Kherson\"},{\"type\":\"출신_학교\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"initially studied in the Legal faculty of St Petersburg University\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{  \n  }  \n  }  \n  ,  \n  {  \n  \"type\":  \"소속\",  \n  \"source_id\":  \"e1\",  \n  \"target_id\":  \"e5\",  \n  \"properties\":  {  \n  }  \n  }  \n  ,  \n  {  \n  \"type\":  \"소속\",  \n  \"source_id\":  \"e1\",  \n  \"target_id\":  \"e8\",  \n  \"properties\":  {  \n  }  \n  }  \n  ,  \n  {  \n  \"type\":  \"국적\",  \n  \"source_id\":  \"e1\",  \n  \"target_id\":  \"e9\",  \n  \"evidence\":  \"Vladimir Mitrofanovich Orlov ... was a Russian military leader\"  \n  }  \n  ]  \n  }",
+  "prompt_tokens": 1546,
+  "cached_tokens": 0,
+  "completion_tokens": 635,
+  "latency_ms": 4857,
+  "reported_cost_usd": 0.002678,
+  "recorded_at": "2026-12-12T01:16:12.242156+00:00"
+}

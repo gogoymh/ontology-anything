@@ -1,0 +1,13 @@
+{
+  "key": "f0701537727ef836d7a2fdecf5694c7431c7f4d4c5416a4127e4602e244f6c78",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8fec9b581d7a76c5380614a4fdacbacc46d8ab5f0be1485c2e3c2a83e0750c88",
+  "content": "+E|n1|Location|Norway|s1,s5\n+R|WITHIN|E5|n1|s1\n+R|LOCATED_IN|E7|n1|s5\n+R|LOCATED_IN|E8|E8|s6\n-R|R6\n-R|R7\n+R|LOCATED_IN|E1|n1|s1\n+R|LOCATED_IN|E6|n1|s1",
+  "prompt_tokens": 1514,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1446,
+  "reported_cost_usd": 0.001087,
+  "recorded_at": "2026-12-09T15:01:46.789535+00:00"
+}

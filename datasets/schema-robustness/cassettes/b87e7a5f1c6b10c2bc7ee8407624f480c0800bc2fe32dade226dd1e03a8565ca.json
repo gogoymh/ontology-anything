@@ -1,0 +1,13 @@
+{
+  "key": "b87e7a5f1c6b10c2bc7ee8407624f480c0800bc2fe32dade226dd1e03a8565ca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "afa893f82103b8571667a290bd0b3f472f56def1d9b9ce323b4e72eda5912a3e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Boljoon\",\"properties\":{},\"aliases\":[\"Boljo-on\"],\"evidence\":\"Boljoon is bordered to the north by the town of Alcoy\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Cebu\",\"properties\":{},\"aliases\":[],\"evidence\":\"in the province of Cebu\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Alcoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the town of Alcoy\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Malabuyoc\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the west are the towns of Malabuyoc\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Oslob\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south is the town of Oslob\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Philippines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baroque Churches of the Philippines\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Sites\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1451,
+  "cached_tokens": 0,
+  "completion_tokens": 269,
+  "latency_ms": 2566,
+  "reported_cost_usd": 0.0015325,
+  "recorded_at": "2026-12-12T01:17:20.143276+00:00"
+}

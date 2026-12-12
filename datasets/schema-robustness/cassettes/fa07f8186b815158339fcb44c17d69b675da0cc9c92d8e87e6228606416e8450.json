@@ -1,0 +1,13 @@
+{
+  "key": "fa07f8186b815158339fcb44c17d69b675da0cc9c92d8e87e6228606416e8450",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b3c4309f0030ed05d3656d85191f51d851f44933b96a9642ce64d6256106eb35",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"2012 American traditionally animated 3D comedy short film\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Simpsons producer James L. Brooks\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman, to direct the film\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"producers Brooks, Al Jean\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"writers Michael Price\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"show creator Matt Groening\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox release\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"selected theaters in USA\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\", or simply The Longest Daycare, is a 2012 American traditionally animated 3D comedy short film\"}]}",
+  "prompt_tokens": 1438,
+  "cached_tokens": 0,
+  "completion_tokens": 405,
+  "latency_ms": 2965,
+  "reported_cost_usd": 0.001934,
+  "recorded_at": "2026-12-12T01:28:40.800728+00:00"
+}

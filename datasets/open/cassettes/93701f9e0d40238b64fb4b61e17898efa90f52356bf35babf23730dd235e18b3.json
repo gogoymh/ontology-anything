@@ -1,0 +1,13 @@
+{
+  "key": "93701f9e0d40238b64fb4b61e17898efa90f52356bf35babf23730dd235e18b3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e7181e32e8d62fd54c6ba91ed282ba646af50c0b1dbf6383e53ccfab83ae12f0",
+  "content": "Reasoning:\n- Entities: United States (Location), Spanish (Location/demonym), Arizona (Location), Casa Grande Ruins National Monument (Organization/Location), aboriginal Americans (Organization/Person group - treated as Organization/Location context).\n- Coreference: \"the region\" and \"this part of the world\" refer to the southwestern United States.\n- Geographic containment: Arizona is WITHIN the United States. Casa Grande Ruins National Monument is LOCATED_IN Arizona and the United States.\n- Nationality/Origin: The term derives from Spanish (Location). Aboriginal Americans (Organization/Group) are LOCATED_IN the United States.\n\nOutput:\nE|Location|United States\nE|Location|Spanish\nE|Location|Arizona\nE|Organization|aboriginal Americans\nE|Organization|Casa Grande Ruins National Monument\nR|WITHIN|Arizona|United States\nR|LOCATED_IN|aboriginal Americans|United States\nR|LOCATED_IN|Casa Grande Ruins National Monument|Arizona\nR|LOCATED_IN|Casa Grande Ruins National Monument|United States",
+  "prompt_tokens": 1149,
+  "cached_tokens": 0,
+  "completion_tokens": 227,
+  "latency_ms": 2020,
+  "reported_cost_usd": 0.0012555,
+  "recorded_at": "2026-12-10T12:18:13.068438+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6269d3e6d0ba754ed64d03afa1e5f129afaae499e71c4bee2b2af3be696f6e4b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5f9c473251e954102be09ce41d7416014155c96fb1db6a620ae046eb23c1443c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"黑眼豆豆\",\"properties\":{},\"aliases\":[],\"evidence\":\"黑眼豆豆（）是一支来自美国洛杉矶的嘻哈（Hip-hop）流行音乐团体\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"来自美国洛杉矶\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"洛杉矶\",\"properties\":{},\"aliases\":[],\"evidence\":\"来自美国洛杉矶\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"will.i.am\",\"properties\":{},\"aliases\":[],\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"apl.de.ap\",\"properties\":{},\"aliases\":[],\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Taboo\",\"properties\":{},\"aliases\":[],\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"黑眼豆豆（）是一支来自美国洛杉矶的嘻哈（Hip-hop）流行音乐团体\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"美国洛杉矶\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"该团体现在由will.i.am、apl.de.ap、Taboo三位成员组成\"}]}",
+  "prompt_tokens": 1146,
+  "cached_tokens": 0,
+  "completion_tokens": 468,
+  "latency_ms": 2618,
+  "reported_cost_usd": 0.001977,
+  "recorded_at": "2026-12-12T01:44:33.959407+00:00"
+}

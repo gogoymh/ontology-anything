@@ -1,0 +1,13 @@
+{
+  "key": "97f1d7888e8b70e67327ffd24ab5dc88ced9ee2cbe1ed898fc4a30903430b14c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bad3da472cb440431f9b73ec470e56c778690553d88161ab206571d34ede46a3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"아름다운 첫걸음\",\"properties\":{},\"aliases\":[],\"evidence\":\"아름다운 첫걸음\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"정부\",\"properties\":{},\"aliases\":[],\"evidence\":\"정부는\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[],\"evidence\":\"베이징(北京)\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"상하이\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"상하이스트\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트가\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"상하이스트\"}]}",
+  "prompt_tokens": 1577,
+  "cached_tokens": 0,
+  "completion_tokens": 182,
+  "latency_ms": 2024,
+  "reported_cost_usd": 0.0013345,
+  "recorded_at": "2026-12-12T01:50:57.687204+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "161bcf9a8c4f8b86f46bee4f9f6956939f3d1260dd8651ecae3c18ec51119d80",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c41db572d6e01a1cc9bb40d2f7155383f9d6bb050ffbae03e6801f44fd5d51ab",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"타마로드\",\"properties\":{},\"aliases\":[\"반란\"],\"evidence\":\"야권과 시민단체가 주축이 된 '타마로드'(반란)\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"타흐리르 광장\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현(구속기소) CJ 회장\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현(구속기소) CJ 회장\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"사이버의병\",\"properties\":{},\"aliases\":[],\"evidence\":\"사이버의병의 8.15 광복절 기념 태극기몹 영상\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"이재현(구속기소) CJ 회장\"}]}",
+  "prompt_tokens": 1402,
+  "cached_tokens": 0,
+  "completion_tokens": 316,
+  "latency_ms": 2676,
+  "reported_cost_usd": 0.001649,
+  "recorded_at": "2026-12-12T01:09:34.896191+00:00"
+}

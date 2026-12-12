@@ -1,0 +1,13 @@
+{
+  "key": "c46ecee07041db3404a26f5bf7e7bdd6e4ce53fb601cd5608df3834711f9e96c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "75a4290bc1c983ec0980272e9d2cef4c464060225e563ab46ba8a6a75dde0edb",
+  "content": "Reasoning:\n- Entities: John Houseal Furse (Person, also referred to as Furse and Lieutenant Furse), United States Navy (Organization), United States (Location), South Carolina (Location), United States Naval Academy (Organization), Asiatic Station (Location), Manila (Location), Illinois (Organization/Ship).\n- John Houseal Furse: Born in South Carolina, citizen of United States, works for United States Navy, educated at United States Naval Academy, works on Illinois.\n- Geographic containment: South Carolina is WITHIN United States; Manila is WITHIN Asiatic Station.\n- Organization locations: United States Navy and United States Naval Academy are LOCATED_IN United States.\n\nOutput:\nE|Person|John Houseal Furse|Furse; Lieutenant Furse\nE|Organization|United States Navy\nE|Location|United States\nE|Location|South Carolina\nE|Organization|United States Naval Academy\nE|Location|Asiatic Station\nE|Location|Manila\nE|Organization|Illinois\nR|CITIZEN_OF|John Houseal Furse|United States\nR|WORKS_FOR|John Houseal Furse|United States Navy\nR|BORN_IN|John Houseal Furse|South Carolina\nR|EDUCATED_AT|John Houseal Furse|United States Naval Academy\nR|WORKS_FOR|John Houseal Furse|Illinois\nR|WITHIN|South Carolina|United States\nR|WITHIN|Manila|Asiatic Station\nR|LOCATED_IN|United States Navy|United States\nR|LOCATED_IN|United States Naval Academy|United States",
+  "prompt_tokens": 1117,
+  "cached_tokens": 0,
+  "completion_tokens": 345,
+  "latency_ms": 2654,
+  "reported_cost_usd": 0.0015935,
+  "recorded_at": "2026-12-11T23:47:27.845642+00:00"
+}

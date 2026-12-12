@@ -1,0 +1,13 @@
+{
+  "key": "436931661511eda837c289bdc11fbc8b7015084940f928cbb94456d8d2d3a4da",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6a30b4071b618ebb40d70d4efe77df569d084891189fede1c5e20885c2037ebc",
+  "content": "Reasoning: Steve Mann, Ray Kurzweil, and Marvin Minsky are Persons. Virtual Reality Toronto is an Organization (conference/entity). Toronto is a Location.\n\nOutput:\nE|Person|Steve Mann\nE|Person|Ray Kurzweil\nE|Person|Marvin Minsky\nE|Organization|Virtual Reality Toronto\nE|Location|Toronto\nR|LOCATED_IN|Virtual Reality Toronto|Toronto",
+  "prompt_tokens": 1004,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1249,
+  "reported_cost_usd": 0.000769,
+  "recorded_at": "2026-12-11T23:53:38.417810+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7bdc078e3d5488c611e16a000b072ef06bbeb4ffe231e74828936d807d66aceb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "14c833a392d0e92e9ddb8f8d3939ef5377df3f8af18cfadf2ab226cc9c7a302e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"KBS\",\"properties\":{},\"aliases\":[],\"evidence\":\"KBS\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"이상화\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상화\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"연방 하원\",\"properties\":{},\"aliases\":[],\"evidence\":\"연방 하원\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1394,
+  "cached_tokens": 0,
+  "completion_tokens": 166,
+  "latency_ms": 2286,
+  "reported_cost_usd": 0.001195,
+  "recorded_at": "2026-12-12T01:09:34.507076+00:00"
+}

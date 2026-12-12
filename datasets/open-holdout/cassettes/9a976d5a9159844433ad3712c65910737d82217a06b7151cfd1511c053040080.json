@@ -1,0 +1,13 @@
+{
+  "key": "9a976d5a9159844433ad3712c65910737d82217a06b7151cfd1511c053040080",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "77f7c7533b94a81ea03ca2e34832ae56cd661007134231ed2d823445d9362764",
+  "content": "Reasoning:\n- Entities: Booker Taliaferro Washington (Person, aliases: Washington, Booker T. Washington), American (Location/demonym), United States (Location), South (Location), Alabama (Location), Tuskegee Institute (Organization), National Negro Business League (Organization), NAACP (Organization), W. E. B. Du Bois (Person), North (Location), CORE (Organization), SNCC (Organization), SCLC (Organization).\n- Booker Taliaferro Washington: CITIZEN_OF American/United States; WORKS_FOR Tuskegee Institute; FOUNDED_BY National Negro Business League; DIED_IN 1915 (implied location not stated, but base was Alabama).\n- W. E. B. Du Bois: WORKS_FOR NAACP; CITIZEN_OF American (implied by context of black American leaders).\n- Geographic containment: Alabama WITHIN South; South WITHIN United States/American; North WITHIN United States/American.\n- Organizations: Tuskegee Institute LOCATED_IN Alabama/South/American; NAACP LOCATED_IN North/American; CORE/SNCC/SCLC LOCATED_IN South.\n\nOutput:\nE|Person|Booker Taliaferro Washington|Washington; Booker T. Washington\nE|Location|American\nE|Location|United States\nE|Location|South\nE|Location|Alabama\nE|Organization|National Negro Business League\nE|Organization|Tuskegee Institute\nE|Organization|NAACP\nE|Person|W. E. B. Du Bois\nE|Location|North\nE|Organization|CORE\nE|Organization|SNCC\nE|Organization|SCLC\nR|CITIZEN_OF|Booker Taliaferro Washington|American\nR|CITIZEN_OF|Booker Taliaferro Washington|United States\nR|FOUNDED_BY|National Negro Business League|Booker Taliaferro Washington\nR|WORKS_FOR|Booker Taliaferro Washington|Tuskegee Institute\nR|LOCATED_IN|Tuskegee Institute|Alabama\nR|LOCATED_IN|Tuskegee Institute|South\nR|LOCATED_IN|Tuskegee Institute|American\nR|WITHIN|Alabama|South\nR|WITHIN|Alabama|American\nR|WITHIN|South|United States\nR|WITHIN|South|American\nR|WITHIN|North|United States\nR|WITHIN|North|American\nR|WORKS_FOR|W. E. B. Du Bois|NAACP\nR|LOCATED_IN|NAACP|North\nR|LOCATED_IN|CORE|South\nR|LOCATED_IN|SNCC|South\nR|LOCATED_IN|SCLC|South",
+  "prompt_tokens": 1539,
+  "cached_tokens": 0,
+  "completion_tokens": 592,
+  "latency_ms": 4092,
+  "reported_cost_usd": 0.0025455,
+  "recorded_at": "2026-12-11T23:47:10.929882+00:00"
+}

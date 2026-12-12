@@ -1,0 +1,13 @@
+{
+  "key": "f5040ff55cc4c2fb4b4bbe4004c8f9ccda4f8f0f1c2e07c31d6047e579244896",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "45e23b160d802ec238c26879ccbb70f565834458d4966ea32471c7c290c6e621",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Cessna\",\"properties\":{},\"aliases\":[],\"evidence\":\"société américaine Cessna\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"américaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"société américaine\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1303,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1845,
+  "reported_cost_usd": 0.0009215,
+  "recorded_at": "2026-12-12T01:26:23.481679+00:00"
+}

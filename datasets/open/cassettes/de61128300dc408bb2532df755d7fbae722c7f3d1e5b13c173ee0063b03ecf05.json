@@ -1,0 +1,13 @@
+{
+  "key": "de61128300dc408bb2532df755d7fbae722c7f3d1e5b13c173ee0063b03ecf05",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "acc450471e71a0f14f80023d46e7da1075106a872877e028f72231a2fc89056e",
+  "content": "E|e1|Person|Martin Ulrich|s1,s2,s3,s4,s5,s6,s7|alias=Ulrich\nE|e2|Location|Austrian|s1,s2,s7\nE|e3|Location|Vienna|s3,s4,s5\nE|e4|Location|Austria|s3,s6\nE|e5|Organization|Austrian national ice hockey team|s2\nE|e6|Organization|Graz EC|s3\nE|e7|Location|Germany|s4\nE|e8|Organization|Adler Mannheim|s4\nE|e9|Organization|Berlin Capitals|s5\nE|e10|Organization|DEG Metro Stars|s5\nE|e11|Organization|Red Bull Salzburg|s6\nE|e12|Organization|EK Zell am See|s6\nE|e13|Organization|Austrian U-18 national ice hockey team|s7\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s3\nR|WITHIN|e3|e4|s3\nR|WORKS_FOR|e1|e5|s2\nR|WORKS_FOR|e1|e6|s3\nR|LOCATED_IN|e8|e7|s4\nR|WORKS_FOR|e1|e8|s4\nR|WORKS_FOR|e1|e9|s5\nR|WORKS_FOR|e1|e10|s5\nR|WORKS_FOR|e1|e11|s6\nR|WORKS_FOR|e1|e12|s6\nR|WORKS_FOR|e1|e13|s7",
+  "prompt_tokens": 1643,
+  "cached_tokens": 0,
+  "completion_tokens": 411,
+  "latency_ms": 2868,
+  "reported_cost_usd": 0.0020545,
+  "recorded_at": "2026-12-09T15:01:46.794777+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7169756bd1b921aeed78f86e2f590f4028629e0949f255847598d3e17b4560f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a39058e887628bd2030c9a82ca36159203f63a0130bf5317174a8b091a1343f9",
+  "content": "Reasoning: Democratic Choice of Russia and Union of Right Forces are named political organizations. Russia is a location. The sentence identifies Union of Right Forces as the successor to Democratic Choice of Russia, but this does not fit the specific SUBSIDIARY_OF schema (which requires a part-whole or constituent relationship).\n\nOutput:\nE|Organization|Democratic Choice of Russia\nE|Location|Russia\nE|Organization|Union of Right Forces\nR|LOCATED_IN|Democratic Choice of Russia|Russia",
+  "prompt_tokens": 999,
+  "cached_tokens": 0,
+  "completion_tokens": 103,
+  "latency_ms": 1852,
+  "reported_cost_usd": 0.0008085,
+  "recorded_at": "2026-12-10T12:10:19.274709+00:00"
+}

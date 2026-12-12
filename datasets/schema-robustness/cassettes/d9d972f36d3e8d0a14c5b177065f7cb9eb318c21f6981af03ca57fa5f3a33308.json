@@ -1,0 +1,13 @@
+{
+  "key": "d9d972f36d3e8d0a14c5b177065f7cb9eb318c21f6981af03ca57fa5f3a33308",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "851a46e856e66b456dd72c0ad97a2c8ee41caa26be3b106289e1654f17a7e90e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Cristian Godoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristian Godoy\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"San Nicolás\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Nicolás\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Buenos Aires\",\"properties\":{},\"aliases\":[],\"evidence\":\"Buenos Aires\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Talleres (RdE)\",\"properties\":{},\"aliases\":[],\"evidence\":\"Talleres (RdE)\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }, {\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}  }]}",
+  "prompt_tokens": 1274,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 2417,
+  "reported_cost_usd": 0.001474,
+  "recorded_at": "2026-12-12T01:13:02.467554+00:00"
+}

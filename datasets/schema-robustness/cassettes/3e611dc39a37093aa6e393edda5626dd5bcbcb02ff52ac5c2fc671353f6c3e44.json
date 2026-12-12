@@ -1,0 +1,13 @@
+{
+  "key": "3e611dc39a37093aa6e393edda5626dd5bcbcb02ff52ac5c2fc671353f6c3e44",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "862839e0dc3594c29b0d08d4d5fa64a6f273d69aa64c14ffc4a2b02fe03be02a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago's Hyde Park community\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park community\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1406,
+  "cached_tokens": 0,
+  "completion_tokens": 380,
+  "latency_ms": 3029,
+  "reported_cost_usd": 0.001843,
+  "recorded_at": "2026-12-12T00:55:00.203703+00:00"
+}

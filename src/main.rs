@@ -172,6 +172,10 @@ struct ExtractArgs {
     /// Parse tables only and never call a model; prose beside a table is skipped with a warning
     #[arg(long)]
     offline: bool,
+    /// Namespace for entity and vocabulary IRIs in JSON-LD output
+    /// [default: urn:ontology-anything:]
+    #[arg(long)]
+    base_iri: Option<String>,
     /// Write to this file instead of stdout
     #[arg(short, long)]
     output: Option<PathBuf>,
@@ -332,6 +336,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         (None, true) => SchemaMode::Hybrid,
     };
     let options = ExtractionOptions {
+        base_iri: args.base_iri.clone(),
         schema_mode,
         output_format: match args.format {
             Format::PropertyGraph => OutputFormat::PropertyGraph,
@@ -385,7 +390,8 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             &args,
         )
         .await?;
-        return write_json(&args, &json);
+        write_json(&args, &json)?;
+        return Ok(exit_for(&[json]));
     }
     if args.file.is_dir() {
         return extract_dir(&engine, &args, options).await;
@@ -413,7 +419,43 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         .clone()
         .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
     let json = extract_one(&engine, &data, filename, content_type, options, &args).await?;
-    write_json(&args, &json)
+    write_json(&args, &json)?;
+    Ok(exit_for(&[json]))
+}
+
+/// Exit status when part of an input could not be extracted (`meta.partial`).
+const EXIT_PARTIAL: u8 = 3;
+
+fn is_partial(json: &serde_json::Value) -> bool {
+    json.pointer("/meta/partial")
+        .and_then(serde_json::Value::as_bool)
+        .unwrap_or(false)
+}
+
+/// Success, or [`EXIT_PARTIAL`] with a note on stderr when any result is partial: the
+/// output was written, but parts of the input are missing from it (see `meta.warnings`
+/// and the `chunk_failed` held facts).
+fn exit_for(results: &[serde_json::Value]) -> ExitCode {
+    let partial = results.iter().filter(|j| is_partial(j)).count();
+    if partial == 0 {
+        return ExitCode::SUCCESS;
+    }
+    for j in results.iter().filter(|j| is_partial(j)) {
+        for w in j
+            .pointer("/meta/warnings")
+            .and_then(serde_json::Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(serde_json::Value::as_str)
+        {
+            eprintln!("warning: {w}");
+        }
+    }
+    eprintln!(
+        "warning: {partial} result(s) are partial: part of the input could not be extracted (exit status {EXIT_PARTIAL})"
+    );
+    warn!(partial, "partial result written");
+    ExitCode::from(EXIT_PARTIAL)
 }
 
 fn strategies(json: bool) -> AnyResult<ExitCode> {
@@ -473,7 +515,7 @@ async fn extract_one(
     Ok(json)
 }
 
-fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCode> {
+fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<()> {
     let pretty = args.pretty || (args.output.is_none() && std::io::stdout().is_terminal());
     let mut bytes = if pretty {
         serde_json::to_vec_pretty(json)?
@@ -487,7 +529,7 @@ fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCod
         None => std::io::stdout().lock().write_all(&bytes)?,
     }
     info!(output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()), "output written");
-    Ok(ExitCode::SUCCESS)
+    Ok(())
 }
 
 /// Folder input: every supported file, one JSON object per line
@@ -497,7 +539,7 @@ fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<ExitCod
 async fn extract_dir(
     engine: &Arc<OntologyEngine>,
     args: &ExtractArgs,
-    options: ExtractionOptions,
+    mut options: ExtractionOptions,
 ) -> AnyResult<ExitCode> {
     let files = cli::walk_inputs(&args.file)?;
     let mut out: Box<dyn Write> = match &args.output {
@@ -507,7 +549,11 @@ async fn extract_dir(
         )),
         None => Box::new(std::io::stdout().lock()),
     };
-    let (mut ok, mut failed, mut skipped) = (0usize, 0usize, 0usize);
+    let (mut ok, mut failed, mut skipped, mut partial) = (0usize, 0usize, 0usize, 0usize);
+    // Auto mode without a schema: the schema induced for the first file is used for the
+    // rest, so every file of the folder gets the same types and relations.
+    let mut reuse_schema =
+        options.schema_mode == SchemaMode::Auto && options.ontology_schema.is_none();
     for (path, ct) in files {
         let rel = path
             .strip_prefix(&args.file)
@@ -542,6 +588,16 @@ async fn extract_dir(
         let row = match line {
             Ok(json) => {
                 ok += 1;
+                if is_partial(&json) {
+                    partial += 1;
+                }
+                if reuse_schema {
+                    if let Some(s) = schema_of(&json) {
+                        info!(file = %rel, entity_types = s.entity_types.len(), relation_types = s.relation_types.len(), "schema of the first file reused for the rest of the folder");
+                        options.ontology_schema = Some(s);
+                        reuse_schema = false;
+                    }
+                }
                 serde_json::json!({ "file": rel, "ontology": json })
             }
             Err(e) => {
@@ -554,7 +610,7 @@ async fn extract_dir(
         out.write_all(b"\n")?;
     }
     out.flush()?;
-    info!(folder = %args.file.display(), ok, failed, skipped, "folder extract finished");
+    info!(folder = %args.file.display(), ok, failed, skipped, partial, "folder extract finished");
     if ok == 0 {
         return Err(format!(
             "could not extract any file in {} ({failed} failed, {skipped} skipped)",
@@ -562,7 +618,18 @@ async fn extract_dir(
         )
         .into());
     }
+    if partial > 0 {
+        eprintln!("warning: {partial} file(s) have partial results (exit status {EXIT_PARTIAL})");
+        return Ok(ExitCode::from(EXIT_PARTIAL));
+    }
     Ok(ExitCode::SUCCESS)
+}
+
+/// The schema an output used (property graph and JSON-LD both carry it), when valid.
+fn schema_of(json: &serde_json::Value) -> Option<ontology_engine::schema::OntologySchema> {
+    let s: ontology_engine::schema::OntologySchema =
+        serde_json::from_value(json.get("schema")?.clone()).ok()?;
+    s.validate().is_ok().then_some(s)
 }
 
 fn doctor(json: bool) -> AnyResult<ExitCode> {

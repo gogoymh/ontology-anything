@@ -1,0 +1,13 @@
+{
+  "key": "8f62075cc33d0618ff797c503e3b2b94d4e021e33daa22cf1d2d763964ef67b7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6d5c2b00ae374d80da0066a2ed0ae792ca68a6f83b6537f5be5eb47ae2d507f8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"FK Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Der FK Sluzk () ist ein Fußballverein\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"weißrussischen Stadt Sluzk\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Weißrussland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Weißrusslands\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1314,
+  "cached_tokens": 0,
+  "completion_tokens": 158,
+  "latency_ms": 2275,
+  "reported_cost_usd": 0.001131,
+  "recorded_at": "2026-12-12T01:24:17.138730+00:00"
+}

@@ -40,6 +40,9 @@ pub struct CompletionRequest {
     pub json_schema: Option<Value>,
     pub model_override: Option<String>,
     pub temperature: Option<f32>,
+    /// Output token limit for this call. `None` keeps the provider's legacy limit, so
+    /// requests of the benchmark-tuned regimes stay byte-identical.
+    pub max_tokens: Option<u32>,
 }
 
 #[derive(Debug, Clone)]
@@ -52,6 +55,9 @@ pub struct CompletionResponse {
     pub cached_tokens: u64,
     /// Cost reported by the provider itself, kept for auditing the frozen price table.
     pub reported_cost_usd: Option<f64>,
+    /// The reply stopped at the output token limit (`finish_reason: length`), so its
+    /// JSON is likely cut off.
+    pub truncated: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -176,6 +182,12 @@ pub struct StructuredDecisionResponse {
     pub reported_cost_usd: Option<f64>,
 }
 
+/// Output token limit a request gets when it names none (`max_tokens: None`). The
+/// benchmark-tuned regimes were recorded with it, so it stays.
+pub const LEGACY_MAX_TOKENS: u32 = 2048;
+/// Default output token limit for schema-driven extraction calls.
+pub const DEFAULT_MAX_OUTPUT_TOKENS: u32 = 16_384;
+
 #[async_trait]
 pub trait ModelProvider: Send + Sync {
     fn name(&self) -> &str;
@@ -193,6 +205,12 @@ pub trait ModelProvider: Send + Sync {
         None
     }
 
+    /// Output token limit for schema-driven extraction calls (`[provider.openrouter]
+    /// max_output_tokens`, env `OPENROUTER_MAX_OUTPUT_TOKENS`).
+    fn max_output_tokens(&self) -> u32 {
+        DEFAULT_MAX_OUTPUT_TOKENS
+    }
+
     /// True for the per-request backbone router (`pipeline::backbone`), so it is not
     /// wrapped twice when one strategy delegates to another.
     fn routes_backbone(&self) -> bool {
@@ -207,6 +225,7 @@ pub trait ModelProvider: Send + Sync {
     async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
         let resp = self
             .complete(CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: request.system_prompt,
                 user_prompt: request.user_prompt,
@@ -273,5 +292,76 @@ impl ProviderRegistry {
 
     pub fn default_name(&self) -> &str {
         &self.default_name
+    }
+}
+
+/// Counts replies cut off at the output token limit for callers that do not handle it
+/// themselves (requests with `max_tokens: None`; schema-driven extraction sets a limit and
+/// splits its chunk instead). The engine turns a non-zero count into `meta.partial` and a
+/// warning, so a cut-off reply never passes for a complete result.
+pub struct TruncationWatch {
+    inner: Arc<dyn ModelProvider>,
+    cut: std::sync::atomic::AtomicUsize,
+}
+
+impl TruncationWatch {
+    pub fn new(inner: Arc<dyn ModelProvider>) -> Self {
+        Self {
+            inner,
+            cut: std::sync::atomic::AtomicUsize::new(0),
+        }
+    }
+
+    /// Replies cut off so far.
+    pub fn cut_off(&self) -> usize {
+        self.cut.load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    /// The warning for `n` cut-off replies.
+    pub fn warning(n: usize) -> String {
+        format!(
+            "{n} model repl{} hit the output token limit and were cut off; facts from the cut-off part are missing",
+            if n == 1 { "y" } else { "ies" }
+        )
+    }
+}
+
+#[async_trait]
+impl ModelProvider for TruncationWatch {
+    fn name(&self) -> &str {
+        self.inner.name()
+    }
+    fn capabilities(&self, model: Option<&str>) -> ProviderCapabilities {
+        self.inner.capabilities(model)
+    }
+    fn default_model_for(&self, modality: Modality) -> String {
+        self.inner.default_model_for(modality)
+    }
+    fn decision_model(&self) -> Option<String> {
+        self.inner.decision_model()
+    }
+    fn max_output_tokens(&self) -> u32 {
+        self.inner.max_output_tokens()
+    }
+    fn routes_backbone(&self) -> bool {
+        self.inner.routes_backbone()
+    }
+    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse> {
+        let handled = request.max_tokens.is_some();
+        let resp = self.inner.complete(request).await?;
+        if resp.truncated && !handled {
+            self.cut.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            tracing::warn!(provider = %self.inner.name(), model = %resp.model_used, "reply cut off at the output token limit; result marked partial");
+        }
+        Ok(resp)
+    }
+    async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
+        self.inner.decide(request).await
+    }
+    async fn decide_structured(
+        &self,
+        request: StructuredDecisionRequest,
+    ) -> Result<StructuredDecisionResponse> {
+        self.inner.decide_structured(request).await
     }
 }

@@ -1,0 +1,13 @@
+{
+  "key": "d9bfebe703d2eae42474226b19bd4cd4175c13f21b764c11d24d91434c72d0ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bad5916511112bc79c9edf1d30b09a3e7bc605d99bdb953f2d8084969e76e34e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Gebel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gebel (2009)\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Johnson-Laird\",\"properties\":{},\"aliases\":[],\"evidence\":\"Johnson-Laird\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"American Philosophical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"American Philosophical Society\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"British Academy\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Academy\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Association for Psychological Science\",\"properties\":{},\"aliases\":[],\"evidence\":\"Association for Psychological Science\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Cognitive Science Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cognitive Science Society\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Rui Hu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rui Hu\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Mark Banard\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mark Banard\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"John Collomosse\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Collomosse\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1375,
+  "cached_tokens": 0,
+  "completion_tokens": 420,
+  "latency_ms": 8063,
+  "reported_cost_usd": 0.0019475,
+  "recorded_at": "2026-12-12T02:14:23.054858+00:00"
+}

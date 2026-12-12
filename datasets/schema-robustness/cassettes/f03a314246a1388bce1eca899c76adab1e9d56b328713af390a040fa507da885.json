@@ -1,0 +1,13 @@
+{
+  "key": "f03a314246a1388bce1eca899c76adab1e9d56b328713af390a040fa507da885",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "52c9d8423634119ed71aade06d585ff1466e5234fafd7c3979149a31143922b2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"constitutional assembly in Ecuador\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"President Rafael Correa's PAIS Alliance\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi [in Ecuador]\",\"properties\":{}}]}",
+  "prompt_tokens": 1332,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 3329,
+  "reported_cost_usd": 0.001803,
+  "recorded_at": "2026-12-12T01:38:33.220475+00:00"
+}

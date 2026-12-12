@@ -1,0 +1,13 @@
+{
+  "key": "b938e3d35657818733ca034b32351d7d7603292340e56553e9b8c3ff9364539b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "89a1016a5f7bcec91bb3379373be41c2e4bfc200c37ffb151cd5f9256da3a03b",
+  "content": "Reasoning: '한국'은 국가(Location); '류시현'은 인명; '한준호'는 인명이며 직함 '아나운서' 제거; 'MBC'는 방송사(Organization); '샤론스톤'과 '지나 데이비스'는 외래어 인명.\nOutput:\nE|Location|한국\nE|Person|류시현\nE|Person|한준호\nE|Organization|MBC\nE|Person|샤론스톤\nE|Person|지나 데이비스",
+  "prompt_tokens": 779,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1703,
+  "reported_cost_usd": 0.0007465,
+  "recorded_at": "2026-12-10T12:18:37.773086+00:00"
+}

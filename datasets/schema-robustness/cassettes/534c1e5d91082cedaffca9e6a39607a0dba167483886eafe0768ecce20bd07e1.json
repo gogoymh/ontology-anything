@@ -1,0 +1,13 @@
+{
+  "key": "534c1e5d91082cedaffca9e6a39607a0dba167483886eafe0768ecce20bd07e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0649da3e56de1ce84a8de874ff4b094040cc1ee6c93c995a4018a7763be548b1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Christopher Scotese\",\"properties\":{},\"aliases\":[\"Scotese\"],\"evidence\":\"hypothesized by Christopher Scotese\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Pangaea Ultima\",\"properties\":{},\"aliases\":[\"Pangaea Proxima\",\"Neopangaea\",\"Pangaea II\",\"Last Pangaea\",\"Next Pangaea\"],\"evidence\":\"Pangaea Ultima (also called Pangaea Proxima, Neopangaea, and Pangaea II) is a possible future supercontinent configuration.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Americas\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of the Americas\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Africa\",\"properties\":{},\"aliases\":[],\"evidence\":\"bringing the Americas back together with Africa\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"bringing the Americas back together with Africa and Europe.\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}    }]  }",
+  "prompt_tokens": 1773,
+  "cached_tokens": 0,
+  "completion_tokens": 239,
+  "latency_ms": 2788,
+  "reported_cost_usd": 0.0016035,
+  "recorded_at": "2026-12-12T01:48:42.122793+00:00"
+}

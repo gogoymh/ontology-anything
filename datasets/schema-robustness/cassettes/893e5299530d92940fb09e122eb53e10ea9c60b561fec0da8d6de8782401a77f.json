@@ -1,0 +1,13 @@
+{
+  "key": "893e5299530d92940fb09e122eb53e10ea9c60b561fec0da8d6de8782401a77f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b7db3e6d28644aa0becbbfa2742b28937bdfdcbac311fd3457f9c32822ce311b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"estudiar literatura en Medellín\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"educated_at\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"estudiar... derecho en la Universidad Nacional de Colombia\"},{\"type\":\"within\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Bogotá... capital colombiana\"},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e10\",\"properties\":{  }  }  ]  }",
+  "prompt_tokens": 1311,
+  "cached_tokens": 0,
+  "completion_tokens": 403,
+  "latency_ms": 3088,
+  "reported_cost_usd": 0.0018645,
+  "recorded_at": "2026-12-12T01:34:25.270284+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3cecd37a6105fc72998ca4b180195bc84abe229ca2cc50b1ed80906e9b8081eb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6d10e07d8a96084a5ae7d99643a8bcd6c478c2c5bf5dd6e74dca3690add953a1",
+  "content": "+E|n1|Location|Italy|s1\n+E|n2|Location|Rue du Petit-Lion-St. Sauveur|s7,s8\n+R|CITIZEN_OF|E4|n1|s1\n+R|CITIZEN_OF|E5|n1|s1\n+R|WORKS_FOR|E1|E6|s1,s2\n+R|LOCATED_IN|E6|E7|s2,s12\n+R|WITHIN|E7|E3|s12,s1\n+R|WITHIN|n2|E7|s7,s8,s12\n+R|DIED_IN|E1|E3|s1,s16",
+  "prompt_tokens": 1690,
+  "cached_tokens": 0,
+  "completion_tokens": 176,
+  "latency_ms": 1891,
+  "reported_cost_usd": 0.001373,
+  "recorded_at": "2026-12-09T15:01:06.192692+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "be376c3f65d2d12193911e7f45b135c9cd9fe2e9f3f283b865cf09120e44f4dc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3100ea33c38f2e029862f7549eda999606ba123a3cf40ddf9b74d278635b6e6",
+  "content": "+E|n1|Location|Blue River|s4\n+E|n2|Location|Green Mountain Dam|s9|alias=The dam\n+E|n3|Organization|Colorado-Big Thompson Project|s9\n+R|WITHIN|E1|E2|s1\n+R|WITHIN|E4|E3|s1\n+R|WITHIN|E6|E5|s3\n+R|WITHIN|n1|E4|s4\n+R|WITHIN|E10|E4|s4\n+R|WITHIN|E9|E4|s4\n+R|LOCATED_IN|E18|E3|s10\n+R|WITHIN|E17|E4|s9\n+R|WITHIN|n2|E4|s9\n+R|LOCATED_IN|n3|E4|s9\n-R|R6",
+  "prompt_tokens": 1687,
+  "cached_tokens": 0,
+  "completion_tokens": 214,
+  "latency_ms": 2048,
+  "reported_cost_usd": 0.0014855,
+  "recorded_at": "2026-12-11T23:47:54.322296+00:00"
+}

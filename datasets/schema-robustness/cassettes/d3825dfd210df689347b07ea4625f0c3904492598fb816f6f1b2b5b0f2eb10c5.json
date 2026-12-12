@@ -1,0 +1,13 @@
+{
+  "key": "d3825dfd210df689347b07ea4625f0c3904492598fb816f6f1b2b5b0f2eb10c5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "88d18450ab470e04def8977ab48e711c2f96e3e200238ac720916c6af07f62cb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"한병태\",\"properties\":{},\"aliases\":[],\"evidence\":\"한병태\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"송새벽\",\"properties\":{},\"aliases\":[],\"evidence\":\"송새벽\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"A씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"A씨\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"수원지법 평택지원\",\"properties\":{},\"aliases\":[],\"evidence\":\"수원지법 평택지원\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[],\"evidence\":\"베이징\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"공산당\",\"properties\":{},\"aliases\":[],\"evidence\":\"공산당\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"사재혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"사재혁\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"송도 23호 근린공원\",\"properties\":{},\"aliases\":[],\"evidence\":\"송도 23호 근린공원\"},{\"id\":\"e11\",\"type\":\"Event\",\"name\":\"남자 역도 85kg급\",\"properties\":{},\"aliases\":[],\"evidence\":\"남자 역도 85kg급\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"중국 베이징\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e11\",\"evidence\":\"사재혁은 ... 남자 역도 85kg급에 출전한다\"},{\"type\":\"HELD_IN\",\"source_id\":\"e11\",\"target_id\":\"e10\",\"evidence\":\"송도 23호 근린공원에서 진행될 남자 역도 85kg급\"},{\"type\":\"WITHIN\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"인천 송도 23호 근린공원\"}]}",
+  "prompt_tokens": 1567,
+  "cached_tokens": 0,
+  "completion_tokens": 495,
+  "latency_ms": 3315,
+  "reported_cost_usd": 0.0022685,
+  "recorded_at": "2026-12-12T01:52:03.570538+00:00"
+}

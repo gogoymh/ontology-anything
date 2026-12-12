@@ -1,0 +1,103 @@
+{
+  "key": "4572484ee232b78a93619f1ad6f92081c8d641ae436759d57ffa9e60da9f5d11",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "b901b746165da09d152b66947c148b97c05a67c085520a012a74eb9e3e655c2e",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.05,
+        "Organization": 0.01,
+        "Person": 0.94
+      },
+      "confidence": 0.92
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.32,
+        "Organization": 0.0,
+        "Person": 0.68
+      },
+      "confidence": 0.57
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.08,
+        "Organization": 0.0,
+        "Person": 0.92
+      },
+      "confidence": 0.89
+    },
+    "e_7": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.03,
+        "Organization": 0.97,
+        "Person": 0.0
+      },
+      "confidence": 0.96
+    }
+  },
+  "prompt_tokens": 2405,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 353,
+  "reported_cost_usd": 0.00010101,
+  "recorded_at": "2026-12-10T02:37:38.423514+00:00"
+}

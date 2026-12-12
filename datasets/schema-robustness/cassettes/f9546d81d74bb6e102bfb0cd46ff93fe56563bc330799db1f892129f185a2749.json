@@ -1,0 +1,13 @@
+{
+  "key": "f9546d81d74bb6e102bfb0cd46ff93fe56563bc330799db1f892129f185a2749",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c6010753b94039a62b3cdf4d7ac8030c81cbc8d6a7719c06edddd0660f8a16bc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"National Park Service\",\"properties\":{},\"aliases\":[\"NPS\"],\"evidence\":\"United States' National Park Service (NPS)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Historic Scotland\",\"properties\":{},\"aliases\":[\"HS\"],\"evidence\":\"United Kingdom's Historic Scotland (HS)\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"World Monuments Fund\",\"properties\":{},\"aliases\":[],\"evidence\":\"World Monuments Fund\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexico\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Instituto Nacional de Antropología y Historia\",\"properties\":{},\"aliases\":[\"INAH\"],\"evidence\":\"Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"CyArk\",\"properties\":{},\"aliases\":[],\"evidence\":\"CyArk website\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Brighton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brighton\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"Brighton Centre\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brighton Centre\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"United States' National Park Service (NPS)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"United Kingdom's Historic Scotland (HS)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"Brighton UK\"},{\"type\":\"WITHIN\",\"source_id\":\"e11\",\"target_id\":\"e9\",\"evidence\":\"Brighton Centre, Brighton\"}]}",
+  "prompt_tokens": 1420,
+  "cached_tokens": 0,
+  "completion_tokens": 496,
+  "latency_ms": 3489,
+  "reported_cost_usd": 0.002198,
+  "recorded_at": "2026-12-12T01:00:42.534171+00:00"
+}

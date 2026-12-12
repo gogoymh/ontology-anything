@@ -1,0 +1,13 @@
+{
+  "key": "8ff4a471178818823a47626ecb6b9e8e10d8c8e3c05d40e8100dc7d93255bfed",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "79620c79bc5a0504e863d4ef6580e9ba7e7f8e0c34c72781b53f8d82c806c1e5",
+  "content": "E|e1|Organization|Google LLC|s1|alias=Google\nE|e2|Location|Microsoft Windows|s2\nE|e3|Location|Linux|s2\nE|e4|Location|macOS|s2\nE|e5|Location|iOS|s2\nE|e6|Location|Android|s2\nE|e7|Organization|Adobe|s5\nE|e8|Organization|StatCounter|s8\nE|e9|Location|Africa|s9\nR|LOCATED_IN|e1|e2|s1,s2\nR|LOCATED_IN|e1|e3|s1,s2\nR|LOCATED_IN|e1|e4|s1,s2\nR|LOCATED_IN|e1|e5|s1,s2\nR|LOCATED_IN|e1|e6|s1,s2",
+  "prompt_tokens": 1727,
+  "cached_tokens": 0,
+  "completion_tokens": 210,
+  "latency_ms": 2298,
+  "reported_cost_usd": 0.0014935,
+  "recorded_at": "2026-12-11T23:47:29.225564+00:00"
+}

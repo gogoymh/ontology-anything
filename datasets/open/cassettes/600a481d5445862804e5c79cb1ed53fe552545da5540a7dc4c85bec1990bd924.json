@@ -1,0 +1,13 @@
+{
+  "key": "600a481d5445862804e5c79cb1ed53fe552545da5540a7dc4c85bec1990bd924",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "951cb99e52d879fe46ff739e947c024c4e0aa50f58b0f01ddb09de3a7d567a23",
+  "content": "E|Organization|Reebok\nE|Location|américain\nE|Location|anglaise\nE|Location|Bolton\nE|Location|Grand Manchester\nE|Organization|Adidas\nE|Location|allemand\nR|LOCATED_IN|Reebok|américain\nR|LOCATED_IN|Reebok|anglaise\nR|LOCATED_IN|Reebok|Bolton\nR|WITHIN|Bolton|Grand Manchester\nR|SUBSIDIARY_OF|Reebok|Adidas\nR|LOCATED_IN|Adidas|allemand",
+  "prompt_tokens": 536,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 2721,
+  "reported_cost_usd": 0.000646,
+  "recorded_at": "2026-12-09T15:03:03.601368+00:00"
+}

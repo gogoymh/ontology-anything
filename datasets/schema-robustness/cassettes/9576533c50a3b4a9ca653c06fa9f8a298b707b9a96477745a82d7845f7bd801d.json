@@ -1,0 +1,13 @@
+{
+  "key": "9576533c50a3b4a9ca653c06fa9f8a298b707b9a96477745a82d7845f7bd801d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "294f0e3a331c1abea2e430aee6373d61ad9659ce98e75c582f3ed6e18651e459",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Chang’e 4\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chang’e 4 () ist eine Raumsonde\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Nationalen Raumfahrtbehörde Chinas\",\"properties\":{},\"aliases\":[\"CNSA\"],\"evidence\":\"Nationalen Raumfahrtbehörde Chinas (CNSA)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Chinas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nationalen Raumfahrtbehörde Chinas (CNSA)\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"Chang’e 3\",\"properties\":{},\"aliases\":[],\"evidence\":\"Landung von Chang’e 3\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1558,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 2469,
+  "reported_cost_usd": 0.001328,
+  "recorded_at": "2026-12-12T01:55:36.429320+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "88c25b69adeaad13941309a05b011e2308cad27d9489a98de1f1ddfe0b78cd9b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5982355b05a59013ad925a5e73e89fe8b44ec0f1db8a5243a83ebef8b4481696",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"Harry Potter\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harry Potter film series\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"University of Chicago is located in Chicago\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"University of Chicago is located in Chicago's Hyde Park community\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"},{\"type\":\"CREATED\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"The Harry Potter film series has used the original hall at Christ Church\"}]}",
+  "prompt_tokens": 1611,
+  "cached_tokens": 0,
+  "completion_tokens": 394,
+  "latency_ms": 3041,
+  "reported_cost_usd": 0.0019875,
+  "recorded_at": "2026-12-12T01:49:52.939349+00:00"
+}

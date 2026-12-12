@@ -1,0 +1,13 @@
+{
+  "key": "9673440e079afda5eae05f41c626f8004eb84d320249fefa81e860d83e4ba0e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9fa6d075b6339325e9fec7e4dd4f1bc0f2c82256d96ae5643cd925c15d22346b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Stuart Beattie\",\"properties\":{},\"aliases\":[],\"evidence\":\"written and directed by Stuart Beattie\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Kevin Grevioux\",\"properties\":{},\"aliases\":[],\"evidence\":\"graphic novel by Kevin Grevioux\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Tom Rosenberg\",\"properties\":{},\"aliases\":[],\"evidence\":\"produced by Tom Rosenberg\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Gary Lucchesi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gary Lucchesi\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Richard Wright\",\"properties\":{},\"aliases\":[],\"evidence\":\"Richard Wright\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Andrew Mason\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Mason\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Sidney Kimmel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sidney Kimmel\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Aaron Eckhart\",\"properties\":{},\"aliases\":[],\"evidence\":\"stars Aaron Eckhart\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Bill Nighy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bill Nighy\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Yvonne Strahovski\",\"properties\":{},\"aliases\":[],\"evidence\":\"Yvonne Strahovski\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Miranda Otto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Miranda Otto\"},{\"id\":\"e12\",\"type\":\"Person\",\"name\":\"Jai Courtney\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jai Courtney\"},{\"id\":\"e13\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e14\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e14\",\"evidence\":\"Stuart Beattie... Australian-American\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e13\",\"evidence\":\"Stuart Beattie... Australian-American\"}]}",
+  "prompt_tokens": 1398,
+  "cached_tokens": 0,
+  "completion_tokens": 472,
+  "latency_ms": 3300,
+  "reported_cost_usd": 0.002115,
+  "recorded_at": "2026-12-12T00:50:52.696506+00:00"
+}

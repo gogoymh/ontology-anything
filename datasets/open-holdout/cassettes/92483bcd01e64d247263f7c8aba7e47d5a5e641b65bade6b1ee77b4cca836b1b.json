@@ -1,0 +1,13 @@
+{
+  "key": "92483bcd01e64d247263f7c8aba7e47d5a5e641b65bade6b1ee77b4cca836b1b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9ac4b18589e1a13709f24b763af5d45d6c8c6ff90c5a81ae21e18c23a84e4d9f",
+  "content": "Reasoning:\n- Entities: Alfred Döblin (Person), German (Location), Iceland (Location), Greenland (Location), Baltic Sea (Location), Fischer Verlag (Organization).\n- Pronoun resolution: \"he\" in S5 and \"He\" in S6 refer to Alfred Döblin.\n- Geographic/Nationality entailments: Alfred Döblin is German (CITIZEN_OF). Fischer Verlag is a German publishing house (LOCATED_IN).\n- Note: \"Berge Meere und Giganten\" and \"Berlin Alexanderplatz\" are creative works and excluded per schema.\n\nOutput:\nE|Person|Alfred Döblin|Döblin\nE|Location|German\nE|Location|Iceland\nE|Location|Greenland\nE|Location|Baltic Sea\nE|Organization|Fischer Verlag\nR|CITIZEN_OF|Alfred Döblin|German\nR|LOCATED_IN|Fischer Verlag|German\nR|FOUNDED_BY|Fischer Verlag|Alfred Döblin",
+  "prompt_tokens": 1190,
+  "cached_tokens": 0,
+  "completion_tokens": 219,
+  "latency_ms": 1948,
+  "reported_cost_usd": 0.001252,
+  "recorded_at": "2026-12-11T23:47:45.202759+00:00"
+}

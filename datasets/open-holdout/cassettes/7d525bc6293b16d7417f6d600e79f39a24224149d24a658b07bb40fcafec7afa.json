@@ -1,0 +1,13 @@
+{
+  "key": "7d525bc6293b16d7417f6d600e79f39a24224149d24a658b07bb40fcafec7afa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b8ea55565dc9db21dbaf7df7e904cd72c0acce280362ae64029beed0ae086cfc",
+  "content": "E|Person|Zubaydah\nE|Organization|Bush administration\nE|Person|Dick Cheney\nE|Person|Colin Powell\nE|Organization|CIA\nE|Person|George Tenet\nE|Person|Condoleezza Rice\nE|Person|Donald Rumsfeld\nE|Location|US\nE|Person|John Ashcroft\nR|WORKS_FOR|Dick Cheney|Bush administration\nR|WORKS_FOR|Colin Powell|Bush administration\nR|WORKS_FOR|George Tenet|CIA\nR|WORKS_FOR|Condoleezza Rice|Bush administration\nR|WORKS_FOR|Donald Rumsfeld|Bush administration\nR|WORKS_FOR|John Ashcroft|Bush administration\nE|Person|Fini\nE|Person|Ignazio La Russa\nE|Organization|Forza Italia|FI\nE|Organization|The People of Freedom|PdL\nR|SUBS_OF|Forza Italia|The People of Freedom\nE|Person|Gianfranco Fini\nE|Person|Nicolas Sarkozy\nE|Person|David Cameron\nE|Person|Fini\nE|Person|Silvio Berlusconi\nE|Organization|Habsburg Spain\nE|Location|Spanish Netherlands\nE|Organization|Austrian Habsburgs\nE|Location|Austrian Netherlands\nE|Location|Belgium\nR|LOCATED_IN|Habsburg Spain|Spanish Netherlands\nR|LOCATED_IN|Austrian Habsburgs|Austrian Netherlands",
+  "prompt_tokens": 1128,
+  "cached_tokens": 0,
+  "completion_tokens": 316,
+  "latency_ms": 2715,
+  "reported_cost_usd": 0.001512,
+  "recorded_at": "2026-12-11T23:51:34.065266+00:00"
+}

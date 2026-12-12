@@ -1,0 +1,13 @@
+{
+  "key": "cedeeb8e5aa73019a0764286ebd1e548154753927bd8cf68f5a76fc527a0850a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "647157d1959351367e18f1d372279cbd6c7cc2c513fa1e8a488f946eeed7cb26",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman... was an American radio writer\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Newman was born in New York City.\"},{\"type\":\"DEATHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"He died in Sherman Oaks, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Sherman Oaks, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Sherman Oaks, California, a suburb of Los Angeles\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"Walter Newman... was an American radio writer\"}]}",
+  "prompt_tokens": 1434,
+  "cached_tokens": 0,
+  "completion_tokens": 403,
+  "latency_ms": 2952,
+  "reported_cost_usd": 0.001926,
+  "recorded_at": "2026-12-12T01:08:16.997370+00:00"
+}

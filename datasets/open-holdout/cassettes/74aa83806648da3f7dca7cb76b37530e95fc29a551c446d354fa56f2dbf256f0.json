@@ -1,0 +1,13 @@
+{
+  "key": "74aa83806648da3f7dca7cb76b37530e95fc29a551c446d354fa56f2dbf256f0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a3e38522e7badba1808361ea14048479eba11af5b07ac80c3582a97ff4596380",
+  "content": "E|e1|Location|People's Republic of China|s1,s4,s6|alias=PRC;China\nE|e2|Location|Hong Kong|s1,s6\nE|e3|Location|Macau|s1,s6\nE|e4|Location|Chinese|s2,s6\nE|e5|Location|Japan|s3\nE|e6|Person|Tian Han|s3,s5\nE|e7|Person|Nie Er|s3\nE|e8|Location|Yunnan Province|s3\nE|e9|Location|Republic of China|s4\nR|WITHIN|e2|e1|s1,s6\nR|WITHIN|e3|e1|s1,s6\nR|EDUCATED_AT|e6|e5|s3\nR|BORN_IN|e7|e8|s3",
+  "prompt_tokens": 1690,
+  "cached_tokens": 0,
+  "completion_tokens": 211,
+  "latency_ms": 2078,
+  "reported_cost_usd": 0.001478,
+  "recorded_at": "2026-12-11T23:48:26.039844+00:00"
+}

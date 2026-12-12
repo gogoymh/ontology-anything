@@ -1,0 +1,13 @@
+{
+  "key": "7853487e4ca3a2e2df7a567b6f8b27d8e73adfa1aa2e12d85b563fdb46e04007",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b6f299e2b8aa80fcf582deac0b36c049bd4d6bddc8ff0ac3ee0928051be6c204",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Lemmon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lemmon, who won\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Lucian K. Truscott IV\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucian K. Truscott IV\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Led Zeppelin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Led Zeppelin II\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Village Voice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Village Voice\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Edmonton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmonton\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Academy of Country Music\",\"properties\":{},\"aliases\":[\"ACM\"],\"evidence\":\"Academy of Country Music (ACM)\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Country Music Association\",\"properties\":{},\"aliases\":[\"CMA\"],\"evidence\":\"Country Music Association (CMA)\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Marc Almond\",\"properties\":{},\"aliases\":[],\"evidence\":\"Marc Almond\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Donna Summer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donna Summer\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II for the Village Voice\"}]}",
+  "prompt_tokens": 1432,
+  "cached_tokens": 0,
+  "completion_tokens": 312,
+  "latency_ms": 2943,
+  "reported_cost_usd": 0.001652,
+  "recorded_at": "2026-12-12T00:58:31.051747+00:00"
+}

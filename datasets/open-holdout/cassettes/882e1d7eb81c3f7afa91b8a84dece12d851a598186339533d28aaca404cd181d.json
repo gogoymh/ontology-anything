@@ -1,0 +1,13 @@
+{
+  "key": "882e1d7eb81c3f7afa91b8a84dece12d851a598186339533d28aaca404cd181d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "30d172e2b7d5e129f70edd1ac1d045b4545ced1f0d742c8af122e2af7a494ed2",
+  "content": "E|Location|California\nE|Location|Edwards Air Force Base\nE|Location|Naval Air Weapons Station China Lake\nE|Organization|Marine Corps\nE|Location|Air Ground Combat Center Twentynine Palms\nE|Location|Twentynine Palms\nR|WITHIN|Edwards Air Force Base|California\nR|WITHIN|Naval Air Weapons Station China Lake|California\nR|WITHIN|Air Ground Combat Center Twentynine Palms|Twentynine Palms\nE|Person|Walther Bothe\nE|Person|Robert Döpel\nE|Person|Hans Geiger\nE|Person|Wolfgang Gentner\nE|Person|Wilhelm Hanle\nE|Person|Gerhard Hoffmann\nE|Person|Georg Joos\nE|Person|Peter Debye\nE|Organization|Nature Research\nE|Organization|Nature Neuroscience\nE|Organization|Nature Biotechnology\nE|Organization|Nature Methods\nE|Organization|Nature Clinical Practice\nE|Organization|Nature Structural & Molecular Biology\nE|Organization|Nature Chemistry\nE|Organization|Nature Reviews\nR|SUBSIDIARY_OF|Nature Neuroscience|Nature Research\nR|SUBSIDIARY_OF|Nature Biotechnology|Nature Research\nR|SUBSIDIARY_OF|Nature Methods|Nature Research\nR|SUBSIDIARY_OF|Nature Clinical Practice|Nature Research\nR|SUBSIDIARY_OF|Nature Structural & Molecular Biology|Nature Research\nR|SUBSIDIARY_OF|Nature Chemistry|Nature Research\nR|SUBSIDIARY_OF|Nature Reviews|Nature Research",
+  "prompt_tokens": 1039,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 2386,
+  "reported_cost_usd": 0.0015155,
+  "recorded_at": "2026-12-11T23:51:40.623436+00:00"
+}

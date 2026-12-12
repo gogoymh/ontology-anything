@@ -1,0 +1,13 @@
+{
+  "key": "100a4655d718891bfc1e2a0004c0b9960153689fdbc141c68d2f28274944bcc2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f1ecc342d9aaf3f217ac678c9d2581626ce36f1627d2c4465b4094a5f64295b3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"奧得河\",\"properties\":{},\"aliases\":[],\"evidence\":\"奧得河（，，）是一條位於中歐的河流。\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"中歐\",\"properties\":{},\"aliases\":[],\"evidence\":\"一條位於中歐的河流\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"捷克\",\"properties\":{},\"aliases\":[],\"evidence\":\"发源於捷克\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"波蘭\",\"properties\":{},\"aliases\":[],\"evidence\":\"流經波蘭西部\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"德國\",\"properties\":{},\"aliases\":[],\"evidence\":\"構成波蘭與德國之間長187公里的北部國界\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"什切青\",\"properties\":{},\"aliases\":[],\"evidence\":\"流到什切青以北的什切青潟湖\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"波羅的海\",\"properties\":{},\"aliases\":[],\"evidence\":\"流向波羅的海\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1321,
+  "cached_tokens": 0,
+  "completion_tokens": 267,
+  "latency_ms": 2519,
+  "reported_cost_usd": 0.0014615,
+  "recorded_at": "2026-12-12T01:14:07.925682+00:00"
+}

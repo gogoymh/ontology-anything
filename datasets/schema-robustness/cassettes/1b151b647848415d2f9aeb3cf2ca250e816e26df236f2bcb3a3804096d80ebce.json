@@ -1,0 +1,13 @@
+{
+  "key": "1b151b647848415d2f9aeb3cf2ca250e816e26df236f2bcb3a3804096d80ebce",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "d3ab958d9d5e0cd870e58201bade10e4b4deb6bf94a2fc5a6454a18eb0803d3b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"奧得河\",\"properties\":{\"name\":\"奧得河\"},\"aliases\":[],\"evidence\":\"奧得河（，，）是一條位於中歐的河流。\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"捷克\",\"properties\":{\"name\":\"捷克\"},\"aliases\":[],\"evidence\":\"发源於捷克，流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"波蘭\",\"properties\":{\"name\":\"波蘭\"},\"aliases\":[],\"evidence\":\"流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"德國\",\"properties\":{\"name\":\"德國\"},\"aliases\":[],\"evidence\":\"流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"波羅的海\",\"properties\":{\"name\":\"波羅的海\"},\"aliases\":[],\"evidence\":\"流向波羅的海。\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"发源於捷克，流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{},\"evidence\":\"流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{},\"evidence\":\"流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{},\"evidence\":\"流經波蘭西部，並構成波蘭與德國之間長187公里的北部國界，為奧得河-尼斯河线的一部份。\"}]}",
+  "prompt_tokens": 1231,
+  "cached_tokens": 1024,
+  "completion_tokens": 591,
+  "latency_ms": 130247,
+  "reported_cost_usd": 0.00046245,
+  "recorded_at": "2026-12-12T02:04:01.409050+00:00"
+}

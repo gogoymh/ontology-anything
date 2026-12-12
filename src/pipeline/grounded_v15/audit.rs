@@ -590,6 +590,7 @@ pub fn apply_audit(
         for (ri, r) in ir.relations.drain(..).enumerate() {
             if drop_indices.contains(&ri) {
                 ir.held.push(HeldFact {
+                    detail: None,
                     kind: "relation".to_string(),
                     fact_type: r.relation_type.clone(),
                     name: format!("{} -> {}", r.source_id, r.target_id),

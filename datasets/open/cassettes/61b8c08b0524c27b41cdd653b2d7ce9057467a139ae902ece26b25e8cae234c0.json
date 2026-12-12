@@ -1,0 +1,13 @@
+{
+  "key": "61b8c08b0524c27b41cdd653b2d7ce9057467a139ae902ece26b25e8cae234c0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d0f80223663a7f091b3b567c9edb2e7c54cfe7b0af8c8bd9e8665e91ea10ed2a",
+  "content": "Reasoning:\n- Entities: Emperor of Japan (Person), Japan (Location), Kyoto Imperial Palace (Location; \"the palace\", \"this place\"), Edo castle (Location), Tokyo Imperial Palace (Location), Tokyo (Location), Imperial Household Agency (Organization), Heian-kyō (Location), Taishō (Person), Shōwa (Person).\n- Coreference: \"The\" in S1, \"this place\" in S2, and \"the palace\" in S6/S7 refer to Kyoto Imperial Palace. \"The Emperor\" in S1-S3 refers to the Emperor of Japan (specifically Meiji, though the title is the entity).\n- Geography: Kyoto Imperial Palace is in Heian-kyō (old capital) and Japan. Tokyo and Edo castle are in Japan.\n- Roles: The Emperors (Taishō, Shōwa, Emperor of Japan) are citizens of Japan. The Imperial Household Agency is an organization in Japan.\n\nOutput:\nE|Person|Emperor of Japan\nE|Location|Japan\nE|Location|Kyoto Imperial Palace|the palace; this place\nE|Location|Edo castle\nE|Location|Tokyo Imperial Palace\nE|Location|Tokyo\nE|Organization|Imperial Household Agency\nE|Location|Heian-kyō\nE|Person|Taishō\nE|Person|Shōwa\nR|CITIZEN_OF|Emperor of Japan|Japan\nR|WITHIN|Kyoto Imperial Palace|Japan\nR|WITHIN|Kyoto Imperial Palace|Heian-kyō\nR|WITHIN|Edo castle|Japan\nR|WITHIN|Tokyo Imperial Palace|Japan\nR|WITHIN|Tokyo|Japan\nR|WITHIN|Heian-kyō|Japan\nR|LOCATED_IN|Imperial Household Agency|Japan\nR|CITIZEN_OF|Taishō|Japan\nR|CITIZEN_OF|Shōwa|Japan",
+  "prompt_tokens": 1168,
+  "cached_tokens": 0,
+  "completion_tokens": 417,
+  "latency_ms": 4233,
+  "reported_cost_usd": 0.001835,
+  "recorded_at": "2026-12-10T12:18:09.245226+00:00"
+}

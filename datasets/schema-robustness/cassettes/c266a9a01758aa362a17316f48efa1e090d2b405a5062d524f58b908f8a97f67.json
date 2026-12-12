@@ -1,0 +1,13 @@
+{
+  "key": "c266a9a01758aa362a17316f48efa1e090d2b405a5062d524f58b908f8a97f67",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "21c8f019bff1f0b8e0cfec8f0cb4b9656e5e52cdadc7379921ed7aebcc1f9f62",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Shneur Zalman of Liady\",\"properties\":{},\"aliases\":[\"Shneur Zalman Baruchovitch\",\"Baal HaTanya\",\"RaShaZ\",\"Alter Rebbe\",\"Admor HaZaken\",\"Rabbenu HaZaken\",\"Rabbenu HaGadol\",\"GRaZ\",\"Rav\"],\"evidence\":\"Shneur Zalman of Liady (, September 4, 1745 – December 15, 1812 O.S. / 18 Elul 5505 – 24 Tevet 5573), was an Orthodox rabbi and the founder and first Rebbe of Chabad\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Chabad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chabad, a branch of Hasidic Judaism, then based in Liadi in the Russian Empire.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Liadi\",\"properties\":{},\"aliases\":[],\"evidence\":\"based in Liadi in the Russian Empire.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Russian Empire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Liadi in the Russian Empire.\"},{\"id\":\"e5\",\"type\":\"CreativeWork\",\"name\":\"Shulchan Aruch HaRav\",\"properties\":{},\"aliases\":[],\"evidence\":\"best known for Shulchan Aruch HaRav\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"Tanya\",\"properties\":{},\"aliases\":[],\"evidence\":\"best known for Shulchan Aruch HaRav, Tanya\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"Siddur Torah Or\",\"properties\":{},\"aliases\":[],\"evidence\":\"his Siddur Torah Or compiled according to the Nusach Ari.\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1711,
+  "cached_tokens": 0,
+  "completion_tokens": 548,
+  "latency_ms": 3947,
+  "reported_cost_usd": 0.0024995,
+  "recorded_at": "2026-12-12T01:49:53.061718+00:00"
+}

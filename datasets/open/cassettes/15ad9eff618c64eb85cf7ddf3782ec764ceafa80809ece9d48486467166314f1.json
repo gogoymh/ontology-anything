@@ -1,0 +1,13 @@
+{
+  "key": "15ad9eff618c64eb85cf7ddf3782ec764ceafa80809ece9d48486467166314f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5f63e46bfb8461bd331c344d067a14c31f38882c597135d16bf4a9191f4a08a",
+  "content": "E|e1|Person|Toufique Imrose Khalidi|s1,s2,s3,s4,s5,s6,s7,s9|alias=Khalidi\nE|e2|Location|Bangladeshi|s1\nE|e3|Organization|bdnews24.com|s1,s3,s7\nE|e4|Location|Bangladesh|s3,s5,s6,s8\nE|e5|Organization|BBC|s3\nE|e6|Location|UK|s3\nE|e7|Location|Dhaka|s4\nE|e8|Location|London|s4\nE|e9|Location|Paris|s4\nE|e10|Location|Tokyo|s4\nE|e11|Person|Sheikh Hasina|s8\nE|e12|Person|Khaleda Zia|s8\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|LOCATED_IN|e3|e4|s1,s3\nR|WORKS_FOR|e1|e5|s3\nR|LOCATED_IN|e5|e6|s3\nR|EDUCATED_AT|e1|e7|s4\nR|EDUCATED_AT|e1|e8|s4\nR|EDUCATED_AT|e1|e9|s4\nR|EDUCATED_AT|e1|e10|s4\nR|CITIZEN_OF|e11|e4|s8\nR|CITIZEN_OF|e12|e4|s8",
+  "prompt_tokens": 1730,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 2734,
+  "reported_cost_usd": 0.002032,
+  "recorded_at": "2026-12-09T15:01:07.907625+00:00"
+}

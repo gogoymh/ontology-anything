@@ -1,0 +1,13 @@
+{
+  "key": "832d77b569ce4c84368afca4990793bdadc680366128792f65f3b8b311908508",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "53860764863608563148b055e971dcda16d592208aaa7c35f18abcc60ad2dbc9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state of Michoacán\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mexican state\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipalities of Jungapeo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hidalgo\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juárez\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"Susupuato\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tiquicheo\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"state of México\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tzitzio\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Mexican state of Michoacán\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"}]}",
+  "prompt_tokens": 1613,
+  "cached_tokens": 0,
+  "completion_tokens": 447,
+  "latency_ms": 4079,
+  "reported_cost_usd": 0.0021475,
+  "recorded_at": "2026-12-12T01:49:55.104482+00:00"
+}

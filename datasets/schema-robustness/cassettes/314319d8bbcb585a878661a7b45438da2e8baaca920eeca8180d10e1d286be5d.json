@@ -1,0 +1,13 @@
+{
+  "key": "314319d8bbcb585a878661a7b45438da2e8baaca920eeca8180d10e1d286be5d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "acaf8d431e05daa023d251d3df36ad7af23b1e0c22975690dd570d89c81f0269",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Albemarle County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County is a county located in the Piedmont region\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Piedmont\",\"properties\":{},\"aliases\":[],\"evidence\":\"Piedmont region\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Virginia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Commonwealth of Virginia\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Charlottesville\",\"properties\":{},\"aliases\":[],\"evidence\":\"Its county seat is Charlottesville\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Goochland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"western portion of Goochland County\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Willem Anne van Keppel\",\"properties\":{},\"aliases\":[\"2nd Earl of Albemarle\"],\"evidence\":\"Willem Anne van Keppel, 2nd Earl of Albemarle\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Thomas Jefferson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Thomas Jefferson\"},{\"id\":\"e8\",\"type\":\"CreativeWork\",\"name\":\"Monticello\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monticello\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Albemarle County is a county located in the Piedmont region\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Piedmont region of the Commonwealth of Virginia\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Charlottesville, which is an independent city and enclave entirely surrounded by the county\"},{\"type\":\"CREATED\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Thomas Jefferson, who built his estate home, Monticello\"}]}",
+  "prompt_tokens": 1609,
+  "cached_tokens": 0,
+  "completion_tokens": 405,
+  "latency_ms": 3396,
+  "reported_cost_usd": 0.0020195,
+  "recorded_at": "2026-12-12T01:48:39.332497+00:00"
+}

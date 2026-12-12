@@ -1,0 +1,13 @@
+{
+  "key": "744569b0167cef07f00e653a8e04f641de710858776e64cf72428eedb02e9cf5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9de925cc6680de242e514b9b924844ca9573c91bf13430a29efdaaeb40fd0a6f",
+  "content": "Reasoning:\n- Entities: Aung San Suu Kyi (Person), Aung San (Person), Khin Kyi (Person), Tin Oo (Person), Kyi Maung (Person), Michael Aris (Person), Michelle Yeoh (Person), David Thewlis (Person), Luc Besson (Person), Mitt Romney (Person), Barack Obama (Person).\n- Locations: Myanmar (Location), Yangon (Location), Burma (Location), South Korea (Location), Mongolia (Location), Indonesia (Location), US (Location), American (Location), United States (Location).\n- Organizations: National League for Democracy (Organization), Republicans (Organization), Democrats (Organization).\n- Coreference: \"she\" in S3 and S4 refers to Aung San Suu Kyi. \"they\" in S5 refers to Aung San Suu Kyi and Michael Aris.\n- Geographic containment: Yangon is in Burma/Myanmar. Burma and Myanmar are treated as distinct entities as they appear verbatim. US, American, and United States are distinct entities.\n\nOutput:\nE|Person|Aung San Suu Kyi\nE|Person|Aung San\nE|Person|Khin Kyi\nE|Person|Tin Oo\nE|Person|Kyi Maung\nE|Person|Michael Aris\nE|Person|Michelle Yeoh\nE|Person|David Thewlis\nE|Person|Luc Besson\nE|Person|Mitt Romney\nE|Person|Barack Obama\nE|Location|Myanmar\nE|Location|Yangon\nE|Location|Burma\nE|Location|South Korea\nE|Location|Mongolia\nE|Location|Indonesia\nE|Location|US\nE|Location|American\nE|Location|United States\nE|Organization|National League for Democracy\nE|Organization|Republicans\nE|Organization|Democrats\nR|BORN_IN|Aung San Suu Kyi|Yangon\nR|CITIZEN_OF|Aung San Suu Kyi|Myanmar\nR|CITIZEN_OF|Aung San|Myanmar\nR|CITIZEN_OF|Khin Kyi|Myanmar\nR|WITHIN|Yangon|Burma\nR|WITHIN|Yangon|Myanmar\nR|WORKS_FOR|Aung San Suu Kyi|National League for Democracy\nR|WORKS_FOR|Tin Oo|National League for Democracy\nR|WORKS_FOR|Kyi Maung|National League for Democracy\nR|WORKS_FOR|Mitt Romney|Republicans\nR|WORKS_FOR|Barack Obama|Democrats\nR|CITIZEN_OF|Mitt Romney|US\nR|CITIZEN_OF|Barack Obama|US\nR|LOCATED_IN|National League for Democracy|Yangon\nR|LOCATED_IN|National League for Democracy|Myanmar\nR|LOCATED_IN|Republicans|United States\nR|LOCATED_IN|Democrats|United States",
+  "prompt_tokens": 1162,
+  "cached_tokens": 0,
+  "completion_tokens": 615,
+  "latency_ms": 3969,
+  "reported_cost_usd": 0.002426,
+  "recorded_at": "2026-12-11T23:51:28.598777+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fd96e7ff9f58232fc5c0273645fe913cc9d0eb1e1bee4e23ac25117bde8a4d25",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4cd8130a1912730c819de2f8bae623a20b414591bffd15e5a573ea5ca3a03fbc",
+  "content": "Reasoning: Heidelberg University and University of Zurich are organizations. Heidelberg and Zurich are locations. The sentence implies the universities are located in these cities.\n\nOutput:\nE|Organization|Heidelberg University\nE|Location|Heidelberg\nE|Organization|University of Zurich\nE|Location|Zurich\nR|LOCATED_IN|Heidelberg University|Heidelberg\nR|LOCATED_IN|University of Zurich|Zurich",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1461,
+  "reported_cost_usd": 0.000762,
+  "recorded_at": "2026-12-11T23:52:23.863481+00:00"
+}

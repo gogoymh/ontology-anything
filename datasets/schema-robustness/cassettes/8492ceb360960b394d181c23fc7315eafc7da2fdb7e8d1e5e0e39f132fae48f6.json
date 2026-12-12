@@ -1,0 +1,13 @@
+{
+  "key": "8492ceb360960b394d181c23fc7315eafc7da2fdb7e8d1e5e0e39f132fae48f6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "82545ddf24a3e38543d1a7210d208cca5ae67dab21a29c66389b01bc40a8ae76",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"James L. Brooks\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"Al Jean\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Price\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matt Groening\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox\"},{\"id\":\"e11\",\"type\":\"Place\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"... is a 2012 American\"}]}",
+  "prompt_tokens": 1495,
+  "cached_tokens": 0,
+  "completion_tokens": 352,
+  "latency_ms": 3013,
+  "reported_cost_usd": 0.0018035,
+  "recorded_at": "2026-12-12T01:08:15.178913+00:00"
+}

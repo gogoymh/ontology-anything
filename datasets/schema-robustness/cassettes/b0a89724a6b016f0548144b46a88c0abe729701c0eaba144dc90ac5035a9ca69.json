@@ -1,0 +1,13 @@
+{
+  "key": "b0a89724a6b016f0548144b46a88c0abe729701c0eaba144dc90ac5035a9ca69",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3cba958d684730142cb1b20521985ccd08e2d4489a2d9d3419c868e13a1d9c6e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Hijo de Emiliano Henao y Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e10\",\"target_id\":\"e4\",\"evidence\":\"estudiar... derecho en la Universidad Nacional de Colombia\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"properties\":{  }  }  ]  }",
+  "prompt_tokens": 1358,
+  "cached_tokens": 0,
+  "completion_tokens": 412,
+  "latency_ms": 4875,
+  "reported_cost_usd": 0.001915,
+  "recorded_at": "2026-12-12T02:16:32.580018+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4e0c5ef9d973620b60c3845df56946a5276154e5bfcaef5a34e40bfabae377c3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6785d01b44664dce01cbf4fa5afe43393a29b5188246be34e78450d33bc93312",
+  "content": "Reasoning:\n- Entities: Mola di Bari (Location, alias Mola), Metropolitan City of Bari (Location), Apulia (Location), Southern Italy (Location), Italy (Location/demonym), Adriatic Sea (Location).\n- Geographic containment: Mola di Bari is within Metropolitan City of Bari, Apulia, Southern Italy, and Italy.\n- Metropolitan City of Bari is within Apulia, Southern Italy, and Italy.\n- Apulia is within Southern Italy and Italy.\n- Southern Italy is within Italy.\n- The fishing industry is an organization located in Mola.\n\nOutput:\nE|Location|Mola di Bari; Mola\nE|Location|Metropolitan City of Bari\nE|Location|Apulia\nE|Location|Southern Italy\nE|Location|Italy\nE|Location|Adriatic Sea\nE|Organization|fishing industry\nR|WITHIN|Mola di Bari|Metropolitan City of Bari\nR|WITHIN|Mola di Bari|Apulia\nR|WITHIN|Mola di Bari|Southern Italy\nR|WITHIN|Mola di Bari|Italy\nR|WITHIN|Metropolitan City of Bari|Apulia\nR|WITHIN|Metropolitan City of Bari|Southern Italy\nR|WITHIN|Metropolitan City of Bari|Italy\nR|WITHIN|Apulia|Southern Italy\nR|WITHIN|Apulia|Italy\nR|WITHIN|Southern Italy|Italy\nR|LOCATED_IN|fishing industry|Mola di Bari\nR|LOCATED_IN|fishing industry|Southern Italy\nR|LOCATED_IN|fishing industry|Italy",
+  "prompt_tokens": 1262,
+  "cached_tokens": 0,
+  "completion_tokens": 347,
+  "latency_ms": 4422,
+  "reported_cost_usd": 0.001672,
+  "recorded_at": "2026-12-10T12:17:47.762726+00:00"
+}

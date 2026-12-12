@@ -1,0 +1,13 @@
+{
+  "key": "66813934cdff120b84c2eb1984ffd3b58728422136ce3bc6565913fe0e781cfc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "55f36c0995a2fffef47a33fceef2431908a787fa9d5558dd506d17cd6222eba5",
+  "content": "Reasoning: The sentence lists several high-ranking officials and their respective organizations (CIA, US). Dick Cheney, Colin Powell, George Tenet, Condoleezza Rice, Donald Rumsfeld, and John Ashcroft are Persons. CIA is an Organization. US is a Location.\n\nOutput:\nE|Person|Dick Cheney\nE|Person|Colin Powell\nE|Person|George Tenet\nE|Organization|CIA\nE|Person|Condoleezza Rice\nE|Person|Donald Rumsfeld\nE|Location|US\nE|Person|John Ashcroft\nR|WORKS_FOR|George Tenet|CIA\nR|WORKS_FOR|John Ashcroft|US\nR|LOCATED_IN|CIA|US",
+  "prompt_tokens": 1023,
+  "cached_tokens": 0,
+  "completion_tokens": 155,
+  "latency_ms": 1997,
+  "reported_cost_usd": 0.0009765,
+  "recorded_at": "2026-12-11T23:51:42.826592+00:00"
+}

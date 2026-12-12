@@ -1,0 +1,13 @@
+{
+  "key": "74d2895c77929707aee459b59967c3ed50ebbfa35620a8ea7f280af657cdf9a9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b1c535b6fb296925aa358d2575ea33134454a525cf98d5c405b8ce2d15ef4379",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"보수대연합\",\"properties\":{},\"aliases\":[],\"evidence\":\"보수대연합\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"미디어워치\",\"properties\":{},\"aliases\":[],\"evidence\":\"미디어워치\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"USA투데이\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA투데이\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"뉴욕주\",\"properties\":{},\"aliases\":[],\"evidence\":\"뉴욕주\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"김모 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"김모 씨\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"부산시\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산시\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"사하구\",\"properties\":{},\"aliases\":[],\"evidence\":\"사하구\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"하단동\",\"properties\":{},\"aliases\":[],\"evidence\":\"하단동\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"산타바바라\",\"properties\":{},\"aliases\":[],\"evidence\":\"산타바바라\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"미국 일간 USA투데이\"},{\"type\":\"within\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"부산시 사하구\"},{\"type\":\"within\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"사하구 하단동\"}]}",
+  "prompt_tokens": 1383,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 3015,
+  "reported_cost_usd": 0.0018225,
+  "recorded_at": "2026-12-12T01:29:53.132872+00:00"
+}

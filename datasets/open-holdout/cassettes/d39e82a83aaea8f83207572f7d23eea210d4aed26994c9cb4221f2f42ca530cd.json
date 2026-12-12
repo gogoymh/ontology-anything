@@ -1,0 +1,13 @@
+{
+  "key": "d39e82a83aaea8f83207572f7d23eea210d4aed26994c9cb4221f2f42ca530cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dfc38833742ef11cd55085893ff813366130e403baf88786292a1b9227062858",
+  "content": "Reasoning:\nBooth is a Person (director). U.K. is a Location. No explicit Organization or employment relation is stated (directing \"for\" a country is too vague for WORKS_FOR or LOCATED_IN).\n\nOutput:\nE|Person|Booth\nE|Location|U.K.",
+  "prompt_tokens": 955,
+  "cached_tokens": 0,
+  "completion_tokens": 66,
+  "latency_ms": 1433,
+  "reported_cost_usd": 0.0006755,
+  "recorded_at": "2026-12-11T23:53:41.153505+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e98cc0ca462f13cfdee58712f89f01375e51776a1d596e1e8d754c315773c24f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d4b0fb0887aa80d92a7c76aa30baac487bbf78d39702dfb65672d40b8117e853",
+  "content": "E|e1|Organization|The Sacramento Bee|s1,s2,s4,s5|alias=The Bee\nE|e2|Location|Sacramento|s1,s2,s5\nE|e3|Location|California|s1,s2,s3\nE|e4|Location|United States|s1|alias=U.S.\nE|e5|Location|Sacramento Valley|s3\nE|e6|Location|Stockton|s3\nE|e7|Location|Oregon|s3\nE|e8|Location|Reno|s3\nE|e9|Location|Nevada|s3\nE|e10|Location|San Francisco Bay Area|s3\nE|e11|Organization|McClatchy Company|s4\nE|e12|Person|Walt Disney|s5\nE|e13|Organization|Modesto Bee|s5|alias=Modesto\nE|e14|Organization|Fresno Bee|s5|alias=Fresno\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e6|e3|s3\nR|WITHIN|e8|e9|s3\nR|SUBSIDIARY_OF|e1|e11|s4\nR|LOCATED_IN|e13|e5|s5\nR|LOCATED_IN|e14|e5|s5",
+  "prompt_tokens": 1582,
+  "cached_tokens": 0,
+  "completion_tokens": 360,
+  "latency_ms": 2674,
+  "reported_cost_usd": 0.001871,
+  "recorded_at": "2026-12-09T15:00:23.379821+00:00"
+}

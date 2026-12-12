@@ -1,0 +1,13 @@
+{
+  "key": "23ae2af5619816f7bb53eb99892ca5dd640b289d6fd9d11f2da84848579a7302",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dda8bc68373aac66db32338053c7d20643ce282e08a3af18f82881f28c603713",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Little Mahantango Creek\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Mahantango Creek is a tributary of Mahantango Creek in Schuylkill County and Northumberland County, in Pennsylvania, in the United States.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Schuylkill County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Mahantango Creek is a tributary of Mahantango Creek in Schuylkill County\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Northumberland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Mahantango Creek is a tributary of Mahantango Creek in Schuylkill County and Northumberland County\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Pennsylvania\",\"properties\":{},\"aliases\":[],\"evidence\":\"in Pennsylvania, in the United States.\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"in the United States.\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Eldred Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"flows through Eldred Township\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Upper Mahantongo Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Upper Mahantongo Township in Schuylkill County\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"Upper Mahanoy Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Upper Mahanoy Township in Northumberland County\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1465,
+  "cached_tokens": 0,
+  "completion_tokens": 523,
+  "latency_ms": 3543,
+  "reported_cost_usd": 0.0023015,
+  "recorded_at": "2026-12-12T01:08:08.528285+00:00"
+}

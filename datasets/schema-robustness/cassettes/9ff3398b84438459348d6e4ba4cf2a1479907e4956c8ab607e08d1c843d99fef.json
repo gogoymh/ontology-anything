@@ -1,0 +1,13 @@
+{
+  "key": "9ff3398b84438459348d6e4ba4cf2a1479907e4956c8ab607e08d1c843d99fef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e8d176a571338d6c352bef237455dc697e8cfb1deff32e2b8d37426234d80a8f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Netherlands\",\"properties\":{},\"aliases\":[\"Dutch\"],\"evidence\":\"Netherlands\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Treble\",\"properties\":{},\"aliases\":[],\"evidence\":\"Treble\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Urban Trad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Urban Trad\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"BBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"BBC\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Caroline Hoffman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Caroline Hoffman\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Edsilia Rombley\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edsilia Rombley\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"Lordi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lordi\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Finland\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"LT United\",\"properties\":{},\"aliases\":[],\"evidence\":\"LT United\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"Lithuania\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lithuania\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e10\",\"target_id\":\"e11\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1585,
+  "cached_tokens": 0,
+  "completion_tokens": 445,
+  "latency_ms": 3190,
+  "reported_cost_usd": 0.0021275,
+  "recorded_at": "2026-12-12T01:28:41.024361+00:00"
+}

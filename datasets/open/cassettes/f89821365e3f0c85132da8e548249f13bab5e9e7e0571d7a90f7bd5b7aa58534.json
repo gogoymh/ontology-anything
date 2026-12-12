@@ -1,0 +1,13 @@
+{
+  "key": "f89821365e3f0c85132da8e548249f13bab5e9e7e0571d7a90f7bd5b7aa58534",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "49776383dedfb2273a0bcb4a32feb4018fe8c567ef7ff8e874c80d8a18e57a54",
+  "content": "Reasoning:\nThe International Red Cross and Red Crescent Movement is a named organization. Geneva is a location. The sentence explicitly states the organization is \"in Geneva\", establishing a location relation.\n\nOutput:\nE|Organization|International Red Cross and Red Crescent Movement\nE|Location|Geneva\nR|LOCATED_IN|International Red Cross and Red Crescent Movement|Geneva",
+  "prompt_tokens": 963,
+  "cached_tokens": 0,
+  "completion_tokens": 78,
+  "latency_ms": 1879,
+  "reported_cost_usd": 0.0007155,
+  "recorded_at": "2026-12-10T12:10:28.258736+00:00"
+}

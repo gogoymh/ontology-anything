@@ -61,6 +61,7 @@ impl ModelProvider for SequencedProvider {
             .pop()
             .unwrap_or_else(|| "OK\n".to_string());
         Ok(CompletionResponse {
+            truncated: false,
             content,
             model_used: "google/gemini-3-flash-preview".to_string(),
             prompt_tokens: 120,
@@ -85,6 +86,9 @@ fn open_schema() -> OntologySchema {
     OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".into(),
                 description: Some("A named person".into()),
                 properties: name_prop.clone(),
@@ -92,6 +96,9 @@ fn open_schema() -> OntologySchema {
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Organization".into(),
                 description: Some("A named company, institution, or team".into()),
                 properties: name_prop.clone(),
@@ -99,6 +106,9 @@ fn open_schema() -> OntologySchema {
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Location".into(),
                 description: Some("A named place or nationality of a place".into()),
                 properties: name_prop,
@@ -108,6 +118,9 @@ fn open_schema() -> OntologySchema {
         ],
         relation_types: vec![
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "LOCATED_IN".into(),
                 description: None,
                 source: "Organization".into(),
@@ -116,6 +129,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "WITHIN".into(),
                 description: None,
                 source: "Location".into(),
@@ -124,6 +140,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "CITIZEN_OF".into(),
                 description: None,
                 source: "Person".into(),
@@ -132,6 +151,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "WORKS_FOR".into(),
                 description: None,
                 source: "Person".into(),

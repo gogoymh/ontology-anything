@@ -1,0 +1,13 @@
+{
+  "key": "548d42bc2d703644b13be3cfde3cffe0893b372a0356cdc6c589175d3deaca40",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9e0828e8bac4779d371b15095ec1a9c473ae19aa698ecc5cea41bf56be862a73",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"第二國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"第二國際\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"共产国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"共产国际\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"维也纳国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"维也纳国际\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"伯尔尼国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"伯尔尼国际\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"社会主义工人国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"社会主义工人国际\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"社會黨國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"社會黨國際\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1311,
+  "cached_tokens": 0,
+  "completion_tokens": 199,
+  "latency_ms": 2659,
+  "reported_cost_usd": 0.0012525,
+  "recorded_at": "2026-12-12T01:15:08.445751+00:00"
+}

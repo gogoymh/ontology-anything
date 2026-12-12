@@ -1,0 +1,13 @@
+{
+  "key": "8a9c11d72d84de0c0141e39d9eda3f680b580267e7ee31a433518359555fb907",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d14fc5c566f1e2a80f5bd4b35f0a9ea547b5686f6a6dd47968640fda992cb00c",
+  "content": "E|e1|Person|Ernst-Ludwig Schwandner|s1,s2,s3,s4,s5|alias=Schwandner\nE|e2|Location|Berlin|s1,s3\nE|e3|Location|German|s1,s3\nE|e4|Organization|Technischen Universität München|s2\nE|e5|Location|Germany|s2\nE|e6|Location|Aegina|s2\nE|e7|Organization|German Archaeological Institute|s3\nE|e8|Organization|Winkelmann Institute|s4\nE|e9|Organization|Humboldt University Berlin|s4\nE|e10|Location|Greek|s5\nR|BORN_IN|e1|e2|s1\nR|CITIZEN_OF|e1|e3|s1\nR|EDUCATED_AT|e1|e4|s2\nR|LOCATED_IN|e4|e5|s2\nR|WORKS_FOR|e1|e7|s1,s3\nR|LOCATED_IN|e7|e2|s3\nR|WORKS_FOR|e1|e8|s1,s4\nR|SUBSIDIARY_OF|e8|e9|s4\nR|LOCATED_IN|e9|e2|s4",
+  "prompt_tokens": 1598,
+  "cached_tokens": 0,
+  "completion_tokens": 314,
+  "latency_ms": 2605,
+  "reported_cost_usd": 0.001741,
+  "recorded_at": "2026-12-11T23:47:13.202053+00:00"
+}

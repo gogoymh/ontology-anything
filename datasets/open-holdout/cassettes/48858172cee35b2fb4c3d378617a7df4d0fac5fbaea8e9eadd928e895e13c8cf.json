@@ -1,0 +1,13 @@
+{
+  "key": "48858172cee35b2fb4c3d378617a7df4d0fac5fbaea8e9eadd928e895e13c8cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e6ddf1322cdb82bf6d469bd01fa8d30216cb938d657175db6a142d2ba8732837",
+  "content": "Reasoning:\n- Entities: Glenn Miller (Person), American (Location), U.S. (Location), Wingy Manone (Person), Edgar Hayes & His Orchestra (Organization), National Public Radio (Organization), NPR (Organization), RCA Bluebird (Organization), RCA Victor (Organization), Library of Congress (Organization).\n- Coreference: \"NPR\" is an alias for \"National Public Radio\".\n- Nationality/Geography: Glenn Miller and Wingy Manone are linked to \"American\" and \"U.S.\".\n- Organizations: NPR, RCA Bluebird, RCA Victor, and Library of Congress are located in the U.S./American context.\n\nOutput:\nE|Person|Glenn Miller\nE|Location|American\nE|Location|U.S.\nE|Person|Wingy Manone\nE|Organization|Edgar Hayes & His Orchestra\nE|Organization|National Public Radio|NPR\nE|Organization|RCA Bluebird\nE|Organization|RCA Victor\nE|Organization|Library of Congress\nR|CITIZEN_OF|Glenn Miller|American\nR|CITIZEN_OF|Glenn Miller|U.S.\nR|CITIZEN_OF|Wingy Manone|American\nR|CITIZEN_OF|Wingy Manone|U.S.\nR|LOCATED_IN|National Public Radio|American\nR|LOCATED_IN|National Public Radio|U.S.\nR|LOCATED_IN|RCA Bluebird|American\nR|LOCATED_IN|RCA Bluebird|U.S.\nR|LOCATED_IN|RCA Victor|American\nR|LOCATED_IN|RCA Victor|U.S.\nR|LOCATED_IN|Library of Congress|American\nR|LOCATED_IN|Library of Congress|U.S.",
+  "prompt_tokens": 1199,
+  "cached_tokens": 0,
+  "completion_tokens": 397,
+  "latency_ms": 2943,
+  "reported_cost_usd": 0.0017905,
+  "recorded_at": "2026-12-11T23:49:21.541243+00:00"
+}

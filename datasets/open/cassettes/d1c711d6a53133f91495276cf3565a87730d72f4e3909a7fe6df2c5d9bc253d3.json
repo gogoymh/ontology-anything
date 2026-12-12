@@ -1,0 +1,13 @@
+{
+  "key": "d1c711d6a53133f91495276cf3565a87730d72f4e3909a7fe6df2c5d9bc253d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a85a10c7ee4c65f95f9dc44258af94614846ac25c94e8b27b52d2ce72bbc2194",
+  "content": "Reasoning:\nThe sentence mentions Universal (a film studio) and two people, Mamie Van Doren and Pinky Lee, who appear in the film produced by that studio. Expo II is a venue/event, not a named Organization or Location in the schema.\n\nOutput:\nE|Organization|Universal\nE|Person|Mamie Van Doren\nE|Person|Pinky Lee\nR|WORKS_FOR|Mamie Van Doren|Universal\nR|WORKS_FOR|Pinky Lee|Universal",
+  "prompt_tokens": 988,
+  "cached_tokens": 0,
+  "completion_tokens": 108,
+  "latency_ms": 2049,
+  "reported_cost_usd": 0.000818,
+  "recorded_at": "2026-12-10T12:11:04.193537+00:00"
+}

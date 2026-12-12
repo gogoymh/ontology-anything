@@ -1,0 +1,13 @@
+{
+  "key": "bb4839449a93b03c21a68bbe40ce30bc6bb5cc261d6233ca086b758005dfb0aa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "120a81ab8c9369031f7136f7d05f666df2c527c2c9098614a24d768e06755c61",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"최운정\",\"properties\":{},\"aliases\":[],\"evidence\":\"최운정은 보기에 그친 장하나를 따돌리고 LPGA 투어 첫 우승의 감격을 누렸다.\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"장하나\",\"properties\":{},\"aliases\":[],\"evidence\":\"보기에 그친 장하나를 따돌리고\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"LPGA\",\"properties\":{},\"aliases\":[],\"evidence\":\"LPGA 투어 첫 우승\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"신동빈\",\"properties\":{},\"aliases\":[],\"evidence\":\"신동빈 회장이 '반기'를 든 상황\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"신격호\",\"properties\":{},\"aliases\":[],\"evidence\":\"부친 신 총괄회장\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"롯데그룹\",\"properties\":{},\"aliases\":[],\"evidence\":\"롯데그룹 사태\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"저우쉰\",\"properties\":{},\"aliases\":[],\"evidence\":\"저우쉰과 탕웨이.\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"탕웨이\",\"properties\":{},\"aliases\":[],\"evidence\":\"저우쉰과 탕웨이.\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"최운정은 ... LPGA 투어 첫 우승\",\"id\":\"r1\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"장하나를 따돌리고 LPGA 투어\",\"id\":\"r2\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"신동빈 회장이 ... 롯데그룹\",\"id\":\"r3\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"신 총괄회장에게까지 ... 롯데그룹\",\"id\":\"r4\",\"properties\":{}}]}",
+  "prompt_tokens": 1456,
+  "cached_tokens": 0,
+  "completion_tokens": 467,
+  "latency_ms": 3055,
+  "reported_cost_usd": 0.002129,
+  "recorded_at": "2026-12-12T01:21:27.013355+00:00"
+}

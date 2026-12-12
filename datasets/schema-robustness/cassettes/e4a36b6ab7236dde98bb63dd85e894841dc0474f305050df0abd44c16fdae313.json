@@ -1,0 +1,13 @@
+{
+  "key": "e4a36b6ab7236dde98bb63dd85e894841dc0474f305050df0abd44c16fdae313",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8402a7df7207b5ae45903ac830770c42455f3c46fe94a9d3b4c484c48fedfa91",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Mercè Rodoreda\",\"properties\":{},\"aliases\":[],\"evidence\":\"exiled Catalan writer Mercè Rodoreda\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Barcelona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barcelona\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Gràcia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gràcia district\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Catalonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Catalonia\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Second Spanish Republic\",\"properties\":{},\"aliases\":[],\"evidence\":\"Second Spanish Republic\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Catalan writer Mercè Rodoreda\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"square in Barcelona's Gràcia district\"}]}",
+  "prompt_tokens": 1487,
+  "cached_tokens": 0,
+  "completion_tokens": 213,
+  "latency_ms": 2153,
+  "reported_cost_usd": 0.0013825,
+  "recorded_at": "2026-12-12T00:50:53.825158+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b2a19a2968ee5362d97b828772565a6b72d1c18d7d9f1a418ecc269aca663c8d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f8be17ce687f64b377b7e4978044a5b0969947345bb875d0fc40d3d2d912e528",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"벨기에\",\"properties\":{},\"aliases\":[],\"evidence\":\"벨기에\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"루뱅대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"루뱅대학\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"프랑크 베옌스\",\"properties\":{},\"aliases\":[],\"evidence\":\"프랑크 베옌스\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"인디펜던트\",\"properties\":{},\"aliases\":[],\"evidence\":\"인디펜던트\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"케리\",\"properties\":{},\"aliases\":[],\"evidence\":\"케리\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"워싱턴DC\",\"properties\":{},\"aliases\":[],\"evidence\":\"워싱턴DC\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"국무부\",\"properties\":{},\"aliases\":[],\"evidence\":\"국무부\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"윤병세\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤병세\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"외교부\",\"properties\":{},\"aliases\":[],\"evidence\":\"외교부\"},{\"id\":\"e11\",\"type\":\"person\",\"name\":\"최세윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"최세윤\"},{\"id\":\"e12\",\"type\":\"person\",\"name\":\"브라이언 키니\",\"properties\":{},\"aliases\":[],\"evidence\":\"브라이언 키니\"},{\"id\":\"e13\",\"type\":\"location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"},{\"id\":\"e14\",\"type\":\"location\",\"name\":\"교토\",\"properties\":{},\"aliases\":[],\"evidence\":\"교토\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"벨기에 루뱅대학\"},{\"type\":\"educated_at\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"루뱅대학의 프랑크 베옌스\"},{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"영국의 인디펜던트\"},{\"type\":\"works_for\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"evidence\":\"케리 장관은...국무부 청사에서\"},{\"type\":\"located_in\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"워싱턴DC 국무부 청사\"},{\"type\":\"works_for\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"윤병세 외교부 장관\"},{\"type\":\"within\",\"source_id\":\"e14\",\"target_id\":\"e13\",\"evidence\":\"일본 교토\"}]}",
+  "prompt_tokens": 1400,
+  "cached_tokens": 0,
+  "completion_tokens": 621,
+  "latency_ms": 4040,
+  "reported_cost_usd": 0.002563,
+  "recorded_at": "2026-12-12T01:29:51.663129+00:00"
+}

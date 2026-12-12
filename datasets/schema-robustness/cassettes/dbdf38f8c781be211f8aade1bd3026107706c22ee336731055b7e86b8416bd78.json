@@ -1,0 +1,13 @@
+{
+  "key": "dbdf38f8c781be211f8aade1bd3026107706c22ee336731055b7e86b8416bd78",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a11df1b6317810292592422a4fd866840033391c26056ac3dab0b0c35c890e82",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Lorde\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New Zealand\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Lava Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lava Records\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Republic Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republic Records\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Joel Little\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel Little\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"History\",\"properties\":{},\"aliases\":[],\"evidence\":\"History television series\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1387,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2932,
+  "reported_cost_usd": 0.0015035,
+  "recorded_at": "2026-12-12T02:07:09.257038+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3eb800fbca98198564d03dcc7cc8ebd0a253d73f8645a2666e830cc899a1d115",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "471b26de14b20305f86d937745179d7b752a79dff9750fb08e5fdf3d91892f3d",
+  "content": "Reasoning: Marsters is a Person. Chicago is a Location. Goodman Theatre is an Organization located in Chicago.\n\nOutput:\nE|Person|Marsters\nE|Location|Chicago\nE|Organization|Goodman Theatre\nR|LOCATED_IN|Goodman Theatre|Chicago",
+  "prompt_tokens": 971,
+  "cached_tokens": 0,
+  "completion_tokens": 62,
+  "latency_ms": 1808,
+  "reported_cost_usd": 0.0006715,
+  "recorded_at": "2026-12-10T12:11:00.349200+00:00"
+}

@@ -97,6 +97,14 @@ impl EngineConfig {
                 cfg.provider.openrouter.decision_model = v;
             }
         }
+        if let Ok(v) = std::env::var("OPENROUTER_MAX_OUTPUT_TOKENS") {
+            match v.trim().parse::<u32>() {
+                Ok(n) if n >= 256 => cfg.provider.openrouter.max_output_tokens = n,
+                _ => {
+                    tracing::warn!(value = %v, "OPENROUTER_MAX_OUTPUT_TOKENS is not a number >= 256; ignored")
+                }
+            }
+        }
         tracing::debug!(
             text_model = %cfg.provider.openrouter.text_model,
             decision_model = %cfg.provider.openrouter.decision_model,
@@ -220,6 +228,9 @@ pub struct OpenRouterConfig {
     pub timeout_secs: u64,
     pub max_retries: usize,
     pub base_backoff_ms: u64,
+    /// Output token limit of schema-driven extraction calls. A chunk whose reply still
+    /// hits it is split in half and extracted again.
+    pub max_output_tokens: u32,
 }
 
 impl Default for OpenRouterConfig {
@@ -240,6 +251,7 @@ impl Default for OpenRouterConfig {
             timeout_secs: 60,
             max_retries: 3,
             base_backoff_ms: 200,
+            max_output_tokens: crate::provider::DEFAULT_MAX_OUTPUT_TOKENS,
         }
     }
 }

@@ -1,0 +1,13 @@
+{
+  "key": "b81c8e5710dcfe954396f670df91a890f8022855a62a52d93980d2ad4dfdd175",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "144459abc5d1db9b59225ab883f3acf5081215dc7d7f9eae48aa43c53e6c89ec",
+  "content": "Reasoning: Abbas II Helmy Bey and Hussein Kamel are Persons. Ottoman Empire and Central Powers are Organizations. Egypt and British (referring to the British Empire/UK) are Locations.\n\nOutput:\nE|Person|Abbas II Helmy Bey\nE|Organization|Ottoman Empire\nE|Organization|Central Powers\nE|Location|British\nE|Location|Egypt\nE|Person|Hussein Kamel\nR|LOCATED_IN|Ottoman Empire|Egypt",
+  "prompt_tokens": 1042,
+  "cached_tokens": 0,
+  "completion_tokens": 102,
+  "latency_ms": 1583,
+  "reported_cost_usd": 0.000827,
+  "recorded_at": "2026-12-11T23:51:18.641352+00:00"
+}

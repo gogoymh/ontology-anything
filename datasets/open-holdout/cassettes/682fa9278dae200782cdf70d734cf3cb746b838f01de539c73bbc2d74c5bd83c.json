@@ -1,0 +1,13 @@
+{
+  "key": "682fa9278dae200782cdf70d734cf3cb746b838f01de539c73bbc2d74c5bd83c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2de87b041b089c03f0d2a9e61cb0840ac6352f95938cfc6bf8a3841edf3b7f5a",
+  "content": "Reasoning:\n- Entities: Konami (Organization), Japan (Location), North America (Location), Europe (Location), PAL region (Location), Norikazu Miura (Person), yoshiko (Person), Japanese (Location), Kyril (Person).\n- Konami is the developer/publisher based in Japan.\n- Norikazu Miura is a series veteran (implied worker/contributor to Konami's series).\n- yoshiko is a Japanese vocalist (CITIZEN_OF Japanese).\n- Kyril is the protagonist (Person).\n- Geographic containment: Japan is the origin of the developer and the first release location.\n\nOutput:\nE|Organization|Konami\nE|Location|Japan\nE|Location|North America\nE|Location|Europe\nE|Location|PAL region\nE|Person|Norikazu Miura\nE|Location|Japanese\nE|Person|yoshiko\nE|Person|Kyril\nR|LOCATED_IN|Konami|Japan\nR|WORKS_FOR|Norikazu Miura|Konami\nR|CITIZEN_OF|yoshiko|Japanese",
+  "prompt_tokens": 1157,
+  "cached_tokens": 0,
+  "completion_tokens": 244,
+  "latency_ms": 2568,
+  "reported_cost_usd": 0.0013105,
+  "recorded_at": "2026-12-11T23:48:08.069597+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "16ded82c231c583fd112086fb993f619f0ad57629880d94af3ca86464cb248e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5725ea7e133821a15b7fa4368b5460229b89c4dcb5fbc054746428a9d75dc688",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Bengio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bengio\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Geoffrey Hinton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Geoffrey Hinton\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Yann LeCun\",\"properties\":{},\"aliases\":[],\"evidence\":\"Yann LeCun\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"IEEE\",\"properties\":{},\"aliases\":[],\"evidence\":\"IEEE\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"NSA Bethesda\",\"properties\":{},\"aliases\":[],\"evidence\":\"NSA Bethesda\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Walter Reed National Military Medical Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Reed National Military Medical Center\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1539,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 63117,
+  "reported_cost_usd": 0.0013725,
+  "recorded_at": "2026-12-12T01:56:32.881255+00:00"
+}

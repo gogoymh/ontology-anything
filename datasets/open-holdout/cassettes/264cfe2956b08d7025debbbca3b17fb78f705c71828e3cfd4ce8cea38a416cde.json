@@ -1,0 +1,13 @@
+{
+  "key": "264cfe2956b08d7025debbbca3b17fb78f705c71828e3cfd4ce8cea38a416cde",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e1cffb506a0b279da3b89f23daf60951e69cb31d18392f92f86bbfcfa50acff7",
+  "content": "E|e1|Location|Pantabangan – Carranglan Watershed Forest Reserve|s1\nE|e2|Location|Pampanga River|s1,s2,s3\nE|e3|Location|Nueva Ecija|s1\nE|e4|Location|Philippines|s1\nE|e5|Location|Sierra Madre|s1,s4\nE|e6|Location|Caraballo Mountains|s1|alias=Caraballo\nE|e7|Location|Aurora|s1\nE|e8|Location|Nueva Vizcaya|s1\nE|e9|Location|Pantabangan Lake|s2\nE|e10|Organization|Pantabangan Dam|s2,s3\nE|e11|Location|Pantabangan River|s3,s4\nE|e12|Location|Carranglan River|s3,s4\nE|e13|Location|Pantabangan|s3\nE|e14|Location|Central Luzon|s5\nR|WITHIN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e1|e4|s1\nR|LOCATED_IN|e10|e13|s3\nR|WITHIN|e13|e3|s1,s3\nR|WITHIN|e9|e1|s2\nR|WITHIN|e11|e1|s1,s4\nR|WITHIN|e12|e1|s1,s4\nR|WITHIN|e1|e14|s1,s5",
+  "prompt_tokens": 1603,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 2437,
+  "reported_cost_usd": 0.0019325,
+  "recorded_at": "2026-12-11T23:47:34.291168+00:00"
+}

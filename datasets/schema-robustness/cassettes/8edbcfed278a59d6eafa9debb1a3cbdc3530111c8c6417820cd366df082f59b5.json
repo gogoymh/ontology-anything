@@ -1,0 +1,13 @@
+{
+  "key": "8edbcfed278a59d6eafa9debb1a3cbdc3530111c8c6417820cd366df082f59b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c4f9ace447d8690122c5c7347f43ec9f49a3f432ad811ab84fa40e2954d1df7b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"나리타공항\",\"properties\":{},\"aliases\":[],\"evidence\":\"나리타공항\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"용인서부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"용인서부경찰서\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"용인시\",\"properties\":{},\"aliases\":[],\"evidence\":\"용인시\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"수지구\",\"properties\":{},\"aliases\":[],\"evidence\":\"수지구\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"경기\",\"properties\":{},\"aliases\":[],\"evidence\":\"경기\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"플린\",\"properties\":{},\"aliases\":[],\"evidence\":\"플린\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"포티아\",\"properties\":{},\"aliases\":[],\"evidence\":\"포티아\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"일본 나리타공항\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"용인서부경찰서는... 용인시\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"용인시 수지구\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"경기 용인시\"}]}",
+  "prompt_tokens": 1409,
+  "cached_tokens": 0,
+  "completion_tokens": 358,
+  "latency_ms": 2909,
+  "reported_cost_usd": 0.0017785,
+  "recorded_at": "2026-12-12T01:09:38.070535+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "427f417d8640776510937882309645ad4b05c720df6982a99eb994e318f862f8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "191bb7314eda86a2a515cbf5bf4087e2b06919044b562a72d0333d6d2b7abab9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"ALUMNUS_OF\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"estudiar literatura en Medellín y derecho en la Universidad Nacional de Colombia, en Bogotá.\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"capital colombiana\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e10\",\"evidence\":\"siendo miembro entre 1909 y 1944 de la Academia Colombiana de Historia\",\"properties\":{}}]}",
+  "prompt_tokens": 1368,
+  "cached_tokens": 0,
+  "completion_tokens": 477,
+  "latency_ms": 2948,
+  "reported_cost_usd": 0.002115,
+  "recorded_at": "2026-12-12T01:13:01.895616+00:00"
+}

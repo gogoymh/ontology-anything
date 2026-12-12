@@ -1,0 +1,13 @@
+{
+  "key": "df8ff6f6505296bb988b12a98b85a026f8b468dd1a7645561d97ad2f50ff1818",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fcf980895a67ec5838a23c4a0855597bee7956c1c93acc4f97f5da9f66852067",
+  "content": "Reasoning: The sentence lists several organizations forming an alliance for an election. \"Belarusian\" is a nationality adjective and not extracted as a Location. No explicit WORKS_FOR, SUBSIDIARY_OF, or LOCATED_IN relations are stated between these entities.\n\nOutput:\nE|Organization|BPF Party\nE|Organization|Belarusian Christian Democracy\nE|Organization|Social Democratic Party (Assembly)\nE|Organization|Za svabodu\nE|Organization|Belarusian Green Party\nE|Organization|Belarusian Liberal Party of Freedom and Progress\nE|Organization|Trade Union of Electric Industry",
+  "prompt_tokens": 1010,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 1964,
+  "reported_cost_usd": 0.000883,
+  "recorded_at": "2026-12-10T12:10:20.803132+00:00"
+}

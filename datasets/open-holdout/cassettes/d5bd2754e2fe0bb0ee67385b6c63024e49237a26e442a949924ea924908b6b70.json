@@ -1,0 +1,13 @@
+{
+  "key": "d5bd2754e2fe0bb0ee67385b6c63024e49237a26e442a949924ea924908b6b70",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "36f6200090fd3798f2fe604e9d96baec7e38ec8984f39d124eead5fecea8b7b3",
+  "content": "Reasoning:\nLondon is a location. Partisan Review is an organization. Orwell (George Orwell) is a person. Orwell's contribution to the magazine indicates a professional relationship.\n\nOutput:\nE|Location|London\nE|Organization|Partisan Review\nE|Person|Orwell\nR|WORKS_FOR|Orwell|Partisan Review",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 74,
+  "latency_ms": 1436,
+  "reported_cost_usd": 0.0007125,
+  "recorded_at": "2026-12-11T23:53:24.779632+00:00"
+}

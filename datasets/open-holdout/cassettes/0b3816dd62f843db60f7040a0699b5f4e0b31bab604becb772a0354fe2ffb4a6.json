@@ -1,0 +1,92 @@
+{
+  "key": "0b3816dd62f843db60f7040a0699b5f4e0b31bab604becb772a0354fe2ffb4a6",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "408af8ba942705e3e89c68caf3f931c1e0b8b0b1300c6a792d8bf9a968b95575",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.99,
+        "None": 0.0,
+        "Organization": 0.01,
+        "Person": 0.0
+      },
+      "confidence": 0.99
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 1.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.11,
+        "None": 0.02,
+        "Organization": 0.87,
+        "Person": 0.0
+      },
+      "confidence": 0.83
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.1,
+        "Organization": 0.0,
+        "Person": 0.9
+      },
+      "confidence": 0.87
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.09,
+        "Organization": 0.0,
+        "Person": 0.91
+      },
+      "confidence": 0.88
+    }
+  },
+  "prompt_tokens": 2017,
+  "cached_tokens": 0,
+  "completion_tokens": 311,
+  "latency_ms": 197,
+  "reported_cost_usd": 0.000084714,
+  "recorded_at": "2026-12-11T23:50:32.264501+00:00"
+}

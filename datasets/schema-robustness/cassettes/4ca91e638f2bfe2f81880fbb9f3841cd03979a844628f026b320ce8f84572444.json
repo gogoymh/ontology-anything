@@ -1,0 +1,13 @@
+{
+  "key": "4ca91e638f2bfe2f81880fbb9f3841cd03979a844628f026b320ce8f84572444",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c3396fb6a71fae4c88c502058b056755579ac1a5413bf410d63e76397b1efad",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"미야비\",\"properties\":{},\"aliases\":[],\"evidence\":\"일단 미야비 포쓰가 바닥을 침\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"런닝맨\",\"properties\":{},\"aliases\":[],\"evidence\":\"런닝맨 멤버들과 함께\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"허 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"허 씨와 주변 상인 증언\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"과천\",\"properties\":{},\"aliases\":[],\"evidence\":\"과천 신도시가 개발되면서\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"한국만화박물관\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국만화박물관과 인천종합문화예술회관은\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"인천종합문화예술회관\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천종합문화예술회관은\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천종합문화예술회관\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"인천종합문화예술회관\"}]}",
+  "prompt_tokens": 1398,
+  "cached_tokens": 0,
+  "completion_tokens": 289,
+  "latency_ms": 2614,
+  "reported_cost_usd": 0.001566,
+  "recorded_at": "2026-12-12T01:29:55.041478+00:00"
+}

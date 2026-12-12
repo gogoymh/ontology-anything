@@ -1,0 +1,13 @@
+{
+  "key": "08eeacc4571657c10f67b6a61a21f5674e292ac72b9129d09a7cb7b75a5fe017",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8000473d9c66857410c812e1d6363f13cdeabbd05e7d4b3402a33a5714910f01",
+  "content": "E|Location|Belgium\nE|Location|Ruanda-Urundi\nE|Location|Rwanda\nE|Location|Burundi\nE|Organization|League of Nations\nR|WITHIN|Rwanda|Ruanda-Urundi\nR|WITHIN|Burundi|Ruanda-Urundi\n\nE|Location|Belgium\nE|Organization|European Coal and Steel Community\nE|Organization|European Atomic Energy Community\nE|Organization|European Economic Community\n\nE|Organization|United Nations\nE|Location|Haiti\nE|Person|George W.\n\nE|Person|Bush\nE|Organization|Clinton Bush Haiti Fund\nE|Location|Haiti\nR|WITHIN|Haiti|Clinton Bush Haiti Fund\n\nE|Location|North Korea\nE|Location|Pyongyang\nE|Person|Kim Jong-il\nR|WITHIN|Pyongyang|North Korea\n\nE|Location|United States\nE|Person|Clinton\nE|Organization|Republican\nE|Person|Bob Dole\nE|Organization|Reform Party of the United States of America\nE|Location|United States of America\nE|Person|Ross Perot\nR|WITHIN|United States of America|Reform Party of the United States of America\nR|WORKS_FOR|Bob Dole|Republican\nR|WORKS_FOR|Ross Perot|Reform Party of the United States of America",
+  "prompt_tokens": 1084,
+  "cached_tokens": 0,
+  "completion_tokens": 297,
+  "latency_ms": 2962,
+  "reported_cost_usd": 0.001433,
+  "recorded_at": "2026-12-11T23:51:39.190826+00:00"
+}

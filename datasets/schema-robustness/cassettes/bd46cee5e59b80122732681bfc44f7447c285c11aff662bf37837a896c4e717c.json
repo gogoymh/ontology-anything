@@ -1,0 +1,13 @@
+{
+  "key": "bd46cee5e59b80122732681bfc44f7447c285c11aff662bf37837a896c4e717c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "201d9f697fc9cbfae0a70bef2d3475ef2a5d461463e622aac6f851dcf9503bce",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Hamilton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamilton\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Harvard University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harvard University\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Royal Geographical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Geographical Society\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"University of São Paulo\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of São Paulo\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Rose Nadler\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rose Nadler\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"L. Scott Caldwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"L. Scott Caldwell\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Bernard Nadler\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bernard Nadler\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Sam Anderson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sam Anderson\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1264,
+  "cached_tokens": 0,
+  "completion_tokens": 302,
+  "latency_ms": 3653,
+  "reported_cost_usd": 0.001538,
+  "recorded_at": "2026-12-12T01:43:43.549138+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e8901dff18f711103102cf0fec573af655afc62b9973d55bf9f55486560873ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3d62eeea7778e7493d2081ffb949ec793d0c21b3ed0a9b8f30aaf8c54de1c459",
+  "content": "Reasoning: Indonesia, Thailand, Malaysia, South Korea, and the Philippines are countries (Location). ADB is an acronym for the Asian Development Bank (Organization). The sentence implies the ADB operates/provides loans to these locations, but does not explicitly state the ADB is headquartered or based in them (no LOCATED_IN).\n\nOutput:\nE|Location|Indonesia\nE|Location|Thailand\nE|Location|Malaysia\nE|Location|South Korea\nE|Location|the Philippines\nE|Organization|ADB",
+  "prompt_tokens": 989,
+  "cached_tokens": 0,
+  "completion_tokens": 106,
+  "latency_ms": 1885,
+  "reported_cost_usd": 0.0008125,
+  "recorded_at": "2026-12-11T23:51:24.981308+00:00"
+}

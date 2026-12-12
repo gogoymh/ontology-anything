@@ -1,0 +1,13 @@
+{
+  "key": "861edb34acca2a1984105bc3f98f1c4d8fba259c4cf520205cf15d75fce1d920",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3ef2b008d9610c4cd08b617e403060a1af2cc3dd92b33126ba495942f761f090",
+  "content": "Reasoning: Adept Technology, Stäubli, ABB Asea Brown Boveri, KUKA Robotics, and Comau are organizations. Sweden, Switzerland, Germany, and Italy are locations. The sentence explicitly links the companies to these countries.\n\nOutput:\nE|Organization|Adept Technology\nE|Organization|Stäubli\nE|Location|Sweden\nE|Location|Switzerland\nE|Organization|ABB Asea Brown Boveri\nE|Location|Germany\nE|Organization|KUKA Robotics\nE|Location|Italy\nE|Organization|Comau\nR|LOCATED_IN|ABB Asea Brown Boveri|Sweden\nR|LOCATED_IN|ABB Asea Brown Boveri|Switzerland\nR|LOCATED_IN|KUKA Robotics|Germany\nR|LOCATED_IN|Comau|Italy",
+  "prompt_tokens": 997,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 2681,
+  "reported_cost_usd": 0.0010355,
+  "recorded_at": "2026-12-10T12:11:17.707183+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "efe37eb72378a883dcf78d030a576a3c9cd18378bffddd2511c1a2f1e92a42c1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "868d6f5de004d8f9bb828d3802abc1cf6967f7680360432a2f41e5acc8e2bf39",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"protecting the Northern Territory during World War II.\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australian Army units were rotated through northern Australia\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"7th Military District\",\"properties\":{},\"aliases\":[],\"evidence\":\"it was converted back to the 7th Military District.\"}],\"relations\":[{\"type\":\"subsidiary_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Northern Territory Force was an Australian Army force\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"northern Australia\",\"properties\":{}}]}",
+  "prompt_tokens": 1338,
+  "cached_tokens": 0,
+  "completion_tokens": 372,
+  "latency_ms": 3261,
+  "reported_cost_usd": 0.001785,
+  "recorded_at": "2026-12-12T01:28:41.096092+00:00"
+}

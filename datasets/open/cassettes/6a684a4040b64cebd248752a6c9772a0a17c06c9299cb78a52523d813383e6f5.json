@@ -1,0 +1,13 @@
+{
+  "key": "6a684a4040b64cebd248752a6c9772a0a17c06c9299cb78a52523d813383e6f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2b62cfb107edd52aaffcec64048b87f2d82381a65501562308548d5595dd913f",
+  "content": "Reasoning: Timothy Leary, Richard Alpert, Alan Watts, and William S. Burroughs are persons. Castalia Foundation is an organization located in Millbrook, New York. Millbrook is within New York.\n\nOutput:\nE|Person|Timothy Leary\nE|Person|Richard Alpert\nE|Location|Millbrook\nE|Location|New York\nE|Organization|Castalia Foundation\nE|Person|Alan Watts\nE|Organization|The Realist\nE|Person|William S. Burroughs\nR|LOCATED_IN|Castalia Foundation|Millbrook\nR|WITHIN|Millbrook|New York",
+  "prompt_tokens": 987,
+  "cached_tokens": 0,
+  "completion_tokens": 133,
+  "latency_ms": 1845,
+  "reported_cost_usd": 0.0008925,
+  "recorded_at": "2026-12-10T12:10:57.572378+00:00"
+}

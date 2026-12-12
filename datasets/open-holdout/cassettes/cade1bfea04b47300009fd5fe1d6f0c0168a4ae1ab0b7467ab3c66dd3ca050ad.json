@@ -1,0 +1,13 @@
+{
+  "key": "cade1bfea04b47300009fd5fe1d6f0c0168a4ae1ab0b7467ab3c66dd3ca050ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b62fb3a3cb4a8623aa59f4e77990d79d4549ce1a276b697600476557214a56d2",
+  "content": "Reasoning:\nDamon Knight is a Person. The Magazine of Fantasy & Science Fiction is an Organization. Knight's role as a columnist for the magazine establishes a WORKS_FOR relation. Astounding Science Fiction is a magazine (Organization).\n\nOutput:\nE|Organization|Astounding Science Fiction\nE|Organization|The Magazine of Fantasy & Science Fiction\nE|Person|Damon Knight\nR|WORKS_FOR|Damon Knight|The Magazine of Fantasy & Science Fiction",
+  "prompt_tokens": 1001,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 1331,
+  "reported_cost_usd": 0.0007975,
+  "recorded_at": "2026-12-11T23:53:09.021584+00:00"
+}

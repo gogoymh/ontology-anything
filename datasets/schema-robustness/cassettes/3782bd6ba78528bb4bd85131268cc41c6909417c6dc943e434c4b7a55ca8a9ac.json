@@ -1,0 +1,13 @@
+{
+  "key": "3782bd6ba78528bb4bd85131268cc41c6909417c6dc943e434c4b7a55ca8a9ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bdaf5d7f22ca439800194c1fcf352c9eef76bc64ba311e40b2b9718b71584788",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Metacomet Ridge\",\"properties\":{},\"aliases\":[\"Metacomet Ridge Mountains\",\"Metacomet Range\"],\"evidence\":\"The Metacomet Ridge, Metacomet Ridge Mountains, or Metacomet Range\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New England\",\"properties\":{},\"aliases\":[],\"evidence\":\"southern New England\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"New Haven\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Haven\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Branford\",\"properties\":{},\"aliases\":[],\"evidence\":\"Branford\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Connecticut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connecticut\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Long Island Sound\",\"properties\":{},\"aliases\":[],\"evidence\":\"Long Island Sound\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Connecticut River Valley\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connecticut River Valley region\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Massachusetts\",\"properties\":{},\"aliases\":[],\"evidence\":\"Massachusetts\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Franklin County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Franklin County\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Vermont\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vermont\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"New Hampshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Hampshire\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Metacomet Ridge... of southern New England\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"New Haven... Connecticut\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Branford, Connecticut\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Connecticut River Valley region of Massachusetts\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"Franklin County, Massachusetts\"}]}",
+  "prompt_tokens": 1333,
+  "cached_tokens": 0,
+  "completion_tokens": 459,
+  "latency_ms": 3571,
+  "reported_cost_usd": 0.0020435,
+  "recorded_at": "2026-12-12T01:38:48.942878+00:00"
+}

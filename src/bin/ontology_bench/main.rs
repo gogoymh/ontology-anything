@@ -323,6 +323,9 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
     let schema = OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".to_string(),
                 description: Some("Engineer".to_string()),
                 properties: person_props,
@@ -330,6 +333,9 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Project".to_string(),
                 description: Some("System".to_string()),
                 properties: project_props,
@@ -338,6 +344,9 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             },
         ],
         relation_types: vec![RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "DESIGNS".to_string(),
             description: None,
             source: "Person".to_string(),
@@ -1042,6 +1051,7 @@ async fn run_sample_bench() {
     let doc_v2 = paras.join("\n\n");
 
     let inc_opts = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: "grounded_v2".to_string(),
@@ -1126,6 +1136,8 @@ async fn run_sample_bench() {
     let (ser_e, ser_r) = resolve_entities_and_relations(ser_raw_e, ser_raw_r);
     let sample_ir = OntologyIR {
         meta: ExtractionMeta {
+            partial: false,
+            warnings: Vec::new(),
             input_modality: Modality::Text,
             schema_mode: SchemaMode::Strict,
             extraction_strategy: "grounded_v2".to_string(),
@@ -1345,6 +1357,7 @@ async fn run_sample_bench() {
     let v2_mem_strat = GroundedV2Strategy::new(GroundedV2Config::default());
     let v3_mem_strat = GroundedV3Strategy::new(GroundedV3Config::default());
     let mem_opts_v2 = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: "grounded_v2".to_string(),

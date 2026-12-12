@@ -1,0 +1,13 @@
+{
+  "key": "73b3dc09eac1c60155116746ac3937b300e2c44a166ccf6126aa6cd69aa467b4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f8a4f8382b55fc5be2a53317933bfd88f6e881134f60fd9bff6ae7193d04975c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Les Hauts-de-France\",\"properties\":{},\"aliases\":[\"Nord-Pas-de-Calais-Picardie\"],\"evidence\":\"Les Hauts-de-France () sont une région administrative du nord de la France\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"une région administrative du nord de la France\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Nord-Pas-de-Calais\",\"properties\":{},\"aliases\":[],\"evidence\":\"fusion du Nord-Pas-de-Calais\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Picardie\",\"properties\":{},\"aliases\":[],\"evidence\":\"fusion du Nord-Pas-de-Calais et de la Picardie\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1356,
+  "cached_tokens": 0,
+  "completion_tokens": 205,
+  "latency_ms": 2353,
+  "reported_cost_usd": 0.001293,
+  "recorded_at": "2026-12-12T01:26:23.991230+00:00"
+}

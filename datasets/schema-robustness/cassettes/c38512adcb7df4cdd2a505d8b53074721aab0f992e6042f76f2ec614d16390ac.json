@@ -1,0 +1,13 @@
+{
+  "key": "c38512adcb7df4cdd2a505d8b53074721aab0f992e6042f76f2ec614d16390ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b4a50ba3fae21806d8d76a25bb0b7d01e62e0e7c7f69d459375727e5947df42e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Google\",\"properties\":{},\"aliases\":[],\"evidence\":\"Google\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Google Translate\",\"properties\":{},\"aliases\":[],\"evidence\":\"Google Translate\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1360,
+  "cached_tokens": 0,
+  "completion_tokens": 83,
+  "latency_ms": 1960,
+  "reported_cost_usd": 0.000929,
+  "recorded_at": "2026-12-12T01:11:59.571738+00:00"
+}

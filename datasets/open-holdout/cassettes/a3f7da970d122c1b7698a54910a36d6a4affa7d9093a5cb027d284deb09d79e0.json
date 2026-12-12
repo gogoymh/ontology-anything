@@ -1,0 +1,13 @@
+{
+  "key": "a3f7da970d122c1b7698a54910a36d6a4affa7d9093a5cb027d284deb09d79e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "459ae33de984cb72e13ca4571ec695ec90a1078f5f7832552011143205e153bd",
+  "content": "-R|R12\n-R|R13\n-R|R14\n-R|R15\n-R|R16\n-R|R17\n-R|R18\n-R|R19\n-R|R20\n-E|E12\n+E|Person|Craig White|S8\n+E|Person|Craig Hiley|S10\n+R|WITHIN|E3|E10|S6\n+R|WITHIN|E4|E10|S6\n+R|WORKS_FOR|E12|E5|S8\n+R|WORKS_FOR|E14|E5|S10",
+  "prompt_tokens": 1512,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1951,
+  "reported_cost_usd": 0.001236,
+  "recorded_at": "2026-12-11T23:46:59.291991+00:00"
+}

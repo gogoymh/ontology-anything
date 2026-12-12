@@ -1,0 +1,13 @@
+{
+  "key": "31042925332c49757a6971ba533bff0ca9b9cc2a6379c21d38a5497e021dbd74",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5062b9b2df0b45817a05edab51e49ab7dbd0d480677126dcbdaf35fd42de1cc4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"aliases\":[],\"evidence\":\"Assassin's Creed Unity is an action-adventure video game developed by Ubisoft Montreal\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Ubisoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"published by Ubisoft\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"The story is set in Paris during the French Revolution\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"takes place in Victorian England\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"aliases\":[],\"evidence\":\"the single-player story follows Arno Victor Dorian\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1636,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2863,
+  "reported_cost_usd": 0.001418,
+  "recorded_at": "2026-12-12T01:18:21.473400+00:00"
+}

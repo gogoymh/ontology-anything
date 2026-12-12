@@ -1,0 +1,13 @@
+{
+  "key": "aef7a4b8cb4e9010ba8f6950681e3361f45ac13deed119946120f96ff5b9446f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a4e0a69a6e5fb51d6a1c0acdf818b7c722fb83894b43d332e6656f56848ec9d0",
+  "content": "Reasoning: Kiichiro Toyoda and Sakichi Toyoda are Persons. Toyota Industries is an Organization. The sentence mentions the \"company\" (Toyota) was founded by Kiichiro Toyoda, but the specific named Organization in the text is Toyota Industries.\n\nOutput:\nE|Person|Kiichiro Toyoda\nE|Person|Sakichi Toyoda\nE|Organization|Toyota Industries",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 79,
+  "latency_ms": 4000,
+  "reported_cost_usd": 0.000724,
+  "recorded_at": "2026-12-10T12:11:12.802532+00:00"
+}

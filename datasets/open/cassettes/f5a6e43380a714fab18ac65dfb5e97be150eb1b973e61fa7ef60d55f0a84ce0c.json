@@ -1,0 +1,13 @@
+{
+  "key": "f5a6e43380a714fab18ac65dfb5e97be150eb1b973e61fa7ef60d55f0a84ce0c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ef9dfbad60123037ddbdf632068959edc3ff8b3ddc1019300ca42137bacc1398",
+  "content": "Reasoning:\nSchirra is a Person. American Institute of Aeronautics and Astronautics and American Astronautical Society are Organizations. Schirra is explicitly a member/part of both organizations.\n\nOutput:\nE|Person|Schirra\nE|Organization|American Institute of Aeronautics and Astronautics\nE|Organization|American Astronautical Society\nR|WORKS_FOR|Schirra|American Institute of Aeronautics and Astronautics\nR|WORKS_FOR|Schirra|American Astronautical Society",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 104,
+  "latency_ms": 1981,
+  "reported_cost_usd": 0.000801,
+  "recorded_at": "2026-12-10T12:10:32.957173+00:00"
+}

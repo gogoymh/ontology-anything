@@ -1,0 +1,13 @@
+{
+  "key": "f04d1fd1af8a2de637d477443dbe6269c25b886aefa84cc0fb757c560e110d5f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f2af8e15bfd938faa26af890012f16a6689d37e70db26932be5427fe52e9c046",
+  "content": "E|e1|Organization|Google|s1,s2,s3,s8,s10\nE|e2|Location|United States|s2\nE|e3|Organization|YouTube|s3\nE|e4|Organization|Apple|s6\nE|e5|Organization|The New York Times|s7\nE|e6|Person|David Pogue|s7\nR|WORKS_FOR|e6|e5|s7",
+  "prompt_tokens": 1905,
+  "cached_tokens": 0,
+  "completion_tokens": 105,
+  "latency_ms": 2457,
+  "reported_cost_usd": 0.0012675,
+  "recorded_at": "2026-12-09T15:01:14.234434+00:00"
+}

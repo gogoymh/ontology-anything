@@ -1,0 +1,13 @@
+{
+  "key": "9be5ef807bfea6484f9cb24bfb0d5209535dbd4bf9c22d2b74b387fd89d0e243",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c563deea11ec0ca2607342cc4e18092d007c612d00e268a3a80a64766c3d841",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Lawson\",\"properties\":{},\"aliases\":[],\"evidence\":\"four piece British band Lawson\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Polydor Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Polydor Records\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"John Shanks\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Shanks\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Duck Blackwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duck Blackwell\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Paddy Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paddy Dalton\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Ki Fitzgerald\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ki Fitzgerald\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Carl Falk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Carl Falk\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Rami Yacoub\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rami Yacoub\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"B.o.B\",\"properties\":{},\"aliases\":[],\"evidence\":\"B.o.B\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"British band Lawson\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e10\",\"target_id\":\"e11\",\"evidence\":\"American rapper B.o.B\"}]}",
+  "prompt_tokens": 1372,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 3798,
+  "reported_cost_usd": 0.001805,
+  "recorded_at": "2026-12-12T02:07:10.123935+00:00"
+}

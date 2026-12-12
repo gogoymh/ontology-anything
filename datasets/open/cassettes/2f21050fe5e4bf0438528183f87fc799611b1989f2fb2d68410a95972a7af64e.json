@@ -1,0 +1,13 @@
+{
+  "key": "2f21050fe5e4bf0438528183f87fc799611b1989f2fb2d68410a95972a7af64e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eeb4a6b75cfc0d61867f7b12682708f076bdf06992532631c63c8927e83dc6c2",
+  "content": "Reasoning:\nThe sentence lists several organizations. \"Minnesota Tuberculosis and Health Association\" contains a location name, but the organization itself is the entity. No explicit relations (WORKS_FOR, LOCATED_IN, etc.) are stated between these entities or to external locations in this fragment.\n\nOutput:\nE|Organization|Treasury\nE|Organization|Cancer Foundation\nE|Organization|March of Dimes\nE|Organization|National Heart Fund\nE|Organization|Sister Kenny Foundation\nE|Organization|Boy Scouts of America\nE|Organization|Community Chest\nE|Organization|National Reading Council\nE|Organization|Minnesota Tuberculosis and Health Association\nE|Organization|Christmas Seals\nE|Organization|National Amputation Foundation\nE|Organization|Disabled American Veterans",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 158,
+  "latency_ms": 2182,
+  "reported_cost_usd": 0.0009755,
+  "recorded_at": "2026-12-10T12:10:54.045629+00:00"
+}

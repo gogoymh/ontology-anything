@@ -1,0 +1,13 @@
+{
+  "key": "4df6b1da8eb20e26d30d87145beeab66ef3d5bcf3df335409693ea89848b22a1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e079ea0c21417cb6cffef7f9de6796e90339d69939926923c3917e935abbcd62",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Nota espacial\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nota espacial è un singolo del rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1453,
+  "cached_tokens": 0,
+  "completion_tokens": 92,
+  "latency_ms": 1808,
+  "reported_cost_usd": 0.0010025,
+  "recorded_at": "2026-12-12T01:58:50.131157+00:00"
+}

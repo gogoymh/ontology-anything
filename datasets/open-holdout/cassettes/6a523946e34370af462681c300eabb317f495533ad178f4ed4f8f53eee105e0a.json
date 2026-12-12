@@ -1,0 +1,13 @@
+{
+  "key": "6a523946e34370af462681c300eabb317f495533ad178f4ed4f8f53eee105e0a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f816506d199725ed896d00da25cb47cc3382da60bd5839be2670c5f4379a63ae",
+  "content": "E|e1|Person|Elias Brown|s1,s3,s6,s9|alias=Brown\nE|e2|Location|U.S.|s1\nE|e3|Location|Maryland|s2,s3,s7,s9\nE|e4|Location|Baltimore|s3,s9\nE|e5|Person|James Monroe|s4\nE|e6|Person|Daniel D. Tompkins|s4,s5\nE|e7|Person|John Quincy Adams|s5\nE|e8|Person|Richard Rush|s5\nE|e9|Organization|Twenty-first Congress|s6\nE|e10|Organization|Maryland House of Delegates|s7\nE|e11|Organization|Maryland Senate|s7\nE|e12|Person|William Henry Harrison|s8\nE|e13|Person|John Tyler|s8\nE|e14|Location|Eldersburg|s9\nR|CITIZEN_OF|e1|e2|s1,s2\nR|BORN_IN|e1|e4|s3\nR|WITHIN|e4|e3|s3,s9\nR|WORKS_FOR|e1|e9|s6\nR|WORKS_FOR|e1|e10|s7\nR|WORKS_FOR|e1|e11|s7\nR|DIED_IN|e1|e4|s9\nR|WITHIN|e14|e3|s9",
+  "prompt_tokens": 1672,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 2563,
+  "reported_cost_usd": 0.001898,
+  "recorded_at": "2026-12-11T23:48:14.929412+00:00"
+}

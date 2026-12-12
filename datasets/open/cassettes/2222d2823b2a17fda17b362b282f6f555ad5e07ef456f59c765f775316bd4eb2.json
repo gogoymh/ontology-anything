@@ -1,0 +1,13 @@
+{
+  "key": "2222d2823b2a17fda17b362b282f6f555ad5e07ef456f59c765f775316bd4eb2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2fe6bc15269b12c9b4dfd0c7823983e5e8dae8ba31381a83cf2418db828ce050",
+  "content": "E|e1|Person|Mark McNamara|s1,s2,s3,s4,s5,s6|alias=McNamara\nE|e2|Location|American|s1\nE|e3|Organization|Philadelphia 76ers|s1|alias=76ers\nE|e4|Organization|University of California|s2\nE|e5|Organization|San Antonio Spurs|s3|alias=Spurs\nE|e6|Organization|Kansas City Kings|s3\nE|e7|Organization|Los Angeles Lakers|s3\nE|e8|Organization|Orlando Magic|s3\nE|e9|Organization|Haines High School|s6\nE|e10|Location|Alaska|s6\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1,s3\nR|EDUCATED_AT|e1|e4|s2\nR|WORKS_FOR|e1|e5|s3,s4\nR|WORKS_FOR|e1|e6|s3\nR|WORKS_FOR|e1|e7|s3\nR|WORKS_FOR|e1|e8|s3\nR|WORKS_FOR|e1|e9|s6\nR|LOCATED_IN|e9|e10|s6",
+  "prompt_tokens": 1658,
+  "cached_tokens": 0,
+  "completion_tokens": 314,
+  "latency_ms": 2406,
+  "reported_cost_usd": 0.001771,
+  "recorded_at": "2026-12-09T15:01:10.327859+00:00"
+}

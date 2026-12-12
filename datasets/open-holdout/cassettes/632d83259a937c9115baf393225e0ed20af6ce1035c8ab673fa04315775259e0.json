@@ -1,0 +1,13 @@
+{
+  "key": "632d83259a937c9115baf393225e0ed20af6ce1035c8ab673fa04315775259e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f45b923c7b191f984fad3496a625c66f5342f51101c365b541c8cff62e378380",
+  "content": "Reasoning: Flügge and Otto Hahn are Persons. Kaiser-Wilhelm Institut für Chemie and its acronym KWIC are Organizations, as is the Max Planck Institute for Chemistry. Berlin-Dahlem is a Location. Flügge and Hahn work for the institute. The institute is located in Berlin-Dahlem.\n\nOutput:\nE|Person|Flügge\nE|Person|Max Delbrück\nE|Person|Otto Hahn\nE|Organization|Kaiser-Wilhelm Institut für Chemie\nE|Organization|KWIC\nE|Organization|Max Planck Institute for Chemistry\nE|Location|Berlin-Dahlem\nR|WORKS_FOR|Flügge|Kaiser-Wilhelm Institut für Chemie\nR|WORKS_FOR|Otto Hahn|Kaiser-Wilhelm Institut für Chemie\nR|LOCATED_IN|Kaiser-Wilhelm Institut für Chemie|Berlin-Dahlem\nR|LOCATED_IN|KWIC|Berlin-Dahlem\nR|LOCATED_IN|Max Planck Institute for Chemistry|Berlin-Dahlem",
+  "prompt_tokens": 1006,
+  "cached_tokens": 0,
+  "completion_tokens": 225,
+  "latency_ms": 1752,
+  "reported_cost_usd": 0.001178,
+  "recorded_at": "2026-12-11T23:52:00.719030+00:00"
+}

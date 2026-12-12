@@ -1,0 +1,13 @@
+{
+  "key": "ba32ed26d93b6c1ef2ad957cb76b053ba3616d9cf3952aea5a4a71cb5d05b698",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9d13123f765b1710a91b8385d58128bbdec26aab34aacdeb607ec2154471bdc4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Eclipse\",\"properties\":{},\"aliases\":[],\"evidence\":\"Eclipse is the third novel in the Twilight Saga\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Twilight Saga\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twilight Saga\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Stephenie Meyer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stephenie Meyer\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Seattle\",\"properties\":{},\"aliases\":[],\"evidence\":\"Seattle\"},{\"id\":\"e5\",\"type\":\"CreativeWork\",\"name\":\"New Moon\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Moon\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"Breaking Dawn\",\"properties\":{},\"aliases\":[],\"evidence\":\"Breaking Dawn\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"Twilight\",\"properties\":{},\"aliases\":[],\"evidence\":\"Twilight\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1642,
+  "cached_tokens": 0,
+  "completion_tokens": 220,
+  "latency_ms": 2302,
+  "reported_cost_usd": 0.001481,
+  "recorded_at": "2026-12-12T01:49:49.895911+00:00"
+}

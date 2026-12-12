@@ -1,0 +1,13 @@
+{
+  "key": "b4ed58c85e8e93285478f2af26199402e79a007d38b20b285a646e0a2f6dc7d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "80dfd92c12212e7e61fb4b6ea5b7b351e53c4b7506af91a7ae299d2597de92de",
+  "content": "E|e1|Person|Thomas Marlow|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10|alias=Marlow\nE|e2|Location|English|s1\nE|e3|Location|Anstey|s3\nE|e4|Location|Leicestershire|s3,s4,s6,s10\nE|e5|Organization|Leicestershire|s4,s6\nE|e6|Location|Sussex|s5\nE|e7|Location|Grace Road|s5\nE|e8|Location|Essex|s6\nE|e9|Location|Hampshire|s8\nE|e10|Location|Leicester|s10\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e3|s1,s3\nR|WITHIN|e3|e4|s3\nR|WORKS_FOR|e1|e5|s1,s4,s6\nR|LOCATED_IN|e5|e4|s4,s6\nR|DIED_IN|e1|e10|s1,s10\nR|WITHIN|e10|e4|s10",
+  "prompt_tokens": 1685,
+  "cached_tokens": 0,
+  "completion_tokens": 302,
+  "latency_ms": 2552,
+  "reported_cost_usd": 0.0017485,
+  "recorded_at": "2026-12-11T23:49:01.783180+00:00"
+}

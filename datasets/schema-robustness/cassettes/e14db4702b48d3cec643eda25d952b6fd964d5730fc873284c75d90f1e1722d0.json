@@ -1,0 +1,13 @@
+{
+  "key": "e14db4702b48d3cec643eda25d952b6fd964d5730fc873284c75d90f1e1722d0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9e31244a4966da38a4ee4681fa9d8b92adffe1a4f8a2b7f949000db7b9e4c211",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Cory\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cory's work has been published\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Albarn\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albarn teamed up with\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Robert 3D Del Naja\",\"properties\":{},\"aliases\":[],\"evidence\":\"Robert 3D Del Naja of Massive Attack\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Massive Attack\",\"properties\":{},\"aliases\":[],\"evidence\":\"Massive Attack\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Stop the War Coalition\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stop the War Coalition\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"CND\",\"properties\":{},\"aliases\":[],\"evidence\":\"CND\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Muslim Association of Britain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Muslim Association of Britain\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK's involvement in the war\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Robert 3D Del Naja of Massive Attack\"}]}",
+  "prompt_tokens": 1510,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 62940,
+  "reported_cost_usd": 0.001616,
+  "recorded_at": "2026-12-12T01:24:02.062725+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1204e71f7588e51f9d9cc9fbede62a2889a2a04e6685bb6ed5665fa1a9991641",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f7974830ac01e44e3fa590c84537b6b157ef4a086051dcd2bca398ffd8032ffc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Bob Jaroc\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bob Jaroc\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Ludacris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ludacris\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"T.I.\",\"properties\":{},\"aliases\":[],\"evidence\":\"T.I.\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"DJ Drama\",\"properties\":{},\"aliases\":[],\"evidence\":\"DJ Drama\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"Malaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Malaco\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Z. Z. Hill\",\"properties\":{},\"aliases\":[],\"evidence\":\"Z. Z. Hill\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Little Milton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Little Milton\"},{\"id\":\"e9\",\"type\":\"organization\",\"name\":\"Technotronic\",\"properties\":{},\"aliases\":[],\"evidence\":\"Technotronic\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium\"},{\"id\":\"e11\",\"type\":\"person\",\"name\":\"Connie Francis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Connie Francis\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Jackson-based Malaco label\"},{\"type\":\"located_in\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"Belgium group Technotronic\"}]}",
+  "prompt_tokens": 1444,
+  "cached_tokens": 0,
+  "completion_tokens": 367,
+  "latency_ms": 2431,
+  "reported_cost_usd": 0.001823,
+  "recorded_at": "2026-12-12T01:33:08.154012+00:00"
+}

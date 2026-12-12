@@ -1,0 +1,13 @@
+{
+  "key": "38a1c9b4ad9c650adb37811167fe85437c64d7ff639ab2261c161ea3946e81a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7707a2ea4f2a3a79b767a612a9bd6039a7e860c34c1c560aae32d72af32e7e04",
+  "content": "Reasoning: '박 대통령'에서 '대통령' 제거; '북한'은 외교·군사 행위자로 Organization; '연평도'는 지명; '천안함'은 선박명이자 사건명으로 제외; '천주교 정의구현사제단 전주교구'는 종교 단체(Organization); '박창신'에서 '원로신부' 제거.\nOutput:\nE|Person|박\nE|Organization|북한\nE|Location|연평도\nE|Organization|천주교 정의구현사제단 전주교구\nE|Person|박창신",
+  "prompt_tokens": 796,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 1744,
+  "reported_cost_usd": 0.000818,
+  "recorded_at": "2026-12-11T23:50:31.108212+00:00"
+}

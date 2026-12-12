@@ -171,6 +171,7 @@ impl GroundedV12Strategy {
         }
         let model = self.adjudicate_model(options);
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",

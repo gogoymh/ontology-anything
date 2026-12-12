@@ -1,0 +1,13 @@
+{
+  "key": "806e278423f7ffbd322af5fc5e71aa56ed512cb5dc2e2367ec432b5dcbbdf9fc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "26dd7cee7f67494fd0b44956630c4d09922e7fe25064f3fdaecaf7ec5a099ceb",
+  "content": "Reasoning: North Korea and Pyongyang are Locations. Kim Jong-il is a Person. Pyongyang is within North Korea. Kim Jong-il is the leader of North Korea (WORKS_FOR).\n\nOutput:\nE|Location|North Korea\nE|Location|Pyongyang\nE|Person|Kim Jong-il\nR|WITHIN|Pyongyang|North Korea\nR|WORKS_FOR|Kim Jong-il|North Korea",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1305,
+  "reported_cost_usd": 0.000762,
+  "recorded_at": "2026-12-11T23:51:57.863220+00:00"
+}

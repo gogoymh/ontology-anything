@@ -427,6 +427,9 @@ mod tests {
         let schema = OntologySchema {
             entity_types: vec![
                 EntityTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "Organization".into(),
                     description: None,
                     properties: Default::default(),
@@ -434,6 +437,9 @@ mod tests {
                     synonyms: vec![],
                 },
                 EntityTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "Location".into(),
                     description: None,
                     properties: Default::default(),
@@ -443,6 +449,9 @@ mod tests {
             ],
             relation_types: vec![
                 RelationTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "WITHIN".into(),
                     description: None,
                     source: "Location".into(),
@@ -451,6 +460,9 @@ mod tests {
                     cardinality: None,
                 },
                 RelationTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "LOCATED_IN".into(),
                     description: None,
                     source: "Organization".into(),

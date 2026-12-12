@@ -1,0 +1,13 @@
+{
+  "key": "032af1ac734cbb650f4bef102b941f43704379f8787dbc66003859e4c05203f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d377ffe6ffb09a30efa0fb9910e61a893aca38975dc41c94f50357fe26833f80",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"보수대연합\",\"properties\":{},\"aliases\":[],\"evidence\":\"보수대연합\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"미디어워치\",\"properties\":{},\"aliases\":[],\"evidence\":\"미디어워치\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"USA투데이\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA투데이\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"뉴욕주\",\"properties\":{},\"aliases\":[],\"evidence\":\"뉴욕주\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"부산시\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산시\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"사하구\",\"properties\":{},\"aliases\":[],\"evidence\":\"사하구\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"하단동\",\"properties\":{},\"aliases\":[],\"evidence\":\"하단동\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"산타바바라\",\"properties\":{},\"aliases\":[],\"evidence\":\"산타바바라\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1444,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 2649,
+  "reported_cost_usd": 0.001808,
+  "recorded_at": "2026-12-12T00:55:08.904166+00:00"
+}

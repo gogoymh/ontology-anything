@@ -1,0 +1,13 @@
+{
+  "key": "16e18bf479f1b0244dd1ed0ea05b979880976bfdc96ac7ada0d15586dc168774",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bcf7192652b03da9846a82de94ee353c52d05400cdf58d54767ccb762241fe08",
+  "content": "Reasoning:\n- Entities: Cesare Mori (Person), Pavia (Location), Udine (Location), Italy (Location), Italian (Location), Sicily (Location), Bologna (Location), Fascist National Party (Organization), Benito Mussolini (Person), Pasquale Squitieri (Person).\n- Coreference: \"He\" in S2-S5 and \"his\" in S2, S7 refer to Cesare Mori. \"him\" in S6 refers to Cesare Mori.\n- Geographic containment: Pavia, Udine, Sicily, and Bologna are all WITHIN Italy.\n- Nationalities: Cesare Mori and Pasquale Squitieri are CITIZEN_OF Italy/Italian.\n- Organizations: Fascist National Party is LOCATED_IN Italy.\n\nOutput:\nE|Person|Cesare Mori\nE|Location|Pavia\nE|Location|Udine\nE|Location|Italy\nE|Location|Sicily\nE|Location|Bologna\nE|Organization|Fascist National Party\nE|Person|Benito Mussolini\nE|Person|Pasquale Squitieri\nE|Location|Italian\nR|BORN_IN|Cesare Mori|Pavia\nR|DIED_IN|Cesare Mori|Udine\nR|CITIZEN_OF|Cesare Mori|Italy\nR|CITIZEN_OF|Cesare Mori|Italian\nR|WORKS_FOR|Cesare Mori|Fascist National Party\nR|WITHIN|Pavia|Italy\nR|WITHIN|Udine|Italy\nR|WITHIN|Sicily|Italy\nR|WITHIN|Bologna|Italy\nR|LOCATED_IN|Fascist National Party|Italy\nR|CITIZEN_OF|Benito Mussolini|Italy\nR|CITIZEN_OF|Pasquale Squitieri|Italian\nR|CITIZEN_OF|Pasquale Squitieri|Italy",
+  "prompt_tokens": 1202,
+  "cached_tokens": 0,
+  "completion_tokens": 408,
+  "latency_ms": 2959,
+  "reported_cost_usd": 0.001825,
+  "recorded_at": "2026-12-11T23:49:25.976154+00:00"
+}

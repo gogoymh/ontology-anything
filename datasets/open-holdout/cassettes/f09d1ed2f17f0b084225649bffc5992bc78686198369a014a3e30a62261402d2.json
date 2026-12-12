@@ -1,0 +1,13 @@
+{
+  "key": "f09d1ed2f17f0b084225649bffc5992bc78686198369a014a3e30a62261402d2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "37051766529be6af9fbf55246c0b63b8faf16fec6d3832392753fcce792e5098",
+  "content": "E|e1|Person|Lucien L'Allier|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11|alias=Lucien-L'Allier\nE|e2|Location|Canadian|s1\nE|e3|Location|Montreal|s1,s4,s5\nE|e4|Location|Saint-Laurent|s2\nE|e5|Location|Quebec|s2\nE|e6|Organization|Frères des écoles chrétiennes|s2\nE|e7|Organization|Collège Sainte-Marie de Montréal|s2\nE|e8|Organization|McGill University|s2,s7\nE|e9|Organization|Bell Canada|s3\nE|e10|Organization|Canadian Broadcasting Corporation|s3\nE|e11|Organization|Montreal Transit Commission|s8\nE|e12|Organization|Réseau de transport métropolitain|s11\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e4|s2\nR|WITHIN|e4|e5|s2\nR|EDUCATED_AT|e1|e6|s2\nR|EDUCATED_AT|e1|e7|s2\nR|EDUCATED_AT|e1|e8|s2\nR|WORKS_FOR|e1|e9|s3\nR|WORKS_FOR|e1|e10|s3\nR|WORKS_FOR|e1|e11|s8\nR|LOCATED_IN|e11|e3|s8",
+  "prompt_tokens": 1765,
+  "cached_tokens": 0,
+  "completion_tokens": 390,
+  "latency_ms": 2765,
+  "reported_cost_usd": 0.0020525,
+  "recorded_at": "2026-12-11T23:49:12.539716+00:00"
+}

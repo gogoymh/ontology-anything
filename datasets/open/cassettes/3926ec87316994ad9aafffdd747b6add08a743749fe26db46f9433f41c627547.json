@@ -1,0 +1,13 @@
+{
+  "key": "3926ec87316994ad9aafffdd747b6add08a743749fe26db46f9433f41c627547",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c9f41619f9c3d2fa3cfefdcbe25a5c55d24bea98f9e66e2803dabf17168c139",
+  "content": "Reasoning:\n- Entities: Rogaland County Municipality (Organization), Rogaland (Location), Norway (Location), Janne Johnsen (Person), Conservative Party (Organization), Terje Halleland (Person), Progress Party (Organization), Harald Thune (Person), Stavanger (Location).\n- Coreference: \"The county municipality\" and \"The administration\" refer to Rogaland County Municipality. \"The Governor\" refers to Harald Thune.\n- Geographic containment: Rogaland is WITHIN Norway. Stavanger is WITHIN Rogaland and Norway.\n- Organization locations: Rogaland County Municipality is LOCATED_IN Stavanger, Rogaland, and Norway.\n- Person roles: Janne Johnsen and Terje Halleland work for Rogaland County Municipality and their respective parties. Harald Thune works for Rogaland and the Government of Norway.\n\nOutput:\nE|Organization|Rogaland County Municipality\nE|Location|Rogaland\nE|Location|Norway\nE|Person|Janne Johnsen\nE|Organization|Conservative Party\nE|Person|Terje Halleland\nE|Organization|Progress Party\nE|Person|Harald Thune\nE|Location|Stavanger\nR|LOCATED_IN|Rogaland County Municipality|Rogaland\nR|LOCATED_IN|Rogaland County Municipality|Norway\nR|LOCATED_IN|Rogaland County Municipality|Stavanger\nR|WITHIN|Rogaland|Norway\nR|WITHIN|Stavanger|Rogaland\nR|WITHIN|Stavanger|Norway\nR|WORKS_FOR|Janne Johnsen|Rogaland County Municipality\nR|WORKS_FOR|Janne Johnsen|Conservative Party\nR|CITIZEN_OF|Janne Johnsen|Norway\nR|WORKS_FOR|Terje Halleland|Rogaland County Municipality\nR|WORKS_FOR|Terje Halleland|Progress Party\nR|CITIZEN_OF|Terje Halleland|Norway\nR|WORKS_FOR|Harald Thune|Rogaland\nR|CITIZEN_OF|Harald Thune|Norway",
+  "prompt_tokens": 1140,
+  "cached_tokens": 0,
+  "completion_tokens": 442,
+  "latency_ms": 3184,
+  "reported_cost_usd": 0.001896,
+  "recorded_at": "2026-12-10T12:18:07.547942+00:00"
+}

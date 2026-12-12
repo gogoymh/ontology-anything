@@ -1,0 +1,13 @@
+{
+  "key": "d27c5b187160a9c9936d351e59e855f4bad0b7ebf1864c8769641e4a18798334",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "485e9f6d60ca8e664536f9d5c8ba5ae7687566cd5e6b3731cfd4619e1046886b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo and the state of México\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez and Susupuato\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the west by Tiquicheo and Tzitzio.\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"}]}",
+  "prompt_tokens": 1252,
+  "cached_tokens": 0,
+  "completion_tokens": 384,
+  "latency_ms": 2637,
+  "reported_cost_usd": 0.001778,
+  "recorded_at": "2026-12-12T01:38:53.508584+00:00"
+}

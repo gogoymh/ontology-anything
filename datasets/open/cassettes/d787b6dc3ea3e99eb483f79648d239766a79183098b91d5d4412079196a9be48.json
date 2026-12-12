@@ -1,0 +1,13 @@
+{
+  "key": "d787b6dc3ea3e99eb483f79648d239766a79183098b91d5d4412079196a9be48",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "02bc83a25a6d0e88f624f55b1851146797df8bd5449493f2e21955111b8bf340",
+  "content": "E|e1|Person|Carl Gösta Björn Joachim von der Esch|s1,s2,s4,s5,s6,s7,s8,s9|alias=Esch;von der Esch\nE|e2|Location|Swedish|s1,s5\nE|e3|Organization|Riksdag|s1,s4\nE|e4|Organization|Uppsala University|s3\nE|e5|Organization|Christian Democrats|s4,s7|alias=Christian Democrat\nE|e6|Organization|Moderate Party|s4,s5\nE|e7|Person|Per Westerberg|s4\nE|e8|Organization|European Union|s5|alias=EU\nE|e9|Location|Sweden|s6\nE|e10|Organization|European Parliament|s6,s9\nE|e11|Organization|June List|s9\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1,s4,s7\nR|EDUCATED_AT|e1|e4|s2,s3\nR|WORKS_FOR|e1|e5|s4,s7\nR|WORKS_FOR|e1|e6|s4,s5\nR|WORKS_FOR|e7|e3|s4\nR|WITHIN|e10|e8|s6,s9\nR|WORKS_FOR|e1|e11|s9",
+  "prompt_tokens": 1737,
+  "cached_tokens": 0,
+  "completion_tokens": 348,
+  "latency_ms": 2474,
+  "reported_cost_usd": 0.0019125,
+  "recorded_at": "2026-12-09T15:01:40.686676+00:00"
+}

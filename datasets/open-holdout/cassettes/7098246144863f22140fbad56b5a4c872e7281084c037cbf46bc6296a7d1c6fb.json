@@ -1,0 +1,13 @@
+{
+  "key": "7098246144863f22140fbad56b5a4c872e7281084c037cbf46bc6296a7d1c6fb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5f6c7d666c0ac97c365abded7311e27917956d68b3eb19b8ccb41ef008f4d352",
+  "content": "E|e1|Location|Solingen|s1,s2,s4,s7,s8\nE|e2|Location|North Rhine-Westphalia|s1\nE|e3|Location|Germany|s1\nE|e4|Location|Bergisches Land|s2\nE|e5|Location|Ruhr|s2\nE|e6|Location|Wuppertal|s2\nE|e7|Organization|Rhineland|s3\nE|e8|Organization|Dreiturm|s4\nE|e9|Organization|DOVO|s4\nE|e10|Organization|Wüsthof|s4\nE|e11|Organization|Zwilling J. A. Henckels|s4,s5,s6\nE|e12|Organization|Böker|s6\nE|e13|Organization|Clauberg|s6\nE|e14|Organization|Eickhorn|s6\nE|e15|Organization|Carl Schmidt Sohn|s6\nE|e16|Location|Shotley Bridge|s8\nE|e17|Location|County Durham|s8\nE|e18|Location|England|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e1|e4|s2\nR|WITHIN|e6|e4|s2\nR|SUBSIDIARY_OF|e1|e7|s3\nR|LOCATED_IN|e8|e1|s4\nR|LOCATED_IN|e9|e1|s4\nR|LOCATED_IN|e10|e1|s4\nR|LOCATED_IN|e11|e1|s4,s5,s6\nR|LOCATED_IN|e12|e1|s6\nR|LOCATED_IN|e13|e1|s6\nR|LOCATED_IN|e14|e1|s6\nR|LOCATED_IN|e15|e1|s6\nR|WITHIN|e16|e17|s8\nR|WITHIN|e17|e18|s8",
+  "prompt_tokens": 1674,
+  "cached_tokens": 0,
+  "completion_tokens": 525,
+  "latency_ms": 3984,
+  "reported_cost_usd": 0.002412,
+  "recorded_at": "2026-12-11T23:48:41.977402+00:00"
+}

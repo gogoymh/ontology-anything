@@ -1,0 +1,13 @@
+{
+  "key": "e574180d297f955209e7c1fa85e59194984847412b0bf884c9088eabfeb3807e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b6295b216f2ae2bcbbcd3e6f8df1e702c251cff77365323790c421899adf0594",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"최운정\",\"properties\":{},\"aliases\":[],\"evidence\":\"최운정은\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"LPGA\",\"properties\":{},\"aliases\":[],\"evidence\":\"LPGA\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"장하나\",\"properties\":{},\"aliases\":[],\"evidence\":\"장하나를\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"신동빈\",\"properties\":{},\"aliases\":[],\"evidence\":\"신동빈 회장이\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"롯데그룹\",\"properties\":{},\"aliases\":[],\"evidence\":\"롯데그룹\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"저우쉰\",\"properties\":{},\"aliases\":[],\"evidence\":\"저우쉰과\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"탕웨이\",\"properties\":{},\"aliases\":[],\"evidence\":\"탕웨이\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1411,
+  "cached_tokens": 0,
+  "completion_tokens": 227,
+  "latency_ms": 2267,
+  "reported_cost_usd": 0.0013865,
+  "recorded_at": "2026-12-12T01:08:27.874855+00:00"
+}

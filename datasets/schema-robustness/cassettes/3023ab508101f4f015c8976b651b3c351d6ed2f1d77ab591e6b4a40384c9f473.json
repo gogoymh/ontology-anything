@@ -1,0 +1,13 @@
+{
+  "key": "3023ab508101f4f015c8976b651b3c351d6ed2f1d77ab591e6b4a40384c9f473",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1b5e3d2bb3edf2eeb7e7a5e54a081487c0578e5534783aeeaae828a60e9d1be6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"James L. Brooks\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"Al Jean\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Price\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"Matt Groening\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\", or simply The Longest Daycare, is a 2012 American traditionally animated 3D comedy short film\"}]}",
+  "prompt_tokens": 1485,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 19385,
+  "reported_cost_usd": 0.0018705,
+  "recorded_at": "2026-12-12T02:07:25.711845+00:00"
+}

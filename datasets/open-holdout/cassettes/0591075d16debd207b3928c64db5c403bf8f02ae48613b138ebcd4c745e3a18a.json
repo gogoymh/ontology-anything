@@ -1,0 +1,13 @@
+{
+  "key": "0591075d16debd207b3928c64db5c403bf8f02ae48613b138ebcd4c745e3a18a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a295449a06e47c3b3c3caad98140d918a1f67ab6e36bf23566a81a1d2a184fb1",
+  "content": "E|Location|New Orleans\nE|Person|Newman\nE|Organization|American Conservatory Theater\nE|Location|San Francisco\nE|Organization|Mark Taper Forum\nE|Location|Los Angeles\nE|Organization|Brooklyn Academy of Music Repertory Company\nE|Location|New York City\nR|LOCATED_IN|American Conservatory Theater|San Francisco\nR|LOCATED_IN|Mark Taper Forum|Los Angeles\nR|LOCATED_IN|Brooklyn Academy of Music Repertory Company|New York City\nE|Person|Cliff Bruner\nE|Person|Moon Mullican\nE|Person|Milton Brown\nE|Person|Adolph Hofner\nE|Organization|The Police\nE|Organization|Rock and Roll Hall of Fame\nE|Organization|Rolling Stone",
+  "prompt_tokens": 1042,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 2320,
+  "reported_cost_usd": 0.001031,
+  "recorded_at": "2026-12-11T23:52:19.652176+00:00"
+}

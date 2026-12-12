@@ -1,0 +1,13 @@
+{
+  "key": "969a6d6f6949709c6a13ce1029d192330f0eeca409e14b9f731ace420cb11552",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a33d94ca31732fdc61de49baed76b4c8df3ea58ff66b355579f2e0bfb403081",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"미디어워치\",\"properties\":{},\"aliases\":[],\"evidence\":\"미디어워치\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"뉴욕주\",\"properties\":{},\"aliases\":[],\"evidence\":\"뉴욕주\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"부산시\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산시\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"사하구\",\"properties\":{},\"aliases\":[],\"evidence\":\"사하구\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"하단동\",\"properties\":{},\"aliases\":[],\"evidence\":\"하단동\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"산타바바라\",\"properties\":{},\"aliases\":[],\"evidence\":\"산타바바라\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"USA투데이\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA투데이\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1288,
+  "cached_tokens": 0,
+  "completion_tokens": 306,
+  "latency_ms": 2624,
+  "reported_cost_usd": 0.001562,
+  "recorded_at": "2026-12-12T01:42:00.251994+00:00"
+}

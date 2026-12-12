@@ -1,0 +1,13 @@
+{
+  "key": "9cda758f7b687cf8083cdfa073f39c56bc3e4e950430976e24cd65637d1214c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "286a45f98d1cb21f5e2f375d456b7ad2af98fba431d9aff5524ad03e40973b16",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Queensland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Queensland's Gold Coast\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Gold Coast\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gold Coast\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Baez\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baez again parted ways with a record label when she moved to CBS Records\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"CBS Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"CBS Records\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"New York\",\"properties\":{},\"aliases\":[],\"evidence\":\"New York\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"San Francisco\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Francisco\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"U.S.\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S.\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{        }        }    ,{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{        }        }    ]}",
+  "prompt_tokens": 1565,
+  "cached_tokens": 0,
+  "completion_tokens": 273,
+  "latency_ms": 2862,
+  "reported_cost_usd": 0.0016015,
+  "recorded_at": "2026-12-12T01:24:04.929636+00:00"
+}

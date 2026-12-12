@@ -1,0 +1,13 @@
+{
+  "key": "7c942ddf577ef0e49b53a8ebf4eb48f3fd2a8236ce463784ec53c312e645104c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "70b8cfaa9bd7004eef605883963490a68807c4a325d78140c644f6bb0d52bfba",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Katha Pollitt\",\"properties\":{},\"aliases\":[],\"evidence\":\"reviewer Katha Pollitt\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"The Nation\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Nation\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"United States Conference of Catholic Bishops\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Conference of Catholic Bishops\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Iceland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Iceland\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"H. Rider Haggard\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. Rider Haggard\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Donald Spoto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donald Spoto\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Roger Ebert\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roger Ebert\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1411,
+  "cached_tokens": 0,
+  "completion_tokens": 231,
+  "latency_ms": 2161,
+  "reported_cost_usd": 0.0013985,
+  "recorded_at": "2026-12-12T01:33:14.252617+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4083cec3032afebabe99e7c326a306f92488c32b052970b1103aede3635f9064",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a377da9a86f2a37e26e53ed76c6fd0d0bcf24e129026c30ac094c1ce7551e5b2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Vapormax\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vapormax è un singolo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1455,
+  "cached_tokens": 0,
+  "completion_tokens": 117,
+  "latency_ms": 4193,
+  "reported_cost_usd": 0.0010785,
+  "recorded_at": "2026-12-12T02:01:52.734908+00:00"
+}

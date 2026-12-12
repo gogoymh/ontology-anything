@@ -1,0 +1,13 @@
+{
+  "key": "a274e550cc7a598d186cc80bf1549b16c119b4bf106c7d5123f64143a58ee25b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fa09322de298ea33ec37b5adb8f896221f8438ec1f3622d8d78e44acb1f6e9e8",
+  "content": "E|Organization|LIBRA\nE|Location|Croatia\nE|Organization|Social Democratic Party of Croatia|SDP\nE|Organization|Istrian Democratic Assembly|IDS\nE|Organization|Liberal Party|LS\nR|SUBSIDIARY_OF|LIBRA|Social Democratic Party of Croatia\nR|SUBSIDIARY_OF|LIBRA|Istrian Democratic Assembly\nR|SUBSIDIARY_OF|LIBRA|Liberal Party\nR|LOCATED_IN|Social Democratic Party of Croatia|Croatia\nE|Location|Canada\nE|Organization|Conservative Party of Canada\nE|Organization|Progressive Conservative parties\nE|Organization|Progressive Conservative Party of Canada\nE|Organization|Reform Party of Canada\nE|Organization|Canadian Alliance\nE|Location|Canada\nR|LOCATED_IN|Conservative Party of Canada|Canada\nR|LOCATED_IN|Progressive Conservative Party of Canada|Canada\nR|LOCATED_IN|Reform Party of Canada|Canada\nE|Organization|BPF Party\nE|Organization|Belarusian Christian Democracy\nE|Organization|Social Democratic Party (Assembly)\nE|Organization|Za svabodu\nE|Organization|Belarusian Green Party\nE|Organization|Belarusian Liberal Party of Freedom and Progress\nE|Organization|Trade Union of Electric Industry\nE|Location|Flemish Community\nE|Location|Belgium\nE|Organization|Open Vlaamse Liberalen en Democraten|VLD\nE|Location|French Community\nE|Organization|Liberal Reformist Party\nE|Organization|Parti des Réformes et des Libertés de Wallonie\nE|Organization|Mouvement Réformateur\nR|WITHIN|Flemish Community|Belgium\nR|LOCATED_IN|Open Vlaamse Liberalen en Democraten|Flemish Community\nR|LOCATED_IN|Liberal Reformist Party|French Community\nR|LOCATED_IN|Parti des Réformes et des Libertés de Wallonie|French Community\nR|LOCATED_IN|Mouvement Réformateur|French Community\nE|Organization|PRL\nE|Organization|Partei für Freiheit und Fortschritt|PFF\nE|Location|East Cantons\nE|Organization|Democratic Front of Francophones|FDF\nE|Organization|Mouvement des Citoyens pour le Changement|MCC\nE|Organization|Mouvement Réformateur|MR\nR|LOCATED_IN|Partei für Freiheit und Fortschritt|East Cantons\nR|SUBSIDIARY_OF|PRL|Mouvement Réformateur\nR|SUBSIDIARY_OF|Partei für Freiheit und Fortschritt|Mouvement Réformateur\nR|SUBSIDIARY_OF|Democratic Front of Francophones|Mouvement Réformateur\nR|SUBSIDIARY_OF|Mouvement des Citoyens pour le Changement|Mouvement Réformateur",
+  "prompt_tokens": 1146,
+  "cached_tokens": 0,
+  "completion_tokens": 610,
+  "latency_ms": 3796,
+  "reported_cost_usd": 0.002403,
+  "recorded_at": "2026-12-09T15:02:18.697968+00:00"
+}

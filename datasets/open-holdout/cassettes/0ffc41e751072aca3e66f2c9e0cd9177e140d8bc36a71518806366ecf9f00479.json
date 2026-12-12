@@ -1,0 +1,13 @@
+{
+  "key": "0ffc41e751072aca3e66f2c9e0cd9177e140d8bc36a71518806366ecf9f00479",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e48104d92a6bc6f378063439feea347371a05c510bb989780d1fc5f00e087c4a",
+  "content": "Reasoning:\n- Entities: China (Location), People's Republic of China (Location, alias P.R.C.; PRC), PRC government (Organization), Mosuo people (Organization/Group), Nakhi (Organization/Group), Mongols (Location/Nationality), Taiwan (Location), Republic of China (Location), Hong Kong (Location), Macau (Location), mainland China (Location).\n- \"PRC government\" is an organization located in the \"People's Republic of China\".\n- \"Mosuo people\" and \"Nakhi\" are treated as ethnic organizations/groups in this context.\n- \"Mongols\" is a nationality/location entity.\n- Geographic containment: Hong Kong and Macau are within the P.R.C. (S9-S10). Taiwan is under the Republic of China (S7).\n- \"They\" in S6 refers to Mosuo people.\n\nOutput:\nE|Location|China\nE|Location|People's Republic of China|P.R.C.; PRC\nE|Organization|PRC government\nE|Organization|Mosuo people\nE|Organization|Nakhi\nE|Location|Mongols\nE|Location|Taiwan\nE|Location|Republic of China\nE|Location|Hong Kong\nE|Location|Macau\nE|Location|mainland China\nR|LOCATED_IN|PRC government|People's Republic of China\nR|WITHIN|Hong Kong|People's Republic of China\nR|WITHIN|Macau|People's Republic of China\nR|WITHIN|Taiwan|Republic of China\nR|WITHIN|mainland China|People's Republic of China",
+  "prompt_tokens": 1184,
+  "cached_tokens": 0,
+  "completion_tokens": 356,
+  "latency_ms": 3278,
+  "reported_cost_usd": 0.00166,
+  "recorded_at": "2026-12-11T23:49:04.647883+00:00"
+}

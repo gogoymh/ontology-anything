@@ -802,7 +802,7 @@ fn fake_openrouter() -> (
                             "properties": {"ticket_id": ticket, "priority": prio, "hours": "3.5 h"}, "evidence": format!("Ticket {ticket}")}));
                         ents.push(serde_json::json!({"id": "e", "type": "Engineer", "name": eng, "evidence": eng}));
                         rels.push(serde_json::json!({"type": "ASSIGNED_TO", "source_id": "t", "target_id": "e",
-                            "properties": {"since": "May 2, 2024"}, "evidence": format!("is assigned to {eng}")}));
+                            "properties": {"since": "May 2, 2024"}, "evidence": format!("Ticket {ticket} is assigned to {eng}")}));
                     }
                     let content =
                         serde_json::json!({"entities": ents, "relations": rels}).to_string();

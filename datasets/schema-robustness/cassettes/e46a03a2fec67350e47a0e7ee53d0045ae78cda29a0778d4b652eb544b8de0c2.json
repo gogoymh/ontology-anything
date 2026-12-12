@@ -1,0 +1,13 @@
+{
+  "key": "e46a03a2fec67350e47a0e7ee53d0045ae78cda29a0778d4b652eb544b8de0c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9401ffd3ffbd3daf15d7fb8f68364abe4a37468d0821171f28b536cbc62780f6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"루뱅대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"루뱅대학\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"벨기에\",\"properties\":{},\"aliases\":[],\"evidence\":\"벨기에\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"프랑크 베옌스\",\"properties\":{},\"aliases\":[],\"evidence\":\"프랑크 베옌스\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"인디펜던트\",\"properties\":{},\"aliases\":[],\"evidence\":\"인디펜던트\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"영국\",\"properties\":{},\"aliases\":[],\"evidence\":\"영국\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"케리\",\"properties\":{},\"aliases\":[],\"evidence\":\"케리\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"워싱턴DC\",\"properties\":{},\"aliases\":[],\"evidence\":\"워싱턴DC\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"국무부\",\"properties\":{},\"aliases\":[],\"evidence\":\"국무부\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"윤병세\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤병세\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"외교부\",\"properties\":{},\"aliases\":[],\"evidence\":\"외교부\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"최세윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"최세윤\"},{\"id\":\"e12\",\"type\":\"Human\",\"name\":\"브라이언 키니\",\"properties\":{},\"aliases\":[],\"evidence\":\"브라이언 키니\"},{\"id\":\"e13\",\"type\":\"Place\",\"name\":\"교토\",\"properties\":{},\"aliases\":[],\"evidence\":\"교토\"},{\"id\":\"e14\",\"type\":\"Place\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"MEMBER_OF\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"properties\":{}  },{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"properties\":{}  },{\"type\":\"MEMBER_OF\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"properties\":{}  },{\"type\":\"CONTAINED_IN\",\"source_id\":\"e13\",\"target_id\":\"e14\",\"properties\":{}  }]}",
+  "prompt_tokens": 1457,
+  "cached_tokens": 0,
+  "completion_tokens": 596,
+  "latency_ms": 4726,
+  "reported_cost_usd": 0.0025165,
+  "recorded_at": "2026-12-12T01:08:34.702698+00:00"
+}

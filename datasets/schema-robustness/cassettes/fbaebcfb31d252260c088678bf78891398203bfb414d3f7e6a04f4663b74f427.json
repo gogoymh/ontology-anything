@@ -1,0 +1,13 @@
+{
+  "key": "fbaebcfb31d252260c088678bf78891398203bfb414d3f7e6a04f4663b74f427",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2c54633fb8add3bc2d85151f8769593772e12a79732d5f3edcf52bdfdbf01c24",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"C. Tangana\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper colombiano C. Tangana\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"colombiano\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Neo Pistea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neo Pistea\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"citizen_of\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1201,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2216,
+  "reported_cost_usd": 0.0012005,
+  "recorded_at": "2026-12-12T01:35:28.277847+00:00"
+}

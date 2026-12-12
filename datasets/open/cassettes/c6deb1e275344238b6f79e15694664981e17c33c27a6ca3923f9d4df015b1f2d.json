@@ -1,0 +1,13 @@
+{
+  "key": "c6deb1e275344238b6f79e15694664981e17c33c27a6ca3923f9d4df015b1f2d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f89a374d98601cffb692733570cd5e98c5c64e9a83521ab888e22de6ec8f11c",
+  "content": "-E|E6\n-E|E9\n+E|n1|Location|Lindi Regions|s6\n+E|n2|Location|Dodoma Regions|s6\n+R|WITHIN|E4|E2|s1,s6\n+R|WITHIN|E5|E2|s1,s6\n+R|WITHIN|n1|E2|s1,s6\n+R|WITHIN|E7|E2|s1,s6\n+R|WITHIN|E8|E2|s1,s6\n+R|WITHIN|n2|E2|s1,s6\n+R|WORKS_FOR|E10|E1|s7,s8",
+  "prompt_tokens": 1414,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 1885,
+  "reported_cost_usd": 0.001214,
+  "recorded_at": "2026-12-09T15:01:01.767706+00:00"
+}

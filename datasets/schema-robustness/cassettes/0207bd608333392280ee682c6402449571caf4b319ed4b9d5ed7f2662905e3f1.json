@@ -1,0 +1,13 @@
+{
+  "key": "0207bd608333392280ee682c6402449571caf4b319ed4b9d5ed7f2662905e3f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1ca1a1d3392c221305ef010bf8c75ded0d1e84ae1f1eb9b5b160bba28a895bda",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"LIGO Scientific Collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Virgo interferometer collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Frederika Theodora Ernestina Camper\",\"properties\":{},\"aliases\":[],\"evidence\":\"Frederika Theodora Ernestina Camper (1799-1834)\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Klein Lankum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Klein Lankum\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Georges Cuvier\",\"properties\":{},\"aliases\":[],\"evidence\":\"Georges Cuvier\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Humphry Davy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Humphry Davy\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"born_in\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"she married in Klein Lankum\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Georges Cuvier in France\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Humphry Davy in England\",\"properties\":{}}]}",
+  "prompt_tokens": 1446,
+  "cached_tokens": 0,
+  "completion_tokens": 350,
+  "latency_ms": 2502,
+  "reported_cost_usd": 0.001773,
+  "recorded_at": "2026-12-12T01:33:00.976359+00:00"
+}

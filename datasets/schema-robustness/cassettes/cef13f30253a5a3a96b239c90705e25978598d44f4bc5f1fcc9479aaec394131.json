@@ -1,0 +1,13 @@
+{
+  "key": "cef13f30253a5a3a96b239c90705e25978598d44f4bc5f1fcc9479aaec394131",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f5ecb496b18bdc1cbf52fdd761cba9d15db5e878fa4f24346094623fe96204c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"John Galsworthy\",\"properties\":{},\"aliases\":[],\"evidence\":\"English author John Galsworthy\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"English\",\"properties\":{},\"aliases\":[],\"evidence\":\"English\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Ansgar\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ansgar was later declared Patron of Scandinavia\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Sweden\",\"properties\":{},\"aliases\":[],\"evidence\":\"missionary in Sweden\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Scandinavia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Patron of Scandinavia\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Dickens\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dickens moved into Tavistock House\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Truffaut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Truffaut is admired among other filmmakers\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Haruki Murakami\",\"properties\":{},\"aliases\":[],\"evidence\":\"novelist Haruki Murakami\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"English author John Galsworthy\"}]}",
+  "prompt_tokens": 1422,
+  "cached_tokens": 0,
+  "completion_tokens": 275,
+  "latency_ms": 2511,
+  "reported_cost_usd": 0.001536,
+  "recorded_at": "2026-12-12T01:11:54.101483+00:00"
+}

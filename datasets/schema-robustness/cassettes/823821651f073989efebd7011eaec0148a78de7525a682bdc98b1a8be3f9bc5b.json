@@ -1,0 +1,13 @@
+{
+  "key": "823821651f073989efebd7011eaec0148a78de7525a682bdc98b1a8be3f9bc5b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d902f8ffc2b9ead20920e8e9f497e062a97586d823b661d7998875eeef42954b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"RuneScape\",\"properties\":{},\"aliases\":[],\"evidence\":\"RuneScape ist ein Massively Multiplayer Online Role-Playing Game (MMORPG) des Unternehmens Jagex.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Jagex\",\"properties\":{},\"aliases\":[],\"evidence\":\"RuneScape ist ein Massively Multiplayer Online Role-Playing Game (MMORPG) des Unternehmens Jagex.\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1644,
+  "cached_tokens": 0,
+  "completion_tokens": 130,
+  "latency_ms": 2017,
+  "reported_cost_usd": 0.001212,
+  "recorded_at": "2026-12-12T01:55:38.434524+00:00"
+}

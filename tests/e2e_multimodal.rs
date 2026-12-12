@@ -57,6 +57,9 @@ fn sample_schema() -> OntologySchema {
     OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".to_string(),
                 description: Some("Team member".to_string()),
                 properties: person_props,
@@ -64,6 +67,9 @@ fn sample_schema() -> OntologySchema {
                 synonyms: vec!["인물".to_string()],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Project".to_string(),
                 description: Some("Software project".to_string()),
                 properties: project_props,
@@ -72,6 +78,9 @@ fn sample_schema() -> OntologySchema {
             },
         ],
         relation_types: vec![RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "DESIGNS".to_string(),
             description: Some("Person designs Project".to_string()),
             source: "Person".to_string(),

@@ -1,0 +1,13 @@
+{
+  "key": "25db8a94787328975849efbdd4a5f7d053f03f1427e30c38a84b1259e819dc85",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9551eb7e1f045ab927b3bc66dbb5fe13372b9748ef2e4f76060221ea861b43f6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Partido Conservador Colombiano\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Biblioteca y el Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biblioteca y el Museo Nacional\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1347,
+  "cached_tokens": 0,
+  "completion_tokens": 375,
+  "latency_ms": 3089,
+  "reported_cost_usd": 0.0017985,
+  "recorded_at": "2026-12-12T01:34:25.605849+00:00"
+}

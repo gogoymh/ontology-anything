@@ -1,0 +1,13 @@
+{
+  "key": "4951be5b9390417a2b316cd380220df7fcb1ee6c45d193025155ab51e1a95682",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3931e619fa9bd69d6c86c492281fd5db0ae2d1f3b23d6a354f649f970c57bb65",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[\"Swedish Academy\"],\"evidence\":\"瑞典学院（瑞典语：）由瑞典国王古斯塔夫三世于1786年创立\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"古斯塔夫三世\",\"properties\":{},\"aliases\":[\"Gustav III\"],\"evidence\":\"瑞典国王古斯塔夫三世\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"瑞典\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典国王\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"法兰西学术院\",\"properties\":{},\"aliases\":[\"Académie Française\"],\"evidence\":\"瑞典学院参照法兰西学术院模式\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1320,
+  "cached_tokens": 0,
+  "completion_tokens": 219,
+  "latency_ms": 2522,
+  "reported_cost_usd": 0.001317,
+  "recorded_at": "2026-12-12T01:02:55.578607+00:00"
+}

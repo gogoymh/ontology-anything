@@ -1,0 +1,13 @@
+{
+  "key": "c4f18b9a50c4c851e064ce65662ad8cfd4d4e446b3d9a0a65ff59e1bdb7f4ed2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e7caa8c9fa139cce615c0663c1f563a7b4dae1eee7ec71e9174e0da541ce212e",
+  "content": "Reasoning:\nThe sentence mentions the person Usher and several organizations (Grammy Awards, Billboard Music Awards, BET Awards). However, the awards are events/accolades, and there are no explicit relations like WORKS_FOR or LOCATED_IN defined in the schema for these entities in this context.\n\nOutput:\nE|Person|Usher\nE|Organization|Grammy Awards\nE|Organization|Billboard Music Awards\nE|Organization|BET Awards",
+  "prompt_tokens": 965,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 1698,
+  "reported_cost_usd": 0.0007675,
+  "recorded_at": "2026-12-11T23:52:07.502801+00:00"
+}

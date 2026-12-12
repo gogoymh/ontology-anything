@@ -1,0 +1,13 @@
+{
+  "key": "650ab9eb7d6873a407dc2467dbf90aed28255b36ba98d7c0984c5168954e103b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1b94efff1ddff39ab3b53ce8f5b98ce4b0591bfdec74f597518b120c83af501d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Arcade Fire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[\"Canadian\"],\"evidence\":\"Canadian\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"US\",\"properties\":{},\"aliases\":[],\"evidence\":\"US\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Win Butler\",\"properties\":{},\"aliases\":[\"Win\"],\"evidence\":\"Win's Scrapbook\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"Merge Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Merge Records\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Mathieu Samaille\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mathieu Samaille\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Olivier Groulx\",\"properties\":{},\"aliases\":[],\"evidence\":\"Olivier Groulx\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Tracy Maurice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tracy Maurice\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Vincent Morisset\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vincent Morisset\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"Win's Scrapbook\"}]}",
+  "prompt_tokens": 1371,
+  "cached_tokens": 0,
+  "completion_tokens": 339,
+  "latency_ms": 3210,
+  "reported_cost_usd": 0.0017025,
+  "recorded_at": "2026-12-12T01:08:08.196982+00:00"
+}

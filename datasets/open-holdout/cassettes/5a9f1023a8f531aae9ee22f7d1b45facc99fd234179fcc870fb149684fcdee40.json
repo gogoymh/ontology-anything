@@ -1,0 +1,13 @@
+{
+  "key": "5a9f1023a8f531aae9ee22f7d1b45facc99fd234179fcc870fb149684fcdee40",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0c265c4b5fe3534cf797d1b365c6cc52571d59ae3098cf48228044452a7992af",
+  "content": "E|e1|Location|Lavaca Bay|s1,s2,s3,s5,s6,s7\nE|e2|Location|Matagorda Bay|s1,s3\nE|e3|Location|Calhoun County|s1\nE|e4|Location|Texas|s1\nE|e5|Location|United States|s1\nE|e6|Location|Port Lavaca|s2,s6\nE|e7|Location|Point Comfort|s2,s6\nE|e8|Location|Linnville|s3\nE|e9|Location|Indianola|s3\nE|e10|Location|Olivia|s4\nE|e11|Location|Alamo Beach|s4\nE|e12|Location|Magnolia Beach|s4\nE|e13|Location|Corpus Christi|s5\nE|e14|Location|Houston|s5\nE|e15|Location|San Antonio|s5\nE|e16|Organization|Alcoa|s6,s7\nR|WITHIN|e1|e2|s1\nR|WITHIN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e6|e1|s2\nR|WITHIN|e7|e1|s2\nR|WITHIN|e8|e1|s3\nR|WITHIN|e9|e1|s3\nR|LOCATED_IN|e16|e7|s6",
+  "prompt_tokens": 1660,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 2705,
+  "reported_cost_usd": 0.001958,
+  "recorded_at": "2026-12-11T23:47:47.367926+00:00"
+}

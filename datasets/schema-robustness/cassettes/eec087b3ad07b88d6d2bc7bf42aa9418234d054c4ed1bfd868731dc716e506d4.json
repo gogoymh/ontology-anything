@@ -1,0 +1,13 @@
+{
+  "key": "eec087b3ad07b88d6d2bc7bf42aa9418234d054c4ed1bfd868731dc716e506d4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9a8342f96802676d86082c0cbda3cc266930ced6b5e1796b47100224f5b7da5f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Perrea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Perrea è un singolo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1452,
+  "cached_tokens": 0,
+  "completion_tokens": 113,
+  "latency_ms": 2205,
+  "reported_cost_usd": 0.001065,
+  "recorded_at": "2026-12-12T01:58:52.204387+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6f54466a0326a2f366f1e910021c0d2fdbfe435453bd94a9fff12a566ae1957e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ac5740ccd008e448c98fd94d04d94c37626972376e86427ee4ddca6aa8d1ce11",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Rethink Robotics\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rethink Robotics\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Rodney Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rodney Brooks\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"iRobot\",\"properties\":{},\"aliases\":[],\"evidence\":\"iRobot\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"Baxter\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baxter\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"Alexa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexa\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"Siri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Siri\"},{\"id\":\"e7\",\"type\":\"Product\",\"name\":\"Prova\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prova\"},{\"id\":\"e8\",\"type\":\"Product\",\"name\":\"Prolog\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prolog\"},{\"id\":\"e9\",\"type\":\"Product\",\"name\":\"Java\",\"properties\":{},\"aliases\":[],\"evidence\":\"Java\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Rethink Robotics-founded by Rodney Brooks\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Rodney Brooks, previously with iRobot\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Rethink Robotics...introduced Baxter\"}]}",
+  "prompt_tokens": 1588,
+  "cached_tokens": 0,
+  "completion_tokens": 337,
+  "latency_ms": 4644,
+  "reported_cost_usd": 0.001805,
+  "recorded_at": "2026-12-12T01:54:34.771264+00:00"
+}

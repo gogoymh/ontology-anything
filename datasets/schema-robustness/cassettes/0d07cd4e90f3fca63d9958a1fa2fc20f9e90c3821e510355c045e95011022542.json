@@ -1,0 +1,13 @@
+{
+  "key": "0d07cd4e90f3fca63d9958a1fa2fc20f9e90c3821e510355c045e95011022542",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2e68275e43cf24397a2babc59fa202d19e782574798023c72377b04d48cc6002",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }] }",
+  "prompt_tokens": 1414,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 2150,
+  "reported_cost_usd": 0.001214,
+  "recorded_at": "2026-12-12T01:08:28.364489+00:00"
+}

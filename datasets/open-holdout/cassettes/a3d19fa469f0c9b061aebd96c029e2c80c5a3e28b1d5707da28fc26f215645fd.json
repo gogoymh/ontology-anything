@@ -1,0 +1,13 @@
+{
+  "key": "a3d19fa469f0c9b061aebd96c029e2c80c5a3e28b1d5707da28fc26f215645fd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7f90f2e23bd1190115c179fd32bb6566161a093ee06afd3ecd334a155125fa8c",
+  "content": "Reasoning:\n- Entities: Google Chrome (Organization/Product - though primarily a product, it functions as a brand/entity here, but per schema, we focus on named Organizations like Google LLC, Microsoft, Adobe, etc.), Google LLC (Organization), Microsoft (Organization), Linux (Location/Platform - though often software, in this context it represents a target environment/region of the tech ecosystem, but strictly per schema, we focus on named Locations like Africa), macOS (Organization/Apple implied), iOS (Organization/Apple implied), Android (Organization/Google implied), Adobe (Organization), StatCounter (Organization), Africa (Location).\n- Coreference: \"It\" in S2, S9 and \"Its\" in S10 refer to Google Chrome. \"Google\" in S4 and S10 refers to Google LLC.\n- Geographic/Nationality: Africa is the only explicit geographic Location entity.\n- Relations: Google Chrome is developed by Google LLC (WORKS_FOR/SUBSIDIARY_OF context, but schema focuses on Person/Org). Google LLC is the parent entity.\n\nOutput:\nE|Organization|Google Chrome; Chrome\nE|Organization|Google LLC; Google\nE|Organization|Microsoft\nE|Organization|Adobe\nE|Organization|StatCounter\nE|Location|Africa\nE|Location|Windows\nE|Location|Linux\nE|Location|macOS\nE|Location|iOS\nE|Location|Android\nR|SUBSIDIARY_OF|Google Chrome|Google LLC\nR|LOCATED_IN|Google Chrome|Africa",
+  "prompt_tokens": 1240,
+  "cached_tokens": 0,
+  "completion_tokens": 326,
+  "latency_ms": 4092,
+  "reported_cost_usd": 0.001598,
+  "recorded_at": "2026-12-11T23:47:40.848569+00:00"
+}

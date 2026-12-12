@@ -40,6 +40,7 @@ impl ModelProvider for CountingProvider {
     async fn complete(&self, _req: CompletionRequest) -> Result<CompletionResponse> {
         self.calls.fetch_add(1, Ordering::SeqCst);
         Ok(CompletionResponse {
+            truncated: false,
             content: "NONE".to_string(),
             model_used: "mock/adv-v3".to_string(),
             prompt_tokens: 10,
@@ -119,6 +120,7 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
         let before = calls.load(Ordering::SeqCst);
         let doc = format!("{prefix}Clara quietly joined Zephyr Dynamics last spring.");
         let opts = ExtractionOptions {
+            base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,
             extraction_strategy: "grounded_v3".to_string(),

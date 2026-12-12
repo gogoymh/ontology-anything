@@ -1,0 +1,13 @@
+{
+  "key": "c14188e5565df4966b29af535b54c34dc7d4e84e64c89ac2eb772e70bdf28f5d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5d3e26c6b07fa7fd45fe5a91873f62bc3788be94041a88f0a494f7fc2c9e61c3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"SpaceX\",\"properties\":{},\"aliases\":[],\"evidence\":\"planned to be developed by SpaceX.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Mars\",\"properties\":{},\"aliases\":[],\"evidence\":\"missions to Mars and other destinations\"}],\"relations\":[{\"type\":\"설립자\",\"source_id\":\"e1\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1801,
+  "cached_tokens": 0,
+  "completion_tokens": 93,
+  "latency_ms": 1736,
+  "reported_cost_usd": 0.0011795,
+  "recorded_at": "2026-12-12T01:18:20.347623+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d4b5df318cf75ba411253f1603bf45bfaf4a0aeeab4ef19b08d3774c00528f4d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "643013cbee548d976c26e6de473cabbf4055fc1977c1f52f6784583a164706dd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"PARENT_OF\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1392,
+  "cached_tokens": 0,
+  "completion_tokens": 344,
+  "latency_ms": 73086,
+  "reported_cost_usd": 0.001728,
+  "recorded_at": "2026-12-12T02:08:41.678050+00:00"
+}

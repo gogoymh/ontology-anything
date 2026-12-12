@@ -1,0 +1,13 @@
+{
+  "key": "061f43502112fa4668ce01d42fe1fdaa1d10fc35f0e6b4a38dbd4331557a2232",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fe76a2f9d30d826e31cdcb57a3df3cf4d3fb67c7e8625d8c434549c795b220fa",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Mitchell\",\"properties\":{},\"aliases\":[\"Mitchell, Illinois\"],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Madison County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Illinois\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Mitchell School\",\"properties\":{},\"aliases\":[],\"evidence\":\"The lone school in the town is Mitchell School\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Luna Cafe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Also located in Mitchell is the Luna Cafe\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1373,
+  "cached_tokens": 0,
+  "completion_tokens": 288,
+  "latency_ms": 2183,
+  "reported_cost_usd": 0.0015505,
+  "recorded_at": "2026-12-12T01:28:48.924767+00:00"
+}

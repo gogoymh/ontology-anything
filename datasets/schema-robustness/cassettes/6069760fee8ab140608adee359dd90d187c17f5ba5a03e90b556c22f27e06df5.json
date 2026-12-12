@@ -1,0 +1,13 @@
+{
+  "key": "6069760fee8ab140608adee359dd90d187c17f5ba5a03e90b556c22f27e06df5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "774b8606370efa141f4cda2c38df125cdf53d0738075f25f97fc173d7be221a5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jirō Shiizaki\",\"properties\":{},\"aliases\":[\"Shiizaki Jirō\",\"Shiizaki\"],\"evidence\":\"Jirō Shiizaki (椎崎二郎,Shiizaki Jirō) (30 September 1911 – 15 August 1945) was a lieutenant colonel in the Imperial Japanese Army\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Imperial Japanese Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jirō Shiizaki ... was a lieutenant colonel in the Imperial Japanese Army\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Military Affairs Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"Military Affairs Bureau's War Affairs Section\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Japan\",\"properties\":{},\"aliases\":[],\"evidence\":\"the day the Emperor would declare Japan's surrender\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Kenji Hatanaka\",\"properties\":{},\"aliases\":[],\"evidence\":\"The coup was organized primarily by Major Kenji Hatanaka\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"First Imperial Guard Division\",\"properties\":{},\"aliases\":[],\"evidence\":\"the rebels, with the help of the First Imperial Guard Division\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Hirohito\",\"properties\":{},\"aliases\":[\"Emperor Hirohito\"],\"evidence\":\"held Emperor Hirohito under, essentially, house arrest\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Shizuichi Tanaka\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Shizuichi Tanaka, commander of the Eastern District Army\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Eastern District Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Shizuichi Tanaka, commander of the Eastern District Army\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1539,
+  "cached_tokens": 0,
+  "completion_tokens": 489,
+  "latency_ms": 3810,
+  "reported_cost_usd": 0.0022365,
+  "recorded_at": "2026-12-12T02:05:03.754821+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1685bc049aa4852ad36bc4de989dcf8d963aa44ee42f6c7e16bd6e1d359faf16",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "91f16d5067c64d03117f753d6b3176fe9f7c297f79d079bb3bf329946e8985a4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"레이디스코드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레이디스코드\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"영동고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"영동고속도로\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"신갈분기점\",\"properties\":{},\"aliases\":[],\"evidence\":\"신갈분기점\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"버거킹\",\"properties\":{},\"aliases\":[],\"evidence\":\"버거킹\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"정재영\",\"properties\":{},\"aliases\":[],\"evidence\":\"정재영\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"서울북부지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울북부지법\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"정호건\",\"properties\":{},\"aliases\":[],\"evidence\":\"정호건\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"강씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"강씨\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"김경도\",\"properties\":{},\"aliases\":[],\"evidence\":\"김경도\"},{\"id\":\"e11\",\"type\":\"장소\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e12\",\"type\":\"조직\",\"name\":\"길림신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"길림신문\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"서울북부지법 형사1부(정호건 부장판사)\"}]}",
+  "prompt_tokens": 1476,
+  "cached_tokens": 0,
+  "completion_tokens": 407,
+  "latency_ms": 4005,
+  "reported_cost_usd": 0.001959,
+  "recorded_at": "2026-12-12T01:22:53.740256+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "9fc99f12221172ff9c95a35308fad6f1b57fc4803848265c6963e058799ea43c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5b9abe3627fd65a8c99be18a04e3641a83f92d27c2ee34e457bc96a6ef40183c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"진해\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모(32)씨\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1404,
+  "cached_tokens": 0,
+  "completion_tokens": 285,
+  "latency_ms": 45933,
+  "reported_cost_usd": 0.001557,
+  "recorded_at": "2026-12-12T02:09:27.617344+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4a9132737e1db6ca6d57b34bdfbbabb559bd6ef5b83e11dff05d03f6fd721d96",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "65c2a81ca0050f3df289aa1a5538d8f4b83f98941b9a6dd2aa84f9de2b30643f",
+  "content": "E|e1|Location|China|s1\nE|e2|Location|People's Republic of China|s1,s4,s5,s10|alias=P.R.C.;PRC\nE|e3|Location|Taiwan|s7,s8\nE|e4|Organization|Republic of China|s7\nE|e5|Location|Hong Kong|s10,s11\nE|e6|Location|Macau|s10,s11\nE|e7|Location|mainland China|s10\nR|WITHIN|e5|e2|s1,s10\nR|WITHIN|e6|e2|s1,s10\nR|WITHIN|e7|e2|s1,s10",
+  "prompt_tokens": 1671,
+  "cached_tokens": 0,
+  "completion_tokens": 183,
+  "latency_ms": 1851,
+  "reported_cost_usd": 0.0013845,
+  "recorded_at": "2026-12-11T23:48:52.657361+00:00"
+}

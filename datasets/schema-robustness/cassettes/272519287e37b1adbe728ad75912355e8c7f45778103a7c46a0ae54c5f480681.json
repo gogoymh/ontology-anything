@@ -1,0 +1,13 @@
+{
+  "key": "272519287e37b1adbe728ad75912355e8c7f45778103a7c46a0ae54c5f480681",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bca3e1354ed011070bb2e3cce3e55bb07421ba85f226fe0a8fc563259454b277",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1106,
+  "cached_tokens": 0,
+  "completion_tokens": 90,
+  "latency_ms": 1813,
+  "reported_cost_usd": 0.000823,
+  "recorded_at": "2026-12-12T01:44:15.043692+00:00"
+}

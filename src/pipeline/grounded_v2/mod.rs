@@ -554,6 +554,7 @@ impl DocState {
         ctx.metrics.record_held(reason);
         debug!(kind, reason = reason.as_str(), name_hash = %short_hash(name), "fact held");
         self.held.push(HeldFact {
+            detail: None,
             kind: kind.to_string(),
             fact_type: ty.to_string(),
             name: name.to_string(),
@@ -1283,6 +1284,8 @@ impl ExtractionStrategy for GroundedV2Strategy {
         };
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: input.modality,
                 schema_mode: mode,
                 extraction_strategy: self.name().to_string(),
@@ -1317,7 +1320,7 @@ impl GroundedV2Strategy {
         ledger: &Mutex<Ledger>,
     ) -> Result<OntologySchema> {
         let sample = &input.chunks[0];
-        let req = CompletionRequest {
+        let req = CompletionRequest { max_tokens: None,
             modality: input.modality,
             system_prompt: "SCHEMA_INDUCTION: You are an ontology schema designer. Return a JSON ontology schema with \
                 `entity_types` (name, description, properties with type/required, keys) and `relation_types` \
@@ -1425,6 +1428,7 @@ impl GroundedV2Strategy {
                     ledger.lock().unwrap().cache_misses += 1;
                     ctx.metrics.record_chunk_cache(false);
                     let req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: compact::system_mapping(schema),
                         user_prompt: ask.clone(),
@@ -1737,6 +1741,7 @@ impl GroundedV2Strategy {
                     }
                 }
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: system.clone(),
                     user_prompt: user,
@@ -1979,6 +1984,7 @@ impl GroundedV2Strategy {
             .map(|i| {
                 let w = &work[i];
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality,
                     system_prompt: w.system.clone(),
                     user_prompt: w.user.clone(),
@@ -2141,6 +2147,7 @@ impl GroundedV2Strategy {
             user.push_str(&format!("{}|{}|{}|{}\n", n + 1, e.ty, e.name, ev));
         }
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: compact::system_escalate(schema),
             user_prompt: user,

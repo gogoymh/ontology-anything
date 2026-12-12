@@ -1,0 +1,13 @@
+{
+  "key": "fd7a79f07e85d0946046e677ad64b7914bf451a9b673a87ec8c8c25734c37850",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bbd1bfdfed9a01ead6d88ecaf4e6336653947fd8b513533f88fd025074bbf507",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Horacio Salinas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Horacio Salinas\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Inti-Illimani\",\"properties\":{},\"aliases\":[],\"evidence\":\"Inti-Illimani\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }  ,  {  \"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1264,
+  "cached_tokens": 0,
+  "completion_tokens": 125,
+  "latency_ms": 2167,
+  "reported_cost_usd": 0.001007,
+  "recorded_at": "2026-12-12T01:02:50.943989+00:00"
+}

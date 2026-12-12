@@ -1,0 +1,13 @@
+{
+  "key": "96b97d5fc53e2d586772b08a620b26c10584f59a65578e92cb4baad281e6bb75",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "e3f3438d334bb7b1a264409bc62cfeac15fd7ac40aa84fb097dbc9d433fae387",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"C. Tangana\",\"properties\":{},\"aliases\":[],\"evidence\":\"5 Stars è un singolo del rapper colombiano C. Tangana\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"5 Stars è un singolo del rapper argentino Duki\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Neo Pistea\",\"properties\":{},\"aliases\":[],\"evidence\":\"5 Stars è un singolo di Neo Pistea\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"5 Stars\",\"properties\":{\"published_on\":\"2019-11-20\"},\"aliases\":[],\"evidence\":\"5 Stars è un singolo... pubblicato il 20 novembre 2019.\"}],\"relations\":[{\"type\":\"FOUNDED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{},\"evidence\":\"5 Stars è un singolo del rapper colombiano C. Tangana\"},{\"type\":\"FOUNDED\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"5 Stars è un singolo del rapper argentino Duki\"},{\"type\":\"FOUNDED\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{},\"evidence\":\"5 Stars è un singolo di Neo Pistea\"}]}",
+  "prompt_tokens": 950,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 3693,
+  "reported_cost_usd": 0.0003147,
+  "recorded_at": "2026-12-12T03:09:58.439615+00:00"
+}

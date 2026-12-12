@@ -1,0 +1,13 @@
+{
+  "key": "4826e34d2815c2441aa43a97bf92fd43f79babfe68aeececf950b83882d1c4f7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d652b6437248086c34e4ba6517a88a9b454bfdd353f1ee61315132cb6beb0f42",
+  "content": "Reasoning:\n- Entities: Altsys Corporation (Organization), Texas (Location), James R. Von Ehr II (Person), Apple (Organization), Macintosh (Organization/Platform - treated as Org for developer context), NeXT (Organization), Aldus Corporation (Organization), Adobe (Organization), Macromedia (Organization), Microsoft (Organization).\n- Coreference: \"It\" in S3 and S9 refers to Altsys Corporation and its products; \"Von Ehr\" in S13 refers to James R. Von Ehr II.\n- Geographic/Org relations: Altsys is based in Texas. James R. Von Ehr II founded Altsys. Altsys was acquired by Macromedia (Subsidiary). Aldus was acquired by Adobe. Von Ehr worked for Macromedia.\n\nOutput:\nE|Organization|Altsys Corporation; Altsys\nE|Location|Texas\nE|Person|James R. Von Ehr II; Von Ehr\nE|Organization|Apple\nE|Organization|Macintosh\nE|Organization|NeXT\nE|Organization|Aldus Corporation; Aldus\nE|Organization|Adobe\nE|Organization|Microsoft\nE|Organization|Macromedia\nR|LOCATED_IN|Altsys Corporation|Texas\nR|FOUNDED_BY|Altsys Corporation|James R. Von Ehr II\nR|SUBSIDIARY_OF|Altsys Corporation|Macromedia\nR|SUBSIDIARY_OF|Aldus Corporation|Adobe\nR|WORKS_FOR|James R. Von Ehr II|Macromedia",
+  "prompt_tokens": 1223,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 3628,
+  "reported_cost_usd": 0.0016015,
+  "recorded_at": "2026-12-11T23:48:41.726903+00:00"
+}

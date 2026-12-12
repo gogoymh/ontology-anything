@@ -1,0 +1,13 @@
+{
+  "key": "860a988c678c65479760c8156dc29a127c8f2ab1c942fe67948a854bb705e255",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eefa2191a7cc29a412809271867d8dba2719bc53a18c01207dd192ffd3c792fc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Lemmon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academy Award for Best Supporting Actor for Lemmon\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"Lucian K. Truscott IV\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Led Zeppelin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Led Zeppelin II\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Village Voice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Village Voice\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Blue Cheer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Blue Cheer\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"Vanilla Fudge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vanilla Fudge\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Edmonton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmonton bidding for and being selected to host the 1983 Summer Universiade\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Academy of Country Music\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academy of Country Music (ACM)\"},{\"id\":\"e9\",\"type\":\"Institution\",\"name\":\"Country Music Association\",\"properties\":{},\"aliases\":[],\"evidence\":\"Country Music Association (CMA)\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"Marc Almond\",\"properties\":{},\"aliases\":[],\"evidence\":\"Marc Almond\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Donna Summer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donna Summer\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II for the Village Voice\"}]}",
+  "prompt_tokens": 1428,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 3006,
+  "reported_cost_usd": 0.001881,
+  "recorded_at": "2026-12-12T01:11:51.416988+00:00"
+}

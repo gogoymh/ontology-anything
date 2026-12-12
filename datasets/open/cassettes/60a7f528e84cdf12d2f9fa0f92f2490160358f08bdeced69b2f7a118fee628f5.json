@@ -1,0 +1,13 @@
+{
+  "key": "60a7f528e84cdf12d2f9fa0f92f2490160358f08bdeced69b2f7a118fee628f5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ed68debf8a8b5e44c838dbc00ef8893007a97de4ad96f995587ff3c1a64cdc4a",
+  "content": "Reasoning: Centre of Social Democrats (CDS) is a component (subsidiary) of the Union for French Democracy (UDF). The person (\"he\") is a member of CDS and later the Union for a Popular Movement.\n\nOutput:\nE|Organization|Centre of Social Democrats\nE|Organization|CDS\nE|Organization|Union for French Democracy\nE|Organization|UDF\nE|Organization|Union for a Popular Movement\nR|SUBSIDIARY_OF|Centre of Social Democrats|Union for French Democracy\nR|SUBSIDIARY_OF|CDS|Union for French Democracy",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 124,
+  "latency_ms": 1650,
+  "reported_cost_usd": 0.0008625,
+  "recorded_at": "2026-12-10T12:10:15.396419+00:00"
+}

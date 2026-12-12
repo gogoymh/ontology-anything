@@ -1,0 +1,13 @@
+{
+  "key": "e393a197218b2ef9b1d0a235134a1f6a1366d05cf6badf151836a16abffbbc1f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5cec3a32438da5be64a692d56c3d7e074d7d93ac7de41cc505f7c64b483229b7",
+  "content": "E|e1|Person|Aung San|s1\nE|e2|Location|Myanmar|s1,s3\nE|e3|Person|Khin Kyi|s1\nE|e4|Person|Aung San Suu Kyi|s1,s2,s5\nE|e5|Location|Yangon|s1,s2\nE|e6|Location|British|s1\nE|e7|Location|Burma|s1\nE|e8|Organization|National League for Democracy|s2\nE|e9|Person|Tin Oo|s2\nE|e10|Person|Kyi Maung|s2\nE|e11|Location|Asian|s3\nE|e12|Location|South Korea|s3\nE|e13|Location|Mongolia|s3\nE|e14|Location|Indonesia|s3\nE|e15|Location|US|s4|alias=American;United States\nE|e16|Organization|Republicans|s4\nE|e17|Person|Mitt Romney|s4\nE|e18|Organization|Democrats|s4\nE|e19|Person|Barack Obama|s4\nE|e20|Person|Michael Aris|s5\nE|e21|Person|Luc Besson|s5\nE|e22|Person|Michelle Yeoh|s5\nE|e23|Person|David Thewlis|s5\nR|BORN_IN|e4|e5|s1\nR|WITHIN|e5|e7|s1\nR|WORKS_FOR|e4|e8|s2\nR|WORKS_FOR|e9|e8|s2\nR|WORKS_FOR|e10|e8|s2\nR|WITHIN|e12|e11|s3\nR|WITHIN|e13|e11|s3\nR|WITHIN|e14|e11|s3\nR|CITIZEN_OF|e17|e15|s4\nR|CITIZEN_OF|e19|e15|s4\nR|WORKS_FOR|e17|e16|s4\nR|WORKS_FOR|e19|e18|s4",
+  "prompt_tokens": 1649,
+  "cached_tokens": 0,
+  "completion_tokens": 536,
+  "latency_ms": 4214,
+  "reported_cost_usd": 0.0024325,
+  "recorded_at": "2026-12-11T23:51:12.448510+00:00"
+}

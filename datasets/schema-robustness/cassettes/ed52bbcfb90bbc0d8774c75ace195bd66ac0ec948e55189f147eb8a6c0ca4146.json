@@ -1,0 +1,13 @@
+{
+  "key": "ed52bbcfb90bbc0d8774c75ace195bd66ac0ec948e55189f147eb8a6c0ca4146",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bf692e24e93b13f9a01e478026a48aad7bfbd1f29d43aaafd7029aa97638d7ef",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"FK Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Der FK Sluzk () ist ein Fußballverein\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"aus der weißrussischen Stadt Sluzk\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Weißrussland\",\"properties\":{},\"aliases\":[],\"evidence\":\"höchsten Spielklasse Weißrusslands\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }]}",
+  "prompt_tokens": 1117,
+  "cached_tokens": 0,
+  "completion_tokens": 161,
+  "latency_ms": 2212,
+  "reported_cost_usd": 0.0010415,
+  "recorded_at": "2026-12-12T01:44:06.170999+00:00"
+}

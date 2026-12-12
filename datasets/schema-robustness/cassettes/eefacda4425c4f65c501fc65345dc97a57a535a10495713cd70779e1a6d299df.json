@@ -1,0 +1,13 @@
+{
+  "key": "eefacda4425c4f65c501fc65345dc97a57a535a10495713cd70779e1a6d299df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5130ce2acde955346f3c09f39d6b308a679c016011cd4f97611b5b63a1c4621e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"LIGO Scientific Collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Virgo interferometer collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Frederika Theodora Ernestina Camper\",\"properties\":{},\"aliases\":[],\"evidence\":\"Frederika Theodora Ernestina Camper (1799-1834)\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Klein Lankum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Klein Lankum\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Georges Cuvier\",\"properties\":{},\"aliases\":[],\"evidence\":\"Georges Cuvier\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Humphry Davy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Humphry Davy\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"she married in Klein Lankum\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Georges Cuvier in France\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Humphry Davy in England\"}]}",
+  "prompt_tokens": 1503,
+  "cached_tokens": 0,
+  "completion_tokens": 338,
+  "latency_ms": 2676,
+  "reported_cost_usd": 0.0017655,
+  "recorded_at": "2026-12-12T01:11:40.980321+00:00"
+}

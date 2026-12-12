@@ -1,0 +1,13 @@
+{
+  "key": "7a34dd37912d7994c50053e35b7517160c6633e43cb2815ee5372b478e22ab8a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "24781f11a988a991a4d3b0d5afae3d0730fb993bb4d399f11bb158c69dd7e75f",
+  "content": "+E|n1|Location|Kansas City|s3\n+E|n2|Location|Los Angeles|s3\n+E|n3|Location|Orlando|s3\n+E|n4|Location|San Antonio|s3\n+E|n5|Location|Philadelphia|s1\n+R|WITHIN|n1|E2|s3\n+R|WITHIN|n2|E2|s3\n+R|WITHIN|n3|E2|s3\n+R|WITHIN|n4|E2|s3\n+R|WITHIN|n5|E2|s1\n+R|WITHIN|E10|E2|s6\n+R|LOCATED_IN|E3|n5|s1\n+R|LOCATED_IN|E5|n4|s3\n+R|LOCATED_IN|E6|n1|s3\n+R|LOCATED_IN|E7|n2|s3\n+R|LOCATED_IN|E8|n3|s3",
+  "prompt_tokens": 1513,
+  "cached_tokens": 0,
+  "completion_tokens": 243,
+  "latency_ms": 2061,
+  "reported_cost_usd": 0.0014855,
+  "recorded_at": "2026-12-09T15:01:12.390980+00:00"
+}

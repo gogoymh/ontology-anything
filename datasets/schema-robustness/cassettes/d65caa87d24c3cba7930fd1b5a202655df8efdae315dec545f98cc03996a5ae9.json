@@ -1,0 +1,13 @@
+{
+  "key": "d65caa87d24c3cba7930fd1b5a202655df8efdae315dec545f98cc03996a5ae9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bcbc2cee3b5367402e5990431ee2287ef44d24fdd801b88d33cf640f773a6864",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantante statunitense Arcángel\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Porto Rico\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"Stati Uniti\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna\"},{\"type\":\"citizen_of\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"type\":\"citizen_of\",\"source_id\":\"e3\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"type\":\"citizen_of\",\"source_id\":\"e4\",\"target_id\":\"e8\",\"evidence\":\"cantante statunitense Arcángel\"},{\"type\":\"citizen_of\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani Cosculluela\"},{\"type\":\"citizen_of\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"}]}",
+  "prompt_tokens": 1216,
+  "cached_tokens": 0,
+  "completion_tokens": 470,
+  "latency_ms": 3490,
+  "reported_cost_usd": 0.002018,
+  "recorded_at": "2026-12-12T01:35:28.613516+00:00"
+}

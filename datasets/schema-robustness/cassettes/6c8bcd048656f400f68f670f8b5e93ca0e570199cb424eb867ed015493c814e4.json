@@ -1,0 +1,13 @@
+{
+  "key": "6c8bcd048656f400f68f670f8b5e93ca0e570199cb424eb867ed015493c814e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "62a1d10594c4de7542627a0fac468f0a0596b4259c587237081ce8b4ef5a3a8f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke turned 65 in the spring of 1964\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Some managers in Europe\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That in the UK (formed in 1990)\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That in the UK\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e9\",\"type\":\"조직\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"formed East 17 in 1991\"},{\"id\":\"e11\",\"type\":\"인물\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks' signature song\"}],\"relations\":[{\"type\":\"설립자\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"설립자\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}} ,{\"type\":\"소재지\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}} ,{\"type\":\"설립자\",\"source_id\":\"e10\",\"target_id\":\"e8\",\"properties\":{}} ,{\"type\":\"소속\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1529,
+  "cached_tokens": 0,
+  "completion_tokens": 504,
+  "latency_ms": 3783,
+  "reported_cost_usd": 0.0022765,
+  "recorded_at": "2026-12-12T01:24:05.850687+00:00"
+}

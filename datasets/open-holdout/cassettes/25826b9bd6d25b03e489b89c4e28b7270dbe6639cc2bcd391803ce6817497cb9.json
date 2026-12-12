@@ -1,0 +1,13 @@
+{
+  "key": "25826b9bd6d25b03e489b89c4e28b7270dbe6639cc2bcd391803ce6817497cb9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "963fb87b6aaf40a180eea429cc935853adef2fb4805a0f689a9d58b4d0c26caa",
+  "content": "Reasoning: '장 씨'에서 호칭 '씨'를 제거하여 '장' 추출; '경북 울진군'은 지역명이므로 Location; '산림보호구역'은 일반 명칭이므로 제외.\nOutput:\nE|Person|장\nE|Location|경북 울진군",
+  "prompt_tokens": 763,
+  "cached_tokens": 0,
+  "completion_tokens": 69,
+  "latency_ms": 1319,
+  "reported_cost_usd": 0.0005885,
+  "recorded_at": "2026-12-11T23:50:17.996837+00:00"
+}

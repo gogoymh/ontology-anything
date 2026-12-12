@@ -1,0 +1,13 @@
+{
+  "key": "f25f271ab8bd1178393bfba46d557798d3c91c4a35ce993c5ee18b7549654f61",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "11d37f3190c976aeb01789b9fa84c9922b6ce862e0a20a3590eb964e2be50575",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Javier Cetarti\",\"properties\":{},\"aliases\":[],\"evidence\":\"un hombre desempleado llamado Javier Cetarti\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Jorge Herralde\",\"properties\":{},\"aliases\":[],\"evidence\":\"el fundador y propietario de la editorial dueña del premio, Jorge Herralde\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Daniel Molina\",\"properties\":{},\"aliases\":[],\"evidence\":\"por Daniel Molina, el concubino de su madre\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Duarte\",\"properties\":{},\"aliases\":[],\"evidence\":\"encontrándose allí con el suboficial retirado Duarte\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Lapachito\",\"properties\":{},\"aliases\":[],\"evidence\":\"en el pueblo de Lapachito, provincia de Chaco, Argentina\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Chaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"provincia de Chaco, Argentina\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"provincia de Chaco, Argentina\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{},\"evidence\":\"Javier Cetarti... en el pueblo de Lapachito, provincia de Chaco, Argentina\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{},\"evidence\":\"en el pueblo de Lapachito, provincia de Chaco, Argentina\"},{\"type\":\"CONTAINS\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{},\"evidence\":\"provincia de Chaco, Argentina\"}]}",
+  "prompt_tokens": 1073,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 20860,
+  "reported_cost_usd": 0.00038955,
+  "recorded_at": "2026-12-12T03:09:52.944272+00:00"
+}

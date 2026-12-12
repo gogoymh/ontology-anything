@@ -1,0 +1,13 @@
+{
+  "key": "b09df9379c0d8721fcd7ed9bc28929dad1999192ac2a6f73ad91a06cb27590a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4eeef64906b48c72a03fca43a31d9439d512347b682f288812e265198c7412b0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Netherlands\",\"properties\":{},\"aliases\":[\"Dutch\"],\"evidence\":\"the Dutch entry in the Eurovision Song Contest 2006\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Treble\",\"properties\":{},\"aliases\":[],\"evidence\":\"performed predominantly in an imaginary language but with some words in English by Treble\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium having entered Sanomi by Urban Trad\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Urban Trad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium having entered Sanomi by Urban Trad\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"BBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"BBC commentary referred to the song as \\\"Amamdangda\\\"\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Caroline Hoffman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Caroline Hoffman was not the mother of the two van Dijk sisters\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Edsilia Rombley\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dutch representative at the 2007 Contest by Edsilia Rombley\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1642,
+  "cached_tokens": 0,
+  "completion_tokens": 364,
+  "latency_ms": 2975,
+  "reported_cost_usd": 0.001913,
+  "recorded_at": "2026-12-12T01:08:11.173959+00:00"
+}

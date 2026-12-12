@@ -1,0 +1,13 @@
+{
+  "key": "19a4f36fef6e02a9f62da28adcb241d1c6a1cf67ca0dc76674fdbc86154e3161",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b6bf9489e62bcfc6ce57a8bbb3c8309eb33b3c00177161068019cc32649949f5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典学院\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"阿尔弗雷德·诺贝尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"阿尔弗雷德·诺贝尔\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1250,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 1852,
+  "reported_cost_usd": 0.000907,
+  "recorded_at": "2026-12-12T01:14:07.208961+00:00"
+}

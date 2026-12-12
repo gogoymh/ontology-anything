@@ -1,0 +1,13 @@
+{
+  "key": "e8c8c6f81c60f078357d20c3f76b200ac4f8825eb7e57cc2c1019ffaf0e66bc0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "094c3e40fc3d43e2060371c36dfbe25571e3fb0c8dd0d365de8ce264019274ca",
+  "content": "Reasoning:\nJohn Bockris is a person. Texas University is an organization. Tritium is a chemical element, not an entity. Srinivasan is a person name fragment/reference.\n\nOutput:\nE|Person|Srinivasan\nE|Person|John Bockris\nE|Organization|Texas University\nR|WORKS_FOR|John Bockris|Texas University",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 78,
+  "latency_ms": 1713,
+  "reported_cost_usd": 0.00072,
+  "recorded_at": "2026-12-11T23:52:10.868615+00:00"
+}

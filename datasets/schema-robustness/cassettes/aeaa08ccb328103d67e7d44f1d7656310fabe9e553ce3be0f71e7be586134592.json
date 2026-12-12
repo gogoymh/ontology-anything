@@ -1,0 +1,13 @@
+{
+  "key": "aeaa08ccb328103d67e7d44f1d7656310fabe9e553ce3be0f71e7be586134592",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "35cedd8b99c9f6df22e9ff76e53e72a3b497cbfc92ffefcf11afa5e886931339",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Tocibai Machine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tocibai Machine\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Toshiba\",\"properties\":{},\"aliases\":[],\"evidence\":\"Toshiba\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Soviet Union\",\"properties\":{},\"aliases\":[],\"evidence\":\"Soviet Union\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Engelberger\",\"properties\":{},\"aliases\":[],\"evidence\":\"Engelberger\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"Unimate\",\"properties\":{},\"aliases\":[],\"evidence\":\"Unimate industrial robotic arm\"},{\"id\":\"e6\",\"type\":\"Event\",\"name\":\"Robot Hall of Fame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Robot Hall of Fame\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dalton\"},{\"id\":\"e8\",\"type\":\"Product\",\"name\":\"Java\",\"properties\":{},\"aliases\":[],\"evidence\":\"Java\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"ISO\",\"properties\":{},\"aliases\":[],\"evidence\":\"ISO\"},{\"id\":\"e10\",\"type\":\"Event\",\"name\":\"LREC conferences\",\"properties\":{},\"aliases\":[],\"evidence\":\"LREC conferences\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1620,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 3444,
+  "reported_cost_usd": 0.001806,
+  "recorded_at": "2026-12-12T01:54:35.693446+00:00"
+}

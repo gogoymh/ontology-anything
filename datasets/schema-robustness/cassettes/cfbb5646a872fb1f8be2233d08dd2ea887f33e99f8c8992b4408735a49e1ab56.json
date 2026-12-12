@@ -1,0 +1,13 @@
+{
+  "key": "cfbb5646a872fb1f8be2233d08dd2ea887f33e99f8c8992b4408735a49e1ab56",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e5a59a46c82292462fb23b6e328d170746df4c182e41ffca8104ad30224c23da",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"조직\",\"name\":\"Lawson\",\"properties\":{},\"aliases\":[],\"evidence\":\"British band Lawson\"},{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British band Lawson\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Polydor Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Polydor Records\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"John Shanks\",\"properties\":{},\"aliases\":[],\"evidence\":\"produced by John Shanks\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Duck Blackwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duck Blackwell\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Paddy Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paddy Dalton\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Ki Fitzgerald\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ki Fitzgerald\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Carl Falk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Carl Falk\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Rami Yacoub\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rami Yacoub\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"B.o.B\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rapper B.o.B.\"},{\"id\":\"e10\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rapper B.o.B.\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"evidence\":\"British band Lawson\"},{\"type\":\"국적\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"evidence\":\"American rapper B.o.B.\"}]}",
+  "prompt_tokens": 1427,
+  "cached_tokens": 0,
+  "completion_tokens": 390,
+  "latency_ms": 2767,
+  "reported_cost_usd": 0.0018835,
+  "recorded_at": "2026-12-12T01:17:21.436284+00:00"
+}

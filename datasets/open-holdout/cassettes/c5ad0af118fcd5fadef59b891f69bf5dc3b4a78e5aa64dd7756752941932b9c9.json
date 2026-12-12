@@ -1,0 +1,13 @@
+{
+  "key": "c5ad0af118fcd5fadef59b891f69bf5dc3b4a78e5aa64dd7756752941932b9c9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f7a72390b88c8f168ff38195ae3a8529afcdc8b792664ac2a3d54eaa9517722",
+  "content": "E|e1|Location|Japan|s1\nE|e2|Location|Singaporean|s1\nE|e3|Person|Seow Zong Hui|s1\nE|e4|Organization|Capcom|s2,s4\nE|e5|Organization|Capcom Unity|s3\nR|CITIZEN_OF|e3|e2|s1\nR|SUBSIDIARY_OF|e5|e4|s3",
+  "prompt_tokens": 1628,
+  "cached_tokens": 0,
+  "completion_tokens": 104,
+  "latency_ms": 1395,
+  "reported_cost_usd": 0.001126,
+  "recorded_at": "2026-12-11T23:48:46.772152+00:00"
+}

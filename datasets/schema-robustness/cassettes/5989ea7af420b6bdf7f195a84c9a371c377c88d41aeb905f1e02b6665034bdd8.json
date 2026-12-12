@@ -1,0 +1,13 @@
+{
+  "key": "5989ea7af420b6bdf7f195a84c9a371c377c88d41aeb905f1e02b6665034bdd8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2f05d69321ec3acfc17a9663fa2d3ea985fbb2cf6c434ea518af71e8da899290",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Microsoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"la société américaine Microsoft\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"américaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"américaine\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1277,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 17584,
+  "reported_cost_usd": 0.0008995,
+  "recorded_at": "2026-12-12T02:17:44.421835+00:00"
+}

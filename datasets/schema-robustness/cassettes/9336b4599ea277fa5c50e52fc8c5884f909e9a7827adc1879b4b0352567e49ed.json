@@ -1,0 +1,13 @@
+{
+  "key": "9336b4599ea277fa5c50e52fc8c5884f909e9a7827adc1879b4b0352567e49ed",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2c2b9ad59e729015a8039701b30782678ebabddd28111f4621dbad932b0c6a19",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"australiano\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1233,
+  "cached_tokens": 0,
+  "completion_tokens": 196,
+  "latency_ms": 2400,
+  "reported_cost_usd": 0.0012045,
+  "recorded_at": "2026-12-12T01:34:23.180768+00:00"
+}

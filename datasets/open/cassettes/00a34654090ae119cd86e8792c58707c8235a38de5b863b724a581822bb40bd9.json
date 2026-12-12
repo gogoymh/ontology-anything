@@ -1,0 +1,13 @@
+{
+  "key": "00a34654090ae119cd86e8792c58707c8235a38de5b863b724a581822bb40bd9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c94270bc794d6e8854a124d9f380d8e1daa4527f0ccfac7cad3f2a44a95bf74",
+  "content": "E|e1|Person|Eivind Bolle|s1,s2,s3,s4,s5,s6,s7,s8,s9\nE|e2|Location|Norwegian|s1,s3\nE|e3|Organization|Labour Party|s1\nE|e4|Location|Hol|s2,s7\nE|e5|Organization|Norwegian Parliament|s3,s6|alias=Parliament\nE|e6|Location|Nordland|s3,s8\nE|e7|Person|Eindride Sommerseth|s6\nE|e8|Person|Karl Ingebrigtsen|s6\nE|e9|Person|Finn Knutsen|s6\nE|e10|Organization|Hol municipality council|s7\nE|e11|Location|Vestvågøy|s7\nE|e12|Organization|Nordland county council|s8\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e3|s1\nR|BORN_IN|e1|e4|s2\nR|WORKS_FOR|e1|e5|s3\nR|WITHIN|e4|e6|s2,s3\nR|WORKS_FOR|e7|e5|s6\nR|WORKS_FOR|e8|e5|s6\nR|WORKS_FOR|e9|e5|s6\nR|WORKS_FOR|e1|e10|s7\nR|LOCATED_IN|e10|e4|s7\nR|WORKS_FOR|e1|e12|s8\nR|LOCATED_IN|e12|e6|s8",
+  "prompt_tokens": 1692,
+  "cached_tokens": 0,
+  "completion_tokens": 404,
+  "latency_ms": 2767,
+  "reported_cost_usd": 0.002058,
+  "recorded_at": "2026-12-09T15:00:38.297075+00:00"
+}

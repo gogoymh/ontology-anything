@@ -676,7 +676,7 @@ impl GroundedV5Strategy {
         ledger: &Mutex<Ledger>,
     ) -> Result<OntologySchema> {
         let sample = &input.chunks[0];
-        let req = CompletionRequest {
+        let req = CompletionRequest { max_tokens: None,
             modality: input.modality,
             system_prompt: "SCHEMA_INDUCTION: You are an ontology schema designer. Return a JSON ontology schema with \
                 `entity_types` (name, description, properties with type/required, keys) and `relation_types` \
@@ -762,6 +762,7 @@ impl GroundedV5Strategy {
                 ledger.lock().unwrap().cache_misses += 1;
                 ctx.metrics.record_chunk_cache(false);
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: compact::system_mapping(schema),
                     user_prompt: ask,
@@ -1082,6 +1083,7 @@ impl GroundedV5Strategy {
                 reqs1.push((
                     bi,
                     CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: system1.clone(),
                         user_prompt: user,
@@ -1199,6 +1201,7 @@ impl GroundedV5Strategy {
 
                     let Some(m) = matched else {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "entity".to_string(),
                             fact_type: ty.clone(),
                             name: name.clone(),
@@ -1216,6 +1219,7 @@ impl GroundedV5Strategy {
                             proposed.push((ty.clone(), m.surface.clone()));
                         } else {
                             held.push(HeldFact {
+                                detail: None,
                                 kind: "entity".to_string(),
                                 fact_type: ty.clone(),
                                 name: m.surface.clone(),
@@ -1339,6 +1343,7 @@ impl GroundedV5Strategy {
                     };
                     let (Some(si), Some(di)) = (endpoint(src), endpoint(dst)) else {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
                             name: format!("{src} -> {dst}"),
@@ -1354,6 +1359,7 @@ impl GroundedV5Strategy {
                     }
                     let Some(rel_ty) = map_rel_type(&schema, ty) else {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
                             name: format!(
@@ -1380,6 +1386,7 @@ impl GroundedV5Strategy {
                         .unwrap_or(false);
                     if !rt_ok {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
                             name: format!(
@@ -1397,6 +1404,7 @@ impl GroundedV5Strategy {
                     let cited = resolve_cites(cites);
                     if cited.is_empty() {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
                             name: format!(
@@ -1489,6 +1497,7 @@ impl GroundedV5Strategy {
 
                     let Some(q) = rel_quality else {
                         held.push(HeldFact {
+                            detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
                             name: format!(
@@ -1622,6 +1631,7 @@ impl GroundedV5Strategy {
                     reqs2.push((
                         bi,
                         CompletionRequest {
+                            max_tokens: None,
                             modality: Modality::Text,
                             system_prompt: system2.clone(),
                             user_prompt: user,
@@ -1713,6 +1723,7 @@ impl GroundedV5Strategy {
                                     if !verified_ents[eidx].removed {
                                         verified_ents[eidx].removed = true;
                                         held.push(HeldFact {
+                                            detail: None,
                                             kind: "entity".to_string(),
                                             fact_type: verified_ents[eidx].ty.clone(),
                                             name: verified_ents[eidx].name.clone(),
@@ -1736,6 +1747,7 @@ impl GroundedV5Strategy {
                                         verified_rels[ridx].removed = true;
                                         let r = &verified_rels[ridx];
                                         held.push(HeldFact {
+                                            detail: None,
                                             kind: "relation".to_string(),
                                             fact_type: r.ty.clone(),
                                             name: format!(
@@ -1789,6 +1801,7 @@ impl GroundedV5Strategy {
                         };
                         let Some(m) = matched else {
                             held.push(HeldFact {
+                                detail: None,
                                 kind: "entity".to_string(),
                                 fact_type: ty.clone(),
                                 name: name.clone(),
@@ -1972,6 +1985,7 @@ impl GroundedV5Strategy {
                                             || (s_in_cited && d_is_prior)))));
                         if !ok {
                             held.push(HeldFact {
+                                detail: None,
                                 kind: "relation".to_string(),
                                 fact_type: rel_ty,
                                 name: format!(
@@ -2181,6 +2195,8 @@ impl GroundedV5Strategy {
 
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: input.modality,
                 schema_mode: mode,
                 extraction_strategy: "grounded_v5".to_string(),

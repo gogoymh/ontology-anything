@@ -187,6 +187,7 @@ impl GroundedV13Strategy {
         // Stage-5A: Cross-family adjudicator call.
         let adj_model = self.adjudicator_model(options);
         let adj_req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",

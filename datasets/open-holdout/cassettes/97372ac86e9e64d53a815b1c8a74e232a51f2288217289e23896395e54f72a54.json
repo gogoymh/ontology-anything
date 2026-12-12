@@ -1,0 +1,13 @@
+{
+  "key": "97372ac86e9e64d53a815b1c8a74e232a51f2288217289e23896395e54f72a54",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "73496848c43b215053f4d92f2205eb998a1fe7010b2ae3eb0fafb6c321cdd25f",
+  "content": "Reasoning:\nDostum, Ashraf Ghani, and Sarwar Danish are Persons. Afghanistan is a Location. As the First Vice President and President of the country's government, they are members of the state organization (Afghanistan).\n\nOutput:\nE|Person|Dostum\nE|Location|Afghanistan\nE|Person|Ashraf Ghani\nE|Person|Sarwar Danish\nR|WORKS_FOR|Dostum|Afghanistan\nR|WORKS_FOR|Ashraf Ghani|Afghanistan\nR|WORKS_FOR|Sarwar Danish|Afghanistan",
+  "prompt_tokens": 982,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 2062,
+  "reported_cost_usd": 0.000848,
+  "recorded_at": "2026-12-11T23:51:16.462622+00:00"
+}

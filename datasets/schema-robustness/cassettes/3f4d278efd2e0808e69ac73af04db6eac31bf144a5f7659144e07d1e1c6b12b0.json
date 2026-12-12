@@ -1,0 +1,13 @@
+{
+  "key": "3f4d278efd2e0808e69ac73af04db6eac31bf144a5f7659144e07d1e1c6b12b0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "59b68a95d4ab9304c83cf32fad535589718ba9ad9be2296ef94fad739e92faf3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"부산\",\"properties\":{},\"aliases\":[],\"evidence\":\"부산\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"송중기\",\"properties\":{},\"aliases\":[\"유시진\"],\"evidence\":\"유시진 대위(송중기)\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"송혜교\",\"properties\":{},\"aliases\":[\"강모연\"],\"evidence\":\"의사 강모연 팀장(송혜교)\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e1\",\"evidence\":\"부산 지역\",\"properties\":{}}]}",
+  "prompt_tokens": 1452,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 34914,
+  "reported_cost_usd": 0.001143,
+  "recorded_at": "2026-12-12T02:08:15.129607+00:00"
+}

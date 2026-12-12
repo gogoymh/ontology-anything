@@ -1,0 +1,13 @@
+{
+  "key": "e4b26f720c399c35622eb5a21b973b666bc66e4a7c3c8894e3d06d2043eaf71c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "7d0eaba4ef6cc969133df9ed272b00339c0eeeb9a36f6286680af69329ee5786",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Walter Newman\",\"properties\":{\"born_in\":\"New York City\",\"died_in\":\"Sherman Oaks, California\",\"valid_from\":\"1916-02-11\",\"valid_until\":\"1993-10-14\"},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter... He was born in New York City. He died in Sherman Oaks, California, a suburb of Los Angeles, on 14 October 1993.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"He was born in New York City.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Sherman Oaks, California\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California, a suburb of Los Angeles, on 14 October 1993.\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{\"valid_from\":\"1916-02-11\"},\"evidence\":\"He was born in New York City.\"},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{\"valid_from\":\"1993-10-14\"},\"evidence\":\"He died in Sherman Oaks, California, a suburb of Los Angeles, on 14 October 1993.\"}]}",
+  "prompt_tokens": 968,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 183865,
+  "reported_cost_usd": 0.0003306,
+  "recorded_at": "2026-12-12T01:41:49.307884+00:00"
+}

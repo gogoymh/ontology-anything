@@ -109,6 +109,10 @@ impl ModelProvider for BackboneRouter {
         self.backbone.decision.clone()
     }
 
+    fn max_output_tokens(&self) -> u32 {
+        self.inner.max_output_tokens()
+    }
+
     fn routes_backbone(&self) -> bool {
         true
     }
@@ -248,6 +252,7 @@ mod tests {
                 .unwrap_or_else(|| "<default>".into());
             self.seen.lock().unwrap().push(m.clone());
             Ok(CompletionResponse {
+                truncated: false,
                 content: String::new(),
                 model_used: m,
                 prompt_tokens: 0,
@@ -277,6 +282,7 @@ mod tests {
 
     fn req(model: Option<&str>, modality: Modality) -> CompletionRequest {
         CompletionRequest {
+            max_tokens: None,
             modality,
             system_prompt: String::new(),
             user_prompt: String::new(),

@@ -1,0 +1,13 @@
+{
+  "key": "a6d9c84a0aa515977cf7b95076115b1eade0879a681090d02651d1b8ddb4ec7b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6ef067d92f73e382b7aa7e266a8ed70f67dbc6dfa53f7d0155798992d64cf6e0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jirō Shiizaki\",\"properties\":{},\"aliases\":[\"Shiizaki Jirō\",\"Shiizaki\"],\"evidence\":\"Jirō Shiizaki (椎崎二郎,Shiizaki Jirō)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Imperial Japanese Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"lieutenant colonel in the Imperial Japanese Army\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Military Affairs Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"Military Affairs Bureau's War Affairs Section\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Kenji Hatanaka\",\"properties\":{},\"aliases\":[],\"evidence\":\"Major Kenji Hatanaka\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"First Imperial Guard Division\",\"properties\":{},\"aliases\":[],\"evidence\":\"First Imperial Guard Division\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Imperial Palace\",\"properties\":{},\"aliases\":[],\"evidence\":\"Imperial Palace\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Hirohito\",\"properties\":{},\"aliases\":[\"Emperor Hirohito\"],\"evidence\":\"Emperor Hirohito\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Shizuichi Tanaka\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Shizuichi Tanaka\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Eastern District Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Eastern District Army\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Japan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Japan's surrender\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e7\",\"target_id\":\"e10\",\"properties\":{}}]}",
+  "prompt_tokens": 1553,
+  "cached_tokens": 0,
+  "completion_tokens": 464,
+  "latency_ms": 3503,
+  "reported_cost_usd": 0.0021685,
+  "recorded_at": "2026-12-12T00:47:33.364463+00:00"
+}

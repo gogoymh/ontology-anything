@@ -1,0 +1,13 @@
+{
+  "key": "9a1f1dd50a9b8716b23861e58841fe87a9a48b363160b0684dafb7e53163cc0c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "581cbd8dc69aaac5f6f1885270d96b253964f9d28c864791b2a195a2a5ab998b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"FK Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Der FK Sluzk () ist ein Fußballverein\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Sluzk\",\"properties\":{},\"aliases\":[],\"evidence\":\"aus der weißrussischen Stadt Sluzk\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Weißrussland\",\"properties\":{},\"aliases\":[],\"evidence\":\"höchsten Spielklasse Weißrusslands\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Der FK Sluzk () ist ein Fußballverein aus der weißrussischen Stadt Sluzk.\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Stadt Sluzk. ... höchsten Spielklasse Weißrusslands\",\"properties\":{}}]}",
+  "prompt_tokens": 1269,
+  "cached_tokens": 0,
+  "completion_tokens": 202,
+  "latency_ms": 1729,
+  "reported_cost_usd": 0.0012405,
+  "recorded_at": "2026-12-12T01:12:00.146143+00:00"
+}

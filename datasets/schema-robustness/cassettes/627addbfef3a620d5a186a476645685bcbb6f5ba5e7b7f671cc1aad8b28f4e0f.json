@@ -1,0 +1,13 @@
+{
+  "key": "627addbfef3a620d5a186a476645685bcbb6f5ba5e7b7f671cc1aad8b28f4e0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b65e9ffae1277736af722d35d0864bfb83071581279a40f6b233841fc5638f8a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"태평양\",\"properties\":{},\"aliases\":[],\"evidence\":\"태평양\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"나리타공항\",\"properties\":{},\"aliases\":[],\"evidence\":\"나리타공항\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"용인서부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"용인서부경찰서\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"경기 용인시 수지구\",\"properties\":{},\"aliases\":[],\"evidence\":\"경기 용인시 수지구\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"플린\",\"properties\":{},\"aliases\":[],\"evidence\":\"플린\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"포티아\",\"properties\":{},\"aliases\":[],\"evidence\":\"포티아\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"용인서부경찰서는 사건이 일어난 경기 용인시 수지구\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"일본 나리타공항\",\"properties\":{}}]}",
+  "prompt_tokens": 1618,
+  "cached_tokens": 0,
+  "completion_tokens": 297,
+  "latency_ms": 4093,
+  "reported_cost_usd": 0.0017,
+  "recorded_at": "2026-12-12T01:52:09.875790+00:00"
+}

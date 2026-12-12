@@ -1,0 +1,13 @@
+{
+  "key": "d2f8f1103298a3dd5f66e54a06784bae06f8c71fb29377c69e5d0059dd9333fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f7d73eff83360ad668973bd3b363982eed4821ec73ef36915f50183620a70cf2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Boljoon\",\"properties\":{},\"aliases\":[\"Boljo-on\"],\"evidence\":\"Boljoon is bordered to the north by the town of Alcoy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Alcoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Alcoy\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Malabuyoc\",\"properties\":{},\"aliases\":[],\"evidence\":\"the towns of Malabuyoc\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Cebu Strait\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Cebu Strait\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Oslob\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Oslob\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"Boljoon Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Boljoon Church is currently in the tentative list for UNESCO World Heritage Sites\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Sites\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Philippines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baroque Churches of the Philippines\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Old Centre of Boljoon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Old Centre of Boljoon which includes the Boljoon Church\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"evidence\":\"Baroque Churches of the Philippines (Extension)\",\"id\":\"r1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e9\",\"evidence\":\"Old Centre of Boljoon which includes the Boljoon Church\",\"id\":\"r2\",\"properties\":{}}]}",
+  "prompt_tokens": 1615,
+  "cached_tokens": 0,
+  "completion_tokens": 385,
+  "latency_ms": 3191,
+  "reported_cost_usd": 0.0019625,
+  "recorded_at": "2026-12-12T01:49:41.826616+00:00"
+}

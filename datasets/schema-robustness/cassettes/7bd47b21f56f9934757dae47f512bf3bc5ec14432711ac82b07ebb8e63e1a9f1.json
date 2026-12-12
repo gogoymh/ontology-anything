@@ -1,0 +1,13 @@
+{
+  "key": "7bd47b21f56f9934757dae47f512bf3bc5ec14432711ac82b07ebb8e63e1a9f1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4e5e0824282fdc909268fed1a3ce356af6fd2b7b329a0fe10026cc86fffc65c2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Vladimir Mitrofanovich Orlov\",\"properties\":{},\"aliases\":[\"Orlov\"],\"evidence\":\"Vladimir Mitrofanovich Orlov () (July 15, 1895-July 28, 1938) was a Russian military leader\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Kherson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Orlov was born in Kherson\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"St Petersburg University\",\"properties\":{},\"aliases\":[],\"evidence\":\"initially studied in the Legal faculty of St Petersburg University\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Soviet Naval Forces\",\"properties\":{},\"aliases\":[\"Soviet Navy\"],\"evidence\":\"Commander-in-Chief of the Soviet Naval Forces\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Baltic Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"He joined the Baltic Fleet in 1916\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Nikolai Yudenich\",\"properties\":{},\"aliases\":[],\"evidence\":\"white General Nikolai Yudenich\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Petrograd\",\"properties\":{},\"aliases\":[],\"evidence\":\"defence of Petrograd\"},{\"id\":\"e8\",\"type\":\"Institution\",\"name\":\"Black Sea Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"he commanded the Black Sea Fleet\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Russian military leader\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"ALUMNUS_OF\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1501,
+  "cached_tokens": 0,
+  "completion_tokens": 487,
+  "latency_ms": 64610,
+  "reported_cost_usd": 0.0022115,
+  "recorded_at": "2026-12-12T01:07:02.654205+00:00"
+}

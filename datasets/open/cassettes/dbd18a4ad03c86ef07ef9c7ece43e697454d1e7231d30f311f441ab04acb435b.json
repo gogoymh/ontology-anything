@@ -1,0 +1,13 @@
+{
+  "key": "dbd18a4ad03c86ef07ef9c7ece43e697454d1e7231d30f311f441ab04acb435b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a03199a5bd9771a1c1d544c4413f04e1ca28361b59aba5913ace30cc3ea31a63",
+  "content": "Reasoning:\n- Lehmann Bernheimer is the primary subject; \"He\" and \"his\" refer to him.\n- Locations: German (nationality/country), Munich (city), Buttenhausen (village), Münsingen (town), Württemberg (region).\n- Organizations: Bernheimer-Haus (the business/building entity), English Café (business).\n- People: Meier Bernheimer (father), Sarah (mother), Prince Regent Luitpold (royalty), Otto Bernheimer (son).\n- Geographic containment: Buttenhausen WITHIN Münsingen, Münsingen WITHIN Württemberg, Munich WITHIN German/Germany.\n\nOutput:\nE|Person|Lehmann Bernheimer\nE|Location|German\nE|Organization|Bernheimer-Haus\nE|Location|Munich\nE|Location|Buttenhausen\nE|Location|Münsingen\nE|Location|Württemberg\nE|Person|Meier Bernheimer\nE|Person|Sarah\nE|Organization|English Café\nE|Person|Prince Regent Luitpold\nE|Person|Otto Bernheimer\nR|CITIZEN_OF|Lehmann Bernheimer|German\nR|BORN_IN|Lehmann Bernheimer|Buttenhausen\nR|LOCATED_IN|Bernheimer-Haus|Munich\nR|WITHIN|Munich|German\nR|WITHIN|Buttenhausen|Münsingen\nR|WITHIN|Münsingen|Württemberg\nR|WORKS_FOR|Lehmann Bernheimer|Bernheimer-Haus\nR|WORKS_FOR|Otto Bernheimer|Bernheimer-Haus\nR|FOUNDED_BY|Bernheimer-Haus|Lehmann Bernheimer",
+  "prompt_tokens": 1173,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 2713,
+  "reported_cost_usd": 0.0016515,
+  "recorded_at": "2026-12-10T12:17:56.541097+00:00"
+}

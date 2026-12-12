@@ -1,0 +1,13 @@
+{
+  "key": "9565f87c70ebe8063ab4c60bb02b394ead89decd54800eeae8b975b0448df394",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f1f46739dadd64e741163398cb4c7bb2bf3cfd396c14375b8efd5f1b3ec7ab7d",
+  "content": "Reasoning:\n- Entities: Carl Gösta Björn Joachim von der Esch (Person, aliases: Esch, von der Esch, he), Swedish (Location/demonym), Riksdag (Organization), Uppsala University (Organization), Christian Democrats (Organization, alias: Christian Democrat), Moderate Party (Organization), European Union (Organization, alias: EU), Sweden (Location), June List (Organization), European Parliament (Organization).\n- Coreference: \"he\" and \"Esch\" refer to Carl Gösta Björn Joachim von der Esch.\n- Geographic/Nationality: Swedish is the demonym for Sweden. Riksdag and Uppsala University are located in Sweden/Swedish.\n- Relations: Esch is a citizen of Swedish/Sweden, works for Riksdag, Moderate Party, Christian Democrats, and June List. He was educated at Uppsala University.\n\nOutput:\nE|Person|Carl Gösta Björn Joachim von der Esch|Esch; von der Esch; he\nE|Location|Swedish\nE|Location|Sweden\nE|Organization|Riksdag\nE|Organization|Uppsala University\nE|Organization|Christian Democrats|Christian Democrat\nE|Organization|Moderate Party\nE|Organization|European Union|EU\nE|Organization|European Parliament\nE|Organization|June List\nR|CITIZEN_OF|Carl Gösta Björn Joachim von der Esch|Swedish\nR|CITIZEN_OF|Carl Gösta Björn Joachim von der Esch|Sweden\nR|WORKS_FOR|Carl Gösta Björn Joachim von der Esch|Riksdag\nR|WORKS_FOR|Carl Gösta Björn Joachim von der Esch|Christian Democrats\nR|WORKS_FOR|Carl Gösta Björn Joachim von der Esch|Moderate Party\nR|WORKS_FOR|Carl Gösta Björn Joachim von der Esch|June List\nR|EDUCATED_AT|Carl Gösta Björn Joachim von der Esch|Uppsala University\nR|LOCATED_IN|Riksdag|Swedish\nR|LOCATED_IN|Riksdag|Sweden\nR|LOCATED_IN|Uppsala University|Swedish\nR|LOCATED_IN|Uppsala University|Sweden\nR|LOCATED_IN|Moderate Party|Swedish\nR|LOCATED_IN|Moderate Party|Sweden\nR|LOCATED_IN|Christian Democrats|Swedish\nR|LOCATED_IN|Christian Democrats|Sweden\nR|LOCATED_IN|June List|Swedish\nR|LOCATED_IN|June List|Sweden",
+  "prompt_tokens": 1250,
+  "cached_tokens": 0,
+  "completion_tokens": 526,
+  "latency_ms": 3386,
+  "reported_cost_usd": 0.002203,
+  "recorded_at": "2026-12-10T12:18:14.446135+00:00"
+}

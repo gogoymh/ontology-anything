@@ -1,0 +1,13 @@
+{
+  "key": "b3fddf97ad70c13673988d277db0e51367e3b22f5466845c6c3746dad1fea52b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "90e3626d5c8aa461a9322a5e8a43e8eed69d89e142d09c42b907e5fef768ab7b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"YouTube FanFest\",\"properties\":{},\"aliases\":[\"YTFF\"],\"evidence\":\"El YouTube FanFest (abreviado como YTFF)\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"YouTube\",\"properties\":{},\"aliases\":[],\"evidence\":\"organizado por la plataforma digital YouTube\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Asia-Pacífico\",\"properties\":{},\"aliases\":[],\"evidence\":\"personalidades de Asia-Pacífico\"}],\"relations\":[{\"type\":\"모회사\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"YouTube FanFest (abreviado como YTFF) es un evento a gran escala organizado por la plataforma digital YouTube\"}]}",
+  "prompt_tokens": 1334,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 2164,
+  "reported_cost_usd": 0.001138,
+  "recorded_at": "2026-12-12T01:24:19.393805+00:00"
+}

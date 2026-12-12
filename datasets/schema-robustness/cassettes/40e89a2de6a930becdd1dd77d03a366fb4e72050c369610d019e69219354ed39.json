@@ -1,0 +1,13 @@
+{
+  "key": "40e89a2de6a930becdd1dd77d03a366fb4e72050c369610d019e69219354ed39",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0eb3ecd51dfbf17f28f33b5ef83ca27aaa8e8bf80dab08ae7c70c636b52c68a3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국이 승점 4\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"우즈베키스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"우즈베키스탄(승점 4·골득실 -1)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"멕시코\",\"properties\":{},\"aliases\":[],\"evidence\":\"멕시코(승점 3·골득실 1)\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"가나\",\"properties\":{},\"aliases\":[],\"evidence\":\"가나(승점 3·골득실 0·5득점)\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"존 메이어\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 메이어의 첫 번째 내한 공연\"},{\"id\":\"e6\",\"type\":\"Event\",\"name\":\"존 메이어의 첫 번째 내한 공연\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 메이어의 첫 번째 내한 공연\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"잠실 보조경기장\",\"properties\":{},\"aliases\":[],\"evidence\":\"잠실 보조경기장에서 열립니다\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"오릭스\",\"properties\":{},\"aliases\":[],\"evidence\":\"오릭스는 이대호의 결승포\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"이대호\",\"properties\":{},\"aliases\":[],\"evidence\":\"이대호의 결승포\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"가네코 지히로\",\"properties\":{},\"aliases\":[],\"evidence\":\"가네코 지히로의 완투\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"마크 월버그\",\"properties\":{},\"aliases\":[],\"evidence\":\"마크 월버그 주연의 영화\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"네이버\",\"properties\":{},\"aliases\":[],\"evidence\":\"네이버평점\"}],\"relations\":[{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"존 메이어의 첫 번째 내한 공연\",\"properties\":{}},{\"type\":\"HELD_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"공연은 5월 6일 오후 7시 잠실 보조경기장에서 열립니다\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"오릭스는 이대호의 결승포\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e10\",\"target_id\":\"e8\",\"evidence\":\"오릭스는 ... 가네코 지히로의 완투\",\"properties\":{}}]}",
+  "prompt_tokens": 1651,
+  "cached_tokens": 0,
+  "completion_tokens": 614,
+  "latency_ms": 65338,
+  "reported_cost_usd": 0.0026675,
+  "recorded_at": "2026-12-12T01:52:00.079418+00:00"
+}

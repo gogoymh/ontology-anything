@@ -1,0 +1,13 @@
+{
+  "key": "6e9ed6b4858622057927d446430b1cd4cf0f4685e52b6c84ae9aa930ae831b75",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dce34be1327fc42eeb7986bd3468cf89160a65920653814a28b9278c9b0f8c48",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Granskär (,) is an island in the Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"the narrowest part of the Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"northern part of the Baltic sea\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär belongs to the municipality of Vaasa.\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Swedish dominion over Finland\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"smaller islands around Replot\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Site\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1616,
+  "cached_tokens": 0,
+  "completion_tokens": 392,
+  "latency_ms": 3785,
+  "reported_cost_usd": 0.001984,
+  "recorded_at": "2026-12-12T01:50:55.431642+00:00"
+}

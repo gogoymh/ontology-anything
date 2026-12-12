@@ -1,0 +1,13 @@
+{
+  "key": "e5db8fb44e03bf4ed773477cb2c9a4c11e163d9e93f10176cc173038b42e8cd5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ba5d6bdecf236bf784922f1e2324ade78cd043a0e3b8478a430281ead2ba3750",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Battlefield 2142\",\"properties\":{},\"aliases\":[],\"evidence\":\"Battlefield 2142\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Digital Illusions CE\",\"properties\":{},\"aliases\":[],\"evidence\":\"Digital Illusions CE\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"Battlefield\",\"properties\":{},\"aliases\":[],\"evidence\":\"Battlefield-Reihe\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1476,
+  "cached_tokens": 0,
+  "completion_tokens": 127,
+  "latency_ms": 2298,
+  "reported_cost_usd": 0.001119,
+  "recorded_at": "2026-12-12T01:55:34.003773+00:00"
+}

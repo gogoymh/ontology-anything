@@ -1,0 +1,13 @@
+{
+  "key": "b561f3fd7e72d85a620da2c58020183ce86dec9afe965fcf63766c24f8a109d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "de7356003e32b52f04881aa67056e8e0357d761cd1d8bf8641b34d19ae632dd0",
+  "content": "Reasoning: The sentence lists several individuals and mentions Kerim Kerimov's role in the Soviet space program. \"Soviet\" refers to the Soviet Union (Location).\n\nOutput:\nE|Person|Rustam Ibrahimbeyov\nE|Person|Vladimir Menshov\nE|Organization|Soviet space program\nE|Location|Soviet\nE|Person|Kerim Kerimov\nE|Person|Lev Landau\nE|Person|Gara Garayev\nE|Person|Uzeyir Hajibeyov\nE|Person|Muslim Magomayev\nE|Person|Vagif Mustafazadeh\nE|Person|Alim Qasimov\nR|WORKS_FOR|Kerim Kerimov|Soviet space program\nR|LOCATED_IN|Soviet space program|Soviet",
+  "prompt_tokens": 1026,
+  "cached_tokens": 0,
+  "completion_tokens": 168,
+  "latency_ms": 2087,
+  "reported_cost_usd": 0.001017,
+  "recorded_at": "2026-12-11T23:51:58.966510+00:00"
+}

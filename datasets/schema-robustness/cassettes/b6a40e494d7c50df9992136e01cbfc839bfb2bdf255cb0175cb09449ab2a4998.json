@@ -1,0 +1,13 @@
+{
+  "key": "b6a40e494d7c50df9992136e01cbfc839bfb2bdf255cb0175cb09449ab2a4998",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "bb26545fa6a58198225e71327fd2aa559392836440d6602440f08c79fde03ad0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"德尔芬·莫雷拉·达科斯塔·里贝罗\",\"properties\":{\"BORN_IN\":\"米纳斯吉拉斯州\",\"valid_from\":\"1918-01-01\"},\"aliases\":[],\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，），巴西政治家，他出生于米纳斯吉拉斯州\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"米纳斯吉拉斯州\",\"properties\":{},\"aliases\":[],\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"副总统\",\"properties\":{\"valid_from\":\"1918-01-01\"},\"aliases\":[],\"evidence\":\"在1918年当选副总统\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"总统\",\"properties\":{\"valid_from\":\"1918-11-15\"},\"aliases\":[],\"evidence\":\"他在1918年11月15日代任总统\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{\"valid_from\":\"1918\"},\"evidence\":\"在1918年当选副总统\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{\"valid_from\":\"1918-11-15\"},\"evidence\":\"他在1918年11月15日代任总统\"}]}",
+  "prompt_tokens": 1050,
+  "cached_tokens": 0,
+  "completion_tokens": 359,
+  "latency_ms": 184761,
+  "reported_cost_usd": 0.0003729,
+  "recorded_at": "2026-12-12T01:05:57.819899+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c80d62d8ad00b22fdbf46d936e388e0d86c5887acecb67937fe1f105e5c3e5df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ab7f65f92cd8a1242f4dbd3a419ba57005a27496ce0fb45f94b2ecc75898a191",
+  "content": "Reasoning: The sentence describes a merger where the Queensland branches of the Liberal Party of Australia and the Nationals formed the Liberal National Party of Queensland. Per the rules for mergers, the constituent parties are subsidiaries of the successor. Additionally, the Liberal National Party is explicitly identified as being \"of Queensland\", indicating its location.\n\nOutput:\nR|SUBSIDIARY_OF|E2|E4\nR|SUBSIDIARY_OF|E3|E4\nR|LOCATED_IN|E4|E1",
+  "prompt_tokens": 1174,
+  "cached_tokens": 0,
+  "completion_tokens": 107,
+  "latency_ms": 2563,
+  "reported_cost_usd": 0.000908,
+  "recorded_at": "2026-12-10T12:18:51.617287+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "8f1222b1c201b29b2d48f3e94761f58cef338be6102c00e58b6bfb84ed29ef14",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c878fc7536f8ac8376d877293dc5aa59a48d6c9edf65a429b6d9453f12d905b8",
+  "content": "Reasoning:\n- Entities: Australia (Location), Chile (Location), Australian Government (Organization), Australian Parliament (Organization), Simon Crean (Person), Minister for Trade (Organization).\n- Coreference: \"It\" (S2), \"its\" (S3), \"this agreement\" (S16) refer to the Australia – Chile Free Trade Agreement (not an entity type). \"Australia's Minister for Trade\" (S17) identifies Simon Crean's employer.\n- Geographic/Nationality: \"Australian\" (S14, S15, S16, S17) is the demonym for Australia.\n- Relations: Simon Crean works for the Australian Government and the Minister for Trade. The Minister for Trade and Australian Parliament are part of the Australian Government.\n\nOutput:\nE|Location|Australia; Australian\nE|Location|Chile\nE|Organization|Australian Government\nE|Organization|Australian Parliament\nE|Organization|Minister for Trade\nE|Person|Simon Crean\nR|LOCATED_IN|Australian Government|Australia\nR|LOCATED_IN|Australian Parliament|Australia\nR|LOCATED_IN|Minister for Trade|Australia\nR|SUBSIDIARY_OF|Australian Parliament|Australian Government\nR|SUBSIDIARY_OF|Minister for Trade|Australian Government\nR|WORKS_FOR|Simon Crean|Australian Government\nR|WORKS_FOR|Simon Crean|Minister for Trade\nR|CITIZEN_OF|Simon Crean|Australia",
+  "prompt_tokens": 1504,
+  "cached_tokens": 0,
+  "completion_tokens": 320,
+  "latency_ms": 3114,
+  "reported_cost_usd": 0.001712,
+  "recorded_at": "2026-12-10T12:17:57.637360+00:00"
+}

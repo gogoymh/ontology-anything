@@ -1,0 +1,13 @@
+{
+  "key": "a31bced7f6a073a336d434ab9bf52a76b217a69d90d4d7769cb9678db5d745a7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3fe9ca50c3e53089d3ace65ca182e18a251ec8f65964d5d6ca9b10c92b03cbdd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"薩爾曼·魯西迪\",\"properties\":{},\"aliases\":[\"魯西迪\"],\"evidence\":\"薩爾曼·魯西迪在1981年出版的小說\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"印度\",\"properties\":{},\"aliases\":[],\"evidence\":\"魯西迪的出生地印度\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1324,
+  "cached_tokens": 0,
+  "completion_tokens": 111,
+  "latency_ms": 123646,
+  "reported_cost_usd": 0.000995,
+  "recorded_at": "2026-12-12T01:16:07.327086+00:00"
+}

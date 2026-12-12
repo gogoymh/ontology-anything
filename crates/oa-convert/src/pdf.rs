@@ -15,15 +15,20 @@ const MIN_PAGE_CHARS: usize = 3;
 /// Images smaller than this on either side are icons or rules, not page scans.
 const MIN_IMAGE_SIDE: i64 = 32;
 
-fn page_text(pdf: &Pdf, page: u32) -> String {
+/// Text of one page. `table` holds the columns of the last table on the previous page
+/// and is set to this page's (so a table running over the page break stays a table).
+fn page_text(pdf: &Pdf, page: u32, table: &mut Option<crate::pdf_layout::TableSlots>) -> String {
+    let carry = table.take();
     let laid_out = catch_unwind(AssertUnwindSafe(|| {
         let mut dev = Collector::default();
+        dev.carry = carry;
         pdf_extract::output_doc_page(pdf, &mut dev, page).map(|_| dev)
     }));
     match laid_out {
         Ok(Ok(dev)) if dev.has_text() => {
-            let s = dev.text();
+            let (s, last) = dev.text_and_table();
             if visible_chars(&s) >= MIN_PAGE_CHARS {
+                *table = last;
                 return s;
             }
         }
@@ -334,8 +339,9 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
 
     let pages = pdf.get_pages();
     let (mut text_pages, mut image_pages) = (0usize, 0usize);
+    let mut table = None;
     for (&n, &id) in &pages {
-        let text = tidy(&page_text(&pdf, n));
+        let text = tidy(&page_text(&pdf, n, &mut table));
         if visible_chars(&text) >= MIN_PAGE_CHARS {
             text_pages += 1;
             doc.segments.push(Segment::text(

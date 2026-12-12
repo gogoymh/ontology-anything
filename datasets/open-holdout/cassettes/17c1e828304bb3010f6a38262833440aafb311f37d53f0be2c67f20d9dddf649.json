@@ -1,0 +1,13 @@
+{
+  "key": "17c1e828304bb3010f6a38262833440aafb311f37d53f0be2c67f20d9dddf649",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a9de3ee86f9e62b23a10691ace706ccb813641a54ba8778180cca99b369a599e",
+  "content": "Reasoning:\n- Entities: Mikheil Javakhishvili (Person, alias Adamashvili), Georgian (Location/demonym), Soviet (Location/demonym), British (Location/demonym), Russian (Location/demonym), Donald Rayfield (Person), Stendhal (Person), Guy de Maupassant (Person), Émile Zola (Person), Konstantine Gamsakhurdia (Person).\n- Coreference: \"His\" and \"the writer\" in S2/S3 refer to Mikheil Javakhishvili.\n- Geographic/Nationality entailments: Mikheil Javakhishvili is Georgian; Donald Rayfield is British; Stendhal, Maupassant, and Zola are implied by context but only their names appear; Gamsakhurdia is Georgian.\n\nOutput:\nE|Person|Mikheil Javakhishvili|Adamashvili\nE|Location|Georgian\nE|Location|Soviet\nE|Location|British\nE|Location|Russian\nE|Person|Donald Rayfield\nE|Person|Stendhal\nE|Person|Guy de Maupassant\nE|Person|Émile Zola\nE|Person|Konstantine Gamsakhurdia\nR|CITIZEN_OF|Mikheil Javakhishvili|Georgian\nR|CITIZEN_OF|Donald Rayfield|British\nR|CITIZEN_OF|Konstantine Gamsakhurdia|Georgian",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 304,
+  "latency_ms": 2746,
+  "reported_cost_usd": 0.0014825,
+  "recorded_at": "2026-12-11T23:48:51.151158+00:00"
+}

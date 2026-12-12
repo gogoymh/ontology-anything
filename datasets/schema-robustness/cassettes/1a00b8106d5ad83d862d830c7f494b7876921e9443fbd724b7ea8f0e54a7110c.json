@@ -1,0 +1,13 @@
+{
+  "key": "1a00b8106d5ad83d862d830c7f494b7876921e9443fbd724b7ea8f0e54a7110c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6f164c0be107a84b9619bd971d01debb2e42160a420907a5ba39f893a8ff8048",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"John Galsworthy\",\"properties\":{},\"aliases\":[],\"evidence\":\"English author John Galsworthy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Sweden\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sweden\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Scandinavia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Scandinavia\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Ansgar\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ansgar\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Dickens\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dickens\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Tavistock House\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tavistock House\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Truffaut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Truffaut\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Haruki Murakami\",\"properties\":{},\"aliases\":[],\"evidence\":\"novelist Haruki Murakami\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e10\",\"properties\":{}}]}",
+  "prompt_tokens": 1426,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2247,
+  "reported_cost_usd": 0.001565,
+  "recorded_at": "2026-12-12T00:58:31.661905+00:00"
+}

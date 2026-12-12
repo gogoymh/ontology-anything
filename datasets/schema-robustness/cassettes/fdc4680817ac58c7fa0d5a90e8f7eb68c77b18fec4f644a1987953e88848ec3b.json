@@ -1,0 +1,13 @@
+{
+  "key": "fdc4680817ac58c7fa0d5a90e8f7eb68c77b18fec4f644a1987953e88848ec3b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fe5edb212a9b86ff33a81ba15d68c7072118145caf2cd3db8c604c1e9717fe2d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Albemarle County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Piedmont\",\"properties\":{},\"aliases\":[],\"evidence\":\"Piedmont region\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Virginia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Commonwealth of Virginia\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Charlottesville\",\"properties\":{},\"aliases\":[],\"evidence\":\"Its county seat is Charlottesville\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Goochland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County was created in 1744 from the western portion of Goochland County\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Willem Anne van Keppel\",\"properties\":{},\"aliases\":[\"2nd Earl of Albemarle\"],\"evidence\":\"Willem Anne van Keppel, 2nd Earl of Albemarle\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Thomas Jefferson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Thomas Jefferson\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 3999,
+  "reported_cost_usd": 0.001691,
+  "recorded_at": "2026-12-12T02:06:03.716355+00:00"
+}

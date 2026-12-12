@@ -1,0 +1,13 @@
+{
+  "key": "fade147535a6437fb9b22e97e6ce8007fad2e1c5194e022ad1e45796cff10ddf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7e1389ce6e7626e622c81ba40c3cc8fa508a788bb712cd527a27997a18ebdd3c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Adolfo Nicolás Pachón\",\"properties\":{},\"aliases\":[\"Nicolás\"],\"evidence\":\"Adolfo Nicolás Pachón (born 29 April 1936), is a Spanish priest of the Roman Catholic Church.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Spain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spanish\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Roman Catholic Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Adolfo Nicolás Pachón (born 29 April 1936), is a Spanish priest of the Roman Catholic Church.\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Society of Jesus\",\"properties\":{},\"aliases\":[\"Jesuit\"],\"evidence\":\"He was the thirtieth Superior General of the Society of Jesus\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Pope Francis\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nicolás, after consulting with Pope Francis\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Peter Hans Kolvenbach\",\"properties\":{},\"aliases\":[],\"evidence\":\"the resignation of his predecessor, Peter Hans Kolvenbach\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Arturo Sosa\",\"properties\":{},\"aliases\":[],\"evidence\":\"the thirty-sixth General Congregation of the Society of Jesus appointed his successor, Arturo Sosa\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arturo Sosa from Venezuela\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"CITIZEN_OF\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}  }]}",
+  "prompt_tokens": 1243,
+  "cached_tokens": 0,
+  "completion_tokens": 472,
+  "latency_ms": 3289,
+  "reported_cost_usd": 0.0020375,
+  "recorded_at": "2026-12-12T01:38:47.139206+00:00"
+}

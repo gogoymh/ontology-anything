@@ -1,0 +1,13 @@
+{
+  "key": "f025ebf404fe9efd673eb72a52a27bbe8f6cb75dc3b37e149d46d1cdf9c60bee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8f10518afae8a3aa5b762aa2622305889efc2f3d5e3a4eaed69e817ee8b52a28",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"강원\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"동해안\",\"properties\":{},\"aliases\":[],\"evidence\":\"동해안\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"산간\",\"properties\":{},\"aliases\":[],\"evidence\":\"산간\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"장백지\",\"properties\":{},\"aliases\":[],\"evidence\":\"장백지\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"강원 동해안\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"강원 ... 산간\"}]}",
+  "prompt_tokens": 1429,
+  "cached_tokens": 0,
+  "completion_tokens": 173,
+  "latency_ms": 1781,
+  "reported_cost_usd": 0.0012335,
+  "recorded_at": "2026-12-12T01:09:34.001063+00:00"
+}

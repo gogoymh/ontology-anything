@@ -1,0 +1,13 @@
+{
+  "key": "7c597e4129d8f51390570c81754498080556e85db1d6fac183115260ff51630d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "10928571bd75f3338ffcfac85c270069083a32f5e11a717647511954e3489108",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band Marilyn Manson\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rock band\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Sneaker Pimps\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British trip hop band\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Marilyn Manson\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Twiggy Ramirez\",\"properties\":{},\"aliases\":[],\"evidence\":\"written by Marilyn Manson and Twiggy Ramirez\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Sean Beavan\",\"properties\":{},\"aliases\":[],\"evidence\":\"produced by Manson and Sean Beavan\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Kelli Ali\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sneaker Pimps' Kelli Ali\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"Jonathan Glazer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Manson initially approached Jonathan Glazer\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Radiohead\",\"properties\":{},\"aliases\":[],\"evidence\":\"Radiohead's \\\"Karma Police\\\"\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Matthew Rolston\",\"properties\":{},\"aliases\":[],\"evidence\":\"directed by Matthew Rolston\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rock band Marilyn Manson\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"British trip hop band Sneaker Pimps\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"written by Marilyn Manson\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"evidence\":\"Sneaker Pimps' Kelli Ali\"}]}",
+  "prompt_tokens": 1584,
+  "cached_tokens": 0,
+  "completion_tokens": 475,
+  "latency_ms": 2810,
+  "reported_cost_usd": 0.002217,
+  "recorded_at": "2026-12-12T01:06:00.853619+00:00"
+}

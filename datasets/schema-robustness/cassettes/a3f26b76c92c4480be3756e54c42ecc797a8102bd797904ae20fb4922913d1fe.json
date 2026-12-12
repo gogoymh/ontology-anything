@@ -1,0 +1,13 @@
+{
+  "key": "a3f26b76c92c4480be3756e54c42ecc797a8102bd797904ae20fb4922913d1fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2099063d4d6f258bcd1251906a0cb1250dfc8b7214fbe6d43546cfd66d398ac3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"타마로드\",\"properties\":{},\"aliases\":[\"반란\"],\"evidence\":\"야권과 시민단체가 주축이 된 '타마로드'(반란)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"무르시\",\"properties\":{},\"aliases\":[],\"evidence\":\"무르시 취임 1주년\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현(구속기소) CJ 회장\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현(구속기소) CJ 회장\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"허씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"허씨를 통해\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"전 전 청장\",\"properties\":{},\"aliases\":[],\"evidence\":\"전 전 청장에게\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"사이버의병\",\"properties\":{},\"aliases\":[],\"evidence\":\"사이버의병의 8.15 광복절 기념 태극기몹\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"카이로 민주화 상징 타흐리르 광장\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"이재현(구속기소) CJ 회장\"}]}",
+  "prompt_tokens": 1392,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 64276,
+  "reported_cost_usd": 0.001935,
+  "recorded_at": "2026-12-12T02:11:22.615544+00:00"
+}

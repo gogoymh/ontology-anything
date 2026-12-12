@@ -1,0 +1,13 @@
+{
+  "key": "6d47cc7537fe872b4ed37a8e3ba6e81ef221d9eb0b2a62d42605f402f1c99b8a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a2e4a392919ed5bcad2e6557c53ceda3d6cb268c6644271f8c72d2f5f0f3bb32",
+  "content": "E|e1|Location|Beaverton|s1,s3,s5,s7,s8\nE|e2|Location|Washington County|s1,s5,s8\nE|e3|Location|U.S.|s1\nE|e4|Location|Oregon|s2,s5\nE|e5|Location|Portland|s3\nE|e6|Location|Tualatin River Valley|s3\nE|e7|Organization|Tualatin Valley Fire and Rescue|s6\nE|e8|Organization|Money|s7\nE|e9|Location|Hillsboro|s8\nE|e10|Organization|Nike|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e4|s1,s2\nR|WITHIN|e4|e3|s1,s2\nR|WITHIN|e5|e4|s3\nR|WITHIN|e9|e2|s8\nR|LOCATED_IN|e10|e1|s8\nR|LOCATED_IN|e7|e6|s3,s6",
+  "prompt_tokens": 1600,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2222,
+  "reported_cost_usd": 0.00161,
+  "recorded_at": "2026-12-11T23:46:53.435220+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "791eef50a51d540f7d5e074e4241f507e036d32d7ea1c367ed1e596fd299dfb6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eee8250fe33dad501b1c74788c08d9ff388c1914e5dbb9d16a44af75ca2f63bf",
+  "content": "E|e1|Location|Osaka|s1,s3,s4,s7|alias=Ōsaka\nE|e2|Location|Japan|s1\nE|e3|Organization|Eastern Army|s3\nE|e4|Organization|Tokugawa|s3\nE|e5|Person|Toyotomi Hideyori|s4\nE|e6|Location|Wakayama Castle|s4\nE|e7|Person|Asano Nagaakira|s4,s6|alias=Asano\nE|e8|Person|Ōno Harunaga|s5,s7|alias=Ōno\nE|e9|Person|Hanawa Naoyuki|s5,s7|alias=Hanawa\nE|e10|Person|Okabe Noritsuna|s5,s7|alias=Okabe\nE|e11|Location|Kashii|s1,s4,s6\nE|e12|Location|Wakayama|s6\nR|WITHIN|e1|e2|s1\nR|WITHIN|e11|e1|s1\nR|WORKS_FOR|e7|e4|s4\nR|DIED_IN|e9|e11|s7\nR|DIED_IN|e10|e11|s7\nR|WITHIN|e11|e12|s6",
+  "prompt_tokens": 1679,
+  "cached_tokens": 0,
+  "completion_tokens": 322,
+  "latency_ms": 2412,
+  "reported_cost_usd": 0.0018055,
+  "recorded_at": "2026-12-11T23:47:34.723764+00:00"
+}

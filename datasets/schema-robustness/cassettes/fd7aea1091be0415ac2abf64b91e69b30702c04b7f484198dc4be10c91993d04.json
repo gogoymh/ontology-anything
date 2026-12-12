@@ -1,0 +1,13 @@
+{
+  "key": "fd7aea1091be0415ac2abf64b91e69b30702c04b7f484198dc4be10c91993d04",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "410795c3cedf6b5758ff9cf0157c77da5842ff604c582ae5b2c6cea0e5e8328b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Albemarle County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Virginia\",\"properties\":{},\"aliases\":[\"Commonwealth of Virginia\"],\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Charlottesville\",\"properties\":{},\"aliases\":[],\"evidence\":\"Its county seat is Charlottesville, which is an independent city and enclave entirely surrounded by the county.\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Goochland County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Albemarle County was created in 1744 from the western portion of Goochland County\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Willem Anne van Keppel\",\"properties\":{},\"aliases\":[\"2nd Earl of Albemarle\"],\"evidence\":\"Albemarle County was named in honor of Willem Anne van Keppel, 2nd Earl of Albemarle.\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Thomas Jefferson\",\"properties\":{},\"aliases\":[],\"evidence\":\"However, its most famous inhabitant was Thomas Jefferson, who built his estate home, Monticello, in the county.\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Albemarle County is a county located in the Piedmont region of the Commonwealth of Virginia.\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Charlottesville, which is an independent city and enclave entirely surrounded by the county.\"}]}",
+  "prompt_tokens": 1400,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 2922,
+  "reported_cost_usd": 0.001828,
+  "recorded_at": "2026-12-12T01:07:05.577867+00:00"
+}

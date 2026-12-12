@@ -1,0 +1,13 @@
+{
+  "key": "cbb360823d864fc7290188930d36c3d91dd074db34802fe41b0559d7d94c08d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a0f6b77bcfadd09c442974956d2f72928237e5ad12c41a4e57fee1de378eb945",
+  "content": "Reasoning:\n- Entities: Asia (Location), Oceania (Location), Asian Volleyball Confederation (Organization, alias AVC), Japan (Location), South Korea (Location), China (Location), Iran (Location), Australia (Location), Gresik (Location), Indonesia (Location).\n- \"Asian\" in S1/S4/S6/S7/S8 refers to the continent Asia.\n- \"Japan\", \"South Korea\", \"China\", \"Iran\", \"Australia\" in S3-S6 refer to the national teams (Organizations) and the countries (Locations). Per schema, we extract the verbatim names as Locations and link the governing body AVC to its regions.\n- Geographic containment: Gresik is in Indonesia.\n- Organization locations: AVC is the governing body for Asia and Oceania.\n\nOutput:\nE|Location|Asia\nE|Location|Oceania\nE|Organization|Asian Volleyball Confederation|AVC\nE|Location|Japan\nE|Location|South Korea\nE|Location|China\nE|Location|Iran\nE|Location|Australia\nE|Location|Gresik\nE|Location|Indonesia\nR|LOCATED_IN|Asian Volleyball Confederation|Asia\nR|LOCATED_IN|Asian Volleyball Confederation|Oceania\nR|WITHIN|Gresik|Indonesia",
+  "prompt_tokens": 1127,
+  "cached_tokens": 0,
+  "completion_tokens": 273,
+  "latency_ms": 2786,
+  "reported_cost_usd": 0.0013825,
+  "recorded_at": "2026-12-11T23:49:04.595404+00:00"
+}

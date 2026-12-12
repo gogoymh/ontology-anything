@@ -1,0 +1,13 @@
+{
+  "key": "8572799ce1071db17f6e53564363ecf3cad334af52a67e8bd1be3ea6af8d8213",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5670507df8623c44ef325d02b4ac2979b2b47fbef2f8f7f394d55af463f34b7d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Lemmon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academy Award for Best Supporting Actor for Lemmon\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Lucian K. Truscott IV\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Led Zeppelin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Led Zeppelin II\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Village Voice\",\"properties\":{},\"aliases\":[],\"evidence\":\"reviewing Led Zeppelin II for the Village Voice\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Blue Cheer\",\"properties\":{},\"aliases\":[],\"evidence\":\"comparisons with Blue Cheer\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Vanilla Fudge\",\"properties\":{},\"aliases\":[],\"evidence\":\"comparisons with Vanilla Fudge\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Edmonton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmonton bidding for and being selected to host\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"Academy of Country Music\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academy of Country Music (ACM)\"},{\"id\":\"e9\",\"type\":\"조직\",\"name\":\"Country Music Association\",\"properties\":{},\"aliases\":[],\"evidence\":\"Country Music Association (CMA)\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"Marc Almond\",\"properties\":{},\"aliases\":[],\"evidence\":\"joined up with Marc Almond\"},{\"id\":\"e11\",\"type\":\"인물\",\"name\":\"Donna Summer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donna Summer' s I Feel Love\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Lucian K. Truscott IV reviewing Led Zeppelin II for the Village Voice\"}]}",
+  "prompt_tokens": 1473,
+  "cached_tokens": 0,
+  "completion_tokens": 409,
+  "latency_ms": 3798,
+  "reported_cost_usd": 0.0019635,
+  "recorded_at": "2026-12-12T01:24:05.866041+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5405392fcf9879020522d9c671215751bfaeb9d3602b56bed79bfd82196cdf85",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "af1fcb97e74b26313c229c3ae6c3a6a6840b7e7e37da5faba51ff81146f49c54",
+  "content": "E|e1|Location|United States|s1|alias=U.S.\nE|e2|Person|Donald Trump|s1,s2,s4,s5,s7,s8,s9,s11,s12|alias=Trump\nE|e3|Organization|Republican Party|s2\nE|e4|Organization|Democratic Party|s2\nE|e5|Location|Mexico|s6\nE|e6|Organization|Politico|s10\nE|e7|Organization|NBC News|s11\nR|CITIZEN_OF|e2|e1|s1\nR|WORKS_FOR|e2|e3|s2",
+  "prompt_tokens": 1744,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1796,
+  "reported_cost_usd": 0.001352,
+  "recorded_at": "2026-12-11T23:48:35.033207+00:00"
+}

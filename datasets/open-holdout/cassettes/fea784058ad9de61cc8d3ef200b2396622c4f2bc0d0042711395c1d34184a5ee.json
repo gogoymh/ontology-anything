@@ -1,0 +1,13 @@
+{
+  "key": "fea784058ad9de61cc8d3ef200b2396622c4f2bc0d0042711395c1d34184a5ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "43d48a1ef8fd873d7ab19796a0c516837623c3d17e3ac37183ea20ac146cecec",
+  "content": "Reasoning: '영국'은 국가(Location); '서리대학교'는 교육기관(Organization); '앤드류 파이 박사'에서 '박사' 제거 후 '앤드류 파이'; '라두 스토레아 박사'에서 '박사' 제거 후 '라두 스토레아'.\nOutput:\nE|Location|영국\nE|Organization|서리대학교\nE|Person|앤드류 파이\nE|Person|라두 스토레아",
+  "prompt_tokens": 780,
+  "cached_tokens": 0,
+  "completion_tokens": 110,
+  "latency_ms": 1598,
+  "reported_cost_usd": 0.00072,
+  "recorded_at": "2026-12-11T23:50:45.401685+00:00"
+}

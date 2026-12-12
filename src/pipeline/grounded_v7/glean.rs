@@ -400,6 +400,9 @@ mod tests {
         OntologySchema {
             entity_types: vec![],
             relation_types: vec![RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "WITHIN".into(),
                 description: None,
                 source: "Location".into(),
@@ -423,6 +426,8 @@ mod tests {
         let (raw, norm) = sentences(text);
         let mut ir = OntologyIR {
             meta: crate::ir::ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: crate::schema::SchemaMode::Strict,
                 extraction_strategy: "grounded_v7".into(),
@@ -502,6 +507,9 @@ mod tests {
         ];
         let mut sc = schema();
         sc.relation_types.push(RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "LOCATED_IN".into(),
             description: None,
             source: "Organization".into(),

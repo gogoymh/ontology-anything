@@ -1,0 +1,13 @@
+{
+  "key": "2d129d28b64eb8ba2da84ac58a1355a3d54b34e56d2cce043e1594665116cfc3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "48d56a93678818ea5c56ea1cfedee636db36391d4d5be477376ca7ce0cfa2cbc",
+  "content": "Reasoning: Democratic Unionist Party (DUP) and Ulster Unionist Party (UUP) are organizations. United Kingdom is a location. DUP and UUP are parenthetical acronyms to be extracted separately.\n\nOutput:\nE|Organization|Democratic Unionist Party\nE|Organization|DUP\nE|Location|United Kingdom\nE|Organization|Ulster Unionist Party\nE|Organization|UUP",
+  "prompt_tokens": 1000,
+  "cached_tokens": 0,
+  "completion_tokens": 85,
+  "latency_ms": 1759,
+  "reported_cost_usd": 0.000755,
+  "recorded_at": "2026-12-10T12:10:13.448730+00:00"
+}

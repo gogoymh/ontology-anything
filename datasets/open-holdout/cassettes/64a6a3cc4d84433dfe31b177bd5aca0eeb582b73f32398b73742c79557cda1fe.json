@@ -1,0 +1,13 @@
+{
+  "key": "64a6a3cc4d84433dfe31b177bd5aca0eeb582b73f32398b73742c79557cda1fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ed6b26485b8c348ee91392dd4b23ab27c99d07d5e5d2f296e97b132468ad262c",
+  "content": "Reasoning: '김'과 '박'은 성씨 단독 지칭 인명이며 뒤의 직함은 제거함; '해수부'는 정부 기관; '손재학'은 인명이며 뒤의 직함은 제거함.\nOutput:\nE|Person|김\nE|Organization|해수부\nE|Person|박\nE|Person|손재학",
+  "prompt_tokens": 787,
+  "cached_tokens": 0,
+  "completion_tokens": 85,
+  "latency_ms": 1576,
+  "reported_cost_usd": 0.0006485,
+  "recorded_at": "2026-12-11T23:50:29.113888+00:00"
+}

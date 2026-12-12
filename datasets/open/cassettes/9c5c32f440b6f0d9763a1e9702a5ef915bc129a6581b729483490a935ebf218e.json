@@ -1,0 +1,13 @@
+{
+  "key": "9c5c32f440b6f0d9763a1e9702a5ef915bc129a6581b729483490a935ebf218e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6d1590c791dcf30c6062f4b879b1421e0954a0ab2bdf6a0e243ba1353d30a763",
+  "content": "E|e1|Location|Morogoro Region|s1,s2,s3,s4,s5,s6,s7\nE|e2|Location|Tanzania|s1\nE|e3|Location|Morogoro|s2\nE|e4|Location|Tanga Region|s6\nE|e5|Location|Pwani|s6\nE|e6|Location|Lindi Regions|s6\nE|e7|Location|Ruvuma Region|s6\nE|e8|Location|Iringa|s6\nE|e9|Location|Dodoma Regions|s6\nE|e10|Person|Kebwe Steven Kebwe|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e3|e1|s2\nR|WORKS_FOR|e10|e1|s7,s8",
+  "prompt_tokens": 1643,
+  "cached_tokens": 0,
+  "completion_tokens": 207,
+  "latency_ms": 2181,
+  "reported_cost_usd": 0.0014425,
+  "recorded_at": "2026-12-09T15:00:59.881407+00:00"
+}

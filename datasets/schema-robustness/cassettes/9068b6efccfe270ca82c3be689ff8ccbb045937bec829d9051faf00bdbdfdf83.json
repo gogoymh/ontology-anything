@@ -1,0 +1,13 @@
+{
+  "key": "9068b6efccfe270ca82c3be689ff8ccbb045937bec829d9051faf00bdbdfdf83",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "871a37594547046732ae8ce787c1026f5284ecf2be3afaca289ff92c1bdc8080",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"엠비씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"엠비씨에서 사극이 이렇게 망한다는 것을 깨달았다\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"알파치노\",\"properties\":{},\"aliases\":[],\"evidence\":\"알파치노가 연기한 거야.\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"김재원\",\"properties\":{},\"aliases\":[],\"evidence\":\"주인공 김재원의 뛰어난 연기가\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"이아현\",\"properties\":{},\"aliases\":[],\"evidence\":\"배우 이아현 씨가\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"김원준\",\"properties\":{},\"aliases\":[],\"evidence\":\"가수 김원준 씨가\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"박소현\",\"properties\":{},\"aliases\":[],\"evidence\":\"배우 박소현 씨에게\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"한수원\",\"properties\":{},\"aliases\":[],\"evidence\":\"이날 한수원은\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"서울\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울 삼성동\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"삼성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울 삼성동\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"CNNP\",\"properties\":{},\"aliases\":[],\"evidence\":\"제1차 한수원-CNNP 원전 안전 증진 콘퍼런스\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"properties\":{}  }]  }",
+  "prompt_tokens": 1454,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 3587,
+  "reported_cost_usd": 0.001855,
+  "recorded_at": "2026-12-12T01:21:27.545527+00:00"
+}

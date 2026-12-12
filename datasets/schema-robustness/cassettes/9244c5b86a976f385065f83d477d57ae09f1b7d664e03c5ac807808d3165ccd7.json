@@ -1,0 +1,13 @@
+{
+  "key": "9244c5b86a976f385065f83d477d57ae09f1b7d664e03c5ac807808d3165ccd7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3df538a39c1595d5146d132b6c5323b5256f6bbb4f1d817f2094e913ce175988",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Robert William Taylor\",\"properties\":{},\"aliases\":[\"Bob Taylor\"],\"evidence\":\"Robert William Taylor (February 10, 1932   – April 13, 2017), known as Bob Taylor\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"was an American Internet pioneer\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"ARPA's Information Processing Techniques Office\",\"properties\":{},\"aliases\":[],\"evidence\":\"ARPA's Information Processing Techniques Office\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Xerox PARC's Computer Science Laboratory\",\"properties\":{},\"aliases\":[],\"evidence\":\"Xerox PARC's Computer Science Laboratory\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Digital Equipment Corporation's Systems Research Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Digital Equipment Corporation's Systems Research Center\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Severo Ornstein\",\"properties\":{},\"aliases\":[],\"evidence\":\"Severo Ornstein\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Leslie Berlin\",\"properties\":{},\"aliases\":[],\"evidence\":\"historian Leslie Berlin\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Robert William Taylor ... was an American Internet pioneer\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"He was director of ARPA's Information Processing Techniques Office from 1965 through 1969\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory from 1970 through 1983\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center until 1996\",\"properties\":{}}]}",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 458,
+  "latency_ms": 4425,
+  "reported_cost_usd": 0.0020975,
+  "recorded_at": "2026-12-12T01:28:47.260008+00:00"
+}

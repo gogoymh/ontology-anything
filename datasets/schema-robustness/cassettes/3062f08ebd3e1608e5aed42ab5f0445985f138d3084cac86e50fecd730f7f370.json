@@ -1,0 +1,13 @@
+{
+  "key": "3062f08ebd3e1608e5aed42ab5f0445985f138d3084cac86e50fecd730f7f370",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "32cba8683096560a32d4d1eb95fad9d0ffb1fb1fe9c23a4fe978509aedb12d46",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"에우제비우 다 실바 페헤이라\",\"properties\":{},\"aliases\":[],\"evidence\":\"에우제비우 다 실바 페헤이라(72)가 심장마비로 사망했다.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"킥스타터\",\"properties\":{},\"aliases\":[],\"evidence\":\"소셜 펀딩 업체 '킥스타터'\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"히프노스 슬립 후드\",\"properties\":{},\"aliases\":[],\"evidence\":\"'히프노스 슬립 후드'를 49달러(한화 약 5만 8200원)에 판매하고 있다.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"카자흐스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"카자흐스탄을 중심으로\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"히말라야산맥\",\"properties\":{},\"aliases\":[],\"evidence\":\"히말라야산맥을 통로로\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"신장위구르자치구\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"칭짱고원\",\"properties\":{},\"aliases\":[],\"evidence\":\"칭짱(靑藏)고원\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"최배달\",\"properties\":{},\"aliases\":[],\"evidence\":\"최배달이라는 사람\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"'킥스타터'에서 '히프노스 슬립 후드'를 ... 판매하고 있다.\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"중국 신장위구르자치구\"}]}",
+  "prompt_tokens": 1642,
+  "cached_tokens": 0,
+  "completion_tokens": 447,
+  "latency_ms": 3287,
+  "reported_cost_usd": 0.002162,
+  "recorded_at": "2026-12-12T01:50:59.436257+00:00"
+}

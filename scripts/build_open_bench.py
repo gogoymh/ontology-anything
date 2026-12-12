@@ -38,17 +38,17 @@ from pathlib import Path
 
 OUT = Path("datasets/open")
 REDOCRED_TEST_N = 60
-REDOCRED_DEV_N = 8
+REDOCRED_DEV_N = 40
 KLUE_SENTS_PER_DOC = 5
 KLUE_TEST_DOCS = 40
-KLUE_DEV_DOCS = 6
+KLUE_DEV_DOCS = 30
 CROSSRE_DOMAINS = ["politics", "science", "music", "literature", "ai"]
 CROSSRE_SENTS_PER_DOC = 5
 CROSSRE_TEST_DOCS_PER_DOMAIN = 10
-CROSSRE_DEV_DOCS_PER_DOMAIN = 2
+CROSSRE_DEV_DOCS_PER_DOMAIN = 8
 REDFM_LANGS = ["de", "es", "fr", "it", "zh"]
 REDFM_TEST_DOCS_PER_LANG = 10
-REDFM_DEV_DOCS_PER_LANG = 2
+REDFM_DEV_DOCS_PER_LANG = 8
 CACHE = Path(".cache/open-bench")
 DOWNLOADS = {
     "test_revised.json": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/main/data/test_revised.json",

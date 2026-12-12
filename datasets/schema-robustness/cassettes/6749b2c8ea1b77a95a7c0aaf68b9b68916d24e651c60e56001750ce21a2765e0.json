@@ -1,0 +1,13 @@
+{
+  "key": "6749b2c8ea1b77a95a7c0aaf68b9b68916d24e651c60e56001750ce21a2765e0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4775185de87be7dd23f96744653b8602a0903d32a8e76ead4ed085584cb476e3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"이현도\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"황금어장 라디오스타\",\"properties\":{},\"aliases\":[],\"evidence\":\"황금어장 라디오스타\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"듀스\",\"properties\":{},\"aliases\":[],\"evidence\":\"듀스\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"한국 교통대 철도대학 재학생\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e8\",\"evidence\":\"가수 이현도 씨가... 듀스 해체\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"이현도 씨가... '황금어장 라디오스타’에 출연\"}]}",
+  "prompt_tokens": 1626,
+  "cached_tokens": 0,
+  "completion_tokens": 351,
+  "latency_ms": 3357,
+  "reported_cost_usd": 0.001866,
+  "recorded_at": "2026-12-12T01:50:58.196283+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "8e7ebdc9ec0c189caec0dbb22da64c4b0d6d5a13d4f2ca61a9c83f17ca6d3647",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e6984062cd9fef7486885bccf086c6e91aaa03ebb5664f4515d00ee852ef1439",
+  "content": "Reasoning: Parsons (Alan Parsons) is a Person. The Beatles, Pink Floyd, and EMI Records are Organizations. Parsons worked for all three.\n\nOutput:\nE|Person|Parsons\nE|Organization|Beatles\nE|Organization|Pink Floyd\nE|Organization|EMI Records\nR|WORKS_FOR|Parsons|Beatles\nR|WORKS_FOR|Parsons|Pink Floyd\nR|WORKS_FOR|Parsons|EMI Records",
+  "prompt_tokens": 997,
+  "cached_tokens": 0,
+  "completion_tokens": 100,
+  "latency_ms": 1597,
+  "reported_cost_usd": 0.0007985,
+  "recorded_at": "2026-12-11T23:52:50.136376+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b91e0940f440eaa0a0fa62e208fcaa0d44fbbeab0ef21ba0598ff18b443091a8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "259b1ec326a207318f38f9b3dbdb806c31741267e45933ad55495512fded34a6",
+  "content": "Reasoning:\n- Entities: Paul E. Pfeifer (Person), American (Location), Ohio General Assembly (Organization), Ohio Republican party (Organization), Supreme Court of Ohio (Organization), Bucyrus (Location), Ohio State University (Organization), College of Law (Organization), Crawford County (Location), Julia (Person).\n- Coreference: \"He\" and \"Pfeifer\" refer to Paul E. Pfeifer. \"College of Law\" is part of Ohio State University.\n- Geography: Bucyrus is in Crawford County; Crawford County is in Ohio (implied by context, but \"Ohio\" is extracted as part of org names or standalone if present). \"American\" is the country/nationality.\n- Relations: Pfeifer is CITIZEN_OF American, BORN_IN Bucyrus, WORKS_FOR the various Ohio institutions, and EDUCATED_AT Ohio State University.\n\nOutput:\nE|Person|Paul E. Pfeifer; Pfeifer\nE|Location|American\nE|Organization|Ohio General Assembly\nE|Organization|Ohio Republican party\nE|Organization|Supreme Court of Ohio\nE|Location|Bucyrus\nE|Organization|Ohio State University\nE|Organization|College of Law\nE|Location|Crawford County\nE|Person|Julia\nR|CITIZEN_OF|Paul E. Pfeifer|American\nR|WORKS_FOR|Paul E. Pfeifer|Ohio General Assembly\nR|WORKS_FOR|Paul E. Pfeifer|Ohio Republican party\nR|WORKS_FOR|Paul E. Pfeifer|Supreme Court of Ohio\nR|BORN_IN|Paul E. Pfeifer|Bucyrus\nR|WITHIN|Bucyrus|Crawford County\nR|EDUCATED_AT|Paul E. Pfeifer|Ohio State University\nR|EDUCATED_AT|Paul E. Pfeifer|College of Law\nR|SUBSIDIARY_OF|College of Law|Ohio State University",
+  "prompt_tokens": 1140,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 3263,
+  "reported_cost_usd": 0.001809,
+  "recorded_at": "2026-12-11T23:47:43.299272+00:00"
+}

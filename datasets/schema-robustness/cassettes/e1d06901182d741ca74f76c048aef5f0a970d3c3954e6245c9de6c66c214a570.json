@@ -1,0 +1,13 @@
+{
+  "key": "e1d06901182d741ca74f76c048aef5f0a970d3c3954e6245c9de6c66c214a570",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7b62732ea1ad90e8e85b688380d22da6a0bc112d963d7443691686fb9f4e41a5",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"GFI Russia\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1547,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 2201,
+  "reported_cost_usd": 0.0011005,
+  "recorded_at": "2026-12-12T02:06:01.918367+00:00"
+}

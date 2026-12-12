@@ -1,0 +1,13 @@
+{
+  "key": "2d33161e93f7e51718fb965f23ad12a67682c0ef7447373de60c7b25ad92f480",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "001c9ec9a9d01f385c0736aed9386ccb78124fd63a5c9f440c8d05958b00e8b9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"A punta de espada\",\"properties\":{},\"aliases\":[],\"evidence\":\"A punta de espada è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Ysy A\",\"properties\":{},\"aliases\":[],\"evidence\":\"collaborazione con Ysy A.\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}} ,{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}} ,{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1461,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 2620,
+  "reported_cost_usd": 0.0013335,
+  "recorded_at": "2026-12-12T02:01:51.161160+00:00"
+}

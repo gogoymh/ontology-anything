@@ -1,0 +1,13 @@
+{
+  "key": "ea44471a334f5e88a54ddcb239bbbb898375c369087b0a58471c3614ba415074",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e69b0375d17d8249b4c750643f9d3614e011f34283364543c1b0a1cf5894e2ae",
+  "content": "Reasoning: Ehud Barak is a Person; Yasser Arafat is a Person. Palestinian Authority is an Organization. Camp David is a Location. Ehud Barak is prime minister of Israel (implied citizenship/leadership). Yasser Arafat is chairman of Palestinian Authority (WORKS_FOR).\n\nOutput:\nE|Person|Ehud Barak\nE|Location|Israel\nE|Organization|Palestinian Authority\nE|Person|Yasser Arafat\nE|Location|Camp David\nR|CITIZEN_OF|Ehud Barak|Israel\nR|WORKS_FOR|Yasser Arafat|Palestinian Authority",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 1924,
+  "reported_cost_usd": 0.000897,
+  "recorded_at": "2026-12-11T23:51:53.082487+00:00"
+}

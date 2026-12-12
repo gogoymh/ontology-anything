@@ -1,0 +1,13 @@
+{
+  "key": "7871eeea7550580a7e3a0de7ce5d74e7ed4fd59a59e83791cc9017cd4513a4ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31a42b651f652e72b4e14c191ab324a2df671094a2a01123a8590e6be441cceb",
+  "content": "E|e1|Person|Cesare Mori|s1,s2,s3,s4,s5,s6,s7\nE|e2|Location|Pavia|s1\nE|e3|Location|Udine|s1\nE|e4|Location|Italy|s1,s2,s3\nE|e5|Location|Sicily|s2,s5,s6,s7\nE|e6|Location|Bologna|s3\nE|e7|Organization|Fascist National Party|s4\nE|e8|Person|Benito Mussolini|s6\nE|e9|Location|Italian|s7\nE|e10|Person|Pasquale Squitieri|s7\nR|BORN_IN|e1|e2|s1\nR|DIED_IN|e1|e3|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e4|s1,s2\nR|WITHIN|e6|e4|s1,s3\nR|WORKS_FOR|e1|e7|s4\nR|CITIZEN_OF|e1|e4|s1\nR|CITIZEN_OF|e10|e9|s7",
+  "prompt_tokens": 1689,
+  "cached_tokens": 0,
+  "completion_tokens": 314,
+  "latency_ms": 2288,
+  "reported_cost_usd": 0.0017865,
+  "recorded_at": "2026-12-11T23:49:12.388358+00:00"
+}

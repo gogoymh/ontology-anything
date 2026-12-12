@@ -1,0 +1,13 @@
+{
+  "key": "c1f25c0802afb78ba66d89dd68a0cdf7a4c1975e1f40e14be7ceecef90c9fca5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6654c23da4077376f084c3c74669a6d037e7554f1c4ccb48b036e3bca66d3007",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국이 승점 4\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"우즈베키스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"우즈베키스탄(승점 4·골득실 -1)\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"멕시코\",\"properties\":{},\"aliases\":[],\"evidence\":\"멕시코(승점 3·골득실 1)\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"가나\",\"properties\":{},\"aliases\":[],\"evidence\":\"가나(승점 3·골득실 0·5득점)\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"존 메이어\",\"properties\":{},\"aliases\":[],\"evidence\":\"존 메이어의 첫 번째 내한 공연\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"잠실 보조경기장\",\"properties\":{},\"aliases\":[],\"evidence\":\"잠실 보조경기장에서 열립니다\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"오릭스\",\"properties\":{},\"aliases\":[],\"evidence\":\"오릭스는 이대호의 결승포\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"이대호\",\"properties\":{},\"aliases\":[],\"evidence\":\"이대호의 결승포\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"가네코 지히로\",\"properties\":{},\"aliases\":[],\"evidence\":\"가네코 지히로의 완투\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"마크 월버그\",\"properties\":{},\"aliases\":[],\"evidence\":\"마크 월버그 주연의 영화\"},{\"id\":\"e11\",\"type\":\"organization\",\"name\":\"네이버\",\"properties\":{},\"aliases\":[],\"evidence\":\"네이버평점\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1385,
+  "cached_tokens": 0,
+  "completion_tokens": 428,
+  "latency_ms": 3120,
+  "reported_cost_usd": 0.0019765,
+  "recorded_at": "2026-12-12T01:29:50.741599+00:00"
+}

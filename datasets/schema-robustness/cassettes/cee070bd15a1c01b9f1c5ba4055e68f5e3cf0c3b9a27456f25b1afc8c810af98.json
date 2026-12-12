@@ -1,0 +1,13 @@
+{
+  "key": "cee070bd15a1c01b9f1c5ba4055e68f5e3cf0c3b9a27456f25b1afc8c810af98",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "46e2bc73117eb3594383ac41b3cb2256ac3289d2d4e49d26f1a08601ef61b67a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"프랑크푸르터알게마이네차이퉁\",\"properties\":{},\"aliases\":[\"FAZ\"],\"evidence\":\"일간 프랑크푸르터알게마이네차이퉁(FAZ)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"바르셀로나\",\"properties\":{},\"aliases\":[],\"evidence\":\"바르셀로나는\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"스페인\",\"properties\":{},\"aliases\":[],\"evidence\":\"스페인\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"마드리드\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"산티아고 베르나베우\",\"properties\":{},\"aliases\":[],\"evidence\":\"산티아고 베르나베우\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"레알 마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레알 마드리드\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"메시\",\"properties\":{},\"aliases\":[],\"evidence\":\"메시\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"제주도\",\"properties\":{},\"aliases\":[],\"evidence\":\"제주도\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"울릉도\",\"properties\":{},\"aliases\":[],\"evidence\":\"울릉도\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"서해5도\",\"properties\":{},\"aliases\":[],\"evidence\":\"서해5도\"},{\"id\":\"e11\",\"type\":\"Organization\",\"name\":\"서울중앙지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울중앙지법\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1485,
+  "cached_tokens": 0,
+  "completion_tokens": 441,
+  "latency_ms": 4232,
+  "reported_cost_usd": 0.0020655,
+  "recorded_at": "2026-12-12T00:56:13.592081+00:00"
+}

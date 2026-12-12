@@ -1,0 +1,13 @@
+{
+  "key": "a1b74718897da56daf33e476651cb9ce996b0032c3dba777d213d021002a99d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a7b1236d92882b27832452fa9f5e19b467f9ccbedac86d62b41c074476015b0e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"australiano\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"grupo australiano de rock INXS\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"La canción fue escrita por Michael Hutchence ... de su cuarto álbum de estudio The Swing [INXS]\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"La canción fue escrita por ... Andrew Farriss, y producida por Nick Launay [INXS]\"}]}",
+  "prompt_tokens": 1280,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 7656,
+  "reported_cost_usd": 0.001363,
+  "recorded_at": "2026-12-12T02:16:35.360856+00:00"
+}

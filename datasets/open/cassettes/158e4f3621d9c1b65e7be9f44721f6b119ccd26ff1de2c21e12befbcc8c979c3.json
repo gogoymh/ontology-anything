@@ -1,0 +1,13 @@
+{
+  "key": "158e4f3621d9c1b65e7be9f44721f6b119ccd26ff1de2c21e12befbcc8c979c3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "43f7fdc17901e524555c6c3ec30d9c487b8e3d3e288f8b2622fc7c52d47e3864",
+  "content": "Reasoning: RI, Forza Europa (FE), and members of Civics and Innovators (CI) are constituent organizations forming the More Europe (+ Eu) list. Bonino is the leader of More Europe.\n\nOutput:\nE|Organization|RI\nE|Organization|Forza Europa\nE|Organization|FE\nE|Organization|Civics and Innovators\nE|Organization|CI\nE|Organization|More Europe\nE|Organization|+ Eu\nE|Person|Bonino\nR|SUBSIDIARY_OF|RI|More Europe\nR|SUBSIDIARY_OF|Forza Europa|More Europe\nR|SUBSIDIARY_OF|Civics and Innovators|More Europe\nR|WORKS_FOR|Bonino|More Europe",
+  "prompt_tokens": 1007,
+  "cached_tokens": 0,
+  "completion_tokens": 158,
+  "latency_ms": 2071,
+  "reported_cost_usd": 0.0009775,
+  "recorded_at": "2026-12-10T12:10:21.272035+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "975574384aa80fca364c30942dbd2f8b9ad0c74fa4f06b35a18610cffead6942",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f94f71173fd9abafd69db5ccc091b509321d391c0198359c8f7b185000e87a7c",
+  "content": "Reasoning:\n- Entities: Yūsuf ibn Yaʿqūb ibn Is-ḥāq ibn Ibrāhīm (Person, coreferent with Joseph, Yusuf), Yaʿqūb (Person, coreferent with Jacob), Middle East (Location), Muslim (Location/demonym), Zulaikha (Person), Persian (Location/demonym), Ibn Kathir (Person).\n- Relationships: Yusuf is the son of Jacob (implied by name/text); Yusuf is associated with Muslim, Persian, and Middle East contexts.\n- Geographic/Nationality entailments: Middle East is a region; Muslim and Persian are treated as Location entities per schema for nationality/demonym adjectives.\n- Pronoun resolution: \"his father\" in S9 refers to Jacob; \"his favorite\" in S6 refers to Yusuf.\n\nOutput:\nE|Person|Yūsuf ibn Yaʿqūb ibn Is-ḥāq ibn Ibrāhīm|Joseph; Yusuf\nE|Person|Yaʿqūb|Jacob\nE|Person|Ibn Kathir\nE|Person|Zulaikha\nE|Location|Middle East\nE|Location|Muslim\nE|Location|Persian\nR|CITIZEN_OF|Yūsuf ibn Yaʿqūb ibn Is-ḥāq ibn Ibrāhīm|Muslim\nR|CITIZEN_OF|Yūsuf ibn Yaʿqūb ibn Is-ḥāq ibn Ibrāhīm|Persian\nR|CITIZEN_OF|Zulaikha|Persian\nR|CITIZEN_OF|Yaʿqūb|Muslim",
+  "prompt_tokens": 1330,
+  "cached_tokens": 0,
+  "completion_tokens": 359,
+  "latency_ms": 3168,
+  "reported_cost_usd": 0.001742,
+  "recorded_at": "2026-12-10T12:18:07.324584+00:00"
+}

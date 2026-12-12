@@ -1,0 +1,13 @@
+{
+  "key": "2a205513de0a6b64cb278ed3e9b499b1ca2be9a09f9bd8dcf01b5f90bab17ac2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2349b28e50d91eeb1763759402d483abdd1d09474ae8aeb33120145173783616",
+  "content": "+E|n1|Organization|Israelites|s7\n-E|E8\n+E|n2|Location|Persia|s10,s11|alias=Persian\n+R|LOCATED_IN|n1|n2|s10,s11\n+R|CITIZEN_OF|E7|n2|s10",
+  "prompt_tokens": 1565,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 2617,
+  "reported_cost_usd": 0.0010345,
+  "recorded_at": "2026-12-09T15:01:22.612188+00:00"
+}

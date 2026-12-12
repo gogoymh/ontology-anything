@@ -1,0 +1,13 @@
+{
+  "key": "4599d23e7f8b7c9a7deb9fb08e717c1d8e2adc786f466cccf78619e16d0e7ff9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "17dfdd8ff0be74bae92ecbb384dcb51d7f40f2075355774ec2cf32d8a9b367fd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Lawson\",\"properties\":{},\"aliases\":[],\"evidence\":\"four piece British band Lawson\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Polydor Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Polydor Records\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"John Shanks\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Shanks\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Duck Blackwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duck Blackwell\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Paddy Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paddy Dalton\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Ki Fitzgerald\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ki Fitzgerald\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Carl Falk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Carl Falk\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Rami Yacoub\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rami Yacoub\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"B.o.B\",\"properties\":{},\"aliases\":[],\"evidence\":\"B.o. B.\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e10\",\"evidence\":\"British band Lawson\"}]}",
+  "prompt_tokens": 1230,
+  "cached_tokens": 0,
+  "completion_tokens": 317,
+  "latency_ms": 2812,
+  "reported_cost_usd": 0.001566,
+  "recorded_at": "2026-12-12T01:38:45.018581+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "86b6550f9169dda8f3edf8b7041de688087742efb0de98125a6c63eae8bc6555",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4a51d17a90bb83b2c52a7fc19f325fc7f73f62a58883a2ef836ae38a2c779670",
+  "content": "Reasoning: Bennie Moten orchestra, Jay McShann, Count Basie Orchestra, and Jimmy Rushing are entities operating in or associated with Kansas City. \"Basie\" is a shorthand for Count Basie, but the full name is already extracted.\n\nOutput:\nE|Location|Kansas City\nE|Organization|Bennie Moten orchestra\nE|Person|Jay McShann\nE|Organization|Count Basie Orchestra\nE|Person|Jimmy Rushing\nR|LOCATED_IN|Bennie Moten orchestra|Kansas City\nR|WORKS_FOR|Jay McShann|Kansas City\nR|LOCATED_IN|Count Basie Orchestra|Kansas City\nR|WORKS_FOR|Jimmy Rushing|Kansas City",
+  "prompt_tokens": 1029,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 1793,
+  "reported_cost_usd": 0.0009855,
+  "recorded_at": "2026-12-11T23:52:49.528692+00:00"
+}

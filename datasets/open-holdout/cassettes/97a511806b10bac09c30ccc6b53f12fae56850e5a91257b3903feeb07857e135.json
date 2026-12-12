@@ -1,0 +1,13 @@
+{
+  "key": "97a511806b10bac09c30ccc6b53f12fae56850e5a91257b3903feeb07857e135",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e0bb4c7ddd4132fd0d5d28423e50fbf54c010e3c10eab9cbc1be71cb1f66af89",
+  "content": "Reasoning: Ingrid van Houten-Groeneveld, Cornelis van Houten, and Tom Gehrels are persons. Leiden is a location. Palomar Observatory is an organization located in California.\n\nOutput:\nE|Person|Ingrid van Houten-Groeneveld\nE|Person|Cornelis van Houten\nE|Location|Leiden\nE|Person|Tom Gehrels\nE|Organization|Palomar Observatory\nE|Location|California\nR|LOCATED_IN|Palomar Observatory|California",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 1715,
+  "reported_cost_usd": 0.000826,
+  "recorded_at": "2026-12-11T23:52:21.199433+00:00"
+}

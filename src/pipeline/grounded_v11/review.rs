@@ -307,6 +307,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str, sents_norm: &[Vec<char>]) -> Revie
             });
             if bad_within || !grounded_near {
                 held.push(HeldFact {
+                    detail: None,
                     kind: "relation".into(),
                     fact_type: r.relation_type.clone(),
                     name: format!("{sn} -> {tn}"),

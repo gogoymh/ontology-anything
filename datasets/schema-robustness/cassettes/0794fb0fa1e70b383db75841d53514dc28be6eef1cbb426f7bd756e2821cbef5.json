@@ -1,0 +1,13 @@
+{
+  "key": "0794fb0fa1e70b383db75841d53514dc28be6eef1cbb426f7bd756e2821cbef5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1ab22b2bba970ce4c54a830ccf80701b212c8aafdef4fce538a98a84bb212c23",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Electronic Arts\",\"properties\":{},\"aliases\":[],\"evidence\":\"développé par Electronic Arts\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"EA Sports\",\"properties\":{},\"aliases\":[],\"evidence\":\"édité par EA Sports\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Lionel Messi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lionel Messi\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Premier League\",\"properties\":{},\"aliases\":[],\"evidence\":\"Premier League\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 1589,
+  "reported_cost_usd": 0.0010855,
+  "recorded_at": "2026-12-12T01:13:03.373255+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fc33eef46d5bdfba96222cc530746e59353275bfe3b8d567427e3fb8ffeb3a85",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a39741161329b9fb0a21175173c37666473bc915c2635234d7fbe94b3e777426",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"The Time Of The Doves\",\"properties\":{},\"aliases\":[\"The Pigeon Girl\",\"In Diamond Square\",\"La plaça del Diamant\"],\"evidence\":\"The Time Of The Doves (also translated as The Pigeon Girl or In Diamond Square; original Catalan-language: La plaça del Diamant\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Mercè Rodoreda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mercè Rodoreda\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Barcelona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barcelona\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Gràcia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gràcia\"},{\"id\":\"e5\",\"type\":\"CreativeWork\",\"name\":\"The Western Canon\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Western Canon\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Harold Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Harold Bloom\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Catalonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Catalonia\"},{\"id\":\"e8\",\"type\":\"Event\",\"name\":\"Second Spanish Republic\",\"properties\":{},\"aliases\":[],\"evidence\":\"Second Spanish Republic\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"Spanish Civil War\",\"properties\":{},\"aliases\":[],\"evidence\":\"Spanish Civil War\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1692,
+  "cached_tokens": 0,
+  "completion_tokens": 369,
+  "latency_ms": 3088,
+  "reported_cost_usd": 0.001953,
+  "recorded_at": "2026-12-12T01:48:43.627339+00:00"
+}

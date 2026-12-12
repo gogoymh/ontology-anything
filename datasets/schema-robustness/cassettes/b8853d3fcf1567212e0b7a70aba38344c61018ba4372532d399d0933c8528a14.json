@@ -1,0 +1,13 @@
+{
+  "key": "b8853d3fcf1567212e0b7a70aba38344c61018ba4372532d399d0933c8528a14",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "21768cc5dcab34f68eee64e50ce84e87b181f3c3db60ddcdc7f85b3fef8551fd",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수는\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"경부고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"경부고속도로\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨가\"},{\"id\":\"e6\",\"type\":\"CreativeWork\",\"name\":\"1대 100\",\"properties\":{},\"aliases\":[],\"evidence\":\"1대 100\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부\"},{\"id\":\"e9\",\"type\":\"Product\",\"name\":\"스마트폰\",\"properties\":{},\"aliases\":[],\"evidence\":\"스마트폰\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1721,
+  "cached_tokens": 0,
+  "completion_tokens": 327,
+  "latency_ms": 3476,
+  "reported_cost_usd": 0.0018415,
+  "recorded_at": "2026-12-12T01:51:01.165632+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "9c73eb5d2b335f4ac243b346879a09bd46332827b21c16d580b79d67a2f6c7a2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "310fab8344650bac0dd240792cd674ddc69a411ec4da9ece9d81e756acadd86a",
+  "content": "-E|E1\n-R|R1\n-R|R2\n-R|R3\n-R|R5\n-R|R8\n-R|R11\n-R|R14\n-R|R21\n-R|R22\n+E|Person|Paul Desmarais Jr.|S1,S2,S3,S5,S6,S7,S8\n+E|Person|Paul Desmarais Sr.|S3\n+E|Person|Jacqueline (Maranger) Desmarais|S4\n+E|Person|Hélène Desmarais|S9\n+R|CITIZEN_OF|E19|E3|S2\n+R|WORKS_FOR|E19|E5|S5\n+R|BORN_IN|E19|E6|S6\n+R|BORN_IN|E19|E7|S6\n+R|EDUCATED_AT|E19|E8|S7\n+R|EDUCATED_AT|E19|E10|S7\n+R|EDUCATED_AT|E19|E12|S7\n+R|WORKS_FOR|E22|E15|S9\n-R|R20",
+  "prompt_tokens": 1780,
+  "cached_tokens": 0,
+  "completion_tokens": 294,
+  "latency_ms": 2593,
+  "reported_cost_usd": 0.001772,
+  "recorded_at": "2026-12-09T15:00:32.426760+00:00"
+}

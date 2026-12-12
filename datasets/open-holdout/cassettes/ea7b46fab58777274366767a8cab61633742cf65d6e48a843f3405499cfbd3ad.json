@@ -1,0 +1,13 @@
+{
+  "key": "ea7b46fab58777274366767a8cab61633742cf65d6e48a843f3405499cfbd3ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41734395e57557c6664a9ca1e4c2ab04d13881b51fb49b0894ea9f87eebd6aa0",
+  "content": "E|e1|Organization|Vatican|s1,s5,s7\nE|e2|Person|Benedict XVI|s1\nE|e3|Person|Renato Martino|s1|alias=Renato Raffaele Cardinal Martino\nE|e4|Organization|Pontifical Council for Migrants and Itinerant People|s1\nE|e5|Organization|American Automobile Association|s3\nE|e6|Person|Pius XII|s3\nE|e7|Person|John XXIII|s3\nE|e8|Person|Paul VI|s3\nE|e9|Person|John Paul II|s3\nE|e10|Location|Vatican City|s7\nR|WORKS_FOR|e2|e1|s1\nR|WORKS_FOR|e3|e1|s1\nR|SUBSIDIARY_OF|e4|e1|s1\nR|LOCATED_IN|e1|e10|s7",
+  "prompt_tokens": 1896,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 1895,
+  "reported_cost_usd": 0.001626,
+  "recorded_at": "2026-12-11T23:47:44.997824+00:00"
+}

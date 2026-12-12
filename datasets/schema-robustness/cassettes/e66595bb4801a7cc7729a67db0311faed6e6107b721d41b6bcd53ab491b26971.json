@@ -1,0 +1,13 @@
+{
+  "key": "e66595bb4801a7cc7729a67db0311faed6e6107b721d41b6bcd53ab491b26971",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fdebcaadd980567c8fc802714a5fc776d5786877f3ba88a64b4f56f24c541272",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Low Pass\",\"properties\":{},\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon, United States\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Lane County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Low Pass is an unincorporated community in Lane County\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oregon, United States\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"aliases\":[],\"evidence\":\"old-growth forest owned by the Bureau of Land Management\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Board on Geographic Names decision of 1985\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }]}",
+  "prompt_tokens": 1396,
+  "cached_tokens": 0,
+  "completion_tokens": 291,
+  "latency_ms": 2543,
+  "reported_cost_usd": 0.001571,
+  "recorded_at": "2026-12-12T01:07:05.199333+00:00"
+}

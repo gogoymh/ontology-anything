@@ -1,0 +1,13 @@
+{
+  "key": "9b468a2d00e0ceeb3849103d55253fd5367e6a08fe6c5ff63c20c64180156481",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f81bf940ed90e0ae3572598de2e68eda43d57fae882bf7aff4548a6690597093",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁이\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도는\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"시원\",\"properties\":{},\"aliases\":[],\"evidence\":\"시원처럼\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"가수 이현도 씨가\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"듀스\",\"properties\":{},\"aliases\":[],\"evidence\":\"듀스\"}],\"relations\":[{\"type\":\"출신_학교\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1462,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 2867,
+  "reported_cost_usd": 0.001607,
+  "recorded_at": "2026-12-12T01:21:45.701056+00:00"
+}

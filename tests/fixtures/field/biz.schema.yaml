@@ -1,0 +1,42 @@
+entity_types:
+  - name: Person
+    description: A named individual
+    properties:
+      name: { type: string, required: true }
+      title: { type: string }
+    keys: [name]
+  - name: Company
+    description: A business organization
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: Contract
+    description: A commercial agreement identified by a contract id
+    properties:
+      contract_id: { type: string, required: true }
+      value_usd: { type: number }
+      signed_on: { type: date }
+    keys: [contract_id]
+relation_types:
+  - name: CEO_OF
+    description: The person is the chief executive officer of the company
+    source: Person
+    target: Company
+    cardinality: one_to_one
+  - name: WORKS_FOR
+    description: The person is employed by the company
+    source: Person
+    target: Company
+    cardinality: many_to_one
+  - name: ACQUIRED
+    description: The source company bought the target company
+    source: Company
+    target: Company
+  - name: SIGNED_BY
+    description: The contract was signed by the person
+    source: Contract
+    target: Person
+  - name: WITH_SUPPLIER
+    description: The contract is with this supplier company
+    source: Contract
+    target: Company

@@ -1,0 +1,13 @@
+{
+  "key": "d09d90f040f23bec75bb160c76ff17ad4b6cc7b5ebd6673f2c374ca4eecc1ef4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "65505945c5d3345b9d6030a41d492486764530f10b73ef26aa87e0d03c1e266c",
+  "content": "Reasoning: Pru Goward is a Person; NSW is a Location; Liberal Government is an Organization; Scott Emerson and Sarah Henderson are Persons; ABC is an Organization. Goward works for the Liberal Government; Emerson and Henderson work for the ABC.\n\nOutput:\nE|Person|Pru Goward\nE|Location|NSW\nE|Organization|Liberal Government\nE|Person|Scott Emerson\nE|Person|Sarah Henderson\nE|Organization|ABC\nR|WORKS_FOR|Pru Goward|Liberal Government\nR|LOCATED_IN|Liberal Government|NSW\nR|WORKS_FOR|Scott Emerson|ABC\nR|WORKS_FOR|Sarah Henderson|ABC",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 143,
+  "latency_ms": 2098,
+  "reported_cost_usd": 0.0009195,
+  "recorded_at": "2026-12-11T23:51:45.443657+00:00"
+}

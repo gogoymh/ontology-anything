@@ -1,0 +1,13 @@
+{
+  "key": "5af7568a87963050b869a653cf36bc6ce5acac83a1e1b010423cf2301aaafe58",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "22835321c900be9654704b36c6abf81b031d7d0aa0b1b55ae8f1d7dd9cc559ca",
+  "content": "E|e1|Person|Mikheil Javakhishvili|s1|alias=Adamashvili\nE|e2|Location|Georgian|s1,s4,s5\nE|e3|Location|Soviet|s3\nE|e4|Person|Donald Rayfield|s4\nE|e5|Location|British|s4\nE|e6|Location|Russian|s4\nE|e7|Person|Stendhal|s4\nE|e8|Person|Guy de Maupassant|s4\nE|e9|Person|Émile Zola|s4\nE|e10|Person|Konstantine Gamsakhurdia|s5\nR|CITIZEN_OF|e1|e2|s1\nR|CITIZEN_OF|e4|e5|s4\nR|CITIZEN_OF|e10|e2|s5",
+  "prompt_tokens": 1628,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 2437,
+  "reported_cost_usd": 0.001432,
+  "recorded_at": "2026-12-11T23:48:39.558890+00:00"
+}

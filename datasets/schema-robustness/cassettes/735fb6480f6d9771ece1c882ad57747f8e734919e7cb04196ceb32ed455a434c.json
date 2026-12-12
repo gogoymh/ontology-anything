@@ -1,0 +1,13 @@
+{
+  "key": "735fb6480f6d9771ece1c882ad57747f8e734919e7cb04196ceb32ed455a434c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a5ab7c6a7064904b72fc159545593197c6f3b60ee2d4ed61042391fb5813bb70",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Rihanna\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barbadian recording artist Rihanna\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Barbadian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barbadian\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Americas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Americas\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Europe\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"London\",\"properties\":{},\"aliases\":[],\"evidence\":\"London\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"The O2 Arena\",\"properties\":{},\"aliases\":[],\"evidence\":\"The O2 Arena\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"London\",\"properties\":{},\"aliases\":[],\"evidence\":\"In London\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}  }]}",
+  "prompt_tokens": 1399,
+  "cached_tokens": 0,
+  "completion_tokens": 293,
+  "latency_ms": 3049,
+  "reported_cost_usd": 0.0015785,
+  "recorded_at": "2026-12-12T00:47:22.862672+00:00"
+}

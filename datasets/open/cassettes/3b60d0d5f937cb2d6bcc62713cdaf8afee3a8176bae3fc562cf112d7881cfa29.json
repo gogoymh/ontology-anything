@@ -1,0 +1,13 @@
+{
+  "key": "3b60d0d5f937cb2d6bcc62713cdaf8afee3a8176bae3fc562cf112d7881cfa29",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "293a6abbeedb0f2613a416acd29c9475a07bad512423368865768a9b528d7abd",
+  "content": "Reasoning:\n- Entities: Chinese (Location/demonym), China (Location), People's Republic of China (Location; alias: PRC, People's Republic), Communist Party of China (Organization; alias: CPC), Three-Self Patriotic Movement (Organization; alias: TSPM), Zhou Enlai (Person), Y. T. Wu (Person), People's Daily (Organization).\n- Pronoun resolution: \"they\" (S1) refers to Protestants/clergymen; \"their\" (S5) refers to Protestant leaders; \"them\" (S6) refers to Protestant leaders; \"It\" (S10, S16) refers to the manifesto/TSPM context.\n- Geographic/Nationality entailments: Zhou Enlai and Y. T. Wu are citizens of China/Chinese. Organizations like CPC, TSPM, and People's Daily are located in China.\n- Relations: Zhou Enlai works for CPC and PRC (Premier). Y. T. Wu is a clergyman in China. TSPM is located in China.\n\nOutput:\nE|Location|Chinese\nE|Location|China\nE|Location|People's Republic of China|PRC; People's Republic\nE|Organization|Communist Party of China|CPC\nE|Organization|Three-Self Patriotic Movement|TSPM\nE|Person|Zhou Enlai\nE|Person|Y. T. Wu\nE|Organization|People's Daily\nR|WITHIN|People's Republic of China|China\nR|CITIZEN_OF|Zhou Enlai|Chinese\nR|CITIZEN_OF|Zhou Enlai|China\nR|WORKS_FOR|Zhou Enlai|Communist Party of China\nR|WORKS_FOR|Zhou Enlai|People's Republic of China\nR|LOCATED_IN|Communist Party of China|China\nR|LOCATED_IN|Three-Self Patriotic Movement|China\nR|LOCATED_IN|People's Daily|China\nR|CITIZEN_OF|Y. T. Wu|Chinese\nR|CITIZEN_OF|Y. T. Wu|China\nR|FOUNDED_BY|Three-Self Patriotic Movement|Y. T. Wu",
+  "prompt_tokens": 1387,
+  "cached_tokens": 0,
+  "completion_tokens": 477,
+  "latency_ms": 4224,
+  "reported_cost_usd": 0.0021245,
+  "recorded_at": "2026-12-10T12:18:08.012949+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "4c1ce2bdd701b80d6f53baf8cfe91751c455187b2c04aba25a98e4d66ccd45e6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9974475813b52a7bb27fd1cec38be13d1e6b4967ef82605463da997e8309d962",
+  "content": "E|e1|Person|Paul E. Pfeifer|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10|alias=Pfeifer\nE|e2|Location|American|s2\nE|e3|Organization|Ohio General Assembly|s3\nE|e4|Organization|Ohio Republican party|s3\nE|e5|Organization|Supreme Court of Ohio|s3\nE|e6|Location|Bucyrus|s4,s5\nE|e7|Organization|Ohio State University|s7\nE|e8|Organization|College of Law|s8\nE|e9|Location|Crawford County|s9\nE|e10|Person|Julia|s10\nR|CITIZEN_OF|e1|e2|s2\nR|WORKS_FOR|e1|e3|s3\nR|WORKS_FOR|e1|e4|s3\nR|WORKS_FOR|e1|e5|s3\nR|BORN_IN|e1|e6|s4\nR|EDUCATED_AT|e1|e7|s7\nR|EDUCATED_AT|e1|e8|s8",
+  "prompt_tokens": 1627,
+  "cached_tokens": 0,
+  "completion_tokens": 287,
+  "latency_ms": 2304,
+  "reported_cost_usd": 0.0016745,
+  "recorded_at": "2026-12-11T23:47:29.596786+00:00"
+}

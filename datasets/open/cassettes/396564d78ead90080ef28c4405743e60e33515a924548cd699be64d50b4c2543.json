@@ -1,0 +1,13 @@
+{
+  "key": "396564d78ead90080ef28c4405743e60e33515a924548cd699be64d50b4c2543",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4d99dcb16793f33f21a8dad03dbb6dec2d8389085372a1cd54c9cec9b72e8d80",
+  "content": "Reasoning:\nIEEE is the parent organization of the working group P1600.1. Ian Niles and Adam Pease are individuals associated with the creation/work of this group.\n\nOutput:\nE|Organization|IEEE\nE|Organization|P1600.1\nE|Person|Ian Niles\nE|Person|Adam Pease\nR|SUBSIDIARY_OF|P1600.1|IEEE\nR|WORKS_FOR|Ian Niles|IEEE\nR|WORKS_FOR|Adam Pease|IEEE",
+  "prompt_tokens": 972,
+  "cached_tokens": 0,
+  "completion_tokens": 116,
+  "latency_ms": 2034,
+  "reported_cost_usd": 0.000834,
+  "recorded_at": "2026-12-10T12:11:10.833378+00:00"
+}

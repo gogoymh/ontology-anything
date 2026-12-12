@@ -1,0 +1,13 @@
+{
+  "key": "53bccf3815384cc93bb2d88e7a1e31df35fafa2d2d148887d182ed9d30dab3a5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "797717256efad30483c64d18f9b3cf214a73455323a6b5a36d05398c736457d1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}  }]}",
+  "prompt_tokens": 1380,
+  "cached_tokens": 0,
+  "completion_tokens": 353,
+  "latency_ms": 3494,
+  "reported_cost_usd": 0.001749,
+  "recorded_at": "2026-12-12T02:06:06.672796+00:00"
+}

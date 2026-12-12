@@ -1,0 +1,13 @@
+{
+  "key": "38ad22e1a11de9db7612549875a39d18b07533281ed9ba8ab8502b9746c84ea8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "15506b7adbed8e555bc25a82713a8fc71d236051fd3e14cba9e2d5c3e12c8b02",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Katha Pollitt\",\"properties\":{},\"aliases\":[],\"evidence\":\"reviewer Katha Pollitt\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"The Nation\",\"properties\":{},\"aliases\":[],\"evidence\":\"In The Nation, reviewer Katha Pollitt said\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"United States Conference of Catholic Bishops\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Conference of Catholic Bishops\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"H. Rider Haggard\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. Rider Haggard\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Iceland\",\"properties\":{},\"aliases\":[],\"evidence\":\"10th-century Iceland\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Donald Spoto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Donald Spoto\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Roger Ebert\",\"properties\":{},\"aliases\":[],\"evidence\":\"Roger Ebert\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1513,
+  "cached_tokens": 0,
+  "completion_tokens": 251,
+  "latency_ms": 3576,
+  "reported_cost_usd": 0.0015095,
+  "recorded_at": "2026-12-12T01:24:09.020442+00:00"
+}

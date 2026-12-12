@@ -1,0 +1,13 @@
+{
+  "key": "c9768eea72f7db7f9093b3d6873045bbeeb046440f056be284a7266e7cb8864f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "304a8bb9ade8ec9336bec57780392a4288d9c332903f04916628eabfdbeef8f7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"김\",\"properties\":{},\"aliases\":[],\"evidence\":\"김 선수\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"두산 베어스\",\"properties\":{},\"aliases\":[],\"evidence\":\"두산 베어스\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"삼성\",\"properties\":{},\"aliases\":[],\"evidence\":\"삼성\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"2NE1\",\"properties\":{},\"aliases\":[],\"evidence\":\"2NE1\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"산다라박\",\"properties\":{},\"aliases\":[],\"evidence\":\"산다라박\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"공민지\",\"properties\":{},\"aliases\":[],\"evidence\":\"공민지\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"팔달산\",\"properties\":{},\"aliases\":[],\"evidence\":\"팔달산\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"장혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"장혁\"},{\"id\":\"e9\",\"type\":\"Human\",\"name\":\"홍지영\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍지영\"},{\"id\":\"e10\",\"type\":\"Human\",\"name\":\"유오성\",\"properties\":{},\"aliases\":[],\"evidence\":\"유오성\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"김 선수 소속팀 두산 베어스\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"2NE1 산다라박\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"2NE1 ... 공민지\"}]}",
+  "prompt_tokens": 1450,
+  "cached_tokens": 0,
+  "completion_tokens": 381,
+  "latency_ms": 2807,
+  "reported_cost_usd": 0.001868,
+  "recorded_at": "2026-12-12T01:08:32.789190+00:00"
+}

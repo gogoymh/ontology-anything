@@ -1,0 +1,13 @@
+{
+  "key": "bd2146bfb2c34c2464ac17ff934627e208f46cd734edf807555c4f3a7ac2db61",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "27bd5f525ef6df92743caa9669b286b5f02e7be8e03b2432f24ac8e15592f6f8",
+  "content": "E|e1|Person|Edward Rowan Finnegan|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13|alias=Finnegan\nE|e2|Location|U.S.|s1\nE|e3|Location|Illinois|s2,s7\nE|e4|Location|Chicago|s3,s5,s6,s10\nE|e5|Organization|Loyola University Chicago|s3\nE|e6|Organization|DePaul University School of Law|s3\nE|e7|Location|Cook County|s4,s11\nE|e8|Organization|Democratic|s6|alias=Democrat\nE|e9|Organization|Congress|s7,s12\nE|e10|Person|Sidney Yates|s8,s9,s10|alias=Yates\nE|e11|Organization|United States Senate|s9\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e4|s3\nR|EDUCATED_AT|e1|e5|s3\nR|EDUCATED_AT|e1|e6|s3\nR|WITHIN|e4|e3|s3,s5,s6,s10\nR|WORKS_FOR|e1|e8|s6\nR|WORKS_FOR|e1|e9|s7,s12\nR|WORKS_FOR|e10|e8|s8\nR|WORKS_FOR|e10|e9|s9,s10\nR|DIED_IN|e1|e13|s13",
+  "prompt_tokens": 1789,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 2795,
+  "reported_cost_usd": 0.0021335,
+  "recorded_at": "2026-12-09T15:00:34.024148+00:00"
+}

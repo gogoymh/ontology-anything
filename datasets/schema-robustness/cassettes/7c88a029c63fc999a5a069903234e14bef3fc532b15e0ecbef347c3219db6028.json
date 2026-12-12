@@ -1,0 +1,13 @@
+{
+  "key": "7c88a029c63fc999a5a069903234e14bef3fc532b15e0ecbef347c3219db6028",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b6ab80796d5f842b73f5119f253384b8801de0eb1fcf7220085202e61a96806d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Portland Golf Club\",\"properties\":{},\"aliases\":[\"PGC\"],\"evidence\":\"The Portland Golf Club is a private golf club\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"suburban Portland, Oregon\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland, Oregon\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Raleigh Hills\",\"properties\":{},\"aliases\":[],\"evidence\":\"unincorporated Raleigh Hills area\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Washington County\",\"properties\":{},\"aliases\":[],\"evidence\":\"eastern Washington County\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Beaverton\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of Beaverton\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Ben Hogan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ben Hogan, age 34\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"northwest United States\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"The Portland Golf Club is a private golf club in the northwest United States, in suburban Portland, Oregon.\"},{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"The Portland Golf Club is a private golf club in the northwest United States, in suburban Portland, Oregon.\"},{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"It is located in the unincorporated Raleigh Hills area\"},{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"It is located in the unincorporated Raleigh Hills area of eastern Washington County\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Portland, Oregon\"},{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Raleigh Hills area of eastern Washington County\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e8\",\"evidence\":\"Oregon. ... northwest United States\"}]}",
+  "prompt_tokens": 1520,
+  "cached_tokens": 0,
+  "completion_tokens": 498,
+  "latency_ms": 3675,
+  "reported_cost_usd": 0.002254,
+  "recorded_at": "2026-12-12T01:16:15.203024+00:00"
+}

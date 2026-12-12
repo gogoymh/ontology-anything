@@ -1,0 +1,13 @@
+{
+  "key": "574a9aa50cd3989736101ec9c091b4a68befad21821ed96ed7cd2006ff69d86a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a77e016894ea1e2d5701bf609e9d068b2350450482eeed1048132b72c72623b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Consort Mei\",\"properties\":{},\"aliases\":[\"Mei fei\",\"Jiang Caipin\",\"Consort Jiang\"],\"evidence\":\"Consort Mei (died 755) was an imperial consort... Her actual name was Jiang Caipin (江采蘋), originally called Consort Jiang.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Tang Dynasty\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Chinese dynasty Tang Dynasty\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Emperor Xuanzong\",\"properties\":{},\"aliases\":[\"Xuanzong\"],\"evidence\":\"Emperor Xuanzong of Tang\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Gao Lishi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gao Lishi, an eunuch official of Emperor Xuanzong\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Zhao Feiyan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Xuanzong even lovingly complimented her beauty as more adorable than Zhao Feiyan\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Consort Wu\",\"properties\":{},\"aliases\":[],\"evidence\":\"the death of Consort Wu, another favorite concubine of Xuanzong\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Yang Yuhuan\",\"properties\":{},\"aliases\":[\"Yang Guifei\"],\"evidence\":\"Yang Yuhuan... Xuanzong eventually offered Yuhuan honorable title as Yang Guifei\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Li Mao\",\"properties\":{},\"aliases\":[],\"evidence\":\"prince Li Mao, Xuanzong son\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Chang'an\",\"properties\":{},\"aliases\":[],\"evidence\":\"flee from the capital Chang'an\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Chengdu\",\"properties\":{},\"aliases\":[],\"evidence\":\"to Chengdu\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"An Lushan\",\"properties\":{},\"aliases\":[],\"evidence\":\"An Lushan began to create a rebellion\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1755,
+  "cached_tokens": 0,
+  "completion_tokens": 517,
+  "latency_ms": 4160,
+  "reported_cost_usd": 0.0024285,
+  "recorded_at": "2026-12-12T02:07:36.674008+00:00"
+}
