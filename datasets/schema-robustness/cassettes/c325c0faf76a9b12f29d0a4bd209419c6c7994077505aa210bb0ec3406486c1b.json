@@ -1,0 +1,13 @@
+{
+  "key": "c325c0faf76a9b12f29d0a4bd209419c6c7994077505aa210bb0ec3406486c1b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2a1d25d6a08a5c79c54f80a2bc8cbcca09c68e213c194495cad419e29367969f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"MiST Land South\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e2\",\"name\":\"GFI Russia\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e3\",\"name\":\"Hacker\",\"properties\":{},\"type\":\"Human\"}],\"relations\":[{\"id\":\"r1\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PART_OF\"},{\"evidence\":\"MiST Land South (renamed as GFI Russia in 2006)\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PART_OF\"}]}",
+  "prompt_tokens": 1257,
+  "cached_tokens": 799,
+  "completion_tokens": 130,
+  "latency_ms": 1358,
+  "reported_cost_usd": 0.00010579,
+  "recorded_at": "2026-12-12T05:17:23.929242+00:00"
+}

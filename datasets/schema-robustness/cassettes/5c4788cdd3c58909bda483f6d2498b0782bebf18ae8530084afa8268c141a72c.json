@@ -1,0 +1,13 @@
+{
+  "key": "5c4788cdd3c58909bda483f6d2498b0782bebf18ae8530084afa8268c141a72c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9af45c90e3cc6d42b06aa1f5afb3ed330c7b1ab7f9c45b9f1c4ec70bd8b6370b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Arcade Fire\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e2\",\"name\":\"Canada\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"US\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"UK\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Win Butler\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e6\",\"name\":\"Merge Records\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e7\",\"name\":\"Mathieu Samaille\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e8\",\"name\":\"Olivier Groulx\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e9\",\"name\":\"Tracy Maurice\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e10\",\"name\":\"Vincent Morisset\",\"properties\":{},\"type\":\"Human\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e5\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e7\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e8\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e9\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e10\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e6\",\"target_id\":\"e1\",\"type\":\"PART_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"PART_OF\"}]}",
+  "prompt_tokens": 1213,
+  "cached_tokens": 793,
+  "completion_tokens": 399,
+  "latency_ms": 6886,
+  "reported_cost_usd": 0.00020953,
+  "recorded_at": "2026-12-12T05:17:41.978637+00:00"
+}

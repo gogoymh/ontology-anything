@@ -1,0 +1,13 @@
+{
+  "key": "c5e5cb63d95a5c95956a659cfd8242c9b18de86b170f444044c3ef7e1bebf2ab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "29deb7858bb5cfa9dce61d6f77174c141f79e5a5312fbe22400d8737dc3f6b95",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Medini Ray\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"Palamu\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"India\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Jharkhand\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Bihar\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e6\",\"name\":\"Gaya\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e7\",\"name\":\"Hazaribagh\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e8\",\"name\":\"Surguja\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e9\",\"name\":\"Chhattisgarh\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e10\",\"name\":\"Doisa\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e11\",\"name\":\"Ranchi\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e12\",\"name\":\"Satberwa\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e10\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e11\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e12\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e2\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e2\",\"target_id\":\"e4\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e2\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e6\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e8\",\"target_id\":\"e9\",\"type\":\"CONTAINED_IN\"}]}",
+  "prompt_tokens": 1335,
+  "cached_tokens": 0,
+  "completion_tokens": 567,
+  "latency_ms": 3865,
+  "reported_cost_usd": 0.0003603,
+  "recorded_at": "2026-12-12T05:17:30.077330+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "100ec604ce9717c53036d3f42e01acb5b138d93b9fd92b0d7c437e4d94f15ded",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "b7b9f4f08501ee6000b2356921b96ff8d55aa5b85e1d5f817849e9a6f040d426",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"FOUNDED_BY\",\"properties\":{},\"evidence\":\"uno dei fondatori del gruppo cileno Inti-Illimani\"},{\"source_id\":\"e2\",\"target_id\":\"e1\",\"type\":\"WORKS_FOR\",\"properties\":{},\"evidence\":\"loro direttore artistico\"}]}",
+  "prompt_tokens": 1167,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 16879,
+  "reported_cost_usd": 0.00022305,
+  "recorded_at": "2026-12-12T05:15:40.523770+00:00"
+}

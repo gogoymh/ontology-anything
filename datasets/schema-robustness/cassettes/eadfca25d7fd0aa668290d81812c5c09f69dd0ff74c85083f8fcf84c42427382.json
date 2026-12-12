@@ -1,0 +1,13 @@
+{
+  "key": "eadfca25d7fd0aa668290d81812c5c09f69dd0ff74c85083f8fcf84c42427382",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "8b078cd71740b26553f1a62dc4bd44a9aa5a9525c69048b398d1e525e24d38f5",
+  "content": "{\"entities\":[],\"relations\":[{\"id\":\"r1\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"HAS_NATIONALITY\"},{\"id\":\"r2\",\"source_id\":\"e1\",\"target_id\":\"e13\",\"type\":\"MEMBER_OF\"},{\"id\":\"r3\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"ALUMNUS_OF\"},{\"id\":\"r4\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"type\":\"HEADQUARTERED_IN\"},{\"id\":\"r5\",\"source_id\":\"e12\",\"target_id\":\"e2\",\"type\":\"HEADQUARTERED_IN\"},{\"id\":\"r6\",\"source_id\":\"e1\",\"target_id\":\"e11\",\"type\":\"DEATHPLACE\"},{\"id\":\"r7\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"FOUNDER\"},{\"id\":\"r8\",\"source_id\":\"e5\",\"target_id\":\"e8\",\"type\":\"FOUNDER\"},{\"id\":\"r9\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"type\":\"FOUNDER\"},{\"id\":\"r10\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"type\":\"FOUNDER\"},{\"id\":\"r11\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"BIRTHPLACE\"},{\"id\":\"r12\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"DEATHPLACE\"}]}",
+  "prompt_tokens": 1496,
+  "cached_tokens": 828,
+  "completion_tokens": 320,
+  "latency_ms": 2204,
+  "reported_cost_usd": 0.00020308,
+  "recorded_at": "2026-12-12T05:18:08.154745+00:00"
+}

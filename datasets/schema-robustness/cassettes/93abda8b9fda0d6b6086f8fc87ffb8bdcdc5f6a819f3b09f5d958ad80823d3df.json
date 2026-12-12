@@ -1,0 +1,13 @@
+{
+  "key": "93abda8b9fda0d6b6086f8fc87ffb8bdcdc5f6a819f3b09f5d958ad80823d3df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4075d87e27230d5ced605655111b41f6c004efdcff43bd369c6929f11f5f8c14",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"George Washington\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"Mount Vernon\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Continental Army\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e5\",\"name\":\"Congress of the Confederation\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e6\",\"name\":\"Maryland State House\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e7\",\"name\":\"Annapolis\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e8\",\"name\":\"Maryland\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e9\",\"name\":\"Rockingham\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e10\",\"name\":\"Princeton\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e11\",\"name\":\"New Jersey\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e12\",\"name\":\"Fraunces Tavern\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"New York City\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"BIRTHPLACE\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e7\",\"target_id\":\"e8\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e10\",\"target_id\":\"e11\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e12\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e6\",\"target_id\":\"e7\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e9\",\"target_id\":\"e10\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"DEATHPLACE\"}]}",
+  "prompt_tokens": 1374,
+  "cached_tokens": 814,
+  "completion_tokens": 421,
+  "latency_ms": 2484,
+  "reported_cost_usd": 0.00023254,
+  "recorded_at": "2026-12-12T05:17:35.967077+00:00"
+}

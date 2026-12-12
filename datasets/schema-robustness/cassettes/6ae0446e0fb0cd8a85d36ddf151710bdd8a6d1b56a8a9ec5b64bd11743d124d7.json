@@ -1,0 +1,13 @@
+{
+  "key": "6ae0446e0fb0cd8a85d36ddf151710bdd8a6d1b56a8a9ec5b64bd11743d124d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "487ad868ef479124933b41001ada8247d89e58bba8a7940c74490ca0aea22cf0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e2\",\"name\":\"Ecuador\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Rafael Correa\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e4\",\"name\":\"PAIS Alliance\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e5\",\"name\":\"Montecristi\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"HEADQUARTERED_IN\"},{\"source_id\":\"e3\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"HEADQUARTERED_IN\"},{\"source_id\":\"e5\",\"target_id\":\"e2\",\"type\":\"CONTAINED_IN\"}]}",
+  "prompt_tokens": 1306,
+  "cached_tokens": 0,
+  "completion_tokens": 192,
+  "latency_ms": 38027,
+  "reported_cost_usd": 0.0002074,
+  "recorded_at": "2026-12-12T05:17:22.397115+00:00"
+}
