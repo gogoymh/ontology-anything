@@ -250,7 +250,17 @@ impl OntologyService for GrpcOntologyService {
             .get_result(&request.into_inner().job_id)
             .await
             .map_err(Status::from)?;
-        let resp = value_to_extract_response(&val, "")?;
+        // A job's options are gone; text formats name themselves in their envelope.
+        let format = val
+            .get("format")
+            .and_then(|f| f.as_str())
+            .filter(|f| {
+                crate::schema::OutputFormat::ALL
+                    .iter()
+                    .any(|x| x.as_str() == *f)
+            })
+            .unwrap_or("");
+        let resp = value_to_extract_response(&val, format)?;
         Ok(Response::new(resp))
     }
 

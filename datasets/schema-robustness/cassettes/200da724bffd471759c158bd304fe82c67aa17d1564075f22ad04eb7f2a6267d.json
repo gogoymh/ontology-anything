@@ -1,0 +1,13 @@
+{
+  "key": "200da724bffd471759c158bd304fe82c67aa17d1564075f22ad04eb7f2a6267d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "e500b6353c1801f360efa438aa71664388295ebe7b9743beb96bbf04d33852f8",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"EDUCATED_AT\",\"properties\":{},\"evidence\":\"他在1918年当选副总统\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"WORKS_FOR\",\"properties\":{\"valid_from\":\"1918-11-15\"},\"evidence\":\"由于当选总统罗德里格斯·阿尔维斯生病并去世他在1918年11月15日代任总统\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"DIED_IN\",\"properties\":{},\"evidence\":\"直到他去世\"}]}",
+  "prompt_tokens": 1307,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 3657,
+  "reported_cost_usd": 0.00028005,
+  "recorded_at": "2026-12-12T05:15:53.221030+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5ed9d5124a3ef650d917767eb40742e3805e8565758f572167dacfad9e1a530c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "a295b078642d010ea635b529d3f613acf8f37df555eeb8be499f6d224506d23b",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e2\",\"target_id\":\"e9\",\"type\":\"FULFILLED_FROM\",\"properties\":{\"valid_from\":\"2026-10-06\"},\"evidence\":\"The order ships from the Reno Fulfillment Center once the last line is in stock.\"},{\"source_id\":\"e3\",\"target_id\":\"e6\",\"type\":\"SUPPLIED_BY\",\"properties\":{},\"evidence\":\"The Halcyon Desk Lamp is made by Lumora Lighting Co.\"},{\"source_id\":\"e4\",\"target_id\":\"e7\",\"type\":\"SUPPLIED_BY\",\"properties\":{},\"evidence\":\"the Trailhead Thermos 1L and the Cobalt Bivy Bag are both supplied by Northpeak Goods.\"},{\"source_id\":\"e5\",\"target_id\":\"e8\",\"type\":\"REPLACES\",\"properties\":{},\"evidence\":\"The Cobalt Bivy Bag replaces the older Cobalt Bivy Classic.\"},{\"source_id\":\"e3\",\"target_id\":\"e9\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"the Reno Fulfillment Center holds the Halcyon Desk Lamp.\"},{\"source_id\":\"e4\",\"target_id\":\"e9\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"the Reno Fulfillment Center holds the Trailhead Thermos 1L.\"},{\"source_id\":\"e5\",\"target_id\":\"e10\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"The Cobalt Bivy Bag is held at the Ogden Distribution Hub for now.\"},{\"source_id\":\"e11\",\"target_id\":\"e10\",\"type\":\"FULFILLED_FROM\",\"properties\":{},\"evidence\":\"PO-4390 was fulfilled from the Ogden Distribution Hub.\"},{\"source_id\":\"e12\",\"target_id\":\"e11\",\"type\":\"BILLS\",\"properties\":{},\"evidence\":\"PO-4390 has been billed on invoice INV-77120.\"},{\"source_id\":\"e12\",\"target_id\":\"e1\",\"type\":\"ISSUED_TO\",\"properties\":{},\"evidence\":\"Fernhill Outdoor also asked about PO-4390, which it submitted last month.\"}]}",
+  "prompt_tokens": 1855,
+  "cached_tokens": 0,
+  "completion_tokens": 440,
+  "latency_ms": 5493,
+  "reported_cost_usd": 0.00054225,
+  "recorded_at": "2026-12-12T05:07:24.452231+00:00"
+}

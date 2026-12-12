@@ -14,26 +14,38 @@
 //! }
 //! ```
 
+pub mod archive;
 mod cfb;
+mod chat;
 mod cid_tables;
+mod code;
 mod eml;
 mod epub;
+mod geo;
+pub mod graph;
 mod html;
 mod hwp;
+mod notebook;
+mod odt;
 mod ooxml;
 mod pdf;
 mod pdf_cjk;
 mod pdf_layout;
 mod pdf_vertical;
+mod pim;
+mod rtf;
+pub mod structured;
 mod xml;
 mod zipx;
 
 use serde::Serialize;
 use tracing::info;
 
+pub use graph::{Cite, Edge, Graph, Node};
 pub use html::{html_to_blocks, html_to_markdown};
 #[doc(hidden)]
 pub use pdf::baseline_pages as pdf_baseline_pages;
+pub use structured::{Kind, Lang};
 
 /// Document formats this crate reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
@@ -49,10 +61,14 @@ pub enum Format {
     Hwp,
     /// Hancom HWPX (OWPML), the XML word-processor format.
     Hwpx,
+    /// OpenDocument text (LibreOffice Writer).
+    Odt,
+    /// Rich Text Format.
+    Rtf,
 }
 
 impl Format {
-    pub const ALL: [Format; 8] = [
+    pub const ALL: [Format; 10] = [
         Format::Pdf,
         Format::Docx,
         Format::Pptx,
@@ -61,6 +77,8 @@ impl Format {
         Format::Eml,
         Format::Hwp,
         Format::Hwpx,
+        Format::Odt,
+        Format::Rtf,
     ];
 
     pub fn mime(&self) -> &'static str {
@@ -77,6 +95,8 @@ impl Format {
             Format::Eml => "message/rfc822",
             Format::Hwp => "application/x-hwp",
             Format::Hwpx => hwp::HWPX_MIMETYPE,
+            Format::Odt => odt::ODT_MIMETYPE,
+            Format::Rtf => "application/rtf",
         }
     }
 
@@ -90,6 +110,8 @@ impl Format {
             Format::Eml => "eml",
             Format::Hwp => "hwp",
             Format::Hwpx => "hwpx",
+            Format::Odt => "odt",
+            Format::Rtf => "rtf",
         }
     }
 
@@ -105,6 +127,7 @@ impl Format {
                 Some(Format::Hwp)
             }
             "application/haansofthwpx" | "application/vnd.hancom.hwpx" => Some(Format::Hwpx),
+            "text/rtf" | "application/x-rtf" => Some(Format::Rtf),
             _ => Format::ALL.into_iter().find(|f| f.mime() == base),
         }
     }
@@ -140,6 +163,24 @@ pub struct Locator {
     /// file, `notes` for slide notes, or `headers` / `body` / `attachments` for e-mail.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub section: Option<String>,
+    /// Path of the file inside an archive, or the source file name of code and chats.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// 1-based line in a source file, calendar, contact card, chat export or GPX file.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line: Option<u32>,
+    /// 1-based notebook cell.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cell: Option<u32>,
+    /// When a chat message was posted, as written in the export (ISO 8601 when known).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+    /// Chat thread (the parent message's timestamp or id).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thread: Option<String>,
+    /// JSON pointer to the record in a JSON export, such as `/features/3`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pointer: Option<String>,
 }
 
 impl Locator {
@@ -171,7 +212,47 @@ impl Locator {
         if let Some(s) = &self.section {
             parts.push(s.clone());
         }
+        describe_place(
+            &mut parts,
+            self.file.as_deref(),
+            self.cell,
+            self.line,
+            self.timestamp.as_deref(),
+            self.thread.as_deref(),
+            self.pointer.as_deref(),
+        );
         parts.join(", ")
+    }
+}
+
+/// Appends the file, cell, line, message time, thread and JSON pointer parts of a
+/// locator description: `src/app.py, line 12`, `cell 3, line 2`, `2024-05-01T09:00:00`.
+pub fn describe_place(
+    parts: &mut Vec<String>,
+    file: Option<&str>,
+    cell: Option<u32>,
+    line: Option<u32>,
+    timestamp: Option<&str>,
+    thread: Option<&str>,
+    pointer: Option<&str>,
+) {
+    if let Some(f) = file {
+        parts.insert(0, f.to_string());
+    }
+    if let Some(c) = cell {
+        parts.push(format!("cell {c}"));
+    }
+    if let Some(l) = line {
+        parts.push(format!("line {l}"));
+    }
+    if let Some(t) = timestamp {
+        parts.push(t.to_string());
+    }
+    if let Some(t) = thread {
+        parts.push(format!("thread {t}"));
+    }
+    if let Some(p) = pointer {
+        parts.push(p.to_string());
     }
 }
 
@@ -283,7 +364,7 @@ impl Document {
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("not a PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB or EML file")]
+    #[error("not a PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB, EML, ODT or RTF file")]
     Unsupported,
     #[error("cannot read this {format} file: {reason}")]
     Protected {
@@ -321,6 +402,9 @@ pub fn sniff(data: &[u8]) -> Option<Format> {
     if data.starts_with(&cfb::MAGIC) {
         return hwp::is_hwp5(data).then_some(Format::Hwp);
     }
+    if data.starts_with(b"{\\rtf") {
+        return Some(Format::Rtf);
+    }
     if eml::looks_like_email(data) {
         return Some(Format::Eml);
     }
@@ -348,6 +432,8 @@ pub fn convert_as(data: &[u8], format: Format) -> Result<Document> {
         Format::Eml => eml::convert(data)?,
         Format::Hwp => hwp::hwp5(data)?,
         Format::Hwpx => hwp::hwpx(data)?,
+        Format::Odt => odt::convert(data)?,
+        Format::Rtf => rtf::convert(data)?,
     };
     if doc.segments.is_empty() {
         return Err(Error::Empty(format.extension()));

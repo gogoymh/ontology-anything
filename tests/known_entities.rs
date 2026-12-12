@@ -1,0 +1,262 @@
+//! `--known-entities` (and `known_entities` in API options): an extracted entity that
+//! matches a known one comes out under the known name, with the known keys and the id
+//! they derive, in every document and from every strategy. Offline, no API key.
+
+use axum::body::Body;
+use axum::http::{Request, StatusCode};
+use http_body_util::BodyExt;
+use serde_json::{json, Value};
+use std::path::Path;
+use std::process::Command;
+use std::sync::Arc;
+use tower::ServiceExt;
+
+use ontology_engine::api::{http, OntologyEngine};
+use ontology_engine::config::EngineConfig;
+use ontology_engine::ir::stable_entity_id;
+use ontology_engine::provider::offline::OfflineProvider;
+
+const KNOWN_YAML: &str = "\
+- type: Organization
+  name: Acme Corporation
+  aliases: [Acme Corp, ACME]
+  keys: {ticker: ACME}
+";
+
+fn cli(args: &[&str]) -> Value {
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("ONTOLOGY_DEFAULT_STRATEGY")
+        .env_remove("RUST_LOG")
+        .arg("extract")
+        .args(args)
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    serde_json::from_slice(&out.stdout).expect("stdout is JSON")
+}
+
+fn entity<'a>(pg: &'a Value, ty: &str, name: &str) -> &'a Value {
+    pg["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["type"] == ty && e["properties"]["name"] == name)
+        .unwrap_or_else(|| panic!("no {ty} {name} in {pg}"))
+}
+
+fn write_docs(dir: &Path) -> Vec<String> {
+    let header = "person,role,project,language,organization\n";
+    [
+        "Alex Chen,CTO,Ontology Engine,Rust,Acme Corp\nPriya Natarajan,Staff Engineer,Evidence Verifier,Rust,Core Platform Team\n",
+        "Mateo Alvarez,ML Infra Lead,OpenRouter Adapter,Rust,Core Platform Team\nHana Kim,Designer,Review Console,TypeScript,ACME  corp.\n",
+    ]
+    .iter()
+    .enumerate()
+    .map(|(i, d)| {
+        let p = dir.join(format!("doc{i}.csv"));
+        std::fs::write(&p, format!("{header}{d}")).unwrap();
+        p.to_str().unwrap().to_string()
+    })
+    .collect()
+}
+
+#[test]
+fn known_entities_give_one_name_key_and_id_across_documents() {
+    let dir = tempfile::tempdir().unwrap();
+    let known = dir.path().join("known.yaml");
+    std::fs::write(&known, KNOWN_YAML).unwrap();
+    let known = known.to_str().unwrap();
+    let docs = write_docs(dir.path());
+    let want_id = stable_entity_id("Organization", "Acme Corporation");
+
+    let mut records = Vec::new();
+    for (doc, surface) in docs.iter().zip(["Acme Corp", "ACME  corp."]) {
+        let base = [
+            doc.as_str(),
+            "--schema",
+            "examples/team.schema.yaml",
+            "--offline",
+            "--known-entities",
+            known,
+        ];
+        let pg = cli(&base);
+        let acme = entity(&pg, "Organization", "Acme Corporation");
+        assert_eq!(acme["id"], want_id.as_str(), "{doc}");
+        assert_eq!(acme["properties"]["ticker"], "ACME");
+        assert!(
+            acme["aliases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|a| a == surface),
+            "surface form kept as an alias: {acme}"
+        );
+        // Relations follow the new id.
+        assert!(pg["relations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|r| r["type"] == "WORKS_AT" && r["target_id"] == want_id.as_str()));
+        let ids: Vec<&str> = pg["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|e| e["id"].as_str().unwrap())
+            .collect();
+        for r in pg["relations"].as_array().unwrap() {
+            assert!(ids.contains(&r["source_id"].as_str().unwrap()));
+            assert!(ids.contains(&r["target_id"].as_str().unwrap()));
+        }
+        // Unknown entities are left as they were.
+        entity(&pg, "Organization", "Core Platform Team");
+
+        let mut args = base.to_vec();
+        args.extend(["-f", "auto_ontology_mcp"]);
+        let aom = cli(&args);
+        let row = aom["records"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| r["entity"] == "Organization")
+            .flat_map(|r| r["records"].as_array().unwrap())
+            .find(|r| r["ticker"] == "ACME")
+            .cloned()
+            .expect("Acme record");
+        records.push((row["name"].clone(), row["ticker"].clone()));
+    }
+    // Identical upsert keys from both documents.
+    assert_eq!(records[0], records[1]);
+    assert_eq!(records[0].0, "Acme Corporation");
+}
+
+#[test]
+fn known_entities_apply_to_plugin_strategies_too() {
+    let dir = tempfile::tempdir().unwrap();
+    let notes = dir.path().join("notes.txt");
+    std::fs::write(
+        &notes,
+        "Alex Chen met ACME Corp in Berlin. Acme Corp hired Alex Chen.",
+    )
+    .unwrap();
+    let known = dir.path().join("known.json");
+    std::fs::write(
+        &known,
+        json!([{"type": "Thing", "name": "Acme Corporation", "aliases": ["Acme Corp"]}])
+            .to_string(),
+    )
+    .unwrap();
+    let pg = cli(&[
+        notes.to_str().unwrap(),
+        "--strategy",
+        "examples/plugins/cooccurrence.py",
+        "--known-entities",
+        known.to_str().unwrap(),
+    ]);
+    let acmes: Vec<&Value> = pg["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["properties"]["name"] == "Acme Corporation")
+        .collect();
+    assert_eq!(acmes.len(), 1, "both surface forms merge into one: {pg}");
+    let acme = acmes[0];
+    assert_eq!(
+        acme["id"],
+        stable_entity_id("Thing", "Acme Corporation").as_str()
+    );
+    let aliases = acme["aliases"].as_array().unwrap();
+    assert!(aliases.iter().any(|a| a == "ACME Corp") && aliases.iter().any(|a| a == "Acme Corp"));
+    assert!(pg["relations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|r| r["target_id"] == acme["id"] || r["source_id"] == acme["id"]));
+}
+
+#[test]
+fn a_bad_known_entities_file_fails_clearly() {
+    let dir = tempfile::tempdir().unwrap();
+    let bad = dir.path().join("bad.json");
+    std::fs::write(&bad, r#"[{"name": "Acme"}]"#).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .args([
+            "extract",
+            "examples/team.csv",
+            "--schema",
+            "examples/team.schema.yaml",
+            "--offline",
+            "--known-entities",
+            bad.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!out.status.success());
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("type"), "{err}");
+}
+
+#[tokio::test]
+async fn known_entities_work_through_http_options() {
+    let engine = Arc::new(OntologyEngine::new(EngineConfig::default()).unwrap());
+    engine.register_provider(Arc::new(OfflineProvider), true);
+    let app = http::router(engine);
+    let schema: Value =
+        serde_yaml::from_str(&std::fs::read_to_string("examples/team.schema.yaml").unwrap())
+            .unwrap();
+    let csv =
+        "person,role,project,language,organization\nAlex Chen,CTO,Ontology Engine,Rust,acme corp\n";
+
+    let ask = |known: Value| {
+        let opts = json!({
+            "schema_mode": "hybrid",
+            "ontology_schema": schema,
+            "known_entities": known,
+        })
+        .to_string();
+        let boundary = "KNOWNBOUNDARY";
+        let body = format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"team.csv\"\r\n\
+             Content-Type: text/csv\r\n\r\n{csv}\r\n--{boundary}\r\nContent-Disposition: form-data; \
+             name=\"options\"\r\n\r\n{opts}\r\n--{boundary}--\r\n"
+        );
+        Request::builder()
+            .method("POST")
+            .uri("/v1/ontology/extract")
+            .header(
+                "content-type",
+                format!("multipart/form-data; boundary={boundary}"),
+            )
+            .body(Body::from(body))
+            .unwrap()
+    };
+
+    let known = serde_yaml::from_str::<Value>(KNOWN_YAML).unwrap();
+    let resp = app.clone().oneshot(ask(known)).await.unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let pg: Value =
+        serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    let acme = entity(&pg, "Organization", "Acme Corporation");
+    assert_eq!(
+        acme["id"],
+        stable_entity_id("Organization", "Acme Corporation").as_str()
+    );
+
+    // Another list is another result, not a cached copy of the first.
+    let resp = app.clone().oneshot(ask(json!([]))).await.unwrap();
+    let pg: Value =
+        serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    entity(&pg, "Organization", "acme corp");
+
+    // A malformed list is a 400.
+    let resp = app.oneshot(ask(json!([{"name": "x"}]))).await.unwrap();
+    assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
+}

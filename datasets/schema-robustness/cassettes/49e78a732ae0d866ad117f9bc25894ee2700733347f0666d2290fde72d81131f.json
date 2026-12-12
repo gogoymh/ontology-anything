@@ -1,0 +1,13 @@
+{
+  "key": "49e78a732ae0d866ad117f9bc25894ee2700733347f0666d2290fde72d81131f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "ed428099fc0f112ffe13e2aba5b0b0f42ec7e22a85da74bc4b82420f47e9f018",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e2\",\"name\":\"Kern County\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"California\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"United States\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e6\",\"name\":\"United States Census Bureau\",\"properties\":{},\"type\":\"Institution\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e2\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e3\",\"target_id\":\"e4\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e6\",\"target_id\":\"e4\",\"type\":\"HEADQUARTERED_IN\"}]}",
+  "prompt_tokens": 1243,
+  "cached_tokens": 797,
+  "completion_tokens": 227,
+  "latency_ms": 3416,
+  "reported_cost_usd": 0.00014337,
+  "recorded_at": "2026-12-12T05:17:36.899204+00:00"
+}

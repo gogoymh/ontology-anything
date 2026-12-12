@@ -1,0 +1,13 @@
+{
+  "key": "b778183cd382871d8fdbaded3c2ecaaa9fabd2337aeed9a19cef13b3862d953a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9a1609aede600ca39fd775a0080588b5cc21d69d77cbfb775e6f203bde5ecbd9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Low Pass\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e2\",\"name\":\"Lane County\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Oregon\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"United States\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e6\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"type\":\"Institution\"}],\"relations\":[{\"id\":\"r1\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"CONTAINED_IN\"},{\"id\":\"r2\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"id\":\"r3\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"type\":\"CONTAINED_IN\"},{\"id\":\"r4\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"type\":\"CONTAINED_IN\"},{\"id\":\"r5\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"type\":\"FOUNDER\"}]}",
+  "prompt_tokens": 1205,
+  "cached_tokens": 791,
+  "completion_tokens": 248,
+  "latency_ms": 4743,
+  "reported_cost_usd": 0.00014851,
+  "recorded_at": "2026-12-12T05:17:31.995230+00:00"
+}

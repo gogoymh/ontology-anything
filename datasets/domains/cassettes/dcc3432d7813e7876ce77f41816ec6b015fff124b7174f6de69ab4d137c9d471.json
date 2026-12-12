@@ -1,0 +1,13 @@
+{
+  "key": "dcc3432d7813e7876ce77f41816ec6b015fff124b7174f6de69ab4d137c9d471",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aafe0d59be3e083af2c4c2e2bd245323cffcb948d7fa0e5cdde7c4b25ba3aa5b",
+  "content": "E|e1|Meeting|Sprint 41 Retrospective|s1|meeting_kind=Retrospective\nE|e2|Team|Checkout Team|s1,s4,s7\nE|e3|Participant|Hannah Becker|s2,s3,s4|role=Facilitator\nE|e4|Participant|Luis Ortega|s3,s4|alias=A2\nE|e5|Participant|Sam Whitley|s3,s5|alias=A5\nE|e6|Team|Payments Risk Team|s5,s10\nE|e7|Project|Express Checkout v2|s7,s13|alias=A3\nE|e8|Project|Fraud Shield|s10,s14|alias=A6\nE|e9|Decision|Decision R-1: Express Checkout v2 keeps the address autofill|s13\nE|e10|Decision|Decision R-2: Fraud Shield moves to review mode for orders under 50 euros|s14\nR|CHAIRED|e3|e1|s2\nR|ATTENDED|e3|e1|s3\nR|ATTENDED|e4|e1|s3\nR|ATTENDED|e5|e1|s3\nR|MEMBER_OF|e3|e2|s4\nR|MEMBER_OF|e4|e2|s4\nR|MEMBER_OF|e5|e6|s5\nR|OWNS|e2|e7|s7\nR|OWNS|e6|e8|s10\nR|CONCERNS|e9|e7|s13\nR|CONCERNS|e10|e8|s14\nR|ASSIGNED_TO|A1|e4|s15\nR|ACTION_FOR|A1|e7|s15\nR|ASSIGNED_TO|A4|e5|s15\nR|ACTION_FOR|A4|e8|s15",
+  "prompt_tokens": 1774,
+  "cached_tokens": 0,
+  "completion_tokens": 464,
+  "latency_ms": 18441,
+  "reported_cost_usd": 0.002279,
+  "recorded_at": "2026-12-12T05:03:08.053889+00:00"
+}

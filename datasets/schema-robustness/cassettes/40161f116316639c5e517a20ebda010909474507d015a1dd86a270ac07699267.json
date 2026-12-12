@@ -1,0 +1,13 @@
+{
+  "key": "40161f116316639c5e517a20ebda010909474507d015a1dd86a270ac07699267",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "453d2eb085272cdc81fab4ed9729c4b574fa6ae682842165fda508ca93650c0f",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"WORKS_FOR\",\"evidence\":\"President Rafael Correa's PAIS Alliance won a landslide victory, winning 74 of the 130 seats, giving the party the power to make the substantial constitutional reforms for which Correa had been calling.\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"WORKS_FOR\",\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador, which drafted the 2008 Constitution of Ecuador.\"},{\"source_id\":\"e3\",\"target_id\":\"e1\",\"type\":\"WORKS_FOR\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi.\"},{\"source_id\":\"e4\",\"target_id\":\"e1\",\"type\":\"LOCATED_IN\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi.\"}]}",
+  "prompt_tokens": 1451,
+  "cached_tokens": 0,
+  "completion_tokens": 204,
+  "latency_ms": 3338,
+  "reported_cost_usd": 0.00034005,
+  "recorded_at": "2026-12-12T05:08:48.196759+00:00"
+}

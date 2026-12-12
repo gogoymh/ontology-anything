@@ -1,0 +1,13 @@
+{
+  "key": "1aec653aa82be1dd5fbf9f066dce26fc5c9e39521074adafe01968e54026be2a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "87a9545df4154b5057649a1b0334efcb53bb084a178ac1f7136e4ab3ce84019f",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e2\",\"target_id\":\"e1\",\"type\":\"CHAIRED\",\"properties\":{},\"evidence\":\"진행: 최유나\"},{\"source_id\":\"e2\",\"target_id\":\"e6\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"최유나는 결제팀 팀장이고\"},{\"source_id\":\"e3\",\"target_id\":\"e6\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"김도현도 결제팀 소속이다.\"},{\"source_id\":\"e4\",\"target_id\":\"e7\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"이서준은 정산팀 소속으로\"},{\"source_id\":\"e6\",\"target_id\":\"e8\",\"type\":\"OWNS\",\"properties\":{},\"evidence\":\"결제팀은 페이브릿지 프로젝트를 담당하고\"},{\"source_id\":\"e7\",\"target_id\":\"e9\",\"type\":\"OWNS\",\"properties\":{},\"evidence\":\"정산팀은 정산허브 프로젝트를 담당한다.\"},{\"source_id\":\"e12\",\"target_id\":\"e3\",\"type\":\"ASSIGNED_TO\",\"properties\":{\"due_date\":\"2026-11-16\",\"status\":\"open\"},\"evidence\":\"— 담당 김도현, 기한 11월 16일\"},{\"source_id\":\"e13\",\"target_id\":\"e4\",\"type\":\"ASSIGNED_TO\",\"properties\":{\"due_date\":\"2026-11-20\",\"status\":\"open\"},\"evidence\":\"— 담당 이서준, 기한 11월 20일\"}]}",
+  "prompt_tokens": 2240,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 4966,
+  "reported_cost_usd": 0.000534,
+  "recorded_at": "2026-12-12T05:07:39.685517+00:00"
+}

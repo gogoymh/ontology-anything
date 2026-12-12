@@ -1,0 +1,13 @@
+{
+  "key": "84110ce9d4e20a508599d912e854ca6ab55a7b3f2b9ad67d180cd2842723b75f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "605e6f020c3820a8981a5a9aca8d090264f174c194beca4e99fd8d0b92f95916",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e4\",\"target_id\":\"e5\",\"type\":\"OUTPERFORMS\",\"properties\":{},\"evidence\":\"FlowAttn outperforms both of them on horizons shorter than 30 minutes.\"},{\"source_id\":\"e4\",\"target_id\":\"e6\",\"type\":\"OUTPERFORMS\",\"properties\":{},\"evidence\":\"STMixer outperforms RoadGCN.\"}]}",
+  "prompt_tokens": 1672,
+  "cached_tokens": 0,
+  "completion_tokens": 88,
+  "latency_ms": 1598,
+  "reported_cost_usd": 0.0003036,
+  "recorded_at": "2026-12-12T05:07:26.276459+00:00"
+}

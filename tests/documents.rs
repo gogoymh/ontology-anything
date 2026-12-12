@@ -121,7 +121,7 @@ async fn pdf_pages_and_scanned_pages_keep_page_numbers() {
         .as_array()
         .unwrap()
         .iter()
-        .flat_map(|r| r["rows"].as_array().unwrap())
+        .flat_map(|r| r["records"].as_array().unwrap())
         .collect();
     let locators: Vec<&str> = rows.iter().filter_map(|r| r["_locator"].as_str()).collect();
     for want in ["page 1", "page 2", "page 3"] {
@@ -188,7 +188,7 @@ async fn docx_pptx_epub_and_eml_keep_their_locators() {
             .as_array()
             .unwrap()
             .iter()
-            .flat_map(|r| r["rows"].as_array().unwrap())
+            .flat_map(|r| r["records"].as_array().unwrap())
             .find(|r| r["name"] == name)
             .cloned()
             .unwrap()
@@ -390,8 +390,13 @@ fn magic_bytes_pick_documents_and_new_image_formats() {
         detect_modality(b"BMW drives well.", None).unwrap().0,
         Modality::Text
     );
-    // A plain ZIP is not a document.
-    assert!(detect_modality(&fixtures::zip_of(&[("a.txt", "x".into())]), None).is_err());
+    // A plain ZIP is not a document: it is an archive whose files are read one by one.
+    assert_eq!(
+        detect_modality(&fixtures::zip_of(&[("a.txt", "x".into())]), None)
+            .unwrap()
+            .1,
+        "application/zip"
+    );
 
     for (fmt, mime) in [
         (image::ImageFormat::Gif, "image/gif"),

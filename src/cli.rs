@@ -16,7 +16,9 @@ pub const SKILL_NAME: &str = "ontology-anything";
 
 /// Every input file extension and its MIME type. Binary media and documents are still
 /// detected by magic bytes later; this mostly tells text, CSV, Markdown, JSON and YAML
-/// apart, and marks `.eml` files as e-mail.
+/// apart, marks `.eml` files as e-mail, and names the language of source files (code is
+/// known by its extension only). Chat exports (Slack, Discord, KakaoTalk, WhatsApp) come
+/// as `.json` or `.txt` and are recognized by their content.
 pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
     ("txt", "text/plain"),
     ("log", "text/plain"),
@@ -58,6 +60,30 @@ pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
     ("hwp", "application/x-hwp"),
     ("hwpx", "application/hwp+zip"),
     ("eml", "message/rfc822"),
+    ("odt", "application/vnd.oasis.opendocument.text"),
+    ("rtf", "application/rtf"),
+    ("zip", "application/zip"),
+    ("parquet", "application/vnd.apache.parquet"),
+    ("py", "text/x-python"),
+    ("pyi", "text/x-python"),
+    ("js", "text/javascript"),
+    ("mjs", "text/javascript"),
+    ("cjs", "text/javascript"),
+    ("jsx", "text/javascript"),
+    ("ts", "text/x-typescript"),
+    ("tsx", "text/x-typescript"),
+    ("mts", "text/x-typescript"),
+    ("cts", "text/x-typescript"),
+    ("rs", "text/x-rust"),
+    ("go", "text/x-go"),
+    ("java", "text/x-java"),
+    ("ipynb", "application/x-ipynb+json"),
+    ("ics", "text/calendar"),
+    ("ical", "text/calendar"),
+    ("vcf", "text/vcard"),
+    ("vcard", "text/vcard"),
+    ("geojson", "application/geo+json"),
+    ("gpx", "application/gpx+xml"),
     ("wav", "audio/wav"),
     ("mp3", "audio/mpeg"),
     ("m4a", "audio/mp4"),
@@ -111,6 +137,48 @@ pub fn walk_inputs(dir: &Path) -> Result<Vec<(PathBuf, Option<&'static str>)>> {
         EngineError::BadRequest(format!("cannot read folder {}: {e}", dir.display()))
     })?;
     Ok(out)
+}
+
+/// True when the file at `path` is read without a model, so `--offline` needs no
+/// schema: source code, notebooks, chat exports, calendars, contacts, GeoJSON, GPX and
+/// ZIP archives (whose prose files are skipped offline).
+pub fn reads_without_model(path: &Path) -> bool {
+    #[cfg(feature = "documents")]
+    {
+        // A folder qualifies when one of its files does; the others fail one by one.
+        if path.is_dir() {
+            let ok = walk_inputs(path)
+                .map(|files| {
+                    files
+                        .iter()
+                        .any(|(p, _)| p.is_file() && reads_without_model(p))
+                })
+                .unwrap_or(false);
+            debug!(path = %path.display(), ok, "offline folder check");
+            return ok;
+        }
+        if !path.is_file() {
+            return false;
+        }
+        let Ok(data) = std::fs::read(path) else {
+            return false;
+        };
+        let ct = content_type_for(path);
+        let ok = match crate::preprocess::detect_modality(&data, ct) {
+            Ok((_, mime)) => {
+                mime == crate::preprocess::structured::ZIP_MIME
+                    || oa_convert::Kind::from_mime(&mime).is_some()
+            }
+            Err(_) => false,
+        };
+        debug!(path = %path.display(), ok, "offline input check");
+        ok
+    }
+    #[cfg(not(feature = "documents"))]
+    {
+        let _ = path;
+        false
+    }
 }
 
 /// True for `http://` and `https://` inputs.
@@ -231,8 +299,14 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
                 ))
             })?
         };
-        crate::schema::check_schema_keys(&value).map_err(bad)?;
-        serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
+        if crate::schema::aom::looks_like_aom_schema(&value) {
+            info!(path = %path.display(), "schema is an auto-ontology-mcp export");
+            crate::schema::aom::schema_from_aom(&value)
+                .map_err(|e| bad(format!("auto-ontology-mcp export: {e}")))?
+        } else {
+            crate::schema::check_schema_keys(&value).map_err(bad)?;
+            serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
+        }
     };
     schema.expand_inheritance();
     schema.validate()?;
@@ -244,6 +318,20 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
         "schema loaded"
     );
     Ok(schema)
+}
+
+/// Loads a `--known-entities` file (JSON or YAML; see [`crate::schema::KnownEntity`]).
+pub fn load_known_entities(path: &Path) -> Result<Vec<crate::schema::KnownEntity>> {
+    let raw = std::fs::read_to_string(path).map_err(|e| {
+        EngineError::BadRequest(format!(
+            "cannot read known entities {}: {e}",
+            path.display()
+        ))
+    })?;
+    let list = crate::schema::parse_known_entities(&raw)
+        .map_err(|e| EngineError::BadRequest(format!("{}: {e}", path.display())))?;
+    info!(path = %path.display(), known = list.len(), "known entities loaded");
+    Ok(list)
 }
 
 #[derive(Debug, Clone, Serialize)]

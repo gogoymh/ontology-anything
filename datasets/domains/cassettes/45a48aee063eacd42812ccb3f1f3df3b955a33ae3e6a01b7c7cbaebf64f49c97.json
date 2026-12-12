@@ -1,0 +1,13 @@
+{
+  "key": "45a48aee063eacd42812ccb3f1f3df3b955a33ae3e6a01b7c7cbaebf64f49c97",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "0bd0ccd05e5a5ca324d4d74c8ca36a4d60adb434379369dd8ad249fd9d72a466",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2025-01-14\"},\"evidence\":\"The Enterprise License Agreement was concluded between Tessaline Software Corp., based in Toronto, and Corvane Health GmbH on 14 January 2025.\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2025-01-14\"},\"evidence\":\"The Enterprise License Agreement was concluded between Tessaline Software Corp., based in Toronto, and Corvane Health GmbH on 14 January 2025.\"},{\"source_id\":\"e2\",\"target_id\":\"e1\",\"type\":\"AMENDS\",\"properties\":{\"valid_from\":\"2026-09-01\"},\"evidence\":\"Amendment No. 1 amends the Enterprise License Agreement with effect from 1 September 2026.\"},{\"source_id\":\"e5\",\"target_id\":\"e2\",\"type\":\"SIGNED\",\"properties\":{},\"evidence\":\"Amendment No. 1 was signed by Lukas Brenner on behalf of Corvane Health GmbH.\"},{\"source_id\":\"e6\",\"target_id\":\"e2\",\"type\":\"SIGNED\",\"properties\":{},\"evidence\":\"Amendment No. 1 was signed by Aisha Rahman on behalf of Tessaline Software Corp.\"},{\"source_id\":\"e7\",\"target_id\":\"e2\",\"type\":\"HAS_CLAUSE\",\"properties\":{},\"evidence\":\"...replaces Section 3.1 License Grant and Section 11 Limitation of Liability of the Enterprise License Agreement in full.\"},{\"source_id\":\"e8\",\"target_id\":\"e2\",\"type\":\"HAS_CLAUSE\",\"properties\":{},\"evidence\":\"...replaces Section 3.1 License Grant and Section 11 Limitation of Liability of the Enterprise License Agreement in full.\"}]}",
+  "prompt_tokens": 1771,
+  "cached_tokens": 0,
+  "completion_tokens": 396,
+  "latency_ms": 4743,
+  "reported_cost_usd": 0.00050325,
+  "recorded_at": "2026-12-12T05:07:16.471332+00:00"
+}

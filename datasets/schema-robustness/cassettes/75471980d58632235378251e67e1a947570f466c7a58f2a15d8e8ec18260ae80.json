@@ -1,0 +1,13 @@
+{
+  "key": "75471980d58632235378251e67e1a947570f466c7a58f2a15d8e8ec18260ae80",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "9d0e688678388c870eca88f3aee1b68bd1581d1dffe9b37bc5851bffb4710b4e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Boljoon\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e2\",\"name\":\"Alcoy\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Malabuyoc\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Oslob\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Cebu Strait\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e6\",\"name\":\"UNESCO\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e7\",\"name\":\"Philippines\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e6\",\"target_id\":\"e7\",\"type\":\"PART_OF\"}]}",
+  "prompt_tokens": 1160,
+  "cached_tokens": 785,
+  "completion_tokens": 238,
+  "latency_ms": 1802,
+  "reported_cost_usd": 0.00014055,
+  "recorded_at": "2026-12-12T05:17:38.607758+00:00"
+}

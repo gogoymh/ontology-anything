@@ -1,0 +1,13 @@
+{
+  "key": "f4c57f7f4798b900c4418095d37e568bfcc8750d119c03a849e32506efcecf2b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "125e0f6724621f83f0015608a8b239807eb6a04eab13834f41b381b4c468590c",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2026-03-03\"},\"evidence\":\"Halvorsen Logistics AS is the client and Brightwater Data Inc. is the service provider.\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2026-03-03\"},\"evidence\":\"Halvorsen Logistics AS is the client and Brightwater Data Inc. is the service provider.\"},{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"GOVERNED_BY\",\"properties\":{\"valid_from\":\"2026-03-03\"},\"evidence\":\"The Agreement is governed by the laws of New York.\"},{\"source_id\":\"e2\",\"target_id\":\"e8\",\"type\":\"REPRESENTS\",\"properties\":{},\"evidence\":\"The Agreement was signed by Ingrid Solberg, Chief Operating Officer of Halvorsen Logistics AS.\"},{\"source_id\":\"e3\",\"target_id\":\"e9\",\"type\":\"REPRESENTS\",\"properties\":{},\"evidence\":\"The Agreement was signed by Marcus Feld, General Counsel of Brightwater Data Inc.\"},{\"source_id\":\"e2\",\"target_id\":\"e10\",\"type\":\"REPRESENTS\",\"properties\":{},\"evidence\":\"Halvorsen Logistics AS: Petter Aas, Procurement Lead\"},{\"source_id\":\"e3\",\"target_id\":\"e11\",\"type\":\"REPRESENTS\",\"properties\":{},\"evidence\":\"Brightwater Data Inc.: Dana Whitcombe, Contracts Manager\"}]}",
+  "prompt_tokens": 1792,
+  "cached_tokens": 0,
+  "completion_tokens": 327,
+  "latency_ms": 4109,
+  "reported_cost_usd": 0.000465,
+  "recorded_at": "2026-12-12T05:07:15.831858+00:00"
+}

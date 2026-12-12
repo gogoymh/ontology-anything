@@ -1,0 +1,13 @@
+{
+  "key": "8e49b06f817be486eaf29527849abaabf6e6535334a92dafc6d1e7f506d75a66",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "45c34e44832cad70de087c1c2e534fa21e16bd37f46f33ad077e2204029667ba",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e2\",\"target_id\":\"e6\",\"type\":\"SUPPLIED_BY\",\"evidence\":\"한결 무선청소기 H5와 한결 물걸레 패드는 한결전자에서 공급받는다.\"},{\"source_id\":\"e5\",\"target_id\":\"e7\",\"type\":\"SUPPLIED_BY\",\"evidence\":\"소담 전기포트는 소담리빙이 제조한다.\"},{\"source_id\":\"e2\",\"target_id\":\"e9\",\"type\":\"FULFILLED_FROM\",\"evidence\":\"PO-K2207은 이천 물류센터에서 출고된다.\"},{\"source_id\":\"e4\",\"target_id\":\"e8\",\"type\":\"STOCKED_AT\",\"evidence\":\"평택 물류센터: 한결 물걸레 패드.\"},{\"source_id\":\"e10\",\"target_id\":\"e2\",\"type\":\"BILLS\",\"evidence\":\"세금계산서 INV-K-5530은 PO-K2207에 대해 발행되었으며.\"},{\"source_id\":\"e10\",\"target_id\":\"e1\",\"type\":\"ISSUED_TO\",\"evidence\":\"수신처는 주식회사 다온마켓이다.\"}]}",
+  "prompt_tokens": 2102,
+  "cached_tokens": 0,
+  "completion_tokens": 247,
+  "latency_ms": 3330,
+  "reported_cost_usd": 0.0004635,
+  "recorded_at": "2026-12-12T05:07:22.294953+00:00"
+}

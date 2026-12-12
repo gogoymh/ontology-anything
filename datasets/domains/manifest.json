@@ -1,0 +1,17 @@
+{
+ "name": "domain-bench",
+ "version": "1.0.0",
+ "about": "Five user schemas (contracts, orders and products, research papers, medical records, meeting notes) on self-authored documents with hand-written gold. Measures the path any non-benchmark schema takes.",
+ "model": "google/gemini-3-flash-preview",
+ "strategy": "",
+ "split": "test",
+ "cassettes": "cassettes",
+ "baseline": "baseline.json",
+ "domains": [
+  {"id": "contracts", "title": "Contracts", "manifest": "contracts/manifest.json"},
+  {"id": "orders", "title": "Orders and products", "manifest": "orders/manifest.json"},
+  {"id": "papers", "title": "Research papers", "manifest": "papers/manifest.json"},
+  {"id": "medical", "title": "Medical records", "manifest": "medical/manifest.json"},
+  {"id": "meetings", "title": "Meeting notes", "manifest": "meetings/manifest.json"}
+ ]
+}

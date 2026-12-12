@@ -1,0 +1,13 @@
+{
+  "key": "80fd378aa6c48feecc95138c408adf4e955e8e9584354efba5c1efb9270610e7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "0c90b624037f8392a85c8403bfa5c653254aba57051a57178a154077be5a829c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Christopher Scotese\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"Americas\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Africa\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Europe\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"HAS_NATIONALITY\"}]}",
+  "prompt_tokens": 1274,
+  "cached_tokens": 801,
+  "completion_tokens": 141,
+  "latency_ms": 1604,
+  "reported_cost_usd": 0.00011171,
+  "recorded_at": "2026-12-12T05:17:35.089805+00:00"
+}

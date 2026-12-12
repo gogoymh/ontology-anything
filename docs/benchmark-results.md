@@ -303,6 +303,35 @@ cargo run --release --bin ontology_bench -- --schema-robustness --live --budget-
 cargo run --release --bin ontology_bench -- --schema-robustness --check --write-results
 ```
 
+## 0-domains. Your schema, five domains (self-authored gold)
+
+`datasets/domains` holds five user schemas, one per domain (contracts; orders and products; research papers; medical records; meeting notes), each with six fictional documents written for this project (one per domain in Korean) and hand-written gold: 30 documents, 370 gold entities and 434 gold relations. `scripts/build_domain_bench.py` writes the documents and gold, checks that every name is verbatim in its document and every relation joins two gold entities of the declared types, and computes the evidence offsets. Each domain's `manifest.json` records the source and license (self-authored, Apache-2.0, commercial use allowed).
+
+Every document runs through the default strategy with its domain's schema in `strict` mode on `google/gemini-3-flash-preview`, which routes to the schema-driven path, with `typesafe/jev-1.14` relation checks. Responses are recorded in `datasets/domains/cassettes` and replayed with no network. The scorer is the public benchmark's (`src/bench/accuracy.rs`): an entity matches on type and a shared normalized name or alias, a relation on type and both ends, and an unsupported fact is a wrong fact the source does not back. *Before* is the schema-driven path at `e4c69a7e`, frozen in `datasets/domains/baseline.json`.
+
+| Domain | Docs | Gold ent / rel | Entity P / R / F1 | Relation P / R / F1, before | Relation P / R / F1, now | Unsupported, before → now | AI calls | AI cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Contracts | 6 | 81 / 86 | 0.933 / 0.864 / 0.897 | 0.941 / 0.372 / 0.533 | 0.861 / 0.721 / 0.785 | 0 / 109 → 4 / 147 | 20 | $0.0125 |
+| Orders and products | 6 | 73 / 88 | 1.000 / 0.959 / 0.979 | 0.963 / 0.591 / 0.732 | 0.971 / 0.773 / 0.861 | 0 / 124 → 0 / 140 | 21 | $0.0178 |
+| Research papers | 6 | 72 / 88 | 0.967 / 0.819 / 0.887 | 0.800 / 0.227 / 0.354 | 0.904 / 0.534 / 0.671 | 0 / 86 → 0 / 113 | 20 | $0.0106 |
+| Medical records | 6 | 70 / 83 | 0.952 / 0.843 / 0.894 | 0.722 / 0.157 / 0.257 | 0.974 / 0.458 / 0.623 | 15 / 80 → 2 / 101 | 18 | $0.0078 |
+| Meeting notes | 6 | 74 / 89 | 0.913 / 0.851 / 0.881 | 0.873 / 0.539 / 0.667 | 0.870 / 0.674 / 0.759 | 0 / 124 → 0 / 138 | 20 | $0.0111 |
+
+- Mean relation F1 over the five domains: `0.509` before, **`0.740`** now. Mean entity F1: `0.880` → `0.908`.
+- Unsupported facts, pooled over all 30 documents: `2.87%` before, `0.94%` now.
+- What changed on the schema-driven path:
+  - A relation whose quote names one end and whose sentence, neighbouring sentences or chunk names the other (a short form such as "the Agreement", a surname, the label before a colon, a header above a list) is kept only when Jev's `Noul` check gives it at least `0.5`; without a Decisions API model it is held as before.
+  - Quotes are matched without the end punctuation the model added and with typographic quotes and dashes made plain.
+  - Courtesy titles leave entity names (`Dr. Naomi Castell` → `Naomi Castell`, the titled form kept as an alias).
+  - One more call per text chunk lists relations the first reply missed between the entities it found; they pass the same grounding.
+- `tests/domain_bench.rs` replays the run, fails on any cassette miss or error, requires mean relation F1 above the baseline and pooled unsupported facts at or below it, and requires the numbers to equal `docs/domain-bench.json`.
+
+```bash
+cargo test --release --test domain_bench                                   # offline replay
+cargo run --release --bin ontology_bench -- --domains --live --budget-usd 2 # record missing responses
+cargo run --release --bin ontology_bench -- --domains --write-results       # store the numbers
+```
+
 ## 1. Overview and Test Environment (Sample Suite)
 
 | Item | Value |
@@ -719,7 +748,7 @@ A bundle JSON that can be loaded directly, with no conversion, into the Knowledg
       "entity": "Person",
       "on_conflict": "update",
       "create_missing_refs": true,
-      "rows": [
+      "records": [
         {
           "name": "김철수",
           "role": "CTO",

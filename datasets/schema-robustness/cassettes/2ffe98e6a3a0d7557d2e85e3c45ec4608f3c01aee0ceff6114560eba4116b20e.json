@@ -1,0 +1,13 @@
+{
+  "key": "2ffe98e6a3a0d7557d2e85e3c45ec4608f3c01aee0ceff6114560eba4116b20e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "d20bce9a8fa892b631912744c0e122f89770c8a308fbb36ae150fb715c0b4054",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Derby\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e2\",\"name\":\"New Haven County\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Connecticut\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"United States\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"New Haven\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e6\",\"name\":\"Ansonia\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e7\",\"name\":\"Shelton\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e8\",\"name\":\"Orange\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e9\",\"name\":\"Seymour\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e10\",\"name\":\"Woodbridge\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e11\",\"name\":\"England\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e12\",\"name\":\"Derby, England\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e13\",\"name\":\"Shore Line Trolley Museum\",\"properties\":{},\"type\":\"Institution\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e2\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e3\",\"target_id\":\"e4\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e5\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e12\",\"target_id\":\"e11\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e10\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e11\",\"type\":\"BIRTHPLACE\"},{\"source_id\":\"e13\",\"target_id\":\"e1\",\"type\":\"CONTAINED_IN\"}]}",
+  "prompt_tokens": 1423,
+  "cached_tokens": 820,
+  "completion_tokens": 526,
+  "latency_ms": 3130,
+  "reported_cost_usd": 0.0002789,
+  "recorded_at": "2026-12-12T05:17:46.674747+00:00"
+}

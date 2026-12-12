@@ -89,6 +89,7 @@ fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
         source_title: Some("v3_test".to_string()),
         source_author: None,
         pin_models: false,
+        known_entities: Vec::new(),
     }
 }
 

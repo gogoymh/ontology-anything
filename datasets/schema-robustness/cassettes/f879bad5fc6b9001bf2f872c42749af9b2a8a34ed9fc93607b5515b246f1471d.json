@@ -1,0 +1,13 @@
+{
+  "key": "f879bad5fc6b9001bf2f872c42749af9b2a8a34ed9fc93607b5515b246f1471d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "089a3fe1c953401f041d55de7a219ed233792f897af4fe17e3ba0945b287abab",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"PART_OF\",\"properties\":{\"valid_from\":\"1931\",\"valid_until\":\"1937\"},\"evidence\":\"Orlov was a Russian military leader and Commander-in-Chief of the Soviet Naval Forces from July 1931 to July 1937.\"},{\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"PART_OF\",\"properties\":{\"valid_from\":\"1926\",\"valid_until\":\"1930\"},\"evidence\":\"Between 1926 and 1930 he commanded the Black Sea Fleet.\"},{\"source_id\":\"e6\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"he fought against the forces of the white General Nikolai Yudenich in the defence of Petrograd.\"}]}",
+  "prompt_tokens": 1552,
+  "cached_tokens": 0,
+  "completion_tokens": 169,
+  "latency_ms": 17975,
+  "reported_cost_usd": 0.0003342,
+  "recorded_at": "2026-12-12T05:17:02.345164+00:00"
+}

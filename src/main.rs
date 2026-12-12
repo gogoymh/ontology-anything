@@ -140,7 +140,9 @@ impl AgentTarget {
 struct ExtractArgs {
     /// Input file, folder (every supported file, JSON Lines out), http(s) URL, or `-` for stdin
     file: PathBuf,
-    /// Output format
+    /// Output format. Text formats (turtle, graphml, mermaid) are written raw;
+    /// neo4j_csv writes nodes.csv, relationships.csv and meta.json into the `-o` folder
+    /// (without `-o`, one JSON object holding the files)
     #[arg(short, long, value_enum, default_value_t = Format::PropertyGraph)]
     format: Format,
     /// Ontology schema (JSON or YAML). Defaults the mode to `hybrid`
@@ -172,7 +174,11 @@ struct ExtractArgs {
     /// Parse tables only and never call a model; prose beside a table is skipped with a warning
     #[arg(long)]
     offline: bool,
-    /// Namespace for entity and vocabulary IRIs in JSON-LD output
+    /// Entities you already know (JSON or YAML list of {type, name, aliases, keys}): a
+    /// match gets your name, keys and a document-independent id
+    #[arg(long, value_name = "FILE")]
+    known_entities: Option<PathBuf>,
+    /// Namespace for entity and vocabulary IRIs in JSON-LD and Turtle output
     /// [default: urn:ontology-anything:]
     #[arg(long)]
     base_iri: Option<String>,
@@ -193,6 +199,26 @@ enum Format {
     PropertyGraph,
     JsonLd,
     AutoOntologyMcp,
+    Turtle,
+    #[value(name = "neo4j_csv")]
+    Neo4jCsv,
+    #[value(name = "graphml")]
+    GraphMl,
+    Mermaid,
+}
+
+impl Format {
+    fn output(self) -> OutputFormat {
+        match self {
+            Format::PropertyGraph => OutputFormat::PropertyGraph,
+            Format::JsonLd => OutputFormat::JsonLd,
+            Format::AutoOntologyMcp => OutputFormat::AutoOntologyMcp,
+            Format::Turtle => OutputFormat::Turtle,
+            Format::Neo4jCsv => OutputFormat::Neo4jCsv,
+            Format::GraphMl => OutputFormat::GraphMl,
+            Format::Mermaid => OutputFormat::Mermaid,
+        }
+    }
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -322,7 +348,7 @@ async fn serve() -> AnyResult<ExitCode> {
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
-    if args.offline && schema.is_none() {
+    if args.offline && schema.is_none() && !cli::reads_without_model(&args.file) {
         return Err(
             "--offline needs --schema: offline mode has no model to induce a schema \
              with, so pass the types your table maps to (see examples/team.schema.yaml)"
@@ -338,11 +364,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let options = ExtractionOptions {
         base_iri: args.base_iri.clone(),
         schema_mode,
-        output_format: match args.format {
-            Format::PropertyGraph => OutputFormat::PropertyGraph,
-            Format::JsonLd => OutputFormat::JsonLd,
-            Format::AutoOntologyMcp => OutputFormat::AutoOntologyMcp,
-        },
+        output_format: args.format.output(),
         extraction_strategy: String::new(),
         provider: args.model.clone().map(|m| ProviderOptions {
             name: None,
@@ -352,6 +374,12 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         source_title: args.title.clone(),
         source_author: args.author.clone(),
         pin_models: args.pin_models,
+        known_entities: args
+            .known_entities
+            .as_deref()
+            .map(cli::load_known_entities)
+            .transpose()?
+            .unwrap_or_default(),
     };
 
     // A local run has no reason to keep the server's request-size guards.
@@ -516,6 +544,24 @@ async fn extract_one(
 }
 
 fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<()> {
+    let format = args.format.output();
+    if format.is_text() {
+        if let Some((_, content)) = ontology_engine::serializer::envelope_content(json) {
+            match &args.output {
+                Some(path) => std::fs::write(path, content)
+                    .map_err(|e| format!("cannot write {}: {e}", path.display()))?,
+                None => std::io::stdout().lock().write_all(content.as_bytes())?,
+            }
+            info!(format = format.as_str(), bytes = content.len(), output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()), "output written");
+            return Ok(());
+        }
+        if let (Some(dir), Some(files)) = (
+            &args.output,
+            json.get("files").and_then(serde_json::Value::as_object),
+        ) {
+            return write_files(dir, files);
+        }
+    }
     let pretty = args.pretty || (args.output.is_none() && std::io::stdout().is_terminal());
     let mut bytes = if pretty {
         serde_json::to_vec_pretty(json)?
@@ -529,6 +575,26 @@ fn write_json(args: &ExtractArgs, json: &serde_json::Value) -> AnyResult<()> {
         None => std::io::stdout().lock().write_all(&bytes)?,
     }
     info!(output = %args.output.as_deref().map_or("stdout".into(), |p| p.display().to_string()), "output written");
+    Ok(())
+}
+
+/// Writes a multi-file format (`neo4j_csv`) into `dir` and says how to import it.
+fn write_files(dir: &Path, files: &serde_json::Map<String, serde_json::Value>) -> AnyResult<()> {
+    std::fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
+    for (name, text) in files {
+        let path = dir.join(name);
+        std::fs::write(&path, text.as_str().unwrap_or_default())
+            .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+    }
+    let nodes = dir.join(ontology_engine::serializer::neo4j_csv::NODES_FILE);
+    let rels = dir.join(ontology_engine::serializer::neo4j_csv::RELATIONSHIPS_FILE);
+    let command = format!(
+        "neo4j-admin database import full --nodes={} --relationships={} --multiline-fields=true neo4j",
+        nodes.display(),
+        rels.display()
+    );
+    info!(dir = %dir.display(), files = files.len(), %command, "neo4j import files written");
+    eprintln!("Import into Neo4j with:\n  {command}");
     Ok(())
 }
 
@@ -627,6 +693,14 @@ async fn extract_dir(
 
 /// The schema an output used (property graph and JSON-LD both carry it), when valid.
 fn schema_of(json: &serde_json::Value) -> Option<ontology_engine::schema::OntologySchema> {
+    // Types read from code, chats or maps without a model say nothing about prose files.
+    if json
+        .pointer("/meta/route")
+        .and_then(serde_json::Value::as_str)
+        == Some("deterministic")
+    {
+        return None;
+    }
     let s: ontology_engine::schema::OntologySchema =
         serde_json::from_value(json.get("schema")?.clone()).ok()?;
     s.validate().is_ok().then_some(s)

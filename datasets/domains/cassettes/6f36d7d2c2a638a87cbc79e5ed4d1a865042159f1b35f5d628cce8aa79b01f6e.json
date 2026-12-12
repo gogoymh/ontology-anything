@@ -1,0 +1,13 @@
+{
+  "key": "6f36d7d2c2a638a87cbc79e5ed4d1a865042159f1b35f5d628cce8aa79b01f6e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "90836020bd8a5740c73ceda7e86e6aa7cc10221f31f10821bb089463153bf89a",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e2\",\"target_id\":\"e5\",\"type\":\"PRESCRIBED\",\"properties\":{\"valid_from\":\"2026-10-14\"},\"evidence\":\"Dr. Jonah Pell prescribed Ms. Tran budesonide-formoterol 200/6, two puffs twice daily, for asthma.\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"TAKES\",\"properties\":{\"valid_from\":\"2026-10-14\"},\"evidence\":\"Ms. Tran will continue cetirizine 10 mg daily for seasonal allergic rhinitis.\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"DIAGNOSED_WITH\",\"properties\":{\"valid_from\":\"1994\"},\"evidence\":\"She has asthma, diagnosed in childhood.\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"DIAGNOSED_WITH\",\"properties\":{\"valid_from\":\"1994\"},\"evidence\":\"and seasonal allergic rhinitis.\"}]}",
+  "prompt_tokens": 1668,
+  "cached_tokens": 0,
+  "completion_tokens": 206,
+  "latency_ms": 3569,
+  "reported_cost_usd": 0.0003738,
+  "recorded_at": "2026-12-12T05:07:30.936035+00:00"
+}

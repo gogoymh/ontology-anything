@@ -1,0 +1,1589 @@
+{
+ "docs": [
+  {
+   "category": "papers",
+   "content_type": "text/markdown",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 55,
+      "char_start": 2
+     },
+     "key": "tidenet: lightweight segmentation of plankton imagery",
+     "name": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 824,
+      "char_start": 774
+     },
+     "key": "u-lattice: dense skip paths for image segmentation",
+     "name": "U-Lattice: Dense Skip Paths for Image Segmentation",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 81,
+      "char_start": 66
+     },
+     "key": "mireille okonjo",
+     "name": "Mireille Okonjo",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 131,
+      "char_start": 120
+     },
+     "key": "keiko amari",
+     "name": "Keiko Amari",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 117,
+      "char_start": 83
+     },
+     "key": "halden institute of marine science",
+     "name": "Halden Institute of Marine Science",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 153,
+      "char_start": 133
+     },
+     "key": "northgate university",
+     "name": "Northgate University",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 997,
+      "char_start": 983
+     },
+     "key": "reefwatch labs",
+     "name": "Reefwatch Labs",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 187,
+      "char_start": 180
+     },
+     "key": "tidenet",
+     "name": "TideNet",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 280,
+      "char_start": 271
+     },
+     "key": "u-lattice",
+     "name": "U-Lattice",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 505,
+      "char_start": 493
+     },
+     "key": "atrousformer",
+     "name": "AtrousFormer",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 439,
+      "char_start": 426
+     },
+     "key": "planktonset-2",
+     "name": "PlanktonSet-2",
+     "type": "Dataset"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 453,
+      "char_start": 444
+     },
+     "key": "coralscan",
+     "name": "CoralScan",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_01.md",
+   "id": "papers_01",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 154,
+      "char_start": 0
+     },
+     "source": "Mireille Okonjo",
+     "target": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 154,
+      "char_start": 0
+     },
+     "source": "Keiko Amari",
+     "target": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 154,
+      "char_start": 57
+     },
+     "source": "Mireille Okonjo",
+     "target": "Halden Institute of Marine Science",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 154,
+      "char_start": 57
+     },
+     "source": "Keiko Amari",
+     "target": "Northgate University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 252,
+      "char_start": 169
+     },
+     "source": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "target": "TideNet",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 400,
+      "char_start": 253
+     },
+     "source": "TideNet",
+     "target": "U-Lattice",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 454,
+      "char_start": 401
+     },
+     "source": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "target": "PlanktonSet-2",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 454,
+      "char_start": 401
+     },
+     "source": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "target": "CoralScan",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 558,
+      "char_start": 455
+     },
+     "source": "TideNet",
+     "target": "AtrousFormer",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 608,
+      "char_start": 455
+     },
+     "source": "TideNet",
+     "target": "U-Lattice",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 877,
+      "char_start": 745
+     },
+     "source": "U-Lattice: Dense Skip Paths for Image Segmentation",
+     "target": "U-Lattice",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 877,
+      "char_start": 745
+     },
+     "source": "TideNet: Lightweight Segmentation of Plankton Imagery",
+     "target": "U-Lattice: Dense Skip Paths for Image Segmentation",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 1033,
+      "char_start": 878
+     },
+     "source": "PlanktonSet-2",
+     "target": "Halden Institute of Marine Science",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 1033,
+      "char_start": 878
+     },
+     "source": "CoralScan",
+     "target": "Reefwatch Labs",
+     "type": "RELEASED_BY"
+    }
+   ],
+   "source": "self-authored-papers"
+  },
+  {
+   "category": "papers",
+   "content_type": "text/plain",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 61,
+      "char_start": 0
+     },
+     "key": "sparse retrieval adapters for low-resource question answering",
+     "name": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 595,
+      "char_start": 547
+     },
+     "key": "densebridge: joint passage retrieval and reading",
+     "name": "DenseBridge: Joint Passage Retrieval and Reading",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 73,
+      "char_start": 62
+     },
+     "key": "lina haddad",
+     "name": "Lina Haddad",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 113,
+      "char_start": 98
+     },
+     "key": "daniel ferreira",
+     "name": "Daniel Ferreira",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 92,
+      "char_start": 75
+     },
+     "key": "carrow university",
+     "name": "Carrow University",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 135,
+      "char_start": 115
+     },
+     "key": "meridian ai research",
+     "name": "Meridian AI Research",
+     "type": "Institution"
+    },
+    {
+     "aliases": [
+      "SpRA"
+     ],
+     "evidence": {
+      "char_end": 417,
+      "char_start": 392
+     },
+     "key": "sparse retrieval adapters",
+     "name": "Sparse Retrieval Adapters",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 516,
+      "char_start": 505
+     },
+     "key": "densebridge",
+     "name": "DenseBridge",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 985,
+      "char_start": 976
+     },
+     "key": "termmatch",
+     "name": "TermMatch",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 791,
+      "char_start": 779
+     },
+     "key": "swahiliqa-1k",
+     "name": "SwahiliQA-1k",
+     "type": "Dataset"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 848,
+      "char_start": 839
+     },
+     "key": "tyqa-lite",
+     "name": "TyQA-Lite",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_02.txt",
+   "id": "papers_02",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 136,
+      "char_start": 0
+     },
+     "source": "Lina Haddad",
+     "target": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 136,
+      "char_start": 0
+     },
+     "source": "Daniel Ferreira",
+     "target": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 136,
+      "char_start": 62
+     },
+     "source": "Lina Haddad",
+     "target": "Carrow University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 136,
+      "char_start": 62
+     },
+     "source": "Daniel Ferreira",
+     "target": "Meridian AI Research",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 491,
+      "char_start": 367
+     },
+     "source": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "target": "Sparse Retrieval Adapters",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 661,
+      "char_start": 492
+     },
+     "source": "Sparse Retrieval Adapters",
+     "target": "DenseBridge",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 661,
+      "char_start": 492
+     },
+     "source": "DenseBridge: Joint Passage Retrieval and Reading",
+     "target": "DenseBridge",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 661,
+      "char_start": 492
+     },
+     "source": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "target": "DenseBridge: Joint Passage Retrieval and Reading",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 886,
+      "char_start": 748
+     },
+     "source": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "target": "SwahiliQA-1k",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 886,
+      "char_start": 748
+     },
+     "source": "Sparse Retrieval Adapters for Low-Resource Question Answering",
+     "target": "TyQA-Lite",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 886,
+      "char_start": 779
+     },
+     "source": "SwahiliQA-1k",
+     "target": "Carrow University",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 886,
+      "char_start": 779
+     },
+     "source": "TyQA-Lite",
+     "target": "Meridian AI Research",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 1027,
+      "char_start": 887
+     },
+     "source": "Sparse Retrieval Adapters",
+     "target": "DenseBridge",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 1027,
+      "char_start": 887
+     },
+     "source": "Sparse Retrieval Adapters",
+     "target": "TermMatch",
+     "type": "OUTPERFORMS"
+    }
+   ],
+   "source": "self-authored-papers"
+  },
+  {
+   "category": "papers",
+   "content_type": "text/plain",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 57,
+      "char_start": 0
+     },
+     "key": "graph priors for traffic forecasting: a replication study",
+     "name": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 265,
+      "char_start": 220
+     },
+     "key": "roadgcn: graph convolution over road networks",
+     "name": "RoadGCN: Graph Convolution over Road Networks",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 329,
+      "char_start": 298
+     },
+     "key": "attention is enough for traffic",
+     "name": "Attention Is Enough for Traffic",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 70,
+      "char_start": 59
+     },
+     "key": "henrik vass",
+     "name": "Henrik Vass",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 84,
+      "char_start": 72
+     },
+     "key": "amara diallo",
+     "name": "Amara Diallo",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 115,
+      "char_start": 87
+     },
+     "key": "oresund technical university",
+     "name": "Oresund Technical University",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 622,
+      "char_start": 602
+     },
+     "key": "kestrel mobility lab",
+     "name": "Kestrel Mobility Lab",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 202,
+      "char_start": 195
+     },
+     "key": "roadgcn",
+     "name": "RoadGCN",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 280,
+      "char_start": 272
+     },
+     "key": "flowattn",
+     "name": "FlowAttn",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 339,
+      "char_start": 332
+     },
+     "key": "stmixer",
+     "name": "STMixer",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 978,
+      "char_start": 963
+     },
+     "key": "graphprior-lite",
+     "name": "GraphPrior-Lite",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 588,
+      "char_start": 577
+     },
+     "key": "metroflow-8",
+     "name": "MetroFlow-8",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_03.txt",
+   "id": "papers_03",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 115,
+      "char_start": 0
+     },
+     "source": "Henrik Vass",
+     "target": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 115,
+      "char_start": 0
+     },
+     "source": "Amara Diallo",
+     "target": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 115,
+      "char_start": 59
+     },
+     "source": "Henrik Vass",
+     "target": "Oresund Technical University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 115,
+      "char_start": 59
+     },
+     "source": "Amara Diallo",
+     "target": "Oresund Technical University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 331,
+      "char_start": 195
+     },
+     "source": "RoadGCN: Graph Convolution over Road Networks",
+     "target": "RoadGCN",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 331,
+      "char_start": 195
+     },
+     "source": "Attention Is Enough for Traffic",
+     "target": "FlowAttn",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 331,
+      "char_start": 195
+     },
+     "source": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "target": "RoadGCN: Graph Convolution over Road Networks",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 331,
+      "char_start": 195
+     },
+     "source": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "target": "Attention Is Enough for Traffic",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 420,
+      "char_start": 332
+     },
+     "source": "STMixer",
+     "target": "RoadGCN",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 549,
+      "char_start": 421
+     },
+     "source": "STMixer",
+     "target": "RoadGCN",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 549,
+      "char_start": 421
+     },
+     "source": "FlowAttn",
+     "target": "STMixer",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 549,
+      "char_start": 421
+     },
+     "source": "FlowAttn",
+     "target": "RoadGCN",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 631,
+      "char_start": 551
+     },
+     "source": "MetroFlow-8",
+     "target": "Kestrel Mobility Lab",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 938,
+      "char_start": 833
+     },
+     "source": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "target": "MetroFlow-8",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 1058,
+      "char_start": 939
+     },
+     "source": "Graph Priors for Traffic Forecasting: A Replication Study",
+     "target": "GraphPrior-Lite",
+     "type": "PROPOSES"
+    }
+   ],
+   "source": "self-authored-papers"
+  },
+  {
+   "category": "papers",
+   "content_type": "text/markdown",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 28,
+      "char_start": 2
+     },
+     "key": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "name": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 628,
+      "char_start": 607
+     },
+     "key": "음성 인식 모델의 토큰 수준 지식 증류",
+     "name": "음성 인식 모델의 토큰 수준 지식 증류",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 715,
+      "char_start": 695
+     },
+     "key": "바람: 대규모 한국어 음성 기반 모델",
+     "name": "바람: 대규모 한국어 음성 기반 모델",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 37,
+      "char_start": 34
+     },
+     "key": "김하린",
+     "name": "김하린",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 51,
+      "char_start": 48
+     },
+     "key": "박소율",
+     "name": "박소율",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 45,
+      "char_start": 38
+     },
+     "key": "한빛과학기술원",
+     "name": "한빛과학기술원",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 59,
+      "char_start": 52
+     },
+     "key": "누리음성연구소",
+     "name": "누리음성연구소",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 281,
+      "char_start": 274
+     },
+     "key": "제주어보존센터",
+     "name": "제주어보존센터",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 98,
+      "char_start": 93
+     },
+     "key": "음절증류법",
+     "name": "음절증류법",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 337,
+      "char_start": 332
+     },
+     "key": "토큰증류법",
+     "name": "토큰증류법",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 692,
+      "char_start": 688
+     },
+     "key": "바람-l",
+     "name": "바람-L",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 221,
+      "char_start": 213
+     },
+     "key": "누리말뭉치-음성",
+     "name": "누리말뭉치-음성",
+     "type": "Dataset"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 227,
+      "char_start": 223
+     },
+     "key": "사투리셋",
+     "name": "사투리셋",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_04.md",
+   "id": "papers_04",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 60,
+      "char_start": 0
+     },
+     "source": "김하린",
+     "target": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 60,
+      "char_start": 0
+     },
+     "source": "박소율",
+     "target": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 60,
+      "char_start": 30
+     },
+     "source": "김하린",
+     "target": "한빛과학기술원",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 60,
+      "char_start": 30
+     },
+     "source": "박소율",
+     "target": "누리음성연구소",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 105,
+      "char_start": 69
+     },
+     "source": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "target": "음절증류법",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 236,
+      "char_start": 209
+     },
+     "source": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "target": "누리말뭉치-음성",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 236,
+      "char_start": 209
+     },
+     "source": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "target": "사투리셋",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 289,
+      "char_start": 237
+     },
+     "source": "누리말뭉치-음성",
+     "target": "누리음성연구소",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 289,
+      "char_start": 237
+     },
+     "source": "사투리셋",
+     "target": "제주어보존센터",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 368,
+      "char_start": 321
+     },
+     "source": "음절증류법",
+     "target": "토큰증류법",
+     "type": "OUTPERFORMS"
+    },
+    {
+     "evidence": {
+      "char_end": 641,
+      "char_start": 599
+     },
+     "source": "음성 인식 모델의 토큰 수준 지식 증류",
+     "target": "토큰증류법",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 641,
+      "char_start": 599
+     },
+     "source": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "target": "음성 인식 모델의 토큰 수준 지식 증류",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 687,
+      "char_start": 642
+     },
+     "source": "음절증류법",
+     "target": "토큰증류법",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 734,
+      "char_start": 688
+     },
+     "source": "바람: 대규모 한국어 음성 기반 모델",
+     "target": "바람-L",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 734,
+      "char_start": 688
+     },
+     "source": "저자원 한국어 음성 인식을 위한 음절 단위 증류",
+     "target": "바람: 대규모 한국어 음성 기반 모델",
+     "type": "CITES"
+    }
+   ],
+   "source": "self-authored-papers"
+  },
+  {
+   "category": "papers",
+   "content_type": "text/markdown",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 76,
+      "char_start": 2
+     },
+     "key": "calibrated uncertainty for crop yield forecasts from satellite time series",
+     "name": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 633,
+      "char_start": 573
+     },
+     "key": "temposat: self-supervised encoders for satellite time series",
+     "name": "TempoSat: Self-Supervised Encoders for Satellite Time Series",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 142,
+      "char_start": 127
+     },
+     "key": "elena marchetti",
+     "name": "Elena Marchetti",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 193,
+      "char_start": 181
+     },
+     "key": "tomas ibarra",
+     "name": "Tomas Ibarra",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 247,
+      "char_start": 232
+     },
+     "key": "grace whitfield",
+     "name": "Grace Whitfield",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 176,
+      "char_start": 145
+     },
+     "key": "verdana agricultural university",
+     "name": "Verdana Agricultural University",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 271,
+      "char_start": 250
+     },
+     "key": "orbis earth analytics",
+     "name": "Orbis Earth Analytics",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 825,
+      "char_start": 794
+     },
+     "key": "european crop monitoring office",
+     "name": "European Crop Monitoring Office",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 447,
+      "char_start": 437
+     },
+     "key": "yieldquant",
+     "name": "YieldQuant",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 540,
+      "char_start": 532
+     },
+     "key": "temposat",
+     "name": "TempoSat",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 692,
+      "char_start": 682
+     },
+     "key": "agrisat-us",
+     "name": "AgriSat-US",
+     "type": "Dataset"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 709,
+      "char_start": 697
+     },
+     "key": "cropwatch-eu",
+     "name": "CropWatch-EU",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_05.md",
+   "id": "papers_05",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 273,
+      "char_start": 0
+     },
+     "source": "Elena Marchetti",
+     "target": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 273,
+      "char_start": 0
+     },
+     "source": "Tomas Ibarra",
+     "target": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 273,
+      "char_start": 0
+     },
+     "source": "Grace Whitfield",
+     "target": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 178,
+      "char_start": 125
+     },
+     "source": "Elena Marchetti",
+     "target": "Verdana Agricultural University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 229,
+      "char_start": 179
+     },
+     "source": "Tomas Ibarra",
+     "target": "Verdana Agricultural University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 273,
+      "char_start": 230
+     },
+     "source": "Grace Whitfield",
+     "target": "Orbis Earth Analytics",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 506,
+      "char_start": 424
+     },
+     "source": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "target": "YieldQuant",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 665,
+      "char_start": 507
+     },
+     "source": "YieldQuant",
+     "target": "TempoSat",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 665,
+      "char_start": 507
+     },
+     "source": "TempoSat: Self-Supervised Encoders for Satellite Time Series",
+     "target": "TempoSat",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 665,
+      "char_start": 507
+     },
+     "source": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "target": "TempoSat: Self-Supervised Encoders for Satellite Time Series",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 710,
+      "char_start": 667
+     },
+     "source": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "target": "AgriSat-US",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 710,
+      "char_start": 667
+     },
+     "source": "Calibrated Uncertainty for Crop Yield Forecasts from Satellite Time Series",
+     "target": "CropWatch-EU",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 826,
+      "char_start": 711
+     },
+     "source": "AgriSat-US",
+     "target": "Orbis Earth Analytics",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 826,
+      "char_start": 711
+     },
+     "source": "CropWatch-EU",
+     "target": "European Crop Monitoring Office",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 1106,
+      "char_start": 992
+     },
+     "source": "YieldQuant",
+     "target": "TempoSat",
+     "type": "OUTPERFORMS"
+    }
+   ],
+   "source": "self-authored-papers"
+  },
+  {
+   "category": "papers",
+   "content_type": "text/plain",
+   "entities": [
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 49,
+      "char_start": 0
+     },
+     "key": "federated fine-tuning without shared vocabularies",
+     "name": "Federated Fine-Tuning Without Shared Vocabularies",
+     "type": "Paper"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 552,
+      "char_start": 511
+     },
+     "key": "fedsplit: splitting models across clients",
+     "name": "FedSplit: Splitting Models Across Clients",
+     "type": "Paper"
+    },
+    {
+     "aliases": [
+      "Adeyemi"
+     ],
+     "evidence": {
+      "char_end": 62,
+      "char_start": 50
+     },
+     "key": "ruth adeyemi",
+     "name": "Ruth Adeyemi",
+     "type": "Author"
+    },
+    {
+     "aliases": [
+      "Weller"
+     ],
+     "evidence": {
+      "char_end": 96,
+      "char_start": 84
+     },
+     "key": "jonas weller",
+     "name": "Jonas Weller",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 593,
+      "char_start": 583
+     },
+     "key": "omar saleh",
+     "name": "Omar Saleh",
+     "type": "Author"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 83,
+      "char_start": 64
+     },
+     "key": "lakemont university",
+     "name": "Lakemont University",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 109,
+      "char_start": 98
+     },
+     "key": "fennic labs",
+     "name": "Fennic Labs",
+     "type": "Institution"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 312,
+      "char_start": 300
+     },
+     "key": "vocabfree-fl",
+     "name": "VocabFree-FL",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 454,
+      "char_start": 446
+     },
+     "key": "fedsplit",
+     "name": "FedSplit",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 835,
+      "char_start": 825
+     },
+     "key": "fedavg-tok",
+     "name": "FedAvg-Tok",
+     "type": "Method"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 645,
+      "char_start": 633
+     },
+     "key": "mednotes-fed",
+     "name": "MedNotes-Fed",
+     "type": "Dataset"
+    },
+    {
+     "aliases": [],
+     "evidence": {
+      "char_end": 664,
+      "char_start": 653
+     },
+     "key": "polychat-12",
+     "name": "PolyChat-12",
+     "type": "Dataset"
+    }
+   ],
+   "file": "files/papers_06.txt",
+   "id": "papers_06",
+   "relations": [
+    {
+     "evidence": {
+      "char_end": 109,
+      "char_start": 0
+     },
+     "source": "Ruth Adeyemi",
+     "target": "Federated Fine-Tuning Without Shared Vocabularies",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 109,
+      "char_start": 0
+     },
+     "source": "Jonas Weller",
+     "target": "Federated Fine-Tuning Without Shared Vocabularies",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 83,
+      "char_start": 50
+     },
+     "source": "Ruth Adeyemi",
+     "target": "Lakemont University",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 109,
+      "char_start": 84
+     },
+     "source": "Jonas Weller",
+     "target": "Fennic Labs",
+     "type": "AFFILIATED_WITH"
+    },
+    {
+     "evidence": {
+      "char_end": 424,
+      "char_start": 278
+     },
+     "source": "Federated Fine-Tuning Without Shared Vocabularies",
+     "target": "VocabFree-FL",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 482,
+      "char_start": 425
+     },
+     "source": "VocabFree-FL",
+     "target": "FedSplit",
+     "type": "EXTENDS"
+    },
+    {
+     "evidence": {
+      "char_end": 594,
+      "char_start": 483
+     },
+     "source": "FedSplit: Splitting Models Across Clients",
+     "target": "FedSplit",
+     "type": "PROPOSES"
+    },
+    {
+     "evidence": {
+      "char_end": 594,
+      "char_start": 483
+     },
+     "source": "Ruth Adeyemi",
+     "target": "FedSplit: Splitting Models Across Clients",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 594,
+      "char_start": 483
+     },
+     "source": "Omar Saleh",
+     "target": "FedSplit: Splitting Models Across Clients",
+     "type": "AUTHORED"
+    },
+    {
+     "evidence": {
+      "char_end": 594,
+      "char_start": 483
+     },
+     "source": "Federated Fine-Tuning Without Shared Vocabularies",
+     "target": "FedSplit: Splitting Models Across Clients",
+     "type": "CITES"
+    },
+    {
+     "evidence": {
+      "char_end": 665,
+      "char_start": 609
+     },
+     "source": "Federated Fine-Tuning Without Shared Vocabularies",
+     "target": "MedNotes-Fed",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 665,
+      "char_start": 609
+     },
+     "source": "Federated Fine-Tuning Without Shared Vocabularies",
+     "target": "PolyChat-12",
+     "type": "EVALUATED_ON"
+    },
+    {
+     "evidence": {
+      "char_end": 799,
+      "char_start": 666
+     },
+     "source": "MedNotes-Fed",
+     "target": "Fennic Labs",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 799,
+      "char_start": 666
+     },
+     "source": "PolyChat-12",
+     "target": "Lakemont University",
+     "type": "RELEASED_BY"
+    },
+    {
+     "evidence": {
+      "char_end": 942,
+      "char_start": 800
+     },
+     "source": "VocabFree-FL",
+     "target": "FedAvg-Tok",
+     "type": "OUTPERFORMS"
+    }
+   ],
+   "source": "self-authored-papers"
+  }
+ ],
+ "split": "test"
+}

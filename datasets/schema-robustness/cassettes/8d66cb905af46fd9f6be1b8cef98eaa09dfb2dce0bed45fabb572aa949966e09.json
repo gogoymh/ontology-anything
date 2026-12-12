@@ -1,0 +1,13 @@
+{
+  "key": "8d66cb905af46fd9f6be1b8cef98eaa09dfb2dce0bed45fabb572aa949966e09",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "2e0813cb24a68435721c534e2cc0e1a8752971042b94b23c84886b9a951c2f3d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Myra Clark Gaines\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"United States\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"New Orleans\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Supreme Court\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e5\",\"name\":\"Louisiana\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e3\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"}]}",
+  "prompt_tokens": 1168,
+  "cached_tokens": 0,
+  "completion_tokens": 140,
+  "latency_ms": 38555,
+  "reported_cost_usd": 0.0001728,
+  "recorded_at": "2026-12-12T05:17:22.926024+00:00"
+}

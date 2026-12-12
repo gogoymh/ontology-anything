@@ -1,0 +1,13 @@
+{
+  "key": "ecacc350b26345b3877ed4923712940f1035e00a7bdc8ef81a8f84f705221e02",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5dd01ae4afc410270992fed043d978030f21f273fd8398e302c494dc89dabf7",
+  "content": "E|e1|Invoice|INV-2026-0912|s1,s4,s5,s6,s9,s14|amount_due=8,112.00|invoice_date=2026-09-30\nE|e2|Supplier|Saltmarsh Ceramics Ltd|s2|alias=A2\nE|e3|Customer|Copper Kettle Cafés Group|s3,s6,s12\nE|e4|Order|PO-8812|s6,s7,s8|order_date=2026-09-12\nE|e5|Warehouse|Whitby Kiln Warehouse|s7,s13|city=Whitby\nE|e6|Product|Tidepool Mug 350ml|s11|alias=A1\nE|e7|Product|Tidepool Mug 300ml|s11\nE|e8|Order|PO-8840|s12\nE|e9|Product|Tidepool Saucer|s12|alias=A3\nE|e10|Product|Barista Pitcher 600ml|s13|alias=A4\nE|e11|Warehouse|Leeds Cross-Dock|s13|city=Leeds\nE|e12|Supplier|Ferro Steelworks|s13|alias=A5\nR|ISSUED_TO|e1|e3|s1,s3\nR|BILLS|e1|e4|s6\nR|PLACED|e3|e4|s6\nR|FULFILLED_FROM|e4|e5|s7\nR|REPLACES|e6|e7|s11\nR|PLACED|e3|e8|s12\nR|CONTAINS|e8|e9|s12\nR|STOCKED_AT|e10|e11|s13\nR|SUPPLIED_BY|e6|e2|s2,s11\nR|SUPPLIED_BY|e9|e2|s2,s12\nR|SUPPLIED_BY|e10|e12|s13",
+  "prompt_tokens": 1877,
+  "cached_tokens": 0,
+  "completion_tokens": 515,
+  "latency_ms": 3171,
+  "reported_cost_usd": 0.0024835,
+  "recorded_at": "2026-12-12T05:02:05.299412+00:00"
+}

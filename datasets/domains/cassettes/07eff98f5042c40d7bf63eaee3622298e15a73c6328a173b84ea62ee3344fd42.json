@@ -1,0 +1,13 @@
+{
+  "key": "07eff98f5042c40d7bf63eaee3622298e15a73c6328a173b84ea62ee3344fd42",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "e88dfba09033239a578719c9610b332a0226964f71a7b73deaaa6a2e0d8a8b38",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"SUPPLIED_BY\",\"properties\":{},\"evidence\":\"The Aurora Standing Desk is manufactured by Kvist Furniture AB.\"},{\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"The Aurora Standing Desk is stocked at the Gdansk Distribution Center.\"},{\"source_id\":\"e1\",\"target_id\":\"e10\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"The Aurora Standing Desk is stocked at the Rotterdam Hub.\"},{\"source_id\":\"e3\",\"target_id\":\"e10\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"The Pebble Monitor Arm is held only at the Rotterdam Hub.\"},{\"source_id\":\"e4\",\"target_id\":\"e8\",\"type\":\"SUPPLIED_BY\",\"properties\":{},\"evidence\":\"The Lull Acoustic Panel is supplied by Feltwerk GmbH.\"},{\"source_id\":\"e4\",\"target_id\":\"e9\",\"type\":\"STOCKED_AT\",\"properties\":{},\"evidence\":\"It is stocked at the Gdansk Distribution Center.\"},{\"source_id\":\"e11\",\"target_id\":\"e13\",\"type\":\"PLACED\",\"properties\":{},\"evidence\":\"Brightline Coworking placed SO-30551 for 60 units of the Aurora Standing Desk.\"},{\"source_id\":\"e12\",\"target_id\":\"e14\",\"type\":\"PLACED\",\"properties\":{},\"evidence\":\"Halden Schools placed SO-30560.\"},{\"source_id\":\"e14\",\"target_id\":\"e4\",\"type\":\"CONTAINS\",\"properties\":{},\"evidence\":\"which contains 400 units of the Lull Acoustic Panel.\"},{\"source_id\":\"e14\",\"target_id\":\"e3\",\"type\":\"CONTAINS\",\"properties\":{},\"evidence\":\"and 30 units of the Pebble Monitor Arm.\"},{\"source_id\":\"e2\",\"target_id\":\"e1\",\"type\":\"REPLACES\",\"properties\":{},\"evidence\":\"It replaces the Aurora Desk Mk1.\"}]}",
+  "prompt_tokens": 1924,
+  "cached_tokens": 0,
+  "completion_tokens": 430,
+  "latency_ms": 5708,
+  "reported_cost_usd": 0.0005466,
+  "recorded_at": "2026-12-12T05:07:24.672329+00:00"
+}

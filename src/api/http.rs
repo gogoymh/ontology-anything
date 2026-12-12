@@ -76,7 +76,7 @@ fn parse_options(raw: &str) -> Result<ExtractionOptions> {
 async fn extract_sync(
     State(engine): State<Arc<OntologyEngine>>,
     mut multipart: Multipart,
-) -> Result<impl IntoResponse> {
+) -> Result<axum::response::Response> {
     let max_bytes = engine.config.limits.sync_max_bytes;
     let mut file_bytes: Option<Vec<u8>> = None;
     let mut filename = "upload".to_string();
@@ -126,14 +126,35 @@ async fn extract_sync(
     let bytes = file_bytes
         .ok_or_else(|| EngineError::BadRequest("multipart field 'file' is required".to_string()))?;
 
+    let format = options.output_format;
     let result = engine
         .extract_sync_json(&bytes, filename, content_type, options)
         .await?;
+    // Text formats answer with the text itself; `neo4j_csv` (several files) stays JSON.
+    if format.is_text() {
+        if let Ok(v) = serde_json::from_slice::<serde_json::Value>(&result) {
+            if let Some((_, content)) = crate::serializer::envelope_content(&v) {
+                tracing::info!(
+                    format = format.as_str(),
+                    bytes = content.len(),
+                    "text format returned raw"
+                );
+                let media = format!("{}; charset=utf-8", format.media_type());
+                return Ok((
+                    StatusCode::OK,
+                    [(header::CONTENT_TYPE, media)],
+                    content.to_string(),
+                )
+                    .into_response());
+            }
+        }
+    }
     Ok((
         StatusCode::OK,
-        [(axum::http::header::CONTENT_TYPE, "application/json")],
+        [(header::CONTENT_TYPE, "application/json".to_string())],
         result,
-    ))
+    )
+        .into_response())
 }
 
 async fn submit_job(

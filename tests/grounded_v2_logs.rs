@@ -80,6 +80,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         source_title: None,
         source_author: None,
         pin_models: false,
+        known_entities: Vec::new(),
     }
 }
 

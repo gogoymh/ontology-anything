@@ -1,0 +1,13 @@
+{
+  "key": "4d61f4f9bdc3f64341b97ccdd57073281969534c9f2ce90301a7c02cef240084",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "4432622ef6d20e0694a1b82c744f3fb79e4c3a9368f62368a03ae622a3554db2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Adolfo Nicolás Pachón\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"Spanish\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"Roman Catholic Church\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e4\",\"name\":\"Society of Jesus\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e5\",\"name\":\"Pope Francis\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e6\",\"name\":\"Peter Hans Kolvenbach\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e7\",\"name\":\"Benedict XVI\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e8\",\"name\":\"Arturo Sosa\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e9\",\"name\":\"Venezuela\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"HAS_NATIONALITY\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e5\",\"target_id\":\"e3\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e6\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e7\",\"target_id\":\"e3\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e8\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"source_id\":\"e8\",\"target_id\":\"e9\",\"type\":\"HAS_NATIONALITY\"}]}",
+  "prompt_tokens": 1354,
+  "cached_tokens": 812,
+  "completion_tokens": 345,
+  "latency_ms": 18560,
+  "reported_cost_usd": 0.00020032,
+  "recorded_at": "2026-12-12T05:18:18.130931+00:00"
+}

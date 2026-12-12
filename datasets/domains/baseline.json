@@ -1,0 +1,151 @@
+{
+  "suite": "domain-bench",
+  "model": "google/gemini-3-flash-preview",
+  "strategy": "grounded_v17",
+  "domains": [
+    {
+      "id": "contracts",
+      "title": "Contracts",
+      "docs": 6,
+      "gold_entities": 81,
+      "gold_relations": 86,
+      "entities": {
+        "tp": 70,
+        "fp": 5,
+        "fn": 11,
+        "precision": 0.933333,
+        "recall": 0.864198,
+        "f1": 0.897436
+      },
+      "relations": {
+        "tp": 32,
+        "fp": 2,
+        "fn": 54,
+        "precision": 0.941176,
+        "recall": 0.372093,
+        "f1": 0.533333
+      },
+      "output_facts": 109,
+      "unsupported": 0,
+      "ufr": 0.0,
+      "ai_calls": 14,
+      "cost_usd": 0.010084
+    },
+    {
+      "id": "orders",
+      "title": "Orders and products",
+      "docs": 6,
+      "gold_entities": 73,
+      "gold_relations": 88,
+      "entities": {
+        "tp": 70,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.958904,
+        "f1": 0.979021
+      },
+      "relations": {
+        "tp": 52,
+        "fp": 2,
+        "fn": 36,
+        "precision": 0.962963,
+        "recall": 0.590909,
+        "f1": 0.732394
+      },
+      "output_facts": 124,
+      "unsupported": 0,
+      "ufr": 0.0,
+      "ai_calls": 17,
+      "cost_usd": 0.015755
+    },
+    {
+      "id": "papers",
+      "title": "Research papers",
+      "docs": 6,
+      "gold_entities": 72,
+      "gold_relations": 88,
+      "entities": {
+        "tp": 59,
+        "fp": 2,
+        "fn": 13,
+        "precision": 0.967213,
+        "recall": 0.819444,
+        "f1": 0.887218
+      },
+      "relations": {
+        "tp": 20,
+        "fp": 5,
+        "fn": 68,
+        "precision": 0.8,
+        "recall": 0.227273,
+        "f1": 0.353982
+      },
+      "output_facts": 86,
+      "unsupported": 0,
+      "ufr": 0.0,
+      "ai_calls": 15,
+      "cost_usd": 0.008858
+    },
+    {
+      "id": "medical",
+      "title": "Medical records",
+      "docs": 6,
+      "gold_entities": 70,
+      "gold_relations": 83,
+      "entities": {
+        "tp": 50,
+        "fp": 12,
+        "fn": 20,
+        "precision": 0.806452,
+        "recall": 0.714286,
+        "f1": 0.757576
+      },
+      "relations": {
+        "tp": 13,
+        "fp": 5,
+        "fn": 70,
+        "precision": 0.722222,
+        "recall": 0.156627,
+        "f1": 0.257426
+      },
+      "output_facts": 80,
+      "unsupported": 15,
+      "ufr": 0.1875,
+      "ai_calls": 12,
+      "cost_usd": 0.005134
+    },
+    {
+      "id": "meetings",
+      "title": "Meeting notes",
+      "docs": 6,
+      "gold_entities": 74,
+      "gold_relations": 89,
+      "entities": {
+        "tp": 63,
+        "fp": 6,
+        "fn": 11,
+        "precision": 0.913043,
+        "recall": 0.851351,
+        "f1": 0.881119
+      },
+      "relations": {
+        "tp": 48,
+        "fp": 7,
+        "fn": 41,
+        "precision": 0.872727,
+        "recall": 0.539326,
+        "f1": 0.666667
+      },
+      "output_facts": 124,
+      "unsupported": 0,
+      "ufr": 0.0,
+      "ai_calls": 15,
+      "cost_usd": 0.009068
+    }
+  ],
+  "mean_relation_f1": 0.50876,
+  "mean_entity_f1": 0.880474,
+  "ufr": 0.028681,
+  "measured_at": "e4c69a7e (schema-driven path before OA-138)"
+}

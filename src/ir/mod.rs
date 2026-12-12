@@ -4,6 +4,8 @@ use std::collections::BTreeMap;
 
 use crate::schema::{OntologySchema, SchemaMode};
 
+pub mod known;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Modality {
@@ -79,6 +81,25 @@ pub struct DocLocator {
     /// Heading, chapter title, `notes`, or e-mail part (`headers`, `body`, `attachments`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub section: Option<String>,
+    /// File the fact comes from: the path inside a ZIP archive, or the name of an
+    /// uploaded source file, notebook, chat export, calendar or contact file.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// 1-based line in source code, a chat export, a calendar, a contact file or GPX.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line: Option<u32>,
+    /// 1-based notebook cell.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cell: Option<u32>,
+    /// When the chat message was posted (ISO 8601 as the export gives it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+    /// Chat thread: the timestamp of the message replied to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thread: Option<String>,
+    /// JSON pointer to the record in a JSON export, such as `/features/3`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pointer: Option<String>,
 }
 
 impl DocLocator {
@@ -110,7 +131,35 @@ impl DocLocator {
         if let Some(s) = &self.section {
             parts.push(s.clone());
         }
+        if let Some(f) = &self.file {
+            parts.insert(0, f.clone());
+        }
+        if let Some(c) = self.cell {
+            parts.push(format!("cell {c}"));
+        }
+        if let Some(l) = self.line {
+            parts.push(format!("line {l}"));
+        }
+        if let Some(t) = &self.timestamp {
+            parts.push(t.clone());
+        }
+        if let Some(t) = &self.thread {
+            parts.push(format!("thread {t}"));
+        }
+        if let Some(p) = &self.pointer {
+            parts.push(p.clone());
+        }
         parts.join(", ")
+    }
+
+    /// True when only `file` is set: the locator names the file but no place in it.
+    pub fn file_only(&self) -> bool {
+        self.file.is_some()
+            && DocLocator {
+                file: None,
+                ..self.clone()
+            }
+            .is_empty()
     }
 }
 
@@ -133,6 +182,19 @@ impl Provenance {
     }
 
     pub fn to_locator(&self) -> String {
+        if self.doc.file_only() {
+            // A plain file inside an archive: its name, then the place in it.
+            let rest = Provenance {
+                doc: DocLocator::default(),
+                ..self.clone()
+            }
+            .to_locator();
+            let file = self.doc.file.as_deref().unwrap_or("");
+            if rest == self.modality.as_str() {
+                return file.to_string();
+            }
+            return format!("{file}, {rest}");
+        }
         if !self.doc.is_empty() {
             return self.doc.describe();
         }
@@ -582,6 +644,10 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         if rank(&ir.meta.route) > rank(&m.route) {
             m.route = ir.meta.route;
         }
+        // A model's name beats the placeholder of a part no model read.
+        if m.model_used == "deterministic" {
+            m.model_used = ir.meta.model_used;
+        }
         m.partial |= ir.meta.partial;
         m.warnings.extend(ir.meta.warnings);
         if base.source.summary.is_none() {
@@ -589,4 +655,38 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         }
     }
     Some(base)
+}
+
+/// True for ids already made by [`stable_entity_id`] (`person_0123456789ab`).
+pub fn is_stable_id(id: &str) -> bool {
+    id.rsplit_once('_').is_some_and(|(p, h)| {
+        !p.is_empty() && h.len() == 12 && h.chars().all(|c| c.is_ascii_hexdigit())
+    })
+}
+
+/// Document-independent id of every entity, keyed by its id in `ir`: kept when already
+/// stable, else [`stable_entity_id`] of its type and identity, so run-local ids
+/// (`ent_1`, `ent_3_p2`) never leak into graph formats. Two entities that would share
+/// one id get `_2`, `_3`... in entity order, so ids stay unique within a result.
+pub fn stable_id_map(ir: &OntologyIR) -> std::collections::HashMap<String, String> {
+    let mut taken = std::collections::HashSet::with_capacity(ir.entities.len());
+    let mut out = std::collections::HashMap::with_capacity(ir.entities.len());
+    for e in &ir.entities {
+        if out.contains_key(&e.id) {
+            continue;
+        }
+        let base = if is_stable_id(&e.id) {
+            e.id.clone()
+        } else {
+            stable_entity_id(&e.entity_type, &entity_identity(&ir.schema, e))
+        };
+        let mut id = base.clone();
+        let mut k = 2;
+        while !taken.insert(id.clone()) {
+            id = format!("{base}_{k}");
+            k += 1;
+        }
+        out.insert(e.id.clone(), id);
+    }
+    out
 }

@@ -1,0 +1,15 @@
+Sparse Retrieval Adapters for Low-Resource Question Answering
+Lina Haddad (Carrow University) and Daniel Ferreira (Meridian AI Research)
+
+1 Introduction
+
+Open-domain question answering in low-resource languages still depends on retrievers trained for English. Such retrievers miss rare word forms and spend most of their capacity on languages they will never serve.
+
+In this paper we propose Sparse Retrieval Adapters (SpRA), small adapter layers that sit on top of a frozen dense retriever. SpRA extends DenseBridge, the retriever introduced in "DenseBridge: Joint Passage Retrieval and Reading", by adding a learned sparse vocabulary for each target language. Only the adapters are trained, so a new language costs about 40 MB of extra weights.
+
+We evaluate on two benchmarks. SwahiliQA-1k was released by Carrow University in 2025, and TyQA-Lite was released by Meridian AI Research. SpRA outperforms DenseBridge on both benchmarks, and it outperforms the lexical baseline TermMatch by 9 points of recall@20 on SwahiliQA-1k.
+
+Contributions:
+- the SpRA adapter and its training recipe (Section 3);
+- a vocabulary-sharing scheme across related languages (Section 4);
+- an error analysis of the questions that every system still gets wrong (Section 6).

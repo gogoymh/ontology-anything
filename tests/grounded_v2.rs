@@ -79,6 +79,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         source_title: None,
         source_author: None,
         pin_models: false,
+        known_entities: Vec::new(),
     }
 }
 
@@ -228,7 +229,7 @@ async fn auto_ontology_mcp_carries_only_verified_evidence() {
         .await
         .unwrap();
     for rec in out["records"].as_array().unwrap() {
-        for row in rec["rows"].as_array().unwrap() {
+        for row in rec["records"].as_array().unwrap() {
             let ev = row["_evidence"].as_str().unwrap();
             assert!(TEXT.contains(ev));
         }

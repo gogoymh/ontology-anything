@@ -16,7 +16,8 @@ members = [".", "crates/oa-convert"]
 
 [features]
 default = ["documents"]
-# PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB and EML input through the `oa-convert` crate.
+# PDF, DOCX, PPTX, XLSX, HWP, HWPX, EPUB, EML, ODT, RTF, ZIP, source code, notebooks, chat
+# exports, iCalendar, vCard, GeoJSON and GPX input through the `oa-convert` crate.
 documents = ["dep:oa-convert"]
 
 [lib]
@@ -70,4 +71,5 @@ tonic-build = "0.12"
 [dev-dependencies]
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 http-body-util = "0.1"
+quick-xml = "0.38"
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

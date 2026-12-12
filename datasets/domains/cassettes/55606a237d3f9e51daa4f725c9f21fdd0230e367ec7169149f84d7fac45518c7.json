@@ -1,0 +1,13 @@
+{
+  "key": "55606a237d3f9e51daa4f725c9f21fdd0230e367ec7169149f84d7fac45518c7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "fb2714e2c47824cc7c0106fcadd0ada065d235c3db5140f36191f6609d461fcb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Meeting\",\"name\":\"Kickoff with Alder & Finch Bank\",\"properties\":{\"meeting_date\":\"2026-11-17\",\"meeting_kind\":\"other\"},\"aliases\":[],\"evidence\":\"Kickoff with Alder & Finch Bank - 17 November 2026\"},{\"id\":\"e2\",\"type\":\"Participant\",\"name\":\"Yara Nasser\",\"properties\":{\"role\":\"chair\"},\"aliases\":[],\"evidence\":\"Yara Nasser (chair)\"},{\"id\":\"e3\",\"type\":\"Participant\",\"name\":\"Mei Tanaka\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mei Tanaka\"},{\"id\":\"e4\",\"type\":\"Participant\",\"name\":\"Gordon Hale\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gordon Hale\"},{\"id\":\"e5\",\"type\":\"Team\",\"name\":\"Corvid Analytics\",\"properties\":{},\"aliases\":[],\"evidence\":\"Corvid Analytics\"},{\"id\":\"e6\",\"type\":\"Team\",\"name\":\"Alder & Finch Bank\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alder & Finch Bank\"},{\"id\":\"e7\",\"type\":\"Project\",\"name\":\"Project Juniper\",\"properties\":{\"status\":\"active\"},\"aliases\":[],\"evidence\":\"Project Juniper is the fraud-analytics rollout that Corvid Analytics runs for Alder & Finch Bank.\"},{\"id\":\"e8\",\"type\":\"Decision\",\"name\":\"Decision K1\",\"properties\":{},\"aliases\":[],\"evidence\":\"Decision K1: Project Juniper starts with the card-payments portfolio.\"},{\"id\":\"e9\",\"type\":\"ActionItem\",\"name\":\"J-1\",\"properties\":{\"due_date\":\"2026-11-24\",\"status\":\"open\"},\"aliases\":[],\"evidence\":\"J-1: data-access request for Project Juniper - Mei Tanaka - due 24 November\"}],\"relations\":[{\"type\":\"ATTENDED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{},\"evidence\":\"Gordon Hale attended.\"},{\"type\":\"CHAIRED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{},\"evidence\":\"Yara Nasser (chair)\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"properties\":{},\"evidence\":\"Yara Nasser (chair)\"}]}",
+  "prompt_tokens": 1235,
+  "cached_tokens": 0,
+  "completion_tokens": 472,
+  "latency_ms": 21225,
+  "reported_cost_usd": 0.00046845,
+  "recorded_at": "2026-12-12T05:03:09.396483+00:00"
+}

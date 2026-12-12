@@ -1,0 +1,13 @@
+{
+  "key": "ddb530e4664ff3f3ae28f19f0da6d0cfd7b41caf7eae6c1e4123e0a7f0d7c7c6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "30ef4b9bdbe37613e87d9dd3de6eb1ff55654b8c10f93da59da7ce414df920bb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Northern Territory Force\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e2\",\"name\":\"Australian Army\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e3\",\"name\":\"Northern Territory\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Darwin\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e5\",\"name\":\"Australia\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e6\",\"name\":\"7th Military District\",\"properties\":{},\"type\":\"Institution\"}],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PART_OF\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"HEADQUARTERED_IN\"},{\"source_id\":\"e3\",\"target_id\":\"e5\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e4\",\"target_id\":\"e3\",\"type\":\"CONTAINED_IN\"},{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"PART_OF\"}]}",
+  "prompt_tokens": 1222,
+  "cached_tokens": 794,
+  "completion_tokens": 221,
+  "latency_ms": 1751,
+  "reported_cost_usd": 0.00013914,
+  "recorded_at": "2026-12-12T05:17:45.296267+00:00"
+}

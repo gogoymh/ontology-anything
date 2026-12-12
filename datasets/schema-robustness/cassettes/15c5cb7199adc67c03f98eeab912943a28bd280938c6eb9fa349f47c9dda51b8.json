@@ -1,0 +1,13 @@
+{
+  "key": "15c5cb7199adc67c03f98eeab912943a28bd280938c6eb9fa349f47c9dda51b8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "d8fd398f29fa0a62e75505307e12cbef15ec547a577bab6a86bc35e4e9e984bc",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"BIRTHPLACE\",\"properties\":{},\"evidence\":\"It was David Lean's third and final film with his wife Ann Todd.\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"PART_OF\",\"properties\":{},\"evidence\":\"it was his first for Alexander Korda's London Films following the break-up of Cineguild.\"},{\"source_id\":\"e5\",\"target_id\":\"e6\",\"type\":\"PART_OF\",\"properties\":{},\"evidence\":\"following the break-up of Cineguild.\"},{\"source_id\":\"e3\",\"target_id\":\"e5\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"The Sound Barrier stars Ralph Richardson, Ann Todd, and Nigel Patrick.\"},{\"source_id\":\"e7\",\"target_id\":\"e5\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"The Sound Barrier stars Ralph Richardson, Ann Todd, and Nigel Patrick.\"},{\"source_id\":\"e8\",\"target_id\":\"e5\",\"type\":\"MEMBER_OF\",\"properties\":{},\"evidence\":\"The Sound Barrier stars Ralph Richardson, Ann Todd, and Nigel Patrick.\"}]}",
+  "prompt_tokens": 1367,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 3219,
+  "reported_cost_usd": 0.00035265,
+  "recorded_at": "2026-12-12T05:16:49.775092+00:00"
+}

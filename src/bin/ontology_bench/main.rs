@@ -1,3 +1,4 @@
+mod domain_suite;
 mod gold_suite;
 mod schema_suite;
 
@@ -481,6 +482,13 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
 
 fn main() {
     let raw: Vec<String> = std::env::args().skip(1).collect();
+    if domain_suite::is_invocation(&raw) {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .expect("build multi_thread runtime");
+        std::process::exit(rt.block_on(domain_suite::run(&raw)));
+    }
     if schema_suite::is_invocation(&raw) {
         let rt = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
@@ -1060,6 +1068,7 @@ async fn run_sample_bench() {
         source_title: Some("inc_doc".to_string()),
         source_author: None,
         pin_models: true,
+        known_entities: Vec::new(),
     };
     let inc_pre_cfg = PreprocessingConfig {
         text_chunk_chars: 4000,
@@ -1366,6 +1375,7 @@ async fn run_sample_bench() {
         source_title: Some("heap_test".to_string()),
         source_author: None,
         pin_models: true,
+        known_entities: Vec::new(),
     };
     let mut mem_opts_v3 = mem_opts_v2.clone();
     mem_opts_v3.extraction_strategy = "grounded_v3".to_string();

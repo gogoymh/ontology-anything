@@ -1,0 +1,13 @@
+{
+  "key": "6f0aa13c2744e05aa8f6dc5819190490e7c1dab0164bb8b9d37dfdab0b8c58b9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "a14e5e2169df1d8959154793cec335d3b9bc54ba91a394ee9bb015946c026c4c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Robert William Taylor\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e2\",\"name\":\"American\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e3\",\"name\":\"ARPA\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e4\",\"name\":\"Information Processing Techniques Office\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e5\",\"name\":\"Xerox PARC\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e6\",\"name\":\"Computer Science Laboratory\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e7\",\"name\":\"Digital Equipment Corporation\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e8\",\"name\":\"Systems Research Center\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e9\",\"name\":\"Severo Ornstein\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e10\",\"name\":\"Leslie Berlin\",\"properties\":{},\"type\":\"Human\"}],\"relations\":[{\"evidence\":\"He was director of ARPA's Information Processing Techniques Office from 1965 through 1969\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"MEMBER_OF\"},{\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory from 1970 through 1983\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"FOUNDER\"},{\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center until 1996\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"FOUNDER\"},{\"evidence\":\"Severo Ornstein likened Taylor to a \\\"concert pianist without fingers,\\\"\",\"source_id\":\"e9\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"},{\"evidence\":\"historian Leslie Berlin: \\\"Taylor could hear a faint melody in the distance, but he could not play it himself.\",\"source_id\":\"e10\",\"target_id\":\"e1\",\"type\":\"MEMBER_OF\"}]}",
+  "prompt_tokens": 1494,
+  "cached_tokens": 828,
+  "completion_tokens": 420,
+  "latency_ms": 11652,
+  "reported_cost_usd": 0.00024288,
+  "recorded_at": "2026-12-12T05:18:12.286385+00:00"
+}

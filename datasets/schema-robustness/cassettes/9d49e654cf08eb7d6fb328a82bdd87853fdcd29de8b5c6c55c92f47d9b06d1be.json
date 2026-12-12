@@ -1,0 +1,13 @@
+{
+  "key": "9d49e654cf08eb7d6fb328a82bdd87853fdcd29de8b5c6c55c92f47d9b06d1be",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-2.5-flash-lite",
+  "prompt_hash": "c45e56b60ba73c7fb046ed56c3f618182a55142c7f147c116d377dd80cf70a46",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e2\",\"name\":\"Ubisoft\",\"properties\":{},\"type\":\"Institution\"},{\"id\":\"e3\",\"name\":\"Paris\",\"properties\":{},\"type\":\"Place\"},{\"id\":\"e4\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"type\":\"Human\"},{\"id\":\"e5\",\"name\":\"England\",\"properties\":{},\"type\":\"Place\"}],\"relations\":[{\"id\":\"r1\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PART_OF\"},{\"id\":\"r2\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"type\":\"BIRTHPLACE\"},{\"id\":\"r3\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"type\":\"HAS_NATIONALITY\"}]}",
+  "prompt_tokens": 1339,
+  "cached_tokens": 810,
+  "completion_tokens": 174,
+  "latency_ms": 6375,
+  "reported_cost_usd": 0.0001306,
+  "recorded_at": "2026-12-12T05:18:05.948675+00:00"
+}

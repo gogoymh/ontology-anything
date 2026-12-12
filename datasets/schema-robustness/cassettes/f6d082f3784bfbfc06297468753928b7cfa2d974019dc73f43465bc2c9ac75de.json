@@ -1,0 +1,13 @@
+{
+  "key": "f6d082f3784bfbfc06297468753928b7cfa2d974019dc73f43465bc2c9ac75de",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "b8581bcbc010564a7575fbf2fb58b1eaec195cad37a143481b3e03ac8446be4c",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"WORKS_FOR\",\"properties\":{\"valid_until\":\"1783-12-23\"},\"evidence\":\"Washington's military service in the American Revolutionary War and his return to civilian life at Mount Vernon.\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"WORKS_FOR\",\"properties\":{\"valid_until\":\"1783-12-23\"},\"evidence\":\"Washington resigned his commission as commander-in-chief of the Continental Army to the Congress of the Confederation.\"},{\"source_id\":\"e5\",\"target_id\":\"e6\",\"type\":\"LOCATED_IN\",\"properties\":{\"valid_from\":\"1783-12-23\"},\"evidence\":\"then meeting in the Maryland State House at Annapolis, Maryland, on December 23 of the same year.\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"WORKS_FOR\",\"properties\":{\"valid_until\":\"1783-12-23\"},\"evidence\":\"Washington resigned his commission as commander-in-chief of the Continental Army.\"},{\"source_id\":\"e4\",\"target_id\":\"e9\",\"type\":\"LOCATED_IN\",\"properties\":{},\"evidence\":\"his farewell to the Continental Army, November 2 at Rockingham near Princeton, New Jersey.\"},{\"source_id\":\"e12\",\"target_id\":\"e3\",\"type\":\"LOCATED_IN\",\"properties\":{},\"evidence\":\"farewell to his officers, December 4 at Fraunces Tavern in New York City.\"}]}",
+  "prompt_tokens": 1552,
+  "cached_tokens": 0,
+  "completion_tokens": 312,
+  "latency_ms": 3792,
+  "reported_cost_usd": 0.00042,
+  "recorded_at": "2026-12-12T05:09:04.926248+00:00"
+}

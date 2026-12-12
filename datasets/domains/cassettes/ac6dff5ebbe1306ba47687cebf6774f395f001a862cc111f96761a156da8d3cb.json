@@ -1,0 +1,13 @@
+{
+  "key": "ac6dff5ebbe1306ba47687cebf6774f395f001a862cc111f96761a156da8d3cb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "ceed0586f0013a2b0842ddf35ea498cf43c46ec4b6bbc40db340ae9e9ccfaec2",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e2\",\"target_id\":\"e8\",\"type\":\"FULFILLED_FROM\",\"properties\":{\"valid_from\":\"2026-11-02\"},\"evidence\":\"PO-6620 will also be fulfilled from the Gary Overflow Site, which stocks the Tern Impact Driver as a safety reserve.\"},{\"source_id\":\"e9\",\"target_id\":\"e1\",\"type\":\"ISSUED_TO\",\"properties\":{},\"evidence\":\"Invoice INV-31877 was issued to Greystone Builders Supply for the first partial shipment of PO-6620.\"},{\"source_id\":\"e10\",\"target_id\":\"e4\",\"type\":\"CONTAINS\",\"properties\":{},\"evidence\":\"Greystone Builders Supply also placed PO-6631, which contains the Tern Battery 4Ah and the Tern Drill Case.\"},{\"source_id\":\"e10\",\"target_id\":\"e11\",\"type\":\"CONTAINS\",\"properties\":{},\"evidence\":\"Greystone Builders Supply also placed PO-6631, which contains the Tern Battery 4Ah and the Tern Drill Case.\"},{\"source_id\":\"e10\",\"target_id\":\"e12\",\"type\":\"FULFILLED_FROM\",\"properties\":{\"valid_from\":\"2026-11-06\"},\"evidence\":\"PO-6631 shipped complete from the Joliet Warehouse on 6 November.\"}]}",
+  "prompt_tokens": 1869,
+  "cached_tokens": 0,
+  "completion_tokens": 278,
+  "latency_ms": 3672,
+  "reported_cost_usd": 0.00044715,
+  "recorded_at": "2026-12-12T05:07:22.640265+00:00"
+}

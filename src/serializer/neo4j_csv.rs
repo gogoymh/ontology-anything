@@ -1,0 +1,288 @@
+//! CSV for `neo4j-admin database import full`: a nodes file (`id:ID`, `:LABEL`, typed
+//! property columns) and a relationships file (`:START_ID`, `:END_ID`, `:TYPE`, typed
+//! property columns). Ids are document-independent ([`crate::ir::stable_id_map`]), so
+//! files from many documents can be imported side by side. Lists use neo4j's default
+//! `;` array delimiter with `string[]` headers; the run's meta goes to `meta.json`.
+//!
+//! Import with:
+//! `neo4j-admin database import full --nodes=nodes.csv --relationships=relationships.csv --multiline-fields=true neo4j`
+
+use serde_json::Value;
+use std::collections::{BTreeMap, HashSet};
+use tracing::debug;
+
+use super::value_text;
+use crate::ir::{stable_id_map, stable_relation_id, OntologyIR, Provenance};
+
+pub const NODES_FILE: &str = "nodes.csv";
+pub const RELATIONSHIPS_FILE: &str = "relationships.csv";
+pub const META_FILE: &str = "meta.json";
+
+/// The three files of a neo4j export.
+pub struct Neo4jFiles {
+    pub nodes: String,
+    pub relationships: String,
+    pub meta: String,
+}
+
+/// The column type a property gets, from every value it has.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Kind {
+    Long,
+    Double,
+    Boolean,
+    Text,
+    TextList,
+}
+
+impl Kind {
+    fn of(v: &Value) -> Option<Kind> {
+        Some(match v {
+            Value::Null => return None,
+            Value::Bool(_) => Kind::Boolean,
+            Value::Number(n) if n.is_i64() || n.is_u64() => Kind::Long,
+            Value::Number(_) => Kind::Double,
+            Value::Array(_) => Kind::TextList,
+            _ => Kind::Text,
+        })
+    }
+
+    /// The kind every value fits: integers widen to doubles, anything mixed is text.
+    pub(crate) fn infer<'a>(values: impl Iterator<Item = &'a Value>) -> Kind {
+        let mut k: Option<Kind> = None;
+        for v in values {
+            let Some(x) = Kind::of(v) else { continue };
+            k = Some(match (k, x) {
+                (None, x) => x,
+                (Some(a), b) if a == b => a,
+                (Some(Kind::Long), Kind::Double) | (Some(Kind::Double), Kind::Long) => Kind::Double,
+                _ => Kind::Text,
+            });
+        }
+        k.unwrap_or(Kind::Text)
+    }
+
+    fn header_suffix(self) -> &'static str {
+        match self {
+            Kind::Long => ":long",
+            Kind::Double => ":double",
+            Kind::Boolean => ":boolean",
+            Kind::Text => "",
+            Kind::TextList => ":string[]",
+        }
+    }
+}
+
+/// One CSV field: quoted when it holds a delimiter, quote, line break or edge spaces.
+/// An empty unquoted field is "no value" for neo4j.
+fn field(s: &str) -> String {
+    if s.is_empty() {
+        return String::new();
+    }
+    if s.contains([',', '"', '\n', '\r'])
+        || s.starts_with(char::is_whitespace)
+        || s.ends_with(char::is_whitespace)
+    {
+        format!("\"{}\"", s.replace('"', "\"\""))
+    } else {
+        s.to_string()
+    }
+}
+
+/// A property cell in its column's kind. List items cannot hold the `;` delimiter.
+fn cell(v: Option<&Value>, kind: Kind) -> String {
+    let Some(v) = v.filter(|v| !v.is_null()) else {
+        return String::new();
+    };
+    let text = match (kind, v) {
+        (Kind::TextList, Value::Array(a)) => a
+            .iter()
+            .filter(|x| !x.is_null())
+            .map(|x| value_text(x).replace(';', ","))
+            .collect::<Vec<_>>()
+            .join(";"),
+        (Kind::TextList, other) => value_text(other).replace(';', ","),
+        (_, other) => value_text(other),
+    };
+    field(&text)
+}
+
+fn line(out: &mut String, cells: &[String]) {
+    out.push_str(&cells.join(","));
+    out.push('\n');
+}
+
+/// Column name that does not clash with the fixed ones.
+fn column(name: &str, reserved: &[&str]) -> String {
+    let clean: String = name
+        .chars()
+        .map(|c| {
+            if matches!(c, ':' | ',' | '"' | '\n' | '\r') {
+                '_'
+            } else {
+                c
+            }
+        })
+        .collect();
+    if reserved.contains(&clean.as_str()) {
+        format!("prop_{clean}")
+    } else {
+        clean
+    }
+}
+
+fn evidence(prov: &[Provenance]) -> Option<&str> {
+    prov.iter()
+        .filter(|p| p.verified != Some(false))
+        .find_map(|p| p.evidence.as_deref())
+}
+
+const NODE_FIXED: &[&str] = &["id", "aliases", "confidence", "evidence", "locator"];
+const REL_FIXED: &[&str] = &["id", "confidence", "evidence", "locator"];
+
+pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
+    let ids = stable_id_map(ir);
+
+    // Nodes.
+    let mut props: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
+    for e in &ir.entities {
+        for (k, v) in &e.properties {
+            props.entry(k.as_str()).or_default().push(v);
+        }
+    }
+    let cols: Vec<(&str, Kind)> = props
+        .iter()
+        .map(|(k, vs)| (*k, Kind::infer(vs.iter().copied())))
+        .collect();
+    let mut nodes = String::with_capacity(ir.entities.len() * 160 + 256);
+    let mut header = vec![
+        "id:ID".to_string(),
+        ":LABEL".to_string(),
+        "aliases:string[]".to_string(),
+        "confidence:float".to_string(),
+        "evidence".to_string(),
+        "locator".to_string(),
+    ];
+    header.extend(cols.iter().map(|(k, kind)| {
+        field(&format!(
+            "{}{}",
+            column(k, NODE_FIXED),
+            kind.header_suffix()
+        ))
+    }));
+    line(&mut nodes, &header);
+    let mut written: HashSet<&str> = HashSet::new();
+    for e in &ir.entities {
+        let Some(id) = ids.get(&e.id) else { continue };
+        if !written.insert(id.as_str()) {
+            continue;
+        }
+        let mut row = vec![
+            field(id),
+            field(&e.entity_type.replace(';', "_")),
+            cell(
+                Some(&Value::Array(
+                    e.aliases.iter().cloned().map(Value::String).collect(),
+                )),
+                Kind::TextList,
+            ),
+            e.confidence.map(|c| c.to_string()).unwrap_or_default(),
+            field(evidence(&e.provenance).unwrap_or("")),
+            field(
+                &e.provenance
+                    .first()
+                    .map(|p| p.to_locator())
+                    .unwrap_or_default(),
+            ),
+        ];
+        row.extend(
+            cols.iter()
+                .map(|(k, kind)| cell(e.properties.get(*k), *kind)),
+        );
+        line(&mut nodes, &row);
+    }
+
+    // Relationships whose two ends are nodes.
+    let mut rprops: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
+    for r in &ir.relations {
+        for (k, v) in &r.properties {
+            rprops.entry(k.as_str()).or_default().push(v);
+        }
+    }
+    let rcols: Vec<(&str, Kind)> = rprops
+        .iter()
+        .map(|(k, vs)| (*k, Kind::infer(vs.iter().copied())))
+        .collect();
+    let mut rels = String::with_capacity(ir.relations.len() * 160 + 256);
+    let mut header = vec![
+        ":START_ID".to_string(),
+        ":END_ID".to_string(),
+        ":TYPE".to_string(),
+        "id".to_string(),
+        "confidence:float".to_string(),
+        "evidence".to_string(),
+        "locator".to_string(),
+    ];
+    header.extend(
+        rcols
+            .iter()
+            .map(|(k, kind)| field(&format!("{}{}", column(k, REL_FIXED), kind.header_suffix()))),
+    );
+    line(&mut rels, &header);
+    let mut dangling = 0usize;
+    for r in &ir.relations {
+        let (Some(s), Some(t)) = (ids.get(&r.source_id), ids.get(&r.target_id)) else {
+            dangling += 1;
+            continue;
+        };
+        let mut row = vec![
+            field(s),
+            field(t),
+            field(&r.relation_type),
+            field(&stable_relation_id(&r.relation_type, s, t)),
+            r.confidence.map(|c| c.to_string()).unwrap_or_default(),
+            field(evidence(&r.provenance).unwrap_or("")),
+            field(
+                &r.provenance
+                    .first()
+                    .map(|p| p.to_locator())
+                    .unwrap_or_default(),
+            ),
+        ];
+        row.extend(
+            rcols
+                .iter()
+                .map(|(k, kind)| cell(r.properties.get(*k), *kind)),
+        );
+        line(&mut rels, &row);
+    }
+    if dangling > 0 {
+        debug!(dangling, "neo4j_csv: relations with a missing end skipped");
+    }
+    let meta = serde_json::to_string_pretty(&ir.meta).unwrap_or_default();
+    Neo4jFiles {
+        nodes,
+        relationships: rels,
+        meta,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn quotes_fields_and_types_columns() {
+        assert_eq!(field("a,b"), "\"a,b\"");
+        assert_eq!(field("say \"hi\""), "\"say \"\"hi\"\"\"");
+        assert_eq!(field("plain"), "plain");
+        let (a, b, c) = (json!(1), json!(2.5), json!("x"));
+        assert_eq!(Kind::infer([&a, &b].into_iter()), Kind::Double);
+        assert_eq!(Kind::infer([&a, &c].into_iter()), Kind::Text);
+        assert_eq!(
+            cell(Some(&json!(["a;b", "c"])), Kind::TextList),
+            "\"a,b;c\""
+        );
+    }
+}

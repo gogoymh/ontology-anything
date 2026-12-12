@@ -69,6 +69,44 @@ fn b(s: &str) -> Vec<u8> {
     s.as_bytes().to_vec()
 }
 
+/// A Parquet file with a `name` and a `project` column.
+fn parquet_names() -> Vec<u8> {
+    use parquet::data_type::{ByteArray, ByteArrayType};
+    use parquet::file::properties::WriterProperties;
+    use parquet::file::writer::SerializedFileWriter;
+    let schema = Arc::new(
+        parquet::schema::parser::parse_message_type(
+            "message t { required binary name (UTF8); required binary project (UTF8); }",
+        )
+        .unwrap(),
+    );
+    let mut out = Vec::new();
+    let mut w = SerializedFileWriter::new(
+        &mut out,
+        schema,
+        Arc::new(WriterProperties::builder().build()),
+    )
+    .unwrap();
+    let mut rg = w.next_row_group().unwrap();
+    for v in ["Alice Park", "Atlas"] {
+        let mut c = rg.next_column().unwrap().unwrap();
+        c.typed::<ByteArrayType>()
+            .write_batch(&[ByteArray::from(v)], None, None)
+            .unwrap();
+        c.close().unwrap();
+    }
+    rg.close().unwrap();
+    w.close().unwrap();
+    out
+}
+
+/// Inputs whose facts are read without a model and name no person: source code and
+/// map features. They must still extract.
+const NO_PERSON: &[&str] = &[
+    "py", "pyi", "js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx", "rs", "go", "java",
+    "geojson",
+];
+
 /// A real file of each type; text and documents mention [`NAME`].
 fn sample(ext: &str) -> Vec<u8> {
     use image::ImageFormat as F;
@@ -97,6 +135,21 @@ fn sample(ext: &str) -> Vec<u8> {
         "hwp" => fixtures::hwp5(para, &[], fixtures::HwpOpts { compressed: true, ..Default::default() }),
         "hwpx" => fixtures::hwpx("Atlas", para, &[]),
         "eml" => fixtures::eml().into_bytes(),
+        "odt" => fixtures::odt("Atlas", &[(false, "Alice Park leads Project Atlas.")], &[]),
+        "rtf" => b("{\\rtf1\\ansi Alice Park leads Project Atlas.\\par}"),
+        "zip" => fixtures::zip_bytes(&[("notes/atlas.txt", b"Alice Park leads Project Atlas.")]),
+        "parquet" => parquet_names(),
+        "py" | "pyi" => b("def lead(project):\n    return assign(project)\n\ndef assign(p):\n    return p\n"),
+        "js" | "mjs" | "cjs" | "jsx" => b("function lead(p) { return assign(p); }\nfunction assign(p) { return p; }\n"),
+        "ts" | "mts" | "cts" | "tsx" => b("export function lead(p: string): string { return assign(p); }\nfunction assign(p: string) { return p; }\n"),
+        "rs" => b("fn lead() { assign(); }\nfn assign() {}\n"),
+        "go" => b("package atlas\n\nfunc Lead() { assign() }\nfunc assign() {}\n"),
+        "java" => b("class Atlas { void lead() { assign(); } void assign() {} }\n"),
+        "ipynb" => b(r#"{"nbformat":4,"metadata":{},"cells":[{"cell_type":"markdown","source":"Alice Park leads Project Atlas."},{"cell_type":"code","source":"def lead():\n    pass\n"}]}"#),
+        "ics" | "ical" => b("BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Atlas review\nATTENDEE;CN=Alice Park:mailto:a@x.io\nEND:VEVENT\nEND:VCALENDAR\n"),
+        "vcf" | "vcard" => b("BEGIN:VCARD\nVERSION:3.0\nFN:Alice Park\nORG:Atlas\nEND:VCARD\n"),
+        "geojson" => b(r#"{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Atlas HQ"},"geometry":{"type":"Point","coordinates":[127.0,37.5]}}]}"#),
+        "gpx" => b(r#"<?xml version="1.0"?><gpx version="1.1"><metadata><name>Atlas ride</name><author><name>Alice Park</name></author></metadata><wpt lat="37.5" lon="127.0"><name>HQ</name></wpt></gpx>"#),
         "wav" => audio("wav", &[]),
         "mp3" => audio("mp3", &[]),
         "m4a" => audio("m4a", &["-c:a", "aac"]),
@@ -179,7 +232,8 @@ async fn every_supported_extension_extracts() {
             .await
         {
             Ok(doc) => {
-                let want = matches!(modality, Modality::Text | Modality::Image);
+                let want = matches!(modality, Modality::Text | Modality::Image)
+                    && !NO_PERSON.contains(ext);
                 if want && !names(&doc).iter().any(|n| n == NAME) {
                     failures.push(format!(".{ext}: no {NAME} in {:?}", names(&doc)));
                 }

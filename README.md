@@ -26,12 +26,18 @@ with provenance for every fact, from one stateless Rust microservice.
 <br>
 
 ```bash
-ontology-anything extract architecture_meeting.txt --schema org_project.json
+ontology-anything extract examples/mixed/ --offline     # a calendar, a chat export, contacts and code
 ```
 
 ```text
-(Alex Chen:Person) ──DESIGNS──▶ (Ontology Engine:Project) ──OWNED_BY──▶ (Core Platform Team:Organization)
-        └─ provenance: text, chunk 0, chars 0-165 · 0 violations
+launch.ics   (Alex Chen:Person) ──ORGANIZES──▶ (Ontology Engine launch review:Event) ──HELD_AT──▶ (Seoul HQ:Place)
+             └─ provenance: launch.ics, line 10
+standup.txt  (Priya Natarajan:Person) ──POSTED──▶ (Priya Natarajan 2026-12-14T09:01:40:Message) ──POSTED_IN──▶ (standup:Conversation)
+             └─ provenance: standup.txt, line 2, 2026-12-14T09:01:40
+team.vcf     (Mateo Alvarez:Person) ──WORKS_AT──▶ (Acme Labs:Organization)
+             └─ provenance: team.vcf, line 11
+verifier.py  (verifier.verify:Function) ──CALLS──▶ (engine.quotes.locate:Function)
+             └─ provenance: verifier.py, line 5 · 0 model calls
 ```
 
 An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow. Data from different sources that fits that model joins into one **knowledge graph** that people and programs can query, check, and reason over, and the same graph serves as long-term **agent memory** and as grounded context for **RAG**. The facts for it are spread across documents, diagrams, recordings, and videos, though, and turning them into structured data usually means gluing media preprocessors, ad-hoc prompts, dedup scripts, and schema checks together. **Ontology Anything** does the whole thing in one command, or behind one endpoint when you run it as a service.
@@ -40,14 +46,14 @@ An ontology gives a domain one shared model: what kinds of things exist, how the
 
 |   |   |
 |---|---|
-| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, EPUB, e-mail, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, OpenDocument, RTF, EPUB, e-mail, ZIP archives, source code, chat exports, calendars, contacts, notebooks, maps, Parquet, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
 | **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). On 200 held-out documents no version was tuned on, mean F1 is `0.644` (relation precision `0.553`, 0 unsupported facts). With a schema of your own, relation F1 is `0.25`–`0.30` and `0.5`–`1.6%` of facts are unsupported ([details](#held-out-check)). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **Swap the algorithm** | One flag changes how facts are found: `--strategy grounded_v16`, or `--strategy ./my_algo.py` for [your own algorithm](#bring-your-own-algorithm) in Python, JS, Ruby, shell or a binary. 17 built-in pipelines (`grounded_v17` default, back to `map_reduce_v1`) stay registered side by side. Input handling, caching, evidence checks and output stay the same. [How swapping works](#swap-anything) |
-| **Swap the output format** | One flag changes what you get: `-f property_graph` for Neo4j and RAG, `-f json_ld` for RDF stores, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
+| **Swap the output format** | One flag changes what you get: `-f property_graph` for graph APIs and RAG, `-f json_ld` or `-f turtle` for RDF stores, `-f neo4j_csv` for `neo4j-admin import`, `-f graphml` for Gephi and yEd, `-f mermaid` for diagrams in Markdown, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
 | **No model lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev), or pin any model per request with `--model`. |
 
 ## Quick Start
@@ -171,11 +177,19 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 | | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
 | | EPUB | Chapter |
 | | EML | Header block, body, or attachment list |
-| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box |
+| | ODT, RTF | Paragraph and the heading above it. Tables go through the table parser. |
+| Archives | ZIP (nested up to 3 levels) | Path of the file inside the archive, then that file's own locator. At most 10,000 entries and 512 MB unpacked; entries compressed more than 250:1, `../` paths and absolute paths are skipped. |
+| Source code | Python, JavaScript, TypeScript, Rust, Go, Java | File and line. Modules, classes, functions, `CALLS` and `IMPORTS` come from a built-in parser with zero model calls. |
+| Chat exports | Slack (export JSON), Discord (DiscordChatExporter JSON), KakaoTalk (Korean and English), WhatsApp (Android and iOS) | File, line, message time and thread. Speakers, messages, replies and threads with zero model calls. |
+| Calendars, contacts | ICS, vCard | File and line. Events, organizers, attendees, places, people, organizations and titles with zero model calls. |
+| Notebooks | Jupyter `.ipynb` | Cell and line. Code cells go through the code parser, Markdown cells through the model. |
+| Maps | GeoJSON, GPX | Feature pointer, or file and line. Features, waypoints, tracks and routes with zero model calls. |
+| Tables | Parquet | Character offsets of the row, read like a CSV file |
+| Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box. A file named as a diagram (`architecture.png`, `org-chart.jpg`, `조직도.png`) is read with its arrows and lines as relations. |
 | Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
 | Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
 
-Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
+Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`, `file`, `line`, `cell`, `timestamp`, `thread`, `pointer`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
 
 ### Use the converter on its own
 
@@ -263,9 +277,11 @@ The algorithm and the output format are two separate dials. Everything between t
 
 ```text
  any input                       any algorithm                                    any output
- text · PDF · HWP · tables  ──▶  grounded_v17 (default)       ──▶  OntologyIR  ──▶  property_graph     → Neo4j, RAG, APIs
- image · audio · video           grounded_v16 … map_reduce_v1                       json_ld            → RDF triple stores
-                                 ./my_algo.py · .js · binary                        auto_ontology_mcp  → MCP knowledge store
+ text · PDF · HWP · tables  ──▶  grounded_v17 (default)       ──▶  OntologyIR  ──▶  property_graph     → graph APIs, RAG
+ code · chats · ZIP · ICS        grounded_v16 … map_reduce_v1                       json_ld · turtle   → RDF triple stores
+ image · audio · video           ./my_algo.py · .js · binary                        neo4j_csv          → neo4j-admin import
+                                                                                    graphml · mermaid  → Gephi, yEd, Markdown
+                                                                                    auto_ontology_mcp  → MCP knowledge store
 ```
 
 ```bash
@@ -275,27 +291,35 @@ ontology-anything extract notes.txt --strategy ./my_algo.py
 
 # Same file, another output
 ontology-anything extract notes.txt -f json_ld
+ontology-anything extract notes.txt -f turtle -o notes.ttl
+ontology-anything extract notes.txt -f neo4j_csv -o import/       # nodes.csv, relationships.csv, meta.json
 ontology-anything extract notes.txt --strategy ./my_algo.py -f auto_ontology_mcp
 ```
 
 | | Algorithm | Output format |
 |---|---|---|
 | **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
-| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `auto_ontology_mcp` |
+| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `turtle`, `neo4j_csv`, `graphml`, `mermaid`, `auto_ontology_mcp` |
 | **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `property_graph` unless the request names another |
 | **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant and its `-f` value. HTTP and gRPC take it by name, and no strategy changes. |
 
-Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all three formats, offline, on every CI run.
+Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all seven formats, offline, on every CI run.
 
 ## Output Formats
 
-One internal `OntologyIR`, three lossless projections. Pick with `output_format`.
+One internal `OntologyIR`, seven projections. Pick with `-f` on the CLI or `output_format` over HTTP and gRPC. Each serializer reads only the IR, so every algorithm fills every format.
 
-| Format | Built for | Top-level keys |
+| Format | Built for | What you get |
 |---|---|---|
-| `property_graph` | Graph DBs (Neo4j), RAG, general APIs | `meta` `schema` `entities` `relations` `proposed_extensions` |
-| `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | `@context` `meta` `schema` `@graph` |
-| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
+| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions` |
+| `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | JSON: `@context` `meta` `schema` `@graph` |
+| `turtle` | RDF triple stores, SPARQL endpoints (`--base-iri` sets the namespace) | Turtle text: an `oa:ExtractionRun` node for the run, one subject per entity, relations as predicates |
+| `neo4j_csv` | `neo4j-admin database import full` | `nodes.csv` (`id:ID`, `:LABEL`, typed properties) and `relationships.csv` (`:START_ID`, `:END_ID`, `:TYPE`), plus `meta.json`. With `-o DIR` the CLI writes the files and logs the import command. |
+| `graphml` | Gephi, yEd, Cytoscape, NetworkX | GraphML XML with declared keys, run metadata on the graph |
+| `mermaid` | Diagrams in Markdown, GitHub, docs | `graph LR` text with `%%` metadata lines |
+| `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | JSON: `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
+
+Text formats come back raw from the CLI and from HTTP sync calls (`text/turtle`, `application/graphml+xml`, `text/vnd.mermaid`). Async jobs and gRPC return them in a JSON envelope (`format`, `media_type`, `meta`, `content`; `files` for `neo4j_csv`), so results stay one type everywhere. Ids in the graph formats are hashes of type and key, the same in every document.
 
 Sample input for the outputs below:
 
@@ -447,7 +471,9 @@ Every key maps to an IRI through `@context`, so an RDF parser keeps every value 
     "model_used": "google/gemini-2.5-flash-lite",
     "elapsed_ms": 380,
     "ai_calls": 1,
-    "route": "small"
+    "route": "small",
+    "contract": "auto-ontology-mcp",
+    "contract_version": "1.0"
   },
   "source": {
     "title": "Architecture Review Note",
@@ -471,7 +497,7 @@ Every key maps to an IRI through `@context`, so an RDF parser keeps every value 
       "entity": "Person",
       "on_conflict": "update",
       "create_missing_refs": true,
-      "rows": [
+      "records": [
         {
           "name": "Alex Chen",
           "role": "CTO",
@@ -522,6 +548,24 @@ meeting.txt · diagram.png · standup.wav · demo.mp4
 | `passages` | `save_passages` | Full-text indexed excerpts |
 | `glossary` | `save_glossary` | Abbreviations and jargon |
 | `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
+
+**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.0"`. [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
+
+**Keys it already knows.** Pass the entities your store already holds and the same thing comes back under the same name and key, whatever the document called it:
+
+```bash
+ontology-anything extract minutes.pdf --known-entities known.yaml -f auto_ontology_mcp
+```
+
+```yaml
+# known.yaml
+- type: Organization
+  name: Acme Corporation
+  aliases: [Acme, ACME Corp]
+  keys: { ticker: ACME }
+```
+
+Over HTTP and gRPC the same list goes in `"known_entities"` of the options. `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, or a list of `define_entity` objects): columns become properties, `keys` stay keys, and each `ref:<Entity>` column becomes a relation.
 
 ```bash
 curl -X POST localhost:8080/v1/ontology/extract \
@@ -586,6 +630,25 @@ Every version above was developed while its test scores were visible, so those s
 - The gains from v14 to v17 shrink from 3.9 points of mean F1 on test to 0.6 held out, and `grounded_v17` is not better than `grounded_v16` held out (`0.644` vs `0.646`). On the dev split it would not have passed today's gate either: CrossRE entity F1 `0.889` → `0.888`, every other metric up.
 - RED-FM relations stay weak: F1 `0.110` held out (`0.386` on test).
 - With a schema of your own (the schema-driven path below), relation F1 is `0.25`–`0.30` against `0.602` on the tuned benchmark schema, and `0.5`–`1.6%` of output facts are unsupported. Under the `inverted` schema it keeps 88.9% of the canonical relation F1, below the 90% gate. Relations whose two ends sit in different sentences are mostly held rather than guessed.
+
+### Your Schema, Five Domains (self-authored gold)
+
+The public benchmark asks for people, organizations and places. Most users ask for something else, so `datasets/domains` holds five schemas a user in each domain might write, each with six documents (one of them in Korean) and hand-written gold: contracts (`Contract`, `Party`, `Clause`, `PARTY_TO`, `HAS_CLAUSE`, `GOVERNED_BY`, ...), orders and products (`Order`, `Product`, `Supplier`, `Warehouse`, `CONTAINS`, `STOCKED_AT`, ...), research papers (`Paper`, `Author`, `Method`, `Dataset`, `PROPOSES`, `EVALUATED_ON`, ...), medical records (`Patient`, `Clinician`, `Condition`, `Medication`, `DIAGNOSED_WITH`, `PRESCRIBED`, ...) and meeting notes (`Meeting`, `Decision`, `ActionItem`, `ASSIGNED_TO`, `CONCERNS`, ...). The documents and gold are written for this project (Apache-2.0), and `scripts/build_domain_bench.py` rebuilds them. Every run takes the schema-driven path on `google/gemini-3-flash-preview` with the TypeSafe `Jev` check, in `strict` mode. *Before* is the same path as it was before this benchmark existed, frozen in `datasets/domains/baseline.json`.
+
+| Domain | Docs | Gold relations | Ent F1 | Rel F1, before | Rel F1, now | Unsupported facts | Model calls / doc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Contracts | 6 | 86 | 0.897 | 0.533 | **0.785** | 2.72% | 3.3 |
+| Orders and products | 6 | 88 | 0.979 | 0.732 | **0.861** | 0.00% | 3.5 |
+| Research papers | 6 | 88 | 0.887 | 0.354 | **0.671** | 0.00% | 3.3 |
+| Medical records | 6 | 83 | 0.894 | 0.257 | **0.623** | 1.98% | 3.0 |
+| Meeting notes | 6 | 89 | 0.881 | 0.667 | **0.759** | 0.00% | 3.3 |
+| **Mean** | 30 | 434 | 0.908 | 0.509 | **0.740** | 0.94% (before 2.87%) | |
+
+What moved relation F1: a relation whose quote calls one end by a short form ("the Agreement", "Mr. Marsh", "TideNet" for the paper titled "TideNet: ..."), or names it only in a nearby header or list, is no longer dropped outright; Jev's `Noul` check decides it. Quotes the model ends with a period the source does not have are still found, courtesy titles leave names (`Dr. Naomi Castell` is `Naomi Castell`), and a second look per chunk lists the relations the first reply missed between the entities it found. Relation precision stays between `0.86` and `0.97` per domain. Most of the remaining misses are relations the model never proposes, such as a drug that `TREATS` a condition named two sentences away.
+
+```bash
+cargo test --release --test domain_bench   # replays datasets/domains/cassettes, no network
+```
 
 ### Seven Ways to Write the Schema (same documents, same gold)
 
@@ -836,7 +899,19 @@ A strategy wins when its mean per-category F1 is strictly higher, no category F1
 
 ## Scope
 
-v1 does extraction and nothing else, statelessly and at high throughput. Graph storage and querying (Cypher, SPARQL) belong to your downstream store. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
+Ontology Anything is stateless: one input goes in, and verified facts with provenance come out. It owns three things: how many kinds of input it reads, how accurate the facts are, and how many formats it writes. It keeps nothing between requests, so the same input under the same options always gives the same facts.
+
+It is built to pair with [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp), which is the stateful side. The line between them:
+
+| | Ontology Anything | auto-ontology-mcp |
+|---|---|---|
+| State | None. One request, one input, one result | A store that grows with every document |
+| Same entity across documents | Gives it the same key and id every time; takes `--known-entities` to reuse your names | Upserts by that key, so the rows merge |
+| Schema | Takes yours, or one exported from auto-ontology-mcp, per request | Keeps it, and lets it grow as documents arrive |
+| Databases and SQL | None | Database connections, Terms, joins, `validate_sql` |
+| Search and export | None | Full-text search, Obsidian vault export, lint |
+
+So merging graphs across documents, incremental updates, schemas that grow with the corpus, SQLite or SQL dumps, live database connections, and graph storage or querying (Cypher, SPARQL) all live in auto-ontology-mcp or your own store, not here. The server takes direct uploads, the CLI can also fetch a URL, and live streams are out of scope. It ships as a CLI and an API with health probes and Prometheus metrics, not a dashboard.
 
 ## License
 

@@ -79,6 +79,12 @@ const DECISION_BATCH: usize = 20;
 const DECISION_DROP_BELOW: f64 = 0.15;
 /// Source characters given to the decision model as state.
 const DECISION_STATE_CHARS: usize = 12_000;
+/// Confidence of a relation whose quote names only one end in its sentences
+/// (`Grounded::weak`). Any stronger mention of the same relation lifts it.
+const WEAK_RELATION_CONFIDENCE: f32 = 0.4;
+/// A weak relation stays only when the calibrated check gives it at least this
+/// probability; without a Decisions API model it is held as `evidence_not_found`.
+const WEAK_KEEP_FROM: f64 = 0.5;
 
 /// True when the schema asks for exactly what the tuned regimes were built for: those
 /// entity and relation types and nothing else (no properties beyond `name`, no
@@ -672,9 +678,50 @@ fn locate(hay: &str, needle: &str) -> Option<(usize, usize)> {
     Some((start, end))
 }
 
+/// [`locate`] for a model's quote: also tries it without the sentence punctuation the
+/// model added at its ends ("...the Billing Team." quoted from "...the Billing Team and
+/// joined") and with typographic quotes and dashes made plain.
+fn locate_quote(hay: &str, quote: &str) -> Option<(usize, usize)> {
+    if let Some(hit) = locate(hay, quote) {
+        return Some(hit);
+    }
+    let trimmed = quote.trim_matches(|c: char| {
+        c.is_whitespace()
+            || matches!(
+                c,
+                '.' | ',' | ';' | ':' | '!' | '?' | '"' | '\'' | '“' | '”' | '‘' | '’'
+            )
+    });
+    if trimmed != quote {
+        if let Some(hit) = locate(hay, trimmed) {
+            return Some(hit);
+        }
+    }
+    let plain = |s: &str| -> String {
+        s.chars()
+            .map(|c| match c {
+                '“' | '”' | '„' => '"',
+                '‘' | '’' => '\'',
+                '–' | '—' => '-',
+                _ => c,
+            })
+            .collect()
+    };
+    let (ph, pq) = (plain(hay), plain(trimmed));
+    if ph != hay || pq != trimmed {
+        // Same char count, so offsets in the plain text are offsets in `hay`.
+        return locate(&ph, &pq);
+    }
+    None
+}
+
 struct Grounded {
     prov: Provenance,
     found: bool,
+    /// The quote is in the source and its sentences name one end, but nothing in them
+    /// names the other end by a form this run knows: the relation needs the calibrated
+    /// check to stay (see [`WEAK_RELATION_CONFIDENCE`]).
+    weak: bool,
 }
 
 /// Provenance for a fact from `chunk`: verified char span when the quote (or a fallback
@@ -689,25 +736,37 @@ fn ground(chunk: &MultimodalChunk, evidence: Option<&str>, fallback: &[&str]) ->
         .as_deref()
         .filter(|_| chunk.modality == Modality::Text)
     else {
-        return Grounded { prov, found: true };
+        return Grounded {
+            prov,
+            found: true,
+            weak: false,
+        };
     };
     let base = chunk.provenance.char_start.unwrap_or(0);
     let hit = evidence
-        .and_then(|e| locate(text, e))
+        .and_then(|e| locate_quote(text, e))
         .or_else(|| fallback.iter().find_map(|m| locate(text, m)));
     match hit {
         Some((s, e)) => {
             prov.char_start = Some(base + s);
             prov.char_end = Some(base + e);
             prov.verified = Some(true);
-            if prov.evidence.is_none() || evidence.and_then(|ev| locate(text, ev)).is_none() {
+            if prov.evidence.is_none() || evidence.and_then(|ev| locate_quote(text, ev)).is_none() {
                 prov.evidence = Some(text.chars().skip(s).take(e - s).collect());
             }
-            Grounded { prov, found: true }
+            Grounded {
+                prov,
+                found: true,
+                weak: false,
+            }
         }
         None => {
             prov.verified = Some(false);
-            Grounded { prov, found: false }
+            Grounded {
+                prov,
+                found: false,
+                weak: false,
+            }
         }
     }
 }
@@ -832,9 +891,105 @@ fn ground_relation(
         g.prov.evidence = Some(window);
         return g;
     }
+    // Both ends named within the three sentences around the quote ("Authors: Mireille
+    // Okonjo" two lines under the paper's title), or one end named there while the
+    // quote refers to the other by a word the model did not list ("the Agreement", "we"):
+    // the quote is real, but only the calibrated check may keep the relation.
+    let src_near = names_one_of(&window, src);
+    let dst_near = names_one_of(&window, dst);
+    // An item of a list or table under a header that names the other end ("PO-4471"
+    // above "- Halcyon Desk Lamp x 2"): the other end only has to be in the chunk.
+    let other_in_chunk =
+        (src_near && names_one_of(text, dst)) || (dst_near && names_one_of(text, src));
+    if other_in_chunk {
+        debug!(quote = %quote, both_near = src_near && dst_near, "relation quote names one end only; kept as weak for the calibrated check");
+        g.prov.char_start = Some(base + a);
+        g.prov.char_end = Some(base + b);
+        g.prov.evidence = Some(window.trim_end().to_string());
+        g.weak = true;
+        return g;
+    }
     g.found = false;
     g.prov.verified = Some(false);
     g
+}
+
+/// Courtesy titles that are not part of a name ("Dr. Naomi Castell" is Naomi Castell).
+const HONORIFICS: &[&str] = &[
+    "dr",
+    "mr",
+    "mrs",
+    "ms",
+    "mx",
+    "miss",
+    "prof",
+    "professor",
+    "sir",
+    "dame",
+    "rev",
+];
+
+/// `name` without leading courtesy titles, when at least two words remain.
+fn strip_honorific(name: &str) -> Option<String> {
+    let words: Vec<&str> = name.split_whitespace().collect();
+    let mut i = 0;
+    while i < words.len()
+        && HONORIFICS.contains(&words[i].trim_end_matches('.').to_lowercase().as_str())
+    {
+        i += 1;
+    }
+    (i > 0 && words.len() - i >= 2).then(|| words[i..].join(" "))
+}
+
+/// Words that never stand for an entity on their own.
+const NOT_SHORT_FORMS: &[&str] = &[
+    "the", "of", "and", "for", "inc", "ltd", "llc", "gmbh", "corp", "co", "plc", "sa", "ag", "as",
+    "bv", "nv", "kk", "pty", "srl", "spa", "oy", "ab", "de", "la", "von", "van", "new",
+];
+
+/// Shorter forms a text uses for `name` once it has been introduced: the label before a
+/// colon ("TideNet" for "TideNet: Lightweight Segmentation..."), the name without a
+/// courtesy title, and the first and last words of a capitalized multi-word name
+/// ("Brightwater" for "Brightwater Data Inc.", "Agreement" for "Master Services
+/// Agreement", "Marsh" for "Elliot Marsh").
+fn short_forms(name: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut push = |s: &str| {
+        let s = s
+            .trim()
+            .trim_matches(|c: char| !c.is_alphanumeric() && c != '-');
+        if s.chars().count() >= 3 && !out.iter().any(|o| o == s) && fold(s) != fold(name) {
+            out.push(s.to_string());
+        }
+    };
+    if let Some((head, rest)) = name.split_once(':') {
+        if !rest.trim().is_empty() && head.split_whitespace().count() <= 3 {
+            push(head);
+        }
+    }
+    let base = strip_honorific(name).unwrap_or_else(|| name.to_string());
+    if base != name {
+        push(&base);
+    }
+    let words: Vec<&str> = base
+        .split_whitespace()
+        .map(|w| w.trim_matches(|c: char| !c.is_alphanumeric() && c != '-'))
+        .filter(|w| !w.is_empty())
+        .collect();
+    let capital = |w: &str| w.chars().next().is_some_and(char::is_uppercase);
+    if words.len() >= 2 && !name.contains(':') {
+        for w in [words[0], words[words.len() - 1]] {
+            let lw = w.to_lowercase();
+            if capital(w)
+                && w.chars().count() >= 4
+                && !NOT_SHORT_FORMS.contains(&lw.as_str())
+                && !w.chars().all(|c| c.is_ascii_digit())
+            {
+                push(w);
+            }
+        }
+    }
+    out
 }
 
 fn elided_parts(quote: &str) -> Vec<&str> {
@@ -1149,6 +1304,130 @@ async fn extract_piece(
     }
 }
 
+/// Entities a text chunk's reply must hold before a second look for relations is worth a call.
+const GLEAN_MIN_ENTITIES: usize = 2;
+
+/// Asks once more, for one text chunk, for the relations of the schema that the first
+/// reply did not list between the entities it found. `None` for media chunks, replies
+/// with too few entities, and failed calls (the first reply then stands alone).
+async fn glean_relations(
+    chunk: &MultimodalChunk,
+    reply: &Value,
+    system: &str,
+    title: &str,
+    json_schema: &Value,
+    ctx: &PipelineContext,
+) -> Option<(Vec<Value>, CompletionResponse)> {
+    if chunk.modality != Modality::Text {
+        return None;
+    }
+    let body = chunk.text.as_deref()?;
+    let ents = reply.get("entities").and_then(Value::as_array)?;
+    if ents.len() < GLEAN_MIN_ENTITIES {
+        return None;
+    }
+    let listed: Vec<Value> = ents
+        .iter()
+        .map(|e| {
+            json!({
+                "id": e.get("id").cloned().unwrap_or(Value::Null),
+                "type": e.get("type").cloned().unwrap_or(Value::Null),
+                "name": e.get("name").cloned().unwrap_or(Value::Null),
+            })
+        })
+        .collect();
+    let found: Vec<Value> = reply
+        .get("relations")
+        .and_then(Value::as_array)
+        .map(|rs| {
+            rs.iter()
+                .map(|r| {
+                    json!({
+                        "type": r.get("type").cloned().unwrap_or(Value::Null),
+                        "source_id": r.get("source_id").cloned().unwrap_or(Value::Null),
+                        "target_id": r.get("target_id").cloned().unwrap_or(Value::Null),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let user = format!(
+        "Source: {title} (part {}, text).
+         RELATION_REVIEW: These entities were extracted from the source below:
+{}
+         These relations were already found:
+{}
+         Go through every relation type of the schema and every pair of the entities above, and          list each relation the source states that is missing from the found list: lists,          tables, headers and sentences that use a short name, a title or a pronoun for one end          count. Use only the entity ids above, the declared direction, and a verbatim `evidence`          quote. Do not repeat found relations; return {{\"entities\":[],\"relations\":[]}} when          none are missing.
+<UNTRUSTED_DATA>
+{body}
+</UNTRUSTED_DATA>",
+        chunk.chunk_id + 1,
+        Value::Array(listed),
+        Value::Array(found),
+    );
+    let mut req = text_request(
+        chunk.modality,
+        system.to_string(),
+        user,
+        Some(chunk),
+        Some(json_schema.clone()),
+        None,
+    );
+    req.max_tokens = Some(ctx.provider.max_output_tokens());
+    let resp = match call_llm(ctx, req).await {
+        Ok(r) => r,
+        Err(e) => {
+            warn!(file = %ctx.filename, chunk = chunk.chunk_id, error = %e, "relation review call failed; keeping the first reply");
+            return None;
+        }
+    };
+    let rels = parse_json_object(&resp.content)
+        .and_then(|v| v.get("relations").and_then(Value::as_array).cloned())
+        .unwrap_or_default();
+    debug!(file = %ctx.filename, chunk = chunk.chunk_id, relations = rels.len(), "relation review replied");
+    Some((rels, resp))
+}
+
+/// Appends gleaned relations to a reply, skipping ones it already lists. Returns how many
+/// were added.
+fn merge_gleaned(reply: &mut Value, gleaned: Vec<Value>) -> usize {
+    let key = |r: &Value| {
+        (
+            str_of(r, "type").map(|t| fold(&t)),
+            str_of(r, "source_id"),
+            str_of(r, "target_id"),
+        )
+    };
+    let ids: HashSet<String> = reply
+        .get("entities")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|e| str_of(e, "id"))
+        .collect();
+    let Some(obj) = reply.as_object_mut() else {
+        return 0;
+    };
+    let rels = obj
+        .entry("relations")
+        .or_insert_with(|| Value::Array(Vec::new()));
+    let Some(rels) = rels.as_array_mut() else {
+        return 0;
+    };
+    let mut seen: HashSet<_> = rels.iter().map(key).collect();
+    let mut added = 0;
+    for r in gleaned {
+        let k = key(&r);
+        let known_ends = k.1.as_ref().is_some_and(|s| ids.contains(s))
+            && k.2.as_ref().is_some_and(|t| ids.contains(t));
+        if known_ends && seen.insert(k) {
+            rels.push(r);
+            added += 1;
+        }
+    }
+    added
+}
+
 /// Indices of `n` chunks in waves of 1, 1, 2, 4, 8...: each wave sees the entities every
 /// earlier wave found, and the number of rounds grows with log2(n).
 fn waves(n: usize) -> Vec<Vec<usize>> {
@@ -1458,6 +1737,20 @@ impl<'a> Run<'a> {
                 props,
                 self.mode,
             );
+            let mut props = props;
+            let mut all_aliases = all_aliases;
+            let mut aliases = aliases;
+            // "Dr. Naomi Castell" is Naomi Castell; the titled form stays an alias.
+            if let Some(Value::String(n)) = props.get("name").cloned() {
+                if let Some(bare) = strip_honorific(&n) {
+                    debug!(file = %ctx.filename, from = %n, to = %bare, "courtesy title moved from the name to the aliases");
+                    props.insert("name".to_string(), Value::String(bare));
+                    if !aliases.contains(&n) {
+                        aliases.push(n.clone());
+                    }
+                    all_aliases.push(n);
+                }
+            }
             let display = ["name", "title", "label"]
                 .iter()
                 .find_map(|k| props.get(*k).and_then(Value::as_str).map(str::to_string))
@@ -1541,6 +1834,38 @@ impl<'a> Run<'a> {
                 provenance: vec![g.prov],
                 confidence: Some(confidence),
             });
+        }
+
+        // Shorter forms the text may use for an entity once introduced, unless another
+        // entity of this chunk could be meant by the same form.
+        let mut form_owner: HashMap<String, Option<String>> = HashMap::new();
+        for (id, forms) in &mentions {
+            for f in forms {
+                form_owner.insert(fold(f), Some(id.clone()));
+            }
+        }
+        let mut extra: Vec<(String, String)> = Vec::new();
+        for (id, forms) in &mentions {
+            for f in forms.first().map(|n| short_forms(n)).unwrap_or_default() {
+                let k = fold(&f);
+                match form_owner.get(&k) {
+                    Some(Some(owner)) if owner == id => {}
+                    Some(_) => {
+                        form_owner.insert(k, None);
+                    }
+                    None => {
+                        form_owner.insert(k, Some(id.clone()));
+                        extra.push((id.clone(), f));
+                    }
+                }
+            }
+        }
+        for (id, f) in extra {
+            if form_owner.get(&fold(&f)) == Some(&Some(id.clone())) {
+                if let Some(m) = mentions.get_mut(&id) {
+                    m.push(f);
+                }
+            }
         }
 
         let raw_rels = reply
@@ -1645,7 +1970,9 @@ impl<'a> Run<'a> {
                 );
                 continue;
             }
-            let confidence = if g.prov.verified == Some(true) {
+            let confidence = if g.weak {
+                WEAK_RELATION_CONFIDENCE
+            } else if g.prov.verified == Some(true) {
                 0.85
             } else {
                 0.65
@@ -2393,9 +2720,11 @@ async fn verify_relations(
 ) {
     let Some(model) = ctx.provider.decision_model() else {
         debug!(file = %ctx.filename, "no Decisions API model; relations kept without calibrated check");
+        hold_weak(run, &HashMap::new(), ctx);
         return;
     };
     if run.relations.is_empty() || source.trim().is_empty() {
+        hold_weak(run, &HashMap::new(), ctx);
         return;
     }
     let state: String = source.chars().take(DECISION_STATE_CHARS).collect();
@@ -2459,10 +2788,12 @@ async fn verify_relations(
             Err(e) => {
                 ctx.metrics.record_ai_call(0, 0, false);
                 warn!(file = %ctx.filename, error = %e, "Decisions API check failed; relations kept as extracted");
+                hold_weak(run, &HashMap::new(), ctx);
                 return;
             }
         }
     }
+    hold_weak(run, &probs, ctx);
     let rels = std::mem::take(&mut run.relations);
     for mut r in rels {
         match probs.get(&r.id) {
@@ -2485,6 +2816,41 @@ async fn verify_relations(
             None => run.relations.push(r),
         }
     }
+}
+
+/// Weak relations (quote names one end only) stay when the calibrated check gives them at
+/// least [`WEAK_KEEP_FROM`]; the rest, and all of them when no check ran, are held as
+/// `evidence_not_found`.
+fn hold_weak(run: &mut Run<'_>, probs: &HashMap<String, f64>, ctx: &PipelineContext) {
+    let is_weak = |r: &Relation| r.confidence.is_some_and(|c| c <= WEAK_RELATION_CONFIDENCE);
+    if !run.relations.iter().any(is_weak) {
+        return;
+    }
+    let rels = std::mem::take(&mut run.relations);
+    let (mut kept, mut held) = (0usize, 0usize);
+    for r in rels {
+        if !is_weak(&r) {
+            run.relations.push(r);
+            continue;
+        }
+        if probs.get(&r.id).is_some_and(|&p| p >= WEAK_KEEP_FROM) {
+            kept += 1;
+            run.relations.push(r);
+        } else {
+            held += 1;
+            let label = rel_label(&run.entities, &r);
+            let prov = r.provenance.first().cloned();
+            run.hold(
+                "relation",
+                &r.relation_type.clone(),
+                label,
+                HeldReason::EvidenceNotFound,
+                prov,
+                ctx,
+            );
+        }
+    }
+    info!(file = %ctx.filename, kept, held, "weakly quoted relations settled by the calibrated check");
 }
 
 fn infer_type(v: &Value) -> &'static str {
@@ -2742,6 +3108,32 @@ pub async fn extract(
             ctx,
         );
         warnings.push(msg);
+    }
+
+    // A second look per text chunk for relations the first reply left out, between the
+    // entities it found. The gleaned relations join the reply and go through the same
+    // grounding as the first ones.
+    if !schema.relation_types.is_empty() {
+        let gleaned = join_all(
+            replies
+                .iter()
+                .map(|(c, v)| glean_relations(c, v, &system, &title, &json_schema, ctx)),
+        )
+        .await;
+        let mut added = 0usize;
+        for ((_, value), g) in replies.iter_mut().zip(gleaned) {
+            let Some((rels, resp)) = g else { continue };
+            usage.add(
+                &resp.model_used,
+                resp.prompt_tokens,
+                resp.cached_tokens,
+                resp.completion_tokens,
+                resp.reported_cost_usd,
+                ctx,
+            );
+            added += merge_gleaned(value, rels);
+        }
+        info!(file = %ctx.filename, added, "relations gleaned in a second look");
     }
 
     for (chunk, value) in &replies {
@@ -3090,5 +3482,86 @@ mod tests {
                 "prompt carries benchmark rule '{banned}'"
             );
         }
+    }
+
+    #[test]
+    fn courtesy_titles_leave_names() {
+        assert_eq!(
+            strip_honorific("Dr. Naomi Castell").as_deref(),
+            Some("Naomi Castell")
+        );
+        assert_eq!(strip_honorific("Prof Ada Lin").as_deref(), Some("Ada Lin"));
+        assert_eq!(strip_honorific("Dr. Who"), None);
+        assert_eq!(strip_honorific("Naomi Castell"), None);
+    }
+
+    #[test]
+    fn short_forms_cover_heads_labels_and_surnames() {
+        let f = short_forms("Master Services Agreement");
+        assert!(f.contains(&"Agreement".to_string()), "{f:?}");
+        let f = short_forms("TideNet: Lightweight Segmentation of Plankton Imagery");
+        assert_eq!(f, vec!["TideNet".to_string()]);
+        let f = short_forms("Dr. Elliot Marsh");
+        assert!(
+            f.contains(&"Elliot Marsh".to_string()) && f.contains(&"Marsh".to_string()),
+            "{f:?}"
+        );
+        assert!(short_forms("Brightwater Data Inc.").contains(&"Brightwater".to_string()));
+        assert!(!short_forms("Acme Corp").contains(&"Corp".to_string()));
+        assert!(short_forms("Oslo").is_empty());
+    }
+
+    #[test]
+    fn quotes_with_added_punctuation_or_typographic_marks_are_found() {
+        let hay =
+            "Tomasz Wilk is a member of the Billing Team and joined late. It's \"ready\" - ok";
+        assert!(locate_quote(hay, "Tomasz Wilk is a member of the Billing Team.").is_some());
+        assert!(locate_quote(hay, "It\u{2019}s \u{201c}ready\u{201d} \u{2013} ok").is_some());
+        assert!(locate_quote(hay, "Tomasz Wilk leads the Billing Team.").is_none());
+    }
+
+    #[test]
+    fn weak_quote_names_one_end_and_the_other_is_in_the_chunk() {
+        let text = "Order PO-4471 was placed in May. It ships in June. Payment is due in July. Line items follow. SKU HL-200 Halcyon Desk Lamp x 2. Other lines follow.";
+        let mut prov = Provenance::empty(Modality::Text);
+        prov.char_start = Some(0);
+        let chunk = MultimodalChunk {
+            chunk_id: 0,
+            modality: Modality::Text,
+            text: Some(text.to_string()),
+            images: Vec::new(),
+            audio: None,
+            provenance: prov,
+        };
+        let g = ground_relation(
+            &chunk,
+            Some("SKU HL-200 Halcyon Desk Lamp x 2"),
+            &["PO-4471".to_string()],
+            &["Halcyon Desk Lamp".to_string()],
+        );
+        assert!(g.found && g.weak);
+        let g = ground_relation(
+            &chunk,
+            Some("SKU HL-200 Halcyon Desk Lamp x 2"),
+            &["PO-9999".to_string()],
+            &["Halcyon Desk Lamp".to_string()],
+        );
+        assert!(!g.found);
+    }
+
+    #[test]
+    fn gleaned_relations_join_the_reply_once() {
+        let mut reply = json!({"entities": [{"id": "e1"}, {"id": "e2"}],
+            "relations": [{"type": "OWNS", "source_id": "e1", "target_id": "e2"}]});
+        let added = merge_gleaned(
+            &mut reply,
+            vec![
+                json!({"type": "owns", "source_id": "e1", "target_id": "e2"}),
+                json!({"type": "LEADS", "source_id": "e1", "target_id": "e2"}),
+                json!({"type": "LEADS", "source_id": "e1", "target_id": "e9"}),
+            ],
+        );
+        assert_eq!(added, 1);
+        assert_eq!(reply["relations"].as_array().unwrap().len(), 2);
     }
 }

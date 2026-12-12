@@ -1,0 +1,148 @@
+{
+ "entity_types": [
+  {
+   "description": "A research paper, named by its full title as written",
+   "keys": [
+    "name"
+   ],
+   "name": "Paper",
+   "properties": {
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "venue": {
+     "type": "string"
+    },
+    "year": {
+     "type": "integer"
+    }
+   }
+  },
+  {
+   "description": "A named person who wrote or co-wrote a paper",
+   "keys": [
+    "name"
+   ],
+   "name": "Author",
+   "properties": {
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "orcid": {
+     "type": "string"
+    }
+   }
+  },
+  {
+   "description": "A named university, research lab, company or agency",
+   "keys": [
+    "name"
+   ],
+   "name": "Institution",
+   "properties": {
+    "country": {
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  {
+   "description": "A named model, algorithm, architecture or technique",
+   "keys": [
+    "name"
+   ],
+   "name": "Method",
+   "properties": {
+    "method_family": {
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  {
+   "description": "A named dataset or benchmark",
+   "keys": [
+    "name"
+   ],
+   "name": "Dataset",
+   "properties": {
+    "modality": {
+     "enum_values": [
+      "text",
+      "image",
+      "audio",
+      "tabular",
+      "time_series",
+      "multimodal"
+     ],
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "num_examples": {
+     "type": "integer"
+    }
+   }
+  }
+ ],
+ "relation_types": [
+  {
+   "description": "Author wrote or co-wrote Paper",
+   "name": "AUTHORED",
+   "source": "Author",
+   "target": "Paper"
+  },
+  {
+   "description": "Author works at or is affiliated with Institution",
+   "name": "AFFILIATED_WITH",
+   "source": "Author",
+   "target": "Institution"
+  },
+  {
+   "description": "Paper introduces Method as its own contribution",
+   "name": "PROPOSES",
+   "source": "Paper",
+   "target": "Method"
+  },
+  {
+   "description": "Paper reports its own experiments on Dataset",
+   "name": "EVALUATED_ON",
+   "source": "Paper",
+   "target": "Dataset"
+  },
+  {
+   "description": "Method builds on, extends or modifies an earlier Method",
+   "name": "EXTENDS",
+   "source": "Method",
+   "target": "Method"
+  },
+  {
+   "description": "Method is reported to beat another Method",
+   "name": "OUTPERFORMS",
+   "source": "Method",
+   "target": "Method"
+  },
+  {
+   "description": "Paper cites or discusses another Paper (a title named in a paper's own text counts)",
+   "name": "CITES",
+   "source": "Paper",
+   "target": "Paper"
+  },
+  {
+   "description": "Dataset was created, collected or released by Institution",
+   "name": "RELEASED_BY",
+   "source": "Dataset",
+   "target": "Institution"
+  }
+ ]
+}

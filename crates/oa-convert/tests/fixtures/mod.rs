@@ -32,6 +32,66 @@ pub fn zip_of(entries: &[(&str, String)]) -> Vec<u8> {
     w.finish().unwrap().into_inner()
 }
 
+/// A ZIP of binary entries (nested archives, zip bombs), all deflated.
+pub fn zip_bytes(entries: &[(&str, &[u8])]) -> Vec<u8> {
+    let mut w = ZipWriter::new(Cursor::new(Vec::new()));
+    for (name, body) in entries {
+        w.start_file(
+            *name,
+            SimpleFileOptions::default()
+                .compression_method(CompressionMethod::Deflated)
+                .large_file(body.len() > u32::MAX as usize / 2),
+        )
+        .unwrap();
+        w.write_all(body).unwrap();
+    }
+    w.finish().unwrap().into_inner()
+}
+
+/// An OpenDocument text: `(heading?, text)` blocks, then a table (first row = header).
+pub fn odt(title: &str, blocks: &[(bool, &str)], table: &[&[&str]]) -> Vec<u8> {
+    let mut body = String::new();
+    for (heading, text) in blocks {
+        if *heading {
+            body.push_str(&format!(
+                "<text:h text:outline-level=\"1\">{}</text:h>",
+                esc(text)
+            ));
+        } else {
+            body.push_str(&format!("<text:p>{}</text:p>", esc(text)));
+        }
+    }
+    if !table.is_empty() {
+        body.push_str("<table:table table:name=\"T1\"><table:table-column/>");
+        for row in table {
+            body.push_str("<table:table-row>");
+            for c in *row {
+                body.push_str(&format!(
+                    "<table:table-cell office:value-type=\"string\"><text:p>{}</text:p></table:table-cell>",
+                    esc(c)
+                ));
+            }
+            body.push_str("</table:table-row>");
+        }
+        body.push_str("</table:table>");
+    }
+    let content = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"><office:body><office:text>{body}</office:text></office:body></office:document-content>"#
+    );
+    let meta = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><office:meta><dc:title>{}</dc:title></office:meta></office:document-meta>"#,
+        esc(title)
+    );
+    zip_of(&[
+        (
+            "mimetype",
+            "application/vnd.oasis.opendocument.text".to_string(),
+        ),
+        ("content.xml", content),
+        ("meta.xml", meta),
+    ])
+}
+
 const CT_HEAD: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>"#;
 const RELS_HEAD: &str = r#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">"#;
 

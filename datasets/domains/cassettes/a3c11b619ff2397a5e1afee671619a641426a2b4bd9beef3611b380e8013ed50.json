@@ -1,0 +1,13 @@
+{
+  "key": "a3c11b619ff2397a5e1afee671619a641426a2b4bd9beef3611b380e8013ed50",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1298b8f1c06327ad4f5ef3ffa2064ce8579640b7cbb9c04066ab199898e168f0",
+  "content": "E|e1|Party|Kestrel Yard Holdings LLC|s2,s3,s13,s14|party_role=landlord\nE|e2|Party|Pallas Robotics Ltd|s2,s3,s13,s14|party_role=tenant\nE|e3|Contract|Commercial Lease Agreement|s2,s4,s5,s11,s13\nE|e4|Place|Manchester|s3\nE|e5|Place|Leeds|s3\nE|e6|Place|England|s4\nE|e7|Clause|Clause 7 Rent Review|s5,s6|section_number=7\nE|e8|Clause|Clause 18 Break Option|s5,s7|section_number=18\nE|e9|Party|Pallas Group plc|s9,s10|party_role=guarantor\nE|e10|Contract|Deed of Guarantee|s9,s10\nE|e11|Person|Oliver Brandt|s10|title=director\nE|e12|Person|Harriet Quayle|s13,s14|title=asset manager\nE|e13|Person|Samir Nadeem|s13,s14|title=finance director\nR|PARTY_TO|e1|e3|s2\nR|PARTY_TO|e2|e3|s2\nR|LOCATED_IN|e1|e4|s3\nR|LOCATED_IN|e2|e5|s3\nR|GOVERNED_BY|e3|e6|s4\nR|HAS_CLAUSE|e3|e7|s5\nR|HAS_CLAUSE|e3|e8|s5\nR|PARTY_TO|e9|e10|s9\nR|SIGNED|e11|e10|s10\nR|REPRESENTS|e11|e9|s10\nR|AMENDS|e10|e3|s11\nR|SIGNED|e12|e3|s13\nR|REPRESENTS|e12|e1|s13,s14\nR|SIGNED|e13|e3|s13\nR|REPRESENTS|e13|e2|s13,s14",
+  "prompt_tokens": 1819,
+  "cached_tokens": 0,
+  "completion_tokens": 547,
+  "latency_ms": 3145,
+  "reported_cost_usd": 0.0025505,
+  "recorded_at": "2026-12-12T05:01:49.172863+00:00"
+}
