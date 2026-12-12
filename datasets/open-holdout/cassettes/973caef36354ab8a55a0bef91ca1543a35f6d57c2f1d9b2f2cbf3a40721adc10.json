@@ -1,0 +1,13 @@
+{
+  "key": "973caef36354ab8a55a0bef91ca1543a35f6d57c2f1d9b2f2cbf3a40721adc10",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "acc1f485fb29f47ca53fd0ae0050532b4bc05d7551d468bdef12019e737d0b03",
+  "content": "Reasoning: '1호선'은 노선명이므로 제외하며, '남영역', '서울역', '청량리역', '회기역'은 모두 구체적인 지명이자 역 이름이므로 Location으로 분류합니다.\nOutput:\nE|Location|남영역\nE|Location|서울역\nE|Location|청량리역\nE|Location|회기역",
+  "prompt_tokens": 758,
+  "cached_tokens": 0,
+  "completion_tokens": 88,
+  "latency_ms": 2229,
+  "reported_cost_usd": 0.000643,
+  "recorded_at": "2026-12-11T23:50:49.833280+00:00"
+}

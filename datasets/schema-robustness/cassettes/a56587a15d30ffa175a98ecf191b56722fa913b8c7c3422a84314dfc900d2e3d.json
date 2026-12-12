@@ -1,0 +1,13 @@
+{
+  "key": "a56587a15d30ffa175a98ecf191b56722fa913b8c7c3422a84314dfc900d2e3d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eb5444e2f97cb8cd9fc5dd4493bccd16db295293b6cbb650c65e92250525b3c2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"based in the United States\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Dover Area School District\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kitzmiller v. Dover Area School District trial\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"United States Supreme Court\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Supreme Court's Edwards v. Aguillard decision\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Discovery Institute... based in the United States\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"U.S. District Judge John E. Jones III\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"evidence\":\"United States Supreme Court\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Dover Area School District trial in which U.S. District Judge John E. Jones III\"}]}",
+  "prompt_tokens": 1591,
+  "cached_tokens": 0,
+  "completion_tokens": 328,
+  "latency_ms": 2952,
+  "reported_cost_usd": 0.0017795,
+  "recorded_at": "2026-12-12T01:41:52.264408+00:00"
+}

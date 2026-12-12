@@ -1,0 +1,13 @@
+{
+  "key": "4f53cae2a085ef28cf5b0351252b9f8bb6b66f560ce742ed4593ce380f4e8e14",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7f4b4ad9b63c537951fd7a6d634741dbaca7e2d5e2b8b206c22b128dd5e8a252",
+  "content": "E|e1|Person|K.C. Constantine|s1,s2\nE|e2|Location|American|s1\nE|e3|Location|Rocksburg|s2,s5,s6\nE|e4|Location|Western Pennsylvania|s2\nE|e5|Location|McKees Rocks|s2\nE|e6|Location|Pennsylvania|s2\nE|e7|Location|Pittsburgh|s2\nE|e8|Person|Mario Balzic|s3,s4,s5|alias=Balzic\nE|e9|Location|Serbo-Italian American|s3\nE|e10|Organization|Conemaugh Foundation|s5\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e5|s2\nR|WITHIN|e3|e4|s2\nR|WITHIN|e4|e6|s2\nR|WITHIN|e5|e6|s2\nR|WITHIN|e5|e7|s2\nR|CITIZEN_OF|e8|e9|s3\nR|LOCATED_IN|e10|e3|s5",
+  "prompt_tokens": 1596,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 3295,
+  "reported_cost_usd": 0.001644,
+  "recorded_at": "2026-12-09T15:01:16.159435+00:00"
+}

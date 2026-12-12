@@ -1,0 +1,13 @@
+{
+  "key": "b183d5687ecf4bf62af87213b35638caf199d298adf8ad7fc34e83f24742fbcd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "785e20f975f5f09d604afe63ec3ebab9f48e391e1de6a716ff73bea743e678c4",
+  "content": "Reasoning: Young studied at St Bartholomew's Hospital, University of Edinburgh Medical School, and the University of Göttingen (WORKS_FOR). St Bartholomew's Hospital is in London (LOCATED_IN). Göttingen is in Lower Saxony, which is in Germany (WITHIN). The University of Göttingen is located in Göttingen (LOCATED_IN).\n\nOutput:\nR|WORKS_FOR|E1|E3\nR|WORKS_FOR|E1|E4\nR|WORKS_FOR|E1|E8\nR|LOCATED_IN|E3|E2\nR|LOCATED_IN|E8|E5\nR|WITHIN|E5|E6\nR|WITHIN|E6|E7",
+  "prompt_tokens": 1205,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 2617,
+  "reported_cost_usd": 0.0010735,
+  "recorded_at": "2026-12-11T23:52:29.663487+00:00"
+}

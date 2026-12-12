@@ -1,0 +1,13 @@
+{
+  "key": "cf3a4e7c9d3ad9214feb55c9ab1b5d4869bee18b34583c7c63f1940b7cc97c72",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2ac54b06a32c9f543d0236e0307602b96a5a93513d2f75a476faf6bf13e7891e",
+  "content": "Reasoning:\nIdV, Popular Alternative (AP), Centrists for Europe (CpE), Solidary Democracy (DemoS), Union for Trentino (UpT), and Italy is Popular (IP) are all constituent members (founding members) of the Popular Civic List (CP).\n\nOutput:\nE|Organization|IdV\nE|Organization|Popular Civic List\nE|Organization|CP\nE|Organization|Popular Alternative\nE|Organization|AP\nE|Organization|Centrists for Europe\nE|Organization|CpE\nE|Organization|Solidary Democracy\nE|Organization|DemoS\nE|Organization|Union for Trentino\nE|Organization|UpT\nE|Organization|Italy is Popular\nE|Organization|IP\nR|SUBSIDIARY_OF|IdV|Popular Civic List\nR|SUBSIDIARY_OF|Popular Alternative|Popular Civic List\nR|SUBSIDIARY_OF|Centrists for Europe|Popular Civic List\nR|SUBSIDIARY_OF|Solidary Democracy|Popular Civic List\nR|SUBSIDIARY_OF|Union for Trentino|Popular Civic List\nR|SUBSIDIARY_OF|Italy is Popular|Popular Civic List",
+  "prompt_tokens": 1020,
+  "cached_tokens": 0,
+  "completion_tokens": 253,
+  "latency_ms": 2196,
+  "reported_cost_usd": 0.001269,
+  "recorded_at": "2026-12-10T12:10:25.140430+00:00"
+}

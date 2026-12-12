@@ -1,0 +1,13 @@
+{
+  "key": "fd751f86c476f9aede02d1ebcb5f3317fcf74b23b039accb59427ea3698e3393",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dd1846ebcc388d949e6b53540487788da426e6bd6ec8c5d7505b3155d499d352",
+  "content": "+E|n1|Location|East Prussia|s3,s4\n-E|E11\n-E|E12\n-E|E9\n+E|n2|Location|Polish|s4,s5,s6\n+E|n3|Location|Germans|s6\n+E|n4|Location|Poles|s4,s6\n+E|n5|Location|Ukrainians|s6\n+R|WITHIN|n1|E8|s3\n+R|WITHIN|E6|E2|s1\n+R|WITHIN|E7|E4|s2\nOK",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 148,
+  "latency_ms": 2018,
+  "reported_cost_usd": 0.0011675,
+  "recorded_at": "2026-12-11T23:48:48.929783+00:00"
+}

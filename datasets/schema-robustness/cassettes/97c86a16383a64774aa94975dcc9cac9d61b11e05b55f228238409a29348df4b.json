@@ -1,0 +1,13 @@
+{
+  "key": "97c86a16383a64774aa94975dcc9cac9d61b11e05b55f228238409a29348df4b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3a2094754df092c1edaf2df4a9ec304ea77c4d8ea005666716a7059fd04f31fa",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Consort Mei\",\"properties\":{},\"aliases\":[\"Jiang Caipin\",\"Consort Jiang\",\"Mei fei\"],\"evidence\":\"Consort Mei (died 755) was an imperial consort of the Chinese dynasty Tang Dynasty... Her actual name was Jiang Caipin (江采蘋), originally called Consort Jiang.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Tang Dynasty\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chinese dynasty Tang Dynasty\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Emperor Xuanzong\",\"properties\":{},\"aliases\":[\"Xuanzong\"],\"evidence\":\"Emperor Xuanzong of Tang\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Gao Lishi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gao Lishi, an eunuch official of Emperor Xuanzong\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Consort Wu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Consort Wu, another favorite concubine of Xuanzong\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Yang Yuhuan\",\"properties\":{},\"aliases\":[\"Yang Guifei\"],\"evidence\":\"Yang Yuhuan-the wife of prince Li Mao... Xuanzong eventually offered Yuhuan honorable title as Yang Guifei\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Li Mao\",\"properties\":{},\"aliases\":[],\"evidence\":\"prince Li Mao, Xuanzong son\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"An Lushan\",\"properties\":{},\"aliases\":[],\"evidence\":\"An Lushan began to create a rebellion\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Chang'an\",\"properties\":{},\"aliases\":[],\"evidence\":\"capital Chang'an\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Chengdu\",\"properties\":{},\"aliases\":[],\"evidence\":\"flee from the capital Chang'an to Chengdu\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1769,
+  "cached_tokens": 0,
+  "completion_tokens": 513,
+  "latency_ms": 3027,
+  "reported_cost_usd": 0.0024235,
+  "recorded_at": "2026-12-12T00:55:00.201723+00:00"
+}

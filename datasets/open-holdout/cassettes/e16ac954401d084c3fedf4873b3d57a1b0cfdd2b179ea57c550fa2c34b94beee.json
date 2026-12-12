@@ -1,0 +1,13 @@
+{
+  "key": "e16ac954401d084c3fedf4873b3d57a1b0cfdd2b179ea57c550fa2c34b94beee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b84fe1cbfb545bfd7f3221a1636afa89fe4105700102100f39f8b56760027104",
+  "content": "Reasoning: Mann is the Person (honorifics excluded). Anders Österling is a Person. Swedish Academy is an Organization. Swedish is a nationality adjective (excluded).\n\nOutput:\nE|Person|Mann\nE|Person|Anders Österling\nE|Organization|Swedish Academy\nR|WORKS_FOR|Anders Österling|Swedish Academy",
+  "prompt_tokens": 1015,
+  "cached_tokens": 0,
+  "completion_tokens": 71,
+  "latency_ms": 1518,
+  "reported_cost_usd": 0.0007205,
+  "recorded_at": "2026-12-11T23:53:07.043284+00:00"
+}

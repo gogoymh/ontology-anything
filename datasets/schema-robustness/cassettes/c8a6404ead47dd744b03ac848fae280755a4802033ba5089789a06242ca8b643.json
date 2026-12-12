@@ -1,0 +1,13 @@
+{
+  "key": "c8a6404ead47dd744b03ac848fae280755a4802033ba5089789a06242ca8b643",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "54fa3d6b4ef22bccd3e0a2aa9136da0859c4930577609ae0d27d5a8abb99ee0d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남 진해\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남 진해\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"국악예술단\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악예술단 단장을 맡아\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"국악을 가르치던 최씨는\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모(32)씨는\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스 편\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대 부분\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조 한테 빠져버렸음\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나 박사께서\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"경남 진해\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"국악예술단 단장을 맡아 국악을 가르치던 최씨는\",\"properties\":{}}]}",
+  "prompt_tokens": 1459,
+  "cached_tokens": 0,
+  "completion_tokens": 378,
+  "latency_ms": 2863,
+  "reported_cost_usd": 0.0018635,
+  "recorded_at": "2026-12-12T01:21:26.820846+00:00"
+}

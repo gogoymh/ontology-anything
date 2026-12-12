@@ -1,0 +1,13 @@
+{
+  "key": "a4743df7e8c6d681dbbf69dbd58f17df3f826f45a702c7e9983e80247c83fe1e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "841df241b9fea4072d12f5619c6db0398e94a8396987f0dcfa3f350c5fd4e127",
+  "content": "E|e1|Organization|The Pittsburgh Catholic|s1,s2,s3,s4,s5,s8,s10,s11|alias=Pittsburgh Catholic;the Catholic\nE|e2|Organization|Roman Catholic Diocese of Pittsburgh|s1,s5,s6,s7|alias=Diocese of Pittsburgh;diocese\nE|e3|Location|Pittsburgh|s1,s3,s5,s7\nE|e4|Person|Michael O'Connor|s3\nE|e5|Person|Donald Wuerl|s7\nE|e6|Organization|Pittsburgh Business Times|s10\nE|e7|Location|Pennsylvania|s10\nE|e8|Organization|Catholic Press Association|s11,s13|alias=association\nE|e9|Person|Robert P. Lockwood|s12,s13\nR|SUBSIDIARY_OF|e1|e2|s1\nR|LOCATED_IN|e2|e3|s1\nR|FOUNDED_BY|e1|e4|s3\nR|WORKS_FOR|e5|e2|s7\nR|WITHIN|e3|e7|s10\nR|WORKS_FOR|e9|e1|s12,s13",
+  "prompt_tokens": 1770,
+  "cached_tokens": 0,
+  "completion_tokens": 299,
+  "latency_ms": 2458,
+  "reported_cost_usd": 0.001782,
+  "recorded_at": "2026-12-09T15:01:05.641362+00:00"
+}

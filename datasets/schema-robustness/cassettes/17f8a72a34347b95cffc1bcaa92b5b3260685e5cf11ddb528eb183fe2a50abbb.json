@@ -1,0 +1,13 @@
+{
+  "key": "17f8a72a34347b95cffc1bcaa92b5b3260685e5cf11ddb528eb183fe2a50abbb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dfde85797a777916e527c0d59f7d1dc032fe9a0e11a9f4afcb18d166da8decee",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Warframe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Warframe est un jeu de tir à la troisième personne\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Digital Extremes\",\"properties\":{},\"aliases\":[],\"evidence\":\"développé par Digital Extremes\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"Windows\",\"properties\":{},\"aliases\":[],\"evidence\":\"disponible sur Windows\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"PlayStation 4\",\"properties\":{},\"aliases\":[],\"evidence\":\"PlayStation 4\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"PlayStation 5\",\"properties\":{},\"aliases\":[],\"evidence\":\"PlayStation 5\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"Xbox One\",\"properties\":{},\"aliases\":[],\"evidence\":\"Xbox One\"},{\"id\":\"e7\",\"type\":\"Product\",\"name\":\"Nintendo Switch\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nintendo Switch\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  \n  }  \n  ]  \n}",
+  "prompt_tokens": 1470,
+  "cached_tokens": 0,
+  "completion_tokens": 246,
+  "latency_ms": 63262,
+  "reported_cost_usd": 0.001473,
+  "recorded_at": "2026-12-12T01:59:50.961452+00:00"
+}

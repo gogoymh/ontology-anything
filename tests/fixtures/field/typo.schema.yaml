@@ -1,0 +1,20 @@
+entity_types:
+  - name: Person
+    properties:
+      name: { type: string, required: true }
+  - name: Manager
+    subclass_of: Person
+    properties:
+      name: { type: string, required: true }
+  - name: Company
+    iri: https://schema.org/Organization
+    properties:
+      name: { type: string, required: true }
+      status: { type: string, enum_value: [active, dissolved] }
+relation_types:
+  - name: WORKS_FOR
+    source: Person
+    target: Company
+    cardinalty: many_to_one
+    inverse_of: EMPLOYS
+    transitive: true

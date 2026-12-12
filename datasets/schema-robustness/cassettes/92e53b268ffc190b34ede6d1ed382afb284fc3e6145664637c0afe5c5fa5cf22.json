@@ -1,0 +1,13 @@
+{
+  "key": "92e53b268ffc190b34ede6d1ed382afb284fc3e6145664637c0afe5c5fa5cf22",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4b641402fede59f791e88bc4c6ab3c3333ea170d2fb9cfd08f4662e9f2a62501",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke turned 65 in the spring of 1964\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Some managers in Europe\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That in the UK\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"success with Bros\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"formed East 17 in 1991\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks' signature song\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"FOUNDED_BY\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{  }  }, {\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{  }  }, {\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{  }  }, {\"type\":\"FOUNDED_BY\",\"source_id\":\"e10\",\"target_id\":\"e8\",\"properties\":{  }  }]}",
+  "prompt_tokens": 1488,
+  "cached_tokens": 0,
+  "completion_tokens": 489,
+  "latency_ms": 3729,
+  "reported_cost_usd": 0.002211,
+  "recorded_at": "2026-12-12T00:58:29.413023+00:00"
+}

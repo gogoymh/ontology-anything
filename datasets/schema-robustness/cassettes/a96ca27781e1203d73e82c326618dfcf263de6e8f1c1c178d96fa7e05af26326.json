@@ -1,0 +1,13 @@
+{
+  "key": "a96ca27781e1203d73e82c326618dfcf263de6e8f1c1c178d96fa7e05af26326",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "82d5b110915138bfa004682f765208dd7f81cc34b84c77e07786203d0e380473",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"James Joyce\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish writer James Joyce\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ireland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"The Little Review\",\"properties\":{},\"aliases\":[],\"evidence\":\"American journal The Little Review\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Sylvia Beach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sylvia Beach\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Declan Kiberd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Declan Kiberd\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Dublin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dublin\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Britain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Britain\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Irish writer James Joyce\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"American journal The Little Review\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e2\",\"evidence\":\"Dublin, and Ireland's\"}]}",
+  "prompt_tokens": 1608,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 2995,
+  "reported_cost_usd": 0.0018,
+  "recorded_at": "2026-12-12T00:53:55.794908+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b1bd5ad5928e2d3be7d9ed70b7f65f92a0b29a0074ef66cfee383a064b740756",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "79d9c39aa30c8959b44d686ad19afad197f7e4c11aab52f9fdb642fe3b3b34df",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago's Hyde Park community\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park community\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"University of Chicago is located in Chicago's Hyde Park community\"},{\"type\":\"상위_지역\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"모회사\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"type\":\"소속\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"}]}",
+  "prompt_tokens": 1447,
+  "cached_tokens": 0,
+  "completion_tokens": 362,
+  "latency_ms": 3872,
+  "reported_cost_usd": 0.0018095,
+  "recorded_at": "2026-12-12T01:18:26.689754+00:00"
+}

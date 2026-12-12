@@ -1,0 +1,13 @@
+{
+  "key": "1474c7b7276e46559d444fe68b90b5196a29ad6faa8cd29882883a45c9f9410d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "844bde77e1dc3905ed313fd01fe0f2cd89475b2ade3691d18c4c827a03ec835f",
+  "content": "E|e1|Location|Zamoyski Palace|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12|alias=Pałac Zamoyskich\nE|e2|Location|Nowy Świat Street|s1\nE|e3|Location|Warsaw|s1,s11\nE|e4|Location|Poland|s1,s10\nE|e5|Person|Jan Wielopolski|s2,s3\nE|e6|Person|Piotr Hiż|s3\nE|e7|Person|Franciszek Ksawery Branicki|s4\nE|e8|Person|Szymon Bogumił Zug|s4\nE|e9|Person|Anna Jadwiga Sapieżyna|s5\nE|e10|Person|Stanisław Staszic|s6\nE|e11|Person|Andrzej Artur Zamoyski|s7\nE|e12|Person|Enrico Marconi|s8\nE|e13|Organization|Imperial Army|s9\nE|e14|Organization|Ministry of Interior and Administration|s10\nE|e15|Organization|University of Warsaw|s12\nE|e16|Organization|Faculty of Journalism and Politics|s12\nE|e17|Organization|Institute of Applied Social Sciences|s12\nE|e18|Organization|Artes-Liberales Faculty|s12\nE|e19|Organization|Institute for Scientific Information and Bibliographic Studies|s12\nE|e20|Organization|Historical Faculty|s12\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|DIED_IN|e10|e1|s6\nR|LOCATED_IN|e14|e4|s10\nR|LOCATED_IN|e14|e1|s10\nR|SUBSIDIARY_OF|e16|e15|s12\nR|SUBSIDIARY_OF|e19|e20|s12\nR|SUBSIDIARY_OF|e20|e15|s12\nR|LOCATED_IN|e16|e1|s12\nR|LOCATED_IN|e17|e1|s12\nR|LOCATED_IN|e18|e1|s12\nR|LOCATED_IN|e19|e1|s12\nR|LOCATED_IN|e15|e3|s1,s12",
+  "prompt_tokens": 1771,
+  "cached_tokens": 0,
+  "completion_tokens": 636,
+  "latency_ms": 3683,
+  "reported_cost_usd": 0.0027935,
+  "recorded_at": "2026-12-11T23:46:54.880856+00:00"
+}

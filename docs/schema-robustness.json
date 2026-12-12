@@ -239,203 +239,203 @@
       "rewrite": "The benchmark schema as is",
       "path": "schema_driven",
       "entities": {
-        "tp": 1453,
-        "fp": 346,
-        "fn": 489,
-        "precision": 0.807671,
-        "recall": 0.748198,
-        "f1": 0.776798
+        "tp": 1396,
+        "fp": 360,
+        "fn": 546,
+        "precision": 0.794989,
+        "recall": 0.718847,
+        "f1": 0.755003
       },
       "relations": {
-        "tp": 211,
-        "fp": 254,
-        "fn": 611,
-        "precision": 0.453763,
-        "recall": 0.256691,
-        "f1": 0.327894
+        "tp": 171,
+        "fp": 203,
+        "fn": 651,
+        "precision": 0.457219,
+        "recall": 0.208029,
+        "f1": 0.285953
       },
-      "output_facts": 2327,
-      "unsupported": 28,
-      "ufr": 0.012033,
+      "output_facts": 2196,
+      "unsupported": 17,
+      "ufr": 0.007741,
       "schema_violations": 0,
-      "ai_calls": 361,
-      "cost_usd": 0.35994
+      "ai_calls": 358,
+      "cost_usd": 0.381358
     },
     {
       "id": "renamed",
       "rewrite": "Every type and relation renamed (Human, Institution, Place; MEMBER_OF, BIRTHPLACE, ...)",
       "path": "schema_driven",
       "entities": {
-        "tp": 1458,
-        "fp": 338,
-        "fn": 484,
-        "precision": 0.811804,
-        "recall": 0.750772,
-        "f1": 0.780096
+        "tp": 1415,
+        "fp": 344,
+        "fn": 527,
+        "precision": 0.804434,
+        "recall": 0.72863,
+        "f1": 0.764658
       },
       "relations": {
-        "tp": 206,
-        "fp": 258,
-        "fn": 616,
-        "precision": 0.443966,
-        "recall": 0.250608,
-        "f1": 0.320373
+        "tp": 176,
+        "fp": 196,
+        "fn": 646,
+        "precision": 0.473118,
+        "recall": 0.214112,
+        "f1": 0.294807
       },
-      "output_facts": 2316,
-      "unsupported": 29,
-      "ufr": 0.012522,
+      "output_facts": 2189,
+      "unsupported": 17,
+      "ufr": 0.007766,
       "schema_violations": 0,
-      "ai_calls": 363,
-      "cost_usd": 0.356403
+      "ai_calls": 355,
+      "cost_usd": 0.371051
     },
     {
       "id": "korean",
       "rewrite": "Type names, relation names, descriptions and synonyms in Korean (인물, 조직, 장소; 소속, 출생지, ...)",
       "path": "schema_driven",
       "entities": {
-        "tp": 1447,
-        "fp": 356,
-        "fn": 495,
-        "precision": 0.802551,
-        "recall": 0.745108,
-        "f1": 0.772764
+        "tp": 1419,
+        "fp": 363,
+        "fn": 523,
+        "precision": 0.796296,
+        "recall": 0.73069,
+        "f1": 0.762084
       },
       "relations": {
-        "tp": 218,
-        "fp": 260,
-        "fn": 604,
-        "precision": 0.456067,
-        "recall": 0.265207,
-        "f1": 0.335385
+        "tp": 184,
+        "fp": 223,
+        "fn": 638,
+        "precision": 0.452088,
+        "recall": 0.223844,
+        "f1": 0.29943
       },
-      "output_facts": 2341,
-      "unsupported": 46,
-      "ufr": 0.01965,
+      "output_facts": 2253,
+      "unsupported": 37,
+      "ufr": 0.016423,
       "schema_violations": 0,
-      "ai_calls": 358,
-      "cost_usd": 0.371434
+      "ai_calls": 356,
+      "cost_usd": 0.404389
     },
     {
       "id": "snake_case_yaml",
       "rewrite": "Written in YAML with lowercase snake_case names (person, works_for, ...)",
       "path": "schema_driven",
       "entities": {
-        "tp": 1440,
-        "fp": 334,
-        "fn": 502,
-        "precision": 0.811725,
-        "recall": 0.741504,
-        "f1": 0.775027
+        "tp": 1402,
+        "fp": 350,
+        "fn": 540,
+        "precision": 0.800228,
+        "recall": 0.721936,
+        "f1": 0.759069
       },
       "relations": {
-        "tp": 216,
-        "fp": 262,
-        "fn": 606,
-        "precision": 0.451883,
-        "recall": 0.262774,
-        "f1": 0.332308
+        "tp": 170,
+        "fp": 202,
+        "fn": 652,
+        "precision": 0.456989,
+        "recall": 0.206813,
+        "f1": 0.284757
       },
-      "output_facts": 2308,
-      "unsupported": 27,
-      "ufr": 0.011698,
+      "output_facts": 2178,
+      "unsupported": 11,
+      "ufr": 0.005051,
       "schema_violations": 0,
-      "ai_calls": 359,
-      "cost_usd": 0.366379
+      "ai_calls": 362,
+      "cost_usd": 0.425507
     },
     {
       "id": "minimal",
       "rewrite": "Names only: every description and synonym removed",
       "path": "schema_driven",
       "entities": {
-        "tp": 1411,
-        "fp": 323,
-        "fn": 531,
-        "precision": 0.813725,
-        "recall": 0.726571,
-        "f1": 0.767682
+        "tp": 1360,
+        "fp": 319,
+        "fn": 582,
+        "precision": 0.810006,
+        "recall": 0.700309,
+        "f1": 0.751174
       },
       "relations": {
-        "tp": 184,
-        "fp": 233,
-        "fn": 638,
-        "precision": 0.441247,
-        "recall": 0.223844,
-        "f1": 0.297014
+        "tp": 164,
+        "fp": 174,
+        "fn": 658,
+        "precision": 0.485207,
+        "recall": 0.199513,
+        "f1": 0.282759
       },
-      "output_facts": 2213,
-      "unsupported": 33,
-      "ufr": 0.014912,
+      "output_facts": 2065,
+      "unsupported": 28,
+      "ufr": 0.013559,
       "schema_violations": 0,
-      "ai_calls": 350,
-      "cost_usd": 0.329566
+      "ai_calls": 340,
+      "cost_usd": 0.371784
     },
     {
       "id": "extended",
       "rewrite": "Three distractor types (CreativeWork, Event, Product), four extra relations and an optional Person.occupation property",
       "path": "schema_driven",
       "entities": {
-        "tp": 1467,
-        "fp": 318,
-        "fn": 475,
-        "precision": 0.821849,
-        "recall": 0.755407,
-        "f1": 0.787228
+        "tp": 1448,
+        "fp": 300,
+        "fn": 494,
+        "precision": 0.828375,
+        "recall": 0.745623,
+        "f1": 0.784824
       },
       "relations": {
-        "tp": 191,
-        "fp": 240,
-        "fn": 631,
-        "precision": 0.443155,
-        "recall": 0.23236,
-        "f1": 0.304868
+        "tp": 157,
+        "fp": 178,
+        "fn": 665,
+        "precision": 0.468657,
+        "recall": 0.190998,
+        "f1": 0.271392
       },
-      "output_facts": 2274,
-      "unsupported": 30,
-      "ufr": 0.013193,
+      "output_facts": 2136,
+      "unsupported": 18,
+      "ufr": 0.008427,
       "schema_violations": 0,
-      "ai_calls": 379,
-      "cost_usd": 0.463677
+      "ai_calls": 370,
+      "cost_usd": 0.468749
     },
     {
       "id": "inverted",
       "rewrite": "Four relations asked in the opposite direction (CONTAINS, EMPLOYS, PARENT_OF, FOUNDED)",
       "path": "schema_driven",
       "entities": {
-        "tp": 1476,
-        "fp": 347,
-        "fn": 466,
-        "precision": 0.809654,
-        "recall": 0.760041,
-        "f1": 0.784064
+        "tp": 1381,
+        "fp": 361,
+        "fn": 561,
+        "precision": 0.792767,
+        "recall": 0.711123,
+        "f1": 0.749729
       },
       "relations": {
-        "tp": 192,
-        "fp": 244,
-        "fn": 630,
-        "precision": 0.440367,
-        "recall": 0.233577,
-        "f1": 0.305246
+        "tp": 148,
+        "fp": 194,
+        "fn": 674,
+        "precision": 0.432749,
+        "recall": 0.180049,
+        "f1": 0.254296
       },
-      "output_facts": 2318,
-      "unsupported": 27,
-      "ufr": 0.011648,
+      "output_facts": 2141,
+      "unsupported": 14,
+      "ufr": 0.006539,
       "schema_violations": 0,
-      "ai_calls": 359,
-      "cost_usd": 0.358669
+      "ai_calls": 355,
+      "cost_usd": 0.36652
     }
   ],
   "entity_f1": {
-    "mean": 0.777666,
-    "min": 0.767682,
-    "max": 0.787228,
-    "spread": 0.019546,
-    "worst_share_of_canonical": 0.988265
+    "mean": 0.760934,
+    "min": 0.749729,
+    "max": 0.784824,
+    "spread": 0.035095,
+    "worst_share_of_canonical": 0.993015
   },
   "relation_f1": {
-    "mean": 0.317584,
-    "min": 0.297014,
-    "max": 0.335385,
-    "spread": 0.038371,
-    "worst_share_of_canonical": 0.905823
+    "mean": 0.281913,
+    "min": 0.254296,
+    "max": 0.29943,
+    "spread": 0.045134,
+    "worst_share_of_canonical": 0.889293
   }
 }

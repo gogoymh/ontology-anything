@@ -1,0 +1,13 @@
+{
+  "key": "6004c35832a67feecd671b540563b3e0de27ac61e07ce09928c65f3c52f34737",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8fe99a5aa755c45be8af3e27f8e920eb48c7b243a1e100ab4a50eb90f9ebb731",
+  "content": "Reasoning: '윤'은 성씨 단독 지칭이며 '모씨' 제거; '류원기'에서 '회장' 제거; '영남제분'은 기업체; '경찰'은 공공기관.\nOutput:\nE|Person|윤\nE|Person|류원기\nE|Organization|영남제분\nE|Organization|경찰",
+  "prompt_tokens": 785,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 1776,
+  "reported_cost_usd": 0.0006445,
+  "recorded_at": "2026-12-11T23:51:05.241542+00:00"
+}

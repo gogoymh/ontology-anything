@@ -1,0 +1,13 @@
+{
+  "key": "b03a5d348da153a26e7c02d700493d78c53cf0dcd702ce8170eceea19a4f2cbf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "258418a0274317960a74358726492eb2dca2fa3094c308cae9108e27375888ed",
+  "content": "E|e1|Location|American|s1\nE|e2|Person|Glenn Miller|s1,s6,s7,s8\nE|e3|Location|U.S.|s2\nE|e4|Person|Wingy Manone|s4\nE|e5|Organization|Edgar Hayes & His Orchestra|s5\nE|e6|Organization|National Public Radio|s7|alias=NPR\nE|e7|Organization|RCA Bluebird|s7\nE|e8|Organization|RCA Victor|s8\nE|e9|Organization|Library of Congress|s8\nR|CITIZEN_OF|e2|e1|s1\nR|WORKS_FOR|e2|e7|s1,s7\nR|WORKS_FOR|e2|e8|s1,s8",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 3275,
+  "reported_cost_usd": 0.001425,
+  "recorded_at": "2026-12-11T23:49:08.109222+00:00"
+}

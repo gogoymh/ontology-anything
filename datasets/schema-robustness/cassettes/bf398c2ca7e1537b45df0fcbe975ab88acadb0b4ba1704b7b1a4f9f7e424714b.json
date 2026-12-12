@@ -1,0 +1,13 @@
+{
+  "key": "bf398c2ca7e1537b45df0fcbe975ab88acadb0b4ba1704b7b1a4f9f7e424714b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "649df4f7e716e82747eae2c875f7c31512d028b14388d8d25dd3ffb30b75299c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jorge Herralde\",\"properties\":{},\"aliases\":[],\"evidence\":\"el fundador y propietario de la editorial dueña del premio, Jorge Herralde\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Busqued\",\"properties\":{},\"aliases\":[],\"evidence\":\"se comunicó con Busqued personalmente\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Javier Cetarti\",\"properties\":{},\"aliases\":[],\"evidence\":\"un hombre desempleado llamado Javier Cetarti\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Lapachito\",\"properties\":{},\"aliases\":[],\"evidence\":\"el pueblo de Lapachito\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Chaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"provincia de Chaco\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Daniel Molina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Molina\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Duarte\",\"properties\":{},\"aliases\":[],\"evidence\":\"el suboficial retirado Duarte\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Lapachito, provincia de Chaco\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"provincia de Chaco, Argentina\"}]}",
+  "prompt_tokens": 1229,
+  "cached_tokens": 0,
+  "completion_tokens": 316,
+  "latency_ms": 2396,
+  "reported_cost_usd": 0.0015625,
+  "recorded_at": "2026-12-12T01:44:15.627430+00:00"
+}

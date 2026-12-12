@@ -1,0 +1,13 @@
+{
+  "key": "e9aadbaa895b6fdf91d35ccc9ef59d2125ba6ae8c7d6530dffc81df119f66640",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3413de1c31eda76fc3daa8c0d14aff0d233d4cb3760c2a75bb8ff17df7881ea1",
+  "content": "E|e1|Person|John Schofield|s1,s2,s3,s4,s5\nE|e2|Location|English|s1\nE|e3|Location|British|s1,s4\nE|e4|Organization|Arnold School|s2\nE|e5|Location|Blackpool|s2\nE|e6|Organization|2/5th Battalion, Lancashire Fusiliers|s4\nE|e7|Organization|British Army|s4\nE|e8|Organization|Fusilier Museum|s5\nE|e9|Location|Bury|s5\nE|e10|Location|England|s5\nR|CITIZEN_OF|e1|e2|s1\nR|CITIZEN_OF|e1|e3|s1,s4\nR|EDUCATED_AT|e1|e4|s2\nR|LOCATED_IN|e4|e5|s2\nR|WORKS_FOR|e1|e6|s4\nR|SUBSIDIARY_OF|e6|e7|s4\nR|LOCATED_IN|e8|e9|s5\nR|WITHIN|e9|e10|s5",
+  "prompt_tokens": 1607,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2250,
+  "reported_cost_usd": 0.0016555,
+  "recorded_at": "2026-12-11T23:48:19.812488+00:00"
+}

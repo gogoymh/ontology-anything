@@ -1,0 +1,13 @@
+{
+  "key": "d48a4d1557b65d872dddd1f3eb4b8f2a3b3a7cfb8aa7d6886bd8e1f32fb70298",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "516544733da927a99d393d57e9b86e409d8e1add30ce8fbd28fabbcd55a9c8fa",
+  "content": "Reasoning:\nHeinz Pose, Werner Hartmann, and Heinz Barwich are persons working for the Soviet atomic bomb project and Technische Hochschule Dresden. Gustav Hertz's Institute G is an organization located in Agudseri. Agudseri is within the location Agudzery (parenthetical alias).\n\nOutput:\nE|Location|German\nE|Organization|Soviet atomic bomb project\nE|Person|Rexer\nE|Organization|Technische Hochschule Dresden\nE|Person|Heinz Pose\nE|Person|Werner Hartmann\nE|Person|Heinz Barwich\nE|Organization|Gustav Hertz's Institute G\nE|Location|Agudseri\nE|Location|Agudzery\nR|WORKS_FOR|Heinz Pose|Soviet atomic bomb project\nR|WORKS_FOR|Heinz Pose|Technische Hochschule Dresden\nR|WORKS_FOR|Werner Hartmann|Soviet atomic bomb project\nR|WORKS_FOR|Werner Hartmann|Technische Hochschule Dresden\nR|WORKS_FOR|Werner Hartmann|Gustav Hertz's Institute G\nR|WORKS_FOR|Heinz Barwich|Soviet atomic bomb project\nR|WORKS_FOR|Heinz Barwich|Technische Hochschule Dresden\nR|WORKS_FOR|Heinz Barwich|Gustav Hertz's Institute G\nR|LOCATED_IN|Gustav Hertz's Institute G|Agudseri\nR|WITHIN|Agudseri|Agudzery",
+  "prompt_tokens": 1001,
+  "cached_tokens": 0,
+  "completion_tokens": 300,
+  "latency_ms": 2695,
+  "reported_cost_usd": 0.0014005,
+  "recorded_at": "2026-12-10T12:10:31.905473+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "939c5881ed8fadc28c0134f159a80f24b0be2e6e98bebb8a34496a2307a13d28",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c5d13363a0db9c26b32f96a443bebb973f93fd822474d05fe74f868d71907292",
+  "content": "E|Organization|DirecTV\nE|Location|El Segundo\nE|Organization|DirecTV Group\nE|Organization|AT&T\nE|Organization|DISH Network\nR|LOCATED_IN|DirecTV|El Segundo\nR|SUBSIDIARY_OF|DirecTV|DirecTV Group\nR|SUBSIDIARY_OF|DirecTV Group|AT&T",
+  "prompt_tokens": 1131,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1433,
+  "reported_cost_usd": 0.0008265,
+  "recorded_at": "2026-12-10T12:19:07.606971+00:00"
+}

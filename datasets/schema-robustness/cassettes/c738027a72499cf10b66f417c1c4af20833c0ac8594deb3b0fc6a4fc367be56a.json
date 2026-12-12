@@ -1,0 +1,13 @@
+{
+  "key": "c738027a72499cf10b66f417c1c4af20833c0ac8594deb3b0fc6a4fc367be56a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0151d2d6c0b5f4b57a9a9d3496eb6f525619f9488ed3bb288f081d1af2617f92",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Newman was born in New York City.\"},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"He died in Sherman Oaks\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Sherman Oaks, California\"},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"Sherman Oaks, California, a suburb of Los Angeles\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"Walter Newman... was an American radio writer\"}]}",
+  "prompt_tokens": 1424,
+  "cached_tokens": 0,
+  "completion_tokens": 391,
+  "latency_ms": 8399,
+  "reported_cost_usd": 0.001885,
+  "recorded_at": "2026-12-12T02:07:22.554858+00:00"
+}

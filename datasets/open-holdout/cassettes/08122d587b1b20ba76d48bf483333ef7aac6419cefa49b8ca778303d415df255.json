@@ -1,0 +1,13 @@
+{
+  "key": "08122d587b1b20ba76d48bf483333ef7aac6419cefa49b8ca778303d415df255",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "acb91c0c0765acdae235f4ce709dda4d9f37823bba3df76350c678cacfc0e53f",
+  "content": "+E|n1|Person|James R. Von Ehr II|s1,s2,s13|alias=James R.;Von Ehr\n+E|n2|Organization|NeXT|s4,s7\n+E|n3|Organization|Solaris|s7\n+E|n4|Organization|Microsoft|s9\n-E|E3\n-R|R2\n-R|R3\n+R|FOUNDED_BY|E1|n1|s1,s2\n+R|WORKS_FOR|n1|E7|s13\n+R|LOCATED_IN|E5|E6|s10",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 149,
+  "latency_ms": 2187,
+  "reported_cost_usd": 0.001181,
+  "recorded_at": "2026-12-11T23:48:29.398777+00:00"
+}

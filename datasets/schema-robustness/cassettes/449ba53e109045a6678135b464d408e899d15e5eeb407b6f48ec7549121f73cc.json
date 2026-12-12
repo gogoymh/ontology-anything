@@ -1,0 +1,13 @@
+{
+  "key": "449ba53e109045a6678135b464d408e899d15e5eeb407b6f48ec7549121f73cc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ff403aab84108e16f91a4bfa6c22cb9e637ba84c6669c6c4dd6db079c7d9d5d9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"LIGO Scientific Collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"LIGO Scientific Collaboration\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Virgo interferometer collaboration\",\"properties\":{},\"aliases\":[],\"evidence\":\"Virgo interferometer collaboration\"},{\"id\":\"e3\",\"type\":\"Event\",\"name\":\"press conference for the announcement that the first direct gravitational wave observation had been made\",\"properties\":{},\"aliases\":[],\"evidence\":\"press conference for the announcement that the first direct gravitational wave observation had been made\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Frederika Theodora Ernestina Camper\",\"properties\":{},\"aliases\":[],\"evidence\":\"Frederika Theodora Ernestina Camper (1799-1834)\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Klein Lankum\",\"properties\":{},\"aliases\":[],\"evidence\":\"Klein Lankum\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Georges Cuvier\",\"properties\":{},\"aliases\":[],\"evidence\":\"Georges Cuvier\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"France\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Humphry Davy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Humphry Davy\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"England\"}],\"relations\":[{\"type\":\"HELD_IN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"HELD_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1712,
+  "cached_tokens": 0,
+  "completion_tokens": 405,
+  "latency_ms": 3340,
+  "reported_cost_usd": 0.002071,
+  "recorded_at": "2026-12-12T01:53:17.629750+00:00"
+}

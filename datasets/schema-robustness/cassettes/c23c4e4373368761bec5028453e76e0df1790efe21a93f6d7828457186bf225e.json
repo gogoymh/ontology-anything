@@ -1,0 +1,13 @@
+{
+  "key": "c23c4e4373368761bec5028453e76e0df1790efe21a93f6d7828457186bf225e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a9592899f1fbf5c860d393876c98326148455c289b80ade3b48758c6d4115d78",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Gebel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gebel (2009)\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Johnson-Laird\",\"properties\":{},\"aliases\":[],\"evidence\":\"Johnson-Laird\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"American Philosophical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"American Philosophical Society\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"British Academy\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Academy\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Association for Psychological Science\",\"properties\":{},\"aliases\":[],\"evidence\":\"Association for Psychological Science\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Cognitive Science Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cognitive Science Society\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Rui Hu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rui Hu\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Mark Banard\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mark Banard\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"John Collomosse\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Collomosse\"},{\"id\":\"e11\",\"type\":\"조직\",\"name\":\"IEEE\",\"properties\":{},\"aliases\":[],\"evidence\":\"IEEE\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Johnson-Laird is a Fellow of the American Philosophical Society\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Johnson-Laird is a Fellow of the Royal Society\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"Johnson-Laird is a Fellow of the British Academy\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e6\",\"evidence\":\"Johnson-Laird is a William James Fellow of the Association for Psychological Science\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"evidence\":\"Johnson-Laird is a Fellow of the Cognitive Science Society\"}]}",
+  "prompt_tokens": 1430,
+  "cached_tokens": 0,
+  "completion_tokens": 503,
+  "latency_ms": 3325,
+  "reported_cost_usd": 0.002224,
+  "recorded_at": "2026-12-12T01:24:15.994404+00:00"
+}

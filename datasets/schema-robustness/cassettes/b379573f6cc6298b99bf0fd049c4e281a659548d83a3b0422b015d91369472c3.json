@@ -1,0 +1,13 @@
+{
+  "key": "b379573f6cc6298b99bf0fd049c4e281a659548d83a3b0422b015d91369472c3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e4cd6949c1a0aa9d7dbf18855ef722564a20081cb32f808fd1c5e292692edd19",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수는\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨가\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부\"}],\"relations\":[{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"DEATHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1512,
+  "cached_tokens": 0,
+  "completion_tokens": 235,
+  "latency_ms": 3066,
+  "reported_cost_usd": 0.001461,
+  "recorded_at": "2026-12-12T01:08:33.200357+00:00"
+}

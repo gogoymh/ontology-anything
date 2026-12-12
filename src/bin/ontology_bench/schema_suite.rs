@@ -42,6 +42,10 @@ use ontology_engine::schema::{
 const DEFAULT_MANIFEST: &str = "datasets/schema-robustness/manifest.json";
 const RESULTS_PATH: &str = "docs/schema-robustness.json";
 /// Documents extracted at once per variant (the engine admits 8 requests at a time).
+/// Documents recorded at once with `--live`: enough that one slow call does not stall the run.
+const LIVE_PARALLEL_DOCS: usize = 12;
+/// Per-call timeout while recording; a timed-out call is retried by the provider.
+const LIVE_TIMEOUT_SECS: u64 = 60;
 const PARALLEL_DOCS: usize = 6;
 /// Largest allowed gap between the best and the worst variant, in F1 points.
 const MAX_ENTITY_SPREAD: f64 = 0.05;
@@ -369,8 +373,9 @@ async fn run_docs(
 ) -> Run {
     let mut cfg = EngineConfig::default();
     cfg.cache.max_entries = 0;
-    cfg.provider.openrouter.timeout_secs = 180;
     let live = matches!(mode, CassetteMode::Record { .. });
+    // A stalled live call is retried sooner than it would finish; replay never waits.
+    cfg.provider.openrouter.timeout_secs = if live { LIVE_TIMEOUT_SECS } else { 180 };
     let inner: Arc<dyn ModelProvider> = Arc::new(
         OpenRouterProvider::new(cfg.provider.openrouter.clone())
             .unwrap_or_else(|e| die(&e.to_string())),
@@ -409,7 +414,7 @@ async fn run_docs(
                 (d.id.clone(), res)
             }
         })
-        .buffered(if live { 3 } else { PARALLEL_DOCS })
+        .buffered(if live { LIVE_PARALLEL_DOCS } else { PARALLEL_DOCS })
         .collect()
         .await;
     let usage = provider.take_usage();
@@ -540,6 +545,7 @@ pub async fn run(raw: &[String]) {
     // benchmark's cassettes (the same run the README's public table reports).
     let reference = {
         let opts = ExtractionOptions {
+            base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,
             extraction_strategy: m.reference.strategy.clone(),
@@ -596,6 +602,7 @@ pub async fn run(raw: &[String]) {
     for v in &m.variants {
         let schema = load_schema(&base.join(&v.schema));
         let opts = ExtractionOptions {
+            base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,
             extraction_strategy: PROBE.to_string(),

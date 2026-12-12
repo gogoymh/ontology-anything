@@ -1,0 +1,13 @@
+{
+  "key": "3109a10ca98f32a0aa84267b5dd0fb5a01abcbca2f8b9cdaf94a2182a8fc24d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "de2b72d7ad3c2acd1911c387b52ddfd64f37bfdf195984d8cfb4e47906c9004e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Horacio Salinas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Horacio Salinas\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Inti-Illimani\",\"properties\":{},\"aliases\":[],\"evidence\":\"gruppo cileno Inti-Illimani\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"cileno\",\"properties\":{},\"aliases\":[],\"evidence\":\"cileno\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1260,
+  "cached_tokens": 0,
+  "completion_tokens": 174,
+  "latency_ms": 62104,
+  "reported_cost_usd": 0.001152,
+  "recorded_at": "2026-12-12T01:15:05.782916+00:00"
+}

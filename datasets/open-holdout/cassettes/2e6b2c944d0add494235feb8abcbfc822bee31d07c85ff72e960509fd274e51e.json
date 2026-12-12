@@ -1,0 +1,13 @@
+{
+  "key": "2e6b2c944d0add494235feb8abcbfc822bee31d07c85ff72e960509fd274e51e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "89a4b51ad769d281fb00b3d1037e5a0aafe6156eec2c6bc4c4bed4feb1f5681c",
+  "content": "Reasoning:\n- Entities: Uhuru Gardens Memorial Park (Organization/Park), Nairobi (Location), Kenya (Location), British Empire (Organization), Colony of Kenya (Location), Kikuyu (Location/People), Jomo Kenyatta (Person).\n- \"It\" in S3 and S8 refers to Uhuru Gardens Memorial Park.\n- Jomo Kenyatta is the first president of Kenya, implying CITIZEN_OF and WORKS_FOR (as head of state).\n- Geographic containment: Nairobi is in Kenya; Uhuru Gardens Memorial Park is in Nairobi and Kenya.\n- \"Kenyan\" in S9 is a demonym for Kenya.\n\nOutput:\nE|Organization|Uhuru Gardens Memorial Park\nE|Location|Nairobi\nE|Location|Kenya; Kenyan\nE|Organization|British Empire\nE|Location|Colony of Kenya\nE|Location|Kikuyu\nE|Person|Jomo Kenyatta\nR|LOCATED_IN|Uhuru Gardens Memorial Park|Nairobi\nR|LOCATED_IN|Uhuru Gardens Memorial Park|Kenya\nR|WITHIN|Nairobi|Kenya\nR|WITHIN|Colony of Kenya|British Empire\nR|CITIZEN_OF|Jomo Kenyatta|Kenya\nR|WORKS_FOR|Jomo Kenyatta|Kenya",
+  "prompt_tokens": 1184,
+  "cached_tokens": 0,
+  "completion_tokens": 274,
+  "latency_ms": 2744,
+  "reported_cost_usd": 0.001414,
+  "recorded_at": "2026-12-11T23:47:04.620543+00:00"
+}

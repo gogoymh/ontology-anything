@@ -1,0 +1,13 @@
+{
+  "key": "63c0667d3c9ccd724744728913ba181628b78c0dd81fb553919196020029f966",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3bcabdfd8a3d4fc3aada5d2864c5aeb029b96ff78b33094e9ef86970ecbc55bf",
+  "content": "Reasoning: Spice Girls is a named band (Organization). Piccadilly Theatre is a venue (Organization) located in the West End (Location).\n\nOutput:\nE|Organization|Spice Girls\nE|Organization|Piccadilly Theatre\nE|Location|West End\nR|LOCATED_IN|Piccadilly Theatre|West End",
+  "prompt_tokens": 1014,
+  "cached_tokens": 0,
+  "completion_tokens": 69,
+  "latency_ms": 1556,
+  "reported_cost_usd": 0.000714,
+  "recorded_at": "2026-12-11T23:52:44.208626+00:00"
+}

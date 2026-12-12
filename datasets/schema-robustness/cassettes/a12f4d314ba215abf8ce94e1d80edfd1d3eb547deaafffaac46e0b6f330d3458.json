@@ -1,0 +1,13 @@
+{
+  "key": "a12f4d314ba215abf8ce94e1d80edfd1d3eb547deaafffaac46e0b6f330d3458",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "44399e044797ef4371cd15ed1a8f529be8246c7744ece3a8e8d344da35d145e6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수는\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"경부고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"경부고속도로\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨가\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"died_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1455,
+  "cached_tokens": 0,
+  "completion_tokens": 289,
+  "latency_ms": 2380,
+  "reported_cost_usd": 0.0015945,
+  "recorded_at": "2026-12-12T01:29:52.072055+00:00"
+}

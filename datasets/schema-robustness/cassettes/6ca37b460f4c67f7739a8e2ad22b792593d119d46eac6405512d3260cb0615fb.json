@@ -1,0 +1,13 @@
+{
+  "key": "6ca37b460f4c67f7739a8e2ad22b792593d119d46eac6405512d3260cb0615fb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9fcf23e5b4e920a9c7d62f48473a095a47d6d8e79fed0fb45cbaa423cd8896dc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Mikolov\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mikolov\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"CVPR\",\"properties\":{},\"aliases\":[],\"evidence\":\"CVPR\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"International Conference on Computer Vision\",\"properties\":{},\"aliases\":[\"ICCV\"],\"evidence\":\"International Conference on Computer Vision (ICCV)\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Scheinman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Scheinman\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Unimation\",\"properties\":{},\"aliases\":[],\"evidence\":\"Unimation\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"General Motors\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Motors\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1230,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 2264,
+  "reported_cost_usd": 0.001218,
+  "recorded_at": "2026-12-12T01:44:03.136800+00:00"
+}

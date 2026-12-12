@@ -1,0 +1,13 @@
+{
+  "key": "86ef80cd8edc40cf3f22fefbd77b2bc93185ece6ed4bd7536ebc591e444c4c71",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "273bc9866401ee661290691060b99cc1f9ddca655aa71b1a97464d730fededed",
+  "content": "Reasoning: United States is a Location. Veterans of Foreign Wars and American Legion are Organizations with parenthetical acronyms (VFW, AL) extracted as separate entities. No explicit WORKS_FOR or LOCATED_IN relations are stated for specific individuals or headquarters.\n\nOutput:\nE|Location|United States\nE|Organization|Veterans of Foreign Wars\nE|Organization|VFW\nE|Organization|American Legion\nE|Organization|AL",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 93,
+  "latency_ms": 1619,
+  "reported_cost_usd": 0.000778,
+  "recorded_at": "2026-12-10T12:10:45.249846+00:00"
+}

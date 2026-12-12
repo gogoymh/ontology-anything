@@ -1,0 +1,13 @@
+{
+  "key": "407c119c829e616b3066d8e11a755bd569a676d1cba132b574d0e47c2f5c0b13",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4b77ee5e7ec9f2dfa3149a19d747a6f9a3a261a7ef91cefaba6d10d166580873",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Latourell Falls\",\"properties\":{},\"aliases\":[],\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Columbia River Gorge\",\"properties\":{},\"aliases\":[],\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"미국\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"in the U.S. state of Oregon\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"오리건\",\"properties\":{},\"aliases\":[\"Oregon\"],\"evidence\":\"in the U.S. state of Oregon\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Guy W. Talbot State Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"within Guy W. Talbot State Park\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge\"},{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Latourell Falls is a waterfall along the Columbia River Gorge in the U.S. state of Oregon\"},{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Latourell Falls... within Guy W. Talbot State Park\"},{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"in the U.S. state of Oregon\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"evidence\":\"Columbia River Gorge in the U.S. state of Oregon\"}]}",
+  "prompt_tokens": 1416,
+  "cached_tokens": 0,
+  "completion_tokens": 380,
+  "latency_ms": 3869,
+  "reported_cost_usd": 0.001848,
+  "recorded_at": "2026-12-12T01:17:14.279194+00:00"
+}

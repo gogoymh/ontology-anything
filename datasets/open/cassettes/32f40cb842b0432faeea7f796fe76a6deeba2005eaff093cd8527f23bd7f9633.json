@@ -1,0 +1,13 @@
+{
+  "key": "32f40cb842b0432faeea7f796fe76a6deeba2005eaff093cd8527f23bd7f9633",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1d28ac068f7fab66768e54b4f5f573c9432e10afcf103af8bc4ab700385519dc",
+  "content": "Reasoning:\n- Entities: Korean (Location/demonym), South Korean (Location/demonym), South Korea (Location), Kang Won-yong (Person), Kim Won-yong (Person), Wonyong Sung (Person), Jung Won-yong (Person).\n- Geographic containment: South Korea and South Korean are distinct entities per instructions; South Korean is a demonym for South Korea.\n- Person attributes: All listed individuals are identified as South Korean, implying citizenship and/or location.\n- Note: \"Won-yong\" is a name, not a Person entity itself in the context of S1-S4.\n\nOutput:\nE|Location|Korean\nE|Location|South Korean\nE|Location|South Korea\nE|Person|Kang Won-yong\nE|Person|Kim Won-yong\nE|Person|Wonyong Sung\nE|Person|Jung Won-yong\nR|CITIZEN_OF|Kang Won-yong|South Korean\nR|CITIZEN_OF|Kim Won-yong|South Korean\nR|CITIZEN_OF|Wonyong Sung|South Korean\nR|CITIZEN_OF|Jung Won-yong|South Korean",
+  "prompt_tokens": 1146,
+  "cached_tokens": 0,
+  "completion_tokens": 253,
+  "latency_ms": 2836,
+  "reported_cost_usd": 0.001332,
+  "recorded_at": "2026-12-10T12:18:09.696634+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3ee71840e82bb9c81b4e471caa5b8d38377cf49b8586a05dae2e93b250404cab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a6e289d6108471ef494161ca1c140eaa5766e12f3c237f81f0897b7cb58bb825",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Cristian Godoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristian Godoy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"San Nicolás\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Nicolás\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Buenos Aires\",\"properties\":{},\"aliases\":[],\"evidence\":\"Buenos Aires\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Talleres (RdE)\",\"properties\":{},\"aliases\":[],\"evidence\":\"Talleres (RdE)\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }  ,{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  }  ,{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}  }  ,{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}  }  ,{\"type\":\"EMPLOYS\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}  }]}",
+  "prompt_tokens": 1264,
+  "cached_tokens": 0,
+  "completion_tokens": 284,
+  "latency_ms": 2761,
+  "reported_cost_usd": 0.001484,
+  "recorded_at": "2026-12-12T02:17:29.599386+00:00"
+}

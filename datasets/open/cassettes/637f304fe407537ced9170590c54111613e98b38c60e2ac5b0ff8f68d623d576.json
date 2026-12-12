@@ -1,0 +1,13 @@
+{
+  "key": "637f304fe407537ced9170590c54111613e98b38c60e2ac5b0ff8f68d623d576",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "61014f287e73501ccdadcc0fd5bce5c4c33a052cfddf9ec02af4fe132b83a52b",
+  "content": "-E|E1\n+E|n1|Person|Emperor of Japan|s1\n+E|n2|Person|Meiji|s2,s3,s6|alias=the Emperor\n+R|CITIZEN_OF|n1|E2\n+R|CITIZEN_OF|n2|E2\n+R|CITIZEN_OF|E8|E2\n+R|CITIZEN_OF|E9|E2\n+R|WORKS_FOR|E6|E2\n+R|LOCATED_IN|E6|E2\n+R|WITHIN|E5|E2\n+R|WITHIN|E4|E2\n+R|WITHIN|E7|E2\n-R|R1",
+  "prompt_tokens": 1414,
+  "cached_tokens": 0,
+  "completion_tokens": 175,
+  "latency_ms": 2059,
+  "reported_cost_usd": 0.001232,
+  "recorded_at": "2026-12-09T15:01:32.485289+00:00"
+}

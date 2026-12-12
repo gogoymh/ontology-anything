@@ -1,0 +1,13 @@
+{
+  "key": "1d6af9f1389bee2bce3c8cc3f4b36912417227afbb6c952f6f310195563bca01",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eb23d196d96d75e5705152b6ad1fe19e19080321d36910a498f1784eb2449299",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Google LLC\",\"properties\":{},\"aliases\":[],\"evidence\":\"US-amerikanischen Unternehmen Google LLC\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"US-amerikanischen\",\"properties\":{},\"aliases\":[],\"evidence\":\"US-amerikanischen\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"US-amerikanischen Unternehmen Google LLC\"}]}",
+  "prompt_tokens": 1305,
+  "cached_tokens": 0,
+  "completion_tokens": 100,
+  "latency_ms": 1803,
+  "reported_cost_usd": 0.0009525,
+  "recorded_at": "2026-12-12T01:24:18.673476+00:00"
+}

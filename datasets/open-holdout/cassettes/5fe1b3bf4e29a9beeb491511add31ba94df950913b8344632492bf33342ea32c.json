@@ -1,0 +1,13 @@
+{
+  "key": "5fe1b3bf4e29a9beeb491511add31ba94df950913b8344632492bf33342ea32c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "12d8e3ae55f51f68a53a5c7c42e747a9914c3eef3c622e095e0ce20bff109556",
+  "content": "Reasoning: Fini and Ignazio La Russa are Persons. Forza Italia and The People of Freedom are Organizations with parenthetical acronyms (FI, PdL). The merger makes FI a constituent part of PdL.\n\nOutput:\nE|Person|Fini\nE|Person|Ignazio La Russa\nE|Organization|Forza Italia\nE|Organization|FI\nE|Organization|The People of Freedom\nE|Organization|PdL\nR|SUBSIDIARY_OF|Forza Italia|The People of Freedom\nR|WORKS_FOR|Ignazio La Russa|The People of Freedom",
+  "prompt_tokens": 983,
+  "cached_tokens": 0,
+  "completion_tokens": 129,
+  "latency_ms": 1873,
+  "reported_cost_usd": 0.0008785,
+  "recorded_at": "2026-12-11T23:51:44.700639+00:00"
+}

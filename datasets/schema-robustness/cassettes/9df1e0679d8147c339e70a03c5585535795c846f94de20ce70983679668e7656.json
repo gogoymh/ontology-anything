@@ -1,0 +1,13 @@
+{
+  "key": "9df1e0679d8147c339e70a03c5585535795c846f94de20ce70983679668e7656",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b0d57258299714f4807fd1e49aa0ce197b11102abf718b77ad01105602b182b9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Don Quixote\",\"properties\":{},\"aliases\":[],\"evidence\":\"popular novels, such as Don Quixote\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Robinson Crusoe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Robinson Crusoe\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Kim Stanley Robinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kim Stanley Robinson\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"The Years of Rice and Salt\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Years of Rice and Salt (2002)\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Europe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Europe\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"H. G. Wells\",\"properties\":{},\"aliases\":[],\"evidence\":\"H. G. Wells\"},{\"id\":\"e7\",\"type\":\"CreativeWork\",\"name\":\"Growth of the Soil\",\"properties\":{},\"aliases\":[],\"evidence\":\"Growth of the Soil (1917)\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Hamsun\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamsun\"},{\"id\":\"e9\",\"type\":\"Event\",\"name\":\"Nobel Prize in Literature\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nobel Prize in Literature\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"C. S. Lewis\",\"properties\":{},\"aliases\":[],\"evidence\":\"C. S. Lewis\"},{\"id\":\"e11\",\"type\":\"CreativeWork\",\"name\":\"Draumkvedet\",\"properties\":{},\"aliases\":[],\"evidence\":\"Draumkvedet (1905)\"},{\"id\":\"e12\",\"type\":\"CreativeWork\",\"name\":\"Poetic Edda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Poetic Edda (1908)\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}  }]}",
+  "prompt_tokens": 1607,
+  "cached_tokens": 0,
+  "completion_tokens": 456,
+  "latency_ms": 3539,
+  "reported_cost_usd": 0.0021715,
+  "recorded_at": "2026-12-12T01:54:28.387366+00:00"
+}

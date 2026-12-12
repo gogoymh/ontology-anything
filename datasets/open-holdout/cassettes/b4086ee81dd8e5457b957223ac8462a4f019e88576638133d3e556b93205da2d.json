@@ -1,0 +1,13 @@
+{
+  "key": "b4086ee81dd8e5457b957223ac8462a4f019e88576638133d3e556b93205da2d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "df4767ac478e1867ccd8a339328edd25d879c61eb7a5a9df72c089e68d46ff18",
+  "content": "Reasoning:\n- Entities: Gearbox Software (Organization), 2 K Games (Organization), 2 K Australia (Organization), Telltale Games (Organization), Lionsgate (Organization).\n- 2 K Australia is a subsidiary of 2 K Games (implied by naming and publishing context).\n- Gearbox Software and 2 K Games are the primary creators/publishers of the series mentioned in S1.\n- Telltale Games is the developer of the spin-off mentioned in S4.\n- Lionsgate is the organization developing the film adaptation in S7.\n\nOutput:\nE|Organization|Gearbox Software\nE|Organization|2 K Games\nE|Organization|2 K Australia\nE|Organization|Telltale Games\nE|Organization|Lionsgate\nR|SUBSIDIARY_OF|2 K Australia|2 K Games",
+  "prompt_tokens": 1159,
+  "cached_tokens": 0,
+  "completion_tokens": 181,
+  "latency_ms": 2048,
+  "reported_cost_usd": 0.0011225,
+  "recorded_at": "2026-12-11T23:48:20.914213+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "827ae4227ad9249579977985f50746d2fd5d4f9fb45bc72ed455919e5209fc9f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4bab50a6622eddfb4cc7f86eb15a65415590b17cbac344c9d8d165a095a60c99",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"subsidiary_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall) at the University of Chicago\"},{\"type\":\"subsidiary_of\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"It is located in Chicago's Hyde Park community\"},{\"type\":\"within\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"works_for\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"}]}",
+  "prompt_tokens": 1345,
+  "cached_tokens": 0,
+  "completion_tokens": 389,
+  "latency_ms": 2968,
+  "reported_cost_usd": 0.0018395,
+  "recorded_at": "2026-12-12T01:28:48.174789+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "6f58ccc48f831bce5cca39ed24431f1350cbf368f911d98edcf9369ac408be25",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ccd368dcad509927365e9f7f24975d5157003d344608398997fbda4815e3ce0d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Robert William Taylor\",\"properties\":{},\"aliases\":[\"Bob Taylor\"],\"evidence\":\"Robert William Taylor (February 10, 1932   – April 13, 2017), known as Bob Taylor\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"was an American Internet pioneer\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"ARPA's Information Processing Techniques Office\",\"properties\":{},\"aliases\":[],\"evidence\":\"ARPA's Information Processing Techniques Office\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Xerox PARC's Computer Science Laboratory\",\"properties\":{},\"aliases\":[],\"evidence\":\"Xerox PARC's Computer Science Laboratory\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Digital Equipment Corporation's Systems Research Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"Digital Equipment Corporation's Systems Research Center\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Severo Ornstein\",\"properties\":{},\"aliases\":[],\"evidence\":\"Severo Ornstein\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Leslie Berlin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Leslie Berlin\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"EMPLOYS\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{  }  }, {\"type\":\"FOUNDED\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{  }  }, {\"type\":\"FOUNDED\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{  }  }]}",
+  "prompt_tokens": 1494,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 4027,
+  "reported_cost_usd": 0.001878,
+  "recorded_at": "2026-12-12T02:07:18.183254+00:00"
+}

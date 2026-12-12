@@ -1,0 +1,13 @@
+{
+  "key": "414966df12a542debd6d8b86e4997294810b9198b2e9e6736512a970207d9e05",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8ba9401b570a7ab23c6b687c7c4049d71a8281ecc3577ac918bab0d6242743e7",
+  "content": "E|e1|Organization|Johns Hopkins Carey Business School|s1,s2,s3,s4,s6|alias=Carey Business School;JHUCarey;Carey\nE|e2|Organization|Johns Hopkins University|s1,s2,s4,s6\nE|e3|Location|Baltimore|s1\nE|e4|Location|Maryland|s1\nE|e5|Organization|Maryland Institute College of Art|s2\nE|e6|Organization|Association to Advance Collegiate Schools of Business|s3|alias=AACSB\nE|e7|Person|James Carey|s4\nE|e8|Person|Johns Hopkins|s4\nE|e9|Organization|Johns Hopkins Hospital|s4\nE|e10|Organization|Gilman School|s4\nE|e11|Person|William P. Carey|s5,s6\nR|SUBSIDIARY_OF|e1|e2|s1\nR|LOCATED_IN|e1|e3|s1\nR|LOCATED_IN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|FOUNDED_BY|e2|e8|s4\nR|FOUNDED_BY|e9|e8|s4\nR|FOUNDED_BY|e10|e7|s4\nR|FOUNDED_BY|e1|e11|s6",
+  "prompt_tokens": 1664,
+  "cached_tokens": 0,
+  "completion_tokens": 334,
+  "latency_ms": 3376,
+  "reported_cost_usd": 0.001834,
+  "recorded_at": "2026-12-09T15:00:45.532590+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "53e7bb0576adf6112c24ac0a3352bea3b4cf29c305b188c528803af65608f53d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6e633ec96a99a21491e3c4be1c3de30124688af0ac2d9a80c7d072ccaffb52a0",
+  "content": "Reasoning:\n- Entities: Howards Alias (Organization/Band), Household Name Records (Organization), Nicholas Horne (Person), UK (Location), Chronic Fatigue (Person).\n- Nicholas Horne is a member of Howards Alias (S4).\n- Chronic Fatigue is identified as a UK artist (S7), implying citizenship/nationality.\n- Household Name Records released the album for the band; however, no specific location for the label is mentioned in the text.\n\nOutput:\nE|Organization|Howards Alias\nE|Organization|Household Name Records\nE|Person|Nicholas Horne\nE|Location|UK\nE|Person|Chronic Fatigue\nR|WORKS_FOR|Nicholas Horne|Howards Alias\nR|CITIZEN_OF|Chronic Fatigue|UK",
+  "prompt_tokens": 1144,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 2137,
+  "reported_cost_usd": 0.001052,
+  "recorded_at": "2026-12-11T23:47:22.725162+00:00"
+}

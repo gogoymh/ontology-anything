@@ -1,0 +1,13 @@
+{
+  "key": "908b1f233d8905143a996f387749faf8bac471df864cfadb2b4a92a87146f548",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cf41d04796fab9a044b1cfe5258394b6e1af7539199fc9b66e70ba10a0ee6d2b",
+  "content": "+R|LOCATED_IN|E1|E2|s1,s2,s3\n+E|n1|Location|Latin|s3\n+E|n2|Organization|VivoTab|s1,s4\n+E|n3|Organization|VivoTab RT|s4,s7\n+E|n4|Organization|VivoTab RT 3 G|s4\n+E|n5|Organization|VivoTab RT LTE|s4\n+E|n6|Organization|VivoTab Smart|s4\n+E|n7|Organization|VivoTab Note 8|s4,s5\n+E|n8|Organization|Asus WebStorage|s5\n+R|SUBSIDIARY_OF|n2|E1|s1\n+R|SUBSIDIARY_OF|n3|E1|s1,s4\n+R|SUBSIDIARY_OF|n4|E1|s1,s4\n+R|SUBSIDIARY_OF|n5|E1|s1,s4\n+R|SUBSIDIARY_OF|n6|E1|s1,s4\n+R|SUBSIDIARY_OF|n7|E1|s1,s4\n+R|SUBSIDIARY_OF|n8|E1|s5",
+  "prompt_tokens": 1228,
+  "cached_tokens": 0,
+  "completion_tokens": 296,
+  "latency_ms": 2608,
+  "reported_cost_usd": 0.001502,
+  "recorded_at": "2026-12-11T23:49:04.459981+00:00"
+}

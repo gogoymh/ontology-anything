@@ -1,0 +1,13 @@
+{
+  "key": "cd1abd0eeae74b050cd3677b136a0c98e96038f961d96cf7017b709929306b25",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "512fd27d10fa4d3f92b0d30fcee2a9d619751caf1927c60378a78a50d494510e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Microsoft Edge\",\"properties\":{},\"aliases\":[\"Edge\"],\"evidence\":\"Microsoft Edge est un navigateur web propriétaire\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Microsoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"développé par la société américaine Microsoft\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"américaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"société américaine\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"Chromium\",\"properties\":{},\"aliases\":[],\"evidence\":\"basé sur Chromium\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"Internet Explorer\",\"properties\":{},\"aliases\":[],\"evidence\":\"remplacer Internet Explorer\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"Windows\",\"properties\":{},\"aliases\":[],\"evidence\":\"installé par défaut avec Windows\"},{\"id\":\"e7\",\"type\":\"Product\",\"name\":\"MacOS\",\"properties\":{},\"aliases\":[],\"evidence\":\"disponible également sur MacOS\"},{\"id\":\"e8\",\"type\":\"Product\",\"name\":\"Android\",\"properties\":{},\"aliases\":[],\"evidence\":\"versions Android\"},{\"id\":\"e9\",\"type\":\"Product\",\"name\":\"IOS\",\"properties\":{},\"aliases\":[],\"evidence\":\"versions Android et IOS\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{      \n      }      \n    }    \n  ]  \n}",
+  "prompt_tokens": 1496,
+  "cached_tokens": 0,
+  "completion_tokens": 300,
+  "latency_ms": 3210,
+  "reported_cost_usd": 0.001648,
+  "recorded_at": "2026-12-12T01:58:48.273544+00:00"
+}

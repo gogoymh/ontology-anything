@@ -1,0 +1,13 @@
+{
+  "key": "0d95d10cc27ab20da8d8960dbdebc158a9609533d70c317694ce4b9cae3b5eb5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a4b31e926e3ccf14180a15fc99593827a8d98a2e5c66a8b4e9dda0c6ea259240",
+  "content": "Reasoning: Stalin is the leader of the NKVD (WORKS_FOR); the NKVD is an organization of the Soviet Union (LOCATED_IN); Konovalets is the leader of the OUN (WORKS_FOR); Klement is the secretary of the Fourth International (WORKS_FOR); POUM is an acronym for the Workers' Party of Marxist Unification (not a subsidiary); the POUM operates in Catalonia (LOCATED_IN).\n\nOutput:\nR|WORKS_FOR|E1|E2\nR|LOCATED_IN|E2|E3\nR|WORKS_FOR|E5|E4\nR|WORKS_FOR|E8|E7\nR|LOCATED_IN|E10|E11\nR|LOCATED_IN|E13|E11",
+  "prompt_tokens": 1278,
+  "cached_tokens": 0,
+  "completion_tokens": 174,
+  "latency_ms": 1854,
+  "reported_cost_usd": 0.001161,
+  "recorded_at": "2026-12-11T23:51:47.130263+00:00"
+}

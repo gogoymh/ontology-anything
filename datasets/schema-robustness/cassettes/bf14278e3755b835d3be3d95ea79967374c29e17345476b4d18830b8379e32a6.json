@@ -1,0 +1,13 @@
+{
+  "key": "bf14278e3755b835d3be3d95ea79967374c29e17345476b4d18830b8379e32a6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "adcce67e9a9fb35c0e8f70960bd810bb76c02defceb7205c65c732f9bce4f65e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典学院（瑞典语：）由瑞典国王古斯塔夫三世于1786年创立\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"古斯塔夫三世\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典国王古斯塔夫三世于1786年创立\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"瑞典\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典国王古斯塔夫三世\"}],\"relations\":[{\"type\":\"founded_by\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1259,
+  "cached_tokens": 0,
+  "completion_tokens": 159,
+  "latency_ms": 2197,
+  "reported_cost_usd": 0.0011065,
+  "recorded_at": "2026-12-12T01:37:29.476228+00:00"
+}

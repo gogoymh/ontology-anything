@@ -1,0 +1,13 @@
+{
+  "key": "d0e29fc2f993fd937c6736c2d17afb6901ea33909849178f4d67a88703d4fd3a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8424e3940d33bfe532c63851141c4863ae1bf279233f1703732490fca1bf0ace",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ticino\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Monte Ceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monte Ceneri\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"río Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"río Ticino\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Bellinzona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bellinzona\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Locarno\",\"properties\":{},\"aliases\":[],\"evidence\":\"Locarno\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Sopraceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sopraceneri\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Lugano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lugano\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Mendrisio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mendrisio\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Chiasso\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chiasso\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Sottoceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sottoceneri\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Bellinzona\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Locarno\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye Lugano\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Mendrisio\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... Chiasso\"}]}",
+  "prompt_tokens": 1519,
+  "cached_tokens": 0,
+  "completion_tokens": 440,
+  "latency_ms": 4402,
+  "reported_cost_usd": 0.0020795,
+  "recorded_at": "2026-12-12T01:56:38.573959+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5b50fcace5af4dc9c0df7a5a8cc85886b99997d96e9b0fa32f562455f8610b92",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "57fa900854c92ba164b54c49eeeedbd0228669a6abfa7c7909386354da42827e",
+  "content": "E|e1|Location|Rialto|s1,s4,s11\nE|e2|Location|Venice|s1,s3,s10\nE|e3|Organization|Church of San Giacomo di Rialto|s1\nE|e4|Person|Pietro da Salò|s2\nE|e5|Person|Stefano Magno|s3\nE|e6|Location|Pietra del Bando|s3\nE|e7|Location|Piazza San Marco|s3,s4\nE|e8|Location|Rome|s7,s9\nE|e9|Location|Republic of Venice|s10\nE|e10|Person|Paul V|s10\nE|e11|Person|Baronio|s10\nE|e12|Person|Bellarmino|s10\nE|e13|Person|Launcelot Gobbo|s11\nE|e14|Person|Old Gobbo|s11\nE|e15|Person|William Shakespeare|s11\nR|WITHIN|e1|e2|s1\nR|LOCATED_IN|e3|e1|s1\nR|WITHIN|e6|e2|s3\nR|WITHIN|e7|e2|s3\nR|WITHIN|e1|e9|s1,s10",
+  "prompt_tokens": 1887,
+  "cached_tokens": 0,
+  "completion_tokens": 326,
+  "latency_ms": 2933,
+  "reported_cost_usd": 0.0019215,
+  "recorded_at": "2026-12-11T23:48:15.197534+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "606c1ab102084de2bf6267af62a78d3e5ded8602ca162d2166b058537cab6c5f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "073aa77b22cc2ebc3270a8cb33d2a4a5ca4f26b81f3ccc367ce3198b07f0818b",
+  "content": "Reasoning:\nThe sentence lists several individuals and the musical groups they were members of. Each person is a Person entity and each band is an Organization entity. The \"from\" indicates a membership relation (WORKS_FOR).\n\nOutput:\nE|Person|Michael Jackson\nE|Organization|The Jackson 5\nE|Person|Donny Osmond\nE|Organization|The Osmonds\nE|Person|Ricky Martin\nE|Organization|Menudo\nE|Person|Justin Timberlake\nE|Organization|* NSYNC\nE|Person|Ronan Keating\nE|Organization|Boyzone\nR|WORKS_FOR|Michael Jackson|The Jackson 5\nR|WORKS_FOR|Donny Osmond|The Osmonds\nR|WORKS_FOR|Ricky Martin|Menudo\nR|WORKS_FOR|Justin Timberlake|* NSYNC\nR|WORKS_FOR|Ronan Keating|Boyzone",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 2125,
+  "reported_cost_usd": 0.0010745,
+  "recorded_at": "2026-12-11T23:52:39.906328+00:00"
+}

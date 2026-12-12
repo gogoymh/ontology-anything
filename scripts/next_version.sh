@@ -2,7 +2,9 @@
 # Ships the next extraction-strategy version, and only a better one.
 #
 # A candidate (say grounded_v13) becomes the default only when it beats the current default
-# on the public benchmarks (datasets/open: Re-DocRED + KLUE-NER + CrossRE + RED-FM).
+# on the dev split of the public benchmarks (datasets/open/dev, 150 documents of Re-DocRED +
+# KLUE-NER + CrossRE + RED-FM). The test split is what the README reports and never decides
+# a promotion; datasets/open-holdout checks that the test numbers still generalize.
 # Winning means a strictly higher mean per-category F1, no category F1 lower, and no more
 # unsupported facts. See `gate` in src/bin/ontology_bench/gold_suite.rs.
 #
@@ -53,7 +55,7 @@ cmd_gate() {
   build
   local args=(--gate --candidate "$candidate")
   [[ -n "$incumbent" ]] && args+=(--incumbent "$incumbent")
-  log "gate: $candidate vs ${incumbent:-$(default_strategy)} on the public benchmarks (datasets/open)"
+  log "gate: $candidate vs ${incumbent:-$(default_strategy)} on the dev split of the public benchmarks (datasets/open/dev)"
   "$bench" "${args[@]}"
 }
 
@@ -63,7 +65,7 @@ cmd_promote() {
   [[ "$candidate" != "$current" ]] || die "$candidate is already the default"
   grep -q "\"$candidate\"" src/bin/ontology_bench/gold_suite.rs ||
     die "$candidate is not in COMPARE_STRATEGIES (src/bin/ontology_bench/gold_suite.rs)"
-  cmd_gate "$candidate" "$current" || die "rejected: $candidate does not beat $current on the public benchmarks; the default stays $current"
+  cmd_gate "$candidate" "$current" || die "rejected: $candidate does not beat $current on the dev split of the public benchmarks; the default stays $current"
   log "promote: default $current -> $candidate"
   sed -i.bak "s/^pub const DEFAULT_STRATEGY: &str = \"$current\";/pub const DEFAULT_STRATEGY: \&str = \"$candidate\";/" "$registry"
   rm -f "$registry.bak"

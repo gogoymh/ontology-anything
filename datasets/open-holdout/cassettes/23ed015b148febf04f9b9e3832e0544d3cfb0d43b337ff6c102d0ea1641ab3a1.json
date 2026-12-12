@@ -1,0 +1,13 @@
+{
+  "key": "23ed015b148febf04f9b9e3832e0544d3cfb0d43b337ff6c102d0ea1641ab3a1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f5cded9fbc499517b321612a7c6715fa6ce7e65a4e5f77813aaaf609d5782477",
+  "content": "Reasoning: 'H&M'은 기업명이므로 Organization이며, '샤넬'은 패션 브랜드(기업)이므로 Organization입니다. '칼 라거펠트'는 인명이므로 Person이며 뒤의 직함 '수석 디자이너'는 제외합니다.\nOutput:\nE|Organization|H&M\nE|Organization|샤넬\nE|Person|칼 라거펠트",
+  "prompt_tokens": 773,
+  "cached_tokens": 0,
+  "completion_tokens": 87,
+  "latency_ms": 1846,
+  "reported_cost_usd": 0.0006475,
+  "recorded_at": "2026-12-11T23:50:03.163568+00:00"
+}

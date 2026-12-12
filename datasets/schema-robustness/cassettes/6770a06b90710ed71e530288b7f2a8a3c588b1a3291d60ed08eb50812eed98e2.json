@@ -1,0 +1,13 @@
+{
+  "key": "6770a06b90710ed71e530288b7f2a8a3c588b1a3291d60ed08eb50812eed98e2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "14e01a38ccb3262f3fc9b95efe4353eaa0dd789c1fdaf07079b89f2a5a3c7894",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Shneur Zalman of Liady\",\"properties\":{},\"aliases\":[\"Shneur Zalman Baruchovitch\",\"RaShaZ\",\"Alter Rebbe\",\"Admor HaZaken\",\"Rabbenu HaZaken\",\"Rabbenu HaGadol\",\"GRaZ\",\"Rav\",\"Baal HaTanya\"],\"evidence\":\"Shneur Zalman of Liady (, September 4, 1745 – December 15, 1812 O.S. / 18 Elul 5505 – 24 Tevet 5573), was an Orthodox rabbi and the founder and first Rebbe of Chabad\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Chabad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chabad, a branch of Hasidic Judaism\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Liadi\",\"properties\":{},\"aliases\":[],\"evidence\":\"then based in Liadi in the Russian Empire\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Russian Empire\",\"properties\":{},\"aliases\":[],\"evidence\":\"then based in Liadi in the Russian Empire\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Baruch\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baruchovitch being the Russian patronymic from his father Baruch\"}],\"relations\":[{\"type\":\"FOUNDED_BY\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1350,
+  "cached_tokens": 0,
+  "completion_tokens": 392,
+  "latency_ms": 3105,
+  "reported_cost_usd": 0.001851,
+  "recorded_at": "2026-12-12T01:38:51.359531+00:00"
+}

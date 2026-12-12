@@ -1,0 +1,13 @@
+{
+  "key": "0812a30195448ab596145cd4df09706b535324a7d60d58b38740bf857b4bfa1c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c8be3f10037f630911d053900e1d0ec5caf851e918b19fe988d201cf42dc6da1",
+  "content": "E|e1|Person|Emperor|s1,s2,s3\nE|e2|Location|Japan|s1\nE|e3|Location|Edo castle|s3|alias=Tokyo Imperial Palace\nE|e4|Location|Tokyo|s3,s6\nE|e5|Location|Kyoto Imperial Palace|s3,s5,s7\nE|e6|Organization|Imperial Household Agency|s4\nE|e7|Location|Heian-kyō|s5\nE|e8|Person|Taishō|s7\nE|e9|Person|Shōwa|s7\nR|CITIZEN_OF|e1|e2|s1\nR|WITHIN|e3|e4|s3\nR|WITHIN|e5|e7|s5\nR|CITIZEN_OF|e8|e2|s7\nR|CITIZEN_OF|e9|e2|s7",
+  "prompt_tokens": 1655,
+  "cached_tokens": 0,
+  "completion_tokens": 223,
+  "latency_ms": 2056,
+  "reported_cost_usd": 0.0014965,
+  "recorded_at": "2026-12-09T15:01:30.424730+00:00"
+}

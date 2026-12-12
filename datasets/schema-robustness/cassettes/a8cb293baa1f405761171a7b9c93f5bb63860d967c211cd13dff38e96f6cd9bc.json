@@ -1,0 +1,13 @@
+{
+  "key": "a8cb293baa1f405761171a7b9c93f5bb63860d967c211cd13dff38e96f6cd9bc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "15f284d760325524320697633e85fd6fc5d8e380d3b735cea42447a5154da983",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"타마로드\",\"properties\":{},\"aliases\":[\"반란\"],\"evidence\":\"'타마로드'(반란)\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"카이로\",\"properties\":{},\"aliases\":[],\"evidence\":\"카이로\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"타흐리르 광장\",\"properties\":{},\"aliases\":[],\"evidence\":\"타흐리르 광장\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"무르시\",\"properties\":{},\"aliases\":[],\"evidence\":\"무르시\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"이재현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이재현\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"CJ\",\"properties\":{},\"aliases\":[],\"evidence\":\"CJ\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"허씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"허씨\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"전 전 청장\",\"properties\":{},\"aliases\":[],\"evidence\":\"전 전 청장\"},{\"id\":\"e9\",\"type\":\"organization\",\"name\":\"사이버의병\",\"properties\":{},\"aliases\":[],\"evidence\":\"사이버의병\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1345,
+  "cached_tokens": 0,
+  "completion_tokens": 292,
+  "latency_ms": 123718,
+  "reported_cost_usd": 0.0015485,
+  "recorded_at": "2026-12-12T01:31:55.385831+00:00"
+}

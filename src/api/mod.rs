@@ -21,7 +21,7 @@ use crate::preprocess::preprocess_parts;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
-use crate::serializer::serialize_ir_bytes_consuming;
+use crate::serializer::serialize_ir_bytes_consuming_with;
 
 pub struct OntologyEngine {
     pub config: EngineConfig,
@@ -199,6 +199,11 @@ impl OntologyEngine {
         } else {
             model_key
         };
+        // JSON-LD under another base IRI is another output.
+        let model_key = match &options.base_iri {
+            Some(b) => format!("{model_key}+base={b}"),
+            None => model_key,
+        };
 
         let cache_key = ContentCache::compute_key(
             &content_hash,
@@ -245,8 +250,9 @@ impl OntologyEngine {
             }
         }
 
+        let watch = Arc::new(crate::provider::TruncationWatch::new(provider));
         let ctx = PipelineContext {
-            provider,
+            provider: watch.clone(),
             ai_semaphore: self.ai_semaphore.clone(),
             metrics: self.metrics.clone(),
             filename,
@@ -264,15 +270,21 @@ impl OntologyEngine {
                 .await?
             {
                 drop(part);
+                let direct_json = mark_cut_off_json(direct_json, watch.cut_off());
                 let serialized = Bytes::from(direct_json);
                 if self.cache.enabled() {
                     self.cache.insert(cache_key, serialized.clone());
                 }
                 return Ok(serialized);
             }
-            let ir = strategy.extract(&part.input, &options, &ctx).await?;
+            let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
+            mark_cut_off(&mut ir, watch.cut_off());
             drop(part);
-            let serialized = Bytes::from(serialize_ir_bytes_consuming(ir, options.output_format));
+            let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
+                ir,
+                options.output_format,
+                options.base_iri.as_deref(),
+            ));
             if self.cache.enabled() {
                 self.cache.insert(cache_key, serialized.clone());
             }
@@ -299,9 +311,14 @@ impl OntologyEngine {
             }
             irs.push(ir);
         }
-        let ir = crate::ir::merge_parts(irs)
+        let mut ir = crate::ir::merge_parts(irs)
             .ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
-        let serialized = Bytes::from(serialize_ir_bytes_consuming(ir, options.output_format));
+        mark_cut_off(&mut ir, watch.cut_off());
+        let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
+            ir,
+            options.output_format,
+            options.base_iri.as_deref(),
+        ));
         if self.cache.enabled() {
             self.cache.insert(cache_key, serialized.clone());
         }
@@ -451,4 +468,36 @@ impl OntologyEngine {
             }
         })
     }
+}
+
+/// Marks a result partial when model replies were cut off at the output token limit.
+fn mark_cut_off(ir: &mut crate::ir::OntologyIR, cut: usize) {
+    if cut > 0 {
+        ir.meta.partial = true;
+        ir.meta
+            .warnings
+            .push(crate::provider::TruncationWatch::warning(cut));
+    }
+}
+
+/// [`mark_cut_off`] for a result a strategy serialized itself.
+fn mark_cut_off_json(json: Vec<u8>, cut: usize) -> Vec<u8> {
+    if cut == 0 {
+        return json;
+    }
+    let Ok(mut v) = serde_json::from_slice::<Value>(&json) else {
+        return json;
+    };
+    if let Some(meta) = v.get_mut("meta").and_then(Value::as_object_mut) {
+        meta.insert("partial".into(), Value::Bool(true));
+        let w = meta
+            .entry("warnings")
+            .or_insert_with(|| Value::Array(Vec::new()));
+        if let Some(a) = w.as_array_mut() {
+            a.push(Value::String(crate::provider::TruncationWatch::warning(
+                cut,
+            )));
+        }
+    }
+    serde_json::to_vec(&v).unwrap_or(json)
 }

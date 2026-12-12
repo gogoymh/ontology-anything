@@ -1,0 +1,13 @@
+{
+  "key": "e176643e92ee765bd1bd7b2433d36ed8e3553618bee23d2f0e3b7e238466f521",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3c0164f65a78cb88f4170e1968eb840deee959ac4fabeb6d89386e1863815c7a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Taiwan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Taiwan\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Republik China\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republik China\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1199,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 1580,
+  "reported_cost_usd": 0.0008425,
+  "recorded_at": "2026-12-12T01:33:22.242245+00:00"
+}

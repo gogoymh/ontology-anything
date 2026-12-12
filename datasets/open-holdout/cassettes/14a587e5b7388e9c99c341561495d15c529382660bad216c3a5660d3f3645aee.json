@@ -1,0 +1,13 @@
+{
+  "key": "14a587e5b7388e9c99c341561495d15c529382660bad216c3a5660d3f3645aee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d9216f02906d3d740c603367f62ea566e894b203dbdaf8e2eacd1e883adb7dc0",
+  "content": "+R|CITIZEN_OF|E7|E8\n+E|n1|Location|France|s4\n+R|WITHIN|E8|n1\n+R|WITHIN|E9|n1\n-R|R1\n+R|CITIZEN_OF|E1|E2\n-R|R3\n+R|CITIZEN_OF|E10|E2",
+  "prompt_tokens": 1381,
+  "cached_tokens": 0,
+  "completion_tokens": 94,
+  "latency_ms": 1709,
+  "reported_cost_usd": 0.0009725,
+  "recorded_at": "2026-12-11T23:48:41.269207+00:00"
+}

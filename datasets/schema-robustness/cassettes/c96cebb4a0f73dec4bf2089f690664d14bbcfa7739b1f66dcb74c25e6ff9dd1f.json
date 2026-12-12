@@ -1,0 +1,13 @@
+{
+  "key": "c96cebb4a0f73dec4bf2089f690664d14bbcfa7739b1f66dcb74c25e6ff9dd1f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8186f8a73bfcbce75612aae749f05c9d0d50ddb4637a352bde35b9e7fcdef7d3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Ubisoft Montreal\",\"properties\":{},\"aliases\":[],\"evidence\":\"Assassin's Creed Unity is an action-adventure video game developed by Ubisoft Montreal\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Ubisoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"published by Ubisoft\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"The story is set in Paris during the French Revolution\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Arno Victor Dorian\",\"properties\":{},\"aliases\":[],\"evidence\":\"the single-player story follows Arno Victor Dorian\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"England\",\"properties\":{},\"aliases\":[],\"evidence\":\"takes place in Victorian England\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Ubisoft Montreal and published by Ubisoft\"}]}",
+  "prompt_tokens": 1591,
+  "cached_tokens": 0,
+  "completion_tokens": 201,
+  "latency_ms": 10445,
+  "reported_cost_usd": 0.0013985,
+  "recorded_at": "2026-12-12T01:08:22.610711+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e0a41c5b0c7667cba146d740cbe066e36aff4833f97e7272c9c53efb8f726464",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "489b6c7bb2482ec92734b8868d055608d0c47bda3204d7a7997133a4d4e3fc30",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"입센 로랑\",\"properties\":{},\"aliases\":[],\"evidence\":\"입센 로랑 담배\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"여수\",\"properties\":{},\"aliases\":[],\"evidence\":\"여수\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"거문도\",\"properties\":{},\"aliases\":[],\"evidence\":\"거문도\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"몽골\",\"properties\":{},\"aliases\":[],\"evidence\":\"몽골\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"서울시립미술관\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울시립미술관\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1451,
+  "cached_tokens": 0,
+  "completion_tokens": 252,
+  "latency_ms": 2789,
+  "reported_cost_usd": 0.0014815,
+  "recorded_at": "2026-12-12T00:55:04.432301+00:00"
+}

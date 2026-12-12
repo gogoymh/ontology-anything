@@ -1,0 +1,13 @@
+{
+  "key": "f8826482c0fd2630c582049266bc437f4ca4287dd95d8574e46cd0627cc9f39a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fd3dc1b4adc83ce9dce725c46fe32f4e02c5087ba0f47a7503e357b5f67c7b62",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"IOC\",\"properties\":{},\"aliases\":[],\"evidence\":\"IOC 위원장의 임기는 8년이며\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"왕가위\",\"properties\":{},\"aliases\":[],\"evidence\":\"왕가위 작품의 아류\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"김지우\",\"properties\":{},\"aliases\":[],\"evidence\":\"우정출연한 김지우와\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"이범수가\",\"properties\":{},\"aliases\":[],\"evidence\":\"이범수가 더 기억에 남음\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"공지영\",\"properties\":{},\"aliases\":[],\"evidence\":\"소설가 공지영을 닮은\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"휘트니\",\"properties\":{},\"aliases\":[],\"evidence\":\"휘트니는 2010년까지\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"기네스북\",\"properties\":{},\"aliases\":[],\"evidence\":\"기네스북에 이름을 올렸다.\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e8\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1624,
+  "cached_tokens": 0,
+  "completion_tokens": 268,
+  "latency_ms": 2828,
+  "reported_cost_usd": 0.001616,
+  "recorded_at": "2026-12-12T01:53:09.326154+00:00"
+}

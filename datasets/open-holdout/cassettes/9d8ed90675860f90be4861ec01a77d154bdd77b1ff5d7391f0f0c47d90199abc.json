@@ -1,0 +1,13 @@
+{
+  "key": "9d8ed90675860f90be4861ec01a77d154bdd77b1ff5d7391f0f0c47d90199abc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e2a61c91ac89d9fa63a00b1004cd22abbb189f7bd90e789b4d1dba05e093ef7d",
+  "content": "Reasoning: The sentence lists four specific military installations (Organizations) located in San Diego (implied by the context of these specific bases, but \"San Diego\" is explicitly part of the first entity's name). Per rules, I extract the named organizations.\n\nOutput:\nE|Organization|Naval Base San Diego\nE|Organization|Marine Corps Base Camp Pendleton\nE|Organization|Marine Corps Air Station Miramar\nE|Organization|Naval Air Station North Island",
+  "prompt_tokens": 970,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 2148,
+  "reported_cost_usd": 0.000776,
+  "recorded_at": "2026-12-11T23:52:23.334969+00:00"
+}

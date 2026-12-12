@@ -1,0 +1,13 @@
+{
+  "key": "ea95d2e492f8284e12258d60e331448b49484518d3f954caa19b597f384c4be3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "10c95e3bf0bce36456604fe08f9711adea0bee5b4cb3ddaf9cb8de7c2b83e593",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Granskär (,) is an island in the Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"the narrowest part of the Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"northern part of the Baltic sea\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär belongs to the municipality of Vaasa.\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Swedish dominion over Finland\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"smaller islands around Replot\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Site\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\"},{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Gulf of Bothnia in the northern part of the Baltic sea\"},{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Granskär belongs to the municipality of Vaasa.\"}]}",
+  "prompt_tokens": 1350,
+  "cached_tokens": 0,
+  "completion_tokens": 406,
+  "latency_ms": 2999,
+  "reported_cost_usd": 0.001893,
+  "recorded_at": "2026-12-12T01:28:51.654971+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "8ef7ca68a74cdb5d4d60fef924862490d1d9a201c5f8abf211c2603844c45278",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3fa600bb3634ae3d6be22d571e1bc50650fdf8dfda3be3c70595448be56f4657",
+  "content": "E|e1|Person|Henri Guédon|s1,s2,s3,s4,s5,s7,s8,s10|alias=Guedon;Henri Guedon\nE|e2|Location|Fort de France|s1\nE|e3|Location|Martinique|s1\nE|e4|Location|Paris|s1\nE|e5|Location|France|s1,s7,s8,s9\nE|e6|Location|French|s1,s8\nE|e7|Organization|La Contesta|s2\nE|e8|Person|Philippe Langlais|s4\nE|e9|Location|Antillean|s6\nE|e10|Location|Europe|s7,s10\nE|e11|Person|Ray Barretto|s8\nE|e12|Person|El Conde|s9\nE|e13|Person|Pacheco|s9\nR|BORN_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|DIED_IN|e1|e4|s1\nR|WITHIN|e4|e5|s1\nR|CITIZEN_OF|e1|e6|s1\nR|FOUNDED_BY|e7|e1|s2\nR|WORKS_FOR|e1|e7|s2",
+  "prompt_tokens": 1723,
+  "cached_tokens": 0,
+  "completion_tokens": 332,
+  "latency_ms": 2376,
+  "reported_cost_usd": 0.0018575,
+  "recorded_at": "2026-12-11T23:46:53.588452+00:00"
+}

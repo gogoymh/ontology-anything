@@ -1,0 +1,13 @@
+{
+  "key": "d4f0c9f3d81323ba93f44d5fa8d6cb00677472df1e1562b420223d002d0d8c1c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "84585fd560d6ba6596b9d6a0a00b85602b2749889fbb7a58d4bdb8cc69852f56",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"프랑크푸르터알게마이네차이퉁\",\"properties\":{},\"aliases\":[\"FAZ\"],\"evidence\":\"일간 프랑크푸르터알게마이네차이퉁(FAZ)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"바르셀로나\",\"properties\":{},\"aliases\":[],\"evidence\":\"바르셀로나는\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"스페인\",\"properties\":{},\"aliases\":[],\"evidence\":\"스페인\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"마드리드\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"산티아고 베르나베우\",\"properties\":{},\"aliases\":[],\"evidence\":\"산티아고 베르나베우\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"레알 마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레알 마드리드\"},{\"id\":\"e7\",\"type\":\"Event\",\"name\":\"2013~14 시즌 스페인 프리메라리가\",\"properties\":{},\"aliases\":[],\"evidence\":\"'2013~14 시즌 스페인 프리메라리가'\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"메시\",\"properties\":{},\"aliases\":[],\"evidence\":\"메시\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"제주도\",\"properties\":{},\"aliases\":[],\"evidence\":\"제주도\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"울릉도\",\"properties\":{},\"aliases\":[],\"evidence\":\"울릉도\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"서해5도\",\"properties\":{},\"aliases\":[],\"evidence\":\"서해5도\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"서울중앙지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울중앙지법\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"스페인 마드리드\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"마드리드 산티아고 베르나베우\"},{\"type\":\"HELD_IN\",\"source_id\":\"e7\",\"target_id\":\"e5\",\"evidence\":\"산티아고 베르나베우에서 열린 레알 마드리드와의 '2013~14 시즌 스페인 프리메라리가'\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e2\",\"evidence\":\"바르셀로나는 ... 메시를 앞세워\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e12\",\"target_id\":\"e4\",\"evidence\":\"서울중앙지법\"}]}",
+  "prompt_tokens": 1690,
+  "cached_tokens": 0,
+  "completion_tokens": 606,
+  "latency_ms": 3873,
+  "reported_cost_usd": 0.002663,
+  "recorded_at": "2026-12-12T01:52:07.402145+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "fd2cbc5dbdb4af4ab34287a0e70214c02da565a0182aa9fb423b0d77092808e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41c5389dc86acf46b33c291c0f5121be028a8bdabf08b92dc7fe6b47bee306ac",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Paradise Cracked\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paradise Cracked () is a cyberpunk single-player turn-based strategy video game.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"Microsoft Windows\",\"properties\":{},\"aliases\":[],\"evidence\":\"for Microsoft Windows and released in 2002.\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1766,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 2895,
+  "reported_cost_usd": 0.001354,
+  "recorded_at": "2026-12-12T01:48:38.831250+00:00"
+}

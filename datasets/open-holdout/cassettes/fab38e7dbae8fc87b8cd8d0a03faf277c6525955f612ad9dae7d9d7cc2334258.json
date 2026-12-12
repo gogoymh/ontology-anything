@@ -1,0 +1,13 @@
+{
+  "key": "fab38e7dbae8fc87b8cd8d0a03faf277c6525955f612ad9dae7d9d7cc2334258",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3e83748ce06fb42e1e3f23cbc6e6ee66dc9633a6a295a701e08d2c03de94c467",
+  "content": "Reasoning: Flügge was an assistant at the Kaiser-Wilhelm Institut für Chemie (WORKS_FOR); the sentence states the institute was renamed to the Max Planck Institute for Chemistry, implying a merger/successor relationship (SUBSIDIARY_OF); the institute is located in Berlin-Dahlem (LOCATED_IN).\n\nOutput:\nR|WORKS_FOR|E2|E4\nR|SUBSIDIARY_OF|E4|E5\nR|LOCATED_IN|E4|E6\nR|LOCATED_IN|E5|E6",
+  "prompt_tokens": 1201,
+  "cached_tokens": 0,
+  "completion_tokens": 121,
+  "latency_ms": 1814,
+  "reported_cost_usd": 0.0009635,
+  "recorded_at": "2026-12-11T23:52:09.365398+00:00"
+}

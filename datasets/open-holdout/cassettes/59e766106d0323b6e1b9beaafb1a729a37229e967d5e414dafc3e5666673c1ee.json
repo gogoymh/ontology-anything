@@ -1,0 +1,13 @@
+{
+  "key": "59e766106d0323b6e1b9beaafb1a729a37229e967d5e414dafc3e5666673c1ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "28f84b2ae1740311736e4fa3b942c0cf96e3198b2cd5891972f9434f7b0c08aa",
+  "content": "Reasoning: British Phonographic Industry is an organization. Earls Court Exhibition Centre is an organization (venue). London is a location. The venue is located in London.\n\nOutput:\nE|Organization|British Phonographic Industry\nE|Organization|Earls Court Exhibition Centre\nE|Location|London\nR|LOCATED_IN|Earls Court Exhibition Centre|London",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 77,
+  "latency_ms": 1441,
+  "reported_cost_usd": 0.000718,
+  "recorded_at": "2026-12-11T23:52:46.079275+00:00"
+}

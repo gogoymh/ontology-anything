@@ -1,0 +1,37 @@
+{
+  "key": "cc98ecd70940d1768aa76aaf3b60120fb6248ae6e5e27bb33ad771073e2f9ace",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "ad857b2c06bd9b14b053e4dfe8268925bfd20aa96e181b7602b6b31dbe350f8a",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Person",
+      "probabilities": {
+        "Location": 0.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 1.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.84,
+        "None": 0.16,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 0.79
+    }
+  },
+  "prompt_tokens": 843,
+  "cached_tokens": 0,
+  "completion_tokens": 91,
+  "latency_ms": 171,
+  "reported_cost_usd": 0.000035406,
+  "recorded_at": "2026-12-11T23:53:46.583117+00:00"
+}

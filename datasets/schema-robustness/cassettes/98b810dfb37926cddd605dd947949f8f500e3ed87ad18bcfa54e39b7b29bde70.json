@@ -1,0 +1,13 @@
+{
+  "key": "98b810dfb37926cddd605dd947949f8f500e3ed87ad18bcfa54e39b7b29bde70",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c37483654db23f1d115f158616f3f1a61d233e27d84a15dde29736df1222056d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"윤\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수는\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천유나이티드의\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"경부고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"경부고속도로\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"만남의광장 휴게소\",\"properties\":{},\"aliases\":[],\"evidence\":\"만남의광장 휴게소\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"진\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨가\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양증권이\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부의\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"DIED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1502,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 3037,
+  "reported_cost_usd": 0.001816,
+  "recorded_at": "2026-12-12T02:09:30.656365+00:00"
+}

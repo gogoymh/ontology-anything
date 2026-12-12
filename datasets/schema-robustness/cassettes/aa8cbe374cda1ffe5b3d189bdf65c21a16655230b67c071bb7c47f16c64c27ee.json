@@ -1,0 +1,13 @@
+{
+  "key": "aa8cbe374cda1ffe5b3d189bdf65c21a16655230b67c071bb7c47f16c64c27ee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "187fdf1fd84536c8505d0bc154a28dcf3341a736bb7a8a385fcacde18a57fb8f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Arlex Hurtado\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Tumaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tumaco\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Nariño\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nariño\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Deportivo Pasto\",\"properties\":{},\"aliases\":[],\"evidence\":\"Deportivo Pasto\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  }, {\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  }, {\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}  }]}",
+  "prompt_tokens": 1281,
+  "cached_tokens": 0,
+  "completion_tokens": 274,
+  "latency_ms": 63236,
+  "reported_cost_usd": 0.0014625,
+  "recorded_at": "2026-12-12T01:02:48.773150+00:00"
+}

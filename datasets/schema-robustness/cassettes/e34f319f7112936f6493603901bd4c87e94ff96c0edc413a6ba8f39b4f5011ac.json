@@ -1,0 +1,13 @@
+{
+  "key": "e34f319f7112936f6493603901bd4c87e94ff96c0edc413a6ba8f39b4f5011ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fa9dfae435398a1ab8b223705d9af18020b69bf6e8a8fe43ffaf0abae7124b1b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"김 위원장\",\"properties\":{},\"aliases\":[],\"evidence\":\"김 위원장을\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"평양\",\"properties\":{},\"aliases\":[],\"evidence\":\"평양\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"대성구역\",\"properties\":{},\"aliases\":[],\"evidence\":\"대성구역\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"강원도\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원도\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"원산\",\"properties\":{},\"aliases\":[],\"evidence\":\"원산\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"평안남도\",\"properties\":{},\"aliases\":[],\"evidence\":\"평안남도\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"강동\",\"properties\":{},\"aliases\":[],\"evidence\":\"강동\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"묘향산\",\"properties\":{},\"aliases\":[],\"evidence\":\"묘향산\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"평양 대성구역\"},{\"type\":\"상위_지역\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"강원도 원산\"},{\"type\":\"상위_지역\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"평안남도 강동\"}]}",
+  "prompt_tokens": 1436,
+  "cached_tokens": 0,
+  "completion_tokens": 325,
+  "latency_ms": 2731,
+  "reported_cost_usd": 0.001693,
+  "recorded_at": "2026-12-12T01:21:56.723095+00:00"
+}

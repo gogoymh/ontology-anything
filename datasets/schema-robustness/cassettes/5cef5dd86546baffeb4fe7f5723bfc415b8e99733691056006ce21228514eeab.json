@@ -1,0 +1,13 @@
+{
+  "key": "5cef5dd86546baffeb4fe7f5723bfc415b8e99733691056006ce21228514eeab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8a71c9f9550e7108cc09d4e5db1205f73871a821fb03442911abf0a0d4c87a36",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"노진구\",\"properties\":{},\"aliases\":[],\"evidence\":\"노진구\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"도라에몽\",\"properties\":{},\"aliases\":[],\"evidence\":\"도라에몽\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"노다메\",\"properties\":{},\"aliases\":[],\"evidence\":\"노다메\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"신데렐라\",\"properties\":{},\"aliases\":[],\"evidence\":\"신데렐라\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"김 위원장\",\"properties\":{},\"aliases\":[],\"evidence\":\"김 위원장\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"평양\",\"properties\":{},\"aliases\":[],\"evidence\":\"평양\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"대성구역\",\"properties\":{},\"aliases\":[],\"evidence\":\"대성구역\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"강원도\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원도\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"원산\",\"properties\":{},\"aliases\":[],\"evidence\":\"원산\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"갈마비행장\",\"properties\":{},\"aliases\":[],\"evidence\":\"갈마비행장\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"평안남도\",\"properties\":{},\"aliases\":[],\"evidence\":\"평안남도\"},{\"id\":\"e12\",\"type\":\"Location\",\"name\":\"강동\",\"properties\":{},\"aliases\":[],\"evidence\":\"강동\"},{\"id\":\"e13\",\"type\":\"Location\",\"name\":\"묘향산\",\"properties\":{},\"aliases\":[],\"evidence\":\"묘향산\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"평양 대성구역\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"강원도 원산\"},{\"type\":\"WITHIN\",\"source_id\":\"e12\",\"target_id\":\"e11\",\"evidence\":\"평안남도 강동\"}]}",
+  "prompt_tokens": 1600,
+  "cached_tokens": 0,
+  "completion_tokens": 465,
+  "latency_ms": 63757,
+  "reported_cost_usd": 0.002195,
+  "recorded_at": "2026-12-12T01:53:06.493782+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "cc5d0f194cd6b576079ebad470aff6902da7b8eb526cbd0ddc3ce3186c250451",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dc4964658cdf96c42baccb98d368b01604f20ec1179cc2f7cc80daf65001af52",
+  "content": "Reasoning:\nNew Orleans is a named city (Location). Newman refers to Randy Newman, but the sentence only uses the surname \"Newman\" (Person). No explicit relations like WORKS_FOR or LOCATED_IN are stated between these entities in this specific sentence.\n\nOutput:\nE|Location|New Orleans\nE|Person|Newman",
+  "prompt_tokens": 976,
+  "cached_tokens": 0,
+  "completion_tokens": 70,
+  "latency_ms": 1378,
+  "reported_cost_usd": 0.000698,
+  "recorded_at": "2026-12-11T23:52:25.674534+00:00"
+}

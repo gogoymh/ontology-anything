@@ -1,0 +1,13 @@
+{
+  "key": "4151258e9258c887d0b9b63127c9403c3d37e7c8cba6d9ff7e6f1ab73b521ecc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f728018dc3c4e9084d7fa24ea527c79e146cb08c4c98161ca2340915fe148dec",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Mitchell\",\"properties\":{},\"aliases\":[\"Mitchell, Illinois\"],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Madison County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Illinois\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County, Illinois.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"East St. Louis\",\"properties\":{},\"aliases\":[],\"evidence\":\"It is located about twenty miles (32   km) north of East St. Louis\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Metro East\",\"properties\":{},\"aliases\":[],\"evidence\":\"is part of the Metro East region of greater St. Louis.\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"St. Louis\",\"properties\":{},\"aliases\":[],\"evidence\":\"is part of the Metro East region of greater St. Louis.\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Mitchell School\",\"properties\":{},\"aliases\":[],\"evidence\":\"The lone school in the town is Mitchell School\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Luna Cafe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Also located in Mitchell is the Luna Cafe\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"properties\":{}  }]}",
+  "prompt_tokens": 1278,
+  "cached_tokens": 0,
+  "completion_tokens": 435,
+  "latency_ms": 3134,
+  "reported_cost_usd": 0.001944,
+  "recorded_at": "2026-12-12T01:38:54.495752+00:00"
+}

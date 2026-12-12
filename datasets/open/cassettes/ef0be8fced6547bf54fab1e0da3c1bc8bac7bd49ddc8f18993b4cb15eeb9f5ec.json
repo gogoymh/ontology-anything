@@ -1,0 +1,13 @@
+{
+  "key": "ef0be8fced6547bf54fab1e0da3c1bc8bac7bd49ddc8f18993b4cb15eeb9f5ec",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "612b3717cb624cab626f19564442dbe9b55ffc658bf2943f9c59b2bec92c690d",
+  "content": "E|e1|Location|Cambodia|s1,s2,s4\nE|e2|Location|Vietnam|s1\nE|e3|Location|Phnom Penh|s1,s3\nE|e4|Location|Vietnamese|s4\nE|e5|Location|Cambodian|s2,s4\nE|e6|Organization|Khmer Rouge|s2\nE|e7|Location|Botum Park|s3\nE|e8|Location|Royal Palace|s3\nE|e9|Location|Soviet Union|s4\nR|WITHIN|e3|e1|s1\nR|WITHIN|e7|e3|s3\nR|WITHIN|e8|e3|s3",
+  "prompt_tokens": 1676,
+  "cached_tokens": 0,
+  "completion_tokens": 172,
+  "latency_ms": 2276,
+  "reported_cost_usd": 0.001354,
+  "recorded_at": "2026-12-09T15:00:23.010229+00:00"
+}

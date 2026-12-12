@@ -1,0 +1,13 @@
+{
+  "key": "82c8d1f9166a3025e5a35c7b75a64a52bc4087cadb67af6c961b8a575de031bf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1bb5c950b18b98b03b7bac10feb9328362e3e5fcdb9e0b4e92cf58c82b60d1ee",
+  "content": "E|Person|채\nE|Location|서울\nE|Location|서초동\nE|Organization|대검찰청\nR|LOCATED_IN|대검찰청|서초동\nR|WITHIN|서초동|서울\nR|WORKS_FOR|채|대검찰청",
+  "prompt_tokens": 621,
+  "cached_tokens": 0,
+  "completion_tokens": 68,
+  "latency_ms": 2722,
+  "reported_cost_usd": 0.0005145,
+  "recorded_at": "2026-12-11T23:50:41.841341+00:00"
+}

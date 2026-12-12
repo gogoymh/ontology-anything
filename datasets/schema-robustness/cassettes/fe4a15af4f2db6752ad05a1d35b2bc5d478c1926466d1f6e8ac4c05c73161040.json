@@ -1,0 +1,13 @@
+{
+  "key": "fe4a15af4f2db6752ad05a1d35b2bc5d478c1926466d1f6e8ac4c05c73161040",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8bdd53650f0c3527ec965b120514fa80c3a477c645fc1cf43e1518c7251c495d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Gebel\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gebel (2009)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Kaldi\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kaldi toolkit\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Johnson-Laird\",\"properties\":{},\"aliases\":[],\"evidence\":\"Johnson-Laird\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"American Philosophical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"American Philosophical Society\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Royal Society\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"British Academy\",\"properties\":{},\"aliases\":[],\"evidence\":\"British Academy\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Association for Psychological Science\",\"properties\":{},\"aliases\":[],\"evidence\":\"Association for Psychological Science\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Cognitive Science Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cognitive Science Society\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"IEEE\",\"properties\":{},\"aliases\":[],\"evidence\":\"IEEE\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Rui Hu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rui Hu\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Mark Banard\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mark Banard\"},{\"id\":\"e12\",\"type\":\"Person\",\"name\":\"John Collomosse\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Collomosse\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}} ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"properties\":{}} ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e6\",\"properties\":{}} ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e7\",\"properties\":{}} ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1389,
+  "cached_tokens": 0,
+  "completion_tokens": 477,
+  "latency_ms": 3561,
+  "reported_cost_usd": 0.0021255,
+  "recorded_at": "2026-12-12T01:00:42.101444+00:00"
+}

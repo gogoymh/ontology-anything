@@ -1,0 +1,13 @@
+{
+  "key": "482928964b0d0e52634dd3f157004b4b4acbb6b6db4f96f074cdcb1bc81eec2f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5f7bf468506a93bca9b702f67f42562078514155474362c0fee546a9a3f21bb0",
+  "content": "E|e1|Location|Mola di Bari|s1,s2,s3,s5,s6,s9,s10|alias=Mola\nE|e2|Location|Metropolitan City of Bari|s1\nE|e3|Location|Bari|s1\nE|e4|Location|Apulia|s1\nE|e5|Location|Southern Italy|s1\nE|e6|Location|Italy|s1\nE|e7|Location|Adriatic Sea|s1\nE|e8|Location|Piazza XX Settembre|s3,s6\nE|e9|Organization|Chiesa Matrice|s3\nE|e10|Location|Via Nino Bixio|s6\nE|e11|Location|Via Pesce|s6\nE|e12|Location|Italian|s10\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e4|e5|s1\nR|WITHIN|e5|e6|s1\nR|WITHIN|e1|e7|s1\nR|WITHIN|e8|e1|s3\nR|LOCATED_IN|e9|e1|s3\nR|WITHIN|e10|e1|s6\nR|WITHIN|e11|e1|s6\nR|WITHIN|e12|e6|s10",
+  "prompt_tokens": 1749,
+  "cached_tokens": 0,
+  "completion_tokens": 344,
+  "latency_ms": 2636,
+  "reported_cost_usd": 0.0019065,
+  "recorded_at": "2026-12-09T15:00:23.352991+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "631fd2dacd0ce73d85fe6ba1fc17d05c351d9b924abe61db930b04d457046357",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "50b59c90066fe19f006d89c560f7c05beeace292da8d4121563c48b425b48ff9",
+  "content": "E|e1|Organization|Howards Alias|s1,s3,s4,s5,s6\nE|e2|Organization|Household Name Records|s2\nE|e3|Person|Nicholas Horne|s4\nE|e4|Location|UK|s7\nE|e5|Person|Chronic Fatigue|s7\nR|WORKS_FOR|e3|e1|s4\nR|CITIZEN_OF|e5|e4|s7",
+  "prompt_tokens": 1631,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 1728,
+  "reported_cost_usd": 0.0011425,
+  "recorded_at": "2026-12-11T23:47:12.259146+00:00"
+}

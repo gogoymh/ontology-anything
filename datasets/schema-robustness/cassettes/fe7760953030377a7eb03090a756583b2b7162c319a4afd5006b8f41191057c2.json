@@ -1,0 +1,13 @@
+{
+  "key": "fe7760953030377a7eb03090a756583b2b7162c319a4afd5006b8f41191057c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "71ddf76f4a25580a0276cece65a587e575a58e29e3f0011d926651442453002e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"ITS launch vehicle\",\"properties\":{},\"aliases\":[],\"evidence\":\"The ITS launch vehicle was a 2016-2017 design\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"SpaceX\",\"properties\":{},\"aliases\":[],\"evidence\":\"planned to be developed by SpaceX.\"},{\"id\":\"e3\",\"type\":\"Product\",\"name\":\"BFR\",\"properties\":{},\"aliases\":[],\"evidence\":\"smaller version, now called BFR.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Mars\",\"properties\":{},\"aliases\":[],\"evidence\":\"missions to Mars\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"Raptor rocket engines\",\"properties\":{},\"aliases\":[],\"evidence\":\"powered by 42 Raptor rocket engines\"},{\"id\":\"e6\",\"type\":\"Product\",\"name\":\"Falcon 9\",\"properties\":{},\"aliases\":[],\"evidence\":\"Like the Falcon 9 orbital launch vehicle\"},{\"id\":\"e7\",\"type\":\"Product\",\"name\":\"Interplanetary spaceship\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Interplanetary spaceship for passengers and cargo\"},{\"id\":\"e8\",\"type\":\"Product\",\"name\":\"ITS tanker\",\"properties\":{},\"aliases\":[],\"evidence\":\"the ITS tanker to deliver propellants\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1965,
+  "cached_tokens": 0,
+  "completion_tokens": 413,
+  "latency_ms": 3846,
+  "reported_cost_usd": 0.0022215,
+  "recorded_at": "2026-12-12T01:49:48.871140+00:00"
+}

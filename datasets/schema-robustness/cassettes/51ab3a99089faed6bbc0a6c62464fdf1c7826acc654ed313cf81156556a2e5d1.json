@@ -1,0 +1,13 @@
+{
+  "key": "51ab3a99089faed6bbc0a6c62464fdf1c7826acc654ed313cf81156556a2e5d1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "382e571be651603a50f7992b72aeb4d4ccaeb739e565a6dd4ad91a2b3efb07ba",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Mikolov\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mikolov\"},{\"id\":\"e2\",\"type\":\"Product\",\"name\":\"word2vec\",\"properties\":{},\"aliases\":[],\"evidence\":\"word2vec\"},{\"id\":\"e3\",\"type\":\"Event\",\"name\":\"CVPR\",\"properties\":{},\"aliases\":[],\"evidence\":\"CVPR\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"International Conference on Computer Vision\",\"properties\":{},\"aliases\":[],\"evidence\":\"International Conference on Computer Vision (ICCV)\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"AIBO\",\"properties\":{},\"aliases\":[],\"evidence\":\"AIBO\"},{\"id\":\"e6\",\"type\":\"Event\",\"name\":\"International Conference on Computer Vision 2021\",\"properties\":{},\"aliases\":[],\"evidence\":\"International Conference on Computer Vision 2021\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Scheinman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Scheinman\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Unimation\",\"properties\":{},\"aliases\":[],\"evidence\":\"Unimation\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"General Motors\",\"properties\":{},\"aliases\":[],\"evidence\":\"General Motors\"},{\"id\":\"e10\",\"type\":\"Product\",\"name\":\"Programmable Universal Machine for Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"Programmable Universal Machine for Assembly (PUMA)\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  \n  }  \n  ,{\"type\":\"EDUCATED_AT\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}  \n  }  \n  ,{\"type\":\"MAKES\",\"source_id\":\"e8\",\"target_id\":\"e10\",\"properties\":{}  \n  }  \n  ]}",
+  "prompt_tokens": 1591,
+  "cached_tokens": 0,
+  "completion_tokens": 405,
+  "latency_ms": 4194,
+  "reported_cost_usd": 0.0020105,
+  "recorded_at": "2026-12-12T01:55:33.958343+00:00"
+}

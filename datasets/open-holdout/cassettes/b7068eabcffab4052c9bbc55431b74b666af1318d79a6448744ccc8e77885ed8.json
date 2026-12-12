@@ -1,0 +1,13 @@
+{
+  "key": "b7068eabcffab4052c9bbc55431b74b666af1318d79a6448744ccc8e77885ed8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f9075ead03ee551be06df1938013758557cc789db21b922adbc5ea14b184d3b",
+  "content": "E|e1|Location|Lombardia|s1|alias=Lombardy\nE|e2|Location|Italian|s1\nE|e3|Location|Italy|s1\nE|e4|Location|Franciacorta|s2\nE|e5|Location|Oltrepò Pavese|s2\nE|e6|Location|Valtellina|s3\nE|e7|Location|Lake Garda|s3\nE|e8|Location|Milan|s5\nE|e9|Location|Bergamo|s5\nE|e10|Location|Brescia|s5\nE|e11|Location|Friuli-Venezia Giulia|s6\nE|e12|Location|Marche|s6\nE|e13|Location|Trentino-Alto Adige / Südtirol|s6\nE|e14|Location|Umbria|s6\nR|WITHIN|e1|e3|s1\nR|WITHIN|e4|e1|s1,s2\nR|WITHIN|e5|e1|s1,s2\nR|WITHIN|e6|e1|s1,s3\nR|WITHIN|e8|e1|s1,s5\nR|WITHIN|e9|e1|s1,s5\nR|WITHIN|e10|e1|s1,s5",
+  "prompt_tokens": 1645,
+  "cached_tokens": 0,
+  "completion_tokens": 328,
+  "latency_ms": 2336,
+  "reported_cost_usd": 0.0018065,
+  "recorded_at": "2026-12-11T23:47:21.302197+00:00"
+}

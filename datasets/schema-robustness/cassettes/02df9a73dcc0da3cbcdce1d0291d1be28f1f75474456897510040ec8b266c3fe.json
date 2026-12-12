@@ -1,0 +1,13 @@
+{
+  "key": "02df9a73dcc0da3cbcdce1d0291d1be28f1f75474456897510040ec8b266c3fe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc9696c9510ed870c186404efa386d8a84bcedcc25b41f2ceeadfd91141de1f6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"薩爾曼·魯西迪\",\"properties\":{},\"aliases\":[\"魯西迪\"],\"evidence\":\"薩爾曼·魯西迪在1981年出版的小說\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"印度\",\"properties\":{},\"aliases\":[],\"evidence\":\"魯西迪的出生地印度\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"撒利姆·撒奈伊\",\"properties\":{},\"aliases\":[\"Saleem Sinai\"],\"evidence\":\"故事主角撒利姆·撒奈伊（Saleem Sinai）\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"魯西迪的出生地印度\"}]}",
+  "prompt_tokens": 1172,
+  "cached_tokens": 0,
+  "completion_tokens": 162,
+  "latency_ms": 62330,
+  "reported_cost_usd": 0.001072,
+  "recorded_at": "2026-12-12T01:45:25.295020+00:00"
+}

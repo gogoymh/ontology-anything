@@ -1,0 +1,13 @@
+{
+  "key": "d42f7924cf901ebe0ea28c1d1ec0e637c97f45d6e98c10bdf0f5de8d8c78b888",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "896db9652b9e7b19b6fda6b09c4aa18a1093492c2bcc722c99025b3d8c15943b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1288,
+  "cached_tokens": 0,
+  "completion_tokens": 86,
+  "latency_ms": 2082,
+  "reported_cost_usd": 0.000902,
+  "recorded_at": "2026-12-12T01:26:25.566088+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f55974bed5b0ebb4f12c412ccae25ba3ace9de9fe09645e6235922c227d26465",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3397f4a6897ccbef50c67a8fee3559827d1b4d50866a30526088e0e591cc35a1",
+  "content": "Reasoning: Ambrose is a Person. Progressive Conservative Association of Alberta and Wildrose Party are constituent parties merging into the United Conservative Party of Alberta. Alberta is a Location.\n\nOutput:\nE|Person|Ambrose\nE|Organization|Progressive Conservative Association of Alberta\nE|Location|Alberta\nE|Organization|Wildrose Party\nE|Organization|United Conservative Party of Alberta\nR|SUBSIDIARY_OF|Progressive Conservative Association of Alberta|United Conservative Party of Alberta\nR|SUBSIDIARY_OF|Wildrose Party|United Conservative Party of Alberta\nR|LOCATED_IN|Progressive Conservative Association of Alberta|Alberta\nR|LOCATED_IN|United Conservative Party of Alberta|Alberta",
+  "prompt_tokens": 986,
+  "cached_tokens": 0,
+  "completion_tokens": 150,
+  "latency_ms": 1924,
+  "reported_cost_usd": 0.000943,
+  "recorded_at": "2026-12-10T12:10:17.421822+00:00"
+}

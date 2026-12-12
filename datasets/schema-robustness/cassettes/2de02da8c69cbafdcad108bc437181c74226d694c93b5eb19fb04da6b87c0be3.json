@@ -1,0 +1,13 @@
+{
+  "key": "2de02da8c69cbafdcad108bc437181c74226d694c93b5eb19fb04da6b87c0be3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4bf94cf303c13ca8ddf6e0062ada15cd5bda2bd38f8401467ce12a4dda5e0aaf",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Simpsons producer James L. Brooks\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman, to direct the film.\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"producers Brooks, Al Jean\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"writers Michael Price\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"show creator Matt Groening.\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox release.\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"selected theaters in USA.\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e2\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e8\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1343,
+  "cached_tokens": 0,
+  "completion_tokens": 489,
+  "latency_ms": 3350,
+  "reported_cost_usd": 0.0021385,
+  "recorded_at": "2026-12-12T01:38:46.917282+00:00"
+}

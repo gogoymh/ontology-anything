@@ -4,6 +4,8 @@ use std::collections::{BTreeMap, HashSet};
 
 use crate::error::{EngineError, Result};
 
+pub mod turtle;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum SchemaMode {
@@ -68,6 +70,10 @@ pub struct ExtractionOptions {
     /// requested `provider.model` and the configured models are used.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub pin_models: bool,
+    /// Namespace for entity and vocabulary IRIs in JSON-LD output
+    /// (default `urn:ontology-anything:`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base_iri: Option<String>,
 }
 
 impl Default for ExtractionOptions {
@@ -81,6 +87,7 @@ impl Default for ExtractionOptions {
             source_title: None,
             source_author: None,
             pin_models: false,
+            base_iri: None,
         }
     }
 }
@@ -101,13 +108,32 @@ impl ExtractionOptions {
         if t.is_empty() {
             return Ok(Self::for_request());
         }
-        match serde_json::from_str(t) {
+        let parsed: std::result::Result<Self, String> = match serde_json::from_str(t) {
             Ok(o) => Ok(o),
             Err(e) if t.starts_with('{') => Err(format!("invalid options JSON: {e}")),
             Err(_) => {
                 serde_yaml::from_str(t).map_err(|e| format!("invalid options JSON/YAML: {e}"))
             }
+        };
+        // Name the misspelled schema key and the closest known one.
+        let parsed = parsed.map_err(|e| {
+            let raw: Option<Value> = serde_json::from_str(t)
+                .ok()
+                .or_else(|| serde_yaml::from_str(t).ok());
+            match raw
+                .as_ref()
+                .and_then(|r| r.get("ontology_schema"))
+                .map(check_schema_keys)
+            {
+                Some(Err(keys)) => format!("invalid ontology_schema: {keys}"),
+                _ => e,
+            }
+        })?;
+        let mut parsed = parsed;
+        if let Some(s) = parsed.ontology_schema.as_mut() {
+            s.expand_inheritance();
         }
+        Ok(parsed)
     }
 
     pub fn validate(&self) -> Result<()> {
@@ -131,7 +157,10 @@ impl ExtractionOptions {
     }
 }
 
+/// Unknown keys are rejected (`cardinalty` would silently turn a constraint off);
+/// [`check_schema_keys`] names the closest known key.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct OntologySchema {
     #[serde(default)]
     pub entity_types: Vec<EntityTypeDef>,
@@ -142,6 +171,7 @@ pub struct OntologySchema {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct EntityTypeDef {
     pub name: String,
     #[serde(default)]
@@ -152,9 +182,20 @@ pub struct EntityTypeDef {
     pub keys: Vec<String>,
     #[serde(default)]
     pub synonyms: Vec<String>,
+    /// IRI of this class in a public vocabulary (`https://schema.org/Organization`); used
+    /// for the type in JSON-LD output.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub iri: Option<String>,
+    /// Other IRIs for the same class (`owl:equivalentClass`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub same_as: Vec<String>,
+    /// Parent entity type: this type inherits its properties, keys and relation ends.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subclass_of: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct PropertyDef {
     #[serde(rename = "type")]
     pub prop_type: String,
@@ -167,6 +208,7 @@ pub struct PropertyDef {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct RelationTypeDef {
     pub name: String,
     #[serde(default)]
@@ -177,9 +219,19 @@ pub struct RelationTypeDef {
     pub properties: BTreeMap<String, PropertyDef>,
     #[serde(default)]
     pub cardinality: Option<String>,
+    /// IRI of this property in a public vocabulary.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub iri: Option<String>,
+    /// Other IRIs for the same property (`owl:equivalentProperty`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub same_as: Vec<String>,
+    /// Parent relation type (`rdfs:subPropertyOf`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subclass_of: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct SchemaConstraint {
     pub kind: String,
     pub target: String,
@@ -241,7 +293,61 @@ impl OntologySchema {
                 }
             }
         }
+        // A model may add keys of its own (`examples`, `notes`): drop them instead of failing.
+        prune_unknown_keys(&mut v);
         serde_json::from_value(v).map_err(|e| e.to_string())
+    }
+
+    /// Entity type `ty` is `ancestor` or a subtype of it (`subclass_of`, transitively).
+    pub fn is_a(&self, ty: &str, ancestor: &str) -> bool {
+        let mut cur = Some(ty.to_string());
+        let mut hops = 0;
+        while let Some(t) = cur {
+            if t == ancestor {
+                return true;
+            }
+            hops += 1;
+            if hops > self.entity_types.len() {
+                return false;
+            }
+            cur = self
+                .entity_types
+                .iter()
+                .find(|e| e.name == t)
+                .and_then(|e| e.subclass_of.clone());
+        }
+        false
+    }
+
+    /// Copies each parent's properties and keys into its subtypes (a subtype's own
+    /// definitions win). Relation ends accept subtypes through [`Self::is_a`].
+    pub fn expand_inheritance(&mut self) {
+        for i in 0..self.entity_types.len() {
+            let mut chain = Vec::new();
+            let mut cur = self.entity_types[i].subclass_of.clone();
+            while let Some(p) = cur {
+                if chain.contains(&p) || p == self.entity_types[i].name {
+                    break;
+                }
+                let parent = self.entity_types.iter().find(|e| e.name == p).cloned();
+                chain.push(p);
+                cur = parent.as_ref().and_then(|e| e.subclass_of.clone());
+                if let Some(parent) = parent {
+                    let child = &mut self.entity_types[i];
+                    for (k, v) in parent.properties {
+                        child.properties.entry(k).or_insert(v);
+                    }
+                    for k in parent.keys {
+                        if !child.keys.contains(&k) {
+                            child.keys.push(k);
+                        }
+                    }
+                }
+            }
+            if !chain.is_empty() {
+                tracing::debug!(entity_type = %self.entity_types[i].name, parents = ?chain, "inherited properties and keys");
+            }
+        }
     }
 
     pub fn validate(&self) -> Result<()> {
@@ -276,6 +382,23 @@ impl OntologySchema {
                     return Err(EngineError::InvalidSchema(format!(
                         "unsupported property type '{}' on '{}.{}'",
                         prop_def.prop_type, et.name, prop_name
+                    )));
+                }
+            }
+        }
+
+        for et in &self.entity_types {
+            if let Some(p) = &et.subclass_of {
+                if !entity_names.contains(p.as_str()) {
+                    return Err(EngineError::InvalidSchema(format!(
+                        "entity type '{}' has subclass_of '{}', which is not an entity type",
+                        et.name, p
+                    )));
+                }
+                if self.is_a(p, &et.name) {
+                    return Err(EngineError::InvalidSchema(format!(
+                        "entity type '{}' is its own ancestor through subclass_of",
+                        et.name
                     )));
                 }
             }
@@ -676,6 +799,148 @@ pub fn is_valid_property_type(t: &str) -> bool {
             | "array"
             | "object"
     )
+}
+
+/// Keys each level of a schema accepts.
+const SCHEMA_KEYS: &[&str] = &["entity_types", "relation_types", "constraints"];
+const ENTITY_KEYS: &[&str] = &[
+    "name",
+    "description",
+    "properties",
+    "keys",
+    "synonyms",
+    "iri",
+    "same_as",
+    "subclass_of",
+];
+const RELATION_KEYS: &[&str] = &[
+    "name",
+    "description",
+    "source",
+    "target",
+    "properties",
+    "cardinality",
+    "iri",
+    "same_as",
+    "subclass_of",
+];
+const PROPERTY_KEYS: &[&str] = &["type", "required", "description", "enum_values"];
+const CONSTRAINT_KEYS: &[&str] = &["kind", "target", "params"];
+
+fn closest<'a>(key: &str, known: &[&'a str]) -> Option<&'a str> {
+    known
+        .iter()
+        .map(|k| (*k, strsim::damerau_levenshtein(key, k)))
+        .filter(|(k, d)| *d <= 3.max(k.len() / 3))
+        .min_by_key(|(_, d)| *d)
+        .map(|(k, _)| k)
+}
+
+/// Every key of a raw schema (JSON or YAML as a [`Value`]) that the schema does not know,
+/// as `entity_types[2] (Company).properties.status: unknown key 'enum_value' (did you mean
+/// 'enum_values'?)`. Unknown keys would otherwise switch constraints off silently.
+pub fn check_schema_keys(raw: &Value) -> std::result::Result<(), String> {
+    let mut errs: Vec<String> = Vec::new();
+    let mut check = |obj: &serde_json::Map<String, Value>, known: &[&str], at: &str| {
+        for k in obj.keys() {
+            if !known.contains(&k.as_str()) {
+                let hint = closest(k, known)
+                    .map(|c| format!(" (did you mean '{c}'?)"))
+                    .unwrap_or_else(|| format!(" (known: {})", known.join(", ")));
+                errs.push(format!("{at}: unknown key '{k}'{hint}"));
+            }
+        }
+    };
+    let Some(root) = raw.as_object() else {
+        return Err("the schema must be a mapping with entity_types and relation_types".into());
+    };
+    check(root, SCHEMA_KEYS, "schema");
+    for (list, known) in [
+        ("entity_types", ENTITY_KEYS),
+        ("relation_types", RELATION_KEYS),
+    ] {
+        for (i, item) in root
+            .get(list)
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .enumerate()
+        {
+            let Some(obj) = item.as_object() else {
+                continue;
+            };
+            let name = obj.get("name").and_then(Value::as_str).unwrap_or("?");
+            let at = format!("{list}[{i}] ({name})");
+            check(obj, known, &at);
+            for (pn, pd) in obj
+                .get("properties")
+                .and_then(Value::as_object)
+                .into_iter()
+                .flatten()
+            {
+                if let Some(pd) = pd.as_object() {
+                    check(pd, PROPERTY_KEYS, &format!("{at}.properties.{pn}"));
+                }
+            }
+        }
+    }
+    for (i, c) in root
+        .get("constraints")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .enumerate()
+    {
+        if let Some(obj) = c.as_object() {
+            check(obj, CONSTRAINT_KEYS, &format!("constraints[{i}]"));
+        }
+    }
+    if errs.is_empty() {
+        Ok(())
+    } else {
+        Err(errs.join("; "))
+    }
+}
+
+/// Removes the keys [`check_schema_keys`] would reject, for schemas a model wrote.
+fn prune_unknown_keys(v: &mut Value) {
+    let Some(root) = v.as_object_mut() else {
+        return;
+    };
+    root.retain(|k, _| SCHEMA_KEYS.contains(&k.as_str()));
+    for (list, known) in [
+        ("entity_types", ENTITY_KEYS),
+        ("relation_types", RELATION_KEYS),
+    ] {
+        for item in root
+            .get_mut(list)
+            .and_then(Value::as_array_mut)
+            .into_iter()
+            .flatten()
+        {
+            let Some(obj) = item.as_object_mut() else {
+                continue;
+            };
+            obj.retain(|k, _| known.contains(&k.as_str()));
+            if let Some(Value::Object(props)) = obj.get_mut("properties") {
+                for pd in props.values_mut() {
+                    if let Some(pd) = pd.as_object_mut() {
+                        pd.retain(|k, _| PROPERTY_KEYS.contains(&k.as_str()));
+                    }
+                }
+            }
+        }
+    }
+    for c in root
+        .get_mut("constraints")
+        .and_then(Value::as_array_mut)
+        .into_iter()
+        .flatten()
+    {
+        if let Some(obj) = c.as_object_mut() {
+            obj.retain(|k, _| CONSTRAINT_KEYS.contains(&k.as_str()));
+        }
+    }
 }
 
 /// `properties` in the canonical map form, from a list of `{name, type}` objects or a map whose

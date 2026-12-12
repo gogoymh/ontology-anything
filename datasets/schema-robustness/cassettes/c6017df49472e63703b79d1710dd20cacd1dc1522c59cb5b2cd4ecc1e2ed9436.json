@@ -1,0 +1,13 @@
+{
+  "key": "c6017df49472e63703b79d1710dd20cacd1dc1522c59cb5b2cd4ecc1e2ed9436",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "068d96e9ba9992466e306ab3d5254a134317a6dab8519f720dc9d6c5859b9872",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"based in the United States.\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Dover Area School District\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kitzmiller v. Dover Area School District trial\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"citizen_of\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 208,
+  "latency_ms": 2356,
+  "reported_cost_usd": 0.001467,
+  "recorded_at": "2026-12-12T01:28:50.531224+00:00"
+}

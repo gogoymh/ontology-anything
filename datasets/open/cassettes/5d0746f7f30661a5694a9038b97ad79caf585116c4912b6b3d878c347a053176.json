@@ -1,0 +1,13 @@
+{
+  "key": "5d0746f7f30661a5694a9038b97ad79caf585116c4912b6b3d878c347a053176",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c593b4277e7c396dbc33791a8bb9f2370922fbc36e91a97a62eeedfbf3ef0ee1",
+  "content": "E|e1|Person|Lehmann Bernheimer|s1,s2,s3,s7|alias=Bernheimer\nE|e2|Location|German|s1\nE|e3|Location|Munich|s1\nE|e4|Location|Buttenhausen|s2\nE|e5|Location|Münsingen|s2\nE|e6|Location|Württemberg|s2\nE|e7|Person|Meier Bernheimer|s2\nE|e8|Person|Sarah|s2|alias=Sarah, née Kahn\nE|e9|Location|Englishman|s3\nE|e10|Location|English|s3\nE|e11|Person|Luitpold|s4\nE|e12|Person|Otto Bernheimer|s7\nR|CITIZEN_OF|e1|e2|s1\nR|BORN_IN|e1|e4|s2\nR|WITHIN|e4|e5|s2\nR|WITHIN|e5|e6|s2\nR|CITIZEN_OF|e11|e2|s1,s4",
+  "prompt_tokens": 1660,
+  "cached_tokens": 0,
+  "completion_tokens": 265,
+  "latency_ms": 2228,
+  "reported_cost_usd": 0.001625,
+  "recorded_at": "2026-12-09T15:00:49.416552+00:00"
+}

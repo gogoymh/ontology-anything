@@ -1,0 +1,13 @@
+{
+  "key": "f7469f4419463afc7e7f75d8a914aedccff937ba3ccf61e86686e1ee18371446",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b834696ccb2f656d9503646fe5a26cfc97ecdfe2f48f2c801ec4ef1ec2033ea5",
+  "content": "Reasoning: The sentence explicitly states that the PRL, PFF, FDF, and MCC merged to form the Mouvement Réformateur (MR). Per the rules, constituent parties that merged into a unified successor party are subsidiaries of that successor. Additionally, the PFF is explicitly stated to be \"of the East Cantons,\" indicating its location.\n\nOutput:\nR|SUBSIDIARY_OF|E2|E1\nR|SUBSIDIARY_OF|E3|E1\nR|SUBSIDIARY_OF|E5|E1\nR|SUBSIDIARY_OF|E6|E1\nR|SUBSIDIARY_OF|E2|E7\nR|SUBSIDIARY_OF|E3|E7\nR|SUBSIDIARY_OF|E5|E7\nR|SUBSIDIARY_OF|E6|E7\nR|SUBSIDIARY_OF|E8|E1\nR|SUBSIDIARY_OF|E8|E7\nR|SUBSIDIARY_OF|E9|E1\nR|SUBSIDIARY_OF|E9|E7\nR|SUBSIDIARY_OF|E10|E1\nR|SUBSIDIARY_OF|E10|E7\nR|LOCATED_IN|E3|E4\nR|LOCATED_IN|E8|E4",
+  "prompt_tokens": 1230,
+  "cached_tokens": 0,
+  "completion_tokens": 298,
+  "latency_ms": 2366,
+  "reported_cost_usd": 0.001509,
+  "recorded_at": "2026-12-10T12:18:51.852813+00:00"
+}

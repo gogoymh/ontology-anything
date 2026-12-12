@@ -1,0 +1,13 @@
+{
+  "key": "a4f041e1224939eca352faf4a3a88be6e170f7876522af599a4cb461b1e79957",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "92746b7b1b79fea1005ae8cd32925d884d482cf58a9464e5acf080fc30eb3afc",
+  "content": "-E|E13\n-E|E14\n-R|R7\n-R|R8\n+E|n1|Location|Modesto|s5\n+E|n2|Location|Fresno|s5\n+R|WITHIN|E5|E3|s3\n+R|WITHIN|n1|E3|s5\n+R|WITHIN|n2|E3|s5\n+R|LOCATED_IN|E11|E4|s4",
+  "prompt_tokens": 1482,
+  "cached_tokens": 0,
+  "completion_tokens": 116,
+  "latency_ms": 2179,
+  "reported_cost_usd": 0.001089,
+  "recorded_at": "2026-12-09T15:00:25.560947+00:00"
+}

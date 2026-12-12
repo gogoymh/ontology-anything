@@ -1,0 +1,13 @@
+{
+  "key": "4337bf2eaf565c58fb356a66421d0771574ad6b2b31bf04594d6551e31b2807f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a5848a33d6ed2165bc1f260c3b0ae01f7eee01eaf9a2f770a551dc8619860b6b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Myra Clark Gaines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myra Clark Gaines (c. June 30, 1804January 9, 1885) was an American socialite\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"longest-running lawsuit in the history of the United States court system\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"New Orleans\",\"properties\":{},\"aliases\":[],\"evidence\":\"recover valuable land in New Orleans\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Supreme Court\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Gaines cases appeared before the Supreme Court seventeen times\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Louisiana\",\"properties\":{},\"aliases\":[],\"evidence\":\"Louisiana state and federal court at least seventy times\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e6\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1443,
+  "cached_tokens": 0,
+  "completion_tokens": 334,
+  "latency_ms": 3046,
+  "reported_cost_usd": 0.0017235,
+  "recorded_at": "2026-12-12T01:16:10.431445+00:00"
+}

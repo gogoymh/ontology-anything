@@ -1,0 +1,13 @@
+{
+  "key": "b2af793916667914b4e036972133f1f6180a448f92215cb936a09b866d6c8126",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eb7fadafc6d20ac3f53f119ecf995fed8802bb6ae912be46b74c190c9adb159b",
+  "content": "Reasoning: '부산 동래경찰서'는 공공기관(Organization); 'A'는 익명 인명(Person); '부산', '동래구', '온천동'은 지명(Location); '경찰'은 정부기관(Organization)입니다.\nOutput:\nE|Organization|부산 동래경찰서\nE|Person|A\nE|Location|부산\nE|Location|동래구\nE|Location|온천동\nE|Organization|경찰",
+  "prompt_tokens": 791,
+  "cached_tokens": 0,
+  "completion_tokens": 109,
+  "latency_ms": 1684,
+  "reported_cost_usd": 0.0007225,
+  "recorded_at": "2026-12-11T23:49:46.125602+00:00"
+}

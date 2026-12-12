@@ -1,0 +1,13 @@
+{
+  "key": "99c138afa83c6c288519612b439c524d46c1ccfeb02edc3ed369663e9ddb37d2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2f855bd06c75cf255c173b3935ce31bae129802a1526d05d1879b902d9d3e0be",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"David Lean\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Lean\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Ann Todd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ann Todd\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Alexander Korda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"London Films\",\"properties\":{},\"aliases\":[],\"evidence\":\"London Films\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Cineguild\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cineguild\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Ralph Richardson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ralph Richardson\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Nigel Patrick\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Patrick\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1399,
+  "cached_tokens": 0,
+  "completion_tokens": 245,
+  "latency_ms": 1991,
+  "reported_cost_usd": 0.0014345,
+  "recorded_at": "2026-12-12T00:47:30.415215+00:00"
+}

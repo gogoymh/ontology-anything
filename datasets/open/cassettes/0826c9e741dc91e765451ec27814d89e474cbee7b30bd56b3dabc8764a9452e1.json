@@ -1,0 +1,13 @@
+{
+  "key": "0826c9e741dc91e765451ec27814d89e474cbee7b30bd56b3dabc8764a9452e1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bcaabb015fa7c1e1a2d513f536981a871696c0fe0bcbff3d628eda9473d99dcd",
+  "content": "Reasoning:\nThe sentence identifies several academic institutions. Rajabazar Science College is a campus (sub-unit) of the University of Calcutta. Indian Statistical Institute is the organization where the subject was a student. Imperial College is a constituent college of the University of London.\n\nOutput:\nE|Organization|Rajabazar Science College\nE|Organization|University of Calcutta\nE|Organization|Indian Statistical Institute\nE|Organization|Imperial College\nE|Organization|University of London\nR|SUBSIDIARY_OF|Rajabazar Science College|University of Calcutta\nR|SUBSIDIARY_OF|Imperial College|University of London",
+  "prompt_tokens": 1006,
+  "cached_tokens": 0,
+  "completion_tokens": 132,
+  "latency_ms": 1814,
+  "reported_cost_usd": 0.000899,
+  "recorded_at": "2026-12-10T12:11:10.199915+00:00"
+}

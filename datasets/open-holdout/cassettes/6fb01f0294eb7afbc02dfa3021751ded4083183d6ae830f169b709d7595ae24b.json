@@ -1,0 +1,13 @@
+{
+  "key": "6fb01f0294eb7afbc02dfa3021751ded4083183d6ae830f169b709d7595ae24b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "820398d399210ad8c295cdc2f00e920c780178862a5df3d5992fbba2a023af50",
+  "content": "Reasoning: Daniel Pearl is a Person working for the Wall Street Journal (Organization). The kidnapping occurred in Pakistan (Location). Judea is a Person. The Daniel Pearl Foundation is an Organization.\n\nOutput:\nE|Person|Daniel Pearl\nE|Organization|Wall Street Journal\nE|Location|Pakistan\nE|Person|Judea\nE|Organization|Daniel Pearl Foundation\nR|WORKS_FOR|Daniel Pearl|Wall Street Journal",
+  "prompt_tokens": 990,
+  "cached_tokens": 0,
+  "completion_tokens": 92,
+  "latency_ms": 1483,
+  "reported_cost_usd": 0.000771,
+  "recorded_at": "2026-12-11T23:53:29.801996+00:00"
+}

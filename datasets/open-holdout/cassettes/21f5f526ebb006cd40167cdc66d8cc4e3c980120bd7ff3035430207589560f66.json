@@ -1,0 +1,13 @@
+{
+  "key": "21f5f526ebb006cd40167cdc66d8cc4e3c980120bd7ff3035430207589560f66",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "14bc842d818c46a20dd2f3c19ad08a6a7d9b0bf2fea6e4721beec684bba47367",
+  "content": "+E|Person|Craig Hiley\n+E|Organization|Yorkshire\n+R|WITHIN|E3|E5\n+R|WITHIN|E5|E4\n+R|WORKS_FOR|Craig White|Yorkshire\n+R|WORKS_FOR|Craig Hiley|Yorkshire\n+R|CITIZEN_OF|Craig White|England\n+R|CITIZEN_OF|Craig Hiley|England\n+R|CITIZEN_OF|G P Taylor|England",
+  "prompt_tokens": 1164,
+  "cached_tokens": 0,
+  "completion_tokens": 111,
+  "latency_ms": 1612,
+  "reported_cost_usd": 0.000915,
+  "recorded_at": "2026-12-11T23:47:00.905120+00:00"
+}

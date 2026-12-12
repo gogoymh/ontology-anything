@@ -1,0 +1,13 @@
+{
+  "key": "500828bc89cb2224f78cfc136c151b83e6139b7df0eea58f2ea63b901dc7d888",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8625300f1e83adf24874e58bb89505a1846b87897acf9fb5c130313c11368d1f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"에우제비우 다 실바 페헤이라\",\"properties\":{},\"aliases\":[],\"evidence\":\"에우제비우 다 실바 페헤이라(72)가 심장마비로 사망했다.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"킥스타터\",\"properties\":{},\"aliases\":[],\"evidence\":\"소셜 펀딩 업체 '킥스타터'\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"카자흐스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"카자흐스탄을 중심으로\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"히말라야산맥\",\"properties\":{},\"aliases\":[],\"evidence\":\"히말라야산맥을 통로로\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"신장위구르자치구\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"칭짱고원\",\"properties\":{},\"aliases\":[],\"evidence\":\"칭짱(靑藏)고원\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"최배달\",\"properties\":{},\"aliases\":[],\"evidence\":\"최배달이라는 사람\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"중국 신장위구르자치구\"}]}",
+  "prompt_tokens": 1281,
+  "cached_tokens": 0,
+  "completion_tokens": 338,
+  "latency_ms": 3418,
+  "reported_cost_usd": 0.0016545,
+  "recorded_at": "2026-12-12T01:41:58.204499+00:00"
+}

@@ -63,6 +63,7 @@ impl ModelProvider for CountingEchoProvider {
     async fn complete(&self, _req: CompletionRequest) -> Result<CompletionResponse> {
         self.calls.fetch_add(1, Ordering::SeqCst);
         Ok(CompletionResponse {
+            truncated: false,
             content: self.response.clone(),
             model_used: "mock/v3-test".to_string(),
             prompt_tokens: 100,
@@ -79,6 +80,7 @@ fn gold_schema() -> OntologySchema {
 
 fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
     ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: fmt,
         extraction_strategy: "grounded_v3".to_string(),
@@ -221,6 +223,9 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
     let schema = OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".into(),
                 description: None,
                 properties: props.clone(),
@@ -228,6 +233,9 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Project".into(),
                 description: None,
                 properties: props,
@@ -236,6 +244,9 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
             },
         ],
         relation_types: vec![RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "DESIGNS".into(),
             description: None,
             source: "Person".into(),

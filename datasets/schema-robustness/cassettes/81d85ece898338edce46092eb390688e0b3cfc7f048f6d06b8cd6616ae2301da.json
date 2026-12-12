@@ -1,0 +1,13 @@
+{
+  "key": "81d85ece898338edce46092eb390688e0b3cfc7f048f6d06b8cd6616ae2301da",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "616722c7cfaf7e318b4e1d7949b71462cf8781db3faf0778a2f8c04cab201ba4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"프랑크푸르터알게마이네차이퉁\",\"properties\":{},\"aliases\":[\"FAZ\"],\"evidence\":\"일간 프랑크푸르터알게마이네차이퉁(FAZ)\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"북아프리카\",\"properties\":{},\"aliases\":[],\"evidence\":\"북아프리카\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"바르셀로나\",\"properties\":{},\"aliases\":[],\"evidence\":\"바르셀로나는\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"스페인\",\"properties\":{},\"aliases\":[],\"evidence\":\"스페인\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"마드리드\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"산티아고 베르나베우\",\"properties\":{},\"aliases\":[],\"evidence\":\"산티아고 베르나베우\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"레알 마드리드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레알 마드리드\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"메시\",\"properties\":{},\"aliases\":[],\"evidence\":\"메시\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"제주도\",\"properties\":{},\"aliases\":[],\"evidence\":\"제주도\"},{\"id\":\"e10\",\"type\":\"location\",\"name\":\"울릉도\",\"properties\":{},\"aliases\":[],\"evidence\":\"울릉도\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"서해5도\",\"properties\":{},\"aliases\":[],\"evidence\":\"서해5도\"},{\"id\":\"e12\",\"type\":\"organization\",\"name\":\"서울중앙지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울중앙지법\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"스페인 마드리드\"},{\"type\":\"within\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"마드리드 산티아고 베르나베우\"},{\"type\":\"works_for\",\"source_id\":\"e8\",\"target_id\":\"e3\",\"evidence\":\"바르셀로나는 ... 메시를 앞세워\"},{\"type\":\"located_in\",\"source_id\":\"e12\",\"target_id\":\"e5\",\"evidence\":\"서울중앙지법\"}]}",
+  "prompt_tokens": 1424,
+  "cached_tokens": 0,
+  "completion_tokens": 523,
+  "latency_ms": 3657,
+  "reported_cost_usd": 0.002281,
+  "recorded_at": "2026-12-12T01:29:57.090406+00:00"
+}

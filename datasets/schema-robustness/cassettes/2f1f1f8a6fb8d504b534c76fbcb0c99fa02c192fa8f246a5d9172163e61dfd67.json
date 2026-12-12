@@ -1,0 +1,13 @@
+{
+  "key": "2f1f1f8a6fb8d504b534c76fbcb0c99fa02c192fa8f246a5d9172163e61dfd67",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ee4f68ef00be67e3ec7fcae6d01f5de56108a289a0ca40fb3681a6c613fde619",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"James Joyce\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish writer James Joyce\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Ireland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"The Little Review\",\"properties\":{},\"aliases\":[],\"evidence\":\"American journal The Little Review\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"Sylvia Beach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sylvia Beach\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Declan Kiberd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Declan Kiberd\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"Leopold Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Leopold Bloom\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"Dublin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dublin\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"Homer\",\"properties\":{},\"aliases\":[],\"evidence\":\"Homer\"},{\"id\":\"e11\",\"type\":\"person\",\"name\":\"Molly Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Molly Bloom\"},{\"id\":\"e12\",\"type\":\"person\",\"name\":\"Stephen Dedalus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stephen Dedalus\"},{\"id\":\"e13\",\"type\":\"location\",\"name\":\"Britain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Britain\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Irish writer James Joyce\"},{\"type\":\"located_in\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"American journal The Little Review\"},{\"type\":\"within\",\"source_id\":\"e9\",\"target_id\":\"e2\",\"evidence\":\"Dublin, and Ireland\"}]}",
+  "prompt_tokens": 1547,
+  "cached_tokens": 0,
+  "completion_tokens": 440,
+  "latency_ms": 4401,
+  "reported_cost_usd": 0.0020935,
+  "recorded_at": "2026-12-12T01:28:45.204232+00:00"
+}

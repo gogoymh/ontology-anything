@@ -1,0 +1,13 @@
+{
+  "key": "e7554b1e224a64a29ef02932b686b6cf1068c6ab2d4d5001dbbfc710580e3e27",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b4fa85be3e4ae4fafba7aee36f9ccd1538ce03b36ff671e953d418b89aa8780d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jon A. Lund\",\"properties\":{},\"aliases\":[\"Lund\"],\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Maine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Kennebec County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lund was an assistant country attorney for Kennebec County\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Augusta City Council\",\"properties\":{},\"aliases\":[],\"evidence\":\"member of the Augusta City Council\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Maine House of Representatives\",\"properties\":{},\"aliases\":[],\"evidence\":\"He was also elected to the Maine House of Representatives\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Maine Senate\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maine Senate (1967 – 1968)\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Bowdoin College\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lund is a graduate of Bowdoin College\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Harvard Law School\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lund is a graduate of Bowdoin College and Harvard Law School.\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Jon A. Lund (born November 6, 1928) is an American attorney and politician from Maine.\"},{\"type\":\"CONTAINS\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kennebec County... Maine\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Lund was an... member of the Augusta City Council\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"EMPLOYS\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"Lund is a graduate of Bowdoin College\"},{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"evidence\":\"Lund is a graduate of... Harvard Law School.\"}]}",
+  "prompt_tokens": 1445,
+  "cached_tokens": 0,
+  "completion_tokens": 558,
+  "latency_ms": 3920,
+  "reported_cost_usd": 0.0023965,
+  "recorded_at": "2026-12-12T02:07:32.512477+00:00"
+}

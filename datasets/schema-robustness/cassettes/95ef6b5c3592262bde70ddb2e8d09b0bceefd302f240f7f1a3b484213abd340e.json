@@ -1,0 +1,13 @@
+{
+  "key": "95ef6b5c3592262bde70ddb2e8d09b0bceefd302f240f7f1a3b484213abd340e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "52f0a9392eb2bd7c6bfede034058d9e7be49d1083944b682cedf7d0a85e84a9f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"시 인권센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"시 인권센터\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"러셀 크로우\",\"properties\":{},\"aliases\":[],\"evidence\":\"러셀 크로우\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"방송문화진흥회\",\"properties\":{},\"aliases\":[],\"evidence\":\"방송문화진흥회\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"김재철\",\"properties\":{},\"aliases\":[],\"evidence\":\"김재철\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1259,
+  "cached_tokens": 0,
+  "completion_tokens": 175,
+  "latency_ms": 2090,
+  "reported_cost_usd": 0.0011545,
+  "recorded_at": "2026-12-12T01:42:57.412191+00:00"
+}

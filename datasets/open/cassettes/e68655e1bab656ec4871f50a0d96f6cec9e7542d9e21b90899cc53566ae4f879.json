@@ -1,0 +1,13 @@
+{
+  "key": "e68655e1bab656ec4871f50a0d96f6cec9e7542d9e21b90899cc53566ae4f879",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e2c06f6c71ca17416410fb3e2f61a87bac3a165430dedca8bdd68febdf66be2a",
+  "content": "Reasoning: Italian Liberal Party (PLI) is an organization with its acronym. Union of the Centre and Forza Italia are organizations. Biondi is a person. FdL is an organization.\n\nOutput:\nE|Organization|Italian Liberal Party\nE|Organization|PLI\nE|Organization|FdL\nE|Organization|Patto Segni\nE|Person|Biondi\nE|Organization|Union of the Centre\nE|Organization|Forza Italia\nR|WORKS_FOR|Biondi|Forza Italia",
+  "prompt_tokens": 1013,
+  "cached_tokens": 0,
+  "completion_tokens": 113,
+  "latency_ms": 2159,
+  "reported_cost_usd": 0.0008455,
+  "recorded_at": "2026-12-10T12:10:17.556594+00:00"
+}

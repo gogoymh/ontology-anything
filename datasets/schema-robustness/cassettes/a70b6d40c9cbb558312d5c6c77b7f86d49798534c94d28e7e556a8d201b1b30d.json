@@ -1,0 +1,13 @@
+{
+  "key": "a70b6d40c9cbb558312d5c6c77b7f86d49798534c94d28e7e556a8d201b1b30d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc581b0c9259fc54699e208924c36e632b374100a1060a8d460eb86f229525af",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Low Pass\",\"properties\":{},\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon, United States\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Lane County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Low Pass is an unincorporated community in Lane County\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon, United States\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"aliases\":[],\"evidence\":\"old-growth forest owned by the Bureau of Land Management\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"aliases\":[],\"evidence\":\"the name Low Pass was made official by a United States Board on Geographic Names decision of 1985\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  \n  }  \n  ,{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  \n  }  \n  ,{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  \n  }  \n  ,{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}  \n  }  \n  ,{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}  \n  }  \n  ]}",
+  "prompt_tokens": 1339,
+  "cached_tokens": 0,
+  "completion_tokens": 388,
+  "latency_ms": 63076,
+  "reported_cost_usd": 0.0018335,
+  "recorded_at": "2026-12-12T01:28:37.830406+00:00"
+}

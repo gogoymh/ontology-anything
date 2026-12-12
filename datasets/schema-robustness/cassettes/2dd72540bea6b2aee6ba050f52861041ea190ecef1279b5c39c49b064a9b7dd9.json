@@ -1,0 +1,13 @@
+{
+  "key": "2dd72540bea6b2aee6ba050f52861041ea190ecef1279b5c39c49b064a9b7dd9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a010aca9d3b23c95d9b10f12ba696065a1db54bde9af1f258832adece8aaffa9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"Czech National Library (Národní knihovna Ceské republiky)\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prague\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"Velislav the Canon (d. 1367)\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Holy Roman Emperor\"],\"evidence\":\"Charles IV, Holy Roman Emperor\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Bohemia\",\"properties\":{},\"aliases\":[],\"evidence\":\"John I of Bohemia\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1456,
+  "cached_tokens": 0,
+  "completion_tokens": 344,
+  "latency_ms": 3081,
+  "reported_cost_usd": 0.00176,
+  "recorded_at": "2026-12-12T01:06:04.384565+00:00"
+}

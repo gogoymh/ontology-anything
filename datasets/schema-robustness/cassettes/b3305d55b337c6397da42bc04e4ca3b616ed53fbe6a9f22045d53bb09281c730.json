@@ -1,0 +1,13 @@
+{
+  "key": "b3305d55b337c6397da42bc04e4ca3b616ed53fbe6a9f22045d53bb09281c730",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97f1bcf30a58d11a17704a7912bd772c12cdcd568ed68517e5da097a8b5b6bb4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Tocibai Machine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tocibai Machine, a subsidiary of Toshiba\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Toshiba\",\"properties\":{},\"aliases\":[],\"evidence\":\"Toshiba\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Soviet Union\",\"properties\":{},\"aliases\":[],\"evidence\":\"Soviet Union\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Engelberger\",\"properties\":{},\"aliases\":[],\"evidence\":\"Engelberger's most famous co-invention\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"work by Dalton\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1411,
+  "cached_tokens": 0,
+  "completion_tokens": 178,
+  "latency_ms": 2028,
+  "reported_cost_usd": 0.0012395,
+  "recorded_at": "2026-12-12T01:11:58.084882+00:00"
+}

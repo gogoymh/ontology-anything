@@ -1,0 +1,13 @@
+{
+  "key": "cb709fb33ef491f42bdfff54413686984670355e1548eab7738de8ec77347d99",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "323f9f4060d9ddaa1f7a0c692c61f6c6893543ed7ecf528de6cfc3d28cb03f23",
+  "content": "Reasoning:\n- Entities: Taiwanese (Location/demonym), Vietnam (Location), Ho Chi Minh City (Location), Taipei (Location), Taiwan (Location), Taiwan External Trade Development Council (Organization), United Nations High Commissioner for Refugees (Organization), Vietnamese (Location/demonym), Republic of China (Location).\n- Coreference: \"Their children\" and \"women\" in S3/S4 are generic groups, but \"Taiwanese husbands\" refers to people from Taiwan/Republic of China.\n- Geographic containment: Ho Chi Minh City is in Vietnam; Taipei is in Taiwan/Republic of China.\n- Organization locations: Taiwan External Trade Development Council is based in Taipei and has a branch in Ho Chi Minh City.\n\nOutput:\nE|Location|Taiwanese\nE|Location|Vietnam\nE|Location|Ho Chi Minh City\nE|Location|Taipei\nE|Location|Taiwan\nE|Organization|Taiwan External Trade Development Council\nE|Organization|United Nations High Commissioner for Refugees\nE|Location|Vietnamese\nE|Location|Republic of China\nR|WITHIN|Ho Chi Minh City|Vietnam\nR|WITHIN|Taipei|Taiwan\nR|WITHIN|Taipei|Republic of China\nR|LOCATED_IN|Taiwan External Trade Development Council|Taipei\nR|LOCATED_IN|Taiwan External Trade Development Council|Taiwan\nR|LOCATED_IN|Taiwan External Trade Development Council|Republic of China\nR|LOCATED_IN|Taiwan External Trade Development Council|Ho Chi Minh City\nR|LOCATED_IN|Taiwan External Trade Development Council|Vietnam\nR|WITHIN|Taiwan|Republic of China\nR|WITHIN|Republic of China|Taiwan",
+  "prompt_tokens": 1113,
+  "cached_tokens": 0,
+  "completion_tokens": 359,
+  "latency_ms": 3288,
+  "reported_cost_usd": 0.0016335,
+  "recorded_at": "2026-12-11T23:47:47.586002+00:00"
+}

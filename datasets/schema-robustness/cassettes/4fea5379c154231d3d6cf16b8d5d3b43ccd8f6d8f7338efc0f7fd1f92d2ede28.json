@@ -1,0 +1,13 @@
+{
+  "key": "4fea5379c154231d3d6cf16b8d5d3b43ccd8f6d8f7338efc0f7fd1f92d2ede28",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4f206c08e1d579b3b9495526d996405d200b697f047dc6f686c4e181dd045f69",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Arlex Hurtado\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado (Tumaco, Nariño, Colombia; 15 de febrero de 1999) es un futbolista colombiano.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Tumaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado (Tumaco, Nariño, Colombia; 15 de febrero de 1999)\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Nariño\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado (Tumaco, Nariño, Colombia; 15 de febrero de 1999)\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Arlex Hurtado (Tumaco, Nariño, Colombia; 15 de febrero de 1999)\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Deportivo Pasto\",\"properties\":{},\"aliases\":[],\"evidence\":\"actualmente milita en el Deportivo Pasto de la Categoría Primera A colombiana.\"}],\"relations\":[{\"type\":\"출생지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Arlex Hurtado (Tumaco, Nariño, Colombia; 15 de febrero de 1999)\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Tumaco, Nariño\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Nariño, Colombia\"},{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"es un futbolista colombiano.\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Arlex Hurtado ... actualmente milita en el Deportivo Pasto\"}]}",
+  "prompt_tokens": 1322,
+  "cached_tokens": 0,
+  "completion_tokens": 433,
+  "latency_ms": 3988,
+  "reported_cost_usd": 0.00196,
+  "recorded_at": "2026-12-12T01:26:22.659094+00:00"
+}

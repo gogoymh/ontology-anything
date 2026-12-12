@@ -1,0 +1,13 @@
+{
+  "key": "9db13c8a8e5e3e8f9a046d611722564a84a6e1b6d38d9a08ee7fa3ddd8d2bf02",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "084a401a945ccd037e1be0a8fc0d404a81e5ad7d1437bf053d6c716b2de0cf46",
+  "content": "Reasoning:\n- Entities: George Harrison (Person), English (Location/demonym), England (Location), Warner Bros. Records (Organization), Warner (Organization/alias), Friar Park (Location), Ray Cooper (Person), United States (Location), Billboard (Organization), Cash Box (Organization).\n- Coreference: \"he\" and \"his\" in S1, S3, S4, S5, S6 refer to George Harrison. \"Warner\" in S5 refers to Warner Bros. Records.\n- Geography: England is a Location. English is the demonym Location. Friar Park is located in England. George Harrison is English/from England.\n- Professional: George Harrison recorded at Friar Park and worked with/for Warner Bros. Records. Ray Cooper is a co-producer (Person).\n\nOutput:\nE|Person|George Harrison\nE|Location|English\nE|Location|England\nE|Organization|Warner Bros. Records|Warner\nE|Location|Friar Park\nE|Person|Ray Cooper\nE|Location|United States\nE|Organization|Billboard\nE|Organization|Cash Box\nR|CITIZEN_OF|George Harrison|English\nR|BORN_IN|George Harrison|England\nR|WITHIN|Friar Park|England\nR|WORKS_FOR|George Harrison|Warner Bros. Records\nR|LOCATED_IN|Warner Bros. Records|United States\nR|LOCATED_IN|Billboard|United States\nR|LOCATED_IN|Cash Box|United States",
+  "prompt_tokens": 1143,
+  "cached_tokens": 0,
+  "completion_tokens": 327,
+  "latency_ms": 3337,
+  "reported_cost_usd": 0.0015525,
+  "recorded_at": "2026-12-11T23:48:32.486432+00:00"
+}

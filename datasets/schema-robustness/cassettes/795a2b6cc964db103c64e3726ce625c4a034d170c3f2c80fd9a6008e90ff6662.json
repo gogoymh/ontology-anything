@@ -1,0 +1,13 @@
+{
+  "key": "795a2b6cc964db103c64e3726ce625c4a034d170c3f2c80fd9a6008e90ff6662",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d11d372008ba0ccddd88ffbd65ae42af67293d58fed89bcba4d36b997cf59707",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Granskär (,) is an island in the Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"the narrowest part of the Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"the northern part of the Baltic sea\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär belongs to the municipality of Vaasa.\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Swedish dominion over Finland\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"smaller islands around Replot\"},{\"id\":\"e8\",\"type\":\"조직\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Site\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"the Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\"},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"the Gulf of Bothnia in the northern part of the Baltic sea\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"Granskär belongs to the municipality of Vaasa.\"}]}",
+  "prompt_tokens": 1452,
+  "cached_tokens": 0,
+  "completion_tokens": 428,
+  "latency_ms": 3477,
+  "reported_cost_usd": 0.00201,
+  "recorded_at": "2026-12-12T01:21:27.434107+00:00"
+}

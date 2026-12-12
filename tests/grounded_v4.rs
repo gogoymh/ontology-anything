@@ -46,6 +46,7 @@ impl ModelProvider for FixedResponseProvider {
 
     async fn complete(&self, _req: CompletionRequest) -> Result<CompletionResponse> {
         Ok(CompletionResponse {
+            truncated: false,
             content: self.response.clone(),
             model_used: "google/gemini-3-flash-preview".to_string(),
             prompt_tokens: 100,
@@ -70,6 +71,9 @@ fn open_schema() -> OntologySchema {
     OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".into(),
                 description: None,
                 properties: name_prop.clone(),
@@ -77,6 +81,9 @@ fn open_schema() -> OntologySchema {
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Organization".into(),
                 description: None,
                 properties: name_prop.clone(),
@@ -84,6 +91,9 @@ fn open_schema() -> OntologySchema {
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Location".into(),
                 description: None,
                 properties: name_prop,
@@ -93,6 +103,9 @@ fn open_schema() -> OntologySchema {
         ],
         relation_types: vec![
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "LOCATED_IN".into(),
                 description: None,
                 source: "Organization".into(),
@@ -101,6 +114,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "WITHIN".into(),
                 description: None,
                 source: "Location".into(),
@@ -109,6 +125,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "EDUCATED_AT".into(),
                 description: None,
                 source: "Person".into(),
@@ -117,6 +136,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "BORN_IN".into(),
                 description: None,
                 source: "Person".into(),
@@ -125,6 +147,9 @@ fn open_schema() -> OntologySchema {
                 cardinality: None,
             },
             RelationTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "WORKS_FOR".into(),
                 description: None,
                 source: "Person".into(),
@@ -171,6 +196,7 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
     })));
 
     let opts = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: "grounded_v4".to_string(),
@@ -279,6 +305,7 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
     })));
 
     let opts = ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,
         extraction_strategy: "grounded_v4".to_string(),

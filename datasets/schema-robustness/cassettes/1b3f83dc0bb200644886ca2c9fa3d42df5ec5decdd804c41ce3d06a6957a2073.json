@@ -1,0 +1,13 @@
+{
+  "key": "1b3f83dc0bb200644886ca2c9fa3d42df5ec5decdd804c41ce3d06a6957a2073",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d72c1e0b9aeb57861aa411b8fde809a2bf92946924c457b63001a4fcdd0a71f0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Eminem\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rapper Eminem\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Aftermath Entertainment\",\"properties\":{},\"aliases\":[],\"evidence\":\"Aftermath Entertainment\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Shady Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Shady Records\"},{\"id\":\"e5\",\"type\":\"Institution\",\"name\":\"Interscope Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Interscope Records\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australia\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"RIAA\",\"properties\":{},\"aliases\":[],\"evidence\":\"RIAA\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1468,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 3188,
+  "reported_cost_usd": 0.001853,
+  "recorded_at": "2026-12-12T01:08:10.041054+00:00"
+}

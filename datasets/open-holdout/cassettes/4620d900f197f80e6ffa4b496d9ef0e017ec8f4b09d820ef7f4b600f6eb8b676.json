@@ -1,0 +1,13 @@
+{
+  "key": "4620d900f197f80e6ffa4b496d9ef0e017ec8f4b09d820ef7f4b600f6eb8b676",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "102879ae86fa6cfbdc5982cf33c02c523ff3582c6cd3525649b263f40948d263",
+  "content": "Reasoning:\nThe New York Review of Books is a named organization (publication). Christopher Ricks is a person. Larkin refers to Philip Larkin (Person). Ricks is writing \"In\" the publication, implying a contributor/work relationship.\n\nOutput:\nE|Organization|The New York Review of Books\nE|Person|Christopher Ricks\nE|Person|Larkin\nR|WORKS_FOR|Christopher Ricks|The New York Review of Books",
+  "prompt_tokens": 999,
+  "cached_tokens": 0,
+  "completion_tokens": 96,
+  "latency_ms": 2214,
+  "reported_cost_usd": 0.0007875,
+  "recorded_at": "2026-12-11T23:53:07.690635+00:00"
+}

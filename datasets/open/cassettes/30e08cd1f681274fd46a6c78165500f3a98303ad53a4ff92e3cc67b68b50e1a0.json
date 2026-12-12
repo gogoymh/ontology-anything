@@ -1,0 +1,13 @@
+{
+  "key": "30e08cd1f681274fd46a6c78165500f3a98303ad53a4ff92e3cc67b68b50e1a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "450334e3d7ee33fc8de392506444e2d252da761e11e002cd7e20db548dfb90ff",
+  "content": "Reasoning:\nThe sentence identifies three organizations: Yale Center for the Study of Globalization, Yale University, Inter-American Dialogue, and Citigroup. The Yale Center for the Study of Globalization is explicitly part of Yale University.\n\nOutput:\nE|Organization|Yale Center for the Study of Globalization\nE|Organization|Yale University\nE|Organization|Inter-American Dialogue\nE|Organization|Citigroup\nR|SUBSIDIARY_OF|Yale Center for the Study of Globalization|Yale University",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 102,
+  "latency_ms": 1535,
+  "reported_cost_usd": 0.0007985,
+  "recorded_at": "2026-12-10T12:10:24.564466+00:00"
+}

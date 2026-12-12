@@ -1,0 +1,80 @@
+{
+ "strategy": "grounded_v17",
+ "split": "test",
+ "note": "Recorded 2026-12-12 with the live OpenRouter provider; replayed from cassettes/. tests/field_regressions.rs (holdout_*) checks that a replay matches these counts exactly.",
+ "mean_f1": 0.644,
+ "entities": {
+  "tp": 1546,
+  "fp": 286,
+  "fn": 253
+ },
+ "relations": {
+  "tp": 454,
+  "fp": 367,
+  "fn": 498
+ },
+ "output_facts": 2653,
+ "unsupported": 0,
+ "by_category": {
+  "crossre": {
+   "docs": 50,
+   "entities": {
+    "tp": 596,
+    "fp": 115,
+    "fn": 65
+   },
+   "relations": {
+    "tp": 74,
+    "fp": 59,
+    "fn": 55
+   },
+   "output_facts": 844,
+   "unsupported": 0
+  },
+  "klue_ner": {
+   "docs": 40,
+   "entities": {
+    "tp": 281,
+    "fp": 42,
+    "fn": 32
+   },
+   "relations": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "output_facts": 323,
+   "unsupported": 0
+  },
+  "redfm": {
+   "docs": 50,
+   "entities": {
+    "tp": 109,
+    "fp": 57,
+    "fn": 33
+   },
+   "relations": {
+    "tp": 4,
+    "fp": 41,
+    "fn": 24
+   },
+   "output_facts": 211,
+   "unsupported": 0
+  },
+  "redocred": {
+   "docs": 60,
+   "entities": {
+    "tp": 560,
+    "fp": 72,
+    "fn": 123
+   },
+   "relations": {
+    "tp": 376,
+    "fp": 267,
+    "fn": 419
+   },
+   "output_facts": 1275,
+   "unsupported": 0
+  }
+ }
+}

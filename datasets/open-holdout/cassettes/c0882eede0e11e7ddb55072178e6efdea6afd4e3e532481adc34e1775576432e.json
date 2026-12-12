@@ -1,0 +1,13 @@
+{
+  "key": "c0882eede0e11e7ddb55072178e6efdea6afd4e3e532481adc34e1775576432e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e095cd697a370ac9bee476a00c0f6f0a2ee2afaf1c4978a993d5c7329bdae2b6",
+  "content": "Reasoning:\nBelgium is a country (Location). The European Coal and Steel Community, European Atomic Energy Community, and European Economic Community are international organizations. Belgium is a member of these organizations (WORKS_FOR).\n\nOutput:\nE|Location|Belgium\nE|Organization|European Coal and Steel Community\nE|Organization|European Atomic Energy Community\nE|Organization|European Economic Community\nR|WORKS_FOR|Belgium|European Coal and Steel Community\nR|WORKS_FOR|Belgium|European Atomic Energy Community\nR|WORKS_FOR|Belgium|European Economic Community",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 118,
+  "latency_ms": 1343,
+  "reported_cost_usd": 0.000846,
+  "recorded_at": "2026-12-11T23:51:52.651487+00:00"
+}

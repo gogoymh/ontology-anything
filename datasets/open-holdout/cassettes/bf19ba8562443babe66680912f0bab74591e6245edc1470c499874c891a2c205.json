@@ -1,0 +1,13 @@
+{
+  "key": "bf19ba8562443babe66680912f0bab74591e6245edc1470c499874c891a2c205",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97c9b536b3e13ef66092d620955c78ee394c25cea158f4425fba9fa24cdc032b",
+  "content": "Reasoning:\n- Entities: The Guianas (Location), South America (Location), French Guiana (Location), France (Location), Guyana (Location), British Guiana (Location), Berbice (Location), Essequibo (Location), Demerara (Location), Netherlands (Location), Suriname (Location), Dutch Guiana (Location), Guayana Region (Location), Venezuela (Location), Amazonas (Location), Bolívar (Location), Delta Amacuro (Location), Guayana Province (Location), Spanish Guyana (Location), Portuguese Guiana (Location), Brazilian Guiana (Location), Amapá (Location), Brazil (Location).\n- Geographic containment: French Guiana, Guyana, Suriname, Guayana Region, and Portuguese Guiana are all WITHIN The Guianas. The Guianas is WITHIN South America.\n- Specific state/colony containment: Berbice, Essequibo, and Demerara are WITHIN Guyana (formerly British Guiana) and were previously associated with Suriname (Dutch Guiana).\n- State/Province containment: Amazonas, Bolívar, and Delta Amacuro are WITHIN Guayana Region and Venezuela. Amapá is WITHIN Brazil and Portuguese Guiana.\n- Political/Territorial relations: French Guiana is WITHIN France.\n\nOutput:\nE|Location|The Guianas|Guayanas; Las Guayanas\nE|Location|South America\nE|Location|French Guiana\nE|Location|France\nE|Location|Guyana|British Guiana\nE|Location|Berbice\nE|Location|Essequibo\nE|Location|Demerara\nE|Location|Netherlands\nE|Location|Suriname|Dutch Guiana\nE|Location|Guayana Region|Guayana Province; Spanish Guyana\nE|Location|Venezuela\nE|Location|Amazonas\nE|Location|Bolívar\nE|Location|Delta Amacuro\nE|Location|Portuguese Guiana|Brazilian Guiana\nE|Location|Amapá\nE|Location|Brazil\nR|WITHIN|The Guianas|South America\nR|WITHIN|French Guiana|The Guianas\nR|WITHIN|French Guiana|France\nR|WITHIN|Guyana|The Guianas\nR|WITHIN|Berbice|Guyana\nR|WITHIN|Essequibo|Guyana\nR|WITHIN|Demerara|Guyana\nR|WITHIN|Suriname|The Guianas\nR|WITHIN|Guayana Region|The Guianas\nR|WITHIN|Guayana Region|Venezuela\nR|WITHIN|Amazonas|Guayana Region\nR|WITHIN|Amazonas|Venezuela\nR|WITHIN|Bolívar|Guayana Region\nR|WITHIN|Bolívar|Venezuela\n|R|WITHIN|Delta Amacuro|Guayana Region\nR|WITHIN|Delta Amacuro|Venezuela\nR|WITHIN|Portuguese Guiana|The Guianas\nR|WITHIN|Amapá|Portuguese Guiana\nR|WITHIN|Amapá|Brazil\nR|WITHIN|Portuguese Guiana|Brazil",
+  "prompt_tokens": 1140,
+  "cached_tokens": 0,
+  "completion_tokens": 657,
+  "latency_ms": 5245,
+  "reported_cost_usd": 0.002541,
+  "recorded_at": "2026-12-11T23:48:09.088012+00:00"
+}

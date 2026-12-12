@@ -1,0 +1,13 @@
+{
+  "key": "bad536e6ecc7364b0dce09016dc317b11c696cad602d21d527f06b5494bc6a8b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c9426364323c721adf62b8bc40f6c528890b38f547c58786dd6e065e865cfcdf",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"두산 베어스\",\"properties\":{},\"aliases\":[],\"evidence\":\"두산 베어스는\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"삼성\",\"properties\":{},\"aliases\":[],\"evidence\":\"삼성을\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"산다라박\",\"properties\":{},\"aliases\":[],\"evidence\":\"산다라박과\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"2NE1\",\"properties\":{},\"aliases\":[],\"evidence\":\"2NE1\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"공민지\",\"properties\":{},\"aliases\":[],\"evidence\":\"공민지\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"팔달산\",\"properties\":{},\"aliases\":[],\"evidence\":\"팔달산과\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"장혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"장혁이\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"홍지영\",\"properties\":{},\"aliases\":[],\"evidence\":\"홍지영와\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"유오성\",\"properties\":{},\"aliases\":[],\"evidence\":\"유오성이\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"2NE1 산다라박과\"},{\"type\":\"works_for\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"2NE1 ... 공민지\"}]}",
+  "prompt_tokens": 1393,
+  "cached_tokens": 0,
+  "completion_tokens": 325,
+  "latency_ms": 2677,
+  "reported_cost_usd": 0.0016715,
+  "recorded_at": "2026-12-12T01:29:52.191676+00:00"
+}

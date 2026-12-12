@@ -1,0 +1,13 @@
+{
+  "key": "f4bc248c77a9f59bdd59aedfe285584ca49f6c9691649c2bdb13f650c44e802a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a01f25c257771ee429d7887159a2aa5d7c26f4e5fb63f76e35a070dedc685788",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Mitchell\",\"properties\":{},\"aliases\":[\"Mitchell, Illinois\"],\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Illinois\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mitchell, Illinois\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Madison County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Madison County, Illinois\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"East St. Louis\",\"properties\":{},\"aliases\":[],\"evidence\":\"north of East St. Louis\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"St. Louis\",\"properties\":{},\"aliases\":[],\"evidence\":\"greater St. Louis\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Granite City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neighboring towns include Granite City\"},{\"id\":\"e7\",\"type\":\"Place\",\"name\":\"Pontoon Beach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neighboring towns include... Pontoon Beach\"},{\"id\":\"e8\",\"type\":\"Place\",\"name\":\"Edwardsville\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neighboring towns include... Edwardsville\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"Hartford\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neighboring towns include... Hartford\"},{\"id\":\"e10\",\"type\":\"Institution\",\"name\":\"Mitchell School\",\"properties\":{},\"aliases\":[],\"evidence\":\"The lone school in the town is Mitchell School\"},{\"id\":\"e11\",\"type\":\"Institution\",\"name\":\"Luna Cafe\",\"properties\":{},\"aliases\":[],\"evidence\":\"Also located in Mitchell is the Luna Cafe\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Mitchell, Illinois is an unincorporated census-designated place in Madison County\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Madison County, Illinois\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e11\",\"target_id\":\"e1\",\"evidence\":\"Also located in Mitchell is the Luna Cafe\"}]}",
+  "prompt_tokens": 1430,
+  "cached_tokens": 0,
+  "completion_tokens": 450,
+  "latency_ms": 3113,
+  "reported_cost_usd": 0.002065,
+  "recorded_at": "2026-12-12T01:08:25.905084+00:00"
+}

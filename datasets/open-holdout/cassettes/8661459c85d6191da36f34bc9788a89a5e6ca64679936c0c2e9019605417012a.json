@@ -1,0 +1,13 @@
+{
+  "key": "8661459c85d6191da36f34bc9788a89a5e6ca64679936c0c2e9019605417012a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dd826b87783ae9cc077262137d96e322401317cb107f7aba796440236c28500e",
+  "content": "Reasoning:\n- Entities: Elias Brown (Person), U.S. (Location), Maryland (Location), Baltimore (Location), James Monroe (Person), Daniel D. Tompkins (Person), John Quincy Adams (Person), Richard Rush (Person), Jacksonian (Organization/Party), Twenty-first Congress (Organization), Maryland House of Delegates (Organization), Maryland Senate (Organization), William Henry Harrison (Person), John Tyler (Person), Eldersburg (Location).\n- Pronoun resolution: \"He\" and \"Brown\" in S3-S9 refer to Elias Brown.\n- Geographic containment: Baltimore and Eldersburg are WITHIN Maryland; Maryland is WITHIN U.S.\n- Roles: Elias Brown WORKS_FOR the U.S. (as Representative), Twenty-first Congress, Maryland House of Delegates, and Maryland Senate.\n- Birth/Death: Elias Brown BORN_IN Baltimore, DIED_IN Baltimore.\n\nOutput:\nE|Person|Elias Brown; Brown\nE|Location|U.S.\nE|Location|Maryland\nE|Location|Baltimore\nE|Person|James Monroe\nE|Person|Daniel D. Tompkins\nE|Person|John Quincy Adams\nE|Person|Richard Rush\nE|Organization|Jacksonian\nE|Organization|Twenty-first Congress\nE|Organization|Maryland House of Delegates\nE|Organization|Maryland Senate\nE|Person|William Henry Harrison\nE|Person|John Tyler\nE|Location|Eldersburg\nR|CITIZEN_OF|Elias Brown|U.S.\nR|BORN_IN|Elias Brown|Baltimore\nR|DIED_IN|Elias Brown|Baltimore\nR|WORKS_FOR|Elias Brown|Twenty-first Congress\nR|WORKS_FOR|Elias Brown|Maryland House of Delegates\nR|WORKS_FOR|Elias Brown|Maryland Senate\nR|WITHIN|Maryland|U.S.\nR|WITHIN|Baltimore|Maryland\nR|WITHIN|Baltimore|U.S.\nR|WITHIN|Eldersburg|Maryland\nR|WITHIN|Eldersburg|U.S.\nR|LOCATED_IN|Maryland House of Delegates|Maryland\nR|LOCATED_IN|Maryland Senate|Maryland\nR|LOCATED_IN|Twenty-first Congress|U.S.",
+  "prompt_tokens": 1185,
+  "cached_tokens": 0,
+  "completion_tokens": 495,
+  "latency_ms": 3231,
+  "reported_cost_usd": 0.0020775,
+  "recorded_at": "2026-12-11T23:48:27.671955+00:00"
+}

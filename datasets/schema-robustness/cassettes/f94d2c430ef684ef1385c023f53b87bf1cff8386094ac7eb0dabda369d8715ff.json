@@ -1,0 +1,13 @@
+{
+  "key": "f94d2c430ef684ef1385c023f53b87bf1cff8386094ac7eb0dabda369d8715ff",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b55e298bf455cbc62f6cd7e04c890e8d1c1a36a8669339e933e8479f5112e67d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Bell System\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bell System\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"United Kingdom\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1481,
+  "cached_tokens": 0,
+  "completion_tokens": 162,
+  "latency_ms": 2030,
+  "reported_cost_usd": 0.0012265,
+  "recorded_at": "2026-12-12T01:08:24.822677+00:00"
+}

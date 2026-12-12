@@ -1,0 +1,13 @@
+{
+  "key": "c7d8e0daaa2f641d5f305d160d9aa1bb7bfca3e98989f9bec44e9e3d5bced225",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "08ae1f307e087847a4ee648f89937d2322069e88dd21c42c0d637d2b22a5eb98",
+  "content": "Reasoning: '박 경사'에서 직함 '경사'를 제거하여 '박' 추출; '윤모 씨'에서 호칭 '씨'와 수식어 '모'를 제외한 '윤' 추출.\nOutput:\nE|Person|박\nE|Person|윤",
+  "prompt_tokens": 770,
+  "cached_tokens": 0,
+  "completion_tokens": 64,
+  "latency_ms": 2313,
+  "reported_cost_usd": 0.000577,
+  "recorded_at": "2026-12-10T12:18:28.486854+00:00"
+}

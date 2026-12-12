@@ -1,0 +1,13 @@
+{
+  "key": "3954e90e02d2d054f52659480e692da5644731d8627da2345cb6959029a104e9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a4304cecf11c029b0f5fd56fcacfdcb334a6b557b38cc44519a7675ecd1d2da3",
+  "content": "Reasoning:\nBrown is a person working at Caltech. Caltech is an organization. Palomar Observatory is an organization located at/using the telescope, but the sentence explicitly links the telescope and camera to the observatory's equipment.\n\nOutput:\nE|Person|Brown\nE|Organization|Caltech\nE|Organization|Palomar Observatory\nR|WORKS_FOR|Brown|Caltech",
+  "prompt_tokens": 974,
+  "cached_tokens": 0,
+  "completion_tokens": 83,
+  "latency_ms": 1972,
+  "reported_cost_usd": 0.000736,
+  "recorded_at": "2026-12-11T23:52:20.787257+00:00"
+}

@@ -83,7 +83,7 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
         return Some(p);
     }
     if !mime.contains("markdown") {
-        if let Some(t) = parse_csv(text) {
+        if let Some(t) = parse_csv(text).filter(|t| !looks_like_prose(text, t)) {
             return Some(ParsedStructured {
                 kind: StructuredKind::Csv,
                 tables: vec![t],
@@ -97,6 +97,62 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
 // ---------------------------------------------------------------------------
 // CSV
 // ---------------------------------------------------------------------------
+
+/// A header cell a person would write: at most four words, no sentence punctuation at the
+/// end, and not starting with a lowercase word (`the CEO of Acme` is a phrase, not a header).
+fn is_header_like(cell: &str) -> bool {
+    let t = cell.trim();
+    if t.is_empty() {
+        return true;
+    }
+    let words = t.split_whitespace().count();
+    let ends_sentence = t.ends_with(['.', '!', '?', '。']);
+    let starts_lower = t.chars().next().is_some_and(char::is_lowercase) && words > 1;
+    words <= 4 && !ends_sentence && !starts_lower
+}
+
+/// True when a text that splits evenly on commas is really sentences: its first row does
+/// not read as a header and its lines end like sentences or its cells are long phrases.
+/// Only used for input not declared as CSV/TSV; a declared CSV is always a table.
+pub fn looks_like_prose(text: &str, table: &Table) -> bool {
+    if table.headers.iter().all(|h| is_header_like(h)) {
+        return false;
+    }
+    let lines: Vec<&str> = text
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .collect();
+    let sentence_lines = lines
+        .iter()
+        .filter(|l| l.ends_with(['.', '!', '?', '。']))
+        .count();
+    let cells: Vec<&str> = table
+        .headers
+        .iter()
+        .map(String::as_str)
+        .chain(
+            table
+                .rows
+                .iter()
+                .flatten()
+                .flatten()
+                .map(|c| c.value.as_str()),
+        )
+        .collect();
+    let words: usize = cells.iter().map(|c| c.split_whitespace().count()).sum();
+    let avg_words = words as f64 / cells.len().max(1) as f64;
+    let prose = sentence_lines * 2 >= lines.len() || avg_words >= 3.0;
+    if prose {
+        tracing::info!(
+            lines = lines.len(),
+            sentence_lines,
+            avg_words,
+            "comma-separated text reads as sentences; not parsed as CSV"
+        );
+    }
+    prose
+}
 
 fn detect_delimiter(first_line: &str) -> char {
     let mut best = (',', 0usize);

@@ -1,0 +1,13 @@
+{
+  "key": "1bf508375b422f7ab6f2e9330b65a57bccf6529a7ac20fe4080cf55c2ab67b3f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a098a2d00ec9fd548eb99064303295367c97c8214777d7463671e669bb8e04a3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"}],\"relations\":[{\"type\":\"PART_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"PART_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}  },{\"type\":\"CONTAINED_IN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"MEMBER_OF\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"FOUNDER\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}  }]}",
+  "prompt_tokens": 1402,
+  "cached_tokens": 0,
+  "completion_tokens": 373,
+  "latency_ms": 3420,
+  "reported_cost_usd": 0.00182,
+  "recorded_at": "2026-12-12T01:08:26.211798+00:00"
+}

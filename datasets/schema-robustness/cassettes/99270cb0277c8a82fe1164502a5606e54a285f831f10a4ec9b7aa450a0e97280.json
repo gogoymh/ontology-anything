@@ -1,0 +1,13 @@
+{
+  "key": "99270cb0277c8a82fe1164502a5606e54a285f831f10a4ec9b7aa450a0e97280",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "79b8485d6e1b4f343e61e6a8cd1d939df5cbc0f75392afcedf525234c90ee7f3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Shneur Zalman of Liady\",\"properties\":{},\"aliases\":[\"Shneur Zalman Baruchovitch\",\"Baal HaTanya\",\"RaShaZ\",\"Alter Rebbe\",\"Admor HaZaken\",\"Rabbenu HaZaken\",\"Rabbenu HaGadol\",\"GRaZ\",\"Rav\"],\"evidence\":\"Shneur Zalman of Liady (, September 4, 1745 – December 15, 1812 O.S. / 18 Elul 5505 – 24 Tevet 5573), was an Orthodox rabbi and the founder and first Rebbe of Chabad\"},{\"id\":\"e2\",\"type\":\"Institution\",\"name\":\"Chabad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chabad, a branch of Hasidic Judaism, then based in Liadi in the Russian Empire.\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Liadi\",\"properties\":{},\"aliases\":[],\"evidence\":\"based in Liadi in the Russian Empire.\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Russian Empire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Liadi in the Russian Empire.\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Baruch\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baruchovitch being the Russian patronymic from his father Baruch\"}],\"relations\":[{\"type\":\"FOUNDER\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"Shneur Zalman of Liady ... was an Orthodox rabbi and the founder and first Rebbe of Chabad\",\"properties\":{}},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Shneur Zalman of Liady ... was an Orthodox rabbi and the founder and first Rebbe of Chabad\",\"properties\":{}},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Chabad, a branch of Hasidic Judaism, then based in Liadi\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Liadi in the Russian Empire.\",\"properties\":{}}]}",
+  "prompt_tokens": 1502,
+  "cached_tokens": 0,
+  "completion_tokens": 481,
+  "latency_ms": 3521,
+  "reported_cost_usd": 0.002194,
+  "recorded_at": "2026-12-12T01:08:20.960761+00:00"
+}

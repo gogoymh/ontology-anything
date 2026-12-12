@@ -1,0 +1,13 @@
+{
+  "key": "00f90fcc703e324f075a53e0983a741487a7f781a08ff6291cd74efca077edf4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b468c085a0724c227ce2d84e7f916b7bbf6f278e8b4b4a589541cdb74d34f0ae",
+  "content": "Reasoning: Australia, Sydney, Melbourne, Brisbane, Adelaide, Perth, and Hobart are Locations. 2SB is a named radio station (Organization). 2SB is located in Sydney; Sydney is within Australia.\n\nOutput:\nE|Location|Australia\nE|Location|Sydney\nE|Organization|2SB\nE|Location|Melbourne\nE|Location|Brisbane\nE|Location|Adelaide\nE|Location|Perth\nE|Location|Hobart\nR|LOCATED_IN|2SB|Sydney\nR|WITHIN|Sydney|Australia\nR|WITHIN|Melbourne|Australia\nR|WITHIN|Brisbane|Australia\nR|WITHIN|Adelaide|Australia\nR|WITHIN|Perth|Australia\nR|WITHIN|Hobart|Australia",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 2036,
+  "reported_cost_usd": 0.0010025,
+  "recorded_at": "2026-12-11T23:51:40.687960+00:00"
+}

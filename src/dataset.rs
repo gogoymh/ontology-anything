@@ -112,6 +112,7 @@ impl SampleItem {
     pub fn build_options(&self, base_dir: &Path) -> Result<ExtractionOptions> {
         let ontology_schema = self.load_schema(base_dir)?;
         Ok(ExtractionOptions {
+            base_iri: None,
             schema_mode: self.schema_mode,
             output_format: self.output_format,
             extraction_strategy: "map_reduce_v1".to_string(),
@@ -445,6 +446,7 @@ impl ModelProvider for DatasetBenchmarkProvider {
         };
 
         Ok(CompletionResponse {
+            truncated: false,
             content,
             model_used,
             prompt_tokens: 180,

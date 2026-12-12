@@ -1,0 +1,13 @@
+{
+  "key": "a49d1541592dd1fc6409a82cd2c03382ba5fccdd6e8cb686a2f9df78f0d09386",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "6e6edcb9039bb2180a3f525108af1c70cd15223f7c0f34262870578349c2827a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"H. Rider Haggard\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Saga of Eric Brighteyes is an epic viking novel by H. Rider Haggard.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Iceland\",\"properties\":{},\"aliases\":[],\"evidence\":\"...in 10th-century Iceland.\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Katha Pollitt\",\"properties\":{},\"aliases\":[],\"evidence\":\"In The Nation, reviewer Katha Pollitt said, Gibson has violated just about every precept...\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"...concerns the adventures of its eponymous principal character in 10th-century Iceland.\"}]}",
+  "prompt_tokens": 1163,
+  "cached_tokens": 0,
+  "completion_tokens": 186,
+  "latency_ms": 2465,
+  "reported_cost_usd": 0.00028605,
+  "recorded_at": "2026-12-12T03:10:13.799694+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "1682a6798b6047bb71df1fb59194f8edd7ebc748ecc091da8131fae8261c2026",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8ba9201faa8b9c9351235bdeaf33bae352e16e1f637fa1388d7425d65f3a307c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Robert William Taylor\",\"properties\":{},\"aliases\":[\"Bob Taylor\",\"Taylor\"],\"evidence\":\"Robert William Taylor (February 10, 1932 – April 13, 2017), known as Bob Taylor\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"was an American Internet pioneer\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"ARPA's Information Processing Techniques Office\",\"properties\":{},\"aliases\":[],\"evidence\":\"director of ARPA's Information Processing Techniques Office\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Xerox PARC's Computer Science Laboratory\",\"properties\":{},\"aliases\":[],\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Digital Equipment Corporation's Systems Research Center\",\"properties\":{},\"aliases\":[],\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Severo Ornstein\",\"properties\":{},\"aliases\":[],\"evidence\":\"Severo Ornstein\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Leslie Berlin\",\"properties\":{},\"aliases\":[],\"evidence\":\"historian Leslie Berlin\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }, {\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{  }  }, {\"type\":\"FOUNDED_BY\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{  }  }, {\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{  }  }, {\"type\":\"FOUNDED_BY\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{  }  }, {\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{  }  }]}",
+  "prompt_tokens": 1352,
+  "cached_tokens": 0,
+  "completion_tokens": 447,
+  "latency_ms": 63536,
+  "reported_cost_usd": 0.002017,
+  "recorded_at": "2026-12-12T01:39:50.456168+00:00"
+}

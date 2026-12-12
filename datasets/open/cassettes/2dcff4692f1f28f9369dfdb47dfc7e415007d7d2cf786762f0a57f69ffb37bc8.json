@@ -1,0 +1,13 @@
+{
+  "key": "2dcff4692f1f28f9369dfdb47dfc7e415007d7d2cf786762f0a57f69ffb37bc8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3292489139c1ef7370dcfb303c0f0f045b68df8c8d26403f85bb9f8f40c11efa",
+  "content": "Reasoning: California, Nashville, and British (Great Britain/UK) are locations. Lucinda Williams, Lyle Lovett, and Steve Earle are persons. Jason and the Scorchers and The Mekons are organizations.\n\nOutput:\nE|Location|California\nE|Person|Lucinda Williams\nE|Person|Lyle Lovett\nE|Person|Steve Earle\nE|Location|Nashville\nE|Organization|Jason and the Scorchers\nE|Location|British\nE|Organization|The Mekons\nR|LOCATED_IN|Jason and the Scorchers|Nashville",
+  "prompt_tokens": 994,
+  "cached_tokens": 0,
+  "completion_tokens": 125,
+  "latency_ms": 2091,
+  "reported_cost_usd": 0.000872,
+  "recorded_at": "2026-12-10T12:10:41.416167+00:00"
+}

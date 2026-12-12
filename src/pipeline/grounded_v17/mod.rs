@@ -332,6 +332,8 @@ impl GroundedV17Strategy {
     ) -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
@@ -615,6 +617,7 @@ impl GroundedV17Strategy {
         // S1: Translate-and-Align (English Gloss) for non-ASCII snippets
         let gloss_opt: Option<String> = if !text.is_ascii() {
             let gloss_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{}]\n{}",
@@ -646,6 +649,7 @@ impl GroundedV17Strategy {
 
         // S2: View B (Translate-and-Align Core-Graph Extractor)
         let req_b = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -983,6 +987,7 @@ impl GroundedV17Strategy {
                 continue;
             }
             let req_b = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: sys_b.clone(),
                 user_prompt: format!("Sentence:\n{s}\n"),
@@ -1112,6 +1117,7 @@ impl GroundedV17Strategy {
                 ));
             }
             let req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: sys_d.clone(),
                 user_prompt: u,
@@ -1298,6 +1304,7 @@ impl GroundedV17Strategy {
                 continue;
             }
             let req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: sys_b.clone(),
                 user_prompt: format!("Sentence:\n{s}\n"),
@@ -1451,6 +1458,7 @@ impl GroundedV17Strategy {
 
         // View B: Coherent Few-Shot CoT extraction (for BOTH Type-Aware Entity Recovery AND Relation Consensus!)
         let req_b = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -1601,6 +1609,7 @@ impl GroundedV17Strategy {
                 ),
             ] {
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!("[{ver}]\n{prompt}"),
                     user_prompt: u.clone(),

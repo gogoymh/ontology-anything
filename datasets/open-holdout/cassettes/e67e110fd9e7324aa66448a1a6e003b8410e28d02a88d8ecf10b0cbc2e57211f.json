@@ -1,0 +1,13 @@
+{
+  "key": "e67e110fd9e7324aa66448a1a6e003b8410e28d02a88d8ecf10b0cbc2e57211f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "311734ef51e4afd0e8298fefbd78564f14068fa9cce248992838664712900a67",
+  "content": "Reasoning: '진종오'는 인명이며, '경찰청장기'는 대회명이므로 제외하고 '경찰청'은 기관명(Organization)으로 추출 가능하나 문맥상 대회 명칭의 일부이므로 제외하는 것이 원칙이나, '경찰청' 자체를 기관으로 볼 경우 추출합니다.\nOutput:\nE|Person|진종오",
+  "prompt_tokens": 770,
+  "cached_tokens": 0,
+  "completion_tokens": 83,
+  "latency_ms": 1623,
+  "reported_cost_usd": 0.000634,
+  "recorded_at": "2026-12-11T23:50:07.995801+00:00"
+}

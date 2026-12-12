@@ -1,0 +1,13 @@
+{
+  "key": "7ea22af07df841d5c57483ac63fc045dd45325da74723860eba99b6e5bde0d54",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "65459e609d957f46f3600b97f6eadf01e9356beb4e563a8ae1538cbcf54cea8d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"FC Lahti\",\"properties\":{},\"aliases\":[],\"evidence\":\"Der FC Lahti ist ein Fußballverein aus der südfinnischen Großstadt Lahti\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Lahti\",\"properties\":{},\"aliases\":[],\"evidence\":\"Großstadt Lahti\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Lahden Reipas\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fusion von Lahden Reipas\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"FC Kuusysi\",\"properties\":{},\"aliases\":[],\"evidence\":\"dem FC Kuusysi\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1244,
+  "cached_tokens": 0,
+  "completion_tokens": 168,
+  "latency_ms": 2115,
+  "reported_cost_usd": 0.001126,
+  "recorded_at": "2026-12-12T01:33:20.998762+00:00"
+}

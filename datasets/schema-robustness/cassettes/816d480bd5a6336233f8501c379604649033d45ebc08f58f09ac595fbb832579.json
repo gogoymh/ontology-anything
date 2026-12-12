@@ -1,0 +1,13 @@
+{
+  "key": "816d480bd5a6336233f8501c379604649033d45ebc08f58f09ac595fbb832579",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3473ec99a6d63288eeb7d876c7fcae71556912ae463f207db851d02011902428",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Event\",\"name\":\"第一次世界大戰\",\"properties\":{},\"aliases\":[],\"evidence\":\"第一次世界大戰\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"第二國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"第二國際\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"共产国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"共产国际\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"维也纳国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"维也纳国际\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"伯尔尼国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"伯尔尼国际\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"社会主义工人国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"社会主义工人国际\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"社會黨國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"社會黨國際\"},{\"id\":\"e8\",\"type\":\"Event\",\"name\":\"第二次世界大戰\",\"properties\":{},\"aliases\":[],\"evidence\":\"第二次世界大戰\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1520,
+  "cached_tokens": 0,
+  "completion_tokens": 261,
+  "latency_ms": 2786,
+  "reported_cost_usd": 0.001543,
+  "recorded_at": "2026-12-12T02:04:55.330574+00:00"
+}

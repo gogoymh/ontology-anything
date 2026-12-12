@@ -1,0 +1,13 @@
+{
+  "key": "567a9ddf5272782084f5c437f84a1602bf04970c8bbfcfa6d6f12a1e211a2be3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e1ff195cc60e4f166307b5ab3ff14cd198201c172420f42a991d7340dfd80bc3",
+  "content": "Reasoning:\n- Entities: The Sacramento Bee (Organization), Sacramento (Location), California (Location), United States (Location), The Bee (Organization alias), U.S. (Location alias), Stockton (Location), Oregon (Location), Reno (Location), Nevada (Location), San Francisco Bay Area (Location), McClatchy Company (Organization), Walt Disney (Person), Modesto (Location), Fresno (Location).\n- Coreference: \"The Bee\" and \"It\" refer to The Sacramento Bee. \"U.S.\" is an alias for United States.\n- Geographic containment: Sacramento, Stockton, Modesto, Fresno, and San Francisco Bay Area are WITHIN California. California, Oregon, and Nevada are WITHIN United States/U.S.\n- Organization locations: The Sacramento Bee is LOCATED_IN Sacramento, California, and United States. McClatchy Company is LOCATED_IN United States.\n\nOutput:\nE|Organization|The Sacramento Bee|The Bee\nE|Location|Sacramento\nE|Location|California\nE|Location|United States|U.S.\nE|Location|Stockton\nE|Location|Oregon\nE|Location|Reno\nE|Location|Nevada\nE|Location|San Francisco Bay Area\nE|Organization|McClatchy Company\nE|Person|Walt Disney\nE|Location|Modesto\nE|Location|Fresno\nR|LOCATED_IN|The Sacramento Bee|Sacramento\nR|LOCATED_IN|The Sacramento Bee|California\nR|LOCATED_IN|The Sacramento Bee|United States\nR|WITHIN|Sacramento|California\nR|WITHIN|Sacramento|United States\nR|WITHIN|California|United States\nR|WITHIN|Stockton|California\nR|WITHIN|Stockton|United States\nR|WITHIN|Oregon|United States\nR|WITHIN|Reno|Nevada\nR|WITHIN|Reno|United States\nR|WITHIN|Nevada|United States\nR|WITHIN|San Francisco Bay Area|California\nR|WITHIN|San Francisco Bay Area|United States\nR|SUBSIDIARY_OF|The Sacramento Bee|McClatchy Company\nR|LOCATED_IN|McClatchy Company|United States\nR|WITHIN|Modesto|California\nR|WITHIN|Modesto|United States\nR|WITHIN|Fresno|California\nR|WITHIN|Fresno|United States",
+  "prompt_tokens": 1095,
+  "cached_tokens": 0,
+  "completion_tokens": 529,
+  "latency_ms": 4044,
+  "reported_cost_usd": 0.0021345,
+  "recorded_at": "2026-12-10T12:17:47.372952+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "3211b256c214b321dcf30673625cda321abc0f388af237c5c312bf7871913ab3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "2845da310131526e19464b08b6c8325414e44c7ca224cbdfa520f0ca015b3ac2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"National Park Service\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with the United States' National Park Service (NPS)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Historic Scotland\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with the United Kingdom's Historic Scotland (HS)\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"World Monuments Fund\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with World Monuments Fund\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Instituto Nacional de Antropología y Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with the United States' National Park Service (NPS)\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with the United Kingdom's Historic Scotland (HS)\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"partnerships with Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Brighton\",\"properties\":{},\"aliases\":[],\"evidence\":\"held September 6, 2009 at the Brighton Centre, Brighton UK\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{},\"evidence\":\"partnerships with the United States' National Park Service (NPS)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e6\",\"properties\":{},\"evidence\":\"partnerships with the United Kingdom's Historic Scotland (HS)\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e7\",\"properties\":{},\"evidence\":\"partnerships with Mexico's Instituto Nacional de Antropología y Historia (INAH)\"},{\"type\":\"CONTAINS\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"properties\":{},\"evidence\":\"held September 6, 2009 at the Brighton Centre, Brighton UK\"}]}",
+  "prompt_tokens": 1096,
+  "cached_tokens": 0,
+  "completion_tokens": 498,
+  "latency_ms": 6076,
+  "reported_cost_usd": 0.0004632,
+  "recorded_at": "2026-12-12T03:10:23.441947+00:00"
+}

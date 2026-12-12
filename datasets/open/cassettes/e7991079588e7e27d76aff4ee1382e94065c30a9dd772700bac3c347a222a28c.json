@@ -1,0 +1,13 @@
+{
+  "key": "e7991079588e7e27d76aff4ee1382e94065c30a9dd772700bac3c347a222a28c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d8efae7308f44f73484b718dc47826d0bec194b10317ea76c0d38b100c32c405",
+  "content": "-R|R1\n-R|R7\n-R|R8\n-E|E13\n-R|R6\n-R|R11\n+R|WITHIN|E3|E4|S1\n+R|WITHIN|E5|E2|S1,S2\n+R|WITHIN|E6|E2|S1,S2\n+R|WITHIN|E10|E2|S1,S4\n+R|WITHIN|E12|E2|S1,S4",
+  "prompt_tokens": 1400,
+  "cached_tokens": 0,
+  "completion_tokens": 126,
+  "latency_ms": 1831,
+  "reported_cost_usd": 0.001078,
+  "recorded_at": "2026-12-09T15:00:39.802302+00:00"
+}

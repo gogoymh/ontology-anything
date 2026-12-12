@@ -1,0 +1,13 @@
+{
+  "key": "6c9bb2f87ab536cb5820bfabdf0af4959c663fad22d9ebf6d9a40783b85783f8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5f67eabf64a23b33b75bde93a4c0d9665380b4e3ec43e906d547a49d5dd46642",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Von Kármán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mondkrater Von Kármán\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Südpol-Aitken-Becken\",\"properties\":{},\"aliases\":[],\"evidence\":\"Südpol-Aitken-Becken\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Mondrückseite\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mondrückseite\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Mondkrater Von Kármán im Südpol-Aitken-Becken\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Südpol-Aitken-Becken auf der Mondrückseite\"}]}",
+  "prompt_tokens": 1118,
+  "cached_tokens": 0,
+  "completion_tokens": 190,
+  "latency_ms": 2037,
+  "reported_cost_usd": 0.001129,
+  "recorded_at": "2026-12-12T01:44:05.995893+00:00"
+}

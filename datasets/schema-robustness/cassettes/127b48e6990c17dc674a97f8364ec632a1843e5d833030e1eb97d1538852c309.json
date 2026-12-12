@@ -1,0 +1,13 @@
+{
+  "key": "127b48e6990c17dc674a97f8364ec632a1843e5d833030e1eb97d1538852c309",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5e4f32d82bacab4ab54858d9b2cbc0c1fa0ef3357d7356253c8e81ddf270bf48",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Ticino\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ticino\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Monte Ceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Monte Ceneri\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Bellinzona\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bellinzona\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Locarno\",\"properties\":{},\"aliases\":[],\"evidence\":\"Locarno\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Sopraceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sopraceneri\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lugano\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lugano\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Mendrisio\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mendrisio\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Chiasso\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chiasso\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Sottoceneri\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sottoceneri\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... las ciudades de Bellinzona\"},{\"type\":\"WITHIN\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Ticino... incluye... las ciudades de Bellinzona y Locarno\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"Ticino... La parte más pequeña al sur, que incluye Lugano\"},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Ticino... La parte más pequeña al sur, que incluye Lugano, Mendrisio\"},{\"type\":\"WITHIN\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Ticino... La parte más pequeña al sur, que incluye Lugano, Mendrisio y Chiasso\"},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"La mayor parte de Ticino... se conoce como Sopraceneri\"},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e1\",\"evidence\":\"La parte más pequeña... de Ticino... toma el nombre de Sottoceneri\"}]}",
+  "prompt_tokens": 1314,
+  "cached_tokens": 0,
+  "completion_tokens": 527,
+  "latency_ms": 3411,
+  "reported_cost_usd": 0.002238,
+  "recorded_at": "2026-12-12T01:01:42.338924+00:00"
+}

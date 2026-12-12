@@ -1,0 +1,13 @@
+{
+  "key": "5b2fe9ef0154aa06b7b663c805cf4b2585762c5771c96ab2460210062db5b801",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ae24b3175dbabbd540aa4560b866bb5ac85a80977f8d7b949be0cfc6099a078f",
+  "content": "E|Person|남\nE|Location|서울\nE|Location|강남\nE|Organization|세브란스병원\nR|WITHIN|강남|서울\nR|LOCATED_IN|세브란스병원|강남",
+  "prompt_tokens": 623,
+  "cached_tokens": 0,
+  "completion_tokens": 54,
+  "latency_ms": 1250,
+  "reported_cost_usd": 0.0004735,
+  "recorded_at": "2026-12-11T23:50:59.892193+00:00"
+}

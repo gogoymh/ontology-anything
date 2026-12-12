@@ -1,0 +1,8 @@
+entity_types:
+  - name: Product
+    properties:
+      name: { type: string, required: true }
+      sku: { type: string }
+      price: { type: number }
+      stock_status: { type: string, enum_values: [in_stock, back_order] }
+    keys: [sku]

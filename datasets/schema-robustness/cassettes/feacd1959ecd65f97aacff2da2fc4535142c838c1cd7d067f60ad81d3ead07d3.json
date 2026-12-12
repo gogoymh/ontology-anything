@@ -1,0 +1,13 @@
+{
+  "key": "feacd1959ecd65f97aacff2da2fc4535142c838c1cd7d067f60ad81d3ead07d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "461c4a84bae685a40c377ceb5b34e3feff7e8e1b67ad6d079e5635b9aef2611d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"엠비씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"엠비씨\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"알파치노\",\"properties\":{},\"aliases\":[],\"evidence\":\"알파치노\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"김재원\",\"properties\":{},\"aliases\":[],\"evidence\":\"김재원\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"이아현\",\"properties\":{},\"aliases\":[],\"evidence\":\"이아현\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"김원준\",\"properties\":{},\"aliases\":[],\"evidence\":\"김원준\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"박소현\",\"properties\":{},\"aliases\":[],\"evidence\":\"박소현\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"한수원\",\"properties\":{},\"aliases\":[],\"evidence\":\"한수원\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"서울\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"삼성동\",\"properties\":{},\"aliases\":[],\"evidence\":\"삼성동\"},{\"id\":\"e10\",\"type\":\"organization\",\"name\":\"그랜드 인터콘티넨탈\",\"properties\":{},\"aliases\":[],\"evidence\":\"그랜드 인터콘티넨탈\"},{\"id\":\"e11\",\"type\":\"organization\",\"name\":\"CNNP\",\"properties\":{},\"aliases\":[],\"evidence\":\"CNNP\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"서울 삼성동\"},{\"type\":\"located_in\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"evidence\":\"삼성동 그랜드 인터콘티넨탈\"}]}",
+  "prompt_tokens": 1352,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 3139,
+  "reported_cost_usd": 0.001804,
+  "recorded_at": "2026-12-12T01:28:53.157940+00:00"
+}

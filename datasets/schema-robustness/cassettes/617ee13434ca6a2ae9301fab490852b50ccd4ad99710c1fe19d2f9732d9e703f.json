@@ -1,0 +1,13 @@
+{
+  "key": "617ee13434ca6a2ae9301fab490852b50ccd4ad99710c1fe19d2f9732d9e703f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bfb87d881925ae292d12b4f6b592b7b788fe039cf2334716487777ea75d3f5d2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Eminem\",\"properties\":{},\"aliases\":[\"Eminem's\"],\"evidence\":\"American rapper Eminem\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American rapper Eminem\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Aftermath Entertainment\",\"properties\":{},\"aliases\":[],\"evidence\":\"released on May 26, 2002 by Aftermath Entertainment\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Shady Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"released on May 26, 2002 by Aftermath Entertainment, Shady Records\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Interscope Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"released on May 26, 2002 by Aftermath Entertainment, Shady Records, and Interscope Records\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"nineteen countries, including Australia\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"nineteen countries, including Australia, Canada\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"United Kingdom\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United Kingdom\"},{\"id\":\"e9\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"RIAA\",\"properties\":{},\"aliases\":[],\"evidence\":\"certified 10× Platinum (Diamond) by the RIAA\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"American rapper Eminem\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Eminem, released on May 26, 2002 by Aftermath Entertainment\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"Eminem, released on May 26, 2002 by Aftermath Entertainment, Shady Records\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Eminem, released on May 26, 2002 by Aftermath Entertainment, Shady Records, and Interscope Records\"}]}",
+  "prompt_tokens": 1513,
+  "cached_tokens": 0,
+  "completion_tokens": 528,
+  "latency_ms": 4702,
+  "reported_cost_usd": 0.0023405,
+  "recorded_at": "2026-12-12T01:17:21.260144+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "bf010891f17022921280142c64bfd400ab64980d00ab2cb915e0eda90e0e7673",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "776b0eb9e1716bc9cde83310afb2f6b58e198696e265d19b7e71c1c9ac193d48",
+  "content": "Reasoning:\n- Entities: Beaverton (Location), Washington County (Location), U.S. (Location), Oregon (Location), Portland (Location), Tualatin River Valley (Location), Tualatin Valley Fire and Rescue (Organization), Money (Organization), Hillsboro (Location), Nike (Organization).\n- Geographic containment: Beaverton is in Washington County, Oregon, and the U.S. Washington County is in Oregon and the U.S. Oregon is in the U.S. Portland and Hillsboro are in Oregon and the U.S.\n- Organizations: Tualatin Valley Fire and Rescue provides services to Beaverton. Nike is located in Beaverton/Washington County. Money magazine is an organization.\n\nOutput:\nE|Location|Beaverton\nE|Location|Washington County\nE|Location|U.S.\nE|Location|Oregon\nE|Location|Portland\nE|Location|Tualatin River Valley\nE|Organization|Tualatin Valley Fire and Rescue\nE|Organization|Money\nE|Location|Hillsboro\nE|Organization|Nike\nR|WITHIN|Beaverton|Washington County\nR|WITHIN|Beaverton|Oregon\nR|WITHIN|Beaverton|U.S.\nR|WITHIN|Washington County|Oregon\nR|WITHIN|Washington County|U.S.\nR|WITHIN|Oregon|U.S.\nR|WITHIN|Portland|Oregon\nR|WITHIN|Portland|U.S.\nR|WITHIN|Tualatin River Valley|Oregon\nR|WITHIN|Hillsboro|Washington County\nR|WITHIN|Hillsboro|Oregon\nR|WITHIN|Hillsboro|U.S.\nR|LOCATED_IN|Nike|Beaverton\nR|LOCATED_IN|Nike|Washington County\nR|LOCATED_IN|Nike|Oregon\nR|LOCATED_IN|Tualatin Valley Fire and Rescue|Beaverton\nR|LOCATED_IN|Tualatin Valley Fire and Rescue|Oregon",
+  "prompt_tokens": 1113,
+  "cached_tokens": 0,
+  "completion_tokens": 444,
+  "latency_ms": 3121,
+  "reported_cost_usd": 0.0018885,
+  "recorded_at": "2026-12-11T23:47:05.552473+00:00"
+}

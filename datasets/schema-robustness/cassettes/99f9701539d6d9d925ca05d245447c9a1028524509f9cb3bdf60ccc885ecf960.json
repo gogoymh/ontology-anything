@@ -1,0 +1,13 @@
+{
+  "key": "99f9701539d6d9d925ca05d245447c9a1028524509f9cb3bdf60ccc885ecf960",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "442caa9c236c0a4a7f37aab8ae408a3d9e2a72910738775c0095bebf1dc9c846",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman... was an American radio writer\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sherman Oaks, California\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Walter Newman... was an American radio writer\",\"properties\":{}},{\"type\":\"born_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Newman was born in New York City.\",\"properties\":{}},{\"type\":\"died_in\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"He died in Sherman Oaks, California\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Sherman Oaks, California\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"Sherman Oaks, California, a suburb of Los Angeles\",\"properties\":{}}]}",
+  "prompt_tokens": 1377,
+  "cached_tokens": 0,
+  "completion_tokens": 418,
+  "latency_ms": 4823,
+  "reported_cost_usd": 0.0019425,
+  "recorded_at": "2026-12-12T01:28:45.920803+00:00"
+}

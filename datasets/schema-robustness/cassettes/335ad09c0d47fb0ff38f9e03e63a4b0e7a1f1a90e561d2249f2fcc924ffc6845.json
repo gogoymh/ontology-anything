@@ -1,0 +1,13 @@
+{
+  "key": "335ad09c0d47fb0ff38f9e03e63a4b0e7a1f1a90e561d2249f2fcc924ffc6845",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "71f5219e718726a9bd8b064ab5ffdf730f514963f1a9662f7e7650624a03d8a0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Cristian Godoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristian Godoy (San Nicolás, Buenos Aires, Argentina, 9 de febrero de 1990) es un futbolista argentino.\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"San Nicolás\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristian Godoy (San Nicolás, Buenos Aires, Argentina\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Buenos Aires\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Nicolás, Buenos Aires, Argentina\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Nicolás, Buenos Aires, Argentina\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Talleres (RdE)\",\"properties\":{},\"aliases\":[],\"evidence\":\"en la actualidad se desempeña en Talleres (RdE) de la Primera B.\"}],\"relations\":[{\"type\":\"출생지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1319,
+  "cached_tokens": 0,
+  "completion_tokens": 334,
+  "latency_ms": 2964,
+  "reported_cost_usd": 0.0016615,
+  "recorded_at": "2026-12-12T01:26:21.635186+00:00"
+}

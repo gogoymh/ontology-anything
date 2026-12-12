@@ -1,0 +1,13 @@
+{
+  "key": "2f9c8ca48a7bf94b9236360a0cdf8ee878fd9e08f3f43e7f75e2bad50ded76db",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a6208394bed09a0d11cf9c5ed6be79a51e2b40c91a67b3b78c62dd53082319c8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"person\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"이현도\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"}],\"relations\":[{\"type\":\"educated_at\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"educated_at\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1360,
+  "cached_tokens": 0,
+  "completion_tokens": 251,
+  "latency_ms": 2638,
+  "reported_cost_usd": 0.001433,
+  "recorded_at": "2026-12-12T01:29:50.259738+00:00"
+}

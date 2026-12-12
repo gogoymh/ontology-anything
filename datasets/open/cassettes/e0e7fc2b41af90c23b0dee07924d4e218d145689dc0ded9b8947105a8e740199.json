@@ -1,0 +1,13 @@
+{
+  "key": "e0e7fc2b41af90c23b0dee07924d4e218d145689dc0ded9b8947105a8e740199",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "493665fbb3d36695fb9dcaec56306ebbadbbe9a0671fcdd5a1858b2eb7956ddf",
+  "content": "Reasoning: Di Pietro and Achille Occhetto are persons. Italian Communist Party, PCI, Democratic Party of the Left, PDS, and Civil Society Di Pietro-Occhetto are organizations. Occhetto is a former leader (WORKS_FOR) of the constituent parties. PCI and PDS are constituent members of the banner/list.\n\nOutput:\nE|Person|Di Pietro\nE|Person|Achille Occhetto\nE|Location|Italy\nE|Organization|Italian Communist Party\nE|Organization|PCI\nE|Organization|Democratic Party of the Left\nE|Organization|PDS\nE|Organization|Civil Society Di Pietro-Occhetto\nR|WORKS_FOR|Achille Occhetto|Italian Communist Party\nR|WORKS_FOR|Achille Occhetto|Democratic Party of the Left\nR|SUBSIDIARY_OF|Italian Communist Party|Civil Society Di Pietro-Occhetto\nR|SUBSIDIARY_OF|Democratic Party of the Left|Civil Society Di Pietro-Occhetto",
+  "prompt_tokens": 998,
+  "cached_tokens": 0,
+  "completion_tokens": 210,
+  "latency_ms": 5385,
+  "reported_cost_usd": 0.001129,
+  "recorded_at": "2026-12-10T12:10:22.943436+00:00"
+}

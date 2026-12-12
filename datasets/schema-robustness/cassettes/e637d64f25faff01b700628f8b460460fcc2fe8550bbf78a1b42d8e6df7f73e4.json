@@ -1,0 +1,13 @@
+{
+  "key": "e637d64f25faff01b700628f8b460460fcc2fe8550bbf78a1b42d8e6df7f73e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c7e5c9f3901806249c633cf0c4b8ad947273b3dc9c8af51ecbbdf5132fdb2a83",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"第二國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"第二國際瓦解\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"共产国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"建立了共产国际\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"维也纳国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"维也纳国际\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"伯尔尼国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"伯尔尼国际\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"社会主义工人国际\",\"properties\":{},\"aliases\":[],\"evidence\":\"社会主义工人国际\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"社會黨國際\",\"properties\":{},\"aliases\":[],\"evidence\":\"社會黨國際\"}],\"relations\":[{\"type\":\"subsidiary_of\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1254,
+  "cached_tokens": 0,
+  "completion_tokens": 204,
+  "latency_ms": 2008,
+  "reported_cost_usd": 0.001239,
+  "recorded_at": "2026-12-12T01:37:31.305997+00:00"
+}

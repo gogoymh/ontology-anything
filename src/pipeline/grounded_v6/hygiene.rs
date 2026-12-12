@@ -165,6 +165,7 @@ pub fn apply(ir: &mut OntologyIR) -> HygieneReport {
         if e.entity_type == "Person" && is_pronoun_alias(&name) {
             dropped.insert(e.id.clone());
             held.push(HeldFact {
+                detail: None,
                 kind: "entity".into(),
                 fact_type: e.entity_type.clone(),
                 name,
@@ -288,6 +289,7 @@ pub fn apply(ir: &mut OntologyIR) -> HygieneReport {
         };
         if dropped.contains(&r.source_id) || dropped.contains(&r.target_id) {
             held.push(HeldFact {
+                detail: None,
                 kind: "relation".into(),
                 fact_type: r.relation_type.clone(),
                 name: label(&r),
@@ -306,6 +308,7 @@ pub fn apply(ir: &mut OntologyIR) -> HygieneReport {
         if r.source_id == r.target_id {
             report.self_loops_held += 1;
             held.push(HeldFact {
+                detail: None,
                 kind: "relation".into(),
                 fact_type: r.relation_type.clone(),
                 name: label(&r),
@@ -388,6 +391,8 @@ mod tests {
     fn ir(entities: Vec<Entity>, relations: Vec<Relation>) -> OntologyIR {
         OntologyIR {
             meta: crate::ir::ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: crate::ir::Modality::Text,
                 schema_mode: crate::schema::SchemaMode::Strict,
                 extraction_strategy: super::super::NAME.into(),

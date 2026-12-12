@@ -1,0 +1,13 @@
+{
+  "key": "2053f0dda2f831b2adfb614d5b289bf9a8e7a79da2ce711ea461d8043df82bff",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d7bf4c1a104929ac4e6549645edf1779c71f6547048bc87c786a22d6e3a31c3c",
+  "content": "Reasoning:\nThe sentence identifies the United States as a location. Four organizations (League of Women Voters, Rock the Vote, The Voter Participation Center, and Vote.org) are explicitly stated to be \"in the United States,\" establishing a location relation.\n\nOutput:\nE|Location|United States\nE|Organization|League of Women Voters\nE|Organization|Rock the Vote\nE|Organization|The Voter Participation Center\nE|Organization|Vote.org\nR|LOCATED_IN|League of Women Voters|United States\nR|LOCATED_IN|Rock the Vote|United States\nR|LOCATED_IN|The Voter Participation Center|United States\nR|LOCATED_IN|Vote.org|United States",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 154,
+  "latency_ms": 2099,
+  "reported_cost_usd": 0.0009635,
+  "recorded_at": "2026-12-10T12:10:21.905398+00:00"
+}

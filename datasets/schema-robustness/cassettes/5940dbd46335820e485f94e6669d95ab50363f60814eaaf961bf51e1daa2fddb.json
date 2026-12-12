@@ -1,0 +1,13 @@
+{
+  "key": "5940dbd46335820e485f94e6669d95ab50363f60814eaaf961bf51e1daa2fddb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f604f1d4594ca6916490022b3000099e7123a50b8165cdb783cb90c006fc43e4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"제2국제\",\"properties\":{},\"aliases\":[],\"evidence\":\"第二國際\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"공산주의 국제\",\"properties\":{},\"aliases\":[],\"evidence\":\"共产国际\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"비엔나 국제\",\"properties\":{},\"aliases\":[],\"evidence\":\"维也纳国际\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"베른 국제\",\"properties\":{},\"aliases\":[],\"evidence\":\"伯尔尼国际\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"사회주의 노동자 국제\",\"properties\":{},\"aliases\":[],\"evidence\":\"社会主义工人国际\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"사회주의 인터내셔널\",\"properties\":{},\"aliases\":[],\"evidence\":\"社會黨國際\"}],\"relations\":[{\"type\":\"모회사\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1356,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 2142,
+  "reported_cost_usd": 0.001314,
+  "recorded_at": "2026-12-12T01:26:45.286357+00:00"
+}

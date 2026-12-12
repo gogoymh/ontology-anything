@@ -1,0 +1,13 @@
+{
+  "key": "4c74b67d85f2fe740e71d6f6e1d98c1e50140654a9a3e33ab3d845222b06ba07",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97c1ce441d383145eab930e535f37d263c9d3eca7f15ccd6f8b8bf6be79a541f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"德尔芬·莫雷拉·达科斯塔·里贝罗\",\"properties\":{},\"aliases\":[\"Delfim Moreira da Costa Ribeiro\",\"莫雷拉\"],\"evidence\":\"德尔芬·莫雷拉·达科斯塔·里贝罗（Delfim Moreira da Costa Ribeiro，），巴西政治家\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"巴西\",\"properties\":{},\"aliases\":[],\"evidence\":\"巴西政治家\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"米纳斯吉拉斯州\",\"properties\":{},\"aliases\":[],\"evidence\":\"他出生于米纳斯吉拉斯州\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"罗德里格斯·阿尔维斯\",\"properties\":{},\"aliases\":[],\"evidence\":\"当选总统罗德里格斯·阿尔维斯\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"출생지\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1389,
+  "cached_tokens": 0,
+  "completion_tokens": 243,
+  "latency_ms": 62612,
+  "reported_cost_usd": 0.0014235,
+  "recorded_at": "2026-12-12T01:27:29.168317+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "67470725f2dca2e20ae98e3b79cd75d7e8f9650b89ce0141230f7707df3028fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cf6000d2faaa2bdd6bd6f6043450733321c7fd0a2a5e60bbcaeaddeb0db34cdb",
+  "content": "+E|n1|Organization|British Empire|s1\n-E|E4\n-E|E6\n-E|E8\n+E|n2|Location|Kenya|s1,s4,s8,s9\n+R|LOCATED_IN|E1|E2|s1\n+R|WITHIN|E2|n2|s1\n+R|CITIZEN_OF|E7|n2|s8\n+R|WORKS_FOR|E7|n2|s8\n-R|R2\n-R|R3",
+  "prompt_tokens": 1413,
+  "cached_tokens": 0,
+  "completion_tokens": 131,
+  "latency_ms": 1767,
+  "reported_cost_usd": 0.0010995,
+  "recorded_at": "2026-12-11T23:46:54.705525+00:00"
+}

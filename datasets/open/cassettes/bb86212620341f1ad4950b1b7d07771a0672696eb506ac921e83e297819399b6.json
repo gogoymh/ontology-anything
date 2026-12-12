@@ -1,0 +1,13 @@
+{
+  "key": "bb86212620341f1ad4950b1b7d07771a0672696eb506ac921e83e297819399b6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d37173d81222055e2f4920a16068719103a8601e2a872e716fc10dd56151ce03",
+  "content": "Reasoning: United Kingdom is a country (Location). Malmö is a city (Location) within the country Sweden (Location).\n\nOutput:\nE|Location|United Kingdom\nE|Location|Malmö\nE|Location|Sweden\nR|WITHIN|Malmö|Sweden",
+  "prompt_tokens": 984,
+  "cached_tokens": 0,
+  "completion_tokens": 59,
+  "latency_ms": 1503,
+  "reported_cost_usd": 0.000669,
+  "recorded_at": "2026-12-10T12:10:40.376217+00:00"
+}

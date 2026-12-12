@@ -1,0 +1,13 @@
+{
+  "key": "bc31c998e20c95a362f9bf00b5352a248291876632c94498b76df799233463e9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b79f0d20f65e69f007587912bc3a338265f9c02e3ce9f13f9dcf08050de0dbed",
+  "content": "Reasoning: The sentence identifies several specific countries/regions within the Caribbean. \"Indo-Caribbean\" is an ethnic/cultural descriptor, not a named entity per schema.\n\nOutput:\nE|Location|Caribbean\nE|Location|Trinidad and Tobago\nE|Location|Guyana\nE|Location|Jamaica\nE|Location|Suriname\nR|WITHIN|Trinidad and Tobago|Caribbean\nR|WITHIN|Guyana|Caribbean\nR|WITHIN|Jamaica|Caribbean\nR|WITHIN|Suriname|Caribbean",
+  "prompt_tokens": 976,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1722,
+  "reported_cost_usd": 0.00083,
+  "recorded_at": "2026-12-11T23:52:37.105140+00:00"
+}

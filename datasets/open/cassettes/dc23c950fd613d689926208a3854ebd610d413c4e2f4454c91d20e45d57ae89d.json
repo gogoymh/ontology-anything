@@ -1,0 +1,13 @@
+{
+  "key": "dc23c950fd613d689926208a3854ebd610d413c4e2f4454c91d20e45d57ae89d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dae6f5f68c321531669846ed9ede805c6726fbe0824cfa219c9b01b677e83287",
+  "content": "E|e1|Location|Westmere|s1,s2,s4,s8\nE|e2|Location|Guilderland|s1\nE|e3|Location|Albany County|s1\nE|e4|Location|New York|s1\nE|e5|Location|Albany|s4\nE|e6|Location|U.S.|s5\nE|e7|Organization|Crossgates Mall|s8\nE|e8|Location|Capital District|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e3|e4|s1\nR|LOCATED_IN|e7|e1|s8\nR|WITHIN|e1|e8|s8",
+  "prompt_tokens": 1610,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 2066,
+  "reported_cost_usd": 0.001366,
+  "recorded_at": "2026-12-09T15:00:33.041567+00:00"
+}

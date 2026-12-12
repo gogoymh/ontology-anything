@@ -1,0 +1,13 @@
+{
+  "key": "56994fbd762fec6f9caa4e03be7757872016e6aa70328229f9e6696c0597557f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e20145f7eed83789fa9b5d19978c503d590500caa74382017f552d9d10132ddd",
+  "content": "Reasoning:\nThe sentence identifies three specific individuals (Mary Leakey, Louis Leakey, Richard Leakey) and their nationality (Kenyan). \"Kenyan\" is a nationality adjective referring to the country Kenya.\n\nOutput:\nE|Person|Mary Leakey\nE|Person|Louis Leakey\nE|Person|Richard Leakey\nE|Location|Kenya\nR|CITIZEN_OF|Mary Leakey|Kenya\nR|CITIZEN_OF|Louis Leakey|Kenya\nR|CITIZEN_OF|Richard Leakey|Kenya",
+  "prompt_tokens": 1008,
+  "cached_tokens": 0,
+  "completion_tokens": 119,
+  "latency_ms": 1845,
+  "reported_cost_usd": 0.000861,
+  "recorded_at": "2026-12-10T12:10:33.195175+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "39dd74e60c6758c7bf73b6a107a6fc333d9166b285e44e6f1b7c267587ae89df",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8cfdfb8892566f3950646ba6a80809c12db00a5a6d978459c17bb52e2957ae60",
+  "content": "E|e1|Location|Blue River|s1,s4,s8\nE|e2|Location|Colorado River|s1,s6,s8\nE|e3|Location|U.S.|s1\nE|e4|Location|Colorado|s2,s7\nE|e5|Location|Summit County|s3\nE|e6|Location|Ten Mile Range|s3\nE|e7|Location|Quandary Peak|s3\nE|e8|Location|Breckenridge|s4\nE|e9|Location|Dillon Reservoir|s4,s5\nE|e10|Location|Dillon|s4,s8\nE|e11|Organization|Denver Water|s6\nE|e12|Location|Continental Divide|s6|alias=continental divide\nE|e13|Location|South Plate River Basin|s6\nE|e14|Location|Grants|s7\nE|e15|Location|Gore Range|s8\nE|e16|Location|Kremmling|s8,s9\nE|e17|Location|Green Mountain Reservoir|s9\nE|e18|Organization|United States Bureau of Reclamation|s10\nR|WITHIN|e1|e4|s1,s2\nR|WITHIN|e2|e3|s1\nR|WITHIN|e5|e4|s2,s3\nR|WITHIN|e7|e6|s3\nR|WITHIN|e8|e4|s2,s4\nR|WITHIN|e9|e10|s4\nR|WITHIN|e14|e4|s7\nR|WITHIN|e16|e4|s2,s8\nR|LOCATED_IN|e11|e4|s2,s6\nR|LOCATED_IN|e18|e3|s1,s10",
+  "prompt_tokens": 1669,
+  "cached_tokens": 0,
+  "completion_tokens": 452,
+  "latency_ms": 2923,
+  "reported_cost_usd": 0.0021905,
+  "recorded_at": "2026-12-11T23:47:52.272698+00:00"
+}

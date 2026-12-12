@@ -1,0 +1,13 @@
+{
+  "key": "3d815f4ef0e878ef9c5590806814a441917726859ceec4bbc8a0a6a55c0f3bee",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b5199a75b67b60f5c4202ab8141c8e34a0bf480046f0f5dde39a307c0609170e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Overbrook High School\",\"properties\":{},\"aliases\":[\"Overbrook\"],\"evidence\":\"Overbrook High School is a comprehensive community four-year public high school\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Pine Hill\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pine Hill\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Camden County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Camden County\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"New Jersey\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Jersey\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"Pine Hill Schools\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pine Hill Schools\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Berlin Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Berlin Township\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Clementon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Clementon\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Adam Lee\",\"properties\":{},\"aliases\":[],\"evidence\":\"Adam Lee\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Overbrook High School ... serving students ... from Pine Hill\"},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Pine Hill, in Camden County\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Camden County, New Jersey\"},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"New Jersey, United States\"},{\"type\":\"PARENT_OF\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"evidence\":\"operating as the lone secondary school of the Pine Hill Schools\"},{\"type\":\"EMPLOYS\",\"source_id\":\"e1\",\"target_id\":\"e9\",\"evidence\":\"The principal of Overbrook is Adam Lee\"}]}",
+  "prompt_tokens": 1396,
+  "cached_tokens": 0,
+  "completion_tokens": 446,
+  "latency_ms": 4322,
+  "reported_cost_usd": 0.002036,
+  "recorded_at": "2026-12-12T02:06:04.040106+00:00"
+}

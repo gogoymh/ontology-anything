@@ -1,0 +1,13 @@
+{
+  "key": "ceb1a37093b7b036179bd11107696c8c61f834a16f702c21a6fe326511b4a7ab",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2665f5b698a4300e81b308b36aa4963bcf3a443a0bda38f48a0e8441140dad66",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Microsoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"Microsoft Windows\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"GFI Russia\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1500,
+  "cached_tokens": 0,
+  "completion_tokens": 133,
+  "latency_ms": 1571,
+  "reported_cost_usd": 0.001149,
+  "recorded_at": "2026-12-12T01:27:34.751540+00:00"
+}

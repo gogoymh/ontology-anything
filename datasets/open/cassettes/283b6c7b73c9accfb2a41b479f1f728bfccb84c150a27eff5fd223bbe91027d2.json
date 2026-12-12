@@ -1,0 +1,13 @@
+{
+  "key": "283b6c7b73c9accfb2a41b479f1f728bfccb84c150a27eff5fd223bbe91027d2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d3875b6e2e1069e74d94f60bbbaaf5a0a896a819c216359820239acf4ebdd6cc",
+  "content": "Reasoning:\n- Entities: Manon Balletti (Person), Italian (Location), France (Location), Giacomo Casanova (Person), Silvia Balletti (Person), Comédie Italienne (Organization), Rue du Petit-Lion-St. Sauveur (Location), Paris (Location), Jacques-François Blondel (Person).\n- Coreference: \"She\", \"daughter\", \"lover\" in S2-S17 refer to Manon Balletti. \"Him\", \"famous womanizer\", \"Casanova\" refer to Giacomo Casanova.\n- Geographic/Nationality: Italian actors implies Manon and Silvia are linked to Italian. France is the country of performance and residence. Paris is a city in France. Rue du Petit-Lion-St. Sauveur is a location in Paris/France.\n- Relationships: Silvia Balletti is the mother of Manon. Silvia works for Comédie Italienne. Jacques-François Blondel is the husband of Manon.\n\nOutput:\nE|Person|Manon Balletti\nE|Location|Italian\nE|Location|France\nE|Person|Giacomo Casanova\nE|Person|Silvia Balletti\nE|Organization|Comédie Italienne\nE|Location|Rue du Petit-Lion-St. Sauveur\nE|Location|Paris\nE|Person|Jacques-François Blondel\nR|CITIZEN_OF|Manon Balletti|Italian\nR|CITIZEN_OF|Silvia Balletti|Italian\nR|WORKS_FOR|Silvia Balletti|Comédie Italienne\nR|LOCATED_IN|Comédie Italienne|France\nR|WITHIN|Paris|France\nR|WITHIN|Rue du Petit-Lion-St. Sauveur|Paris\nR|WITHIN|Rue du Petit-Lion-St. Sauveur|France\nR|DIED_IN|Manon Balletti|France",
+  "prompt_tokens": 1407,
+  "cached_tokens": 0,
+  "completion_tokens": 406,
+  "latency_ms": 2704,
+  "reported_cost_usd": 0.0019215,
+  "recorded_at": "2026-12-10T12:18:00.263298+00:00"
+}

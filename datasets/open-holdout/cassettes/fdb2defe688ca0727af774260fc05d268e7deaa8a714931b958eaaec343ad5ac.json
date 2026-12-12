@@ -1,0 +1,13 @@
+{
+  "key": "fdb2defe688ca0727af774260fc05d268e7deaa8a714931b958eaaec343ad5ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1b78c459fa91dabcb2bfcc9a844214175fd91213aa182b1d377c70e0f5b03918",
+  "content": "Reasoning:\n- Entities: Japan (Location), Singaporean (Location), Seow Zong Hui (Person), Capcom (Organization), Capcom Unity (Organization).\n- Seow Zong Hui is the developer (Person) and is Singaporean (CITIZEN_OF).\n- Capcom is the organization that supported and released the game; Capcom Unity is a subsidiary or part of Capcom.\n- Japan is mentioned as a location where the game is known by another name.\n\nOutput:\nE|Location|Japan\nE|Location|Singaporean\nE|Person|Seow Zong Hui\nE|Organization|Capcom\nE|Organization|Capcom Unity\nR|CITIZEN_OF|Seow Zong Hui|Singaporean\nR|WORKS_FOR|Seow Zong Hui|Capcom\nR|SUBSIDIARY_OF|Capcom Unity|Capcom",
+  "prompt_tokens": 1141,
+  "cached_tokens": 0,
+  "completion_tokens": 185,
+  "latency_ms": 2176,
+  "reported_cost_usd": 0.0011255,
+  "recorded_at": "2026-12-11T23:48:56.295138+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "7a2d72835b6e6fb40a023984bb73179242ca1767d2f88ebb734d58bc1ad598cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a62590adde2a725a6e62b32ff225028f253cbf11b952534124d5723cd8a30dc",
+  "content": "Reasoning: United Nations is an organization. Haiti is a location. George W. Bush is a person (truncated in the source sentence, but extracted as provided). The person \"he\" (Bill Clinton) is not named in this specific sentence, so no Person entity is extracted for the pronoun.\n\nOutput:\nE|Organization|United Nations\nE|Location|Haiti\nE|Person|George W. Bush",
+  "prompt_tokens": 978,
+  "cached_tokens": 0,
+  "completion_tokens": 86,
+  "latency_ms": 1956,
+  "reported_cost_usd": 0.000747,
+  "recorded_at": "2026-12-11T23:51:54.608265+00:00"
+}

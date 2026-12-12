@@ -301,6 +301,8 @@ impl GroundedV15Strategy {
         let mode = DiscourseMode::Snippet;
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
@@ -351,6 +353,7 @@ impl GroundedV15Strategy {
             )
         };
         let primary_req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!("[{primary_ver}]\n{primary_sys}"),
             user_prompt: extract_v14::primary_user_prompt(&raw_sents),
@@ -488,6 +491,7 @@ impl GroundedV15Strategy {
             }
             if !listed_rels.is_empty() {
                 let critic_req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -583,6 +587,7 @@ impl GroundedV15Strategy {
                         continue;
                     }
                     let req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: sys.clone(),
                         user_prompt: format!("Sentence:\n{s}\n"),
@@ -614,6 +619,7 @@ impl GroundedV15Strategy {
                 merged
             } else {
                 let primary_req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -670,6 +676,7 @@ impl GroundedV15Strategy {
                 })
                 .collect();
             let recall_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{}]\n{}",
@@ -843,6 +850,7 @@ impl GroundedV15Strategy {
 
         // Stage 2A: Native Coherent primary extraction (google/gemini-3-flash-preview)
         let primary_req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -918,6 +926,7 @@ impl GroundedV15Strategy {
             }
         }
         let recall_req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -1283,6 +1292,7 @@ impl GroundedV15Strategy {
             (ver, audit::system_prompt(schema, mode))
         };
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!("[{eff_ver}]\n{sys_prompt}"),
             user_prompt: audit::user_prompt(raw_sents, ir, &existing_refs, &add_cands),
@@ -1448,6 +1458,7 @@ impl GroundedV15Strategy {
             .map(|e| e.name.as_str())
             .collect();
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -1546,6 +1557,7 @@ impl GroundedV15Strategy {
         let existing_refs: Vec<(usize, &crate::ir::Relation)> =
             ir.relations.iter().enumerate().collect();
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -1727,6 +1739,7 @@ impl GroundedV15Strategy {
                 ));
             }
             let req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: sys.clone(),
                 user_prompt: u,
@@ -1842,6 +1855,7 @@ impl GroundedV15Strategy {
             }
         }
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",
@@ -2069,6 +2083,8 @@ impl GroundedV15Strategy {
                     {
                         let mut router_ir = OntologyIR {
                             meta: ExtractionMeta {
+                                partial: false,
+                                warnings: Vec::new(),
                                 input_modality: Modality::Text,
                                 schema_mode: options.schema_mode,
                                 extraction_strategy: NAME.to_string(),
@@ -2131,6 +2147,8 @@ impl GroundedV15Strategy {
                         if mode == DiscourseMode::Coherent && self.cfg.coherent_ensemble {
                             let empty_ir = OntologyIR {
                                 meta: ExtractionMeta {
+                                    partial: false,
+                                    warnings: Vec::new(),
                                     input_modality: Modality::Text,
                                     schema_mode: options.schema_mode,
                                     extraction_strategy: NAME.to_string(),

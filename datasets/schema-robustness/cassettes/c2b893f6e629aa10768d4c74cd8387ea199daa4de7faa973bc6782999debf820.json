@@ -1,0 +1,13 @@
+{
+  "key": "c2b893f6e629aa10768d4c74cd8387ea199daa4de7faa973bc6782999debf820",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b2f433f46503033b170fb61104ea69b883be9ca5cbc9db06ce65d92ab7349b52",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"송새벽\",\"properties\":{},\"aliases\":[],\"evidence\":\"송새벽은 거품인듯\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"수원지법 평택지원\",\"properties\":{},\"aliases\":[],\"evidence\":\"수원지법 평택지원\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[],\"evidence\":\"베이징(北京)\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"사재혁\",\"properties\":{},\"aliases\":[],\"evidence\":\"사재혁\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"송도 23호 근린공원\",\"properties\":{},\"aliases\":[],\"evidence\":\"송도 23호 근린공원\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"중국 베이징(北京)\"},{\"type\":\"citizen_of\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"한국 남자 역도 사재혁\"},{\"type\":\"within\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"인천 송도 23호 근린공원\"}]}",
+  "prompt_tokens": 1301,
+  "cached_tokens": 0,
+  "completion_tokens": 345,
+  "latency_ms": 3360,
+  "reported_cost_usd": 0.0016855,
+  "recorded_at": "2026-12-12T01:29:55.553398+00:00"
+}

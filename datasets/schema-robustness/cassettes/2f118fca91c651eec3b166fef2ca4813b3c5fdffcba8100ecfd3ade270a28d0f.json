@@ -1,0 +1,13 @@
+{
+  "key": "2f118fca91c651eec3b166fef2ca4813b3c5fdffcba8100ecfd3ade270a28d0f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f3c69903b498e3c40ab9e2e5a32d9d8c6a082a5fd3f5d05c2b938ebb2b4a5ca1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Boljoon\",\"properties\":{},\"aliases\":[\"Boljo-on\"],\"evidence\":\"Boljoon is bordered to the north by the town of Alcoy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Alcoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Alcoy\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Malabuyoc\",\"properties\":{},\"aliases\":[],\"evidence\":\"the towns of Malabuyoc\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Cebu Strait\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Cebu Strait\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Oslob\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Oslob\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Sites\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Boljoon Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Boljoon Church is currently in the tentative list for UNESCO World Heritage Sites\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"the Old Centre of Boljoon which includes the Boljoon Church\"}]}",
+  "prompt_tokens": 1254,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 2855,
+  "reported_cost_usd": 0.001437,
+  "recorded_at": "2026-12-12T01:38:43.848902+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "709b6419b290b6f8187559ce4e54bb20a2c8139619eb36c2c1b8eec9a0e4b8bb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "869cf768b6cc9019f8e6fb06f52b4ef0bc069d2e1e021cf1032778b6745e9c5b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국으로 도주\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국으로 입국\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"의정부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"의정부경찰서를 방문했다가\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"로벗드니로\",\"properties\":{},\"aliases\":[],\"evidence\":\"대배우 로벗드니로\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"유아인\",\"properties\":{},\"aliases\":[],\"evidence\":\"유아인 김해숙 두 배우\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"김해숙\",\"properties\":{},\"aliases\":[],\"evidence\":\"유아인 김해숙 두 배우\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1456,
+  "cached_tokens": 0,
+  "completion_tokens": 231,
+  "latency_ms": 2274,
+  "reported_cost_usd": 0.001421,
+  "recorded_at": "2026-12-12T01:21:47.841840+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c0f138fecad8ebe23dece706bfd372a966a7867ef3e4ecfa35ab77142bd3c667",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "41b2d29bddd80b78ac8dc1ddabffa9fcaa47b7e33587049b7c76a7fa524eb059",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"Medellín\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Hijo de Emiliano Henao y Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e10\",\"target_id\":\"e4\",\"properties\":{}} ,{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"WORKS_FOR\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"properties\":{  }  }]}",
+  "prompt_tokens": 1577,
+  "cached_tokens": 0,
+  "completion_tokens": 395,
+  "latency_ms": 3435,
+  "reported_cost_usd": 0.0019735,
+  "recorded_at": "2026-12-12T01:56:40.060216+00:00"
+}

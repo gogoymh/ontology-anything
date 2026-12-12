@@ -1,0 +1,13 @@
+{
+  "key": "ef065a814f118e06f9ea0aef7d3d3771c8e316f1d04aaf526be14b4fa7ca9939",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "63739bf4a689e476f714402545ff5595503d2465b58d5bc6bec61e04421180ba",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Prague\",\"properties\":{},\"aliases\":[\"프라하\"],\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"Czech National Library\",\"properties\":{},\"aliases\":[\"Národní knihovna Ceské republiky\"],\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Velislav the Canon\",\"properties\":{},\"aliases\":[\"Velislav\"],\"evidence\":\"The codex was created by several artists probably for Velislav the Canon (d. 1367)\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"John I of Bohemia\",\"properties\":{},\"aliases\":[\"John I\"],\"evidence\":\"the notary of John I of Bohemia\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Charles IV\",\"properties\":{},\"aliases\":[\"Charles IV, Holy Roman Emperor\"],\"evidence\":\"his son Charles IV, Holy Roman Emperor\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Bohemia\",\"properties\":{},\"aliases\":[\"보헤미아\"],\"evidence\":\"John I of Bohemia\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"It is in the Czech National Library (Národní knihovna Ceské republiky), Prague.\"},{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Velislav the Canon... in the Czech National Library\"},{\"type\":\"국적\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"John I of Bohemia\"},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"John I of Bohemia... based in Prague.\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"Charles IV... based in Prague.\"}]}",
+  "prompt_tokens": 1501,
+  "cached_tokens": 0,
+  "completion_tokens": 424,
+  "latency_ms": 4203,
+  "reported_cost_usd": 0.0020225,
+  "recorded_at": "2026-12-12T01:16:15.928655+00:00"
+}

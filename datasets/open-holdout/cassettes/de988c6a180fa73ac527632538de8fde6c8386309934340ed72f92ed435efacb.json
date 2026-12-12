@@ -1,0 +1,13 @@
+{
+  "key": "de988c6a180fa73ac527632538de8fde6c8386309934340ed72f92ed435efacb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5a06d3be5d0c48d62bfa7f5e2e54216da176fbd94f9a13f22c7e55b44ab0a72d",
+  "content": "Reasoning: '김수철씨'에서 호칭 '씨'를 제거하여 '김수철' 추출; '춘자'는 인명; '이미숙씨'에서 호칭 '씨'를 제거하여 '이미숙' 추출.\nOutput:\nE|Person|김수철\nE|Person|춘자\nE|Person|이미숙",
+  "prompt_tokens": 746,
+  "cached_tokens": 0,
+  "completion_tokens": 78,
+  "latency_ms": 1402,
+  "reported_cost_usd": 0.000607,
+  "recorded_at": "2026-12-11T23:50:01.951170+00:00"
+}

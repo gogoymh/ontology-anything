@@ -1,0 +1,13 @@
+{
+  "key": "1eb30f4fb3ed30f09e8b09df18c98615d13cfb6446a498f42b96d17cbda61be3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c0fad5de10b0c9e2d065b3593d59f53f9eaea230fa8bab9248b484f5ba3825ac",
+  "content": "E|e1|Organization|Fyllingen Fotball|s1,s2,s4,s5,s7,s8,s9\nE|e2|Location|Norwegian|s1,s5\nE|e3|Location|Fyllingsdalen|s1\nE|e4|Location|Bergen|s1\nE|e5|Location|Hordaland|s1\nE|e6|Organization|Fyllingen IL|s2,s3,s4\nE|e7|Organization|Rosenborg|s5\nE|e8|Organization|Atlético Madrid|s6\nE|e9|Organization|Løv-Ham|s9\nE|e10|Organization|FK Fyllingsdalen|s9\nR|LOCATED_IN|e1|e3|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e4|e5|s1\nR|SUBSIDIARY_OF|e1|e6|s2\nR|LOCATED_IN|e6|e3|s1,s2\nR|LOCATED_IN|e1|e2|s1\nR|LOCATED_IN|e6|e2|s1,s2",
+  "prompt_tokens": 1704,
+  "cached_tokens": 0,
+  "completion_tokens": 289,
+  "latency_ms": 3096,
+  "reported_cost_usd": 0.001719,
+  "recorded_at": "2026-12-09T15:01:45.342027+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "372a2999504dd75510a63bd2f5027e8c1b464c9867d8372c72fb87778ec416cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3fc6ff199ad611a0a31afb13e1a629cf9ca83c2e7cbf79f23cd76b6f1a3624fd",
+  "content": "+E|n1|Organization|Zwilling J. A. Henckels|s4,s5,s6\n-E|E7\n+E|n2|Location|Rhineland|s3\n+R|LOCATED_IN|n1|E1|s4,s5,s6\n+R|WITHIN|E1|n2|s3\n+R|WITHIN|E15|E17|s8\n+R|WITHIN|E4|E3|s1,s2\n+R|WITHIN|E6|E2|s1,s2",
+  "prompt_tokens": 1658,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1818,
+  "reported_cost_usd": 0.001246,
+  "recorded_at": "2026-12-11T23:48:43.797623+00:00"
+}

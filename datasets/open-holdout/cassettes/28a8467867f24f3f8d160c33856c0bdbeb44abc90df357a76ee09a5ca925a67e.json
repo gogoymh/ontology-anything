@@ -1,0 +1,13 @@
+{
+  "key": "28a8467867f24f3f8d160c33856c0bdbeb44abc90df357a76ee09a5ca925a67e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ef456fd60bc9f76405bd229fcc2f1f3272b351d7605d70c03a491d9556040c4a",
+  "content": "Reasoning:\n- Entities: Cine-Allianz Tonfilm (Organization), German (Location), Arnold Pressburger (Person), Gregor Rabinovitch (Person), Weimar Republic (Location), Nazi (Location/Organization - treated as regime/Location context), France (Location), UFA (Organization).\n- Coreference: \"The company\" (S2, S3), \"Cine-Allianz\" (S4, S6) refer to Cine-Allianz Tonfilm. \"They\" (S4) refers to Pressburger and Rabinovitch. \"He\" (S5) refers to Rabinovitch.\n- Geographic/Nationality: Cine-Allianz Tonfilm is German. Pressburger and Rabinovitch are linked to Germany (German) and Rabinovitch to France.\n- Relations: FOUNDED_BY (Cine-Allianz Tonfilm by Pressburger and Rabinovitch), LOCATED_IN (Cine-Allianz Tonfilm in German), WORKS_FOR (Rabinovitch at Cine-Allianz), SUBSIDIARY_OF (Cine-Allianz merged into UFA).\n\nOutput:\nE|Organization|Cine-Allianz Tonfilm; Cine-Allianz\nE|Location|German\nE|Person|Arnold Pressburger\nE|Person|Gregor Rabinovitch\nE|Location|Weimar Republic\nE|Location|Nazi\nE|Organization|UFA\nE|Location|France\nR|LOCATED_IN|Cine-Allianz Tonfilm|German\nR|FOUNDED_BY|Cine-Allianz Tonfilm|Arnold Pressburger\nR|FOUNDED_BY|Cine-Allianz Tonfilm|Gregor Rabinovitch\nR|CITIZEN_OF|Arnold Pressburger|German\nR|CITIZEN_OF|Gregor Rabinovitch|German\nR|WORKS_FOR|Gregor Rabinovitch|Cine-Allianz Tonfilm\nR|WORKS_FOR|Arnold Pressburger|Cine-Allianz Tonfilm\nR|LOCATED_IN|Cine-Allianz Tonfilm|Weimar Republic\nR|LOCATED_IN|Cine-Allianz Tonfilm|Nazi\nR|SUBSIDIARY_OF|Cine-Allianz Tonfilm|UFA\nR|LOCATED_IN|UFA|Nazi\nR|LOCATED_IN|Gregor Rabinovitch|France",
+  "prompt_tokens": 1127,
+  "cached_tokens": 0,
+  "completion_tokens": 505,
+  "latency_ms": 3362,
+  "reported_cost_usd": 0.0020785,
+  "recorded_at": "2026-12-11T23:48:07.081092+00:00"
+}

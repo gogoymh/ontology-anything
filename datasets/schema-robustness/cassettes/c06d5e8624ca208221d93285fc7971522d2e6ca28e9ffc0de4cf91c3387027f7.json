@@ -1,0 +1,13 @@
+{
+  "key": "c06d5e8624ca208221d93285fc7971522d2e6ca28e9ffc0de4cf91c3387027f7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c2c13a770ef4e22b584f93cef560d3e96f86cc3d94039a47a06cc583e585ff70",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Emiliano Henao\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"estudiar literatura en Medellín\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Colombia\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cundinamarca\"},{\"id\":\"e10\",\"type\":\"Organization\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"derecho en la Universidad Nacional de Colombia\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e10\",\"evidence\":\"siendo miembro entre 1909 y 1944 de la Academia Colombiana de Historia\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Bogotá... capital colombiana\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e9\",\"target_id\":\"e7\",\"evidence\":\"secretario de gobierno en Cundinamarca\",\"properties\":{}}]}",
+  "prompt_tokens": 1372,
+  "cached_tokens": 0,
+  "completion_tokens": 503,
+  "latency_ms": 3599,
+  "reported_cost_usd": 0.002195,
+  "recorded_at": "2026-12-12T01:01:49.134915+00:00"
+}

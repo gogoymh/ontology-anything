@@ -44,7 +44,7 @@ An ontology gives a domain one shared model: what kinds of things exist, how the
 | **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
-| **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). |
+| **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). On 200 held-out documents no version was tuned on, mean F1 is `0.644` (relation precision `0.553`, 0 unsupported facts). With a schema of your own, relation F1 is `0.25`–`0.30` and `0.5`–`1.6%` of facts are unsupported ([details](#held-out-check)). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **Swap the algorithm** | One flag changes how facts are found: `--strategy grounded_v16`, or `--strategy ./my_algo.py` for [your own algorithm](#bring-your-own-algorithm) in Python, JS, Ruby, shell or a binary. 17 built-in pipelines (`grounded_v17` default, back to `map_reduce_v1`) stay registered side by side. Input handling, caching, evidence checks and output stay the same. [How swapping works](#swap-anything) |
 | **Swap the output format** | One flag changes what you get: `-f property_graph` for Neo4j and RAG, `-f json_ld` for RDF stores, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
@@ -203,8 +203,11 @@ The tuned regimes below were calibrated on one benchmark schema (`Person`, `Orga
 
 - The prompt is built from your schema alone: types and their descriptions and synonyms, every property with its type, `required` flag and `enum_values`, relation endpoints, cardinality and constraints.
 - Values are coerced to the declared type (`"$1,299"` → `1299.0`, `"yes"` → `true`, `"March 3, 2024"` → `2024-03-03`) and enums snap to your spelling (`"In Stock"` → `in_stock`).
-- Every fact needs its quote in the source. Reversed edges are flipped, cardinality keeps the best-supported edge, one repair call fills missing required properties, and anything that still breaks the schema goes to `held` as `schema_violation`.
-- Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node.
+- Every fact needs its quote in the source, and a relation's quote (or its sentence) must name both ends. Reversed edges are flipped, one repair call fills missing required properties, and anything that still breaks the schema goes to `held` as `schema_violation`.
+- Two current values for a one-to-one or many-to-one slot, or two values for one property, are not settled by a guess: both go to `held` as `conflict` with their quotes (for a property, the later value is kept and the other is shown). `valid_from` / `valid_until` keep past relations beside current ones.
+- Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node. Later chunks are told the names found so far, a surname alone merges into the one full name it belongs to, an entity named only by a pronoun is held as `unresolved_reference`, and ids are hashes of type and key, the same in every document.
+- A table whose headers are one type's properties is read with zero model calls: units in headers (`Price (USD)`), totals rows skipped, other-type columns become entities and relations, and pivot tables are unpivoted. A reply cut off at the output limit splits its chunk in half and retries; a part that still fails is held as `chunk_failed` with its character range, and the CLI exits with status `3`.
+- Schemas come as YAML, JSON or an OWL / RDFS ontology in Turtle (`--schema ontology.ttl`). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary.
 
 ```yaml
 entity_types:
@@ -291,7 +294,7 @@ One internal `OntologyIR`, three lossless projections. Pick with `output_format`
 | Format | Built for | Top-level keys |
 |---|---|---|
 | `property_graph` | Graph DBs (Neo4j), RAG, general APIs | `meta` `schema` `entities` `relations` `proposed_extensions` |
-| `json_ld` | Semantic Web, RDF triple stores | `@context` `meta` `@graph` |
+| `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | `@context` `meta` `schema` `@graph` |
 | `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
 
 Sample input for the outputs below:
@@ -385,49 +388,44 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 <details>
 <summary><strong><code>json_ld</code></strong> example</summary>
 
+Every key maps to an IRI through `@context`, so an RDF parser keeps every value and quote. Entity IRIs are `<base>entity/<type>_<hash of type and key>`: the same company gets the same IRI in every document. Each relation is also an `rdf:Statement` that carries its quote and confidence, and the schema is declared as `rdfs:Class` / `owl:ObjectProperty` / `owl:DatatypeProperty` with domain and range.
+
 ```json
 {
   "@context": {
-    "ontology": "https://ontology-anything.org/vocab/",
-    "provenance": "https://ontology-anything.org/vocab/provenance",
-    "Person": "ontology:Person",
-    "Project": "ontology:Project",
-    "Organization": "ontology:Organization",
-    "designs": { "@id": "ontology:designs", "@type": "@id" },
-    "owned_by": { "@id": "ontology:owned_by", "@type": "@id" }
+    "@vocab": "https://kg.example.com/vocab#",
+    "Person": "https://kg.example.com/vocab#Person",
+    "Project": "https://kg.example.com/vocab#Project",
+    "leads": { "@id": "https://kg.example.com/vocab#leads", "@type": "@id" },
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
-  "meta": {
-    "input_modality": "text",
-    "schema_mode": "hybrid",
-    "extraction_strategy": "grounded_v17",
-    "cache_hit": false,
-    "provider": "openrouter",
-    "model_used": "google/gemini-2.5-flash-lite",
-    "elapsed_ms": 380,
-    "ai_calls": 1,
-    "route": "small"
-  },
+  "meta": { "extraction_strategy": "grounded_v17", "schema_mode": "hybrid", "ai_calls": 0, "route": "deterministic" },
   "@graph": [
     {
-      "@id": "urn:entity:ent_1",
+      "@id": "https://kg.example.com/entity/person_30b089fe0016",
       "@type": "Person",
       "name": "Alex Chen",
       "role": "CTO",
-      "designs": { "@id": "urn:entity:ent_2" },
-      "provenance": [
-        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
-      ]
+      "leads": [{ "@id": "https://kg.example.com/entity/project_77f7d7a58fac" }],
+      "provenance": [{ "modality": "text", "char_start": 42, "char_end": 51, "evidence": "Alex Chen", "verified": true }]
     },
     {
-      "@id": "urn:entity:ent_2",
-      "@type": "Project",
-      "name": "Ontology Engine",
-      "language": "Rust",
-      "status": "active",
-      "owned_by": { "@id": "urn:entity:ent_3" },
-      "provenance": [
-        { "modality": "text", "chunk_id": 0, "char_start": 0, "char_end": 165 }
-      ]
+      "@id": "https://kg.example.com/relation/rel_1",
+      "@type": "rdf:Statement",
+      "rdf:subject": { "@id": "https://kg.example.com/entity/person_30b089fe0016" },
+      "rdf:predicate": { "@id": "https://kg.example.com/vocab#leads" },
+      "rdf:object": { "@id": "https://kg.example.com/entity/project_77f7d7a58fac" },
+      "evidence": "Alex Chen | Ontology Engine",
+      "confidence": 1.0
+    },
+    {
+      "@id": "https://kg.example.com/vocab#leads",
+      "@type": ["rdf:Property", "owl:ObjectProperty"],
+      "rdfs:domain": { "@id": "https://kg.example.com/vocab#Person" },
+      "rdfs:range": { "@id": "https://kg.example.com/vocab#Project" }
     }
   ]
 }
@@ -568,6 +566,27 @@ Entity and relation F1 use exact name matching, as the benchmarks do. The relaxe
 cargo run --release --bin ontology_bench -- --compare --gold datasets/open/manifest.json --cassettes datasets/open/cassettes --check
 ```
 
+**What the columns mean.** An *unsupported fact* is an output relation that is not in the gold and whose two names do not appear within three sentences of each other in the source, so nothing in the text could back it. Relation precision is the share of output relations that are in the gold: `0.615` for `grounded_v17` on this test split.
+
+### Held-out check
+
+Every version above was developed while its test scores were visible, so those scores flatter it. `datasets/open-holdout` holds the next 200 documents from the same four source files (Re-DocRED test 60–119, KLUE-NER 70–109, CrossRE and RED-FM test 10–19 per domain or language), built by `scripts/build_open_holdout.py` with the same mapping. No version was tuned or chosen on them. Promotion now uses the 150-document dev split (`datasets/open/dev`), the test split is only reported, and the held-out split checks that the reported numbers generalize.
+
+| Strategy | Re-DocRED Ent / Rel F1 | KLUE-NER Ent F1 | CrossRE Ent / Rel F1 | RED-FM Ent / Rel F1 | Mean F1, held-out | Mean F1, test | Unsupported facts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `grounded_v4` | 0.841 / 0.500 | 0.792 | 0.817 / 0.399 | 0.704 / 0.211 | 0.609 | 0.596 | 1.02% |
+| `grounded_v14` | 0.852 / 0.497 | 0.840 | 0.846 / 0.541 | 0.718 / 0.175 | 0.638 | 0.674 | 0.00% |
+| `grounded_v16` | 0.852 / 0.523 | 0.864 | 0.865 / 0.543 | 0.718 / 0.156 | 0.646 | 0.702 | 0.00% |
+| **`grounded_v17` (default)** | 0.852 / 0.523 | 0.884 | 0.869 / 0.565 | 0.708 / 0.110 | 0.644 | 0.713 | 0.00% (0 / 2,653) |
+
+`grounded_v17`'s relation precision is `0.553` held out against `0.615` on test. Its responses are committed in `datasets/open-holdout/cassettes`, and `cargo test --test field_regressions holdout` replays them and fails on any cassette miss or any count that differs from `datasets/open-holdout/results.json`. The other rows were recorded once with the same fixed models.
+
+**Known limits.**
+
+- The gains from v14 to v17 shrink from 3.9 points of mean F1 on test to 0.6 held out, and `grounded_v17` is not better than `grounded_v16` held out (`0.644` vs `0.646`). On the dev split it would not have passed today's gate either: CrossRE entity F1 `0.889` → `0.888`, every other metric up.
+- RED-FM relations stay weak: F1 `0.110` held out (`0.386` on test).
+- With a schema of your own (the schema-driven path below), relation F1 is `0.25`–`0.30` against `0.602` on the tuned benchmark schema, and `0.5`–`1.6%` of output facts are unsupported. Under the `inverted` schema it keeps 88.9% of the canonical relation F1, below the 90% gate. Relations whose two ends sit in different sentences are mostly held rather than guessed.
+
 ### Seven Ways to Write the Schema (same documents, same gold)
 
 Nobody will hand the engine the benchmark's schema word for word. So we take the same 200 public benchmark documents and extract them under seven schemas that ask for the same three entity types and nine relations, each written differently. Every output is mapped back to the benchmark labels and scored against the same human gold, so the only thing that changes between rows is how the schema is written. All seven take the schema-driven path, the one every non-benchmark schema takes. The first row is the benchmark-tuned regime on the benchmark's own schema, for reference. Scores are pooled over all 200 documents (1,942 gold entities, 822 gold relations).
@@ -575,15 +594,15 @@ Nobody will hand the engine the benchmark's schema word for word. So we take the
 | Schema | How it is written | Ent F1 | Rel F1 | Unsupported facts | Off-schema facts |
 |---|---|---:|---:|---:|---:|
 | *reference:* `grounded_v17` tuned | Benchmark schema on the benchmark-tuned regime (reference) | 0.876 | 0.602 | 0.00% | 0 |
-| `canonical` | The benchmark schema as is | 0.777 | 0.328 | 1.20% | 0 |
-| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.780 | 0.320 | 1.25% | 0 |
-| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.773 | 0.335 | 1.97% | 0 |
-| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.775 | 0.332 | 1.17% | 0 |
-| `minimal` | Names only, every description and synonym removed | 0.768 | 0.297 | 1.49% | 0 |
-| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.787 | 0.305 | 1.32% | 0 |
-| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.784 | 0.305 | 1.16% | 0 |
+| `canonical` | The benchmark schema as is | 0.755 | 0.286 | 0.77% | 0 |
+| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.765 | 0.295 | 0.78% | 0 |
+| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.762 | 0.299 | 1.64% | 0 |
+| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.759 | 0.285 | 0.51% | 0 |
+| `minimal` | Names only, every description and synonym removed | 0.751 | 0.283 | 1.36% | 0 |
+| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.785 | 0.271 | 0.84% | 0 |
+| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.750 | 0.254 | 0.65% | 0 |
 
-Across the seven schemas, entity F1 stays between 0.768 and 0.787 (a 2.0-point spread) and relation F1 between 0.297 and 0.335 (3.8 points). The worst schema keeps 98.8% of the canonical entity F1 and 90.6% of its relation F1, and not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the reference row is the tuning that only the benchmark schema gets.
+Across the seven schemas, entity F1 stays between 0.750 and 0.785 (a 3.5-point spread) and relation F1 between 0.254 and 0.299 (4.5 points). The worst schema keeps 99.3% of the canonical entity F1 but only 88.9% of its relation F1 (`inverted`), under the 90% the check asks for, so `--check` fails on that line until the inverted wording is closed; not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the reference row is the tuning that only the benchmark schema gets. Relation recall on this path is low (about 0.2) because a relation is kept only when its quote is in the source and names both ends, or, when the model gave no quote, when one sentence names both ends; most gold relations in these documents span several sentences.
 
 ```bash
 cargo run --release --bin ontology_bench -- --schema-robustness --check   # offline replay, under a second
@@ -769,10 +788,10 @@ cargo run --release --bin ontology_bench -- --schema-robustness --check  # same 
 
 ### Shipping a new version
 
-A new extraction strategy becomes the default only when it beats the current one on the public benchmarks (`datasets/open`: Re-DocRED, KLUE-NER, CrossRE, RED-FM). `scripts/next_version.sh` enforces that:
+A new extraction strategy becomes the default only when it beats the current one on the dev split of the public benchmarks (`datasets/open/dev`: 150 documents of Re-DocRED, KLUE-NER, CrossRE, RED-FM). The test split is what this README reports, and `datasets/open-holdout` checks that it holds up on documents nobody looked at. `scripts/next_version.sh` enforces that:
 
 ```bash
-scripts/next_version.sh gate grounded_v17    # replays datasets/open; exits 1 unless the candidate wins
+scripts/next_version.sh gate grounded_v17    # replays datasets/open/dev; exits 1 unless the candidate wins
 scripts/next_version.sh promote grounded_v17 # gate, then make it the default and rewrite docs/open-benchmark.json
 scripts/next_version.sh verify               # the default beats the previous version, docs and figure match
 ```
@@ -793,6 +812,8 @@ A strategy wins when its mean per-category F1 is strictly higher, no category F1
 ├── skills/ontology-anything # Cross-agent Agent Skill (SKILL.md), embedded in the binary
 ├── proto/ontology.proto     # gRPC service definition
 ├── datasets/sample/         # 7-sample multimodal dataset, manifest, schemas
+├── datasets/open/           # Public benchmarks: dev (gate) and test (reported) splits, recorded responses
+├── datasets/open-holdout/   # 200 held-out public documents and their recorded responses
 ├── docs/                    # Benchmark guide, results, PRD, assets
 ├── scripts/                 # Banner and How It Works renderers, gold builders
 ├── src/

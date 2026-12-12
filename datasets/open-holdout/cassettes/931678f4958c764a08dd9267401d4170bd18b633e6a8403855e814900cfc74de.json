@@ -1,0 +1,13 @@
+{
+  "key": "931678f4958c764a08dd9267401d4170bd18b633e6a8403855e814900cfc74de",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fae422dfd40432a0a25f46001367fccf07b61b2d612f12dc1f4dc8c405b9dcb2",
+  "content": "Reasoning:\nThe sentence lists several musicians and bands. Anaïs Mitchell is explicitly linked to the organization Righteous Babe. Galactic, Bonerama, and Rebirth Brass Band are organizations located in New Orleans.\n\nOutput:\nE|Person|Pete Seeger\nE|Person|Ivan Neville\nE|Person|Cyril Neville\nE|Person|Skerik\nE|Person|Adam Levy\nE|Organization|Righteous Babe\nE|Person|Anaïs Mitchell\nE|Person|CC Adcock\nE|Location|New Orleans\nE|Organization|Galactic\nE|Organization|Bonerama\nE|Organization|Rebirth Brass Band\nR|WORKS_FOR|Anaïs Mitchell|Righteous Babe\nR|LOCATED_IN|Galactic|New Orleans\nR|LOCATED_IN|Bonerama|New Orleans\nR|LOCATED_IN|Rebirth Brass Band|New Orleans",
+  "prompt_tokens": 1006,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2137,
+  "reported_cost_usd": 0.001088,
+  "recorded_at": "2026-12-11T23:52:35.382716+00:00"
+}

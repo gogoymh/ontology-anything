@@ -1,0 +1,13 @@
+{
+  "key": "0dca24dda0bf29df38f5a7e655a3e926b4866d8155440b3fb177c8dbf889efc3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eaf0386f4f29e18e74aa07f17e3415b568523f7ceee08f5f923580171c69610f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kern County, California\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"California, United States\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"evidence\":\"the United States Census Bureau\"}]}",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 415,
+  "latency_ms": 3214,
+  "reported_cost_usd": 0.00194,
+  "recorded_at": "2026-12-12T01:08:08.199858+00:00"
+}

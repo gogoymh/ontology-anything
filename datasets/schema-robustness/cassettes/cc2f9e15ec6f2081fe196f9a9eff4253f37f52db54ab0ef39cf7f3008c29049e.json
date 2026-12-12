@@ -1,0 +1,13 @@
+{
+  "key": "cc2f9e15ec6f2081fe196f9a9eff4253f37f52db54ab0ef39cf7f3008c29049e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "47734a38e2f7cb05cec7d594372727328f3d788b1418c5bee502671f98a9f879",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Robert William Taylor\",\"properties\":{\"birthdate\":\"1932-02-10\",\"deathdate\":\"2017-04-13\"},\"aliases\":[\"Bob Taylor\"],\"evidence\":\"Robert William Taylor (February 10, 1932 – April 13, 2017), known as Bob Taylor, was an American Internet pioneer.\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"ARPA\",\"properties\":{\"valid_from\":\"1965\",\"valid_until\":\"1969\"},\"aliases\":[],\"evidence\":\"He was director of ARPA's Information Processing Techniques Office from 1965 through 1969.\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Xerox PARC\",\"properties\":{\"valid_from\":\"1970\",\"valid_until\":\"1983\"},\"aliases\":[],\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory from 1970 through 1983.\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Digital Equipment Corporation\",\"properties\":{\"valid_until\":\"1996\"},\"aliases\":[],\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center until 1996.\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{\"valid_from\":\"1965\",\"valid_until\":\"1969\"},\"evidence\":\"He was director of ARPA's Information Processing Techniques Office from 1965 through 1969.\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{\"valid_from\":\"1970\",\"valid_until\":\"1983\"},\"evidence\":\"founder and later manager of Xerox PARC's Computer Science Laboratory from 1970 through 1983.\"},{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{\"valid_until\":\"1996\"},\"evidence\":\"founder and manager of Digital Equipment Corporation's Systems Research Center until 1996.\"}]}",
+  "prompt_tokens": 1305,
+  "cached_tokens": 0,
+  "completion_tokens": 418,
+  "latency_ms": 185339,
+  "reported_cost_usd": 0.00044655,
+  "recorded_at": "2026-12-12T01:21:23.953091+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "0b7845ac95ef70a6ed136737201cc90bcbd68474f4eb046b9a8101b6d634569c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "95d2db7cac2fc1ac73dc2c900c492a2ebd057d341c5fa61ea7051675a0b56b5e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Hamilton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamilton was a visiting professor at Harvard University\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"Harvard University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hamilton was a visiting professor at Harvard University\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Royal Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Royal Society' s and the Royal Geographical Society' s Xavantina-Cachimbo Expedition\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Royal Geographical Society\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Royal Society' s and the Royal Geographical Society' s Xavantina-Cachimbo Expedition\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"University of São Paulo\",\"properties\":{},\"aliases\":[],\"evidence\":\"visiting professor at the University of São Paulo\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"São Paulo\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of São Paulo\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"works_for\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1359,
+  "cached_tokens": 0,
+  "completion_tokens": 346,
+  "latency_ms": 2930,
+  "reported_cost_usd": 0.0017175,
+  "recorded_at": "2026-12-12T01:33:05.721225+00:00"
+}

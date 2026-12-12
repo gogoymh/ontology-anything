@@ -1,0 +1,13 @@
+{
+  "key": "0a7e0b954660abacff90cda4a51aeb8cd31e495e6fd75318f5ad12bfb4012ddb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7bc2bfe9c2f7544313459b6b1fac4f655132a07a470da07e7c063833d0d2dcbd",
+  "content": "Reasoning: Indira Gandhi and Rajiv Gandhi are identified as Prime Ministers of India, implying a WORKS_FOR relationship to the government/country entity. Mahatma Gandhi is a Person. India is a Location.\n\nOutput:\nE|Location|India\nE|Person|Indira Gandhi\nE|Person|Rajiv Gandhi\nE|Person|Mahatma Gandhi\nR|WORKS_FOR|Indira Gandhi|India\nR|WORKS_FOR|Rajiv Gandhi|India",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 97,
+  "latency_ms": 1685,
+  "reported_cost_usd": 0.0007865,
+  "recorded_at": "2026-12-11T23:51:32.349906+00:00"
+}

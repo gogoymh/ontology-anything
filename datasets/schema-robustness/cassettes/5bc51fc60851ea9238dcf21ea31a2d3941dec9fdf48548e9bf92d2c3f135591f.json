@@ -1,0 +1,13 @@
+{
+  "key": "5bc51fc60851ea9238dcf21ea31a2d3941dec9fdf48548e9bf92d2c3f135591f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dec238eb1ee56b53295404fd2d47d3769a86f9ddd805d1c8265cef851a1397f7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Tehachapi\",\"properties\":{},\"aliases\":[],\"evidence\":\"is part of the greater Tehachapi area.\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e4\",\"properties\":{}  }]}",
+  "prompt_tokens": 1599,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 3395,
+  "reported_cost_usd": 0.0021165,
+  "recorded_at": "2026-12-12T01:48:42.228494+00:00"
+}

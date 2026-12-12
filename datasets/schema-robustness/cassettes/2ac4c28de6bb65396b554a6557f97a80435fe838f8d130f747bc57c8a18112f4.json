@@ -1,0 +1,13 @@
+{
+  "key": "2ac4c28de6bb65396b554a6557f97a80435fe838f8d130f747bc57c8a18112f4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "888a41c1f8798fb5de747aa808b630dc04670910e6a1ee0fcb20f938931bb63a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Hutchinson Commons\",\"properties\":{},\"aliases\":[\"Hutchinson Hall\"],\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"University of Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"University of Chicago\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Christ Church\",\"properties\":{},\"aliases\":[],\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Oxford University\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oxford University\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Chicago\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chicago\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Hyde Park\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hyde Park\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Charles L. Hutchinson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles L. Hutchinson\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"}],\"relations\":[{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Hutchinson Commons (also known as Hutchinson Hall) at the University of Chicago\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Christ Church, one of Oxford University's constituent colleges.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e5\",\"evidence\":\"University of Chicago ... located in Chicago\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e6\",\"evidence\":\"It is located in Chicago's Hyde Park community\"},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Chicago's Hyde Park community\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e7\",\"target_id\":\"e2\",\"evidence\":\"university trustee and treasurer Charles L. Hutchinson\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"evidence\":\"its American replicate\"}]}",
+  "prompt_tokens": 1250,
+  "cached_tokens": 0,
+  "completion_tokens": 473,
+  "latency_ms": 3180,
+  "reported_cost_usd": 0.002044,
+  "recorded_at": "2026-12-12T01:38:52.125701+00:00"
+}

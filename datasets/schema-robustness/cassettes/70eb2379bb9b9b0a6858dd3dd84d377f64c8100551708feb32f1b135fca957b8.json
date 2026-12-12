@@ -1,0 +1,13 @@
+{
+  "key": "70eb2379bb9b9b0a6858dd3dd84d377f64c8100551708feb32f1b135fca957b8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ddaf485b2c57769d7f10b44bbdb5af1a05b714017bff8732d51bb3626a20e398",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"John Galsworthy\",\"properties\":{},\"aliases\":[],\"evidence\":\"English author John Galsworthy\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Sweden\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sweden\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Nordic countries\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nordic countries\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Ansgar\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ansgar\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Scandinavia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Scandinavia\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Dickens\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dickens\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Tavistock House\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tavistock House\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Truffaut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Truffaut\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Haruki Murakami\",\"properties\":{},\"aliases\":[],\"evidence\":\"novelist Haruki Murakami\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Sweden and the Nordic countries\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Nordic countries... Scandinavia\"}]}",
+  "prompt_tokens": 1270,
+  "cached_tokens": 0,
+  "completion_tokens": 313,
+  "latency_ms": 2609,
+  "reported_cost_usd": 0.001574,
+  "recorded_at": "2026-12-12T01:43:53.869595+00:00"
+}

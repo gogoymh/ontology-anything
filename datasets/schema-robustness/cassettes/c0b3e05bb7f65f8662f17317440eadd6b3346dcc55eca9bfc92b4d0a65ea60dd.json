@@ -1,0 +1,13 @@
+{
+  "key": "c0b3e05bb7f65f8662f17317440eadd6b3346dcc55eca9bfc92b4d0a65ea60dd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7fdbd9522b7c55c7bedfc7c9b53b7b497daab0c0bbf924c8b7bbdf042a047232",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Lorde\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"New Zealand\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Lava Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lava Records\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Republic Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republic Records\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Joel Little\",\"properties\":{},\"aliases\":[],\"evidence\":\"its producer, Joel Little\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Billboard Hot 100\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"History\",\"properties\":{},\"aliases\":[],\"evidence\":\"History television series Vikings\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"New Zealand singer Lorde\"},{\"type\":\"소재지\",\"source_id\":\"e3\",\"target_id\":\"e6\",\"evidence\":\"Lava Records and Republic Records... United States Billboard Hot 100\"},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e6\",\"evidence\":\"Lava Records and Republic Records... United States Billboard Hot 100\"}]}",
+  "prompt_tokens": 1442,
+  "cached_tokens": 0,
+  "completion_tokens": 317,
+  "latency_ms": 2855,
+  "reported_cost_usd": 0.001672,
+  "recorded_at": "2026-12-12T01:17:21.046289+00:00"
+}

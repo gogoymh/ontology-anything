@@ -1,0 +1,13 @@
+{
+  "key": "8b85a89ca35f6034619526dc0fd96dec907fa5e761898f98ab4d53f27f3050a9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3c1be3942aa06f471c5b6edbd1bd176a2f165db555ff001b34bfe3146f546c9b",
+  "content": "E|e1|Person|John Houseal Furse|s1,s2,s3,s4,s5|alias=Furse\nE|e2|Organization|United States Navy|s1\nE|e3|Location|United States|s1,s4\nE|e4|Location|South Carolina|s2\nE|e5|Organization|United States Naval Academy|s2\nE|e6|Location|Asiatic Station|s3\nE|e7|Location|Manila|s3\nE|e8|Location|Cuban|s4\nR|WORKS_FOR|e1|e2|s1\nR|CITIZEN_OF|e1|e3|s1\nR|BORN_IN|e1|e4|s2\nR|WITHIN|e4|e3|s2\nR|EDUCATED_AT|e1|e5|s2\nR|CITIZEN_OF|e1|e8|s4",
+  "prompt_tokens": 1604,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 2100,
+  "reported_cost_usd": 0.00148,
+  "recorded_at": "2026-12-11T23:47:16.310989+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e1b88dcce2bb40184841d1dc62b12b3a0a50635fe66a68e7c8ab8d4cdead1c59",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cc5a91f136eb97cfcda6fc5f2ef6c86ca14c71341499de355a3e69e76aa45f97",
+  "content": "Reasoning:\nOliver Stone, Vladimir Putin, Bill Clinton, and George W. Bush are Persons. Russia and US are Locations. Vladimir Putin is the president of Russia (WORKS_FOR).\n\nOutput:\nE|Person|Oliver Stone\nE|Location|Russian\nE|Person|Vladimir Putin\nE|Location|Russia\nE|Location|US\nE|Person|Bill Clinton\nE|Person|George W. Bush\nR|WORKS_FOR|Vladimir Putin|Russian",
+  "prompt_tokens": 981,
+  "cached_tokens": 0,
+  "completion_tokens": 101,
+  "latency_ms": 1600,
+  "reported_cost_usd": 0.0007935,
+  "recorded_at": "2026-12-11T23:51:28.100854+00:00"
+}

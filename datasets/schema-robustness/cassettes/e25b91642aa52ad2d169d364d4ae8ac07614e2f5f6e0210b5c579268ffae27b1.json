@@ -1,0 +1,13 @@
+{
+  "key": "e25b91642aa52ad2d169d364d4ae8ac07614e2f5f6e0210b5c579268ffae27b1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "91d263dcf09561e7ec7d32f423a4fd5c41d83fadaf0f955573158f82f12bae00",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"constitutional assembly in Ecuador\"},{\"id\":\"e3\",\"type\":\"CreativeWork\",\"name\":\"2008 Constitution of Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"drafted the 2008 Constitution of Ecuador\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"Ecuadorian constitutional referendum, 2008\",\"properties\":{},\"aliases\":[],\"evidence\":\"approved via the Ecuadorian constitutional referendum, 2008\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"type\":\"HELD_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Ecuadorian constitutional referendum, 2008... held in Ecuador\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"type\":\"HELD_IN\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}]}",
+  "prompt_tokens": 1693,
+  "cached_tokens": 0,
+  "completion_tokens": 435,
+  "latency_ms": 3436,
+  "reported_cost_usd": 0.0021515,
+  "recorded_at": "2026-12-12T01:45:28.776840+00:00"
+}

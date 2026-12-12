@@ -1,0 +1,13 @@
+{
+  "key": "6d042212c0c3b6a5a4e21b8ca8e67500ddf7a06548f84a8899e6e32eebce47ca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7ae89c1ea5610e643f87f2407d6bfc62a02deecfc0d66a379495e11b77292228",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"The Game\",\"properties\":{},\"aliases\":[\"Das Spiel\",\"dice pyramid\"],\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Reinhold Wittig\",\"properties\":{},\"aliases\":[\"Diego Rodriguez\"],\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Germany\",\"properties\":{},\"aliases\":[],\"evidence\":\"It was first published in Germany in 1979\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Göttingen\",\"properties\":{},\"aliases\":[],\"evidence\":\"The game has been originally published by Diego Rodriguez (Reinhold Wittig), Göttingen, in 1979.\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"1980 Spiel des Jahres\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Game won the 1980 Spiel des Jahres special award for \\\"most beautiful game\\\".\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"HELD_IN\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1674,
+  "cached_tokens": 0,
+  "completion_tokens": 297,
+  "latency_ms": 3067,
+  "reported_cost_usd": 0.001728,
+  "recorded_at": "2026-12-12T01:49:51.940567+00:00"
+}

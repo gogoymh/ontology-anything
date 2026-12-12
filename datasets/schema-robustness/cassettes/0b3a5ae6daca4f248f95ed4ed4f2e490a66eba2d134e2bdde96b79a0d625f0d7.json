@@ -1,0 +1,13 @@
+{
+  "key": "0b3a5ae6daca4f248f95ed4ed4f2e490a66eba2d134e2bdde96b79a0d625f0d7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "97432bc6847e266aca49d094d3d1df505ed5ef800ecad24634c50104e19a4bb9",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"정부\",\"properties\":{},\"aliases\":[],\"evidence\":\"정부는\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"지역 의사회\",\"properties\":{},\"aliases\":[],\"evidence\":\"지역 의사회가\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[\"北京\"],\"evidence\":\"베이징(北京)\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"상하이\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"상하이스트\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트가\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"상하이스트가\"}]}",
+  "prompt_tokens": 1413,
+  "cached_tokens": 0,
+  "completion_tokens": 182,
+  "latency_ms": 2522,
+  "reported_cost_usd": 0.0012525,
+  "recorded_at": "2026-12-12T01:21:45.355594+00:00"
+}

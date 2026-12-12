@@ -1,0 +1,13 @@
+{
+  "key": "b80c306a669af11e203160b751b8a7789a46b5caf0da024d26c45446879d4ee4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d7568797c52ffd0356c92ac612593992ae8f6a5818403b7679b51fd69e29fa0b",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"based in the United States.\"},{\"id\":\"e3\",\"type\":\"CreativeWork\",\"name\":\"Of Pandas and People\",\"properties\":{},\"aliases\":[],\"evidence\":\"Of Pandas and People, a 1989 creationist textbook\"},{\"id\":\"e4\",\"type\":\"Event\",\"name\":\"Edwards v. Aguillard\",\"properties\":{},\"aliases\":[],\"evidence\":\"1987 United States Supreme Court's Edwards v. Aguillard decision\"},{\"id\":\"e5\",\"type\":\"Event\",\"name\":\"Kitzmiller v. Dover Area School District\",\"properties\":{},\"aliases\":[],\"evidence\":\"2005 Kitzmiller v. Dover Area School District trial\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Discovery Institute... based in the United States.\"},{\"type\":\"HELD_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"United States Supreme Court's Edwards v. Aguillard decision\"},{\"type\":\"PARTICIPATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Kitzmiller v. Dover Area School District trial in which U.S. District Judge John E. Jones III found\"}]}",
+  "prompt_tokens": 1952,
+  "cached_tokens": 0,
+  "completion_tokens": 365,
+  "latency_ms": 3093,
+  "reported_cost_usd": 0.002071,
+  "recorded_at": "2026-12-12T01:50:54.739936+00:00"
+}

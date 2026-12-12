@@ -1,0 +1,13 @@
+{
+  "key": "27369d5d078b0c7f4540f5730028c23f271e7d05ad8d2bb983b3a88ced654482",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fd0674ebb63ed65209b47dcb0926a2d3de89bf17f4fc21ce27fbd5c0660b3a13",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Kat Bjelland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Kat Bjelland\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Pagan Babies\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pagan Babies\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Portland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Portland\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Edmund Spenser\",\"properties\":{},\"aliases\":[],\"evidence\":\"Edmund Spenser\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"The New Yorker\",\"properties\":{},\"aliases\":[],\"evidence\":\"The New Yorker\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Pauline Kael\",\"properties\":{},\"aliases\":[],\"evidence\":\"Pauline Kael\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Gérard de Nerval\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gérard de Nerval\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Paul Verlaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paul Verlaine\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Charles Baudelaire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Charles Baudelaire\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Andersson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andersson\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Ulvaeus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ulvaeus\"},{\"id\":\"e12\",\"type\":\"Organization\",\"name\":\"Satyricon club\",\"properties\":{},\"aliases\":[],\"evidence\":\"Satyricon club\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e12\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}}]}",
+  "prompt_tokens": 1451,
+  "cached_tokens": 0,
+  "completion_tokens": 432,
+  "latency_ms": 3308,
+  "reported_cost_usd": 0.0020215,
+  "recorded_at": "2026-12-12T00:58:36.478755+00:00"
+}

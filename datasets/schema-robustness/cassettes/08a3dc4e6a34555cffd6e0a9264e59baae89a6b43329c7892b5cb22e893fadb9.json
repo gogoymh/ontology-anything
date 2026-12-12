@@ -1,0 +1,13 @@
+{
+  "key": "08a3dc4e6a34555cffd6e0a9264e59baae89a6b43329c7892b5cb22e893fadb9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c95069010d88fdedd8090e74d7547ba67bdb3ca6273359ddd6fa902889d9ad8e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Bell System\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bell System\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"USA\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canada\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Bell System in the USA\",\"properties\":{}},{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"Bell System in the USA and Canada\",\"properties\":{}}]}",
+  "prompt_tokens": 1405,
+  "cached_tokens": 0,
+  "completion_tokens": 151,
+  "latency_ms": 3002,
+  "reported_cost_usd": 0.0011555,
+  "recorded_at": "2026-12-12T01:21:42.830081+00:00"
+}

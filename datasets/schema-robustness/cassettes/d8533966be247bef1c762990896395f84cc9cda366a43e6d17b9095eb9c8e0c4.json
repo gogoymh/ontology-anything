@@ -1,0 +1,13 @@
+{
+  "key": "d8533966be247bef1c762990896395f84cc9cda366a43e6d17b9095eb9c8e0c4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "218efdc217bd168970693c1ce316c2dcc64e79200cf6ee27fb5a11b25d6d7f6e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"James Joyce\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish writer James Joyce\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Ireland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"The Little Review\",\"properties\":{},\"aliases\":[],\"evidence\":\"American journal The Little Review\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e5\",\"type\":\"Place\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"e6\",\"type\":\"Human\",\"name\":\"Sylvia Beach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sylvia Beach\"},{\"id\":\"e7\",\"type\":\"Human\",\"name\":\"Declan Kiberd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Declan Kiberd\"},{\"id\":\"e8\",\"type\":\"Human\",\"name\":\"Leopold Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Leopold Bloom\"},{\"id\":\"e9\",\"type\":\"Place\",\"name\":\"Dublin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dublin\"},{\"id\":\"e10\",\"type\":\"Place\",\"name\":\"Britain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Britain\"},{\"id\":\"e11\",\"type\":\"Human\",\"name\":\"Molly Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Molly Bloom\"},{\"id\":\"e12\",\"type\":\"Human\",\"name\":\"Stephen Dedalus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stephen Dedalus\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Irish writer James Joyce\"},{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"American journal The Little Review\"},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e9\",\"target_id\":\"e2\",\"evidence\":\"Dublin, and Ireland's\"}]}",
+  "prompt_tokens": 1604,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 3129,
+  "reported_cost_usd": 0.002068,
+  "recorded_at": "2026-12-12T01:08:15.295250+00:00"
+}

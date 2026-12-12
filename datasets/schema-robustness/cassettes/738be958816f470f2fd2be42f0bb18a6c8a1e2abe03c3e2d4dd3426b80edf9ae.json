@@ -1,0 +1,13 @@
+{
+  "key": "738be958816f470f2fd2be42f0bb18a6c8a1e2abe03c3e2d4dd3426b80edf9ae",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fd39274c896bee9651189f07f58c08b473d29aaa6b341fd7c53b607327c93e61",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Duke\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duke turned 65 in the spring of 1964\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Prince\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"the Time\",\"properties\":{},\"aliases\":[],\"evidence\":\"Prince formed the Time\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"Nigel Martin-Smith\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Take That\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Martin-Smith' s Take That\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"Take That in the UK\"},{\"id\":\"e7\",\"type\":\"person\",\"name\":\"Tom Watkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e8\",\"type\":\"organization\",\"name\":\"Bros\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tom Watkins, who had success with Bros\"},{\"id\":\"e9\",\"type\":\"organization\",\"name\":\"East 17\",\"properties\":{},\"aliases\":[],\"evidence\":\"formed East 17 in 1991\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Brooks' signature song\"}],\"relations\":[{\"type\":\"founded_by\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"founded_by\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}} ,{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"properties\":{}} ,{\"type\":\"works_for\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}} ,{\"type\":\"founded_by\",\"source_id\":\"e9\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1427,
+  "cached_tokens": 0,
+  "completion_tokens": 453,
+  "latency_ms": 3362,
+  "reported_cost_usd": 0.0020725,
+  "recorded_at": "2026-12-12T01:33:11.517827+00:00"
+}

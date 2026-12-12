@@ -1,0 +1,13 @@
+{
+  "key": "ad3442dea7d2d76cb8704d71fc509a308cf9b7d398aa20190f4217da6dab2f92",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "276dd5f5fbb41fea2f578293712622aa45fe907ff30fdcd6872f12d3cb2c7d6d",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Conrad O. Johnson\",\"properties\":{},\"aliases\":[\"Johnson\"],\"evidence\":\"Conrad O. Johnson died in Houston\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"Count Basie\",\"properties\":{},\"aliases\":[],\"evidence\":\"played with Count Basie\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"Erskine Hawkins\",\"properties\":{},\"aliases\":[],\"evidence\":\"Erskine Hawkins tried to convince him\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"Kashmere Stage Band\",\"properties\":{},\"aliases\":[],\"evidence\":\"forming the Kashmere Stage Band\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"Conrad O. Johnson School of Fine Arts\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Conrad O. Johnson School of Fine Arts at Kashmere High School is named after him.\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"Kashmere High School\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Conrad O. Johnson School of Fine Arts at Kashmere High School\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Houston\",\"properties\":{},\"aliases\":[],\"evidence\":\"Conrad O. Johnson died in Houston\"}],\"relations\":[{\"type\":\"died_in\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"Conrad O. Johnson died in Houston\"},{\"type\":\"founded_by\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"Johnson made his lasting contribution to music by forming the Kashmere Stage Band\"},{\"type\":\"located_in\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"The Conrad O. Johnson School of Fine Arts at Kashmere High School\"},{\"type\":\"subsidiary_of\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"The Conrad O. Johnson School of Fine Arts at Kashmere High School\"}]}",
+  "prompt_tokens": 1325,
+  "cached_tokens": 0,
+  "completion_tokens": 404,
+  "latency_ms": 3254,
+  "reported_cost_usd": 0.0018745,
+  "recorded_at": "2026-12-12T01:29:45.905888+00:00"
+}

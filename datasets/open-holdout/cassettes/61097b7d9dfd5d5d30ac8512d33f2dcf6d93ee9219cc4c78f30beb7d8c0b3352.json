@@ -1,0 +1,13 @@
+{
+  "key": "61097b7d9dfd5d5d30ac8512d33f2dcf6d93ee9219cc4c78f30beb7d8c0b3352",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "189dad952a02e943ad484245a768bbaef05ac35fc8cb622e37176daae0c8518a",
+  "content": "Reasoning:\n- Entities: John Schofield (Person), English (Location), British (Location), Arnold School (Organization), Blackpool (Location), 2/5th Battalion, Lancashire Fusiliers (Organization), British Army (Organization), Fusilier Museum (Organization), Bury (Location), England (Location).\n- Coreference: \"he\" and \"his\" in S2, S3, S4, S5 refer to John Schofield.\n- Geographic containment: Blackpool is in England; Bury is in England; English and British are demonyms for the country/region.\n- Organization locations: Arnold School is in Blackpool; Fusilier Museum is in Bury.\n- Person relations: John Schofield is English/British, attended Arnold School, and served in the Lancashire Fusiliers and British Army.\n\nOutput:\nE|Person|John Schofield\nE|Location|English\nE|Location|British\nE|Location|Blackpool\nE|Organization|Arnold School\nE|Organization|2/5th Battalion, Lancashire Fusiliers\nE|Organization|British Army\nE|Organization|Fusilier Museum\nE|Location|Bury\nE|Location|England\nR|CITIZEN_OF|John Schofield|English\nR|CITIZEN_OF|John Schofield|British\nR|EDUCATED_AT|John Schofield|Arnold School\nR|WORKS_FOR|John Schofield|2/5th Battalion, Lancashire Fusiliers\nR|WORKS_FOR|John Schofield|British Army\nR|WITHIN|Blackpool|England\nR|WITHIN|Bury|England\nR|LOCATED_IN|Arnold School|Blackpool\nR|LOCATED_IN|Arnold School|England\nR|LOCATED_IN|Fusilier Museum|Bury\nR|LOCATED_IN|Fusilier Museum|England\nR|SUBSIDIARY_OF|2/5th Battalion, Lancashire Fusiliers|British Army",
+  "prompt_tokens": 1120,
+  "cached_tokens": 0,
+  "completion_tokens": 414,
+  "latency_ms": 3089,
+  "reported_cost_usd": 0.001802,
+  "recorded_at": "2026-12-11T23:48:32.413944+00:00"
+}

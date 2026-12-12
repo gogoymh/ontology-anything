@@ -1,0 +1,13 @@
+{
+  "key": "8f7c7a12928c0652f4af7733fa5bb406b33565ec21c062448ac9bd68678fcdca",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ca29f0b61d3219a664e3d15df234bf477d48063dc8c39663757c14544cf89357",
+  "content": "E|e1|Location|Japan|s1,s2\nE|e2|Organization|Konami|s1\nE|e3|Location|North America|s2\nE|e4|Location|Europe|s2\nE|e5|Location|PAL region|s2\nE|e6|Person|Norikazu Miura|s4\nE|e7|Location|Japanese|s4\nE|e8|Person|yoshiko|s4\nE|e9|Person|Kyril|s6\nR|LOCATED_IN|e2|e1|s1\nR|CITIZEN_OF|e8|e7|s4",
+  "prompt_tokens": 1644,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1788,
+  "reported_cost_usd": 0.001281,
+  "recorded_at": "2026-12-11T23:47:58.304947+00:00"
+}

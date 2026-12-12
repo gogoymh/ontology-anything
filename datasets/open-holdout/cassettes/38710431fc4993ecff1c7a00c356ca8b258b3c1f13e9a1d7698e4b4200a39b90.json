@@ -1,0 +1,13 @@
+{
+  "key": "38710431fc4993ecff1c7a00c356ca8b258b3c1f13e9a1d7698e4b4200a39b90",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "95a76e90aea2bbf8514d405d43063f9e52b7ea19a20a39d729da37798d48b16c",
+  "content": "E|e1|Person|Booker Taliaferro Washington|s1,s2,s3,s5,s6,s7,s8,s9,s10,s15,s16,s17,s18|alias=Washington;Booker T. Washington\nE|e2|Location|American|s1\nE|e3|Location|United States|s1\nE|e4|Location|African-American|s2,s5\nE|e5|Organization|National Negro Business League|s5\nE|e6|Organization|Tuskegee Institute|s6\nE|e7|Location|Alabama|s6\nE|e8|Location|South|s4,s7,s8,s16,s19\nE|e9|Organization|NAACP|s10,s14\nE|e10|Location|North|s11,s15\nE|e11|Person|W. E. B. Du Bois|s11,s12,s13,s14|alias=Du Bois\nE|e12|Organization|CORE|s16\nE|e13|Organization|SNCC|s16\nE|e14|Organization|SCLC|s16\nR|CITIZEN_OF|e1|e2|s1\nR|FOUNDED_BY|e5|e1|s5\nR|WORKS_FOR|e1|e6|s6\nR|LOCATED_IN|e6|e7|s6\nR|WITHIN|e7|e3|s6\nR|WITHIN|e8|e3|s4,s7,s8\nR|WORKS_FOR|e11|e9|s14\nR|LOCATED_IN|e12|e8|s16\nR|LOCATED_IN|e13|e8|s16\nR|LOCATED_IN|e14|e8|s16",
+  "prompt_tokens": 2026,
+  "cached_tokens": 0,
+  "completion_tokens": 465,
+  "latency_ms": 4066,
+  "reported_cost_usd": 0.002408,
+  "recorded_at": "2026-12-11T23:46:55.266474+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "289bfefacbf6d44607ef725db017c3dd980e4d9cc69037ddaa6d79942149c695",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4976a12efd70e596bf9289641ac7eb0bda2b970d6e22bf6a6e901c56e90ed3a6",
+  "content": "Reasoning:\n- Entities: Isa (Location), Sokoto (Location), Nigeria (Location), Shinkafi (Location), Zamfara State (Location), goronyo (Location), Sabon Birni (Location), Republic of Niger (Location), Turba (Location), Bafarawa (Location), Attahiru Bafarawa (Person).\n- Geographic containment: Isa, goronyo, Sabon Birni, Turba, and Bafarawa are all within Sokoto. Sokoto is within Nigeria. Shinkafi is within Zamfara State. Zamfara State is within Nigeria.\n- Attahiru Bafarawa: Born in Bafarawa, served as governor of Sokoto State (WORKS_FOR), and is a citizen of Nigeria.\n\nOutput:\nE|Location|Isa\nE|Location|Sokoto\nE|Location|Nigeria\nE|Location|Shinkafi\nE|Location|Zamfara State\nE|Location|goronyo\nE|Location|Sabon Birni\nE|Location|Republic of Niger\nE|Location|Turba\nE|Location|Bafarawa\nE|Person|Attahiru Bafarawa\nR|WITHIN|Isa|Sokoto\nR|WITHIN|Sokoto|Nigeria\nR|WITHIN|Isa|Nigeria\nR|WITHIN|Shinkafi|Zamfara State\nR|WITHIN|Zamfara State|Nigeria\nR|WITHIN|Shinkafi|Nigeria\nR|WITHIN|goronyo|Sokoto\nR|WITHIN|goronyo|Nigeria\nR|WITHIN|Sabon Birni|Sokoto\nR|WITHIN|Sabon Birni|Nigeria\nR|WITHIN|Turba|Sokoto\nR|WITHIN|Turba|Nigeria\nR|WITHIN|Bafarawa|Sokoto\nR|WITHIN|Bafarawa|Nigeria\nR|BORN_IN|Attahiru Bafarawa|Bafarawa\nR|WORKS_FOR|Attahiru Bafarawa|Sokoto\nR|CITIZEN_OF|Attahiru Bafarawa|Nigeria",
+  "prompt_tokens": 1129,
+  "cached_tokens": 0,
+  "completion_tokens": 466,
+  "latency_ms": 3030,
+  "reported_cost_usd": 0.0019625,
+  "recorded_at": "2026-12-11T23:47:28.786800+00:00"
+}

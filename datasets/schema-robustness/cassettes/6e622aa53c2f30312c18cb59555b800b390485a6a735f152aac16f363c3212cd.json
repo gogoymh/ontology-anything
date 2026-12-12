@@ -1,0 +1,13 @@
+{
+  "key": "6e622aa53c2f30312c18cb59555b800b390485a6a735f152aac16f363c3212cd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b851675bd975c55cfe68214a29ff73785c171e54f341cbab5249d0e7b5b99e81",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Mercè Rodoreda\",\"properties\":{},\"aliases\":[],\"evidence\":\"exiled Catalan writer Mercè Rodoreda\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Barcelona\",\"properties\":{},\"aliases\":[],\"evidence\":\"a square in Barcelona's Gràcia district\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Gràcia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Barcelona's Gràcia district\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Catalonia\",\"properties\":{},\"aliases\":[],\"evidence\":\"secondary school programs across Catalonia\"}],\"relations\":[{\"type\":\"BIRTHPLACE\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CONTAINED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1483,
+  "cached_tokens": 0,
+  "completion_tokens": 187,
+  "latency_ms": 2273,
+  "reported_cost_usd": 0.0013025,
+  "recorded_at": "2026-12-12T01:08:07.260275+00:00"
+}

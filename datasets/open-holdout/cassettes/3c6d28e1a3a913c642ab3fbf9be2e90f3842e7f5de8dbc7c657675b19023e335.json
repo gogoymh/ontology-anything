@@ -1,0 +1,13 @@
+{
+  "key": "3c6d28e1a3a913c642ab3fbf9be2e90f3842e7f5de8dbc7c657675b19023e335",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "27406fa69899d03fd9920cb9e9c5b8702ba6728bb3f7662cdbbe1660eba234cc",
+  "content": "E|e1|Location|Rhodesia|s1,s3\nE|e2|Location|Zimbabwe-Rhodesia|s1,s2,s3,s6|alias=Zimbabwe Rhodesia\nE|e3|Person|Ian Smith|s2,s3|alias=Smith\nE|e4|Person|Abel Muzorewa|s2,s3|alias=Muzorewa\nE|e5|Organization|Zimbabwe African National Liberation Army|s2\nE|e6|Person|Robert Mugabe|s2,s6,s8|alias=Mugabe\nE|e7|Organization|Zimbabwe African National Union|s2,s8|alias=ZANU\nE|e8|Organization|Zimbabwe People's Revolutionary Army|s2\nE|e9|Person|Joshua Nkomo|s2,s6|alias=Nkomo\nE|e10|Organization|Zimbabwe African People's Union|s2\nE|e11|Location|UK|s6\nE|e12|Organization|Patriotic Front|s6\nE|e13|Location|Lancaster House|s6\nE|e14|Location|London|s6\nE|e15|Location|British|s7|alias=UK\nE|e16|Organization|Commonwealth|s7\nE|e17|Location|Zimbabwe|s8\nR|WORKS_FOR|e3|e1|s2\nR|WORKS_FOR|e4|e2|s2\nR|SUBSIDIARY_OF|e5|e7|s2\nR|WORKS_FOR|e6|e7|s2,s8\nR|SUBSIDIARY_OF|e8|e10|s2\nR|WORKS_FOR|e9|e10|s2\nR|WITHIN|e13|e14|s6\nR|CITIZEN_OF|e6|e17|s8",
+  "prompt_tokens": 1768,
+  "cached_tokens": 0,
+  "completion_tokens": 448,
+  "latency_ms": 6653,
+  "reported_cost_usd": 0.002228,
+  "recorded_at": "2026-12-11T23:47:22.952183+00:00"
+}

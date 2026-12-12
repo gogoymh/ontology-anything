@@ -1,0 +1,13 @@
+{
+  "key": "b826d8a6e21e5999b3feea95e92b35c36748b288eb32baaff6890375666f3c40",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7e419050ddb6938360a48065a885036cf052fd6dccc5b82c54e02e87c58616a0",
+  "content": "E|e1|Person|Auguste Dreyfus|s1,s2,s3,s5,s9,s10|alias=Dreyfus\nE|e2|Location|French|s1\nE|e3|Location|Peruvian|s1,s3,s4,s5\nE|e4|Location|Lima|s2\nE|e5|Location|Peru|s2,s8\nE|e6|Location|Europe|s3\nE|e7|Location|Chile|s7,s8\nE|e8|Location|France|s10\nE|e9|Location|Paris|s10\nR|CITIZEN_OF|e1|e2|s1\nR|WITHIN|e4|e5|s2\nR|WITHIN|e9|e8|s10",
+  "prompt_tokens": 1701,
+  "cached_tokens": 0,
+  "completion_tokens": 196,
+  "latency_ms": 1776,
+  "reported_cost_usd": 0.0014385,
+  "recorded_at": "2026-12-11T23:46:52.982688+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "f32b0a09b7e2be9a8a3c2754ee034d8b5553a1e3b2d092aeea4e4cf0c5753831",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bb5609f8e907589c0a94a1e9b5598f085ed657867f6f3d49875a338623d7f09a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantante statunitense Arcángel\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Porto Rico\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Stati Uniti\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani ... Wisin\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani ... Myke Towers\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e4\",\"target_id\":\"e8\",\"evidence\":\"cantante statunitense Arcángel\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani Cosculluela\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani ... Juanka\"}]}",
+  "prompt_tokens": 1121,
+  "cached_tokens": 0,
+  "completion_tokens": 471,
+  "latency_ms": 3664,
+  "reported_cost_usd": 0.0019735,
+  "recorded_at": "2026-12-12T01:44:22.284751+00:00"
+}

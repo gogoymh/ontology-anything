@@ -1,0 +1,13 @@
+{
+  "key": "3114f25bf5ff4e8d0c66f2d2e2f43b02e3c8ff58e5bd8bcb1df4272dfb74d55b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "549ab298f34de563338c14c64e0a1f302070a70fe43d543f833c2969753806ba",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"미야비\",\"properties\":{},\"aliases\":[],\"evidence\":\"일단 미야비 포쓰가 바닥을 침\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"과천\",\"properties\":{},\"aliases\":[],\"evidence\":\"과천 신도시가 개발되면서\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국만화박물관\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"한국만화박물관\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국만화박물관\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"인천종합문화예술회관\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천종합문화예술회관\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천종합문화예술회관\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"한국만화박물관\"},{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"인천종합문화예술회관\"}]}",
+  "prompt_tokens": 1500,
+  "cached_tokens": 0,
+  "completion_tokens": 279,
+  "latency_ms": 2909,
+  "reported_cost_usd": 0.001587,
+  "recorded_at": "2026-12-12T01:21:56.900997+00:00"
+}

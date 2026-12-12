@@ -1,0 +1,13 @@
+{
+  "key": "30d730e436dc057bd0658e526877020fcc7901196bd2abe54c793ec60e6e47a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2e0f88d5cb15220933e34710bfce97cf87668c5406e0e60b1de66d68fc26056e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"James Joyce\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish writer James Joyce\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ireland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Irish\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"The Little Review\",\"properties\":{},\"aliases\":[],\"evidence\":\"American journal The Little Review\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Paris\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paris\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Sylvia Beach\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sylvia Beach\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Declan Kiberd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Declan Kiberd\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Leopold Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Leopold Bloom\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Dublin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dublin\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Molly Bloom\",\"properties\":{},\"aliases\":[],\"evidence\":\"Molly Bloom\"},{\"id\":\"e11\",\"type\":\"Person\",\"name\":\"Stephen Dedalus\",\"properties\":{},\"aliases\":[],\"evidence\":\"Stephen Dedalus\"},{\"id\":\"e12\",\"type\":\"Location\",\"name\":\"Britain\",\"properties\":{},\"aliases\":[],\"evidence\":\"Britain\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Irish writer James Joyce\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"American journal The Little Review\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e9\",\"target_id\":\"e2\",\"evidence\":\"Dublin, and Ireland's relationship\"}]}",
+  "prompt_tokens": 1594,
+  "cached_tokens": 0,
+  "completion_tokens": 422,
+  "latency_ms": 4343,
+  "reported_cost_usd": 0.002063,
+  "recorded_at": "2026-12-12T02:07:18.499030+00:00"
+}

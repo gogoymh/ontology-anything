@@ -1,0 +1,13 @@
+{
+  "key": "1b0f3a1c5d2c92e9fd3c9efa6898aa75d87c528222ca165e7677fb5b6ce6c2c2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bec7bd774219dfc9dd6752a12c30821d9d1e7c665803b2b0b90d87b8b2540ec3",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"Boljoon\",\"properties\":{},\"aliases\":[\"Boljo-on\"],\"evidence\":\"Boljoon is bordered to the north by the town of Alcoy\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Alcoy\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Alcoy\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"Malabuyoc\",\"properties\":{},\"aliases\":[],\"evidence\":\"the towns of Malabuyoc\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"Cebu Strait\",\"properties\":{},\"aliases\":[],\"evidence\":\"the Cebu Strait\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"Oslob\",\"properties\":{},\"aliases\":[],\"evidence\":\"the town of Oslob\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"UNESCO\",\"properties\":{},\"aliases\":[],\"evidence\":\"UNESCO World Heritage Sites\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"Philippines\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baroque Churches of the Philippines\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 245,
+  "latency_ms": 2362,
+  "reported_cost_usd": 0.0014095,
+  "recorded_at": "2026-12-12T01:28:40.196369+00:00"
+}

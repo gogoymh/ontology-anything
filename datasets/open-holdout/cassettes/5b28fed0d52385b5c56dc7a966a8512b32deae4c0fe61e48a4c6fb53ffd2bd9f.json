@@ -1,0 +1,13 @@
+{
+  "key": "5b28fed0d52385b5c56dc7a966a8512b32deae4c0fe61e48a4c6fb53ffd2bd9f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5cc57b84833c2ca7ec35e338142fe5788dedaea7191c02ea6d7bc64c6bf9311a",
+  "content": "Reasoning:\n- Entities: Osaka/Ōsaka (Location), Japan (Location), Edo (Location), Toyotomi Hideyori (Person), Wakayama Castle (Organization), Asano Nagaakira (Person), Ōno Harunaga (Person), Hanawa Naoyuki (Person), Okabe Noritsuna (Person), Wakayama (Location), Kashii (Location).\n- Coreference: \"It\" (S2) refers to Battle of Kashii (event, not extracted); \"their attackers\" (S6) refers to Ōno, Hanawa, and Okabe; \"shōgun\" refers to Tokugawa (implied but not a named entity here).\n- Geographic containment: Osaka, Edo, Wakayama, and Kashii are all WITHIN Japan. Kashii is WITHIN/near Wakayama.\n- Roles: Toyotomi Hideyori is lord of Ōsaka (WORKS_FOR/LOCATED_IN context); Asano Nagaakira controls Wakayama Castle (WORKS_FOR/LOCATED_IN).\n\nOutput:\nE|Location|Osaka; Ōsaka\nE|Location|Japan\nE|Location|Edo\nE|Person|Toyotomi Hideyori\nE|Organization|Wakayama Castle\nE|Person|Asano Nagaakira\nE|Person|Ōno Harunaga\nE|Person|Hanawa Naoyuki\nE|Person|Okabe Noritsuna\nE|Location|Wakayama\nE|Location|Kashii\nR|WITHIN|Osaka|Japan\nR|WITHIN|Edo|Japan\nR|WITHIN|Wakayama|Japan\nR|WITHIN|Kashii|Japan\nR|WITHIN|Kashii|Wakayama\nR|WORKS_FOR|Toyotomi Hideyori|Osaka\nR|WORKS_FOR|Asano Nagaakira|Wakayama Castle\nR|LOCATED_IN|Wakayama Castle|Wakayama\nR|LOCATED_IN|Wakayama Castle|Japan\nR|WORKS_FOR|Ōno Harunaga|Osaka\nR|WORKS_FOR|Hanawa Naoyuki|Osaka\nR|WORKS_FOR|Okabe Noritsuna|Osaka\nR|DIED_IN|Hanawa Naoyuki|Kashii\nR|DIED_IN|Okabe Noritsuna|Kashii",
+  "prompt_tokens": 1192,
+  "cached_tokens": 0,
+  "completion_tokens": 503,
+  "latency_ms": 4244,
+  "reported_cost_usd": 0.002105,
+  "recorded_at": "2026-12-11T23:47:51.362452+00:00"
+}

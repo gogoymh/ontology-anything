@@ -1,0 +1,13 @@
+{
+  "key": "331944d37f004f0171e6328e4dd969c645fc8500eac2b859be237c7360175fa6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4089d3868f36d3e0cddda970e7b91ca69bc8a6753bc12bbd23d8f26a44555e69",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"Hauts-de-France\",\"properties\":{},\"aliases\":[],\"evidence\":\"Les Hauts-de-France () sont une région administrative du nord de la France\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"France\",\"properties\":{},\"aliases\":[],\"evidence\":\"nord de la France\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Nord-Pas-de-Calais\",\"properties\":{},\"aliases\":[],\"evidence\":\"fusion du Nord-Pas-de-Calais\"},{\"id\":\"e4\",\"type\":\"Place\",\"name\":\"Picardie\",\"properties\":{},\"aliases\":[],\"evidence\":\"fusion du Nord-Pas-de-Calais et de la Picardie\"}],\"relations\":[{\"type\":\"CONTAINED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Les Hauts-de-France () sont une région administrative du nord de la France\"}]}",
+  "prompt_tokens": 1311,
+  "cached_tokens": 0,
+  "completion_tokens": 200,
+  "latency_ms": 2320,
+  "reported_cost_usd": 0.0012555,
+  "recorded_at": "2026-12-12T01:13:04.419803+00:00"
+}

@@ -525,6 +525,7 @@ impl DocArena {
         ctx.metrics.record_held(reason);
         debug!(kind, reason = reason.as_str(), name_hash = %short_hash(name), "v3 fact held");
         self.held.push(HeldFact {
+            detail: None,
             kind: kind.to_string(),
             fact_type: ty.to_string(),
             name: name.to_string(),
@@ -891,7 +892,7 @@ impl GroundedV3Strategy {
         ledger: &Mutex<Ledger>,
     ) -> Result<OntologySchema> {
         let sample = &input.chunks[0];
-        let req = CompletionRequest {
+        let req = CompletionRequest { max_tokens: None,
             modality: input.modality,
             system_prompt: "SCHEMA_INDUCTION: You are an ontology schema designer. Return a JSON ontology schema with \
                 `entity_types` (name, description, properties with type/required, keys) and `relation_types` \
@@ -1110,6 +1111,7 @@ impl GroundedV3Strategy {
                     ledger.lock().unwrap().cache_misses += 1;
                     ctx.metrics.record_chunk_cache(false);
                     let req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: compact::system_mapping(schema),
                         user_prompt: ask,
@@ -1473,6 +1475,7 @@ impl GroundedV3Strategy {
                     }
                 }
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: system.clone(),
                     user_prompt: user,
@@ -1704,6 +1707,7 @@ impl GroundedV3Strategy {
             .map(|i| {
                 let w = &work[i];
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality,
                     system_prompt: w.system.clone(),
                     user_prompt: w.user.clone(),
@@ -1832,6 +1836,7 @@ impl GroundedV3Strategy {
                 if let Some(ref alt_model) = self.cfg.small_model {
                     if alt_model != &model && ctx.provider.capabilities(Some(alt_model)).audio {
                         let alt_req = CompletionRequest {
+                            max_tokens: None,
                             modality,
                             system_prompt: w.system.clone(),
                             user_prompt: w.user.clone(),
@@ -1921,6 +1926,7 @@ impl GroundedV3Strategy {
                     {
                         if ac_model != &model && ctx.provider.capabilities(Some(ac_model)).audio {
                             let ac_req = CompletionRequest {
+                                max_tokens: None,
                                 modality: Modality::Audio,
                                 system_prompt: compact::system_audio(schema),
                                 user_prompt: format!(
@@ -2018,6 +2024,7 @@ impl GroundedV3Strategy {
                             )
                         };
                         let tb_req = CompletionRequest {
+                            max_tokens: None,
                             modality: Modality::Audio,
                             system_prompt: tb_sys,
                             user_prompt: tb_usr,
@@ -2498,6 +2505,7 @@ impl GroundedV3Strategy {
             user.push_str(&format!("{}|{}|{}|{}\n", n + 1, ty, e.name, ev));
         }
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: compact::system_escalate(schema),
             user_prompt: user,
@@ -3093,6 +3101,8 @@ impl GroundedV3Strategy {
             }
         }
         let meta = ExtractionMeta {
+            partial: false,
+            warnings: Vec::new(),
             input_modality: input.modality,
             schema_mode: mode,
             extraction_strategy: self.name().to_string(),

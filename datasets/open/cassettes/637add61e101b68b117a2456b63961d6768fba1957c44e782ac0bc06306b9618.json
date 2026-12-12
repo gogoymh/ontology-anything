@@ -1,0 +1,13 @@
+{
+  "key": "637add61e101b68b117a2456b63961d6768fba1957c44e782ac0bc06306b9618",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b4b0359e18960efbec2b40dec4102fa2602cdc651e57059e77361e509b53d342",
+  "content": "+E|n1|Person|William P. Carey|s5,s6\n+E|n2|Organization|Johns Hopkins Hospital|s4\n+R|LOCATED_IN|E5|E4|s2\n+R|WORKS_FOR|n1|E2|s6\n+R|FOUNDED_BY|E1|n1|s6",
+  "prompt_tokens": 1525,
+  "cached_tokens": 0,
+  "completion_tokens": 84,
+  "latency_ms": 2198,
+  "reported_cost_usd": 0.0010145,
+  "recorded_at": "2026-12-09T15:00:47.731634+00:00"
+}

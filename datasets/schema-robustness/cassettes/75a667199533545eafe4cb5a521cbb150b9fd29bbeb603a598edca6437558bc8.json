@@ -1,0 +1,13 @@
+{
+  "key": "75a667199533545eafe4cb5a521cbb150b9fd29bbeb603a598edca6437558bc8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0e200d57a55095f2748443f8656e308453e75b750cfaa0795d9ac1190a1718fa",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"5 Stars\",\"properties\":{},\"aliases\":[],\"evidence\":\"5 Stars è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"C. Tangana\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper colombiano C. Tangana\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Neo Pistea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Neo Pistea\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1467,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2539,
+  "reported_cost_usd": 0.0013185,
+  "recorded_at": "2026-12-12T01:58:56.562314+00:00"
+}

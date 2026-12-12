@@ -1,0 +1,13 @@
+{
+  "key": "ffcec4b0727b2e2c4831bc627e7957b802154ab4e6b42861a80c088ca5b501eb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb2b03643f8bc1a583bb6aa18d589671ee0925af48284dbe1ce2f47fdffeaf6f",
+  "content": "Reasoning:\n- Entities: Fyllingen Fotball (Organization), Norwegian (Location), Fyllingsdalen (Location), Bergen (Location), Hordaland (Location), Fyllingen IL (Organization), Rosenborg (Organization), Atlético Madrid (Organization), Løv-Ham (Organization), FK Fyllingsdalen (Organization).\n- Coreference: \"It\" (S2), \"The club\" (S5), \"they\" (S5/S6), \"them\" (S6), \"Fyllingen\" (S7), and \"the club\" (S8) all refer to Fyllingen Fotball.\n- Geographic containment: Fyllingsdalen is in Bergen; Bergen is in Hordaland; Hordaland is in Norway (implied by Norwegian).\n- Organization locations: Fyllingen Fotball and Fyllingen IL are located in Fyllingsdalen, Bergen, Hordaland, and Norway (Norwegian). Rosenborg is a Norwegian club. Atlético Madrid is from Madrid/Spain (not explicitly in text, but the text links them to the European context).\n\nOutput:\nE|Organization|Fyllingen Fotball; Fyllingen; the club\nE|Location|Norwegian\nE|Location|Fyllingsdalen\nE|Location|Bergen\nE|Location|Hordaland\nE|Organization|Fyllingen IL\nE|Organization|Rosenborg\nE|Organization|Atlético Madrid\nE|Organization|Løv-Ham\nE|Organization|FK Fyllingsdalen\nR|LOCATED_IN|Fyllingen Fotball|Fyllingsdalen\nR|LOCATED_IN|Fyllingen Fotball|Bergen\nR|LOCATED_IN|Fyllingen Fotball|Hordaland\nR|LOCATED_IN|Fyllingen Fotball|Norwegian\nR|WITHIN|Fyllingsdalen|Bergen\nR|WITHIN|Fyllingsdalen|Hordaland\nR|WITHIN|Fyllingsdalen|Norwegian\nR|WITHIN|Bergen|Hordaland\n|R|WITHIN|Bergen|Norwegian\nR|WITHIN|Hordaland|Norwegian\nR|SUBSIDIARY_OF|Fyllingen Fotball|Fyllingen IL\nR|LOCATED_IN|Fyllingen IL|Fyllingsdalen\nR|LOCATED_IN|Fyllingen IL|Bergen\nR|LOCATED_IN|Fyllingen IL|Hordaland\nR|LOCATED_IN|Fyllingen IL|Norwegian\nR|LOCATED_IN|Rosenborg|Norwegian\nR|LOCATED_IN|Løv-Ham|Norwegian\nR|LOCATED_IN|FK Fyllingsdalen|Fyllingsdalen\nR|LOCATED_IN|FK Fyllingsdalen|Norwegian",
+  "prompt_tokens": 1217,
+  "cached_tokens": 0,
+  "completion_tokens": 627,
+  "latency_ms": 4047,
+  "reported_cost_usd": 0.0024895,
+  "recorded_at": "2026-12-10T12:18:15.449323+00:00"
+}

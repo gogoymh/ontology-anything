@@ -1,0 +1,13 @@
+{
+  "key": "7e2e8b7a979afa351ab764d82dfa7b540257f089a762775861889ef832a9e546",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6168af9548a41bfb6581ccf475689c656f1e2789873f4f5299b84d9751ec9bc8",
+  "content": "Reasoning: Portugal is a Location. PNR, PCP, and BE (and their full names) are Organizations. The sentence explicitly states these parties are \"in Portugal\", establishing a location relation.\n\nOutput:\nE|Location|Portugal\nE|Organization|National Renovator Party\nE|Organization|PNR\nE|Organization|Portuguese Communist Party\nE|Organization|PCP\nE|Organization|Left Bloc\nE|Organization|BE\nR|LOCATED_IN|National Renovator Party|Portugal\nR|LOCATED_IN|PNR|Portugal\nR|LOCATED_IN|Portuguese Communist Party|Portugal\nR|LOCATED_IN|PCP|Portugal\nR|LOCATED_IN|Left Bloc|Portugal\nR|LOCATED_IN|BE|Portugal",
+  "prompt_tokens": 973,
+  "cached_tokens": 0,
+  "completion_tokens": 167,
+  "latency_ms": 1734,
+  "reported_cost_usd": 0.0009875,
+  "recorded_at": "2026-12-11T23:51:57.746515+00:00"
+}

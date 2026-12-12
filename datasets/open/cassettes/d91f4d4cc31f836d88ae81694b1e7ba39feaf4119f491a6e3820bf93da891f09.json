@@ -1,0 +1,13 @@
+{
+  "key": "d91f4d4cc31f836d88ae81694b1e7ba39feaf4119f491a6e3820bf93da891f09",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f0801847ff8f52981f8844f5afe1a3247c4e138c04cf68b2a82c440fd6689cfe",
+  "content": "+E|n1|Person|Robert P. Lockwood|s12,s13\n+E|n2|Location|western Pennsylvania|s10\n+R|LOCATED_IN|E1|E3|s1\n+R|WORKS_FOR|E4|E2|s3\n+R|WITHIN|n2|E7|s10\n+R|WORKS_FOR|n1|E1|s12,s13",
+  "prompt_tokens": 1596,
+  "cached_tokens": 0,
+  "completion_tokens": 105,
+  "latency_ms": 1891,
+  "reported_cost_usd": 0.001113,
+  "recorded_at": "2026-12-09T15:01:07.534295+00:00"
+}

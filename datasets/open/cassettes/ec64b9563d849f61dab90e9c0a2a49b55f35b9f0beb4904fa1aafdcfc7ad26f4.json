@@ -1,0 +1,13 @@
+{
+  "key": "ec64b9563d849f61dab90e9c0a2a49b55f35b9f0beb4904fa1aafdcfc7ad26f4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "138125e22c1cc0d64e9b34c507b2951a2d1ce3a8aa10a30b31445f1ebebe582d",
+  "content": "Reasoning:\nPasternak (Boris Pasternak) is a Person. Olga Ivinskaya is a Person. Novy Mir is an Organization. Olga Ivinskaya is explicitly employed by Novy Mir.\n\nOutput:\nE|Person|Pasternak\nE|Person|Olga Ivinskaya\nE|Organization|Novy Mir\nR|WORKS_FOR|Olga Ivinskaya|Novy Mir",
+  "prompt_tokens": 977,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 1509,
+  "reported_cost_usd": 0.0007555,
+  "recorded_at": "2026-12-10T12:10:58.000060+00:00"
+}

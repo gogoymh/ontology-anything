@@ -236,6 +236,8 @@ impl GroundedV16Strategy {
     ) -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
@@ -291,6 +293,7 @@ impl GroundedV16Strategy {
         match mode {
             DiscourseMode::Coherent => {
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -310,6 +313,7 @@ impl GroundedV16Strategy {
             }
             DiscourseMode::Snippet => {
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -347,6 +351,7 @@ impl GroundedV16Strategy {
                         continue;
                     }
                     let req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: sys.clone(),
                         user_prompt: format!("Sentence:\n{s}\n"),
@@ -595,6 +600,7 @@ impl GroundedV16Strategy {
         let snip_jev_text: String =
             if mode == DiscourseMode::Snippet && self.cfg.snip_en_gloss && !text.is_ascii() {
                 let gloss_req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -698,6 +704,7 @@ impl GroundedV16Strategy {
                     ));
                 }
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: format!(
                         "[{}]\n{}",
@@ -793,6 +800,7 @@ impl GroundedV16Strategy {
                 }
             }
             let geo_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{}]\n{}",
@@ -814,6 +822,7 @@ impl GroundedV16Strategy {
                 }
             }
             let bio_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{}]\n{}",
@@ -839,6 +848,7 @@ impl GroundedV16Strategy {
         // Leap 1: Coherent Pronoun & Coreference Resolution for sharper Jev scoring!
         let jev_state_text: String = if mode == DiscourseMode::Coherent && self.cfg.coh_coref {
             let coref_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{}]\n{}",
@@ -918,6 +928,7 @@ impl GroundedV16Strategy {
                     ));
                 }
                 let req = CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt: sys.clone(),
                     user_prompt: u,

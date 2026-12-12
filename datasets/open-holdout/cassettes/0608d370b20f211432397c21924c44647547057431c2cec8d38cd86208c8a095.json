@@ -1,0 +1,13 @@
+{
+  "key": "0608d370b20f211432397c21924c44647547057431c2cec8d38cd86208c8a095",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "043e7eb45266902fb746d6cb22edeea8812ac24af30750d1ace1e671db0b04a7",
+  "content": "Reasoning: Burhanuddin Rabbani and Gulbuddin Hekmatyar are Persons. Kabul is a Location. The \"government of Burhanuddin Rabbani\" implies Rabbani is the leader/member of that Organization. Kabul is the location of the government.\n\nOutput:\nE|Person|Burhanuddin Rabbani\nE|Location|Kabul\nE|Person|Gulbuddin Hekmatyar\nE|Organization|government of Burhanuddin Rabbani\nR|WORKS_FOR|Burhanuddin Rabbani|government of Burhanuddin Rabbani\nR|LOCATED_IN|government of Burhanuddin Rabbani|Kabul",
+  "prompt_tokens": 977,
+  "cached_tokens": 0,
+  "completion_tokens": 136,
+  "latency_ms": 1836,
+  "reported_cost_usd": 0.0008965,
+  "recorded_at": "2026-12-11T23:51:27.777143+00:00"
+}

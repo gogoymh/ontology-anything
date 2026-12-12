@@ -1,0 +1,13 @@
+{
+  "key": "c58a4ea594fd481ca7f01d81f7f95e72a67eb00276a9227cf47a3bec9a08e2ac",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ceac6138aaef022fbc37aa9bb2672b5edaf39f61e6c7c2d506eb6e1e41272340",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Ecuadorian Constituent Assembly\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Ecuador\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Ecuadorian Constituent Assembly was a 2007 – 2008 constitutional assembly in Ecuador\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Rafael Correa\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"PAIS Alliance\",\"properties\":{},\"aliases\":[],\"evidence\":\"President Rafael Correa's PAIS Alliance\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Montecristi\",\"properties\":{},\"aliases\":[],\"evidence\":\"The assembly first convened on November 29, 2007 in Montecristi\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"FOUNDED_BY\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}} ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}} ,{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}} ,{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1488,
+  "cached_tokens": 0,
+  "completion_tokens": 343,
+  "latency_ms": 3055,
+  "reported_cost_usd": 0.001773,
+  "recorded_at": "2026-12-12T00:47:22.868972+00:00"
+}

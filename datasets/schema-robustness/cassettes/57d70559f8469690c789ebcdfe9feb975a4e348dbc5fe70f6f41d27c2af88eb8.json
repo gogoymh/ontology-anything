@@ -1,0 +1,13 @@
+{
+  "key": "57d70559f8469690c789ebcdfe9feb975a4e348dbc5fe70f6f41d27c2af88eb8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "8f95066087e55d8dea80d7eb873cec87a627b666a3924238b828112c0e9a027f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"LG G3\",\"properties\":{\"description\":\"un smartphone haut de gamme conçu par LG\"},\"aliases\":[\"LG G3 Beat\",\"G3 S\",\"G3 Mini\",\"LG G3 Stylus\"],\"evidence\":\"Le LG G3 est un smartphone haut de gamme conçu par LG.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"LG\",\"properties\":{},\"aliases\":[],\"evidence\":\"conçu par LG.\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{},\"evidence\":\"Le LG G3 est un smartphone haut de gamme conçu par LG.\"}]}",
+  "prompt_tokens": 1176,
+  "cached_tokens": 1024,
+  "completion_tokens": 146,
+  "latency_ms": 183473,
+  "reported_cost_usd": 0.0001872,
+  "recorded_at": "2026-12-12T02:01:48.536112+00:00"
+}

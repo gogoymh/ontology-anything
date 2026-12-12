@@ -1,0 +1,16 @@
+entity_types:
+  - name: Region
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: SalesFigure
+    description: Sales amount of one region in one quarter
+    properties:
+      region: { type: string, required: true }
+      quarter: { type: string, required: true }
+      amount: { type: number, required: true }
+    keys: [region, quarter]
+relation_types:
+  - name: FIGURE_OF
+    source: SalesFigure
+    target: Region

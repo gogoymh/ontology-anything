@@ -1,0 +1,13 @@
+{
+  "key": "482a0aa25cc9a5338f7b2e976587208200cb013d68701cd5ebee6e25ddc0cee0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "660ecc8e1cff70067a137ea46fe645d8c547c23e1179a17a90c2a567f4b656cc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"에우제비우 다 실바 페헤이라\",\"properties\":{},\"aliases\":[],\"evidence\":\"에우제비우 다 실바 페헤이라(72)가 심장마비로 사망했다.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"포르투갈\",\"properties\":{},\"aliases\":[],\"evidence\":\"포르투갈 축구의 '전설'\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"킥스타터\",\"properties\":{},\"aliases\":[],\"evidence\":\"소셜 펀딩 업체 '킥스타터'\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"카자흐스탄\",\"properties\":{},\"aliases\":[],\"evidence\":\"카자흐스탄을 중심으로\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"히말라야산맥\",\"properties\":{},\"aliases\":[],\"evidence\":\"히말라야산맥을 통로로\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"신장위구르자치구\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국 신장위구르자치구\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"칭짱(靑藏)고원\",\"properties\":{},\"aliases\":[],\"evidence\":\"칭짱(靑藏)고원에 걸쳐\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"최배달\",\"properties\":{},\"aliases\":[],\"evidence\":\"최배달이라는 사람\"}],\"relations\":[{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"포르투갈 축구의 '전설' 에우제비우 다 실바 페헤이라\"},{\"type\":\"CONTAINS\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"중국 신장위구르자치구\"}]}",
+  "prompt_tokens": 1423,
+  "cached_tokens": 0,
+  "completion_tokens": 428,
+  "latency_ms": 28040,
+  "reported_cost_usd": 0.0019955,
+  "recorded_at": "2026-12-12T02:09:09.727496+00:00"
+}

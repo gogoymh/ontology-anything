@@ -1,0 +1,13 @@
+{
+  "key": "704e69bdf8c31c1bc37c3d5a322e555dc442ae3f525d0e0957088d38f4c3d7ad",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "600989004d24f8d9dfdeddeb76708d3c328127f9504f0b3ecbb1f26053be8c40",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[\"北京\"],\"evidence\":\"베이징(北京)\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"상하이스트\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1311,
+  "cached_tokens": 0,
+  "completion_tokens": 91,
+  "latency_ms": 2068,
+  "reported_cost_usd": 0.0009285,
+  "recorded_at": "2026-12-12T01:29:49.690680+00:00"
+}

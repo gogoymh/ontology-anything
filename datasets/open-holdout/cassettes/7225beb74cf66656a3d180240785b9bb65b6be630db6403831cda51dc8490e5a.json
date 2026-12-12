@@ -1,0 +1,13 @@
+{
+  "key": "7225beb74cf66656a3d180240785b9bb65b6be630db6403831cda51dc8490e5a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c7d7aac578487aced1b29735a0d9ac730852f6b5c8c9ec77d83db37e7a0a597c",
+  "content": "E|e1|Location|Uhuru Gardens Memorial Park|s1\nE|e2|Location|Nairobi|s1\nE|e3|Location|Kenya|s1,s4,s8\nE|e4|Location|British Empire|s1\nE|e5|Location|Colony of Kenya|s4\nE|e6|Location|Kikuyu|s5\nE|e7|Person|Jomo Kenyatta|s8\nE|e8|Location|Kenyan|s9\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|CITIZEN_OF|e7|e3|s8",
+  "prompt_tokens": 1671,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1743,
+  "reported_cost_usd": 0.0013155,
+  "recorded_at": "2026-12-11T23:46:52.936981+00:00"
+}

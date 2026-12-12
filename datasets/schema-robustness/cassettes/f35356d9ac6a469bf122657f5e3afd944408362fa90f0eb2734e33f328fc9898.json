@@ -1,0 +1,13 @@
+{
+  "key": "f35356d9ac6a469bf122657f5e3afd944408362fa90f0eb2734e33f328fc9898",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "64c50f5898d1670584118b6777c68243ca93e7fa59ee7f4e609f519800c88475",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"멜리사 멘체스터\",\"properties\":{},\"aliases\":[],\"evidence\":\"멜리사 멘체스터\"},{\"id\":\"e2\",\"type\":\"person\",\"name\":\"박근혜\",\"properties\":{},\"aliases\":[],\"evidence\":\"박근혜\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"새누리당\",\"properties\":{},\"aliases\":[],\"evidence\":\"새누리당\"},{\"id\":\"e4\",\"type\":\"person\",\"name\":\"김상석\",\"properties\":{},\"aliases\":[],\"evidence\":\"김상석\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"새누리당 박근혜 후보\"}]}",
+  "prompt_tokens": 1308,
+  "cached_tokens": 0,
+  "completion_tokens": 160,
+  "latency_ms": 1891,
+  "reported_cost_usd": 0.001134,
+  "recorded_at": "2026-12-12T01:29:49.512545+00:00"
+}

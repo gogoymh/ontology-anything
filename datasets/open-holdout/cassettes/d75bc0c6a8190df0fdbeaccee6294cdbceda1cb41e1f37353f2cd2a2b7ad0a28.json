@@ -1,0 +1,13 @@
+{
+  "key": "d75bc0c6a8190df0fdbeaccee6294cdbceda1cb41e1f37353f2cd2a2b7ad0a28",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "77b33f6edfdb42fa4a4dbe86d588dac5a4e1fa5e2cbd904ae329ea5aff593baf",
+  "content": "Reasoning:\n- Entities: People's Republic of China (Organization/Location), PRC (Organization/Location), China (Location), Chinese (Location/demonym), Hong Kong (Location), Macau (Location), Japan (Location), Tian Han (Person), Nie Er (Person), Yunnan Province (Location), Republic of China (Organization/Location).\n- Coreference: \"PRC\" and \"China\" refer to the People's Republic of China. \"Chinese\" is the demonym for China. \"It\" and \"the march\" refer to the anthem (not an entity type).\n- Relationships: Tian Han was educated in Japan and is associated with China/PRC. Nie Er is from Yunnan Province (China). Hong Kong and Macau are within China/PRC.\n- Geographic containment: Yunnan Province is within China. Hong Kong and Macau are within China.\n\nOutput:\nE|Organization|People's Republic of China; PRC\nE|Location|China\nE|Location|Hong Kong\nE|Location|Macau\nE|Location|Chinese\nE|Location|Japan\nE|Person|Tian Han\nE|Person|Nie Er\nE|Location|Yunnan Province\nE|Organization|Republic of China\nR|WITHIN|Hong Kong|People's Republic of China\nR|WITHIN|Hong Kong|China\nR|WITHIN|Macau|People's Republic of China\nR|WITHIN|Macau|China\nR|WITHIN|Yunnan Province|China\nR|WITHIN|Yunnan Province|Chinese\nR|EDUCATED_AT|Tian Han|Japan\nR|CITIZEN_OF|Tian Han|Chinese\nR|CITIZEN_OF|Tian Han|China\nR|BORN_IN|Nie Er|Yunnan Province\nR|CITIZEN_OF|Nie Er|Chinese\nR|CITIZEN_OF|Nie Er|China\nR|LOCATED_IN|Republic of China|China\nR|LOCATED_IN|People's Republic of China|China",
+  "prompt_tokens": 1203,
+  "cached_tokens": 0,
+  "completion_tokens": 437,
+  "latency_ms": 3519,
+  "reported_cost_usd": 0.0019125,
+  "recorded_at": "2026-12-11T23:48:40.424016+00:00"
+}

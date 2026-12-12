@@ -41,6 +41,8 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
         props.insert("name".to_string(), json!("CustomEntity"));
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: input.modality,
                 schema_mode: options.schema_mode,
                 extraction_strategy: self.name().to_string(),
@@ -120,6 +122,9 @@ fn strict_schema() -> OntologySchema {
     OntologySchema {
         entity_types: vec![
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Person".to_string(),
                 description: None,
                 properties: person_props,
@@ -127,6 +132,9 @@ fn strict_schema() -> OntologySchema {
                 synonyms: vec![],
             },
             EntityTypeDef {
+                iri: None,
+                same_as: Vec::new(),
+                subclass_of: None,
                 name: "Project".to_string(),
                 description: None,
                 properties: project_props,
@@ -135,6 +143,9 @@ fn strict_schema() -> OntologySchema {
             },
         ],
         relation_types: vec![RelationTypeDef {
+            iri: None,
+            same_as: Vec::new(),
+            subclass_of: None,
             name: "LEADS".to_string(),
             description: None,
             source: "Person".to_string(),
@@ -395,6 +406,7 @@ async fn test_openrouter_retry_and_fallback() {
     let provider = OpenRouterProvider::new(cfg).unwrap();
     let resp = provider
         .complete(CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: "test".to_string(),
             user_prompt: "hello".to_string(),
@@ -755,7 +767,7 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
     assert!(edge(&doc, "PLACED_BY", "ORD-1001", "Dana Whitfield").is_some());
     assert!(
         edge(&doc, "PLACED_BY", "ORD-1001", "Mark Rivera").is_none(),
-        "many_to_one keeps one owner"
+        "a relation quoted from nowhere is held"
     );
     assert!(edge(&doc, "BINDS", "Clause 7", "Dana Whitfield").is_some());
     assert!(
@@ -771,7 +783,8 @@ async fn default_strategy_follows_a_custom_domain_schema_across_chunks() {
         .all(|e| e["type"] != "Warehouse"));
     assert!(held(&doc, "evidence_not_found", "Quantum Chair"));
     assert!(held(&doc, "type_conflict", "Oslo Warehouse"));
-    assert!(held(&doc, "schema_violation", "Mark Rivera"));
+    // "Mark placed the order" is not in the source.
+    assert!(held(&doc, "evidence_not_found", "ORD-1001 -> Mark Rivera"));
     assert!(held(&doc, "schema_violation", "Aurora Desk -> Aurora Desk"));
     assert!(doc.get("proposed_extensions").is_none());
 
@@ -875,9 +888,12 @@ async fn custom_properties_reach_every_output_format() {
     assert_eq!(desk["stock_status"], "in_stock");
     let order = graph.iter().find(|n| n["name"] == "ORD-1001").unwrap();
     let contains = order["contains"].as_array().expect("two CONTAINS edges");
-    assert!(contains
-        .iter()
-        .any(|e| e["@annotation"]["quantity"] == json!(2)));
+    assert_eq!(contains.len(), 2);
+    // Relation properties and quotes sit on the relation's rdf:Statement.
+    assert!(graph.iter().any(|n| n["@type"] == "rdf:Statement"
+        && n["relation_type"] == "CONTAINS"
+        && n["quantity"] == json!(2)
+        && n["evidence"].is_string()));
 
     let mcp = engine
         .extract_sync(
@@ -1087,6 +1103,7 @@ async fn fake_openrouter() -> (
                         .unwrap_or_default()
                         .to_string();
                     let req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: system.clone(),
                         user_prompt: user,

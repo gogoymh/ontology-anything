@@ -1,0 +1,13 @@
+{
+  "key": "abac9c636419713031076546a5dee9cbfd63ea2319b91fd6994c3764b042665f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6fb88f7da679d7451a9a8cd2ff3eb732f60e7f90f00209a490f2f483e36ad792",
+  "content": "Reasoning: William Butler Yeats and Edward Martyn are Persons. Irish Literary Theatre and Abbey Theatre are Organizations. The sentence explicitly states they co-founded these organizations, implying they are members/leaders (WORKS_FOR).\n\nOutput:\nE|Person|William Butler Yeats\nE|Person|Edward Martyn\nE|Organization|Irish Literary Theatre\nE|Organization|Abbey Theatre\nR|WORKS_FOR|William Butler Yeats|Irish Literary Theatre\nR|WORKS_FOR|William Butler Yeats|Abbey Theatre\nR|WORKS_FOR|Edward Martyn|Irish Literary Theatre\nR|WORKS_FOR|Edward Martyn|Abbey Theatre\nR|FOUNDED_BY|Irish Literary Theatre|William Butler Yeats\nR|FOUNDED_BY|Irish Literary Theatre|Edward Martyn\nR|FOUNDED_BY|Abbey Theatre|William Butler Yeats\nR|FOUNDED_BY|Abbey Theatre|Edward Martyn",
+  "prompt_tokens": 973,
+  "cached_tokens": 0,
+  "completion_tokens": 189,
+  "latency_ms": 2091,
+  "reported_cost_usd": 0.0010535,
+  "recorded_at": "2026-12-11T23:53:23.342539+00:00"
+}

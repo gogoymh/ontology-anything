@@ -1,0 +1,13 @@
+{
+  "key": "0797fedc57733a89cff2d12beab9613841639339ff018bc5ba006189a246d500",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f305efe9e29ffb40adee97e3150f392f0097a61d608f4cac50946f740b2d016d",
+  "content": "Reasoning: '강씨'에서 호칭 '씨'를 제거하여 '강' 추출; '한국'은 국가명이므로 Location; '애틀랜타'와 '존스크릭'은 지명이므로 Location.\nOutput:\nE|Person|강\nE|Location|한국\nE|Location|애틀랜타\nE|Location|존스크릭",
+  "prompt_tokens": 762,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1470,
+  "reported_cost_usd": 0.000621,
+  "recorded_at": "2026-12-11T23:50:44.968309+00:00"
+}

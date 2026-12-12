@@ -1,0 +1,13 @@
+{
+  "key": "1e36c8a90630ba45c213e54b044a7233f6258a9def639098d1879872d2cc2f8c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "622f9c0a2e9986b81846eb08a65fb237f57c0747a1fa7a84b5d89ba4751b37d7",
+  "content": "E|e1|Location|Taiwanese|s1,s3|alias=Taiwan\nE|e2|Location|Vietnam|s1,s2,s3,s4\nE|e3|Location|Ho Chi Minh City|s2\nE|e4|Organization|Taiwan External Trade Development Council|s2\nE|e5|Location|Taipei|s2\nE|e6|Organization|United Nations High Commissioner for Refugees|s3\nE|e7|Location|Vietnamese|s3,s4\nE|e8|Location|Republic of China|s3,s4\nR|WITHIN|e3|e2|s2\nR|LOCATED_IN|e4|e3|s2\nR|LOCATED_IN|e4|e5|s2\nR|WITHIN|e5|e1|s2",
+  "prompt_tokens": 1600,
+  "cached_tokens": 0,
+  "completion_tokens": 194,
+  "latency_ms": 2232,
+  "reported_cost_usd": 0.001382,
+  "recorded_at": "2026-12-11T23:47:36.869201+00:00"
+}

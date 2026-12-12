@@ -1,0 +1,13 @@
+{
+  "key": "2fcde4ca7d80199f86e4a4005827c10a811a22dba6ca50fd3ac04bfcff3c7382",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dd9b9d99eb75ce514493f10519fc0e84cd1203f542a2527b41658b835945cf4b",
+  "content": "Reasoning: '한국'은 네티즌의 소속 국가(Location); '일본'은 행위의 주체인 국가(Location); '아시아'는 지리적 지역(Location); '배 아나운서'에서 직함 '아나운서'를 제거한 '배'는 인물(Person).\nOutput:\nE|Location|한국\nE|Location|일본\nE|Location|아시아\nE|Person|배",
+  "prompt_tokens": 790,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 3738,
+  "reported_cost_usd": 0.000692,
+  "recorded_at": "2026-12-11T23:50:35.085641+00:00"
+}

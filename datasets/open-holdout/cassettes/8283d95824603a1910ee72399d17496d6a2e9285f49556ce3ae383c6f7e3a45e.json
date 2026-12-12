@@ -1,0 +1,13 @@
+{
+  "key": "8283d95824603a1910ee72399d17496d6a2e9285f49556ce3ae383c6f7e3a45e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "00ada845c2af10b61951333f4a8802dc3c1f989c31f42a96b903637c7a92b582",
+  "content": "Reasoning:\nThe sentence identifies two people, Bush and Clinton, and an organization, the Clinton Bush Haiti Fund. Haiti is part of the organization's name but is also a specific Location.\n\nOutput:\nE|Person|Bush\nE|Person|Clinton\nE|Location|Haiti\nE|Organization|Clinton Bush Haiti Fund\nR|WORKS_FOR|Bush|Clinton Bush Haiti Fund\nR|WORKS_FOR|Clinton|Clinton Bush Haiti Fund\nR|LOCATED_IN|Clinton Bush Haiti Fund|Haiti",
+  "prompt_tokens": 952,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1948,
+  "reported_cost_usd": 0.000818,
+  "recorded_at": "2026-12-11T23:51:56.556955+00:00"
+}

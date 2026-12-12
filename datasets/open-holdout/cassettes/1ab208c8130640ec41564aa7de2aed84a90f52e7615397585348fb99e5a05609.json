@@ -1,0 +1,13 @@
+{
+  "key": "1ab208c8130640ec41564aa7de2aed84a90f52e7615397585348fb99e5a05609",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "15d1d9113dbbc18116b97ca97fd7fc6e5d2a1fc1ade205e815928d375fbc6e2a",
+  "content": "Reasoning: '채'는 성씨 단독 지칭 인명이며 '총장'은 직함이므로 제거; '서울'과 '서초동'은 지명; '대검찰청'은 정부 기관입니다.\nOutput:\nE|Person|채\nE|Location|서울\nE|Location|서초동\nE|Organization|대검찰청",
+  "prompt_tokens": 783,
+  "cached_tokens": 0,
+  "completion_tokens": 83,
+  "latency_ms": 1665,
+  "reported_cost_usd": 0.0006405,
+  "recorded_at": "2026-12-11T23:50:54.909442+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d3c2600de112dbdddb34cd6a5704656f33054bbb267b8ceead659ed20c41a491",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f442e3b521f647abf0298424471d15ff4a82245dc6f8ac84d2fa930fc04d3cee",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"MiST Land South\",\"properties\":{},\"aliases\":[\"GFI Russia\"],\"evidence\":\"It was created by MiST Land South (renamed as GFI Russia in 2006)\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Russia\",\"properties\":{},\"aliases\":[],\"evidence\":\"GFI Russia\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Hacker\",\"properties\":{},\"aliases\":[],\"evidence\":\"The player starts as a character named \\\"Hacker\\\"\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"GFI Russia\",\"properties\":{}}]}",
+  "prompt_tokens": 1561,
+  "cached_tokens": 0,
+  "completion_tokens": 150,
+  "latency_ms": 1575,
+  "reported_cost_usd": 0.0012305,
+  "recorded_at": "2026-12-12T00:47:37.135285+00:00"
+}

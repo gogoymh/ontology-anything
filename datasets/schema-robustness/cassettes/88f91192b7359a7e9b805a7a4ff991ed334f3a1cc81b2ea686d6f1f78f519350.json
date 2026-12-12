@@ -1,0 +1,13 @@
+{
+  "key": "88f91192b7359a7e9b805a7a4ff991ed334f3a1cc81b2ea686d6f1f78f519350",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8e6560a6eda54a29ebde1f8067dd4a5a568f54da2f70a6eccc5f8da5ba5cd05a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Granskär\",\"properties\":{},\"aliases\":[],\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kvarken\",\"properties\":{},\"aliases\":[\"The Throat\"],\"evidence\":\"Kvarken (\\\"The Throat\\\")\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Gulf of Bothnia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gulf of Bothnia\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Baltic sea\",\"properties\":{},\"aliases\":[],\"evidence\":\"Baltic sea\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Vaasa\",\"properties\":{},\"aliases\":[],\"evidence\":\"municipality of Vaasa\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Finland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Finland\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Replot\",\"properties\":{},\"aliases\":[],\"evidence\":\"Replot\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Granskär (,) is an island in the Kvarken\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Kvarken (\\\"The Throat\\\"), the narrowest part of the Gulf of Bothnia\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Gulf of Bothnia in the northern part of the Baltic sea\"},{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"Granskär belongs to the municipality of Vaasa\"}]}",
+  "prompt_tokens": 1255,
+  "cached_tokens": 0,
+  "completion_tokens": 353,
+  "latency_ms": 3079,
+  "reported_cost_usd": 0.0016865,
+  "recorded_at": "2026-12-12T01:41:52.392005+00:00"
+}

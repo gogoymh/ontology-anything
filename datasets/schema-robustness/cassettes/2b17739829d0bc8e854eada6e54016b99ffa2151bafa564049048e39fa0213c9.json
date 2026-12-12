@@ -1,0 +1,13 @@
+{
+  "key": "2b17739829d0bc8e854eada6e54016b99ffa2151bafa564049048e39fa0213c9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "fa86055705797454fa06ab47e24c2e961c859414dd11d7884f41ce9c84a38388",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Remos en el agua\",\"properties\":{\"year\":0},\"aliases\":[],\"evidence\":\"Remos en el agua è il quarto lavoro solista pubblicato da Horacio Salinas.\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Horacio Salinas\",\"properties\":{\"occupation\":\"musicista\"},\"aliases\":[],\"evidence\":\"Horacio Salinas, uno dei fondatori del gruppo cileno Inti-Illimani.\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"Inti-Illimani\",\"properties\":{},\"aliases\":[],\"evidence\":\"uno dei fondatori del gruppo cileno Inti-Illimani.\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{},\"evidence\":\"Remos en el agua è il quarto lavoro solista pubblicato da Horacio Salinas.\"},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"uno dei fondatori del gruppo cileno Inti-Illimani.\"}]}",
+  "prompt_tokens": 1157,
+  "cached_tokens": 1024,
+  "completion_tokens": 236,
+  "latency_ms": 184003,
+  "reported_cost_usd": 0.00023835,
+  "recorded_at": "2026-12-12T02:04:52.542684+00:00"
+}

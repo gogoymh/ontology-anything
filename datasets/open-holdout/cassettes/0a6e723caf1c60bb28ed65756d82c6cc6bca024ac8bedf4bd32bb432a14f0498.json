@@ -1,0 +1,13 @@
+{
+  "key": "0a6e723caf1c60bb28ed65756d82c6cc6bca024ac8bedf4bd32bb432a14f0498",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "988b25f9cf24b51c4708a1649c46f37efee37a5793dfdd2fddb2470f107b410b",
+  "content": "E|Person|Dostum\nE|Location|Afghanistan\nE|Person|Ashraf Ghani\nE|Person|Sarwar Danish\nR|CITIZEN_OF|Dostum|Afghanistan\nR|CITIZEN_OF|Ashraf Ghani|Afghanistan\nR|CITIZEN_OF|Sarwar Danish|Afghanistan\nE|Location|Burnley\nE|Location|Lancashire\nE|Location|United Kingdom\nE|Person|David Owen\nE|Location|Plymouth Devonport\nR|WITHIN|Burnley|Lancashire\nR|WITHIN|Lancashire|United Kingdom\nR|WITHIN|Plymouth Devonport|United Kingdom\nE|Person|Widdecombe\nE|Person|Sunetra Sarker\nE|Person|Wes Nelson\nE|Person|Matthew Wright\nE|Person|Nikki Sanderson\nE|Organization|Stand Up to Cancer\nR|WORKS_FOR|Widdecombe|Stand Up to Cancer\nR|WORKS_FOR|Sunetra Sarker|Stand Up to Cancer\nR|WORKS_FOR|Wes Nelson|Stand Up to Cancer\nR|WORKS_FOR|Matthew Wright|Stand Up to Cancer\nR|WORKS_FOR|Nikki Sanderson|Stand Up to Cancer\nE|Location|Multan\nE|Location|Thatta\nE|Location|Varanasi\nE|Location|Hindu\nE|Location|Muslims\nE|Location|Indonesia\nE|Location|Thailand\nE|Location|Malaysia\nE|Location|South Korea\nE|Location|the Philippines\nE|Organization|ADB",
+  "prompt_tokens": 1042,
+  "cached_tokens": 0,
+  "completion_tokens": 340,
+  "latency_ms": 2830,
+  "reported_cost_usd": 0.001541,
+  "recorded_at": "2026-12-11T23:51:07.359990+00:00"
+}

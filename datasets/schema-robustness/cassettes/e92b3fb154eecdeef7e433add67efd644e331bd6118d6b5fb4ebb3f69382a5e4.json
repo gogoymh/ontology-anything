@@ -1,0 +1,13 @@
+{
+  "key": "e92b3fb154eecdeef7e433add67efd644e331bd6118d6b5fb4ebb3f69382a5e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "82d417a8b56453c1ad3982cf170297560e3358dfd6de78fe69f53c7c0d748941",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Reinhold Wittig\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Game is a dice game designed by Reinhold Wittig.\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"Germany\",\"properties\":{},\"aliases\":[],\"evidence\":\"It was first published in Germany in 1979\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"Diego Rodriguez\",\"properties\":{},\"aliases\":[],\"evidence\":\"The game has been originally published by Diego Rodriguez (Reinhold Wittig), G\\u0026ouml;ttingen, in 1979.\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"G\\u0026ouml;ttingen\",\"properties\":{},\"aliases\":[],\"evidence\":\"The game has been originally published by Diego Rodriguez (Reinhold Wittig), G\\u0026ouml;ttingen, in 1979.\"}],\"relations\":[{\"type\":\"founded_by\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1408,
+  "cached_tokens": 0,
+  "completion_tokens": 229,
+  "latency_ms": 2353,
+  "reported_cost_usd": 0.001391,
+  "recorded_at": "2026-12-12T01:28:46.740069+00:00"
+}

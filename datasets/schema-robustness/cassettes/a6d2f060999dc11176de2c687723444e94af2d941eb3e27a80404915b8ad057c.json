@@ -1,0 +1,13 @@
+{
+  "key": "a6d2f060999dc11176de2c687723444e94af2d941eb3e27a80404915b8ad057c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "2b1441df84e8878d32f4c703a051eb5bd81947d11588a03e8897359f6b94b6b7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"ELRA\",\"properties\":{},\"aliases\":[],\"evidence\":\"ELRA organizes a major conference LREC, the International Language Resources and Evaluation Conference.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"LREC\",\"properties\":{},\"aliases\":[],\"evidence\":\"ELRA organizes a major conference LREC, the International Language Resources and Evaluation Conference.\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{},\"evidence\":\"ELRA organizes a major conference LREC, the International Language Resources and Evaluation Conference.\"}]}",
+  "prompt_tokens": 1051,
+  "cached_tokens": 0,
+  "completion_tokens": 136,
+  "latency_ms": 2158,
+  "reported_cost_usd": 0.00023925,
+  "recorded_at": "2026-12-12T03:10:13.494846+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "44d0b83312d024bf04f3e41598a0a61dacb0781011ab419b58049f28700b75a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c61846f9eb06c163292f4af2448bc57060bf3b757264cc149088f856a86a2ddb",
+  "content": "Reasoning: William Ross is explicitly identified as being \"of the Ulster Unionist Party\" (WORKS_FOR). The Ulster Unionist Party is a political organization operating in the United Kingdom (LOCATED_IN). East Londonderry is a constituency/location within the United Kingdom (WITHIN).\n\nOutput:\nR|WORKS_FOR|E1|E2\nR|LOCATED_IN|E2|E4\nR|WITHIN|E3|E4",
+  "prompt_tokens": 1164,
+  "cached_tokens": 0,
+  "completion_tokens": 99,
+  "latency_ms": 1660,
+  "reported_cost_usd": 0.000879,
+  "recorded_at": "2026-12-10T12:48:11.368325+00:00"
+}

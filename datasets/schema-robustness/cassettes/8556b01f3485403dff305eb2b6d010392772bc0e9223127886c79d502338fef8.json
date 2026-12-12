@@ -1,0 +1,13 @@
+{
+  "key": "8556b01f3485403dff305eb2b6d010392772bc0e9223127886c79d502338fef8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "13e246f31176d25ca3ebc6f306f6878c94b7d8e0914fa229bc69c3e0f4b486bc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"ELRA\",\"properties\":{},\"aliases\":[],\"evidence\":\"ELRA organizes a major conference LREC\"},{\"id\":\"e2\",\"type\":\"organization\",\"name\":\"LREC\",\"properties\":{},\"aliases\":[\"International Language Resources and Evaluation Conference\"],\"evidence\":\"ELRA organizes a major conference LREC, the International Language Resources and Evaluation Conference.\"},{\"id\":\"e3\",\"type\":\"organization\",\"name\":\"WordNet\",\"properties\":{},\"aliases\":[],\"evidence\":\"WordNet database\"}],\"relations\":[{\"type\":\"subsidiary_of\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1300,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1689,
+  "reported_cost_usd": 0.001067,
+  "recorded_at": "2026-12-12T01:33:16.323923+00:00"
+}

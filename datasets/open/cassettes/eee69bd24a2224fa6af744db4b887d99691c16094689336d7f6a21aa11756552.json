@@ -1,0 +1,13 @@
+{
+  "key": "eee69bd24a2224fa6af744db4b887d99691c16094689336d7f6a21aa11756552",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "90809d66998e2003c51bc20a2b714c45755c341a4c787dcead3ff8cd397c9749",
+  "content": "Reasoning: Salvador Sobral is a person from Portugal; Alexander Rybak is a person from Norway. Kiev is a city within the country Ukraine. Eurovision Song Contest is an event, not an organization.\n\nOutput:\nE|Person|Salvador Sobral\nE|Location|Portugal\nE|Location|Kiev\nE|Location|Ukraine\nE|Person|Alexander Rybak\nE|Location|Norway\nR|CITIZEN_OF|Salvador Sobral|Portugal\nR|WITHIN|Kiev|Ukraine\nR|CITIZEN_OF|Alexander Rybak|Norway",
+  "prompt_tokens": 1024,
+  "cached_tokens": 0,
+  "completion_tokens": 123,
+  "latency_ms": 1667,
+  "reported_cost_usd": 0.000881,
+  "recorded_at": "2026-12-10T12:10:41.956328+00:00"
+}

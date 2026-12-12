@@ -1,0 +1,13 @@
+{
+  "key": "55e049d3a927ad9f7f805f4fe5c1968a0826bf4ee7470f94e9f79df802fefb3d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ed35231aebfed87a1321718a54462e0cb5cd44b798f590610a9815f320641462",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"강원\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"동해안\",\"properties\":{},\"aliases\":[],\"evidence\":\"동해안\"},{\"id\":\"e3\",\"type\":\"person\",\"name\":\"장백지\",\"properties\":{},\"aliases\":[],\"evidence\":\"장백지\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1372,
+  "cached_tokens": 0,
+  "completion_tokens": 111,
+  "latency_ms": 1738,
+  "reported_cost_usd": 0.001019,
+  "recorded_at": "2026-12-12T01:29:52.890576+00:00"
+}

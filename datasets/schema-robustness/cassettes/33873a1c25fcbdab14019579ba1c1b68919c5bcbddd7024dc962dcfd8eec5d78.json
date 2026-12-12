@@ -1,0 +1,13 @@
+{
+  "key": "33873a1c25fcbdab14019579ba1c1b68919c5bcbddd7024dc962dcfd8eec5d78",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "31ee34117b5e72a63d72f0885f70593bd1bda8c9ebf9df602b98cd8cf7adbd84",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Sport Huancayo\",\"properties\":{},\"aliases\":[\"El Rojo Matador\"],\"evidence\":\"Sport Huancayo est un club péruvien de football basé à Huancayo.\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"Pérou\",\"properties\":{},\"aliases\":[],\"evidence\":\"club péruvien\"},{\"id\":\"e3\",\"type\":\"Place\",\"name\":\"Huancayo\",\"properties\":{},\"aliases\":[],\"evidence\":\"basé à Huancayo\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1264,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 3530,
+  "reported_cost_usd": 0.001058,
+  "recorded_at": "2026-12-12T01:13:06.373224+00:00"
+}

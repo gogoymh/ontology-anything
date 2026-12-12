@@ -1,0 +1,13 @@
+{
+  "key": "19b4a9fa1623c4466eb19eccda5149d2ef7f22270c2dca14c7ef41ea7a1e2819",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9d0505668669cf342dbf5eae5c60918974afd1ece2de41adfc25c7075f8694b8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"이현도\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"가수 이현도 씨가 지난 7일 방송된 MBC '황금어장 라디오스타’에 출연해\"}]}",
+  "prompt_tokens": 1265,
+  "cached_tokens": 0,
+  "completion_tokens": 227,
+  "latency_ms": 2299,
+  "reported_cost_usd": 0.0013135,
+  "recorded_at": "2026-12-12T01:41:57.084697+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e4eae5096bf9af46ea5eadc8971a19c2bffc06c432ce502bbd9e0195804a69b7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "03f3ff655405b8d88cbe5e800a1171203f9169678b7f0abeb9c1e84e095670e2",
+  "content": "Reasoning:\n- Entities: Donald Trump (Person), United States (Location), Republican Party (Organization), Democratic Party (Organization), U.S. (Location), Mexico (Location), Politico (Organization), NBC News (Organization).\n- Coreference: \"Trump\", \"His\", \"he\" all refer to Donald Trump. \"U.S.\" is an alias for United States.\n- Relations: Donald Trump is President of the United States (WORKS_FOR/CITIZEN_OF). He is associated with the Republican Party (WORKS_FOR). Politico and NBC News are organizations reporting on him.\n- Geographic: The border wall is between U.S. and Mexico.\n\nOutput:\nE|Person|Donald Trump|Trump\nE|Location|United States|U.S.\nE|Organization|Republican Party\nE|Organization|Democratic Party\nE|Location|Mexico\nE|Organization|Politico\nE|Organization|NBC News\nR|CITIZEN_OF|Donald Trump|United States\nR|WORKS_FOR|Donald Trump|United States\nR|WORKS_FOR|Donald Trump|Republican Party",
+  "prompt_tokens": 1257,
+  "cached_tokens": 0,
+  "completion_tokens": 238,
+  "latency_ms": 2393,
+  "reported_cost_usd": 0.0013425,
+  "recorded_at": "2026-12-11T23:48:46.440015+00:00"
+}

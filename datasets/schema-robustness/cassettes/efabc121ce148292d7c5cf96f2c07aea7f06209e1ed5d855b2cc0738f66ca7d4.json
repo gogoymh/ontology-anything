@@ -1,0 +1,13 @@
+{
+  "key": "efabc121ce148292d7c5cf96f2c07aea7f06209e1ed5d855b2cc0738f66ca7d4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "20ec408d7812cf0e09b9be869eaf8588700cb33afa0a41f4d2fd1e9745915f41",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"이현도\"},{\"id\":\"e6\",\"type\":\"Institution\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"듀스\",\"properties\":{},\"aliases\":[],\"evidence\":\"듀스\"}],\"relations\":[{\"type\":\"ALUMNUS_OF\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학 재학생\"},{\"type\":\"PART_OF\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"이현도 씨가... 듀스 해체와 관련된 루머를 직접 해명했다.\"}]}",
+  "prompt_tokens": 1417,
+  "cached_tokens": 0,
+  "completion_tokens": 309,
+  "latency_ms": 2053,
+  "reported_cost_usd": 0.0016355,
+  "recorded_at": "2026-12-12T01:08:30.287610+00:00"
+}

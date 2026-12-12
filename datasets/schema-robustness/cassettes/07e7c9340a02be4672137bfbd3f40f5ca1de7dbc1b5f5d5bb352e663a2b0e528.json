@@ -1,0 +1,13 @@
+{
+  "key": "07e7c9340a02be4672137bfbd3f40f5ca1de7dbc1b5f5d5bb352e663a2b0e528",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f211e8b5fd7194965f660e6e9737ce21a18d0c53a9a5879617eca4d321959ca1",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"양희종\",\"properties\":{},\"aliases\":[],\"evidence\":\"양희종(KGC인삼공사)\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"KGC인삼공사\",\"properties\":{},\"aliases\":[],\"evidence\":\"KGC인삼공사\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"김종규\",\"properties\":{},\"aliases\":[],\"evidence\":\"김종규\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"이란\",\"properties\":{},\"aliases\":[],\"evidence\":\"이란\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"}],\"relations\":[{\"type\":\"EMPLOYS\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1343,
+  "cached_tokens": 0,
+  "completion_tokens": 179,
+  "latency_ms": 18286,
+  "reported_cost_usd": 0.0012085,
+  "recorded_at": "2026-12-12T02:11:40.907732+00:00"
+}

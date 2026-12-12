@@ -1,0 +1,13 @@
+{
+  "key": "7080a4bd969f8a118405efb99a5133f856e8989c88ec2cedc10646bf9f694b34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4720f9334ff50ef45965005852e89ad1889648c67248ee89b84eaa8dbbc41e60",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"The leading proponents of ID are associated with the Discovery Institute\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"U.S. District Judge John E. Jones III found that intelligent design was not science\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1743,
+  "cached_tokens": 0,
+  "completion_tokens": 157,
+  "latency_ms": 2288,
+  "reported_cost_usd": 0.0013425,
+  "recorded_at": "2026-12-12T01:08:25.080114+00:00"
+}

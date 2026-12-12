@@ -1,0 +1,13 @@
+{
+  "key": "166caf48b6a4b7753dd0d2ee808f227d2d4ae9729728084e0af2d2396793c8e6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e30bc1015facbfd84951e80b9c612acd280ded008747ed30b965c84de61f0945",
+  "content": "Reasoning:\n- Entities: United Kingdom (Location), United States (Location), Allies of World War II (Organization), United Nations (Organization), General Agreement on Tariffs and Trade (Organization), GATT (Organization alias), European (Location/demonym).\n- S2: \"The leaders of the United Kingdom and the United States\" implies the nations/organizations involved in drafting.\n- S4: The \"Declaration by United Nations\" led to the \"modern United Nations\".\n- S6: GATT is an acronym for General Agreement on Tariffs and Trade. \"European colonies\" identifies the European location.\n\nOutput:\nE|Location|United Kingdom\nE|Location|United States\nE|Organization|Allies of World War II\nE|Organization|United Nations\nE|Organization|General Agreement on Tariffs and Trade|GATT\nE|Location|European\nR|LOCATED_IN|General Agreement on Tariffs and Trade|European",
+  "prompt_tokens": 1177,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 2527,
+  "reported_cost_usd": 0.0011825,
+  "recorded_at": "2026-12-11T23:48:37.361730+00:00"
+}

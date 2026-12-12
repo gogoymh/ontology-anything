@@ -1,0 +1,13 @@
+{
+  "key": "ae6d87ebe8b4218035052f1206ff641c1b70a834cf4c1110a8b91c82181cc228",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2cbf950ff9a5e6b7d0ccd8acff01c24c86aeb1e33b0a96f811013a037a8ca28c",
+  "content": "E|e1|Location|Thailand|s1,s2\nE|e2|Location|Kingdom of Thailand|s1\nE|e3|Person|Prajadhipok|s3\nE|e4|Location|Siam|s3,s4,s5\nE|e5|Person|Phraya Manopakorn Nititada|s4\nE|e6|Organization|National Assembly|s6\nE|e7|Organization|House of Representatives|s6|alias=House\nE|e8|Organization|Royal Thai Army|s10\nE|e9|Person|Prayut Chan-o-cha|s11\nE|e10|Organization|National Council for Peace and Order|s12\nE|e11|Organization|Royal Thai Government|s14\nR|WITHIN|e1|e2|s1\nR|CITIZEN_OF|e3|e4|s3\nR|CITIZEN_OF|e5|e4|s4\nR|SUBSIDIARY_OF|e7|e6|s6\nR|WORKS_FOR|e9|e8|s10,s11\nR|WORKS_FOR|e9|e10|s12",
+  "prompt_tokens": 1826,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 2930,
+  "reported_cost_usd": 0.001762,
+  "recorded_at": "2026-12-09T15:01:23.912608+00:00"
+}

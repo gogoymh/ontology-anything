@@ -1,0 +1,13 @@
+{
+  "key": "0cf14962c6ada29647fc77da466565250d7a9ab9979c2bbf73fecf9bffc6a7e4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "207ca44727453cc68c76637eaf8b58bf7713e641c2174941dbdf925c12c4eb4a",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Tuzantla\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Michoacán\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Mexico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jungapeo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Hidalgo\",\"properties\":{},\"aliases\":[],\"evidence\":\"bordered to the north by the municipalities of Jungapeo and Hidalgo\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Juárez\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Susupuato\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the east by Juárez and Susupuato\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Tiquicheo\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"México\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the south by Tiquicheo and the state of México\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Tzitzio\",\"properties\":{},\"aliases\":[],\"evidence\":\"to the west by Tiquicheo and Tzitzio.\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Tuzantla is a municipality in the eastern part of the Mexican state of Michoacán.\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Mexican state of Michoacán\"}]}",
+  "prompt_tokens": 1408,
+  "cached_tokens": 0,
+  "completion_tokens": 457,
+  "latency_ms": 3608,
+  "reported_cost_usd": 0.002075,
+  "recorded_at": "2026-12-12T00:55:00.782453+00:00"
+}

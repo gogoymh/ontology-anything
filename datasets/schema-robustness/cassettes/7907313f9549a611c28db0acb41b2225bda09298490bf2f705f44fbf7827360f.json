@@ -1,0 +1,13 @@
+{
+  "key": "7907313f9549a611c28db0acb41b2225bda09298490bf2f705f44fbf7827360f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0257d255e94e812a4b51f010a12fa00661bbc7fb8caa3c1aad0515ccd47606e2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"CreativeWork\",\"name\":\"Eo eo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Eo eo è un singolo del rapper argentino Duki\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Bles\",\"properties\":{},\"aliases\":[],\"evidence\":\"in collaborazione con Bles\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Dellaflame\",\"properties\":{},\"aliases\":[],\"evidence\":\"in collaborazione con Bles e Dellaflame\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1462,
+  "cached_tokens": 0,
+  "completion_tokens": 257,
+  "latency_ms": 3118,
+  "reported_cost_usd": 0.001502,
+  "recorded_at": "2026-12-12T01:58:51.440633+00:00"
+}

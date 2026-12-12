@@ -1,0 +1,13 @@
+{
+  "key": "9f2aeb01d52277cb58329f9abc95106888181d6ca5cbb189a7cac49c2859f783",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "99e88d3bd77b12f7c1d0c50935ee55d2e0db8752e98548a60c5ec4854f70db6c",
+  "content": "Reasoning:\nFlemish Community, Belgium, French Community, and Wallonie are Locations. Open Vlaamse Liberalen en Democraten, VLD, Liberal Reformist Party, Parti des Réformes et des Libertés de Wallonie, and Mouvement Réformateur are Organizations.\n\nOutput:\nE|Location|Flemish Community\nE|Location|Belgium\nE|Organization|Open Vlaamse Liberalen en Democraten\nE|Organization|VLD\nE|Location|French Community\nE|Organization|Liberal Reformist Party\nE|Organization|Parti des Réformes et des Libertés de Wallonie\nE|Location|Wallonie\nE|Organization|Mouvement Réformateur\nR|WITHIN|Flemish Community|Belgium\nR|LOCATED_IN|Open Vlaamse Liberalen en Democraten|Flemish Community\nR|LOCATED_IN|VLD|Flemish Community\nR|LOCATED_IN|Liberal Reformist Party|French Community\nR|LOCATED_IN|Parti des Réformes et des Libertés de Wallonie|French Community\nR|LOCATED_IN|Mouvement Réformateur|French Community",
+  "prompt_tokens": 1000,
+  "cached_tokens": 0,
+  "completion_tokens": 247,
+  "latency_ms": 2186,
+  "reported_cost_usd": 0.001241,
+  "recorded_at": "2026-12-10T12:10:22.989874+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "312447d74a1f754e13be4a4a4e88f5f1c46ae5933153c00e85030f655cb3e2e8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f977525246006999e50c34efc4e915ac557c62cfc64b42c206113ecce8dfffda",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Lorde\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand singer Lorde\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"New Zealand\",\"properties\":{},\"aliases\":[],\"evidence\":\"New Zealand\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Lava Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lava Records\"},{\"id\":\"e4\",\"type\":\"Institution\",\"name\":\"Republic Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Republic Records\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"Joel Little\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel Little\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e7\",\"type\":\"Institution\",\"name\":\"History\",\"properties\":{},\"aliases\":[],\"evidence\":\"History television series\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"New Zealand singer Lorde\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"The song was released on 11 March 2014 as the album's fifth single by Lava Records and Republic Records.\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"The song was released on 11 March 2014 as the album's fifth single by Lava Records and Republic Records.\"}]}",
+  "prompt_tokens": 1397,
+  "cached_tokens": 0,
+  "completion_tokens": 326,
+  "latency_ms": 2860,
+  "reported_cost_usd": 0.0016765,
+  "recorded_at": "2026-12-12T01:08:11.061474+00:00"
+}

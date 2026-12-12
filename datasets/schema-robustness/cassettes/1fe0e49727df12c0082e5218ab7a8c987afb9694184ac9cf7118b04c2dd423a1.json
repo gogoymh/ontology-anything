@@ -1,0 +1,13 @@
+{
+  "key": "1fe0e49727df12c0082e5218ab7a8c987afb9694184ac9cf7118b04c2dd423a1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "55c0174a2a72d2908dd6803c1603998b993028a9a7ccd93d1ad92b4ad5fc863f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Partido Conservador Colombiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"político del Partido Conservador Colombiano\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"alcalde de Bogotá\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"Biblioteca y el Museo Nacional\",\"properties\":{},\"aliases\":[],\"evidence\":\"director de la Biblioteca y el Museo Nacional\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"miembro de la Academia Colombiana de Historia\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"Sociedad de Americanistas de París\",\"properties\":{},\"aliases\":[],\"evidence\":\"Sociedad de Americanistas de París\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"París\",\"properties\":{},\"aliases\":[],\"evidence\":\"París\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Academia Nacional de la Historia de Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Nacional de la Historia de Venezuela\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Enrique Otero d'Costa\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enrique Otero d'Costa\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"Jesús María Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jesús María Henao\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Sociedad de Americanistas de París\"},{\"type\":\"소재지\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"evidence\":\"Academia Nacional de la Historia de Venezuela\"}]}",
+  "prompt_tokens": 1449,
+  "cached_tokens": 0,
+  "completion_tokens": 409,
+  "latency_ms": 3057,
+  "reported_cost_usd": 0.0019515,
+  "recorded_at": "2026-12-12T01:26:21.727112+00:00"
+}

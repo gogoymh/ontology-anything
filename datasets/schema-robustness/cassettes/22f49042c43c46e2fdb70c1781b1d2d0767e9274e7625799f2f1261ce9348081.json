@@ -1,0 +1,13 @@
+{
+  "key": "22f49042c43c46e2fdb70c1781b1d2d0767e9274e7625799f2f1261ce9348081",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5b0ed0f2faf38c1f9b19f35b37608dd4e91383559013537d539202a8ca0b5b56",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Arcade Fire\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Canadian\",\"properties\":{},\"aliases\":[],\"evidence\":\"Canadian\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"US\",\"properties\":{},\"aliases\":[],\"evidence\":\"US\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"UK\",\"properties\":{},\"aliases\":[],\"evidence\":\"UK\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Win\",\"properties\":{},\"aliases\":[],\"evidence\":\"Win's Scrapbook\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"Merge Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Merge Records\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Mathieu Samaille\",\"properties\":{},\"aliases\":[],\"evidence\":\"Mathieu Samaille\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Olivier Groulx\",\"properties\":{},\"aliases\":[],\"evidence\":\"Olivier Groulx\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Tracy Maurice\",\"properties\":{},\"aliases\":[],\"evidence\":\"Tracy Maurice\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"Vincent Morisset\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vincent Morisset\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Canadian indie rock band Arcade Fire\"},{\"type\":\"소속\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"evidence\":\"band on January 19, 2007 and was streamed on their official website under \\\"Win's Scrapbook\\\"\"}]}",
+  "prompt_tokens": 1416,
+  "cached_tokens": 0,
+  "completion_tokens": 364,
+  "latency_ms": 2759,
+  "reported_cost_usd": 0.0018,
+  "recorded_at": "2026-12-12T01:17:18.285023+00:00"
+}

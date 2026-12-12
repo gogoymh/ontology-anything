@@ -1,0 +1,13 @@
+{
+  "key": "563f574f533355a6e814c35fbe08c418dd43fb08442128c96cd055f503e00146",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "9af00b2ea2d18e5d698b38f18342b292041f756e11b75678f6fba035aa03598d",
+  "content": "E|Location|Kingdom of England\nE|Location|Kingdom of Great Britain\nE|Location|United Kingdom of Great Britain and Ireland\nE|Location|Australia\nE|Location|Sydney\nE|Location|Melbourne\nE|Location|Brisbane\nE|Location|Adelaide\nE|Location|Perth\nE|Location|Hobart\nR|WITHIN|Sydney|Australia\nR|WITHIN|Melbourne|Australia\nR|WITHIN|Brisbane|Australia\nR|WITHIN|Adelaide|Australia\nR|WITHIN|Perth|Australia\nR|WITHIN|Hobart|Australia\nE|Organization|University of the Sunshine Coast\nE|Organization|ABC\nE|Organization|Australian Labor Party\nE|Organization|Australian Greens\nE|Organization|Greens\nE|Organization|Coalition\nE|Person|Pru Goward\nE|Organization|NSW state Liberal Government\nE|Person|Scott Emerson\nE|Person|Sarah Henderson\nE|Organization|ABC\nR|WORKS_FOR|Pru Goward|NSW state Liberal Government\nR|WORKS_FOR|Scott Emerson|ABC\nR|WORKS_FOR|Sarah Henderson|ABC\nE|Organization|Vrije Universiteit\nE|Organization|University of Amsterdam\nE|Organization|Delft University of Technology\nE|Organization|Leiden University",
+  "prompt_tokens": 1056,
+  "cached_tokens": 0,
+  "completion_tokens": 288,
+  "latency_ms": 2359,
+  "reported_cost_usd": 0.001392,
+  "recorded_at": "2026-12-11T23:51:27.599981+00:00"
+}

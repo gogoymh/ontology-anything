@@ -1,0 +1,13 @@
+{
+  "key": "1f50c3c96404177407136af9b667510e46c9d89807c1cb6f7dc78b28fd6a641a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0144a628ee27414a42b02a4ec7768fdaaf36c38645361d380543d6732e6408c8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"키이나\",\"properties\":{},\"aliases\":[],\"evidence\":\"키이나와 맥어보이의 사랑\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"맥어보이\",\"properties\":{},\"aliases\":[],\"evidence\":\"키이나와 맥어보이의 사랑\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"시 인권센터\",\"properties\":{},\"aliases\":[],\"evidence\":\"시 인권센터는 민간조사전문가 1명을 포함한 사건조사팀을 구성\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"러셀 크로우\",\"properties\":{},\"aliases\":[],\"evidence\":\"러셀 크로우 빼고는 볼 게 없는\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC 대주주인 방송문화진흥회\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"방송문화진흥회\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC 대주주인 방송문화진흥회\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"김재철\",\"properties\":{},\"aliases\":[],\"evidence\":\"해임된 김재철 MBC 사장\"}],\"relations\":[{\"type\":\"모회사\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"MBC 대주주인 방송문화진흥회\"},{\"type\":\"소속\",\"source_id\":\"e7\",\"target_id\":\"e5\",\"evidence\":\"김재철 MBC 사장\"}]}",
+  "prompt_tokens": 1456,
+  "cached_tokens": 0,
+  "completion_tokens": 330,
+  "latency_ms": 2726,
+  "reported_cost_usd": 0.001718,
+  "recorded_at": "2026-12-12T01:21:48.428603+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "b5ed9875a432dea758b501f41cb42140b5bb584606a93da829f6492fbf41575c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4d3300da00aa1769156293d8f74d78c7564b56493fffead02474e89dade1d0e8",
+  "content": "Reasoning: PRL, PFF, FDF, and MCC are constituent organizations that merged to form the Mouvement Réformateur (MR). MR is the parent organization; PFF is located in the East Cantons.\n\nOutput:\nE|Organization|PRL\nE|Organization|Partei für Freiheit und Fortschritt\nE|Organization|PFF\nE|Location|East Cantons\nE|Organization|Democratic Front of Francophones\nE|Organization|FDF\nE|Organization|Mouvement des Citoyens pour le Changement\nE|Organization|MCC\nE|Organization|Mouvement Réformateur\nE|Organization|MR\nR|SUBSIDIARY_OF|PRL|Mouvement Réformateur\nR|SUBSIDIARY_OF|Partei für Freiheit und Fortschritt|Mouvement Réformateur\nR|LOCATED_IN|Partei für Freiheit und Fortschritt|East Cantons\nR|SUBSIDIARY_OF|Democratic Front of Francophones|Mouvement Réformateur\nR|SUBSIDIARY_OF|Mouvement des Citoyens pour le Changement|Mouvement Réformateur",
+  "prompt_tokens": 1008,
+  "cached_tokens": 0,
+  "completion_tokens": 237,
+  "latency_ms": 2644,
+  "reported_cost_usd": 0.001215,
+  "recorded_at": "2026-12-10T12:10:25.634837+00:00"
+}

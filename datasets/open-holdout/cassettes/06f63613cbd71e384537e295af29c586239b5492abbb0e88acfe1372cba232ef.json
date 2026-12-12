@@ -1,0 +1,13 @@
+{
+  "key": "06f63613cbd71e384537e295af29c586239b5492abbb0e88acfe1372cba232ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3561dfa13852ba1520d97528acae4da5a3b8b5efee2865133c8108c77d5691fa",
+  "content": "Reasoning:\nThe sentence mentions \"Springer\", which is a known publishing organization, and \"Springer Series Complexity\" as a specific entity/division. No persons, locations, or explicit relations are present in this sentence fragment.\n\nOutput:\nE|Organization|Springer\nE|Organization|Springer Series Complexity\nR|SUBSIDIARY_OF|Springer Series Complexity|Springer",
+  "prompt_tokens": 959,
+  "cached_tokens": 0,
+  "completion_tokens": 76,
+  "latency_ms": 1737,
+  "reported_cost_usd": 0.0007075,
+  "recorded_at": "2026-12-11T23:52:18.443608+00:00"
+}

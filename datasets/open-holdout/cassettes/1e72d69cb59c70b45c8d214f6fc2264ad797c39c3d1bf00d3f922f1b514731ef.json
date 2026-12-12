@@ -1,0 +1,13 @@
+{
+  "key": "1e72d69cb59c70b45c8d214f6fc2264ad797c39c3d1bf00d3f922f1b514731ef",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c1a9ea1433066898b860b01f02c72a71a1bfcfa23574fb93bbc08a8ee15b081",
+  "content": "Reasoning: The sentence identifies three organizations and their specific locations. \"He\" is a pronoun and not extracted. The organizations are explicitly located in the respective cities.\n\nOutput:\nE|Organization|American Conservatory Theater\nE|Location|San Francisco\nE|Organization|Mark Taper Forum\nE|Location|Los Angeles\nE|Organization|Brooklyn Academy of Music Repertory Company\nE|Location|New York City\nR|LOCATED_IN|American Conservatory Theater|San Francisco\nR|LOCATED_IN|Mark Taper Forum|Los Angeles\nR|LOCATED_IN|Brooklyn Academy of Music Repertory Company|New York City",
+  "prompt_tokens": 977,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "latency_ms": 2774,
+  "reported_cost_usd": 0.0008935,
+  "recorded_at": "2026-12-11T23:52:29.775172+00:00"
+}

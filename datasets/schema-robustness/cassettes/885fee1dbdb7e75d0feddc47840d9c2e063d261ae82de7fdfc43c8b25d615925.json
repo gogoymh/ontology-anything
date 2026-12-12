@@ -1,0 +1,13 @@
+{
+  "key": "885fee1dbdb7e75d0feddc47840d9c2e063d261ae82de7fdfc43c8b25d615925",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "553a928b3086e1b3c742ae53fd4a123aeef508dd6bea4abbc4d92653a3a675e2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"organization\",\"name\":\"레이디스코드\",\"properties\":{},\"aliases\":[],\"evidence\":\"레이디스코드\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"영동고속도로\",\"properties\":{},\"aliases\":[],\"evidence\":\"영동고속도로\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"인천\",\"properties\":{},\"aliases\":[],\"evidence\":\"인천\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"신갈분기점\",\"properties\":{},\"aliases\":[],\"evidence\":\"신갈분기점\"},{\"id\":\"e5\",\"type\":\"organization\",\"name\":\"버거킹\",\"properties\":{},\"aliases\":[],\"evidence\":\"버거킹\"},{\"id\":\"e6\",\"type\":\"person\",\"name\":\"정재영\",\"properties\":{},\"aliases\":[],\"evidence\":\"정재영\"},{\"id\":\"e7\",\"type\":\"organization\",\"name\":\"서울북부지법\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울북부지법\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"정호건\",\"properties\":{},\"aliases\":[],\"evidence\":\"정호건\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"강씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"강씨\"},{\"id\":\"e10\",\"type\":\"person\",\"name\":\"김경도\",\"properties\":{},\"aliases\":[],\"evidence\":\"김경도\"},{\"id\":\"e11\",\"type\":\"location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국\"},{\"id\":\"e12\",\"type\":\"organization\",\"name\":\"길림신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"길림신문\"}],\"relations\":[{\"type\":\"works_for\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"서울북부지법 형사1부(정호건 부장판사)\"},{\"type\":\"citizen_of\",\"source_id\":\"e10\",\"target_id\":\"e11\",\"evidence\":\"김경도는 ... 중국 축구계가 주목하고 있다\"}]}",
+  "prompt_tokens": 1374,
+  "cached_tokens": 0,
+  "completion_tokens": 434,
+  "latency_ms": 3460,
+  "reported_cost_usd": 0.001989,
+  "recorded_at": "2026-12-12T01:31:58.850189+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "81aa161d65c141460972cfc015fe1279bac33b5692c78ae480b112a07878a753",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f597d2037622eae10d7ead1cb39ef97cc00a1fde3b4eb03e6394f1bde40d0415",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"일본\",\"properties\":{},\"aliases\":[],\"evidence\":\"일본\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"태평양\",\"properties\":{},\"aliases\":[],\"evidence\":\"태평양\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"나리타공항\",\"properties\":{},\"aliases\":[],\"evidence\":\"나리타공항\"},{\"id\":\"e4\",\"type\":\"organization\",\"name\":\"용인서부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"용인서부경찰서\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"경기\",\"properties\":{},\"aliases\":[],\"evidence\":\"경기\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"용인시\",\"properties\":{},\"aliases\":[],\"evidence\":\"용인시\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"수지구\",\"properties\":{},\"aliases\":[],\"evidence\":\"수지구\"},{\"id\":\"e8\",\"type\":\"person\",\"name\":\"플린\",\"properties\":{},\"aliases\":[],\"evidence\":\"플린\"},{\"id\":\"e9\",\"type\":\"person\",\"name\":\"포티아\",\"properties\":{},\"aliases\":[],\"evidence\":\"포티아\"}],\"relations\":[{\"type\":\"located_in\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"properties\":{}}]}",
+  "prompt_tokens": 1352,
+  "cached_tokens": 0,
+  "completion_tokens": 331,
+  "latency_ms": 3512,
+  "reported_cost_usd": 0.001669,
+  "recorded_at": "2026-12-12T01:31:58.902065+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "861bc5a7669d94c4cf7d650f1cf8d3cb528e11c6b8b1f0ab9641bbc354d08e2e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b9b80e0eee5d1cb34d0c4ef94cc5d29b51ddb9ac9e0e0d58d260983fed8c5012",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Ferrari 488 GTB\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ferrari 488 GTB\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Ferrari\",\"properties\":{},\"aliases\":[],\"evidence\":\"constructeur italien Ferrari\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"italien\",\"properties\":{},\"aliases\":[],\"evidence\":\"italien\"},{\"id\":\"e4\",\"type\":\"Product\",\"name\":\"F40\",\"properties\":{},\"aliases\":[],\"evidence\":\"F40\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1503,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 2911,
+  "reported_cost_usd": 0.0013425,
+  "recorded_at": "2026-12-12T01:58:49.997205+00:00"
+}

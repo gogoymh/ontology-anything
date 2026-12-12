@@ -1,0 +1,13 @@
+{
+  "key": "803dea39351f063d7e8b6272e792b1d04f0b8bd559c3c3b5ffe70b3ae426ef14",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "93c22afec7f4e1ff9dbb29f054d77568b4cb7863e99de64437726014fe1e85da",
+  "content": "Reasoning:\nUnited States is a Location. Abraham Lincoln and James A. Garfield (truncated in input but identifiable as Person entities) are presidents of the United States, implying a WORKS_FOR relation to the government/country as an entity, but the schema requires explicit Organization for WORKS_FOR. However, \"presidents\" implies they are members of the U.S. government/state.\n\nOutput:\nE|Location|United States\nE|Person|Abraham Lincoln\nE|Person|James A.\nR|WORKS_FOR|Abraham Lincoln|United States\nR|WORKS_FOR|James A.|United States",
+  "prompt_tokens": 964,
+  "cached_tokens": 0,
+  "completion_tokens": 129,
+  "latency_ms": 1876,
+  "reported_cost_usd": 0.000869,
+  "recorded_at": "2026-12-11T23:51:24.530852+00:00"
+}

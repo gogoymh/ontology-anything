@@ -1,0 +1,13 @@
+{
+  "key": "77b73cb93887790749e93d91269cac203f04a2084a6453c8fc3ac14dd5c51ed2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c0625adb92d1d7217c1942ee0ce0a0e1a62c502d128da23c34b8ae8be3fbe411",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"SpaceX\",\"properties\":{},\"aliases\":[],\"evidence\":\"planned to be developed by SpaceX.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Mars\",\"properties\":{},\"aliases\":[],\"evidence\":\"missions to Mars\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Solar System\",\"properties\":{},\"aliases\":[],\"evidence\":\"beyond-Earth-orbit portion of the Solar System.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Earth\",\"properties\":{},\"aliases\":[],\"evidence\":\"launches from Earth\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"launches from Earth would also be used as an on-orbit spacecraft. ... SpaceX had stated they would not build the -diameter vehicles\"}]}",
+  "prompt_tokens": 1604,
+  "cached_tokens": 0,
+  "completion_tokens": 177,
+  "latency_ms": 1746,
+  "reported_cost_usd": 0.001333,
+  "recorded_at": "2026-12-12T01:38:47.889506+00:00"
+}

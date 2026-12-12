@@ -1,0 +1,13 @@
+{
+  "key": "8e44bb1fcd78a85fcc201d60773e8294e3e8267b1ac7ae86c42823191bed0a71",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "724294ac85b43e024f749ff495702f58e3b40eb3e48c3aae7ca287d96b2b7ba2",
+  "content": "Reasoning: Clinton (Bill Clinton) is a Person. Bob Dole is a Person. Ross Perot is a Person. United States is a Location. Republican (referring to the party) and Reform Party of the United States of America are Organizations.\n\nOutput:\nE|Location|United States\nE|Person|Clinton\nE|Organization|Republican\nE|Person|Bob Dole\nE|Organization|Reform Party of the United States of America\nE|Person|Ross Perot\nR|WORKS_FOR|Bob Dole|Republican\nR|WORKS_FOR|Ross Perot|Reform Party of the United States of America",
+  "prompt_tokens": 1010,
+  "cached_tokens": 0,
+  "completion_tokens": 134,
+  "latency_ms": 1392,
+  "reported_cost_usd": 0.000907,
+  "recorded_at": "2026-12-11T23:51:59.256051+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "969c749a4ab474b6ee3442bbd6469a0d5c2d0847a7a9e9935ff08479e2f56a7a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "421e4d5c39871f887cf507abaf9de17a3dd3ba775dca14f96e7de8240a0f8e60",
+  "content": "E|e1|Organization|The Yorkshire Post|s1,s2,s3,s4,s5,s6\nE|e2|Location|Leeds|s1\nE|e3|Location|England|s1\nE|e4|Location|Yorkshire|s2\nE|e5|Location|Derbyshire|s2\nE|e6|Location|Lincolnshire|s2\nE|e7|Organization|The Scotsman|s3\nE|e8|Organization|Johnston Press|s3\nE|e9|Location|United Kingdom|s5\nE|e10|Location|Harrogate|s6\nE|e11|Location|Hull|s6\nE|e12|Location|Scarborough|s6\nE|e13|Location|Sheffield|s6\nE|e14|Location|York|s6\nE|e15|Location|Westminster|s6\nE|e16|Location|City of London|s6\nE|e17|Person|James Mitchinson|s7\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|SUBSIDIARY_OF|e1|e8|s3\nR|SUBSIDIARY_OF|e7|e8|s3\nR|LOCATED_IN|e1|e10|s6\nR|LOCATED_IN|e1|e11|s6\nR|LOCATED_IN|e1|e12|s6\nR|LOCATED_IN|e1|e13|s6\nR|LOCATED_IN|e1|e14|s6\nR|LOCATED_IN|e1|e15|s6\nR|LOCATED_IN|e1|e16|s6\nR|WORKS_FOR|e17|e1|s7",
+  "prompt_tokens": 1591,
+  "cached_tokens": 0,
+  "completion_tokens": 442,
+  "latency_ms": 4056,
+  "reported_cost_usd": 0.0021215,
+  "recorded_at": "2026-12-09T15:01:36.410627+00:00"
+}

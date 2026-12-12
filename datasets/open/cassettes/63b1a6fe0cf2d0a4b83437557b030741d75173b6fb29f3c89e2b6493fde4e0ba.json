@@ -1,0 +1,13 @@
+{
+  "key": "63b1a6fe0cf2d0a4b83437557b030741d75173b6fb29f3c89e2b6493fde4e0ba",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "948a9c0a129362fdf6692a38574525492192deb5c0d8a69712ffbbe9605adab8",
+  "content": "E|Organization|Alibaba Group Holding Limited|Alibaba Group\nE|Location|Hangzhou\nE|Location|China\nE|Person|Jack Ma\nE|Organization|Alibaba.com\nE|Organization|Taobao\nR|LOCATED_IN|Alibaba Group Holding Limited|Hangzhou\nR|LOCATED_IN|Alibaba Group Holding Limited|China\nR|WITHIN|Hangzhou|China\nR|FOUNDED_BY|Alibaba Group Holding Limited|Jack Ma\nR|SUBSIDIARY_OF|Alibaba.com|Alibaba Group Holding Limited\nR|SUBSIDIARY_OF|Taobao|Alibaba Group Holding Limited",
+  "prompt_tokens": 1123,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 1871,
+  "reported_cost_usd": 0.0009875,
+  "recorded_at": "2026-12-10T12:19:09.859256+00:00"
+}

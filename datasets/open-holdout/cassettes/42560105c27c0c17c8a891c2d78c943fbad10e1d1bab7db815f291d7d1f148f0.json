@@ -1,0 +1,13 @@
+{
+  "key": "42560105c27c0c17c8a891c2d78c943fbad10e1d1bab7db815f291d7d1f148f0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c97e6ea3f961163630fa0fce7915867a90f2b4595d89aaf9aae029acf7129568",
+  "content": "Reasoning:\n- Entities: Henri Guédon (Person, aliases: Guedon, Henri Guedon), Fort de France (Location), Martinique (Location), Paris (Location), France (Location), French (Location/demonym), La Contesta (Organization), Philippe Langlais (Person), Europe (Location), Ray Barretto (Person), El Conde (Person), Pacheco (Person).\n- Henri Guédon: Born in Fort de France, Martinique; Died in Paris, France; Citizen of French; Founded/Works for La Contesta.\n- Geographic containment: Fort de France WITHIN Martinique; Martinique WITHIN French/France; Paris WITHIN France/French; France/French WITHIN Europe.\n- Organizations: La Contesta founded by Henri Guédon.\n\nOutput:\nE|Person|Henri Guédon|Guedon; Henri Guedon\nE|Location|Fort de France\nE|Location|Martinique\nE|Location|Paris\nE|Location|France\nE|Location|French\nE|Organization|La Contesta\nE|Person|Philippe Langlais\nE|Location|Europe\nE|Person|Ray Barretto\nE|Person|El Conde\nE|Person|Pacheco\nR|BORN_IN|Henri Guédon|Fort de France\nR|WITHIN|Fort de France|Martinique\nR|WITHIN|Martinique|French\nR|WITHIN|Martinique|France\nR|DIED_IN|Henri Guédon|Paris\nR|WITHIN|Paris|France\nR|WITHIN|Paris|French\nR|CITIZEN_OF|Henri Guédon|French\nR|CITIZEN_OF|Henri Guédon|France\nR|FOUNDED_BY|La Contesta|Henri Guédon\nR|WORKS_FOR|Henri Guédon|La Contesta\nR|WITHIN|France|Europe\nR|WITHIN|French|Europe\nR|WITHIN|Martinique|Europe\nR|WITHIN|Paris|Europe\nR|WITHIN|Fort de France|Europe",
+  "prompt_tokens": 1236,
+  "cached_tokens": 0,
+  "completion_tokens": 439,
+  "latency_ms": 3360,
+  "reported_cost_usd": 0.001935,
+  "recorded_at": "2026-12-11T23:47:08.222154+00:00"
+}

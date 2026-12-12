@@ -1,0 +1,13 @@
+{
+  "key": "04d5b445bca27c3c27a8c6929bb5682506d5af2552137c1b7ea7284e0225255e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6348741399af97109264f0debdb544b36bce740f15b3e1b3cb0a4c9b4c727e12",
+  "content": "Reasoning:\nMathis is a Person. The listed entities are all Organizations. The sentence states he \"supported\" them, which does not meet the explicit criteria for WORKS_FOR (employment, membership, or leadership).\n\nOutput:\nE|Person|Mathis\nE|Organization|American Cancer Society\nE|Organization|March of Dimes\nE|Organization|YWCA\nE|Organization|YMCA\nE|Organization|Muscular Dystrophy Association\nE|Organization|NAACP",
+  "prompt_tokens": 996,
+  "cached_tokens": 0,
+  "completion_tokens": 104,
+  "latency_ms": 2370,
+  "reported_cost_usd": 0.00081,
+  "recorded_at": "2026-12-11T23:52:57.858548+00:00"
+}

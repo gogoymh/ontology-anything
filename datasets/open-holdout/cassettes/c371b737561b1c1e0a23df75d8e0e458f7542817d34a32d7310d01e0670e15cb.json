@@ -1,0 +1,13 @@
+{
+  "key": "c371b737561b1c1e0a23df75d8e0e458f7542817d34a32d7310d01e0670e15cb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2d503178136c1c58eddba9650411f230e24c1d7d745726283bb7fa0332ab0feb",
+  "content": "Reasoning: Elise Cowen is a Person; Barnard is an Organization (college). The phrase \"As a Barnard student\" explicitly indicates Cowen was educated at/attended the institution.\n\nOutput:\nE|Person|Elise Cowen\nE|Organization|Barnard\nE|Person|Ezra Pound\nR|EDUCATED_AT|Elise Cowen|Barnard",
+  "prompt_tokens": 961,
+  "cached_tokens": 0,
+  "completion_tokens": 79,
+  "latency_ms": 1232,
+  "reported_cost_usd": 0.0007175,
+  "recorded_at": "2026-12-11T23:53:15.209432+00:00"
+}

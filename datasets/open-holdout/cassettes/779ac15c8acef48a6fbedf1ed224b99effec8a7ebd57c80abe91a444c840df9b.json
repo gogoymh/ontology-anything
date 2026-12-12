@@ -1,0 +1,13 @@
+{
+  "key": "779ac15c8acef48a6fbedf1ed224b99effec8a7ebd57c80abe91a444c840df9b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "da88229becd0b627be4b5fdc6d3d1c819bc50dd300d678efe4e07713333aca36",
+  "content": "E|e1|Person|Heinrich LXXII|s1,s2,s4,s5|alias=Prince Reuss of Lobenstein and Ebersdorf\nE|e2|Location|Reuss-Lobenstein|s1\nE|e3|Location|Reuss-Ebersdorf|s1\nE|e4|Organization|House of Reuss|s3\nE|e5|Organization|Reuss Younger Line|s4,s6\nE|e6|Location|Germany|s5\nE|e7|Location|Europe|s2,s5\nE|e8|Person|Prince Reuss zu Schleiz|s6\nR|WORKS_FOR|e1|e4|s1,s3\nR|WORKS_FOR|e1|e5|s1,s4\nR|WITHIN|e6|e7|s5",
+  "prompt_tokens": 1686,
+  "cached_tokens": 0,
+  "completion_tokens": 195,
+  "latency_ms": 2028,
+  "reported_cost_usd": 0.001428,
+  "recorded_at": "2026-12-11T23:49:12.329801+00:00"
+}

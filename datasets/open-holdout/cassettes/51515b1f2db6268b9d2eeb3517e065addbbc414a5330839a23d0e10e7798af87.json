@@ -1,0 +1,13 @@
+{
+  "key": "51515b1f2db6268b9d2eeb3517e065addbbc414a5330839a23d0e10e7798af87",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "610cab8dd3403fb080b482567b7db7bbdda2bb62273e3bb95d7c8876b90bba93",
+  "content": "E|e1|Location|Guianas|s1,s5\nE|e2|Location|Guayanas|s1\nE|e3|Location|Las Guayanas|s1\nE|e4|Location|South America|s1\nE|e5|Location|French Guiana|s2\nE|e6|Location|France|s2\nE|e7|Location|Guyana|s3|alias=British Guiana\nE|e8|Location|Berbice|s3,s4\nE|e9|Location|Essequibo|s3,s4\nE|e10|Location|Demerara|s3,s4\nE|e11|Location|Netherlands|s3\nE|e12|Location|Suriname|s4|alias=Dutch Guiana\nE|e13|Location|Guayana Region|s6|alias=Spanish Guyana\nE|e14|Location|Venezuela|s6\nE|e15|Location|Amazonas|s6\nE|e16|Location|Bolívar|s6\nE|e17|Location|Delta Amacuro|s6\nE|e18|Location|Guayana Province|s6\nE|e19|Location|Portuguese Guiana|s7|alias=Brazilian Guiana\nE|e20|Location|Amapá|s7\nE|e21|Location|Brazil|s7\nR|WITHIN|e1|e4|s1\nR|WITHIN|e5|e1|s1,s2\nR|WITHIN|e5|e6|s2\nR|WITHIN|e7|e1|s1,s3\nR|WITHIN|e12|e1|s1,s4\nR|WITHIN|e13|e14|s6\nR|WITHIN|e15|e13|s6\nR|WITHIN|e16|e13|s6\nR|WITHIN|e17|e13|s6\nR|WITHIN|e20|e21|s7\nR|WITHIN|e19|e21|s7",
+  "prompt_tokens": 1627,
+  "cached_tokens": 0,
+  "completion_tokens": 504,
+  "latency_ms": 3303,
+  "reported_cost_usd": 0.0023255,
+  "recorded_at": "2026-12-11T23:47:52.525354+00:00"
+}

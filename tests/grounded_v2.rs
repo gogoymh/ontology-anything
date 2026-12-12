@@ -29,6 +29,9 @@ fn prop(t: &str) -> PropertyDef {
 
 fn schema() -> OntologySchema {
     let ent = |name: &str, props: &[&str], syn: &[&str]| EntityTypeDef {
+        iri: None,
+        same_as: Vec::new(),
+        subclass_of: None,
         name: name.into(),
         description: None,
         properties: props
@@ -39,6 +42,9 @@ fn schema() -> OntologySchema {
         synonyms: syn.iter().map(|s| s.to_string()).collect(),
     };
     let rel = |name: &str, s: &str, t: &str| RelationTypeDef {
+        iri: None,
+        same_as: Vec::new(),
+        subclass_of: None,
         name: name.into(),
         description: None,
         source: s.into(),
@@ -64,6 +70,7 @@ fn schema() -> OntologySchema {
 
 fn opts(format: OutputFormat) -> ExtractionOptions {
     ExtractionOptions {
+        base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: format,
         extraction_strategy: "grounded_v2".into(),
@@ -477,6 +484,7 @@ async fn cassette_replays_recordings_and_fails_loudly_on_miss() {
             .with_handler(|_, _| Ok("E|e1|Person|Mina Park|s1\n".into())),
     );
     let req = || CompletionRequest {
+        max_tokens: None,
         modality: Modality::Text,
         system_prompt: "sys".into(),
         user_prompt: "[s1] Mina Park".into(),

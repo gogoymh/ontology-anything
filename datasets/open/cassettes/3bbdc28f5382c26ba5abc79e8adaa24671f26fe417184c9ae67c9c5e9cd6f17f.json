@@ -1,0 +1,13 @@
+{
+  "key": "3bbdc28f5382c26ba5abc79e8adaa24671f26fe417184c9ae67c9c5e9cd6f17f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd7d7ead3e297ff0bec032c4ca057c35199f5b4def9110c988848a041cccfd08",
+  "content": "E|e1|Location|Chinese|s1,s10,s14\nE|e2|Location|China|s1,s5,s10,s15\nE|e3|Location|People's Republic of China|s1,s9|alias=PRC\nE|e4|Organization|Communist Party of China|s1|alias=CPC\nE|e5|Organization|Three-Self Patriotic Movement|s2,s16|alias=TSPM\nE|e6|Person|Zhou Enlai|s5,s6\nE|e7|Person|Y. T. Wu|s7,s8,s9\nE|e8|Organization|People's Daily|s11\nR|WITHIN|e2|e3|s1\nR|WORKS_FOR|e6|e4|s1,s5\nR|FOUNDED_BY|e5|e7|s9,s16",
+  "prompt_tokens": 1874,
+  "cached_tokens": 0,
+  "completion_tokens": 219,
+  "latency_ms": 2068,
+  "reported_cost_usd": 0.001594,
+  "recorded_at": "2026-12-09T15:01:18.407572+00:00"
+}

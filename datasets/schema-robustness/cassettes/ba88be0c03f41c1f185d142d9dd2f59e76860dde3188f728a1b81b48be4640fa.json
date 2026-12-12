@@ -1,0 +1,13 @@
+{
+  "key": "ba88be0c03f41c1f185d142d9dd2f59e76860dde3188f728a1b81b48be4640fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "dc2ace5d8e3cace3123fddccc507d224a3d918d985318e4bd673486722df8187",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"Rethink Robotics\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rethink Robotics-founded by Rodney Brooks\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Rodney Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rodney Brooks, previously with iRobot\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"iRobot\",\"properties\":{},\"aliases\":[],\"evidence\":\"previously with iRobot\"}],\"relations\":[{\"type\":\"설립자\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Rethink Robotics-founded by Rodney Brooks\"},{\"type\":\"소속\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Rodney Brooks, previously with iRobot\"}]}",
+  "prompt_tokens": 1424,
+  "cached_tokens": 0,
+  "completion_tokens": 168,
+  "latency_ms": 2220,
+  "reported_cost_usd": 0.001216,
+  "recorded_at": "2026-12-12T01:24:13.352553+00:00"
+}

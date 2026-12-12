@@ -1,0 +1,13 @@
+{
+  "key": "dfefdb1b4b8b381a7147d445be523de222370ebd2912c9f8cde36dedae513ecd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7acd25bbd4dcccc35ab71d1004ad216955b9661733de1dcf10ecaec44ce633f4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantante statunitense Arcángel\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Porto Rico\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Stati Uniti\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna\"},{\"type\":\"국적\",\"source_id\":\"e2\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna, Wisin\"},{\"type\":\"국적\",\"source_id\":\"e3\",\"target_id\":\"e7\",\"evidence\":\"rapper portoricani Ozuna, Wisin e Myke Towers\"},{\"type\":\"국적\",\"source_id\":\"e4\",\"target_id\":\"e8\",\"evidence\":\"cantante statunitense Arcángel\"},{\"type\":\"국적\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani Cosculluela\"},{\"type\":\"국적\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"cantanti portoricani Cosculluela y Juanka\"}]}",
+  "prompt_tokens": 1318,
+  "cached_tokens": 0,
+  "completion_tokens": 472,
+  "latency_ms": 3715,
+  "reported_cost_usd": 0.002075,
+  "recorded_at": "2026-12-12T01:26:26.551736+00:00"
+}

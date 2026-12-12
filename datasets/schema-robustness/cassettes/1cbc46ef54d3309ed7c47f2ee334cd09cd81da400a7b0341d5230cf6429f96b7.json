@@ -1,0 +1,13 @@
+{
+  "key": "1cbc46ef54d3309ed7c47f2ee334cd09cd81da400a7b0341d5230cf6429f96b7",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "32d21b3992059115df87e16eb56458b816a0c0ff3338860f2520a7a2dc563cf6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Bajo este sol tremendo\",\"properties\":{},\"aliases\":[],\"evidence\":\"la novela\"},{\"id\":\"e2\",\"type\":\"Event\",\"name\":\"Premio Herralde de Novela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Premio Herralde de Novela\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Jorge Herralde\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jorge Herralde\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Cristian Busqued\",\"properties\":{},\"aliases\":[],\"evidence\":\"Busqued\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Javier Cetarti\",\"properties\":{},\"aliases\":[],\"evidence\":\"Javier Cetarti\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lapachito\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lapachito\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Chaco\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chaco\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Argentina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Argentina\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"Daniel Molina\",\"properties\":{},\"aliases\":[],\"evidence\":\"Daniel Molina\"},{\"id\":\"e10\",\"type\":\"Person\",\"name\":\"Duarte\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duarte\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1590,
+  "cached_tokens": 0,
+  "completion_tokens": 365,
+  "latency_ms": 3095,
+  "reported_cost_usd": 0.00189,
+  "recorded_at": "2026-12-12T01:56:37.267141+00:00"
+}

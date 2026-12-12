@@ -1,0 +1,13 @@
+{
+  "key": "158bb7b64e192a85c694403196050a446d6cc65b6bf17fbb473f6faa87aabcf0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "929e98bfbba7180daaf3fed40f342dc11e0b7624a1d1e5e1e51ec053698926a0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"윤 선수\",\"properties\":{},\"aliases\":[],\"evidence\":\"윤 선수는 프로축구 구단 인천유나이티드의 주전 골키퍼가 된 지 반년도 안 된 2011년 5월 6일\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"인천유나이티드\",\"properties\":{},\"aliases\":[],\"evidence\":\"프로축구 구단 인천유나이티드의\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"서초구\",\"properties\":{},\"aliases\":[],\"evidence\":\"서초구 경부고속도로 만남의광장 휴게소\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"진 씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"진 씨가 출연한 '1대 100'은\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"동양증권\",\"properties\":{},\"aliases\":[],\"evidence\":\"동양사태를 촉발시킨 동양증권이\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"여성가족부\",\"properties\":{},\"aliases\":[],\"evidence\":\"여성가족부의 '2013년 청소년 매체 이용실태 조사’\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"윤 선수는 프로축구 구단 인천유나이티드의 주전 골키퍼가 된 지\",\"properties\":{}},{\"type\":\"사망지\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"evidence\":\"윤 선수는 ... 서초구 ... 자신의 차량에서 주검으로 발견됐다.\",\"properties\":{}}]}",
+  "prompt_tokens": 1557,
+  "cached_tokens": 0,
+  "completion_tokens": 375,
+  "latency_ms": 3340,
+  "reported_cost_usd": 0.0019035,
+  "recorded_at": "2026-12-12T01:21:46.175205+00:00"
+}

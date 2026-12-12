@@ -1,0 +1,13 @@
+{
+  "key": "61424487b2ab73c1127e15069e751a3598ea00eef851345e8702d027c728916d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b1c8190c36529c5ff81fad8fcf66737ec9fe72d6afc37d09b9f373a5851ef8f5",
+  "content": "Reasoning:\n- Entities: Chicualacuala District (Location), Gaza Province (Location), Mozambique (Location), Chicualacuala (Location/town), Massangena District (Location), Chigubo District (Location), Mabalane District (Location), Massingir District (Location), South Africa (Location), Zimbabwe (Location), Limpopo River (Location).\n- Coreference: \"It\" in S2, S5, and S6 refers to Chicualacuala District. \"Chicuacuala District\" in S5 and S7 is a variant/alias of Chicualacuala District.\n- Geographic Containment: Chicualacuala District is WITHIN Gaza Province; Gaza Province is WITHIN Mozambique; Chicualacuala (town) is WITHIN Chicualacuala District.\n- Villages (Dumela, Mbuzi, etc.) are WITHIN Chicualacuala District.\n\nOutput:\nE|Location|Chicualacuala District|Chicuacuala District\nE|Location|Gaza Province\nE|Location|Mozambique\nE|Location|Chicualacuala\nE|Location|Massangena District\nE|Location|Chigubo District\nE|Location|Mabalane District\nE|Location|Massingir District\nE|Location|South Africa\nE|Location|Zimbabwe\nE|Location|Limpopo River\nE|Location|Dumela\nE|Location|Mbuzi\nE|Location|Kunguma\nE|Location|Mawene\nE|Location|Xicumba\nE|Location|Xicumbane\nE|Location|Ngala\nE|Location|Panhame\nE|Location|Mabuzane\nE|Location|Xitshutswini\nR|WITHIN|Chicualacuala District|Gaza Province\nR|WITHIN|Chicualacuala District|Mozambique\nR|WITHIN|Gaza Province|Mozambique\nR|WITHIN|Chicualacuala|Chicualacuala District\nR|WITHIN|Chicualacuala|Gaza Province\nR|WITHIN|Chicualacuala|Mozambique\nR|WITHIN|Dumela|Chicualacuala District\nR|WITHIN|Mbuzi|Chicualacuala District\nR|WITHIN|Kunguma|Chicualacuala District\nR|WITHIN|Mawene|Chicualacuala District\nR|WITHIN|Xicumba|Chicualacuala District\nR|WITHIN|Xicumbane|Chicualacuala District\nR|WITHIN|Ngala|Chicualacuala District\n|R|WITHIN|Panhame|Chicualacuala District\nR|WITHIN|Mabuzane|Chicualacuala District\nR|WITHIN|Xitshutswini|Chicualacuala District",
+  "prompt_tokens": 1186,
+  "cached_tokens": 0,
+  "completion_tokens": 615,
+  "latency_ms": 3938,
+  "reported_cost_usd": 0.002438,
+  "recorded_at": "2026-12-11T23:48:33.551321+00:00"
+}

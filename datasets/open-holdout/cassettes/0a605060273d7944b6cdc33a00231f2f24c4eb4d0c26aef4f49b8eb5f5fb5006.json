@@ -1,0 +1,13 @@
+{
+  "key": "0a605060273d7944b6cdc33a00231f2f24c4eb4d0c26aef4f49b8eb5f5fb5006",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd5c9176f933839377520eeac693398fb53303f819ea9a2e6bc3bfebad1438f1",
+  "content": "Reasoning: '관악구청'은 정부/공공기관이며, '복지과'는 그 하부 조직이므로 전체를 기관으로 추출합니다. '아동복지센터'는 특정 기관명이 아닌 일반 보통명사로 판단하여 제외합니다.\nOutput:\nE|Organization|관악구청 복지과",
+  "prompt_tokens": 756,
+  "cached_tokens": 0,
+  "completion_tokens": 73,
+  "latency_ms": 1477,
+  "reported_cost_usd": 0.000597,
+  "recorded_at": "2026-12-11T23:49:56.028835+00:00"
+}

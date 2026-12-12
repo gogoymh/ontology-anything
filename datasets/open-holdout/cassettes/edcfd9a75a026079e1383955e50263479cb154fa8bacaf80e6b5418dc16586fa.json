@@ -1,0 +1,13 @@
+{
+  "key": "edcfd9a75a026079e1383955e50263479cb154fa8bacaf80e6b5418dc16586fa",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6b8d0d4807410afe03c377cdaa298312e8becd5e4a65496dc16667f8a49888a9",
+  "content": "+E|n1|Organization|Sussex|s5\n+E|n2|Organization|Essex|s6\n+E|n3|Organization|Hampshire|s8\n+R|WORKS_FOR|E1|n1|s5\n+R|WORKS_FOR|E1|n2|s6\n+R|WORKS_FOR|E1|n3|s8\n+R|LOCATED_IN|n1|E6|s5\n+R|LOCATED_IN|n2|E8|s6\n+R|LOCATED_IN|n3|E9|s8",
+  "prompt_tokens": 1501,
+  "cached_tokens": 0,
+  "completion_tokens": 139,
+  "latency_ms": 1711,
+  "reported_cost_usd": 0.0011675,
+  "recorded_at": "2026-12-11T23:49:03.495229+00:00"
+}

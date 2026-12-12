@@ -1,0 +1,13 @@
+{
+  "key": "903279cee53f4a1a7e28d2375a59e626a89f8225665216b6d31cdd21a9f57f32",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c3f8125e2b9f74b7eae356a477c336df3749d1f6686401b29a8d680fdc37959",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"WHTV\",\"properties\":{},\"aliases\":[],\"evidence\":\"WHTV was a television station licensed to Jackson, Michigan\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"licensed to Jackson, Michigan\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Michigan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson, Michigan\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson, Michigan, United States\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Lansing\",\"properties\":{},\"aliases\":[],\"evidence\":\"including the capital city of Lansing\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lyndon Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lyndon Township, Washtenaw County\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Washtenaw County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lyndon Township, Washtenaw County\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Venture Technologies Group\",\"properties\":{},\"aliases\":[],\"evidence\":\"Owned by Venture Technologies Group\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Federal Communications Commission\",\"properties\":{},\"aliases\":[],\"evidence\":\"Federal Communications Commission (FCC)\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"properties\":{}},{\"type\":\"WITHIN\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e1\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1258,
+  "cached_tokens": 0,
+  "completion_tokens": 435,
+  "latency_ms": 3266,
+  "reported_cost_usd": 0.001934,
+  "recorded_at": "2026-12-12T01:38:33.158109+00:00"
+}

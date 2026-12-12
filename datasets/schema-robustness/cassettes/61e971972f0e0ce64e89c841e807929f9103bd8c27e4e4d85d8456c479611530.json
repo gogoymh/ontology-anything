@@ -1,0 +1,13 @@
+{
+  "key": "61e971972f0e0ce64e89c841e807929f9103bd8c27e4e4d85d8456c479611530",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4650cafa70ed94cf22ebc3e57c636170d2f3bc95d356cba4afc09bf878550cdf",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"}],\"relations\":[{\"type\":\"citizen_of\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1188,
+  "cached_tokens": 0,
+  "completion_tokens": 85,
+  "latency_ms": 2010,
+  "reported_cost_usd": 0.000849,
+  "recorded_at": "2026-12-12T01:35:28.332960+00:00"
+}

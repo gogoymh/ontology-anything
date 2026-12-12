@@ -1,0 +1,13 @@
+{
+  "key": "abb9505a3ae09f9eae5e7c0843c59ae7dcb8ba929ad5d1b1911f8956b3594c7c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "98420f8bf48fba647f404eb754a76ee07f31c7ff9eed170f517389b2cf8ae4d2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Emiliano Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"Cristina Melguizo\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cristina Melguizo\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Medellín\",\"properties\":{},\"aliases\":[],\"evidence\":\"estudiar literatura en Medellín\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"Universidad Nacional de Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Universidad Nacional de Colombia\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Bogotá\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bogotá\"},{\"id\":\"e6\",\"type\":\"장소\",\"name\":\"Colombia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Comisión de Límites de Colombia\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Venezuela\",\"properties\":{},\"aliases\":[],\"evidence\":\"Venezuela\"},{\"id\":\"e8\",\"type\":\"장소\",\"name\":\"Cundinamarca\",\"properties\":{},\"aliases\":[],\"evidence\":\"secretario de gobierno en Cundinamarca\"},{\"id\":\"e9\",\"type\":\"조직\",\"name\":\"Academia Colombiana de Historia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Academia Colombiana de Historia\"},{\"id\":\"e10\",\"type\":\"인물\",\"name\":\"Henao\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hijo de Emiliano Henao y Cristina Melguizo\"}],\"relations\":[{\"type\":\"출신_학교\",\"source_id\":\"e10\",\"target_id\":\"e4\",\"evidence\":\"estudiar... derecho en la Universidad Nacional de Colombia\"},{\"type\":\"상위_지역\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"Bogotá... capital colombiana\"},{\"type\":\"소재지\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"Universidad Nacional de Colombia, en Bogotá\"},{\"type\":\"소속\",\"source_id\":\"e10\",\"target_id\":\"e9\",\"properties\":{}}]}",
+  "prompt_tokens": 1413,
+  "cached_tokens": 0,
+  "completion_tokens": 451,
+  "latency_ms": 3373,
+  "reported_cost_usd": 0.0020595,
+  "recorded_at": "2026-12-12T01:26:22.043841+00:00"
+}

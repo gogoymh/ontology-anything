@@ -1,0 +1,13 @@
+{
+  "key": "74d76068d24577b84f2fbab6027d3c36297bc383181d1596c1980735e7641c93",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6b7f89d590e5edb253abbe2d4931ca3f06aedb85ba7ee0e44ce7e65c4c808224",
+  "content": "Reasoning:\n- Entities: HarperCollins (Organization), Douglas Coupland (Person), Wired (Organization), Daniel (Person), Google (Organization).\n- Coreference: \"It\" in S2 refers to the novel Microserfs (not an entity type); \"it\" in S3 refers to the novel; \"narrator\" in S4 is Daniel; \"Coupland\" in S6 is Douglas Coupland.\n- Relations: Douglas Coupland is the author (not a schema relation for books, but he is a Person); Daniel is a character/narrator (Person).\n- Note: Microserfs, JPod, and Windows 95 are creative works/products and are excluded per schema instructions.\n\nOutput:\nE|Organization|HarperCollins\nE|Person|Douglas Coupland|Coupland\nE|Organization|Wired\nE|Person|Daniel\nE|Organization|Google",
+  "prompt_tokens": 1132,
+  "cached_tokens": 0,
+  "completion_tokens": 189,
+  "latency_ms": 2395,
+  "reported_cost_usd": 0.001133,
+  "recorded_at": "2026-12-11T23:49:05.882553+00:00"
+}

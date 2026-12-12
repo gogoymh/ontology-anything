@@ -1,0 +1,13 @@
+{
+  "key": "0a10aea3b31eaa40652389d1cd77b732611b7ed20a193297c0beefa852472335",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fb075b3935e1f65bd260430739a70f636462216df51b0f3803751b4fd183a31b",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"Organization\",\"name\":\"Lawson\",\"properties\":{},\"aliases\":[],\"evidence\":\"four piece British band Lawson\"},{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"British\",\"properties\":{},\"aliases\":[],\"evidence\":\"British\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Polydor Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"Polydor Records\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"John Shanks\",\"properties\":{},\"aliases\":[],\"evidence\":\"John Shanks\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Duck Blackwell\",\"properties\":{},\"aliases\":[],\"evidence\":\"Duck Blackwell\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Paddy Dalton\",\"properties\":{},\"aliases\":[],\"evidence\":\"Paddy Dalton\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Ki Fitzgerald\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ki Fitzgerald\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Carl Falk\",\"properties\":{},\"aliases\":[],\"evidence\":\"Carl Falk\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Rami Yacoub\",\"properties\":{},\"aliases\":[],\"evidence\":\"Rami Yacoub\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"B.o.B\",\"properties\":{},\"aliases\":[],\"evidence\":\"B.o.B\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"American\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"properties\":{}  }  ,{\"type\":\"CITIZEN_OF\",\"source_id\":\"e9\",\"target_id\":\"e10\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1386,
+  "cached_tokens": 0,
+  "completion_tokens": 369,
+  "latency_ms": 3138,
+  "reported_cost_usd": 0.0018,
+  "recorded_at": "2026-12-12T00:50:59.238184+00:00"
+}

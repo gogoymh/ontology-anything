@@ -1,0 +1,13 @@
+{
+  "key": "b0f980db9169a5bab5f59fea38ca0d5ebfe34b2131117e648e4a36371ab0c58d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e89e9ec1128bb07b98c18638c5daddeaecc44821e7734ae76811a0e354bc3f92",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Cessna 170\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cessna 170\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Cessna\",\"properties\":{},\"aliases\":[],\"evidence\":\"société américaine Cessna\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1467,
+  "cached_tokens": 0,
+  "completion_tokens": 95,
+  "latency_ms": 2019,
+  "reported_cost_usd": 0.0010185,
+  "recorded_at": "2026-12-12T01:58:47.084078+00:00"
+}

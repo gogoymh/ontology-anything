@@ -676,6 +676,8 @@ mod tests {
         );
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: SchemaMode::Strict,
                 extraction_strategy: "grounded_v17".to_string(),

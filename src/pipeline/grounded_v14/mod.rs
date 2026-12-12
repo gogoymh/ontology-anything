@@ -291,6 +291,8 @@ impl GroundedV14Strategy {
 
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: options.schema_mode,
                 extraction_strategy: NAME.to_string(),
@@ -369,6 +371,7 @@ impl GroundedV14Strategy {
                 decision::DiscourseMode::Coherent => unreachable!(),
             };
             let primary_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!(
                     "[{primary_ver}]\n{}",
@@ -481,6 +484,7 @@ impl GroundedV14Strategy {
                 )
             };
             let recall_req = CompletionRequest {
+                max_tokens: None,
                 modality: Modality::Text,
                 system_prompt: format!("[{prompt_ver}]\n{sys_prompt}"),
                 user_prompt: decision::recall_user_prompt(
@@ -720,6 +724,7 @@ impl GroundedV14Strategy {
                 }
                 if !listed_rels.is_empty() {
                     let critic_req = CompletionRequest {
+                        max_tokens: None,
                         modality: Modality::Text,
                         system_prompt: format!(
                             "[{}]\n{}",
@@ -772,6 +777,7 @@ impl GroundedV14Strategy {
                                     .unwrap_or(0.0);
                                 if drop_indices.contains(&ri) {
                                     ir.held.push(crate::ir::HeldFact {
+                                        detail: None,
                                         kind: "relation".to_string(),
                                         fact_type: rel.relation_type.clone(),
                                         name: format!("{} -> {}", rel.source_id, rel.target_id),

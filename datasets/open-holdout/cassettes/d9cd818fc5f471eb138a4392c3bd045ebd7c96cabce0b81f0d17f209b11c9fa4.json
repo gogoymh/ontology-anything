@@ -1,0 +1,13 @@
+{
+  "key": "d9cd818fc5f471eb138a4392c3bd045ebd7c96cabce0b81f0d17f209b11c9fa4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "566a983153246d197342d76a2db9214e1de6fd3e8d3d87c8041bfb56475bcac0",
+  "content": "Reasoning:\n- Entities: Frederick August Wenderoth (Person, aliases: F. A. Wenderoth, Wenderoth, he, his), German (Location), American (Location), Cassel (Location), Charles Christian Nahl (Person, alias: Nahl), Germany (Location), Paris (Location), Hugo Wilhelm Arthur Nahl (Person), US (Location), New York (Location), California (Location), Sacramento (Location), San Francisco (Location), Australia (Location), Philadelphia (Location), South Carolina (Location), Jesse Bolles (Person).\n- Frederick August Wenderoth: Born in Cassel, educated in Cassel, citizen of German/Germany and American/US.\n- Charles Christian Nahl: Educated in Cassel, citizen of Germany, moved to US/New York/California/Sacramento/San Francisco.\n- Geographic containment: Cassel WITHIN Germany; Paris WITHIN France (not mentioned, skip); New York, California, Sacramento, San Francisco, Philadelphia, South Carolina WITHIN US. Sacramento and San Francisco WITHIN California.\n\nOutput:\nE|Person|Frederick August Wenderoth|F. A. Wenderoth; Wenderoth\nE|Location|German\nE|Location|American\nE|Location|Cassel\nE|Person|Charles Christian Nahl|Nahl\nE|Location|Germany\nE|Location|Paris\nE|Person|Hugo Wilhelm Arthur Nahl\nE|Location|US\nE|Location|New York\nE|Location|California\nE|Location|Sacramento\nE|Location|San Francisco\nE|Location|Australia\nE|Location|Philadelphia\nE|Location|South Carolina\nE|Person|Jesse Bolles\nR|CITIZEN_OF|Frederick August Wenderoth|German\nR|CITIZEN_OF|Frederick August Wenderoth|American\nR|BORN_IN|Frederick August Wenderoth|Cassel\nR|EDUCATED_AT|Frederick August Wenderoth|Cassel\nR|WITHIN|Cassel|Germany\nR|WITHIN|Cassel|German\nR|CITIZEN_OF|Charles Christian Nahl|German\nR|EDUCATED_AT|Charles Christian Nahl|Cassel\nR|WITHIN|New York|US\nR|WITHIN|California|US\nR|WITHIN|Sacramento|California\nR|WITHIN|Sacramento|US\nR|WITHIN|San Francisco|California\nR|WITHIN|San Francisco|US\nR|WITHIN|Philadelphia|US\nR|WITHIN|South Carolina|US\nR|DIED_IN|Frederick August Wenderoth|Philadelphia",
+  "prompt_tokens": 1219,
+  "cached_tokens": 0,
+  "completion_tokens": 563,
+  "latency_ms": 5233,
+  "reported_cost_usd": 0.0022985,
+  "recorded_at": "2026-12-11T23:49:36.332118+00:00"
+}

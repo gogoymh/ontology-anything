@@ -19,7 +19,7 @@ pub struct EngineMetrics {
     pub total_latency_ms: AtomicU64,
     pub evidence_verified_total: AtomicU64,
     /// Indexed like `HeldReason::ALL`.
-    pub facts_held: [AtomicU64; 6],
+    pub facts_held: [AtomicU64; HeldReason::ALL.len()],
     /// deterministic, small, escalated.
     pub routes: [AtomicU64; 3],
     pub chunk_cache_hits: AtomicU64,

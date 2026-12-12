@@ -263,6 +263,14 @@ pub struct ExtractionMeta {
     /// Highest routing rung used: `deterministic`, `small` or `escalated`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub route: Option<String>,
+    /// Problems the run worked around or could not fix, in plain English (a chunk that
+    /// failed, a pivot table left unread). Empty for a clean run.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub warnings: Vec<String>,
+    /// True when part of the input could not be extracted (see `warnings` and the
+    /// `chunk_failed` held facts): the result is incomplete.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub partial: bool,
 }
 
 /// Why a candidate fact was withheld from the verified output.
@@ -276,16 +284,28 @@ pub enum HeldReason {
     EscalationCap,
     /// Broke the user's schema (missing required property, cardinality, constraint).
     SchemaViolation,
+    /// A part of the input whose extraction failed even after splitting it; the held
+    /// fact names its char range.
+    ChunkFailed,
+    /// The source states two incompatible facts (two CEOs of one company, two values of
+    /// one property); `detail` lists the candidates with their quotes.
+    Conflict,
+    /// Named only by a pronoun or a description (`she`, `the company`) that could not be
+    /// tied to a named entity.
+    UnresolvedReference,
 }
 
 impl HeldReason {
-    pub const ALL: [HeldReason; 6] = [
+    pub const ALL: [HeldReason; 9] = [
         HeldReason::EvidenceNotFound,
         HeldReason::TypeConflict,
         HeldReason::LowAgreement,
         HeldReason::InferredOnly,
         HeldReason::EscalationCap,
         HeldReason::SchemaViolation,
+        HeldReason::ChunkFailed,
+        HeldReason::Conflict,
+        HeldReason::UnresolvedReference,
     ];
 
     pub fn as_str(&self) -> &'static str {
@@ -296,6 +316,9 @@ impl HeldReason {
             HeldReason::InferredOnly => "inferred_only",
             HeldReason::EscalationCap => "escalation_cap",
             HeldReason::SchemaViolation => "schema_violation",
+            HeldReason::ChunkFailed => "chunk_failed",
+            HeldReason::Conflict => "conflict",
+            HeldReason::UnresolvedReference => "unresolved_reference",
         }
     }
 }
@@ -314,6 +337,10 @@ pub struct HeldFact {
     pub confidence: Option<f32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provenance: Option<Provenance>,
+    /// Extra facts about the hold: the competing candidates of a `conflict` with their
+    /// quotes, or the error of a `chunk_failed` part.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail: Option<Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -362,6 +389,61 @@ pub struct OntologyIR {
     /// Unverified candidates with the reason they were held back (grounded strategies only).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub held: Vec<HeldFact>,
+}
+
+/// Stable id of an entity: its type and its identity (schema key values, else its
+/// normalized name), hashed. The same entity gets the same id in every run and every
+/// document, and two different entities never share one by accident of extraction order.
+pub fn stable_entity_id(entity_type: &str, identity: &str) -> String {
+    let mut prefix: String = entity_type
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .flat_map(|c| c.to_lowercase())
+        .collect();
+    if prefix.is_empty() {
+        prefix.push('e');
+    }
+    let key: String = identity
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase();
+    let h = blake3::hash(format!("{entity_type}\u{0}{key}").as_bytes());
+    format!("{prefix}_{}", &h.to_hex()[..12])
+}
+
+/// Stable id of a relation from its type and its two ends' ids.
+pub fn stable_relation_id(relation_type: &str, source_id: &str, target_id: &str) -> String {
+    let h = blake3::hash(format!("{relation_type}\u{0}{source_id}\u{0}{target_id}").as_bytes());
+    format!("rel_{}", &h.to_hex()[..12])
+}
+
+/// The identity [`stable_entity_id`] hashes: the values of the type's schema keys other
+/// than `name` (`contract_id=C-1001`), else the display name, else the current id.
+pub fn entity_identity(schema: &OntologySchema, e: &Entity) -> String {
+    let keys: Vec<String> = schema
+        .entity_types
+        .iter()
+        .find(|t| t.name == e.entity_type)
+        .map(|t| {
+            t.keys
+                .iter()
+                .filter(|k| k.as_str() != "name")
+                .filter_map(|k| {
+                    let v = e.properties.get(k)?;
+                    let v = v
+                        .as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| v.to_string());
+                    Some(format!("{k}={v}"))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    if !keys.is_empty() {
+        return keys.join("|");
+    }
+    e.display_name().unwrap_or_else(|| e.id.clone())
 }
 
 fn add_opt<T: std::ops::Add<Output = T> + Copy>(a: Option<T>, b: Option<T>) -> Option<T> {
@@ -500,6 +582,8 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         if rank(&ir.meta.route) > rank(&m.route) {
             m.route = ir.meta.route;
         }
+        m.partial |= ir.meta.partial;
+        m.warnings.extend(ir.meta.warnings);
         if base.source.summary.is_none() {
             base.source.summary = ir.source.summary;
         }

@@ -1,0 +1,13 @@
+{
+  "key": "9dc63e31c167f0a606e2727ed20dd6d51cc3f980d87c2c7fc88164b7ed6f570c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6924cb93c57cfafb6b11f31e1568a0854601cb9945f481b3ea52874d49934bf7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Northern Territory Force\",\"properties\":{},\"aliases\":[\"12th Division\"],\"evidence\":\"Northern Territory Force was an Australian Army force responsible for protecting the Northern Territory during World War II.\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Australian Army\",\"properties\":{},\"aliases\":[],\"evidence\":\"Northern Territory Force was an Australian Army force\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Northern Territory\",\"properties\":{},\"aliases\":[],\"evidence\":\"responsible for protecting the Northern Territory\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Darwin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Most units assigned to the Northern Territory Force were based near Darwin\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Australian Army units were rotated through northern Australia\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"7th Military District\",\"properties\":{},\"aliases\":[],\"evidence\":\"it was converted back to the 7th Military District.\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"CONTAINS\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1385,
+  "cached_tokens": 0,
+  "completion_tokens": 321,
+  "latency_ms": 3129,
+  "reported_cost_usd": 0.0016555,
+  "recorded_at": "2026-12-12T02:07:09.456033+00:00"
+}

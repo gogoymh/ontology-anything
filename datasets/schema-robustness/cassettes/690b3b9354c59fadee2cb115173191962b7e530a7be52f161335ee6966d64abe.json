@@ -1,0 +1,13 @@
+{
+  "key": "690b3b9354c59fadee2cb115173191962b7e530a7be52f161335ee6966d64abe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c0619d4fd897d4aca1cc383df0fc376fbb0965ec57cc34cb1e1c1c738431a823",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"Discovery Institute\",\"properties\":{},\"aliases\":[],\"evidence\":\"Discovery Institute\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"U.S.\"],\"evidence\":\"United States\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"John E. Jones III\",\"properties\":{},\"aliases\":[],\"evidence\":\"John E. Jones III\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Dover Area School District\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dover Area School District\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Discovery Institute, a fundamentalist Christian and politically conservative think tank based in the United States.\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Dover Area School District trial in which U.S. District Judge John E. Jones III\"}]}",
+  "prompt_tokens": 1733,
+  "cached_tokens": 0,
+  "completion_tokens": 212,
+  "latency_ms": 67726,
+  "reported_cost_usd": 0.0015025,
+  "recorded_at": "2026-12-12T02:08:41.353438+00:00"
+}

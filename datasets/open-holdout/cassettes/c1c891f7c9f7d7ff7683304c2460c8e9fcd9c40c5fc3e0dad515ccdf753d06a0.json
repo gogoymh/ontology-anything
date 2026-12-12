@@ -1,0 +1,13 @@
+{
+  "key": "c1c891f7c9f7d7ff7683304c2460c8e9fcd9c40c5fc3e0dad515ccdf753d06a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "827fdaf3f8d4ae4a3dc62e426ab6d1342d82edb7a45f658efa1168ac62e2b490",
+  "content": "Reasoning: '박 회장'에서 직함 '회장'을 제거하여 '박' 추출; '손경식 전 회장'에서 직함 '전 회장'을 제거하여 '손경식' 추출.\nOutput:\nE|Person|박\nE|Person|손경식",
+  "prompt_tokens": 771,
+  "cached_tokens": 0,
+  "completion_tokens": 66,
+  "latency_ms": 1695,
+  "reported_cost_usd": 0.0005835,
+  "recorded_at": "2026-12-11T23:50:40.203667+00:00"
+}

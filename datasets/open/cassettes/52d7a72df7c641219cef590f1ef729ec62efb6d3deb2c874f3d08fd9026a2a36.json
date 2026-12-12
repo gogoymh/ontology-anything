@@ -1,0 +1,13 @@
+{
+  "key": "52d7a72df7c641219cef590f1ef729ec62efb6d3deb2c874f3d08fd9026a2a36",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3b43603591d0317920ab4918e2e71d0810fbc696fed8e4f1608abcbbdc4e5850",
+  "content": "Reasoning: Cape Town Opera is located in South Africa. Welsh National Opera, NorrlandsOperan, and Deutsche Oper Berlin are organizations. Wales Millennium Centre, Royal Festival Hall, and Edinburgh Festival Theatre are venues (Organizations) located in specific cities/countries, but their locations are not explicitly stated in this sentence.\n\nOutput:\nE|Location|South Africa\nE|Organization|Cape Town Opera\nE|Organization|Welsh National Opera\nE|Organization|NorrlandsOperan\nE|Organization|Deutsche Oper Berlin\nE|Organization|Wales Millennium Centre\nE|Organization|Royal Festival Hall\nE|Organization|Edinburgh Festival Theatre\nR|LOCATED_IN|Cape Town Opera|South Africa",
+  "prompt_tokens": 991,
+  "cached_tokens": 0,
+  "completion_tokens": 147,
+  "latency_ms": 1978,
+  "reported_cost_usd": 0.0009365,
+  "recorded_at": "2026-12-10T12:10:36.334539+00:00"
+}

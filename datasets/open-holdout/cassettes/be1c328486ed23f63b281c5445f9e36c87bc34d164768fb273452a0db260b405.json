@@ -1,0 +1,13 @@
+{
+  "key": "be1c328486ed23f63b281c5445f9e36c87bc34d164768fb273452a0db260b405",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "87847a96ea597aff59a75b6957d0c5eaae656384445b274b2cd8b965da0b0510",
+  "content": "E|e1|Person|Jane Livingston|s1,s2,s3,s5,s6,s7,s8,s9,s10,s11,s12|alias=Livingston\nE|e2|Location|American|s1\nE|e3|Person|Marcia Tucker|s2\nE|e4|Person|Bruce Nauman|s2\nE|e5|Organization|National Geographic|s3\nE|e6|Person|John Beardsley|s3\nE|e7|Person|John Alexander|s5\nE|e8|Organization|Smithsonian|s5\nE|e9|Organization|Los Angeles County Museum of Art|s6\nE|e10|Person|Richard Diebenkorn|s7,s12\nE|e11|Organization|Corcoran Gallery of Art|s8|alias=Corcoran\nE|e12|Person|Robert Mapplethorpe|s8\nE|e13|Organization|National Endowment for the Arts|s10|alias=NEA\nR|CITIZEN_OF|e1|e2|s1\nR|WORKS_FOR|e1|e8|s5\nR|WORKS_FOR|e1|e9|s6\nR|WORKS_FOR|e1|e11|s8\nR|WORKS_FOR|e6|e11|s3,s8",
+  "prompt_tokens": 1786,
+  "cached_tokens": 0,
+  "completion_tokens": 323,
+  "latency_ms": 2727,
+  "reported_cost_usd": 0.001862,
+  "recorded_at": "2026-12-11T23:49:08.402956+00:00"
+}

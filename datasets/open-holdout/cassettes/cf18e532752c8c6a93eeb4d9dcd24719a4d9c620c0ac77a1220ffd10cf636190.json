@@ -1,0 +1,13 @@
+{
+  "key": "cf18e532752c8c6a93eeb4d9dcd24719a4d9c620c0ac77a1220ffd10cf636190",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "ba053058cbbd69bb0992df79aa27ceb1a8385be3aa0e23d65320f2d7b3c4b50f",
+  "content": "Reasoning:\n- Entities: Pantabangan – Carranglan Watershed Forest Reserve (Location), Pampanga River (Location), Nueva Ecija (Location), Philippines (Location), Sierra Madre (Location), Caraballo Mountains (Location; Caraballo), Aurora (Location), Nueva Vizcaya (Location), Pantabangan Lake (Location), Pantabangan Dam (Organization), Pantabangan River (Location), Carranglan River (Location), Pantabangan (Location), Central Luzon (Location).\n- Geographic containment: Nueva Ecija, Aurora, Nueva Vizcaya, and Central Luzon are WITHIN Philippines. Pantabangan is WITHIN Nueva Ecija and Philippines.\n- River/Dam locations: Pantabangan Dam is LOCATED_IN Pantabangan, Nueva Ecija, and Philippines.\n- The Forest Reserve (It) is LOCATED_IN Nueva Ecija, Philippines, Aurora, Nueva Vizcaya, and Central Luzon.\n\nOutput:\nE|Location|Pantabangan – Carranglan Watershed Forest Reserve\nE|Location|Pampanga River\nE|Location|Nueva Ecija\nE|Location|Philippines\nE|Location|Sierra Madre\nE|Location|Caraballo Mountains; Caraballo\nE|Location|Aurora\nE|Location|Nueva Vizcaya\nE|Location|Pantabangan Lake\nE|Organization|Pantabangan Dam\nE|Location|Pantabangan River\nE|Location|Carranglan River\nE|Location|Pantabangan\nE|Location|Central Luzon\nR|WITHIN|Nueva Ecija|Philippines\nR|WITHIN|Aurora|Philippines\nR|WITHIN|Nueva Vizcaya|Philippines\nR|WITHIN|Central Luzon|Philippines\nR|WITHIN|Pantabangan|Nueva Ecija\nR|WITHIN|Pantabangan|Philippines\nR|WITHIN|Pantabangan – Carranglan Watershed Forest Reserve|Nueva Ecija\nR|WITHIN|Pantabangan – Carranglan Watershed Forest Reserve|Philippines\nR|WITHIN|Pantabangan – Carranglan Watershed Forest Reserve|Aurora\nR|WITHIN|Pantabangan – Carranglan Watershed Forest Reserve|Nueva Vizcaya\nR|WITHIN|Pantabangan – Carranglan Watershed Forest Reserve|Central Luzon\nR|LOCATED_IN|Pantabangan Dam|Pantabangan\nR|LOCATED_IN|Pantabangan Dam|Nueva Ecija\nR|LOCATED_IN|Pantabangan Dam|Philippines",
+  "prompt_tokens": 1116,
+  "cached_tokens": 0,
+  "completion_tokens": 519,
+  "latency_ms": 3633,
+  "reported_cost_usd": 0.002115,
+  "recorded_at": "2026-12-11T23:47:48.404013+00:00"
+}

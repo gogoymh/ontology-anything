@@ -1,0 +1,13 @@
+{
+  "key": "8c0d0b74a3aa2639c0e8461761297fdd0570ec8549d36ca6a5e256fb4c798dfd",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "8cb5d575c2fecae34993939adbb8e2c9cd070b0cbb33a3c4666e7afc656d8263",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Netherlands\",\"properties\":{},\"aliases\":[\"Dutch\"],\"evidence\":\"the Dutch entry in the Eurovision Song Contest 2006\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Treble\",\"properties\":{},\"aliases\":[],\"evidence\":\"performed predominantly in an imaginary language but with some words in English by Treble\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Belgium\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium having entered Sanomi by Urban Trad\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Urban Trad\",\"properties\":{},\"aliases\":[],\"evidence\":\"Belgium having entered Sanomi by Urban Trad\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"BBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"BBC commentary referred to the song as \\\"Amamdangda\\\"\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Caroline Hoffman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Caroline Hoffman was not the mother of the two van Dijk sisters\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Edsilia Rombley\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dutch representative at the 2007 Contest by Edsilia Rombley\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"the Dutch entry in the Eurovision Song Contest 2006, performed... by Treble\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Belgium having entered Sanomi by Urban Trad\"},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"evidence\":\"Dutch representative at the 2007 Contest by Edsilia Rombley\"}]}",
+  "prompt_tokens": 1490,
+  "cached_tokens": 0,
+  "completion_tokens": 377,
+  "latency_ms": 3173,
+  "reported_cost_usd": 0.001876,
+  "recorded_at": "2026-12-12T01:38:44.972463+00:00"
+}

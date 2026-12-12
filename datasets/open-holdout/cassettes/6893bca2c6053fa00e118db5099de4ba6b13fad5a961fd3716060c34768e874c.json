@@ -1,0 +1,13 @@
+{
+  "key": "6893bca2c6053fa00e118db5099de4ba6b13fad5a961fd3716060c34768e874c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "21733cdb40f3cd25820b1ea3a31824b876deb182dc554e7f3a88479d631d7165",
+  "content": "Reasoning: Sharon (Ariel Sharon) is a Person. Likud, Labor, Meimad, Degel HaTorah, and United Torah Judaism are Organizations. The sentence explicitly states Likud, Labor, and Meimad were included in the national unity government (a coalition/organization), and Degel HaTorah is a constituent party of United Torah Judaism.\n\nOutput:\nE|Person|Sharon\nE|Organization|Likud\nE|Organization|Labor\nE|Organization|Meimad\nE|Organization|Degel HaTorah\nE|Organization|United Torah Judaism\nR|WORKS_FOR|Sharon|Likud\nR|SUBSIDIARY_OF|Degel HaTorah|United Torah Judaism",
+  "prompt_tokens": 1003,
+  "cached_tokens": 0,
+  "completion_tokens": 153,
+  "latency_ms": 1854,
+  "reported_cost_usd": 0.0009605,
+  "recorded_at": "2026-12-11T23:51:22.654068+00:00"
+}

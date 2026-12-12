@@ -1,0 +1,13 @@
+{
+  "key": "fa659a0cc06f6395faeb192890a0d3689cb8749921291a11f750adf592c4147d",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c3784daec18f011daab62eac80127e766bb1700422881ca03e500162ab88b0aa",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Vladimir Mitrofanovich Orlov\",\"properties\":{},\"aliases\":[\"Orlov\"],\"evidence\":\"Vladimir Mitrofanovich Orlov () (July 15, 1895-July 28, 1938) was a Russian military leader\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kherson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Orlov was born in Kherson\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"St Petersburg University\",\"properties\":{},\"aliases\":[],\"evidence\":\"initially studied in the Legal faculty of St Petersburg University\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"Soviet Naval Forces\",\"properties\":{},\"aliases\":[\"Soviet Navy\"],\"evidence\":\"Commander-in-Chief of the Soviet Naval Forces\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Baltic Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"He joined the Baltic Fleet in 1916\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Petrograd\",\"properties\":{},\"aliases\":[],\"evidence\":\"defence of Petrograd\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Black Sea Fleet\",\"properties\":{},\"aliases\":[],\"evidence\":\"he commanded the Black Sea Fleet\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"Nikolai Yudenich\",\"properties\":{},\"aliases\":[],\"evidence\":\"white General Nikolai Yudenich\"}],\"relations\":[{\"type\":\"BORN_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}} ,{\"type\":\"EDUCATED_AT\",\"source_id\":\"e1\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e7\",\"properties\":{}}]}",
+  "prompt_tokens": 1349,
+  "cached_tokens": 0,
+  "completion_tokens": 433,
+  "latency_ms": 3524,
+  "reported_cost_usd": 0.0019735,
+  "recorded_at": "2026-12-12T01:38:33.415132+00:00"
+}

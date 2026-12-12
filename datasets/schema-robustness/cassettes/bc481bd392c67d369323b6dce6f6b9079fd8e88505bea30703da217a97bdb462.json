@@ -1,0 +1,13 @@
+{
+  "key": "bc481bd392c67d369323b6dce6f6b9079fd8e88505bea30703da217a97bdb462",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c40671a929b4fd49793cd554837e9a026515d31b8105e03857831cadbc92a1c7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"멜리사 멘체스터\",\"properties\":{},\"aliases\":[],\"evidence\":\"멜리사 멘체스터\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"경찰\",\"properties\":{},\"aliases\":[],\"evidence\":\"경찰\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"새누리당\",\"properties\":{},\"aliases\":[],\"evidence\":\"새누리당\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"박근혜\",\"properties\":{},\"aliases\":[],\"evidence\":\"박근혜\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"스타뎀\",\"properties\":{},\"aliases\":[],\"evidence\":\"스타뎀\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"김상석\",\"properties\":{},\"aliases\":[],\"evidence\":\"김상석\"}],\"relations\":[{\"type\":\"소속\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"새누리당 박근혜 후보\"}]}",
+  "prompt_tokens": 1410,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 2322,
+  "reported_cost_usd": 0.001356,
+  "recorded_at": "2026-12-12T01:21:29.144918+00:00"
+}

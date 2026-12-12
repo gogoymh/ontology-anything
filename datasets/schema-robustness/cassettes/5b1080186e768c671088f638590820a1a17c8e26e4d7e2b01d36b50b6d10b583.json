@@ -1,0 +1,13 @@
+{
+  "key": "5b1080186e768c671088f638590820a1a17c8e26e4d7e2b01d36b50b6d10b583",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cd38a5980fad2eea3f65d0f0e8dc87ff24758f6b2607fdd78f0043d054bd6012",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Nikon D1\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nikon D1\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Nikon\",\"properties\":{},\"aliases\":[],\"evidence\":\"japanischen Herstellers Nikon\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Japan\",\"properties\":{},\"aliases\":[],\"evidence\":\"japanischen\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1476,
+  "cached_tokens": 0,
+  "completion_tokens": 115,
+  "latency_ms": 63688,
+  "reported_cost_usd": 0.001083,
+  "recorded_at": "2026-12-12T01:56:33.452576+00:00"
+}

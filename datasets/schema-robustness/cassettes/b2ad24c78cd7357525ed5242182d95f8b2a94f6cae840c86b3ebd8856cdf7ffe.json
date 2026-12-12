@@ -1,0 +1,13 @@
+{
+  "key": "b2ad24c78cd7357525ed5242182d95f8b2a94f6cae840c86b3ebd8856cdf7ffe",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b79236923e78d2a9955d97799145595e753ef51b2cd693eafd1c8de6d6e207d6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"grupo australiano de rock INXS\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"La canción fue escrita por Michael Hutchence ... del grupo ... INXS\"},{\"type\":\"MEMBER_OF\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"La canción fue escrita por ... Andrew Farriss ... del grupo ... INXS\"}]}",
+  "prompt_tokens": 1290,
+  "cached_tokens": 0,
+  "completion_tokens": 234,
+  "latency_ms": 2799,
+  "reported_cost_usd": 0.001347,
+  "recorded_at": "2026-12-12T01:13:01.390116+00:00"
+}

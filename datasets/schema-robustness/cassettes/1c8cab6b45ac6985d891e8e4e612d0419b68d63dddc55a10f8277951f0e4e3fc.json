@@ -1,0 +1,13 @@
+{
+  "key": "1c8cab6b45ac6985d891e8e4e612d0419b68d63dddc55a10f8277951f0e4e3fc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4c06c5b5f7ac2ca8a4a6302a392d5e7aee2cb89d7ec6d31f4dea6dcd06253868",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Bear Valley Springs\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Kern County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is a guarded-gate community in Kern County, California, United States.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Tehachapi Mountains\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bear Valley Springs is in the Tehachapi Mountains\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"United States Census Bureau\",\"properties\":{},\"aliases\":[],\"evidence\":\"the United States Census Bureau has defined Bear Valley Springs as a census-designated place (CDP).\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  },{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"properties\":{}  },{\"type\":\"LOCATED_IN\",\"source_id\":\"e6\",\"target_id\":\"e4\",\"properties\":{}  }]}",
+  "prompt_tokens": 1238,
+  "cached_tokens": 0,
+  "completion_tokens": 379,
+  "latency_ms": 2382,
+  "reported_cost_usd": 0.001756,
+  "recorded_at": "2026-12-12T01:38:39.353914+00:00"
+}

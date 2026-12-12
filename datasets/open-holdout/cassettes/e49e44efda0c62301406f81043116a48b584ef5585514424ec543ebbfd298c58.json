@@ -1,0 +1,13 @@
+{
+  "key": "e49e44efda0c62301406f81043116a48b584ef5585514424ec543ebbfd298c58",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "54ab8176ee515251fdfbbafa37702a85eb37ecdb7854c56dbac793e0a2a6487d",
+  "content": "E|e1|Location|Isa|s1,s2,s5\nE|e2|Location|Sokoto|s1,s2\nE|e3|Location|Nigeria|s1\nE|e4|Location|Shinkafi|s2\nE|e5|Location|Zamfara State|s2\nE|e6|Location|goronyo|s2\nE|e7|Location|Sabon Birni|s2\nE|e8|Location|Republic of Niger|s2\nE|e9|Location|Turba|s5\nE|e10|Location|Bafarawa|s5\nE|e11|Location|Sokoto State|s5\nE|e12|Person|Attahiru Bafarawa|s5\nE|e13|Location|Gobir|s6\nE|e14|Location|Gobirawa|s6\nE|e15|Location|Fulani|s6\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WITHIN|e4|e5|s2\nR|WITHIN|e6|e2|s2\nR|WITHIN|e7|e2|s2\nR|WITHIN|e9|e1|s5\nR|WITHIN|e10|e1|s5\nR|BORN_IN|e12|e10|s5\nR|WITHIN|e11|e3|s5",
+  "prompt_tokens": 1616,
+  "cached_tokens": 0,
+  "completion_tokens": 355,
+  "latency_ms": 2617,
+  "reported_cost_usd": 0.001873,
+  "recorded_at": "2026-12-11T23:47:16.577388+00:00"
+}

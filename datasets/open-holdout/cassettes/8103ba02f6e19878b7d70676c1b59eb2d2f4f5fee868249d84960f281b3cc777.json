@@ -1,0 +1,13 @@
+{
+  "key": "8103ba02f6e19878b7d70676c1b59eb2d2f4f5fee868249d84960f281b3cc777",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "60ad4e5fdd8ff58f284f22cff0f62dc817036c398f6cd55acbc644f3fb9d9803",
+  "content": "E|e1|Location|Gambier Island|s1,s4,s7\nE|e2|Location|Howe Sound|s1,s8\nE|e3|Location|Vancouver|s1\nE|e4|Location|British Columbia|s1,s7\nE|e5|Location|Horseshoe Bay|s2\nE|e6|Location|West Vancouver|s2\nE|e7|Location|Bowen Island|s3\nE|e8|Organization|B.C. Ferries|s4,s5\nE|e9|Organization|Islands Trust|s7\nE|e10|Location|Keats Island|s8\nE|e11|Location|Anvil Island|s8\nR|WITHIN|e1|e2|s1\nR|WITHIN|e2|e4|s1\nR|WITHIN|e3|e4|s1\nR|WITHIN|e5|e6|s2\nR|WITHIN|e6|e4|s1,s2\nR|WITHIN|e7|e2|s1,s3\nR|LOCATED_IN|e9|e4|s7\nR|WITHIN|e10|e2|s8\nR|WITHIN|e11|e2|s8",
+  "prompt_tokens": 1583,
+  "cached_tokens": 0,
+  "completion_tokens": 306,
+  "latency_ms": 2335,
+  "reported_cost_usd": 0.0017095,
+  "recorded_at": "2026-12-11T23:46:53.540984+00:00"
+}

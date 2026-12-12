@@ -1,0 +1,13 @@
+{
+  "key": "d9946706a85bb89b476761ed8da999d0a8c9c6d956b60b9678392752bee173f9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "df028b61b41ee6731c83aea677b1462414f74bf4bd673f7626b6fc4d9b038867",
+  "content": "Reasoning:\n- Entities: American (Location/demonym), Poison (Organization), US (Location), UK (Location), Australian (Location/demonym), James Kimo Maano (Person), Bret Michaels (Person; Michaels).\n- Coreference: \"the band\" in S4 refers to Poison; \"Michaels\" in S6-S9 refers to Bret Michaels.\n- Relations: Poison is an American band (LOCATED_IN American); Bret Michaels is a member of Poison (WORKS_FOR Poison); Bret Michaels is American (CITIZEN_OF American); James Kimo Maano is a friend of Bret Michaels.\n\nOutput:\nE|Location|American\nE|Organization|Poison\nE|Location|US\nE|Location|UK\nE|Location|Australian\nE|Person|James Kimo Maano\nE|Person|Bret Michaels; Michaels\nR|LOCATED_IN|Poison|American\nR|WORKS_FOR|Bret Michaels|Poison\nR|CITIZEN_OF|Bret Michaels|American\nR|CITIZEN_OF|James Kimo Maano|American",
+  "prompt_tokens": 1225,
+  "cached_tokens": 0,
+  "completion_tokens": 239,
+  "latency_ms": 2511,
+  "reported_cost_usd": 0.0013295,
+  "recorded_at": "2026-12-11T23:47:22.983496+00:00"
+}

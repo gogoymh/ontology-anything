@@ -1,0 +1,7 @@
+@prefix : <http://example.org/biz#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+:Person a owl:Class .
+:Company a owl:Class .
+:Manager a owl:Class ; rdfs:subClassOf :Person .
+:worksFor a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Company .

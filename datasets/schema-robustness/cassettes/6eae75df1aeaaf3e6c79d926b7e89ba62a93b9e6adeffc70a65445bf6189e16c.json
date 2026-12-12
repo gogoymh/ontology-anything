@@ -1,0 +1,13 @@
+{
+  "key": "6eae75df1aeaaf3e6c79d926b7e89ba62a93b9e6adeffc70a65445bf6189e16c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1f818b5dd03118a6ba685f5071728f62d114249d63e4941eb2a1b5c5d049b48f",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Queensland\",\"properties\":{},\"aliases\":[],\"evidence\":\"Queensland's Gold Coast\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Gold Coast\",\"properties\":{},\"aliases\":[],\"evidence\":\"Gold Coast\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Baez\",\"properties\":{},\"aliases\":[\"Joan Baez\"],\"evidence\":\"Baez again parted ways with a record label\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"CBS Records\",\"properties\":{},\"aliases\":[],\"evidence\":\"she moved to CBS Records\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"New York\",\"properties\":{},\"aliases\":[],\"evidence\":\"New York\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"San Francisco\",\"properties\":{},\"aliases\":[],\"evidence\":\"San Francisco\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"Fillmore East\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fillmore East in New York\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Fillmore West\",\"properties\":{},\"aliases\":[],\"evidence\":\"Fillmore West in San Francisco\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"U.S.\",\"properties\":{},\"aliases\":[\"United States\"],\"evidence\":\"U.S.\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}  }  ,{\"type\":\"WORKS_FOR\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"properties\":{}  }  ,{\"type\":\"LOCATED_IN\",\"source_id\":\"e7\",\"target_id\":\"e5\",\"properties\":{}  }  ,{\"type\":\"LOCATED_IN\",\"source_id\":\"e8\",\"target_id\":\"e6\",\"properties\":{}  }  ]}",
+  "prompt_tokens": 1524,
+  "cached_tokens": 0,
+  "completion_tokens": 383,
+  "latency_ms": 64621,
+  "reported_cost_usd": 0.001911,
+  "recorded_at": "2026-12-12T01:00:36.289691+00:00"
+}

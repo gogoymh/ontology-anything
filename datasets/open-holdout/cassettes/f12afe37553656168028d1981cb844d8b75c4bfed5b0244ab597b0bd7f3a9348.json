@@ -1,0 +1,13 @@
+{
+  "key": "f12afe37553656168028d1981cb844d8b75c4bfed5b0244ab597b0bd7f3a9348",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7c276f0624ae91159d96768f66b6098ff79f5bb8fdbf9be0fb7f58de9c36d94a",
+  "content": "Reasoning:\nNature Research is the parent organization. The specialized journals (Nature Neuroscience, Nature Biotechnology, etc.) are sub-units or divisions of Nature Research.\n\nOutput:\nE|Organization|Nature Research\nE|Organization|Nature Neuroscience\nE|Organization|Nature Biotechnology\nE|Organization|Nature Methods\nE|Organization|Nature Clinical Practice\nE|Organization|Nature Structural & Molecular Biology\nE|Organization|Nature Chemistry\nE|Organization|Nature Reviews\nR|SUBSIDIARY_OF|Nature Neuroscience|Nature Research\nR|SUBSIDIARY_OF|Nature Biotechnology|Nature Research\nR|SUBSIDIARY_OF|Nature Methods|Nature Research\nR|SUBSIDIARY_OF|Nature Clinical Practice|Nature Research\nR|SUBSIDIARY_OF|Nature Structural & Molecular Biology|Nature Research\nR|SUBSIDIARY_OF|Nature Chemistry|Nature Research\nR|SUBSIDIARY_OF|Nature Reviews|Nature Research",
+  "prompt_tokens": 985,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 1924,
+  "reported_cost_usd": 0.0010865,
+  "recorded_at": "2026-12-11T23:51:52.539578+00:00"
+}

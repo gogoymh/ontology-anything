@@ -1,0 +1,13 @@
+{
+  "key": "6d45dbfdb778700547d6a6b33e9809db0bb03421f5c0539782d9d4c04792da78",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a1bada1de6e922945c2e66e39f0c1ca31d9bad3168343bfa5ce1ddbb40562897",
+  "content": "Reasoning:\nÇubuklu is a location in Turkey. Philadelphia is a location in Pennsylvania, which is in the U.S. Marianna Török de Szendrö (also known as Zübeyde Cavidan Hanım) is the person. Hungary is a location.\n\nOutput:\nE|Location|Çubuklu\nE|Location|Turkey\nE|Location|Hungary\nE|Person|Marianna Török de Szendrö\nE|Person|Zübeyde Cavidan Hanım\nE|Location|Philadelphia\nE|Location|Pennsylvania\nE|Location|U.S.\nR|WITHIN|Çubuklu|Turkey\nR|WITHIN|Philadelphia|Pennsylvania\nR|WITHIN|Pennsylvania|U.S.",
+  "prompt_tokens": 1006,
+  "cached_tokens": 0,
+  "completion_tokens": 164,
+  "latency_ms": 1755,
+  "reported_cost_usd": 0.000995,
+  "recorded_at": "2026-12-11T23:51:22.341244+00:00"
+}

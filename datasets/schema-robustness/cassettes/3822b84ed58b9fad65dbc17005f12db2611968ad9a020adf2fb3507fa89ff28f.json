@@ -1,0 +1,13 @@
+{
+  "key": "3822b84ed58b9fad65dbc17005f12db2611968ad9a020adf2fb3507fa89ff28f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "d056c9f0d248bb5bb76cd35e9e53cc41b7cb9a76b386260dc3adba7b5377be2c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Canada\",\"properties\":{},\"aliases\":[],\"evidence\":\"Among the longest rivers of Canada\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"flow into the United States\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Ruth Patrick\",\"properties\":{},\"aliases\":[],\"evidence\":\"Biologist and author Ruth Patrick\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1618,
+  "cached_tokens": 0,
+  "completion_tokens": 118,
+  "latency_ms": 1608,
+  "reported_cost_usd": 0.001163,
+  "recorded_at": "2026-12-12T00:51:00.846919+00:00"
+}

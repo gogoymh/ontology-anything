@@ -1,0 +1,13 @@
+{
+  "key": "6467cfea29abc48bdab71bdcd45da219d298fbaf32aa5af3b33146c04dbc5716",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7faf85ca2f3874391bd2323cd3cefbfee51da03e8bccaef80c09d4c98e06b340",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"John Galsworthy\",\"properties\":{},\"aliases\":[],\"evidence\":\"English author John Galsworthy\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"English\",\"properties\":{},\"aliases\":[],\"evidence\":\"English author\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Ansgar\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ansgar was later declared Patron of Scandinavia\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"Sweden\",\"properties\":{},\"aliases\":[],\"evidence\":\"missionary in Sweden\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Scandinavia\",\"properties\":{},\"aliases\":[],\"evidence\":\"Patron of Scandinavia\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"Dickens\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dickens moved into Tavistock House\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Tavistock House\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dickens moved into Tavistock House\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Truffaut\",\"properties\":{},\"aliases\":[],\"evidence\":\"Truffaut is admired among other filmmakers\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Haruki Murakami\",\"properties\":{},\"aliases\":[],\"evidence\":\"novelist Haruki Murakami\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"English author John Galsworthy\"},{\"type\":\"소재지\",\"source_id\":\"e6\",\"target_id\":\"e7\",\"evidence\":\"Dickens moved into Tavistock House\"}]}",
+  "prompt_tokens": 1467,
+  "cached_tokens": 0,
+  "completion_tokens": 346,
+  "latency_ms": 3373,
+  "reported_cost_usd": 0.0017715,
+  "recorded_at": "2026-12-12T01:24:05.442229+00:00"
+}

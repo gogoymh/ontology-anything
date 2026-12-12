@@ -1,0 +1,13 @@
+{
+  "key": "bca7a8d7d6d5fa22c02551d229514a9ee999f8d1dc1c9ba6aa5a26177429e096",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "47e6b9af2cf16f23cd3c5e3215ebd384357d7e7c8d4efc05fc412d2f3e4e70b4",
+  "content": "Reasoning:\n- Entities: Edward Rowan Finnegan (Person), U.S. (Location), Illinois (Location), Chicago (Location), Loyola University Chicago (Organization), DePaul University School of Law (Organization), Cook County (Location), Democratic (Organization), Congress (Organization), Sidney Yates (Person), United States Senate (Organization), Circuit Court of Cook County (Organization).\n- Coreference: \"Finnegan\" and \"He\" refer to Edward Rowan Finnegan. \"Yates\" refers to Sidney Yates.\n- Geographic containment: Chicago is WITHIN Illinois and U.S.; Cook County is WITHIN Illinois and U.S.; Illinois is WITHIN U.S.\n- Employment/Education: Finnegan was EDUCATED_AT Loyola University Chicago and DePaul University School of Law; he WORKS_FOR Congress, Democratic (party), and Circuit Court of Cook County. Sidney Yates WORKS_FOR Congress and Democratic (party).\n\nOutput:\nE|Person|Edward Rowan Finnegan; Finnegan\nE|Location|U.S.\nE|Location|Illinois\nE|Location|Chicago\nE|Organization|Loyola University Chicago\nE|Organization|DePaul University School of Law\nE|Location|Cook County\nE|Organization|Democratic; Democrat\nE|Organization|Congress\nE|Person|Sidney Yates; Yates\nE|Organization|United States Senate\nE|Organization|Circuit Court of Cook County\nR|CITIZEN_OF|Edward Rowan Finnegan|U.S.\nR|BORN_IN|Edward Rowan Finnegan|Chicago\nR|WITHIN|Chicago|Illinois\nR|WITHIN|Chicago|U.S.\nR|WITHIN|Illinois|U.S.\nR|WITHIN|Cook County|Illinois\nR|WITHIN|Cook County|U.S.\nR|EDUCATED_AT|Edward Rowan Finnegan|Loyola University Chicago\nR|EDUCATED_AT|Edward Rowan Finnegan|DePaul University School of Law\nR|LOCATED_IN|Loyola University Chicago|Chicago\nR|LOCATED_IN|Loyola University Chicago|Illinois\nR|LOCATED_IN|DePaul University School of Law|Chicago\nR|LOCATED_IN|DePaul University School of Law|Illinois\nR|WORKS_FOR|Edward Rowan Finnegan|Congress\nR|WORKS_FOR|Edward Rowan Finnegan|Democratic\nR|WORKS_FOR|Edward Rowan Finnegan|Circuit Court of Cook County\nR|LOCATED_IN|Circuit Court of Cook County|Cook County\nR|CITIZEN_OF|Sidney Yates|U.S.\nR|WORKS_FOR|Sidney Yates|Congress\nR|WORKS_FOR|Sidney Yates|Democratic\nR|WORKS_FOR|Sidney Yates|United States Senate\nR|LOCATED_IN|United States Senate|U.S.\nR|DIED_IN|Edward Rowan Finnegan|U.S.",
+  "prompt_tokens": 1302,
+  "cached_tokens": 0,
+  "completion_tokens": 638,
+  "latency_ms": 4567,
+  "reported_cost_usd": 0.002565,
+  "recorded_at": "2026-12-10T12:17:56.988193+00:00"
+}

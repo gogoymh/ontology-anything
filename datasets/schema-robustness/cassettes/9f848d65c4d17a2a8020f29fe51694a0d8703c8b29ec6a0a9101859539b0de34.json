@@ -1,0 +1,13 @@
+{
+  "key": "9f848d65c4d17a2a8020f29fe51694a0d8703c8b29ec6a0a9101859539b0de34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b0afd068b22be3cd08204be0ce8c010ede16ebcc4a93f93da2a5bd20dfc796f0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"WHTV\",\"properties\":{},\"aliases\":[],\"evidence\":\"WHTV was a television station licensed to Jackson, Michigan\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Jackson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson, Michigan\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Michigan\",\"properties\":{},\"aliases\":[],\"evidence\":\"Jackson, Michigan\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Lansing\",\"properties\":{},\"aliases\":[],\"evidence\":\"capital city of Lansing\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Lyndon Township\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lyndon Township, Washtenaw County\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Washtenaw County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Washtenaw County\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Venture Technologies Group\",\"properties\":{},\"aliases\":[],\"evidence\":\"Owned by Venture Technologies Group\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"Federal Communications Commission\",\"properties\":{},\"aliases\":[],\"evidence\":\"Federal Communications Commission (FCC)\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"WHTV was a television station licensed to Jackson\"},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"Jackson, Michigan\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Michigan, United States\"},{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Lansing... in Michigan\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e5\",\"evidence\":\"WHTV maintained studios on West Saint Joseph Street... in downtown Lansing\"},{\"type\":\"CONTAINS\",\"source_id\":\"e7\",\"target_id\":\"e6\",\"evidence\":\"Lyndon Township, Washtenaw County\"},{\"type\":\"PARENT_OF\",\"source_id\":\"e8\",\"target_id\":\"e1\",\"evidence\":\"Owned by Venture Technologies Group, WHTV\"}]}",
+  "prompt_tokens": 1400,
+  "cached_tokens": 0,
+  "completion_tokens": 487,
+  "latency_ms": 8706,
+  "reported_cost_usd": 0.002161,
+  "recorded_at": "2026-12-12T02:05:05.060092+00:00"
+}

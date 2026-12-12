@@ -1,0 +1,13 @@
+{
+  "key": "2feae4ee0704b53df86a632840905c69a4f6ef1b0c713dae919b1c6d08d71110",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "94298509362e998c14d26ebd75e7869fd6d9d375d26448990ede774417bfb2a7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"australiano\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Nick Launay\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nick Launay\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"grupo australiano de rock INXS\"},{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"La canción fue escrita por Michael Hutchence ... del grupo ... INXS\"},{\"type\":\"소속\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"evidence\":\"La canción fue escrita por ... Andrew Farriss, y ... del grupo ... INXS\"}]}",
+  "prompt_tokens": 1335,
+  "cached_tokens": 0,
+  "completion_tokens": 262,
+  "latency_ms": 2967,
+  "reported_cost_usd": 0.0014535,
+  "recorded_at": "2026-12-12T01:26:21.636853+00:00"
+}

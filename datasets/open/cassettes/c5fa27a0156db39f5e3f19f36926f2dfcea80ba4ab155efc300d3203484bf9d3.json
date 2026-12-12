@@ -1,0 +1,13 @@
+{
+  "key": "c5fa27a0156db39f5e3f19f36926f2dfcea80ba4ab155efc300d3203484bf9d3",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "b00f3b90ac28f5027b749366b467e16472060e8d617526258842dbcd5adb3de8",
+  "content": "E|e1|Location|Debub Gondar|s1,s2,s3,s4|alias=ደቡብ ጎንደር;South Gondar\nE|e2|Location|Ethiopian|s1\nE|e3|Location|Amhara Region|s1\nE|e4|Location|Gondar|s2\nE|e5|Location|Ethiopia|s2\nE|e6|Location|Misraq Gojjam|s3\nE|e7|Location|Mirab Gojjam|s3\nE|e8|Location|Bahir Dar|s3\nE|e9|Location|Lake Tana|s3\nE|e10|Location|Semien Gondar|s3\nE|e11|Location|Wag Hemra|s3\nE|e12|Location|Semien Wollo|s3\nE|e13|Location|Debub Wollo|s3\nE|e14|Location|Abbay River|s3\nE|e15|Location|Mount Guna|s4\nE|e16|Location|Addis Zemen|s5\nE|e17|Location|Debre Tabor|s5\nE|e18|Location|Wereta|s5\nR|WITHIN|e1|e3|s1\nR|WITHIN|e3|e2|s1\nR|WITHIN|e4|e5|s2\nR|WITHIN|e16|e1|s5\nR|WITHIN|e17|e1|s5\nR|WITHIN|e18|e1|s5",
+  "prompt_tokens": 1628,
+  "cached_tokens": 0,
+  "completion_tokens": 376,
+  "latency_ms": 2554,
+  "reported_cost_usd": 0.001942,
+  "recorded_at": "2026-12-09T15:00:56.265438+00:00"
+}

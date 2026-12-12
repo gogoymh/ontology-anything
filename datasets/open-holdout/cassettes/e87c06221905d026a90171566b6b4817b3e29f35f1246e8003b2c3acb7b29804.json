@@ -1,0 +1,13 @@
+{
+  "key": "e87c06221905d026a90171566b6b4817b3e29f35f1246e8003b2c3acb7b29804",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "578cae211fba9c2f4a01d2110b85c80d31ada3669c3e8f787cb78ffa538309d3",
+  "content": "Reasoning:\nThe sentence is a list of names. All are Persons except for Blues Traveler, which is a band (Organization). No explicit relations (like WORKS_FOR) are stated in this specific sentence.\n\nOutput:\nE|Person|Bo Diddley\nE|Person|Erykah Badu\nE|Person|Eric Clapton\nE|Person|Steve Winwood\nE|Person|Charlie Musselwhite\nE|Organization|Blues Traveler\nE|Person|Jimmie Vaughan\nE|Person|Jeff Baxter",
+  "prompt_tokens": 979,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1508,
+  "reported_cost_usd": 0.0008315,
+  "recorded_at": "2026-12-11T23:52:33.245378+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "c3706ddb10b3abf48edcb84f444d8108ffc43e831c2f098cd55ce40c11e4c4ed",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f2046dd157f7e3ba7d51819e969415004490e4dca6a002fcc59886378cd2c3af",
+  "content": "E|e1|Organization|Rogaland County Municipality|s1,s2,s3,s4,s5\nE|e2|Location|Rogaland|s1,s7\nE|e3|Location|Norway|s1,s8\nE|e4|Person|Janne Johnsen|s5\nE|e5|Organization|Conservative Party|s5\nE|e6|Person|Terje Halleland|s5\nE|e7|Organization|Progress Party|s5\nE|e8|Person|Harald Thune|s7\nE|e9|Location|Stavanger|s9\nR|LOCATED_IN|e1|e2|s1\nR|WITHIN|e2|e3|s1\nR|WORKS_FOR|e4|e1|s5\nR|WORKS_FOR|e4|e5|s5\nR|WORKS_FOR|e6|e1|s5\nR|WORKS_FOR|e6|e7|s5\nR|WORKS_FOR|e8|e2|s7\nR|LOCATED_IN|e1|e9|s9\nR|WITHIN|e9|e2|s1,s9",
+  "prompt_tokens": 1627,
+  "cached_tokens": 0,
+  "completion_tokens": 280,
+  "latency_ms": 1900,
+  "reported_cost_usd": 0.0016535,
+  "recorded_at": "2026-12-09T15:01:24.825392+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "2cfe443d32a2257efa4a50cd36f49ce020e4b1f9df1882bd18488c22389430b0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4a3541ae9d2d71f874ea47ad3cc49d72479de5eeeea52a9690f573e3a0a19c23",
+  "content": "E|Location|教宗国|教皇國; 教皇領; 教皇属邦\nE|Location|南欧\nE|Location|亚平宁半岛\nE|Location|罗马\nE|Organization|撒丁尼亞王国\nE|Organization|意大利王国\nE|Location|梵蒂冈城\nE|Person|庇护十一世\nE|Person|墨索里尼\nE|Organization|聖座\nE|Location|梵蒂岡城国\nR|WITHIN|教宗国|南欧\nR|WITHIN|教宗国|亚平宁半岛\nR|WITHIN|罗马|教宗国\nR|WORKS_FOR|墨索里尼|意大利王国\nR|WORKS_FOR|庇护十一世|聖座",
+  "prompt_tokens": 683,
+  "cached_tokens": 0,
+  "completion_tokens": 170,
+  "latency_ms": 1861,
+  "reported_cost_usd": 0.0008515,
+  "recorded_at": "2026-12-09T15:03:09.459879+00:00"
+}

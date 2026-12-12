@@ -1,0 +1,13 @@
+{
+  "key": "0572ff6da645138e9029e2aafc0a5ae9a455951d6947740efcb96f1342bbaccb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "bebaf97a84500b984d80bd6699be73ea441e314db5288c1257b40ce6f6b6119b",
+  "content": "Reasoning: California is a Location. Edwards Air Force Base, Naval Air Weapons Station China Lake, and Marine Corps Air Ground Combat Center Twentynine Palms are Organizations located in California. Twentynine Palms is a Location.\n\nOutput:\nE|Location|California\nE|Organization|Edwards Air Force Base\nE|Organization|Naval Air Weapons Station China Lake\nE|Organization|Marine Corps Air Ground Combat Center Twentynine Palms\nE|Location|Twentynine Palms\nR|LOCATED_IN|Edwards Air Force Base|California\nR|LOCATED_IN|Naval Air Weapons Station China Lake|California\nR|LOCATED_IN|Marine Corps Air Ground Combat Center Twentynine Palms|California\nR|LOCATED_IN|Marine Corps Air Ground Combat Center Twentynine Palms|Twentynine Palms\nR|WITHIN|Twentynine Palms|California",
+  "prompt_tokens": 994,
+  "cached_tokens": 0,
+  "completion_tokens": 193,
+  "latency_ms": 1813,
+  "reported_cost_usd": 0.001076,
+  "recorded_at": "2026-12-11T23:51:47.429704+00:00"
+}

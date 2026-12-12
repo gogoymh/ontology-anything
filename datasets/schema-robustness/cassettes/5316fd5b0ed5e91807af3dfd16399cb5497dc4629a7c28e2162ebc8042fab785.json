@@ -1,0 +1,13 @@
+{
+  "key": "5316fd5b0ed5e91807af3dfd16399cb5497dc4629a7c28e2162ebc8042fab785",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "89537f5889ac99c85115c30a6b4cb106626c46d19b942bf4536e2d2ee57f4ed4",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"진해\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남 진해\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"경남\",\"properties\":{},\"aliases\":[],\"evidence\":\"경남 진해\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"최씨\",\"properties\":{},\"aliases\":[],\"evidence\":\"최씨는 지난 2010년\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"최모\",\"properties\":{},\"aliases\":[],\"evidence\":\"최모(32)씨\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"전자제품 대기업\",\"properties\":{},\"aliases\":[],\"evidence\":\"전자제품 대기업에서 일하는\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"원더걸스\",\"properties\":{},\"aliases\":[],\"evidence\":\"원더걸스 편\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"소녀시대\",\"properties\":{},\"aliases\":[],\"evidence\":\"소녀시대 부분\"},{\"id\":\"e8\",\"type\":\"Person\",\"name\":\"오언조\",\"properties\":{},\"aliases\":[],\"evidence\":\"오언조 한테 빠져버렸음\"},{\"id\":\"e9\",\"type\":\"Person\",\"name\":\"강리나\",\"properties\":{},\"aliases\":[],\"evidence\":\"강리나 박사\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"경남 진해\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e4\",\"target_id\":\"e5\",\"evidence\":\"전자제품 대기업에서 일하는 최모(32)씨\",\"properties\":{}}]}",
+  "prompt_tokens": 1262,
+  "cached_tokens": 0,
+  "completion_tokens": 358,
+  "latency_ms": 3657,
+  "reported_cost_usd": 0.001705,
+  "recorded_at": "2026-12-12T01:41:54.864201+00:00"
+}

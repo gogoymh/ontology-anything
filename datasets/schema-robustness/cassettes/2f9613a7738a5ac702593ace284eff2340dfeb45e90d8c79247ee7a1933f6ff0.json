@@ -1,0 +1,13 @@
+{
+  "key": "2f9613a7738a5ac702593ace284eff2340dfeb45e90d8c79247ee7a1933f6ff0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "e7a949517be0934b01d715f17710c1b43bbe856eae11123aeeea05986f847920",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"Medini Ray\",\"properties\":{},\"aliases\":[\"Madini Rai\",\"Madini Ray\"],\"evidence\":\"Medini Ray (1662 – 1674), was the Chero king of Palamu region region in eastern India in the present day state of Jharkhand.\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Palamu\",\"properties\":{},\"aliases\":[],\"evidence\":\"Palamu region region in eastern India in the present day state of Jharkhand.\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"India\",\"properties\":{},\"aliases\":[],\"evidence\":\"eastern India\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"Jharkhand\",\"properties\":{},\"aliases\":[],\"evidence\":\"present day state of Jharkhand.\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Gaya\",\"properties\":{},\"aliases\":[],\"evidence\":\"South Gaya\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Bihar\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bihar\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Hazaribagh\",\"properties\":{},\"aliases\":[],\"evidence\":\"Hazaribagh\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Surguja\",\"properties\":{},\"aliases\":[],\"evidence\":\"Surguja\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Chhattisgarh\",\"properties\":{},\"aliases\":[],\"evidence\":\"Surguja, Chhattisgarh.\"},{\"id\":\"e10\",\"type\":\"Location\",\"name\":\"Doisa\",\"properties\":{},\"aliases\":[\"Navaratragarh\"],\"evidence\":\"capital city of Doisa, now called Navaratragarh\"},{\"id\":\"e11\",\"type\":\"Location\",\"name\":\"Ranchi\",\"properties\":{},\"aliases\":[],\"evidence\":\"33 miles from Ranchi.\"},{\"id\":\"e12\",\"type\":\"Location\",\"name\":\"Satberwa\",\"properties\":{},\"aliases\":[],\"evidence\":\"near modern Satberwa.\"}],\"relations\":[{\"type\":\"CONTAINS\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Jharkhand... in eastern India\"},{\"type\":\"CONTAINS\",\"source_id\":\"e4\",\"target_id\":\"e2\",\"evidence\":\"Palamu region... in the present day state of Jharkhand.\"},{\"type\":\"CONTAINS\",\"source_id\":\"e9\",\"target_id\":\"e8\",\"evidence\":\"Surguja, Chhattisgarh.\"}]}",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 499,
+  "latency_ms": 3674,
+  "reported_cost_usd": 0.002192,
+  "recorded_at": "2026-12-12T02:06:03.391746+00:00"
+}

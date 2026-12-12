@@ -1,0 +1,13 @@
+{
+  "key": "4ab51f36a8956af28bb9254540a44d1b8183164f16098dbdcd209bf3baf93eb8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a94fb82ad4fbb0ea3c7b0f96ff8eda9ef17cefa623dda528d02053c9d1687f88",
+  "content": "E|e1|Person|Frederick August Wenderoth|s1,s3,s4,s7,s8,s11|alias=F. A. Wenderoth;Wenderoth\nE|e2|Location|German|s3\nE|e3|Location|American|s3\nE|e4|Location|Cassel|s4\nE|e5|Person|Charles Christian Nahl|s4,s5,s6,s7|alias=Nahl\nE|e6|Location|Germany|s5\nE|e7|Location|Paris|s5\nE|e8|Person|Hugo Wilhelm Arthur Nahl|s5\nE|e9|Location|US|s6\nE|e10|Location|New York|s6\nE|e11|Location|California|s6\nE|e12|Location|Sacramento|s7\nE|e13|Location|San Francisco|s7\nE|e14|Location|South Seas|s8\nE|e15|Location|Australia|s8\nE|e16|Location|Philadelphia|s8,s10\nE|e17|Location|South Carolina|s9\nE|e18|Person|Jesse Bolles|s9\nR|CITIZEN_OF|e1|e2|s3\nR|CITIZEN_OF|e1|e3|s3\nR|BORN_IN|e1|e4|s4\nR|WITHIN|e10|e9|s6\nR|WITHIN|e11|e9|s6\nR|WITHIN|e12|e11|s7\nR|WITHIN|e13|e11|s7",
+  "prompt_tokens": 1706,
+  "cached_tokens": 0,
+  "completion_tokens": 403,
+  "latency_ms": 2700,
+  "reported_cost_usd": 0.002062,
+  "recorded_at": "2026-12-11T23:49:19.695790+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "d248cd9327a03f19e1704324adb1ced9db6db5987392de3d5bd89c8e00ec8e23",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c60292b16bd4f5dd7fcf36bbf155208473c41fe5ee076e2711dfa282d64b228b",
+  "content": "Reasoning: Lincoln and Lincoln County are locations. Billy the Kid, John Chisum, and Lawrence Murphy are persons. The sentence places these people in Lincoln during the war.\n\nOutput:\nE|Location|Lincoln\nE|Location|Lincoln County\nE|Person|Billy the Kid\nE|Person|John Chisum\nE|Person|Lawrence Murphy\nR|WITHIN|Lincoln|Lincoln County",
+  "prompt_tokens": 987,
+  "cached_tokens": 0,
+  "completion_tokens": 88,
+  "latency_ms": 1596,
+  "reported_cost_usd": 0.0007575,
+  "recorded_at": "2026-12-10T12:10:30.293143+00:00"
+}

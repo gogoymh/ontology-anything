@@ -1,0 +1,13 @@
+{
+  "key": "2f9f9818c44908398f8f1c745b889181b5d6924fd9ac7687974171a31a243a87",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3f8ed496c29224d02349847be6c3d933e09c133c6c21d39fe4350d48ae70495b",
+  "content": "Reasoning: The entities provided are all categorized as Locations. The allowed relations (LOCATED_IN, WITHIN, WORKS_FOR, SUBSIDIARY_OF) require specific entity types (Organization or Person) as sources or targets. Since no Organizations or Persons are identified among the entities, and no WITHIN relation is stated between these specific locations, no relations can be extracted.\n\nOutput:\nNONE",
+  "prompt_tokens": 1139,
+  "cached_tokens": 0,
+  "completion_tokens": 80,
+  "latency_ms": 1761,
+  "reported_cost_usd": 0.0008095,
+  "recorded_at": "2026-12-11T23:52:31.635700+00:00"
+}

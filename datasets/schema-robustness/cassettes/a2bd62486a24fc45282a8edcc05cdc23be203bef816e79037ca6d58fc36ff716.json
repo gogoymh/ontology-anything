@@ -1,0 +1,13 @@
+{
+  "key": "a2bd62486a24fc45282a8edcc05cdc23be203bef816e79037ca6d58fc36ff716",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "28ec70549c38c96e359b4ec0449fd109c96b6306b735b992018914abe372c6d7",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"Taiwan\",\"properties\":{},\"aliases\":[\"Taiwan-Rundfahrt\"],\"evidence\":\"Etappenrennen im Straßenradsport auf Taiwan\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"Republik China\",\"properties\":{},\"aliases\":[],\"evidence\":\"Taiwan, Republik China\"}],\"relations\":[{\"type\":\"상위_지역\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1301,
+  "cached_tokens": 0,
+  "completion_tokens": 100,
+  "latency_ms": 1938,
+  "reported_cost_usd": 0.0009505,
+  "recorded_at": "2026-12-12T01:24:17.934084+00:00"
+}

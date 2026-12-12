@@ -1,0 +1,13 @@
+{
+  "key": "782bfc57345e9a89619678cec76e61d368eff6ed541a54f33333e5e6a6b2291a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0d5d2d21ee0356c44a7e5bb50017b428aec15a9ac4e5c1495432b42c94fc957e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Human\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"argentino\",\"properties\":{},\"aliases\":[],\"evidence\":\"argentino\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"Bles\",\"properties\":{},\"aliases\":[],\"evidence\":\"Bles\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"Dellaflame\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dellaflame\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}}]}",
+  "prompt_tokens": 1253,
+  "cached_tokens": 0,
+  "completion_tokens": 142,
+  "latency_ms": 2082,
+  "reported_cost_usd": 0.0010525,
+  "recorded_at": "2026-12-12T01:13:06.504473+00:00"
+}

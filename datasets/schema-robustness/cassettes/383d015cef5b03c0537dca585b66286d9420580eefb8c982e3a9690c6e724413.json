@@ -1,0 +1,13 @@
+{
+  "key": "383d015cef5b03c0537dca585b66286d9420580eefb8c982e3a9690c6e724413",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "283e69f61221ebd3de936463885abee037749e5aa60fdab0af58350c2c150e44",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Enemigos ocultos\",\"properties\":{},\"aliases\":[],\"evidence\":\"Enemigos ocultos è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Ozuna\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper portoricani Ozuna\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Wisin\",\"properties\":{},\"aliases\":[],\"evidence\":\"Wisin\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"Myke Towers\",\"properties\":{},\"aliases\":[],\"evidence\":\"Myke Towers\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Arcángel\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantante statunitense Arcángel\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Cosculluela\",\"properties\":{},\"aliases\":[],\"evidence\":\"cantanti portoricani Cosculluela\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Juanka\",\"properties\":{},\"aliases\":[],\"evidence\":\"Juanka\"},{\"id\":\"e8\",\"type\":\"Location\",\"name\":\"Porto Rico\",\"properties\":{},\"aliases\":[],\"evidence\":\"portoricani\"},{\"id\":\"e9\",\"type\":\"Location\",\"name\":\"Stati Uniti\",\"properties\":{},\"aliases\":[],\"evidence\":\"statunitense\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e4\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e7\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e2\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e3\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e4\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e5\",\"target_id\":\"e9\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e6\",\"target_id\":\"e8\",\"properties\":{}},{\"type\":\"CITIZEN_OF\",\"source_id\":\"e7\",\"target_id\":\"e8\",\"properties\":{}}]}",
+  "prompt_tokens": 1482,
+  "cached_tokens": 0,
+  "completion_tokens": 577,
+  "latency_ms": 4168,
+  "reported_cost_usd": 0.002472,
+  "recorded_at": "2026-12-12T01:58:52.442790+00:00"
+}

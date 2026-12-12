@@ -1,0 +1,13 @@
+{
+  "key": "44038b9b7ae1d10536bc80e08b71ee984914e6f1cad5ce71b12a286063a2c18e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "032fda9bbb4fd625b0cce6370ae094461c361e7e8b8338b2fe7b753f960f82e0",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"인물\",\"name\":\"Maggie Simpson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\"\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"2012 American traditionally animated 3D comedy short film\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"James L. Brooks\",\"properties\":{},\"aliases\":[],\"evidence\":\"Simpsons producer James L. Brooks\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"David Silverman\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Silverman, to direct the film\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Al Jean\",\"properties\":{},\"aliases\":[],\"evidence\":\"producers Brooks, Al Jean\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"David Mirkin\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Mirkin\"},{\"id\":\"e7\",\"type\":\"인물\",\"name\":\"Michael Price\",\"properties\":{},\"aliases\":[],\"evidence\":\"writers Michael Price\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Joel H. Cohen\",\"properties\":{},\"aliases\":[],\"evidence\":\"Joel H. Cohen\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Matt Groening\",\"properties\":{},\"aliases\":[],\"evidence\":\"show creator Matt Groening\"},{\"id\":\"e10\",\"type\":\"조직\",\"name\":\"20th Century Fox\",\"properties\":{},\"aliases\":[],\"evidence\":\"20th Century Fox release\"},{\"id\":\"e11\",\"type\":\"장소\",\"name\":\"USA\",\"properties\":{},\"aliases\":[],\"evidence\":\"selected theaters in USA\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Maggie Simpson in \\\"The Longest Daycare\\\", or simply The Longest Daycare, is a 2012 American traditionally animated 3D comedy short film\"}]}",
+  "prompt_tokens": 1540,
+  "cached_tokens": 0,
+  "completion_tokens": 415,
+  "latency_ms": 3266,
+  "reported_cost_usd": 0.002015,
+  "recorded_at": "2026-12-12T01:17:24.314061+00:00"
+}

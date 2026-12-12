@@ -86,6 +86,8 @@ pub(crate) struct Collector {
     vertical: Vec<Glyph>,
     /// Text not running left to right (margin stamps, rotated labels), in stream order.
     rotated: String,
+    /// Columns of the last table on the previous page.
+    pub(crate) carry: Option<TableSlots>,
 }
 
 impl OutputDev for Collector {
@@ -234,7 +236,13 @@ struct Block {
     size: f64,
     lines: Vec<(f64, String)>,
     table: bool,
+    /// Column x-ranges of a table (empty for text), carried to the next page so a table
+    /// that continues there without its header row is still read as rows.
+    slots: Vec<(f64, f64)>,
 }
+
+/// Column x-ranges of the last table on a page.
+pub(crate) type TableSlots = Vec<(f64, f64)>;
 
 impl Collector {
     pub(crate) fn has_text(&self) -> bool {
@@ -252,13 +260,21 @@ impl Collector {
     /// more horizontal text; horizontal text goes before it when it stands above the
     /// columns (a title), after it otherwise. A few vertical glyphs (a stamp) join the
     /// rotated text.
+    #[cfg(test)]
     pub(crate) fn text(self) -> String {
+        self.text_and_table().0
+    }
+
+    /// [`Self::text`] and the columns of the page's last table, for the next page.
+    pub(crate) fn text_and_table(self) -> (String, Option<TableSlots>) {
         if tracing::enabled!(tracing::Level::TRACE) {
             for g in self.glyphs.iter().chain(&self.vertical) {
                 trace!(x = g.x, y = g.y, w = g.w, size = g.size, text = %g.text, "glyph");
             }
         }
         let mut rotated = self.rotated;
+        let carry = self.carry;
+        let mut last_table = None;
         let (mut glyphs, mut vertical) = (self.glyphs, self.vertical);
         let stacked = stacked_columns(&mut glyphs, &vertical, self.right);
         if !stacked.is_empty() {
@@ -280,7 +296,11 @@ impl Collector {
                 below = below.len(),
                 "pdf page in vertical writing"
             );
-            vec![lay_out(above), lay_out(vertical), lay_out(below)]
+            vec![
+                lay_out(above, None).0,
+                lay_out(vertical, None).0,
+                lay_out(below, None).0,
+            ]
         } else {
             for g in &vertical {
                 rotated.push_str(if g.text.trim().is_empty() {
@@ -289,15 +309,18 @@ impl Collector {
                     &g.text
                 });
             }
-            vec![lay_out(glyphs)]
+            let (text, table) = lay_out(glyphs, carry.as_deref());
+            last_table = table;
+            vec![text]
         };
         let rotated = rotated.split_whitespace().collect::<Vec<_>>().join(" ");
-        parts
+        let text = parts
             .into_iter()
             .chain([rotated])
             .filter(|p| !p.is_empty())
             .collect::<Vec<_>>()
-            .join("\n\n")
+            .join("\n\n");
+        (text, last_table)
     }
 }
 
@@ -1074,14 +1097,19 @@ fn widen_to_pitch(glyphs: &mut [Glyph]) {
 }
 
 /// Lays glyphs out in reading order: columns, tables, then XY-cut.
-fn lay_out(glyphs: Vec<Glyph>) -> String {
+fn lay_out(glyphs: Vec<Glyph>, carry: Option<&[(f64, f64)]>) -> (String, Option<TableSlots>) {
     let n = glyphs.len();
     let words = words(glyphs);
     if words.is_empty() {
-        return String::new();
+        return (String::new(), None);
     }
     let frags = drop_line_numbers(fragments(words));
-    let blocks = column_blocks(frags);
+    let (frags, cont) = match carry {
+        Some(slots) => continuation(frags, slots),
+        None => (frags, None),
+    };
+    let mut blocks = column_blocks(frags);
+    blocks.extend(cont);
     debug!(
         glyphs = n,
         blocks = blocks.len(),
@@ -1117,7 +1145,92 @@ fn lay_out(glyphs: Vec<Glyph>) -> String {
         }
         prev = Some(b);
     }
-    out
+    let last_table = order
+        .iter()
+        .rev()
+        .find(|b| b.table && !b.slots.is_empty())
+        .map(|b| b.slots.clone());
+    (out, last_table)
+}
+
+/// Rows at the top of a page that continue the previous page's table without repeating
+/// its header: table-like rows whose every cell starts inside one of that table's columns
+/// and that fill all of them but at most one. They are read as rows of that table
+/// (`C-3003 | Delta Polymers | 92,500 | 2024-09-01`), not as loose columns of words.
+/// Only rows before any other table-like row count.
+fn continuation(frags: Vec<Frag>, slots: &[(f64, f64)]) -> (Vec<Frag>, Option<Block>) {
+    let rows = rows(frags);
+    let fits = |r: &[Frag]| -> bool {
+        if !is_table_row(r) {
+            return false;
+        }
+        let mut hit = vec![false; slots.len()];
+        for c in r.iter().flat_map(split_cell) {
+            let k = slots
+                .iter()
+                .position(|s| c.x0 >= s.0 - 0.5 * c.size && c.x0 <= s.1);
+            match k {
+                Some(k) if !hit[k] => hit[k] = true,
+                _ => return false,
+            }
+        }
+        let n = hit.iter().filter(|h| **h).count();
+        n >= 2 && n + 1 >= slots.len()
+    };
+    let Some(i) = rows.iter().position(|r| is_table_row(r)) else {
+        return (rows.into_iter().flatten().collect(), None);
+    };
+    let mut j = i;
+    while j < rows.len() && fits(&rows[j]) {
+        if j > i {
+            let (a, b) = (&rows[j - 1][0], &rows[j][0]);
+            if b.y - a.y > 3.2 * a.size.max(b.size) {
+                break;
+            }
+        }
+        j += 1;
+    }
+    if j == i {
+        return (rows.into_iter().flatten().collect(), None);
+    }
+    let run: Vec<Vec<Frag>> = rows[i..j].to_vec();
+    let lines: Vec<(f64, String)> = run
+        .iter()
+        .map(|r| {
+            let mut cells = vec![String::new(); slots.len()];
+            for c in r.iter().flat_map(split_cell) {
+                let k = nearest_slot(slots, c.x0, c.x1);
+                if !cells[k].is_empty() {
+                    cells[k].push(' ');
+                }
+                cells[k].push_str(&c.text);
+            }
+            (r[0].y, cells.join(" | ").trim().to_string())
+        })
+        .collect();
+    let all = || run.iter().flatten();
+    debug!(
+        rows = run.len(),
+        columns = slots.len(),
+        "pdf table continued from the previous page without a header"
+    );
+    let block = Block {
+        x0: all().map(|f| f.x0).fold(f64::INFINITY, f64::min),
+        x1: all().map(|f| f.x1).fold(f64::NEG_INFINITY, f64::max),
+        top: all().map(|f| f.top).fold(f64::INFINITY, f64::min),
+        bottom: all().map(|f| f.bottom).fold(f64::NEG_INFINITY, f64::max),
+        size: median(all().map(|f| f.size).collect()),
+        lines,
+        table: true,
+        slots: slots.to_vec(),
+    };
+    let rest = rows
+        .into_iter()
+        .enumerate()
+        .filter(|(k, _)| *k < i || *k >= j)
+        .flat_map(|(_, r)| r)
+        .collect();
+    (rest, Some(block))
 }
 
 fn median(mut v: Vec<f64>) -> f64 {
@@ -1506,6 +1619,7 @@ fn blocks(rows: Vec<Vec<Frag>>) -> Vec<Block> {
                 size: f.size,
                 lines: vec![(f.y, f.text)],
                 table: false,
+                slots: Vec::new(),
             });
         }
         i += 1;
@@ -1574,6 +1688,7 @@ fn table(rows: &[Vec<Frag>]) -> Option<Block> {
         size: median(all().map(|f| f.size).collect()),
         lines,
         table: true,
+        slots,
     })
 }
 

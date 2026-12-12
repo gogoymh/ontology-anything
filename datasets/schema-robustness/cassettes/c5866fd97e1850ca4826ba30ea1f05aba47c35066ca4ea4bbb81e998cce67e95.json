@@ -1,0 +1,13 @@
+{
+  "key": "c5866fd97e1850ca4826ba30ea1f05aba47c35066ca4ea4bbb81e998cce67e95",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3cb53285338774fd0bbdc650456ec04f18c59c7d57a71bfa83fe5a644c8f0aa8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"INXS\",\"properties\":{},\"aliases\":[],\"evidence\":\"grupo australiano de rock INXS\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Australia\",\"properties\":{},\"aliases\":[],\"evidence\":\"australiano\"},{\"id\":\"e3\",\"type\":\"CreativeWork\",\"name\":\"Dancing on the Jetty\",\"properties\":{},\"aliases\":[],\"evidence\":\"Dancing on the Jetty es el decimocuarto disco sencillo\"},{\"id\":\"e4\",\"type\":\"CreativeWork\",\"name\":\"The Swing\",\"properties\":{},\"aliases\":[],\"evidence\":\"su cuarto álbum de estudio The Swing\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"Michael Hutchence\",\"properties\":{},\"aliases\":[],\"evidence\":\"Michael Hutchence\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Andrew Farriss\",\"properties\":{},\"aliases\":[],\"evidence\":\"Andrew Farriss\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Nick Launay\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nick Launay\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"CREATED\",\"source_id\":\"e6\",\"target_id\":\"e3\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"WORKS_FOR\",\"source_id\":\"e6\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1499,
+  "cached_tokens": 0,
+  "completion_tokens": 341,
+  "latency_ms": 3481,
+  "reported_cost_usd": 0.0017725,
+  "recorded_at": "2026-12-12T01:56:37.653590+00:00"
+}

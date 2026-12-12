@@ -1,0 +1,13 @@
+{
+  "key": "92b64f2b5974e5dbc38b9da29e57f8e6976cf64ac6ee3ef517ed4e63d3771e86",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "efd47316ae6d2352d2c92abe2407dd8aa9434c5525655f6bebce26c3fbd2aa0b",
+  "content": "Reasoning:\n- Entities: Cloughton (Location), Scarborough (Location), North Yorkshire (Location), England (Location), London (Location), Blacksmiths Arms (Organization), Red Lion (Organization), Cober Hill (Organization), Cloughton Parish Council (Organization), Craig White (Person), Yorkshire (Location), Craig Hiley (Person), G P Taylor (Person).\n- Pronoun resolution: \"It\" in S2-S5, S6, S9 refers to Cloughton.\n- Geographic containment: Cloughton is WITHIN Scarborough, North Yorkshire, and England. Scarborough is WITHIN North Yorkshire and England. North Yorkshire is WITHIN England. London is WITHIN England.\n- Organizations: Blacksmiths Arms, Red Lion, Cober Hill, and Cloughton Parish Council are LOCATED_IN Cloughton.\n- People: Craig White and Craig Hiley are associated with Yorkshire (WORKS_FOR/CITIZEN_OF context) and live in Cloughton. G P Taylor lived in Cloughton.\n\nOutput:\nE|Location|Cloughton\nE|Location|Scarborough\nE|Location|North Yorkshire\nE|Location|England\nE|Location|London\nE|Organization|Blacksmiths Arms\nE|Organization|Red Lion\nE|Organization|Cober Hill\nE|Organization|Cloughton Parish Council\nE|Person|Craig White\nE|Location|Yorkshire\nE|Person|G P Taylor|Reverend G P Taylor\nE|Person|Craig Hiley\nR|WITHIN|Cloughton|Scarborough\nR|WITHIN|Cloughton|North Yorkshire\nR|WITHIN|Cloughton|England\nR|WITHIN|Scarborough|North Yorkshire\nR|WITHIN|Scarborough|England\nR|WITHIN|North Yorkshire|England\nR|WITHIN|London|England\nR|LOCATED_IN|Blacksmiths Arms|Cloughton\nR|LOCATED_IN|Red Lion|Cloughton\nR|LOCATED_IN|Cober Hill|Cloughton\nR|LOCATED_IN|Cloughton Parish Council|Cloughton\nR|WORKS_FOR|Craig White|Yorkshire\nR|WORKS_FOR|Craig Hiley|Yorkshire\nR|CITIZEN_OF|Craig White|England\nR|CITIZEN_OF|Craig Hiley|England\nR|CITIZEN_OF|G P Taylor|England",
+  "prompt_tokens": 1148,
+  "cached_tokens": 0,
+  "completion_tokens": 505,
+  "latency_ms": 3615,
+  "reported_cost_usd": 0.002089,
+  "recorded_at": "2026-12-11T23:47:07.952193+00:00"
+}

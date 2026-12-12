@@ -1,0 +1,13 @@
+{
+  "key": "c0b03c9ff352df8562bf1c345546e5c2abf504af07f4232a91fbb679688eafbc",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "35ca28237b43ca9ca689d104abfb70a7722517679724afc2bda3a3f9fccc8663",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"United States\",\"properties\":{},\"aliases\":[\"US\"],\"evidence\":\"United States\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"British\",\"properties\":{},\"aliases\":[\"Britain\"],\"evidence\":\"British\"},{\"id\":\"e3\",\"type\":\"인물\",\"name\":\"David Lean\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Lean\"},{\"id\":\"e4\",\"type\":\"인물\",\"name\":\"Ann Todd\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ann Todd\"},{\"id\":\"e5\",\"type\":\"인물\",\"name\":\"Alexander Korda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda\"},{\"id\":\"e6\",\"type\":\"조직\",\"name\":\"London Films\",\"properties\":{},\"aliases\":[],\"evidence\":\"London Films\"},{\"id\":\"e7\",\"type\":\"조직\",\"name\":\"Cineguild\",\"properties\":{},\"aliases\":[],\"evidence\":\"Cineguild\"},{\"id\":\"e8\",\"type\":\"인물\",\"name\":\"Ralph Richardson\",\"properties\":{},\"aliases\":[],\"evidence\":\"Ralph Richardson\"},{\"id\":\"e9\",\"type\":\"인물\",\"name\":\"Nigel Patrick\",\"properties\":{},\"aliases\":[],\"evidence\":\"Nigel Patrick\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"1952 British film directed by David Lean\"},{\"type\":\"설립자\",\"source_id\":\"e6\",\"target_id\":\"e5\",\"evidence\":\"Alexander Korda's London Films\"},{\"type\":\"소속\",\"source_id\":\"e3\",\"target_id\":\"e6\",\"evidence\":\"his first for Alexander Korda's London Films\"}]}",
+  "prompt_tokens": 1440,
+  "cached_tokens": 0,
+  "completion_tokens": 350,
+  "latency_ms": 3070,
+  "reported_cost_usd": 0.00177,
+  "recorded_at": "2026-12-12T01:16:13.368005+00:00"
+}

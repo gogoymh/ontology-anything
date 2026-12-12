@@ -1,0 +1,13 @@
+{
+  "key": "082650ee9f95fee485117abb1ccd4c3f64da47c35b33d033fccfcb388e91f2b6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cf16feb69d81de55ef11dc123d6939e76fc4aa94ecb6f482b8cf23ed0b5c804f",
+  "content": "Reasoning:\n- Entities: Celtic Football Club (Organization, aliases: Celtic, club, They), Scottish (Location/demonym), Glasgow (Location), Celtic Park (Location), Scottish Football League (Organization), Scottish Premier League (Organization), Scottish Professional Football League (Organization), Hampden Park (Location), Billy McNeill (Person), Jimmy McGrory (Person).\n- Geographic containment: Glasgow is WITHIN Scottish; Celtic Park and Hampden Park are LOCATED_IN Glasgow and WITHIN Scottish.\n- Organization locations: Celtic Football Club and the various leagues are LOCATED_IN Glasgow and/or Scottish.\n- Person relations: Billy McNeill and Jimmy McGrory WORKS_FOR Celtic Football Club; as players for a Scottish club, they are linked to the Scottish context.\n\nOutput:\nE|Organization|Celtic Football Club|Celtic; club; They\nE|Location|Scottish\nE|Location|Glasgow\nE|Location|Celtic Park\nE|Organization|Scottish Football League\nE|Organization|Scottish Premier League\nE|Organization|Scottish Professional Football League\nE|Location|Hampden Park\nE|Person|Billy McNeill\nE|Person|Jimmy McGrory\nR|LOCATED_IN|Celtic Football Club|Glasgow\nR|LOCATED_IN|Celtic Football Club|Scottish\nR|WITHIN|Glasgow|Scottish\nR|WITHIN|Celtic Park|Glasgow\nR|WITHIN|Celtic Park|Scottish\nR|LOCATED_IN|Scottish Football League|Scottish\nR|LOCATED_IN|Scottish Premier League|Scottish\nR|LOCATED_IN|Scottish Professional Football League|Scottish\nR|WITHIN|Hampden Park|Scottish\nR|WORKS_FOR|Billy McNeill|Celtic Football Club\nR|CITIZEN_OF|Billy McNeill|Scottish\nR|WORKS_FOR|Jimmy McGrory|Celtic Football Club\nR|CITIZEN_OF|Jimmy McGrory|Scottish",
+  "prompt_tokens": 1244,
+  "cached_tokens": 0,
+  "completion_tokens": 406,
+  "latency_ms": 3442,
+  "reported_cost_usd": 0.00184,
+  "recorded_at": "2026-12-11T23:47:27.394269+00:00"
+}

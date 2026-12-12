@@ -32,7 +32,19 @@ impl LocatorMap {
         self.at_char(pos)
     }
 
+    /// Sets `p.doc` from the fact's own char range when it has one (a strategy may have
+    /// copied its chunk's locator, which names only where the chunk starts), else keeps a
+    /// locator already set, else uses the chunk's.
     fn fill(&self, p: &mut Provenance) -> bool {
+        if self.frames.is_empty() {
+            if let Some(loc) = p.char_start.and_then(|s| self.at_char(s)) {
+                if p.doc != *loc {
+                    debug!(char_start = ?p.char_start, from = %p.doc.describe(), to = %loc.describe(), "locator set from the fact's char range");
+                    p.doc = loc.clone();
+                }
+                return true;
+            }
+        }
         if !p.doc.is_empty() {
             return true;
         }

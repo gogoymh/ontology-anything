@@ -1,0 +1,13 @@
+{
+  "key": "1bdd1da074c16a44748f27acf6dbd7e1d519ed4b984731ed71417df25ac25249",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4d1764dc13e113b188425fe5354f6c53cc46b6fa32f1cd804ce0250a516118b8",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"午夜之子\",\"properties\":{},\"aliases\":[],\"evidence\":\"《午夜之子》（）是薩爾曼·魯西迪在1981年出版的小說。\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"薩爾曼·魯西迪\",\"properties\":{},\"aliases\":[],\"evidence\":\"薩爾曼·魯西迪在1981年出版的小說。\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"印度\",\"properties\":{},\"aliases\":[],\"evidence\":\"故事場景設定於魯西迪的出生地印度\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"撒利姆·撒奈伊\",\"properties\":{},\"aliases\":[],\"evidence\":\"主要描繪故事主角撒利姆·撒奈伊（Saleem Sinai）\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1533,
+  "cached_tokens": 0,
+  "completion_tokens": 208,
+  "latency_ms": 2483,
+  "reported_cost_usd": 0.0013905,
+  "recorded_at": "2026-12-12T02:01:51.024859+00:00"
+}

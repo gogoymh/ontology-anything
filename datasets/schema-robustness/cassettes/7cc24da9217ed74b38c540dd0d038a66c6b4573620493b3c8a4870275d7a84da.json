@@ -1,0 +1,13 @@
+{
+  "key": "7cc24da9217ed74b38c540dd0d038a66c6b4573620493b3c8a4870275d7a84da",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "03d729b639391589da6fbaec5251fc5caa69e8b6c96e33b22451c00f44a2cfbb",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한이 조중방(조선중앙방송)과 노동신문 등 관영매체를 통해\"},{\"id\":\"e2\",\"type\":\"조직\",\"name\":\"조선중앙방송\",\"properties\":{},\"aliases\":[\"조중방\"],\"evidence\":\"조중방(조선중앙방송)\"},{\"id\":\"e3\",\"type\":\"조직\",\"name\":\"노동신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"노동신문 등 관영매체를 통해\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국에 대해 심리적 압박을 가하고 있습니다.\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"홈플러스\",\"properties\":{},\"aliases\":[],\"evidence\":\"최근 홈플러스 애완동물 판매점에서\"}],\"relations\":[{\"type\":\"소재지\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"북한이 조중방(조선중앙방송)과 ... 관영매체를 통해\"},{\"type\":\"소재지\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"evidence\":\"북한이 ... 노동신문 등 관영매체를 통해\"}]}",
+  "prompt_tokens": 1531,
+  "cached_tokens": 0,
+  "completion_tokens": 288,
+  "latency_ms": 2681,
+  "reported_cost_usd": 0.0016295,
+  "recorded_at": "2026-12-12T01:21:45.515382+00:00"
+}

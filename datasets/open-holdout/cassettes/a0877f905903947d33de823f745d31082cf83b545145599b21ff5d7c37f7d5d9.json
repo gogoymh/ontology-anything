@@ -1,0 +1,13 @@
+{
+  "key": "a0877f905903947d33de823f745d31082cf83b545145599b21ff5d7c37f7d5d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "eac9268dd7a8bb9f80a58bc534b66a911613818929fbee0639dc11063a11ea73",
+  "content": "E|e1|Person|Gene Krupa|s1,s2,s3,s4\nE|e2|Person|Roy Eldridge|s1\nE|e3|Person|Irene Daye|s1\nE|e4|Person|Anita O'Day|s1\nE|e5|Location|Chicago|s2\nE|e6|Person|Barbara Stanwyck|s2\nE|e7|Person|Martha Tilton|s2\nE|e8|Person|Ella Fitzgerald|s3\nE|e9|Organization|Gene Krupa Orchestra|s3\nE|e10|Location|US|s4\nE|e11|Organization|Ernie Pyle Theatre|s4\nE|e12|Location|Tokyo|s4\nE|e13|Organization|The Pittsburgh Courier|s4\nR|WORKS_FOR|e8|e9|s3\nR|LOCATED_IN|e11|e12|s4\nR|WITHIN|e12|e10|s4",
+  "prompt_tokens": 1590,
+  "cached_tokens": 0,
+  "completion_tokens": 242,
+  "latency_ms": 2233,
+  "reported_cost_usd": 0.001521,
+  "recorded_at": "2026-12-11T23:48:06.628982+00:00"
+}

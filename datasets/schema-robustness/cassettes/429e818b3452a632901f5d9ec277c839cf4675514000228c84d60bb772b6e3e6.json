@@ -1,0 +1,13 @@
+{
+  "key": "429e818b3452a632901f5d9ec277c839cf4675514000228c84d60bb772b6e3e6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0ddc325cd640c75a04d0dc5f2596501ee192d324a44e55980dd2751fc24247fc",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"정부\",\"properties\":{},\"aliases\":[],\"evidence\":\"정부는\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"베이징\",\"properties\":{},\"aliases\":[\"北京\"],\"evidence\":\"베이징(北京)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"상하이\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"상하이스트\",\"properties\":{},\"aliases\":[],\"evidence\":\"상하이스트가\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"properties\":{}  }]}",
+  "prompt_tokens": 1372,
+  "cached_tokens": 0,
+  "completion_tokens": 146,
+  "latency_ms": 2191,
+  "reported_cost_usd": 0.001124,
+  "recorded_at": "2026-12-12T00:55:06.044171+00:00"
+}

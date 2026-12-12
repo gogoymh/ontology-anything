@@ -1,0 +1,13 @@
+{
+  "key": "857a47e74912a317941aca702f717a741a91fdce05ae916106bc68215cf96a71",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "fe6cca63fb7fb94ee3703e0e5b6426e1da845f5d521620a559aec6306ea0a000",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Institution\",\"name\":\"Microsoft\",\"properties\":{},\"aliases\":[],\"evidence\":\"la société américaine Microsoft\"},{\"id\":\"e2\",\"type\":\"Place\",\"name\":\"américaine\",\"properties\":{},\"aliases\":[],\"evidence\":\"la société américaine\"},{\"id\":\"e3\",\"type\":\"Institution\",\"name\":\"Microsoft Edge\",\"properties\":{},\"aliases\":[\"Edge\"],\"evidence\":\"Microsoft Edge est un navigateur web propriétaire développé par la société américaine Microsoft\"}],\"relations\":[{\"type\":\"HEADQUARTERED_IN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}},{\"type\":\"PART_OF\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1287,
+  "cached_tokens": 0,
+  "completion_tokens": 152,
+  "latency_ms": 10813,
+  "reported_cost_usd": 0.0010995,
+  "recorded_at": "2026-12-12T01:13:11.087832+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "03aeb514a79d73d1247c8ddeee0a7188e30d725f55dbc681a55f5da8afe1b0e8",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "cb66b85aba635839e22ef7d8d5c8709a70969a82e64a3b50918363e9b5a0a4c6",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Place\",\"name\":\"美国\",\"properties\":{},\"aliases\":[],\"evidence\":\"美国\"},{\"id\":\"e2\",\"type\":\"Human\",\"name\":\"吉姆·贾木许\",\"properties\":{},\"aliases\":[],\"evidence\":\"吉姆·贾木许\"},{\"id\":\"e3\",\"type\":\"Human\",\"name\":\"约翰·卢瑞尔\",\"properties\":{},\"aliases\":[],\"evidence\":\"约翰·卢瑞尔\"},{\"id\":\"e4\",\"type\":\"Human\",\"name\":\"理查德·埃德森\",\"properties\":{},\"aliases\":[],\"evidence\":\"理查德·埃德森\"},{\"id\":\"e5\",\"type\":\"Human\",\"name\":\"艾斯特·巴林特\",\"properties\":{},\"aliases\":[],\"evidence\":\"艾斯特·巴林特\"},{\"id\":\"e6\",\"type\":\"Place\",\"name\":\"匈牙利\",\"properties\":{},\"aliases\":[],\"evidence\":\"匈牙利\"}],\"relations\":[{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"evidence\":\"吉姆·贾木许...美国\"},{\"type\":\"HAS_NATIONALITY\",\"source_id\":\"e5\",\"target_id\":\"e6\",\"evidence\":\"匈牙利裔演员艾斯特·巴林特\"}]}",
+  "prompt_tokens": 1295,
+  "cached_tokens": 0,
+  "completion_tokens": 262,
+  "latency_ms": 2722,
+  "reported_cost_usd": 0.0014335,
+  "recorded_at": "2026-12-12T01:14:06.401187+00:00"
+}

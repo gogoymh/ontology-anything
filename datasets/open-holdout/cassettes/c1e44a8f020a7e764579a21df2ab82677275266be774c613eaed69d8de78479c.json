@@ -1,0 +1,13 @@
+{
+  "key": "c1e44a8f020a7e764579a21df2ab82677275266be774c613eaed69d8de78479c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "6c351dd159a8e12e00649301960ace3b3960ed3e69d3313c1636836a81ba3c09",
+  "content": "Reasoning:\n- Entities: American (Location), New Riders of the Purple Sage (Organization; alias: the New Riders, the band), Jerry Garcia (Person; alias: Garcia), Bill Kreutzmann (Person), Grateful Dead (Organization), Nicky Hopkins (Person), Buddy Cage (Person).\n- \"American\" is a nationality/location entity; the New Riders of the Purple Sage and Grateful Dead are American bands.\n- Jerry Garcia and Bill Kreutzmann are members of the Grateful Dead.\n- Buddy Cage and Jerry Garcia are members of the New Riders of the Purple Sage.\n- Nicky Hopkins is a session player (Person).\n- Geographic containment: Organizations are located in the American context.\n\nOutput:\nE|Location|American\nE|Organization|the New Riders of the Purple Sage|the New Riders; the band\nE|Person|Jerry Garcia|Garcia\nE|Person|Bill Kreutzmann\nE|Organization|the Grateful Dead\nE|Person|Nicky Hopkins\nE|Person|Buddy Cage\nR|LOCATED_IN|the New Riders of the Purple Sage|American\nR|LOCATED_IN|the Grateful Dead|American\nR|WORKS_FOR|Jerry Garcia|the Grateful Dead\nR|WORKS_FOR|Bill Kreutzmann|the Grateful Dead\nR|WORKS_FOR|Buddy Cage|the New Riders of the Purple Sage\nR|WORKS_FOR|Jerry Garcia|the New Riders of the Purple Sage\nR|CITIZEN_OF|Jerry Garcia|American\nR|CITIZEN_OF|Bill Kreutzmann|American\nR|CITIZEN_OF|Buddy Cage|American\nR|CITIZEN_OF|Nicky Hopkins|American",
+  "prompt_tokens": 1084,
+  "cached_tokens": 0,
+  "completion_tokens": 367,
+  "latency_ms": 3247,
+  "reported_cost_usd": 0.001643,
+  "recorded_at": "2026-12-11T23:48:19.878214+00:00"
+}

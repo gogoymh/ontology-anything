@@ -1,0 +1,13 @@
+{
+  "key": "f62667c74b6467304d282dde8f65e20086d7d4059e8295eabec8e79e929a83b1",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "daaf81f62bd62d75559ceae83d98a5a77190ff93b03852ca51f4481e83535bcf",
+  "content": "E|e1|Person|Henrik August Angell|s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12|alias=Henrik Angell;Angell\nE|e2|Location|Norwegian|s1,s2,s5,s9\nE|e3|Location|Luster|s3\nE|e4|Location|Sogn og Fjordane|s3\nE|e5|Location|Bergen|s3\nE|e6|Location|Norway|s3,s11\nE|e7|Organization|International Olympic Committee|s2\nE|e8|Person|Johan Mølmann Anderson Lysholm Angell|s4\nE|e9|Person|Marie With Bonnevie|s4\nE|e10|Organization|Norwegian Military Academy|s5\nE|e11|Organization|Norwegian Army|s5\nE|e12|Organization|Søndermør Infantry Regiment|s7\nE|e13|Organization|Smaalenene Infantry Regiment|s7\nE|e14|Organization|SK Ull|s8\nE|e15|Location|Kristiania|s11\nE|e16|Location|Oslo|s11,s12\nE|e17|Person|Gustav Lærum|s12\nE|e18|Location|Holmenkollen|s12\nR|CITIZEN_OF|e1|e2|s1,s2\nR|BORN_IN|e1|e3|s3\nR|WITHIN|e3|e4|s3\nR|WITHIN|e4|e6|s3\nR|WITHIN|e5|e6|s3\nR|WORKS_FOR|e1|e7|s2\nR|EDUCATED_AT|e1|e10|s5\nR|WORKS_FOR|e1|e11|s5\nR|WORKS_FOR|e1|e12|s7\nR|WORKS_FOR|e1|e13|s7\nR|WORKS_FOR|e1|e14|s8\nR|DIED_IN|e1|e15|s11\nR|WITHIN|e15|e16|s11\nR|WITHIN|e16|e6|s11\nR|WITHIN|e18|e16|s12",
+  "prompt_tokens": 1742,
+  "cached_tokens": 0,
+  "completion_tokens": 586,
+  "latency_ms": 3566,
+  "reported_cost_usd": 0.002629,
+  "recorded_at": "2026-12-09T15:00:44.864725+00:00"
+}

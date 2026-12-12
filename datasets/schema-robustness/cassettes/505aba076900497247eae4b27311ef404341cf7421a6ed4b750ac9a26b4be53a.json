@@ -1,0 +1,13 @@
+{
+  "key": "505aba076900497247eae4b27311ef404341cf7421a6ed4b750ac9a26b4be53a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "aa8e007ff2f8f03668bdcfe9200f7c6afdd849e5c8569f35232472c1b3050202",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"여수\",\"properties\":{},\"aliases\":[],\"evidence\":\"여수\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"거문도\",\"properties\":{},\"aliases\":[],\"evidence\":\"거문도\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"몽골\",\"properties\":{},\"aliases\":[],\"evidence\":\"몽골\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한\"},{\"id\":\"e6\",\"type\":\"organization\",\"name\":\"서울시립미술관\",\"properties\":{},\"aliases\":[],\"evidence\":\"서울시립미술관\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"여수 거문도\"}]}",
+  "prompt_tokens": 1390,
+  "cached_tokens": 0,
+  "completion_tokens": 197,
+  "latency_ms": 1763,
+  "reported_cost_usd": 0.001286,
+  "recorded_at": "2026-12-12T01:28:52.474846+00:00"
+}

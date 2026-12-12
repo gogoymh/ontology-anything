@@ -1,0 +1,13 @@
+{
+  "key": "b3da2cc77dc6eb09bbb36b643dad92903dd03606cce85f168fb0ba78ae820429",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "7de8af43ef741c51320949d0b6f5564984cba44b038877b2ea193900c56e0b74",
+  "content": "Reasoning:\n- Entities: Mark McNamara (Person), American (Location), Philadelphia 76ers (Organization), University of California (Organization), San Antonio Spurs (Organization), Kansas City Kings (Organization), Los Angeles Lakers (Organization), Orlando Magic (Organization), Haines High School (Organization), Alaska (Location).\n- Pronoun resolution: \"He\" in S3 and \"his\" in S5 refer to Mark McNamara.\n- Employment: McNamara played for/worked for the 76ers, Spurs, Kings, Lakers, Magic, and Haines High School.\n- Geographic containment: Haines High School is in Alaska; Alaska is in the United States (implied by American, but only \"American\" and \"Alaska\" are verbatim).\n\nOutput:\nE|Person|Mark McNamara; McNamara\nE|Location|American\nE|Location|Alaska\nE|Organization|Philadelphia 76ers; 76ers\nE|Organization|University of California\nE|Organization|San Antonio Spurs; Spurs\nE|Organization|Kansas City Kings\nE|Organization|Los Angeles Lakers\nE|Organization|Orlando Magic\nE|Organization|Haines High School\nR|CITIZEN_OF|Mark McNamara|American\nR|EDUCATED_AT|Mark McNamara|University of California\nR|WORKS_FOR|Mark McNamara|Philadelphia 76ers\nR|WORKS_FOR|Mark McNamara|San Antonio Spurs\nR|WORKS_FOR|Mark McNamara|Kansas City Kings\nR|WORKS_FOR|Mark McNamara|Los Angeles Lakers\nR|WORKS_FOR|Mark McNamara|Orlando Magic\nR|WORKS_FOR|Mark McNamara|Haines High School\nR|LOCATED_IN|Haines High School|Alaska\nR|WITHIN|Alaska|American",
+  "prompt_tokens": 1171,
+  "cached_tokens": 0,
+  "completion_tokens": 371,
+  "latency_ms": 2968,
+  "reported_cost_usd": 0.0016985,
+  "recorded_at": "2026-12-10T12:18:04.922481+00:00"
+}

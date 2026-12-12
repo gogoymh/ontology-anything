@@ -1,0 +1,13 @@
+{
+  "key": "86959fb1cabade13fc09738916a205b28769bc69a239ad2ce22905b950b793cf",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4058bb7dcfd04701b9eff663ae1b1cca92051d8b758c71c093f2c65390447a29",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"Low Pass\",\"properties\":{},\"aliases\":[\"Long Tom Station\"],\"evidence\":\"Low Pass is an unincorporated community in Lane County, Oregon\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"Lane County\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Oregon\",\"properties\":{},\"aliases\":[],\"evidence\":\"Lane County, Oregon\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"United States\",\"properties\":{},\"aliases\":[],\"evidence\":\"Oregon, United States\"},{\"id\":\"e5\",\"type\":\"Location\",\"name\":\"Long Tom River\",\"properties\":{},\"aliases\":[],\"evidence\":\"on the Long Tom River\"},{\"id\":\"e6\",\"type\":\"Location\",\"name\":\"Blachly\",\"properties\":{},\"aliases\":[],\"evidence\":\"east of Blachly\"},{\"id\":\"e7\",\"type\":\"Location\",\"name\":\"Cheshire\",\"properties\":{},\"aliases\":[],\"evidence\":\"west of Cheshire\"},{\"id\":\"e8\",\"type\":\"Organization\",\"name\":\"Bureau of Land Management\",\"properties\":{},\"aliases\":[],\"evidence\":\"owned by the Bureau of Land Management\"},{\"id\":\"e9\",\"type\":\"Organization\",\"name\":\"United States Board on Geographic Names\",\"properties\":{},\"aliases\":[],\"evidence\":\"United States Board on Geographic Names decision of 1985\"}],\"relations\":[{\"type\":\"WITHIN\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"evidence\":\"Low Pass is an unincorporated community in Lane County\"},{\"type\":\"WITHIN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"evidence\":\"Lane County, Oregon\"},{\"type\":\"WITHIN\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Oregon, United States\"},{\"type\":\"LOCATED_IN\",\"source_id\":\"e9\",\"target_id\":\"e4\",\"evidence\":\"United States Board on Geographic Names\"}]}",
+  "prompt_tokens": 1605,
+  "cached_tokens": 0,
+  "completion_tokens": 402,
+  "latency_ms": 3257,
+  "reported_cost_usd": 0.0020085,
+  "recorded_at": "2026-12-12T01:48:39.194035+00:00"
+}

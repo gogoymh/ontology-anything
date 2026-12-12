@@ -1,0 +1,13 @@
+{
+  "key": "6a2f5ee62423738bbde703b2171c6f71eecc87f8c4cd0d95d0973aada6d61892",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "98f60d81b30a2afb15e9aadf767f9cce6cf12a198ddeae2e88b8dd251847b2b2",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"중국\",\"properties\":{},\"aliases\":[],\"evidence\":\"중국으로 도주\"},{\"id\":\"e2\",\"type\":\"Location\",\"name\":\"한국\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국으로 입국해\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"의정부경찰서\",\"properties\":{},\"aliases\":[],\"evidence\":\"의정부경찰서를 방문했다가\"},{\"id\":\"e4\",\"type\":\"Person\",\"name\":\"로벗드니로\",\"properties\":{},\"aliases\":[],\"evidence\":\"대배우 로벗드니로\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"유아인\",\"properties\":{},\"aliases\":[],\"evidence\":\"유아인 김해숙 두 배우\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"김해숙\",\"properties\":{},\"aliases\":[],\"evidence\":\"유아인 김해숙 두 배우\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"한국으로 입국해... 의정부경찰서를 방문했다가\"}]}",
+  "prompt_tokens": 1259,
+  "cached_tokens": 0,
+  "completion_tokens": 241,
+  "latency_ms": 2579,
+  "reported_cost_usd": 0.0013525,
+  "recorded_at": "2026-12-12T01:42:57.900547+00:00"
+}

@@ -1,0 +1,48 @@
+{
+ "dataset_name": "ontology-open-holdout",
+ "version": "1.0.0",
+ "schema": "schema.json",
+ "splits": {
+  "test": "test/gold.json"
+ },
+ "test_minimums": {
+  "redocred": 60,
+  "klue_ner": 40,
+  "crossre": 50,
+  "redfm": 50
+ },
+ "sources": [
+  {
+   "id": "re-docred",
+   "kind": "public benchmark (human-annotated)",
+   "license": "MIT (labels); text from English Wikipedia, CC BY-SA",
+   "commercial_use": true,
+   "tool": "https://github.com/tonytan48/Re-DocRED",
+   "notes": "Documents 60-119 of test_revised.json: the 60 right after the committed test split (datasets/open/test). Same mapping as datasets/open (scripts/build_open_bench.py); no text is shared with datasets/open."
+  },
+  {
+   "id": "klue-ner",
+   "kind": "public benchmark (human-annotated)",
+   "license": "CC BY-SA 4.0",
+   "commercial_use": true,
+   "tool": "https://github.com/KLUE-benchmark/KLUE",
+   "notes": "klue-ner-v1.1_dev.tsv sentences, 5 per document: documents 70-109, after the test (0-39) and dev (40-69) documents of datasets/open. Same mapping as datasets/open (scripts/build_open_bench.py); no text is shared with datasets/open."
+  },
+  {
+   "id": "crossre",
+   "kind": "public benchmark (human-annotated)",
+   "license": "GPL-3.0 (annotations, mainlp/CrossRE; CrossNER entity labels MIT); text from English Wikipedia, CC BY-SA",
+   "commercial_use": true,
+   "tool": "https://github.com/mainlp/CrossRE",
+   "notes": "Documents 10-19 of each domain's test file, after the 10 per domain in datasets/open/test. Same mapping as datasets/open (scripts/build_open_bench.py); no text is shared with datasets/open."
+  },
+  {
+   "id": "redfm",
+   "kind": "public benchmark (human-filtered)",
+   "license": "CC BY-SA 4.0",
+   "commercial_use": true,
+   "tool": "https://huggingface.co/datasets/Babelscape/REDFM",
+   "notes": "Documents 10-19 of each language's test split, after the 10 per language in datasets/open/test. Same mapping as datasets/open (scripts/build_open_bench.py); no text is shared with datasets/open."
+  }
+ ]
+}

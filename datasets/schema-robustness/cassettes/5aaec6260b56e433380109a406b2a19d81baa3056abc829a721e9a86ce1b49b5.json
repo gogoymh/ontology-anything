@@ -1,0 +1,13 @@
+{
+  "key": "5aaec6260b56e433380109a406b2a19d81baa3056abc829a721e9a86ce1b49b5",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "00c212c633f098255874e7c7bd73e07dff8212ee7acb4992bb1c23c147beb571",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"David Lean\",\"properties\":{},\"aliases\":[],\"evidence\":\"a 1952 British film directed by David Lean.\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Ann Todd\",\"properties\":{},\"aliases\":[],\"evidence\":\"David Lean's third and final film with his wife Ann Todd\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"Alexander Korda\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda's London Films\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"London Films\",\"properties\":{},\"aliases\":[],\"evidence\":\"Alexander Korda's London Films\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"Cineguild\",\"properties\":{},\"aliases\":[],\"evidence\":\"following the break-up of Cineguild.\"},{\"id\":\"e6\",\"type\":\"Person\",\"name\":\"Ralph Richardson\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Sound Barrier stars Ralph Richardson\"},{\"id\":\"e7\",\"type\":\"Person\",\"name\":\"Nigel Patrick\",\"properties\":{},\"aliases\":[],\"evidence\":\"The Sound Barrier stars Ralph Richardson, Ann Todd, and Nigel Patrick.\"}],\"relations\":[{\"type\":\"WORKS_FOR\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"evidence\":\"it was his first for Alexander Korda's London Films\",\"properties\":{}},{\"type\":\"FOUNDED_BY\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"Alexander Korda's London Films\",\"properties\":{}}]}",
+  "prompt_tokens": 1243,
+  "cached_tokens": 0,
+  "completion_tokens": 322,
+  "latency_ms": 2569,
+  "reported_cost_usd": 0.0015875,
+  "recorded_at": "2026-12-12T01:38:34.788512+00:00"
+}

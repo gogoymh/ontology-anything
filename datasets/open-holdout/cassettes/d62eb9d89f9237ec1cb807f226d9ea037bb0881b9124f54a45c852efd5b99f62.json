@@ -1,0 +1,13 @@
+{
+  "key": "d62eb9d89f9237ec1cb807f226d9ea037bb0881b9124f54a45c852efd5b99f62",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "f9a735a0b02d0685c3874c6ffdc50cf972171e960b3f3a072275ae29411ca87c",
+  "content": "E|e1|Organization|Cine-Allianz Tonfilm|s1,s4,s6|alias=Cine-Allianz\nE|e2|Location|German|s1\nE|e3|Person|Arnold Pressburger|s1\nE|e4|Person|Gregor Rabinovitch|s1,s5|alias=Rabinovitch\nE|e5|Location|Weimar Republic|s2\nE|e6|Location|Nazi|s3,s4\nE|e7|Organization|UFA|s4\nE|e8|Location|France|s5\nE|e9|Organization|Cine-Allianz|s5\nR|LOCATED_IN|e1|e2|s1\nR|FOUNDED_BY|e1|e3|s1\nR|FOUNDED_BY|e1|e4|s1\nR|SUBSIDIARY_OF|e1|e7|s4\nR|LOCATED_IN|e9|e8|s5\nR|FOUNDED_BY|e9|e4|s5",
+  "prompt_tokens": 1614,
+  "cached_tokens": 0,
+  "completion_tokens": 249,
+  "latency_ms": 2096,
+  "reported_cost_usd": 0.001554,
+  "recorded_at": "2026-12-11T23:47:54.767162+00:00"
+}

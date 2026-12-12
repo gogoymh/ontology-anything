@@ -1,0 +1,13 @@
+{
+  "key": "26c9797d13ff77d8b56caea2f6b72f575f2a24bca1138f6053b078e6371b5806",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "2a276fb92d4dae5da39408dcf8d1dc8d2371052b502911580a911ce9bbf10152",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국에 첫 금메달 소식이 들린\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"KBS\",\"properties\":{},\"aliases\":[],\"evidence\":\"KBS 뉴스에 소개된\"},{\"id\":\"e3\",\"type\":\"Person\",\"name\":\"이상화\",\"properties\":{},\"aliases\":[],\"evidence\":\"이상화의 허벅지 둘레입니다.\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"미국\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국 연방 하원은\"},{\"id\":\"e5\",\"type\":\"Organization\",\"name\":\"연방 하원\",\"properties\":{},\"aliases\":[],\"evidence\":\"미국 연방 하원은\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"properties\":{}}]}",
+  "prompt_tokens": 1242,
+  "cached_tokens": 0,
+  "completion_tokens": 193,
+  "latency_ms": 1898,
+  "reported_cost_usd": 0.0012,
+  "recorded_at": "2026-12-12T01:42:57.220345+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "5d4e83c1e2ee88a19a6853b28e77ae705200976e8c0a259abb927c08cd3d0445",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3e6524680e06ea5392932fb845ea208114333bca72a93dfe788b67c72c0c2b17",
+  "content": "{\"entities\":[{\"id\":\"e0\",\"type\":\"인물\",\"name\":\"Walter Newman\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer and screenwriter\"},{\"id\":\"e1\",\"type\":\"장소\",\"name\":\"American\",\"properties\":{},\"aliases\":[],\"evidence\":\"Walter Newman (11 February 1916 – 14 October 1993) was an American radio writer\"},{\"id\":\"e2\",\"type\":\"장소\",\"name\":\"New York City\",\"properties\":{},\"aliases\":[],\"evidence\":\"Newman was born in New York City.\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"Sherman Oaks\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e4\",\"type\":\"장소\",\"name\":\"California\",\"properties\":{},\"aliases\":[],\"evidence\":\"He died in Sherman Oaks, California\"},{\"id\":\"e5\",\"type\":\"장소\",\"name\":\"Los Angeles\",\"properties\":{},\"aliases\":[],\"evidence\":\"a suburb of Los Angeles\"},{\"id\":\"e6\",\"type\":\"인물\",\"name\":\"John Sturges\",\"properties\":{},\"aliases\":[],\"evidence\":\"the director, John Sturges\"},{\"id\":\"e7\",\"type\":\"장소\",\"name\":\"Hollywood\",\"properties\":{},\"aliases\":[],\"evidence\":\"legendary status in Hollywood.\"}],\"relations\":[{\"type\":\"국적\",\"source_id\":\"e0\",\"target_id\":\"e1\",\"evidence\":\"Walter Newman... was an American radio writer\",\"properties\":{}},{\"type\":\"출생지\",\"source_id\":\"e0\",\"target_id\":\"e2\",\"evidence\":\"Newman was born in New York City.\",\"properties\":{}},{\"type\":\"사망지\",\"source_id\":\"e0\",\"target_id\":\"e3\",\"evidence\":\"He died in Sherman Oaks, California\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e4\",\"evidence\":\"Sherman Oaks, California\",\"properties\":{}},{\"type\":\"상위_지역\",\"source_id\":\"e3\",\"target_id\":\"e5\",\"evidence\":\"Sherman Oaks, California, a suburb of Los Angeles\",\"properties\":{}}]}",
+  "prompt_tokens": 1479,
+  "cached_tokens": 0,
+  "completion_tokens": 481,
+  "latency_ms": 3956,
+  "reported_cost_usd": 0.0021825,
+  "recorded_at": "2026-12-12T01:18:22.567052+00:00"
+}

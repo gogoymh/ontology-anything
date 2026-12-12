@@ -182,6 +182,7 @@ impl GroundedV7Strategy {
             .collect();
         let model = self.glean_model(options);
         let req = CompletionRequest {
+            max_tokens: None,
             modality: Modality::Text,
             system_prompt: format!(
                 "[{}]\n{}",

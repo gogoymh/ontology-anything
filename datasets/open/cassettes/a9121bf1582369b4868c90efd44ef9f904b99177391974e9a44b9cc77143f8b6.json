@@ -1,0 +1,13 @@
+{
+  "key": "a9121bf1582369b4868c90efd44ef9f904b99177391974e9a44b9cc77143f8b6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a04d6b1b82b4db9e6a3d0381ea7f064fee23d3c655e69bc056ee2db894241c22",
+  "content": "Reasoning: Heinz Pose, Werner Hartmann, and Heinz Barwich are stated to have joined Rexer at the Technische Hochschule Dresden (WORKS_FOR). Heinz Barwich is also stated to have been at Institute G (WORKS_FOR). Institute G is identified as Gustav Hertz's (WORKS_FOR) and is located in Agudseri (LOCATED_IN). Agudseri and Agudzery are identified as the same location (WITHIN/equivalence not supported, but Agudseri is the primary location for the org).\n\nOutput:\nR|WORKS_FOR|E2|E1\nR|WORKS_FOR|E3|E1\nR|WORKS_FOR|E4|E1\nR|WORKS_FOR|E9|E1\nR|WORKS_FOR|E4|E6\nR|WORKS_FOR|E5|E6\nR|LOCATED_IN|E6|E7",
+  "prompt_tokens": 1204,
+  "cached_tokens": 0,
+  "completion_tokens": 198,
+  "latency_ms": 2260,
+  "reported_cost_usd": 0.001196,
+  "recorded_at": "2026-12-10T12:48:20.926166+00:00"
+}

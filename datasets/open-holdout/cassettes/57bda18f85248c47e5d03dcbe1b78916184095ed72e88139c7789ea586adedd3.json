@@ -1,0 +1,114 @@
+{
+  "key": "57bda18f85248c47e5d03dcbe1b78916184095ed72e88139c7789ea586adedd3",
+  "model_requested": "typesafe/jev-1.14",
+  "model_used": "typesafe/jev-1.14-20261014",
+  "prompt_hash": "4d198b587d267684192dabd78e355a84c55b2144ac98a03002fbaa66ceb0fda2",
+  "content": "",
+  "structured_answers": {
+    "e_0": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 1.0,
+        "None": 0.0,
+        "Organization": 0.0,
+        "Person": 0.0
+      },
+      "confidence": 1.0
+    },
+    "e_1": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.81,
+        "None": 0.0,
+        "Organization": 0.19,
+        "Person": 0.0
+      },
+      "confidence": 0.75
+    },
+    "e_2": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.79,
+        "None": 0.0,
+        "Organization": 0.21,
+        "Person": 0.0
+      },
+      "confidence": 0.72
+    },
+    "e_3": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.01,
+        "None": 0.01,
+        "Organization": 0.98,
+        "Person": 0.0
+      },
+      "confidence": 0.97
+    },
+    "e_4": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.24,
+        "None": 0.0,
+        "Organization": 0.76,
+        "Person": 0.0
+      },
+      "confidence": 0.68
+    },
+    "e_5": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.97,
+        "None": 0.0,
+        "Organization": 0.03,
+        "Person": 0.0
+      },
+      "confidence": 0.96
+    },
+    "e_6": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.77,
+        "None": 0.0,
+        "Organization": 0.23,
+        "Person": 0.0
+      },
+      "confidence": 0.69
+    },
+    "e_7": {
+      "type": "choice",
+      "choice": "Location",
+      "probabilities": {
+        "Location": 0.8,
+        "None": 0.0,
+        "Organization": 0.2,
+        "Person": 0.0
+      },
+      "confidence": 0.73
+    },
+    "e_8": {
+      "type": "choice",
+      "choice": "Organization",
+      "probabilities": {
+        "Location": 0.34,
+        "None": 0.0,
+        "Organization": 0.66,
+        "Person": 0.0
+      },
+      "confidence": 0.55
+    }
+  },
+  "prompt_tokens": 2502,
+  "cached_tokens": 0,
+  "completion_tokens": 399,
+  "latency_ms": 183,
+  "reported_cost_usd": 0.000105084,
+  "recorded_at": "2026-12-11T23:51:52.723499+00:00"
+}

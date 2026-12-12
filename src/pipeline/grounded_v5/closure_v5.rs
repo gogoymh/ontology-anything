@@ -357,6 +357,9 @@ mod tests {
         OntologySchema {
             entity_types: vec![
                 EntityTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "Person".into(),
                     description: Some("A named person".into()),
                     properties: BTreeMap::new(),
@@ -364,6 +367,9 @@ mod tests {
                     synonyms: vec![],
                 },
                 EntityTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "Location".into(),
                     description: Some("A named place or nationality of a place".into()),
                     properties: BTreeMap::new(),
@@ -373,6 +379,9 @@ mod tests {
             ],
             relation_types: vec![
                 RelationTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "WITHIN".into(),
                     source: "Location".into(),
                     target: "Location".into(),
@@ -381,6 +390,9 @@ mod tests {
                     cardinality: None,
                 },
                 RelationTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "BORN_IN".into(),
                     source: "Person".into(),
                     target: "Location".into(),
@@ -389,6 +401,9 @@ mod tests {
                     cardinality: None,
                 },
                 RelationTypeDef {
+                    iri: None,
+                    same_as: Vec::new(),
+                    subclass_of: None,
                     name: "CITIZEN_OF".into(),
                     source: "Person".into(),
                     target: "Location".into(),

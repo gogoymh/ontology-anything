@@ -1,0 +1,13 @@
+{
+  "key": "2862288f369d5df8aec2d46625bd04855402cb115b8c8c6a429a10b7be154c1e",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "521cf98c3673d84437e82a35508d7864c656ca541d5bea211d9d07a84e5b2a6a",
+  "content": "+E|n1|Organization|Bernheimer-Haus|s1,s4\n+E|n2|Location|Germany|s1\n+E|n3|Organization|English Café|s3\n-E|E9\n-E|E10\n-R|R1\n+R|CITIZEN_OF|E1|n2\n+R|LOCATED_IN|n1|E3\n+R|WORKS_FOR|E1|n1\n+R|WORKS_FOR|E12|n1\n+R|WORKS_FOR|E11|E6\n+R|WITHIN|E3|n2\n+R|WITHIN|E6|n2",
+  "prompt_tokens": 1480,
+  "cached_tokens": 0,
+  "completion_tokens": 158,
+  "latency_ms": 1783,
+  "reported_cost_usd": 0.001214,
+  "recorded_at": "2026-12-09T15:00:51.200613+00:00"
+}

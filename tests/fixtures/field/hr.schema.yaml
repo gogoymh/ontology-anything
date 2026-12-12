@@ -1,0 +1,14 @@
+entity_types:
+  - name: Employee
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: Department
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - name: WORKS_IN
+    description: The employee belongs to, joined, moved to, leads or reports into the department
+    source: Employee
+    target: Department

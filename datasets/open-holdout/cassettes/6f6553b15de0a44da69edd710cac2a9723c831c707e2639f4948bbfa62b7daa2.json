@@ -1,0 +1,13 @@
+{
+  "key": "6f6553b15de0a44da69edd710cac2a9723c831c707e2639f4948bbfa62b7daa2",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1ac55b7366f197cfbcca35846ff347b1b7624c71b45e4e8590778d1388db9cf7",
+  "content": "E|e1|Person|Raoul Walsh|s1\nE|e2|Person|Jack Benny|s1,s3,s4|alias=Benny\nE|e3|Location|U.S.|s5\nE|e4|Person|Franklin Delano Roosevelt|s6\nE|e5|Organization|Rodgers and Hammerstein|s7\nE|e6|Location|Broadway|s7\nR|CITIZEN_OF|e4|e3|s5,s6",
+  "prompt_tokens": 1667,
+  "cached_tokens": 0,
+  "completion_tokens": 114,
+  "latency_ms": 1540,
+  "reported_cost_usd": 0.0011755,
+  "recorded_at": "2026-12-11T23:47:50.147557+00:00"
+}

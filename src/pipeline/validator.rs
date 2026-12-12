@@ -94,7 +94,7 @@ pub fn validate_graph(
         };
 
         if let Some(def) = relation_defs.get(rel.relation_type.as_str()) {
-            if def.source != "*" && def.source != st {
+            if def.source != "*" && !schema.is_a(st, &def.source) {
                 violations.push(violation(
                     "relation",
                     &rel.id,
@@ -105,7 +105,7 @@ pub fn validate_graph(
                     ),
                 ));
             }
-            if def.target != "*" && def.target != dt {
+            if def.target != "*" && !schema.is_a(dt, &def.target) {
                 violations.push(violation(
                     "relation",
                     &rel.id,

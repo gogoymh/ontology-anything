@@ -1,0 +1,13 @@
+{
+  "key": "b3573b532176f5ec87b4f101ff7918aa29d6dc0189855b3d439308d59f53b909",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "143ea7c4a006b90be511a6be182dc8204ce861d48a081851055fb7f1960b8aff",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"조직\",\"name\":\"瑞典学院\",\"properties\":{},\"aliases\":[\"瑞典语\"],\"evidence\":\"瑞典学院（瑞典语：）\"},{\"id\":\"e2\",\"type\":\"인물\",\"name\":\"古斯塔夫三世\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典国王古斯塔夫三世\"},{\"id\":\"e3\",\"type\":\"장소\",\"name\":\"瑞典\",\"properties\":{},\"aliases\":[],\"evidence\":\"瑞典国王\"},{\"id\":\"e4\",\"type\":\"조직\",\"name\":\"瑞典皇家学院\",\"properties\":{},\"aliases\":[],\"evidence\":\"是瑞典皇家学院之一\"},{\"id\":\"e5\",\"type\":\"조직\",\"name\":\"法兰西学术院\",\"properties\":{},\"aliases\":[],\"evidence\":\"参照法兰西学术院模式\"}],\"relations\":[{\"type\":\"설립자\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{      \n      }      \n    }    \n  ,{\"type\":\"국적\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{      \n      }      \n    }    \n  ,{\"type\":\"모회사\",\"source_id\":\"e1\",\"target_id\":\"e4\",\"properties\":{      \n      }      \n    }    \n  ]}",
+  "prompt_tokens": 1361,
+  "cached_tokens": 0,
+  "completion_tokens": 283,
+  "latency_ms": 3171,
+  "reported_cost_usd": 0.0015295,
+  "recorded_at": "2026-12-12T01:26:29.726361+00:00"
+}

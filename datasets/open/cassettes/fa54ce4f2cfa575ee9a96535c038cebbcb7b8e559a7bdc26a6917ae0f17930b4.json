@@ -1,0 +1,13 @@
+{
+  "key": "fa54ce4f2cfa575ee9a96535c038cebbcb7b8e559a7bdc26a6917ae0f17930b4",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c2ea815470a431f3d9668aa3ae70a541235e91799b04af9964dd51952d12d019",
+  "content": "+E|n1|Location|Norway|s1,s3,s5\n+E|n2|Organization|Minister of Fisheries|s5\n+E|n3|Person|Bratteli|s5\n+E|n4|Person|Nordli|s5\n+E|n5|Person|Brundtland|s5\n+R|WITHIN|E2|n1|s1,s3\n+R|WITHIN|E4|n1|s2\n+R|WITHIN|E6|n1|s3\n+R|WITHIN|E11|n1|s7\n+R|WORKS_FOR|E1|n2|s5\n+R|LOCATED_IN|n2|n1|s5\n+R|WORKS_FOR|E1|E10|s7\n+R|WORKS_FOR|E1|E12|s8\n+R|CITIZEN_OF|E7|E2|s6\n+R|CITIZEN_OF|E8|E2|s6\n+R|CITIZEN_OF|E9|E2|s6",
+  "prompt_tokens": 1577,
+  "cached_tokens": 0,
+  "completion_tokens": 263,
+  "latency_ms": 2349,
+  "reported_cost_usd": 0.0015775,
+  "recorded_at": "2026-12-09T15:00:40.647537+00:00"
+}

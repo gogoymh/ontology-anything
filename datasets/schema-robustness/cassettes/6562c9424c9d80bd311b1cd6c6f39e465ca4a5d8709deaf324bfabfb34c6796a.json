@@ -1,0 +1,13 @@
+{
+  "key": "6562c9424c9d80bd311b1cd6c6f39e465ca4a5d8709deaf324bfabfb34c6796a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "4df9b94f17812e6e82c22345721f3895a05c0a24414fa0a3ae6e500c55ece917",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"person\",\"name\":\"김 위원장\",\"properties\":{},\"aliases\":[],\"evidence\":\"김 위원장\"},{\"id\":\"e2\",\"type\":\"location\",\"name\":\"평양\",\"properties\":{},\"aliases\":[],\"evidence\":\"평양\"},{\"id\":\"e3\",\"type\":\"location\",\"name\":\"대성구역\",\"properties\":{},\"aliases\":[],\"evidence\":\"대성구역\"},{\"id\":\"e4\",\"type\":\"location\",\"name\":\"강원도\",\"properties\":{},\"aliases\":[],\"evidence\":\"강원도\"},{\"id\":\"e5\",\"type\":\"location\",\"name\":\"원산\",\"properties\":{},\"aliases\":[],\"evidence\":\"원산\"},{\"id\":\"e6\",\"type\":\"location\",\"name\":\"갈마비행장\",\"properties\":{},\"aliases\":[],\"evidence\":\"갈마비행장\"},{\"id\":\"e7\",\"type\":\"location\",\"name\":\"평안남도\",\"properties\":{},\"aliases\":[],\"evidence\":\"평안남도\"},{\"id\":\"e8\",\"type\":\"location\",\"name\":\"강동\",\"properties\":{},\"aliases\":[],\"evidence\":\"강동\"},{\"id\":\"e9\",\"type\":\"location\",\"name\":\"묘향산\",\"properties\":{},\"aliases\":[],\"evidence\":\"묘향산\"}],\"relations\":[{\"type\":\"within\",\"source_id\":\"e3\",\"target_id\":\"e2\",\"evidence\":\"평양 대성구역\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e5\",\"target_id\":\"e4\",\"evidence\":\"강원도 원산\",\"properties\":{}},{\"type\":\"within\",\"source_id\":\"e8\",\"target_id\":\"e7\",\"evidence\":\"평안남도 강동\",\"properties\":{}}]}",
+  "prompt_tokens": 1334,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 3343,
+  "reported_cost_usd": 0.001729,
+  "recorded_at": "2026-12-12T01:29:56.477302+00:00"
+}

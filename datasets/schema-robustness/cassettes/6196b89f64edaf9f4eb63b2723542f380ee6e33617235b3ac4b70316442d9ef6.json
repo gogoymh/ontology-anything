@@ -1,0 +1,13 @@
+{
+  "key": "6196b89f64edaf9f4eb63b2723542f380ee6e33617235b3ac4b70316442d9ef6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "19845f2d9c195365253c6719ce73a92700a916fb786ec367c6fc1fe3c2a3de29",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Person\",\"name\":\"조니 뎁\",\"properties\":{},\"aliases\":[],\"evidence\":\"조니 뎁\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"말론브랜도\",\"properties\":{},\"aliases\":[],\"evidence\":\"말론브랜도\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"한국 교통대\",\"properties\":{},\"aliases\":[],\"evidence\":\"한국 교통대\"},{\"id\":\"e4\",\"type\":\"Organization\",\"name\":\"철도대학\",\"properties\":{},\"aliases\":[],\"evidence\":\"철도대학\"},{\"id\":\"e5\",\"type\":\"Person\",\"name\":\"이현도\",\"properties\":{},\"aliases\":[],\"evidence\":\"이현도\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"MBC\",\"properties\":{},\"aliases\":[],\"evidence\":\"MBC\"},{\"id\":\"e7\",\"type\":\"Organization\",\"name\":\"듀스\",\"properties\":{},\"aliases\":[],\"evidence\":\"듀스\"}],\"relations\":[{\"type\":\"EDUCATED_AT\",\"source_id\":\"e5\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학 재학생\"},{\"type\":\"SUBSIDIARY_OF\",\"source_id\":\"e4\",\"target_id\":\"e3\",\"evidence\":\"한국 교통대 철도대학\"},{\"type\":\"WORKS_FOR\",\"source_id\":\"e5\",\"target_id\":\"e7\",\"evidence\":\"이현도 씨가... 듀스 해체와 관련된 루머\"}]}",
+  "prompt_tokens": 1421,
+  "cached_tokens": 0,
+  "completion_tokens": 304,
+  "latency_ms": 3099,
+  "reported_cost_usd": 0.0016225,
+  "recorded_at": "2026-12-12T00:55:06.493263+00:00"
+}

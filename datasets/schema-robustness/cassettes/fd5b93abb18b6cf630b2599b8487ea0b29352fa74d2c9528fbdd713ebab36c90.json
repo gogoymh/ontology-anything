@@ -1,0 +1,13 @@
+{
+  "key": "fd5b93abb18b6cf630b2599b8487ea0b29352fa74d2c9528fbdd713ebab36c90",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "94468252ab0110cc2ad24bbdf585819f844d9001e87129c04e45c3d587759e4c",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"CreativeWork\",\"name\":\"Vampiros\",\"properties\":{},\"aliases\":[],\"evidence\":\"Vampiros è un singolo\"},{\"id\":\"e2\",\"type\":\"Person\",\"name\":\"Duki\",\"properties\":{},\"aliases\":[],\"evidence\":\"rapper argentino Duki\"}],\"relations\":[{\"type\":\"CREATED\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1454,
+  "cached_tokens": 0,
+  "completion_tokens": 89,
+  "latency_ms": 2072,
+  "reported_cost_usd": 0.000994,
+  "recorded_at": "2026-12-12T02:01:50.613706+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "25fc72b13c9b2af067106ad04f22af13858c7d2cf6bb595430ee489a88b1aba9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a86291629a71ddb79d76bc2e69dc2fea568a78431ba0c483ea89f9a876f259f8",
+  "content": "Reasoning:\n- Entities: Google (Organization), United States (Location), Apple (Organization), The New York Times (Organization), David Pogue (Person), Android (Organization).\n- Coreference: \"The device\", \"Nexus Q\", and \"Nexus Q's\" refer to the product (not an entity type in schema, but its developer Google is). \"Its\" in S6/S7 refers to Nexus Q.\n- David Pogue is a columnist for The New York Times -> WORKS_FOR.\n- Google is an American company (implied by context of US launch and headquarters, though \"American\" isn't verbatim, \"United States\" is).\n- Android is a subsidiary/brand of Google.\n- Apple TV is a product of Apple (Organization).\n\nOutput:\nE|Organization|Google\nE|Location|United States\nE|Organization|Apple\nE|Organization|The New York Times\nE|Person|David Pogue\nE|Organization|Android\nR|LOCATED_IN|Google|United States\nR|WORKS_FOR|David Pogue|The New York Times\nR|SUBSIDIARY_OF|Android|Google",
+  "prompt_tokens": 1418,
+  "cached_tokens": 0,
+  "completion_tokens": 247,
+  "latency_ms": 3507,
+  "reported_cost_usd": 0.00145,
+  "recorded_at": "2026-12-10T12:18:06.498464+00:00"
+}

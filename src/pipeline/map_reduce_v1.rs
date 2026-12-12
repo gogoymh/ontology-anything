@@ -142,6 +142,7 @@ impl MapReduceV1Strategy {
         let resp = ctx
             .provider
             .complete(CompletionRequest {
+                max_tokens: None,
                 modality: input.modality,
                 system_prompt,
                 user_prompt,
@@ -221,6 +222,7 @@ impl MapReduceV1Strategy {
         let resp = ctx
             .provider
             .complete(CompletionRequest {
+                max_tokens: None,
                 modality: chunk.modality,
                 system_prompt,
                 user_prompt,
@@ -319,6 +321,7 @@ impl MapReduceV1Strategy {
             let resp = ctx
                 .provider
                 .complete(CompletionRequest {
+                    max_tokens: None,
                     modality: Modality::Text,
                     system_prompt,
                     user_prompt,
@@ -713,6 +716,8 @@ impl ExtractionStrategy for MapReduceV1Strategy {
 
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                partial: false,
+                warnings: Vec::new(),
                 input_modality: input.modality,
                 schema_mode: options.schema_mode,
                 extraction_strategy: self.name().to_string(),

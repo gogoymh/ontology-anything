@@ -1,0 +1,13 @@
+{
+  "key": "22c40185c350161f61ffa788949f4c96c24a64512b5d5fe7a412761a00bb4d34",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1fe23f91a720c875b3e927c5fbf8aef7b1c120090159cb8386b2c1c10d192672",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Product\",\"name\":\"Chromecast\",\"properties\":{},\"aliases\":[],\"evidence\":\"Chromecast ist die Bezeichnung für mehrere vom US-amerikanischen Unternehmen Google LLC angebotene Arten von Streaming-Media-Adaptern\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"Google LLC\",\"properties\":{},\"aliases\":[],\"evidence\":\"Google LLC\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"US-amerikanischen\",\"properties\":{},\"aliases\":[],\"evidence\":\"US-amerikanischen\"}],\"relations\":[{\"type\":\"MAKES\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e3\",\"properties\":{}}]}",
+  "prompt_tokens": 1469,
+  "cached_tokens": 0,
+  "completion_tokens": 162,
+  "latency_ms": 62569,
+  "reported_cost_usd": 0.0012205,
+  "recorded_at": "2026-12-12T01:56:41.647774+00:00"
+}

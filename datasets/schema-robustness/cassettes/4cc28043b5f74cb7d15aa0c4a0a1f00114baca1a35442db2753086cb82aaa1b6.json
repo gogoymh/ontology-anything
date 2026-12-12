@@ -1,0 +1,13 @@
+{
+  "key": "4cc28043b5f74cb7d15aa0c4a0a1f00114baca1a35442db2753086cb82aaa1b6",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "3fc7c9d9774f09ffc6570600ba95cba0b123c9618619dd2a254548d8c390613e",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Location\",\"name\":\"북한\",\"properties\":{},\"aliases\":[],\"evidence\":\"북한이\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"조선중앙방송\",\"properties\":{},\"aliases\":[\"조중방\"],\"evidence\":\"조중방(조선중앙방송)\"},{\"id\":\"e3\",\"type\":\"Organization\",\"name\":\"노동신문\",\"properties\":{},\"aliases\":[],\"evidence\":\"노동신문\"},{\"id\":\"e4\",\"type\":\"Location\",\"name\":\"대한민국\",\"properties\":{},\"aliases\":[],\"evidence\":\"대한민국에\"},{\"id\":\"e5\",\"type\":\"Product\",\"name\":\"스커드-B 미사일\",\"properties\":{},\"aliases\":[],\"evidence\":\"스커드-B 미사일\"},{\"id\":\"e6\",\"type\":\"Organization\",\"name\":\"홈플러스\",\"properties\":{},\"aliases\":[],\"evidence\":\"홈플러스\"}],\"relations\":[{\"type\":\"LOCATED_IN\",\"source_id\":\"e2\",\"target_id\":\"e1\",\"properties\":{}},{\"type\":\"LOCATED_IN\",\"source_id\":\"e3\",\"target_id\":\"e1\",\"properties\":{}}]}",
+  "prompt_tokens": 1695,
+  "cached_tokens": 0,
+  "completion_tokens": 248,
+  "latency_ms": 2442,
+  "reported_cost_usd": 0.0015915,
+  "recorded_at": "2026-12-12T01:51:00.129312+00:00"
+}

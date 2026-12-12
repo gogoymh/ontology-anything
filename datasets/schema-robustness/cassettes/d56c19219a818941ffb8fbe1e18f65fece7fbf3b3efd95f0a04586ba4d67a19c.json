@@ -1,0 +1,13 @@
+{
+  "key": "d56c19219a818941ffb8fbe1e18f65fece7fbf3b3efd95f0a04586ba4d67a19c",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "1a2cfaea687168d65f16283095227935c978ee0c12dfe9ee3342040210b6a632",
+  "content": "{\"entities\":[{\"id\":\"e1\",\"type\":\"Organization\",\"name\":\"YouTube\",\"properties\":{},\"aliases\":[],\"evidence\":\"plataforma digital YouTube\"},{\"id\":\"e2\",\"type\":\"Organization\",\"name\":\"YouTube FanFest\",\"properties\":{},\"aliases\":[\"YTFF\"],\"evidence\":\"YouTube FanFest (abreviado como YTFF)\"},{\"id\":\"e3\",\"type\":\"Location\",\"name\":\"Asia-Pacífico\",\"properties\":{},\"aliases\":[],\"evidence\":\"Asia-Pacífico\"}],\"relations\":[{\"type\":\"PARENT_OF\",\"source_id\":\"e1\",\"target_id\":\"e2\",\"properties\":{}  }] }",
+  "prompt_tokens": 1279,
+  "cached_tokens": 0,
+  "completion_tokens": 128,
+  "latency_ms": 2016,
+  "reported_cost_usd": 0.0010235,
+  "recorded_at": "2026-12-12T03:09:34.100628+00:00"
+}

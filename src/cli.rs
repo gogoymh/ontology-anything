@@ -204,21 +204,41 @@ pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
 }
 
 /// Loads an ontology schema from a JSON or YAML file and validates it.
+/// Reads a schema file: YAML, JSON, or an OWL / RDFS ontology in Turtle (`.ttl`, or text
+/// that starts with `@prefix`). Unknown keys fail with the closest known key named, and
+/// subtypes inherit their parent's properties.
 pub fn load_schema(path: &Path) -> Result<OntologySchema> {
     let raw = std::fs::read_to_string(path).map_err(|e| {
         EngineError::BadRequest(format!("cannot read schema {}: {e}", path.display()))
     })?;
-    let is_yaml = crate::config::is_yaml_path(path);
-    let schema: OntologySchema = if is_yaml {
-        serde_yaml::from_str(&raw)
-            .map_err(|e| EngineError::InvalidSchema(format!("{}: {e}", path.display())))?
+    let bad = |e: String| EngineError::InvalidSchema(format!("{}: {e}", path.display()));
+    let ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(str::to_ascii_lowercase)
+        .unwrap_or_default();
+    let turtle = matches!(ext.as_str(), "ttl" | "turtle" | "owl" | "n3")
+        || crate::schema::turtle::looks_like_turtle(&raw);
+    let mut schema: OntologySchema = if turtle {
+        crate::schema::turtle::schema_from_turtle(&raw).map_err(|e| bad(format!("Turtle: {e}")))?
     } else {
-        serde_json::from_str(&raw)
-            .map_err(|e| EngineError::InvalidSchema(format!("{}: {e}", path.display())))?
+        let value: serde_json::Value = if crate::config::is_yaml_path(path) {
+            serde_yaml::from_str(&raw).map_err(|e| bad(e.to_string()))?
+        } else {
+            serde_json::from_str(&raw).map_err(|e| {
+                bad(format!(
+                    "{e} (schema files are JSON, YAML (.yaml/.yml) or Turtle (.ttl))"
+                ))
+            })?
+        };
+        crate::schema::check_schema_keys(&value).map_err(bad)?;
+        serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
     };
+    schema.expand_inheritance();
     schema.validate()?;
     info!(
         path = %path.display(),
+        format = if turtle { "turtle" } else { "json/yaml" },
         entity_types = schema.entity_types.len(),
         relation_types = schema.relation_types.len(),
         "schema loaded"

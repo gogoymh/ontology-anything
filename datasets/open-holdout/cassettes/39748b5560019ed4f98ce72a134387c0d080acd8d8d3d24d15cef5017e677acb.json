@@ -1,0 +1,13 @@
+{
+  "key": "39748b5560019ed4f98ce72a134387c0d080acd8d8d3d24d15cef5017e677acb",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "5d61db6ce31f4432f8de5dba7854492b82628ad9559ca414b38edae97dbedcdb",
+  "content": "Reasoning:\n- Entities: Bigpoint GmbH (Organization, also referred to as \"The company\", \"Bigpoint\", \"Bigpoint.com\", \"The studio\"), German (Location/demonym), Germany (Location), Hamburg (Location), Berlin (Location), San Francisco (Location), Malta (Location), São Paulo (Location), NBCU (Organization), Youzu Interactive (Organization).\n- Bigpoint GmbH is headquartered in Hamburg and has offices in Berlin, San Francisco, Malta, and São Paulo.\n- Bigpoint GmbH is a subsidiary of Youzu Interactive.\n- Geographic containment: Hamburg and Berlin are WITHIN Germany/German. San Francisco is a city (Location). Malta is a country (Location). São Paulo is a city (Location).\n- NBCU features Bigpoint's games, but no specific relation like WORKS_FOR or SUBSIDIARY_OF is defined for that interaction in the schema.\n\nOutput:\nE|Organization|Bigpoint GmbH|The company; Bigpoint; Bigpoint.com; The studio\nE|Location|German\nE|Location|Germany\nE|Location|Hamburg\nE|Location|Berlin\nE|Location|San Francisco\nE|Location|Malta\nE|Location|São Paulo\nE|Organization|NBCU\nE|Organization|Youzu Interactive\nR|LOCATED_IN|Bigpoint GmbH|German\nR|LOCATED_IN|Bigpoint GmbH|Germany\nR|LOCATED_IN|Bigpoint GmbH|Hamburg\nR|LOCATED_IN|Bigpoint GmbH|Berlin\nR|LOCATED_IN|Bigpoint GmbH|San Francisco\n|R|LOCATED_IN|Bigpoint GmbH|Malta\nR|LOCATED_IN|Bigpoint GmbH|São Paulo\nR|WITHIN|Hamburg|Germany\nR|WITHIN|Hamburg|German\nR|WITHIN|Berlin|Germany\nR|WITHIN|Berlin|German\nR|SUBSIDIARY_OF|Bigpoint GmbH|Youzu Interactive",
+  "prompt_tokens": 1165,
+  "cached_tokens": 0,
+  "completion_tokens": 419,
+  "latency_ms": 3531,
+  "reported_cost_usd": 0.0018395,
+  "recorded_at": "2026-12-11T23:49:00.217178+00:00"
+}
