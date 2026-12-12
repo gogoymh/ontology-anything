@@ -1,0 +1,12 @@
+@prefix ex: <http://example.org/hr#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Agent a owl:Class .
+ex:Employee a owl:Class ; rdfs:subClassOf ex:Agent ; owl:disjointWith ex:Team ; owl:equivalentClass <https://schema.org/Person> .
+ex:Team a owl:Class ; rdfs:subClassOf ex:Agent .
+ex:Product a owl:Class ; owl:disjointWith ex:Employee .
+ex:name a owl:DatatypeProperty ; rdfs:domain ex:Agent ; rdfs:range xsd:string .
+ex:memberOf a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Team .
+ex:manages a owl:ObjectProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Product ; owl:inverseOf ex:managedBy .
+ex:Manager a owl:Class ; owl:equivalentClass [ a owl:Restriction ; owl:onProperty ex:manages ; owl:someValuesFrom ex:Product ] .

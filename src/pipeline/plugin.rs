@@ -490,6 +490,7 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
         if seen.insert(e.entity_type.clone()) {
             schema.entity_types.push(EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: e.entity_type.clone(),
@@ -511,6 +512,7 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
         if seen_rel.insert((r.relation_type.clone(), *s, *t)) {
             schema.relation_types.push(RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: r.relation_type.clone(),

@@ -26,6 +26,7 @@ fn entity_def(name: &str) -> EntityTypeDef {
         keys: Vec::new(),
         synonyms: Vec::new(),
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
     }
@@ -40,6 +41,7 @@ fn relation_def(name: &str, source: &str, target: &str) -> RelationTypeDef {
         properties: BTreeMap::new(),
         cardinality: None,
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
     }

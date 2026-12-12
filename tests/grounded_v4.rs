@@ -72,6 +72,7 @@ fn open_schema() -> OntologySchema {
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".into(),
@@ -82,6 +83,7 @@ fn open_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Organization".into(),
@@ -92,6 +94,7 @@ fn open_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Location".into(),
@@ -104,6 +107,7 @@ fn open_schema() -> OntologySchema {
         relation_types: vec![
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "LOCATED_IN".into(),
@@ -115,6 +119,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "WITHIN".into(),
@@ -126,6 +131,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "EDUCATED_AT".into(),
@@ -137,6 +143,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "BORN_IN".into(),
@@ -148,6 +155,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "WORKS_FOR".into(),
@@ -208,6 +216,7 @@ async fn v4_handles_bridged_spans_coref_relations_and_graph_closure() {
         source_author: None,
         pin_models: false,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     };
 
     let out = engine
@@ -320,6 +329,7 @@ async fn v4_canonicalizes_korean_honorifics_and_blocks_unrelated_cross_sentence_
         source_author: None,
         pin_models: false,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     };
 
     let out = engine

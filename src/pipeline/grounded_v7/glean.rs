@@ -403,6 +403,7 @@ mod tests {
             entity_types: vec![],
             relation_types: vec![RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "WITHIN".into(),
@@ -513,6 +514,7 @@ mod tests {
         let mut sc = schema();
         sc.relation_types.push(RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "LOCATED_IN".into(),

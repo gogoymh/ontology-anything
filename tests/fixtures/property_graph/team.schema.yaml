@@ -1,0 +1,32 @@
+entity_types:
+  - name: Staff
+    description: Anyone on the payroll
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: Employee
+    description: A staff member with a job title
+    subclass_of: Staff
+    iri: https://schema.org/Person
+    same_as: ["http://xmlns.com/foaf/0.1/Person"]
+    properties:
+      name: { type: string, required: true }
+      title: { type: string }
+    keys: [name]
+  - name: Product
+    properties:
+      name: { type: string, required: true }
+      language: { type: string, enum_values: [Rust, TypeScript, Python, Go] }
+    keys: [name]
+  - name: Team
+    iri: https://schema.org/Organization
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - { name: MANAGES, source: Employee, target: Product, cardinality: one_to_one }
+  - { name: MEMBER_OF, source: Employee, target: Team, cardinality: many_to_one }
+  - { name: BUILT_BY, source: Product, target: Team, cardinality: many_to_one }
+constraints:
+  - { kind: unique, target: Product.name }
+  - { kind: irreflexive, target: MANAGES }

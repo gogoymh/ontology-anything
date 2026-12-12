@@ -146,6 +146,7 @@ fn entity_from_columns(
                     properties: BTreeMap::new(),
                     cardinality: Some("many_to_one".to_string()),
                     iri: None,
+                    iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
                 });
@@ -179,6 +180,7 @@ fn entity_from_columns(
         keys,
         synonyms,
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
     }

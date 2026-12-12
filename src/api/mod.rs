@@ -688,6 +688,11 @@ fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
         crate::ir::known::apply_known_entities(&mut ir, &options.known_entities);
     }
     crate::schema::vocab::link_iris(&mut ir.schema);
+    for w in &options.schema_warnings {
+        if !ir.meta.warnings.contains(w) {
+            ir.meta.warnings.push(w.clone());
+        }
+    }
     if !options.source_tags.is_empty() {
         ir.meta.source_tags = options.source_tags.clone();
         ir.source.tags = options.source_tags.clone();

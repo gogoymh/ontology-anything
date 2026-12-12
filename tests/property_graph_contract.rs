@@ -1,0 +1,265 @@
+//! The `property_graph` output is a contract with the tools that read it (Meta Ontology
+//! Lean keeps `tests/fixtures/property_graph/example.json` as its copy). This file pins
+//! that example's shape, the contract name and version in `meta`, where every `iri` came
+//! from, and two schema rules checked on the same group's input: the JSON-LD output never
+//! states a rule about a public term, and an OWL schema's unread rules are reported in
+//! `meta.warnings`. Offline, no API key.
+
+use serde_json::Value;
+use std::collections::BTreeSet;
+use std::process::Command;
+
+use ontology_engine::serializer::property_graph::{CONTRACT, CONTRACT_VERSION};
+
+const DIR: &str = "tests/fixtures/property_graph";
+
+fn extract(args: &[&str]) -> Value {
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("ONTOLOGY_DEFAULT_STRATEGY")
+        .env_remove("RUST_LOG")
+        .arg("extract")
+        .args(args)
+        .args(["--offline", "-m", "strict"])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    serde_json::from_slice(&out.stdout).expect("stdout is JSON")
+}
+
+fn group_b(format: &str) -> Value {
+    extract(&[
+        &format!("{DIR}/team.csv"),
+        "--schema",
+        &format!("{DIR}/team.schema.yaml"),
+        "-f",
+        format,
+    ])
+}
+
+fn example() -> Value {
+    let raw = std::fs::read_to_string(format!("{}/{DIR}/example.json", env!("CARGO_MANIFEST_DIR")))
+        .unwrap();
+    serde_json::from_str(&raw).unwrap()
+}
+
+/// Every path to a value with its JSON type (`/entities/[]/id: string`). Array items
+/// share one path, so the shape does not depend on how many facts there are; keys under
+/// `properties` are data, not shape.
+fn shape(v: &Value, path: &str, out: &mut BTreeSet<String>) {
+    let ty = match v {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    };
+    out.insert(format!("{path}: {ty}"));
+    match v {
+        Value::Array(a) => a.iter().for_each(|x| shape(x, &format!("{path}/[]"), out)),
+        Value::Object(m) if path.ends_with("/properties") => {
+            for x in m.values() {
+                shape(x, &format!("{path}/*"), out);
+            }
+        }
+        Value::Object(m) => {
+            for (k, x) in m {
+                shape(x, &format!("{path}/{k}"), out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn shape_of(v: &Value) -> BTreeSet<String> {
+    let mut s = BTreeSet::new();
+    shape(v, "", &mut s);
+    s
+}
+
+#[test]
+fn the_example_states_its_contract() {
+    let ex = example();
+    assert_eq!(ex["meta"]["contract"], CONTRACT);
+    assert_eq!(ex["meta"]["contract_version"], CONTRACT_VERSION);
+    assert_eq!(CONTRACT, "ontology-anything-property-graph");
+    assert_eq!(CONTRACT_VERSION, "1.0");
+    for key in ["meta", "schema", "entities", "relations"] {
+        assert!(ex.get(key).is_some(), "example has no {key}");
+    }
+}
+
+#[test]
+fn property_graph_output_keeps_the_example_shape() {
+    let out = group_b("property_graph");
+    let (now, pinned) = (shape_of(&out), shape_of(&example()));
+    let added: Vec<_> = now.difference(&pinned).collect();
+    let removed: Vec<_> = pinned.difference(&now).collect();
+    assert!(
+        added.is_empty() && removed.is_empty(),
+        "property_graph shape changed; update tests/fixtures/property_graph/example.json \
+         (and CONTRACT_VERSION when a key is renamed or removed).\nadded: {added:#?}\nremoved: {removed:#?}"
+    );
+    assert_eq!(
+        out["schema"],
+        example()["schema"],
+        "schema differs from the example"
+    );
+    assert_eq!(out["meta"]["contract"], CONTRACT);
+    assert_eq!(out["meta"]["contract_version"], CONTRACT_VERSION);
+    // Other formats keep their own meta: the property graph contract is not stamped there.
+    assert!(group_b("json_ld")["meta"].get("contract").is_none());
+}
+
+#[test]
+fn every_iri_says_whether_the_user_declared_it_or_the_table_guessed_it() {
+    let out = group_b("property_graph");
+    let src = |kind: &str, name: &str| -> (Option<String>, Option<String>) {
+        let t = out["schema"][kind]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["name"] == name)
+            .unwrap_or_else(|| panic!("no {name}"));
+        (
+            t["iri"].as_str().map(str::to_string),
+            t["iri_source"].as_str().map(str::to_string),
+        )
+    };
+    let s = |a: &str, b: &str| (Some(a.to_string()), Some(b.to_string()));
+    assert_eq!(
+        src("entity_types", "Employee"),
+        s("https://schema.org/Person", "user")
+    );
+    assert_eq!(
+        src("entity_types", "Team"),
+        s("https://schema.org/Organization", "user")
+    );
+    assert_eq!(
+        src("entity_types", "Product"),
+        s("https://schema.org/Product", "builtin")
+    );
+    assert_eq!(src("entity_types", "Staff"), (None, None));
+    assert_eq!(
+        src("relation_types", "MEMBER_OF"),
+        s("https://schema.org/memberOf", "builtin")
+    );
+    assert_eq!(src("relation_types", "MANAGES"), (None, None));
+    // The schema that rides along in JSON-LD says the same.
+    let ld = group_b("json_ld");
+    let emp = ld["schema"]["entity_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["name"] == "Product")
+        .unwrap();
+    assert_eq!(emp["iri_source"], "builtin");
+}
+
+#[test]
+fn json_ld_states_no_rule_about_a_public_term() {
+    let ld = group_b("json_ld");
+    let graph = ld["@graph"].as_array().unwrap();
+    let rules = [
+        "rdfs:subClassOf",
+        "rdfs:domain",
+        "rdfs:range",
+        "rdfs:subPropertyOf",
+    ];
+    for n in graph {
+        let id = n["@id"].as_str().unwrap_or_default();
+        if id.starts_with("https://schema.org/") || id.starts_with("http://xmlns.com/") {
+            for r in rules {
+                assert!(n.get(r).is_none(), "{id} gets {r}: {n}");
+            }
+        }
+    }
+    let node = |id: &str| {
+        graph
+            .iter()
+            .find(|n| n["@id"] == id)
+            .unwrap_or_else(|| panic!("no {id}"))
+    };
+    let emp = node("urn:ontology-anything:vocab:Employee");
+    assert_eq!(
+        emp["rdfs:subClassOf"]["@id"],
+        "urn:ontology-anything:vocab:Staff"
+    );
+    let eq: Vec<&str> = emp["owl:equivalentClass"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|v| v["@id"].as_str())
+        .collect();
+    assert_eq!(
+        eq,
+        [
+            "https://schema.org/Person",
+            "http://xmlns.com/foaf/0.1/Person"
+        ]
+    );
+    let member = node("urn:ontology-anything:vocab:member_of");
+    assert_eq!(
+        member["rdfs:domain"]["@id"],
+        "urn:ontology-anything:vocab:Employee"
+    );
+    assert_eq!(
+        member["rdfs:range"]["@id"],
+        "urn:ontology-anything:vocab:Team"
+    );
+    assert_eq!(
+        member["owl:equivalentProperty"][0]["@id"],
+        "https://schema.org/memberOf"
+    );
+    // Facts still read the public term.
+    assert_eq!(ld["@context"]["Employee"], "https://schema.org/Person");
+}
+
+#[test]
+fn owl_rules_the_schema_cannot_hold_are_reported() {
+    let out = extract(&[
+        &format!("{DIR}/team.csv"),
+        "--schema",
+        &format!("{DIR}/owl-schema.ttl"),
+    ]);
+    let warnings: Vec<&str> = out["meta"]["warnings"]
+        .as_array()
+        .expect("meta.warnings")
+        .iter()
+        .filter_map(Value::as_str)
+        .collect();
+    let find = |kind: &str| {
+        warnings
+            .iter()
+            .find(|w| w.contains(kind))
+            .unwrap_or_else(|| panic!("no warning for {kind}: {warnings:#?}"))
+            .to_string()
+    };
+    let disjoint = find("owl:disjointWith");
+    assert!(disjoint.contains("(2)"), "{disjoint}");
+    assert!(
+        disjoint.contains("Employee disjointWith Team"),
+        "{disjoint}"
+    );
+    assert!(
+        disjoint.contains("Product disjointWith Employee"),
+        "{disjoint}"
+    );
+    assert!(
+        find("owl:equivalentClass").contains("Employee equivalentClass https://schema.org/Person")
+    );
+    assert!(find("owl:inverseOf").contains("manages inverseOf"));
+    let restriction = find("owl:Restriction");
+    assert!(
+        restriction.contains("Manager (manages someValuesFrom Product)"),
+        "{restriction}"
+    );
+    assert_eq!(warnings.len(), 4, "{warnings:#?}");
+}

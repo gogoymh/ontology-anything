@@ -1,8 +1,10 @@
 //! Auto IRI linking: common types get their schema.org IRI from a small built-in table,
 //! so JSON-LD and Turtle output joins the shared vocabulary without a model call. A type
-//! that already has an `iri` (the user's, or an OWL class) is never changed.
+//! that already has an `iri` (the user's, or an OWL class) is never changed. Every `iri`
+//! says where it came from (`iri_source`: `user` or `builtin`), so a reader can tell a
+//! declared mapping from a guess made from the name.
 
-use super::OntologySchema;
+use super::{IriSource, OntologySchema};
 
 const SCHEMA_ORG: &str = "https://schema.org/";
 
@@ -116,8 +118,19 @@ fn is_exact(name: &str, iri: &str) -> bool {
 
 /// Fills `iri` on every type that has none and that the table knows. Two types never
 /// get the same IRI: the type named exactly like the schema.org term wins, then the
-/// first in schema order. Returns how many types were linked.
+/// first in schema order. An `iri` already there with no `iri_source` is marked `user`,
+/// a filled one `builtin`. Returns how many types were linked.
 pub fn link_iris(schema: &mut OntologySchema) -> usize {
+    for t in &mut schema.entity_types {
+        if t.iri.is_some() && t.iri_source.is_none() {
+            t.iri_source = Some(IriSource::User);
+        }
+    }
+    for t in &mut schema.relation_types {
+        if t.iri.is_some() && t.iri_source.is_none() {
+            t.iri_source = Some(IriSource::User);
+        }
+    }
     let mut n = 0;
     let mut taken: std::collections::HashSet<String> = schema
         .entity_types
@@ -130,6 +143,7 @@ pub fn link_iris(schema: &mut OntologySchema) -> usize {
             if let Some(i) = entity_iri(&t.name).filter(|i| is_exact(&t.name, i) == exact) {
                 if taken.insert(i.clone()) {
                     t.iri = Some(i);
+                    t.iri_source = Some(IriSource::Builtin);
                     n += 1;
                 }
             }
@@ -138,6 +152,7 @@ pub fn link_iris(schema: &mut OntologySchema) -> usize {
             if let Some(i) = relation_iri(&t.name).filter(|i| is_exact(&t.name, i) == exact) {
                 if taken.insert(i.clone()) {
                     t.iri = Some(i);
+                    t.iri_source = Some(IriSource::Builtin);
                     n += 1;
                 }
             }
@@ -162,6 +177,7 @@ mod tests {
             keys: vec![],
             synonyms: vec![],
             iri: iri.map(str::to_string),
+            iri_source: None,
             same_as: vec![],
             subclass_of: None,
         }
@@ -185,6 +201,7 @@ mod tests {
             properties: Default::default(),
             cardinality: None,
             iri: None,
+            iri_source: None,
             same_as: vec![],
             subclass_of: None,
         }];
@@ -195,6 +212,11 @@ mod tests {
         assert_eq!(iri(2).as_deref(), Some("https://schema.org/Place"));
         assert_eq!(iri(3), None);
         assert_eq!(iri(4).as_deref(), Some("https://example.org/Firm"));
+        let src = |i: usize| s.entity_types[i].iri_source;
+        assert_eq!(src(0), Some(IriSource::Builtin));
+        assert_eq!(src(3), None);
+        assert_eq!(src(4), Some(IriSource::User));
+        assert_eq!(s.relation_types[0].iri_source, Some(IriSource::Builtin));
         assert_eq!(
             s.relation_types[0].iri.as_deref(),
             Some("https://schema.org/worksFor")

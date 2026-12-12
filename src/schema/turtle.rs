@@ -3,7 +3,11 @@
 //! Understood: `owl:Class` / `rdfs:Class` (with `rdfs:subClassOf`, `rdfs:label`,
 //! `rdfs:comment`), `owl:ObjectProperty` and `owl:DatatypeProperty` (or `rdf:Property`,
 //! told apart by an XSD range) with `rdfs:domain` and `rdfs:range`, `owl:FunctionalProperty`
-//! (each source has one target) and `rdfs:subPropertyOf`. Other triples are skipped.
+//! (each source has one target) and `rdfs:subPropertyOf`. Other OWL rules
+//! (`owl:disjointWith`, `owl:equivalentClass`, `owl:inverseOf`, classes defined by an
+//! `owl:Restriction`, property characteristics...) cannot be expressed in the schema:
+//! [`schema_from_turtle_with_warnings`] names each kind, its count and its targets, and
+//! the CLI puts them in `meta.warnings`. Other triples are skipped.
 //! The parser covers the Turtle grammar such files use: `@prefix` / `PREFIX`, `@base`,
 //! `a`, `;` and `,` lists, `[ ]` blank nodes, `( )` lists, and literals with a language
 //! tag or datatype.
@@ -388,6 +392,136 @@ pub fn parse_triples(text: &str) -> Result<Vec<(String, String, String)>, String
 }
 
 pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
+    schema_from_turtle_with_warnings(text).map(|(s, _)| s)
+}
+
+/// OWL terms the reader turns into schema, or that say nothing about the data.
+const OWL_READ: &[&str] = &[
+    "Class",
+    "ObjectProperty",
+    "DatatypeProperty",
+    "FunctionalProperty",
+    "AnnotationProperty",
+    "Ontology",
+    "Thing",
+    "NamedIndividual",
+    "versionInfo",
+    "versionIRI",
+    "priorVersion",
+    "backwardCompatibleWith",
+    "incompatibleWith",
+    "deprecated",
+];
+
+/// Parts of an `owl:Restriction`; reported with the restriction, not on their own.
+const OWL_RESTRICTION_PARTS: &[&str] = &[
+    "onProperty",
+    "someValuesFrom",
+    "allValuesFrom",
+    "hasValue",
+    "hasSelf",
+    "cardinality",
+    "minCardinality",
+    "maxCardinality",
+    "qualifiedCardinality",
+    "minQualifiedCardinality",
+    "maxQualifiedCardinality",
+    "onClass",
+    "onDataRange",
+];
+
+/// One warning per kind of OWL rule the schema cannot hold: its kind, how many and on
+/// what, such as `owl:disjointWith not read (2): Employee disjointWith Team; ...`.
+fn unread_owl_rules(triples: &[(Term, String, Term)]) -> Vec<String> {
+    let rdf_type = format!("{RDF}type");
+    let owl_local = |iri: &str| iri.strip_prefix(OWL).map(str::to_string);
+    // Terms the file describes go by their local name, others by their full IRI.
+    let described: std::collections::HashSet<&str> = triples
+        .iter()
+        .filter_map(|(s, ..)| match s {
+            Term::Iri(i) => Some(i.as_str()),
+            _ => None,
+        })
+        .collect();
+    let name = |t: &Term| match t {
+        Term::Iri(i) if described.contains(i.as_str()) || i.starts_with(OWL) => local_name(i),
+        Term::Iri(i) => i.clone(),
+        Term::Blank(_) => "an anonymous class".into(),
+        Term::Literal(l) => format!("\"{l}\""),
+    };
+    let restrictions: Vec<&Term> = triples
+        .iter()
+        .filter(|(_, p, o)| {
+            *p == rdf_type && matches!(o, Term::Iri(i) if *i == format!("{OWL}Restriction"))
+        })
+        .map(|(s, ..)| s)
+        .collect();
+    let owner = |b: &Term| -> String {
+        triples
+            .iter()
+            .find(|(s, _, o)| o == b && matches!(s, Term::Iri(_)))
+            .map(|(s, ..)| name(s))
+            .unwrap_or_else(|| "an anonymous class".into())
+    };
+    // kind -> targets, in file order.
+    let mut kinds: Vec<(String, Vec<String>)> = Vec::new();
+    let mut add = |kind: String, target: String| match kinds.iter_mut().find(|(k, _)| *k == kind) {
+        Some((_, t)) => t.push(target),
+        None => kinds.push((kind, vec![target])),
+    };
+    for r in &restrictions {
+        let parts: Vec<String> = triples
+            .iter()
+            .filter(|(s, p, _)| s == *r && *p != rdf_type)
+            .filter_map(|(_, p, o)| owl_local(p).map(|l| (l, o)))
+            .filter(|(l, _)| l != "onProperty")
+            .map(|(l, o)| format!("{l} {}", name(o)))
+            .collect();
+        let on = triples
+            .iter()
+            .find(|(s, p, _)| s == *r && *p == format!("{OWL}onProperty"))
+            .map(|(.., o)| name(o))
+            .unwrap_or_default();
+        add(
+            "owl:Restriction (class defined by a condition)".into(),
+            format!("{} ({on} {})", owner(r), parts.join(", ")).replace(" )", ")"),
+        );
+    }
+    for (s, p, o) in triples {
+        if restrictions.contains(&s) || restrictions.contains(&o) {
+            continue;
+        }
+        if *p == rdf_type {
+            if let Some(l) = match o {
+                Term::Iri(i) => owl_local(i),
+                _ => None,
+            } {
+                if !OWL_READ.contains(&l.as_str()) && l != "Restriction" {
+                    add(format!("owl:{l}"), name(s));
+                }
+            }
+        } else if let Some(l) = owl_local(p) {
+            if !OWL_READ.contains(&l.as_str()) && !OWL_RESTRICTION_PARTS.contains(&l.as_str()) {
+                add(format!("owl:{l}"), format!("{} {l} {}", name(s), name(o)));
+            }
+        }
+    }
+    kinds
+        .into_iter()
+        .map(|(kind, targets)| {
+            format!(
+                "OWL schema: {kind} not read ({}): {}",
+                targets.len(),
+                targets.join("; ")
+            )
+        })
+        .collect()
+}
+
+/// [`schema_from_turtle`] plus one warning per kind of OWL rule it could not read.
+pub fn schema_from_turtle_with_warnings(
+    text: &str,
+) -> Result<(OntologySchema, Vec<String>), String> {
     let mut p = Parser {
         toks: tokenize(text)?,
         at: 0,
@@ -398,6 +532,7 @@ pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
     };
     p.run()?;
     let triples = p.triples;
+    let warnings = unread_owl_rules(&triples);
     let rdf_type = format!("{RDF}type");
     let iri_of = |t: &Term| match t {
         Term::Iri(i) => Some(i.clone()),
@@ -488,6 +623,7 @@ pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
                 keys: vec!["name".into()],
                 synonyms: Vec::new(),
                 iri: Some(c.clone()),
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: parent.map(|p| class_name(&p)),
             }
@@ -555,6 +691,7 @@ pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
                 .contains(&format!("{OWL}FunctionalProperty"))
                 .then(|| "many_to_one".to_string()),
             iri: Some(s.clone()),
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: parent.map(|p| upper_snake(&local_name(&p))),
         });
@@ -573,19 +710,26 @@ pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
         classes = entity_types.len(),
         relations = relation_types.len(),
         datatype_properties_skipped = skipped,
+        owl_rules_not_read = warnings.len(),
         triples = triples.len(),
         "schema read from Turtle"
     );
+    for w in &warnings {
+        tracing::warn!("{w}");
+    }
     entity_types.sort_by_key(|e| {
         classes
             .iter()
             .position(|c| e.iri.as_deref() == Some(c.as_str()))
     });
-    Ok(OntologySchema {
-        entity_types,
-        relation_types,
-        constraints: Vec::new(),
-    })
+    Ok((
+        OntologySchema {
+            entity_types,
+            relation_types,
+            constraints: Vec::new(),
+        },
+        warnings,
+    ))
 }
 
 fn to_snake(s: &str) -> String {

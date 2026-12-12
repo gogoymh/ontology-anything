@@ -3213,6 +3213,7 @@ pub async fn extract(
             }
             schema.entity_types.push(EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: name.clone(),
@@ -3245,6 +3246,7 @@ pub async fn extract(
             }
             schema.relation_types.push(RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: name.clone(),

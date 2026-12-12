@@ -325,6 +325,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".to_string(),
@@ -335,6 +336,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Project".to_string(),
@@ -346,6 +348,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
         ],
         relation_types: vec![RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "DESIGNS".to_string(),
@@ -1073,6 +1076,7 @@ async fn run_sample_bench() {
         source_author: None,
         pin_models: true,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     };
     let inc_pre_cfg = PreprocessingConfig {
         text_chunk_chars: 4000,
@@ -1387,6 +1391,7 @@ async fn run_sample_bench() {
         source_author: None,
         pin_models: true,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     };
     let mut mem_opts_v3 = mem_opts_v2.clone();
     mem_opts_v3.extraction_strategy = "grounded_v3".to_string();

@@ -31,6 +31,7 @@ fn prop(t: &str) -> PropertyDef {
 fn schema() -> OntologySchema {
     let ent = |name: &str, props: &[&str], syn: &[&str]| EntityTypeDef {
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
         name: name.into(),
@@ -44,6 +45,7 @@ fn schema() -> OntologySchema {
     };
     let rel = |name: &str, s: &str, t: &str| RelationTypeDef {
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
         name: name.into(),
@@ -83,6 +85,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         source_author: None,
         pin_models: false,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     }
 }
 

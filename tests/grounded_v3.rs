@@ -92,6 +92,7 @@ fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
         source_author: None,
         pin_models: false,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     }
 }
 
@@ -227,6 +228,7 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".into(),
@@ -237,6 +239,7 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Project".into(),
@@ -248,6 +251,7 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
         ],
         relation_types: vec![RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "DESIGNS".into(),
