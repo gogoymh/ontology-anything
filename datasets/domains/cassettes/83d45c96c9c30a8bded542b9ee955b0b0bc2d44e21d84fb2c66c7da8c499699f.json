@@ -1,0 +1,13 @@
+{
+  "key": "83d45c96c9c30a8bded542b9ee955b0b0bc2d44e21d84fb2c66c7da8c499699f",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "27ab25fa95ca560055b0084985e8a6935051fa64ab792a64f9e423b04f70b3ab",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"DIAGNOSED_WITH\",\"properties\":{\"valid_from\":\"2026-09-14\"},\"evidence\":\"정미숙 환자는 상복부 통증으로 서울한마음병원에 입원하였으며, 급성 담낭염으로 진단되었다.\"},{\"source_id\":\"e3\",\"target_id\":\"e5\",\"type\":\"PRESCRIBED\",\"properties\":{\"valid_from\":\"2026-09-14\"},\"evidence\":\"강태훈 주치의는 급성 담낭염 치료를 위해 세프트리악손을 처방하였으며, 정미숙 환자는 입원 기간 동안 이를 정맥으로 투여받았다.\"},{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"TAKES\",\"properties\":{\"valid_from\":\"2026-09-14\"},\"evidence\":\"정미숙 환자는 고혈압 때문에 기존에 복용하던 암로디핀을 계속 복용하며, 골다공증 치료제인 알렌드로네이트도 계속 복용한다.\"},{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"TAKES\",\"properties\":{\"valid_from\":\"2026-09-14\"},\"evidence\":\"정미숙 환자는 고혈압 때문에 기존에 복용하던 암로디핀을 계속 복용하며, 골다공증 치료제인 알렌드로네이트도 계속 복용한다.\"},{\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"UNDERWENT\",\"properties\":{\"valid_from\":\"2026-09-15\"},\"evidence\":\"9월 15일 정미숙 환자는 복강경 담낭절제술을 받았다.\"},{\"source_id\":\"e9\",\"target_id\":\"e8\",\"type\":\"PERFORMED\",\"properties\":{\"valid_from\":\"2026-09-15\"},\"evidence\":\"수술은 외과 윤재석 교수가 집도하였으며, 출혈이나 합병증은 없었다.\"},{\"source_id\":\"e3\",\"target_id\":\"e2\",\"type\":\"WORKS_AT\",\"properties\":{},\"evidence\":\"주치의: 강태훈 (서울한마음병원 소화기내과)\"}]}",
+  "prompt_tokens": 2111,
+  "cached_tokens": 0,
+  "completion_tokens": 485,
+  "latency_ms": 5204,
+  "reported_cost_usd": 0.00060765,
+  "recorded_at": "2026-12-12T05:07:32.571319+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "e734e57e98314c2cdab714b8b39bd7b9898f6556465cefa36686c7aebc17197b",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "a48362560791a7eae438f5a3ae80a1100a5faf84c33a83a73b0e3ca848031b0b",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e2\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2026-04-07\"},\"evidence\":\"상호 비밀유지계약은 2026년 4월 7일 주식회사 누리바이오와 한빛데이터 주식회사 사이에 체결되었다.\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"PARTY_TO\",\"properties\":{\"valid_from\":\"2026-04-07\"},\"evidence\":\"상호 비밀유지계약은 2026년 4월 7일 주식회사 누리바이오와 한빛데이터 주식회사 사이에 체결되었다.\"},{\"source_id\":\"e1\",\"target_id\":\"e4\",\"type\":\"GOVERNED_BY\",\"properties\":{},\"evidence\":\"이 계약의 준거법은 대한민국 법이다.\"},{\"source_id\":\"e2\",\"target_id\":\"e5\",\"type\":\"LOCATED_IN\",\"properties\":{},\"evidence\":\"주식회사 누리바이오(이하 \\\"누리바이오\\\")는 대전에 본사를 두고 있으며.\"},{\"source_id\":\"e3\",\"target_id\":\"e6\",\"type\":\"LOCATED_IN\",\"properties\":{},\"evidence\":\"한빛데이터 주식회사(이하 \\\"한빛데이터\\\")는 성남에 본사를 두고 있다.\"},{\"source_id\":\"e7\",\"target_id\":\"e1\",\"type\":\"SIGNED\",\"properties\":{},\"evidence\":\"상호 비밀유지계약은 누리바이오의 대표이사 박서연과 한빛데이터의 최고기술책임자 이도윤이 서명하였다.\"},{\"source_id\":\"e8\",\"target_id\":\"e1\",\"type\":\"SIGNED\",\"properties\":{},\"evidence\":\"상호 비밀유지계약은 누리바이오의 대표이사 박서연과 한빛데이터의 최고기술책임자 이도윤이 서명하였다.\"},{\"source_id\":\"e1\",\"target_id\":\"e11\",\"type\":\"HAS_CLAUSE\",\"properties\":{},\"evidence\":\"상호 비밀유지계약에는 제3조 비밀정보의 정의, 제6조 계약기간, 제9조 손해배상이 포함되어 있다.\"},{\"source_id\":\"e1\",\"target_id\":\"e12\",\"type\":\"HAS_CLAUSE\",\"properties\":{},\"evidence\":\"상호 비밀유지계약에는 제3조 비밀정보의 정의, 제6조 계약기간, 제9조 손해배상이 포함되어 있다.\"},{\"source_id\":\"e1\",\"target_id\":\"e13\",\"type\":\"HAS_CLAUSE\",\"properties\":{},\"evidence\":\"상호 비밀유지계약에는 제3조 비밀정보의 정의, 제6조 계약기간, 제9조 손해배상이 포함되어 있다.\"}]}",
+  "prompt_tokens": 2130,
+  "cached_tokens": 0,
+  "completion_tokens": 622,
+  "latency_ms": 7007,
+  "reported_cost_usd": 0.0006927,
+  "recorded_at": "2026-12-12T05:07:18.736236+00:00"
+}

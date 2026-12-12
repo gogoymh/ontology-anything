@@ -1,0 +1,13 @@
+{
+  "key": "9f5bbf4e3c0123733d269a93cffdcb9403d144a7b1d9080fbe821f51d1683c54",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "9d35229aa86e1324bb755f0bf295074094c3c8a37e869cd1173bc2007927636d",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e12\",\"target_id\":\"e3\",\"type\":\"ASSIGNED_TO\",\"properties\":{\"due_date\":\"2026-10-19\",\"status\":\"open\"},\"evidence\":\"owner Dev Malhotra\"},{\"source_id\":\"e12\",\"target_id\":\"e8\",\"type\":\"ACTION_FOR\",\"properties\":{},\"evidence\":\"(Project Atlas)\"}]}",
+  "prompt_tokens": 1816,
+  "cached_tokens": 0,
+  "completion_tokens": 81,
+  "latency_ms": 2047,
+  "reported_cost_usd": 0.000321,
+  "recorded_at": "2026-12-12T05:07:36.765890+00:00"
+}

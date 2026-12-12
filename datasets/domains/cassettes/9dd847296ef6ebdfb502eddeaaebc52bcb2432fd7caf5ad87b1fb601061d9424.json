@@ -1,0 +1,13 @@
+{
+  "key": "9dd847296ef6ebdfb502eddeaaebc52bcb2432fd7caf5ad87b1fb601061d9424",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "d6033f4c9c1bc7707a1aad0a05924b1ba8330ebd60f96cf1ce6028074e84387f",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"TAKES\",\"properties\":{\"valid_from\":\"2026-09-01\"},\"evidence\":\"Mr. Lindqvist also has hypertension and takes amlodipine 5 mg daily for it, prescribed by his GP, Dr. Owen Fairley.\"},{\"source_id\":\"e7\",\"target_id\":\"e6\",\"type\":\"PRESCRIBED\",\"properties\":{},\"evidence\":\"prescribed by his GP, Dr. Owen Fairley.\"},{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"DIAGNOSED_WITH\",\"properties\":{\"valid_from\":\"2019\"},\"evidence\":\"Diagnosis: rheumatoid arthritis (since 2019)\"},{\"source_id\":\"e1\",\"target_id\":\"e10\",\"type\":\"UNDERWENT\",\"properties\":{\"procedure_date\":\"2026-09-01\"},\"evidence\":\"Mr. Lindqvist had a baseline chest X-ray at Northfield Rheumatology Clinic on 2026-09-01 before methotrexate was started.\"}]}",
+  "prompt_tokens": 1777,
+  "cached_tokens": 0,
+  "completion_tokens": 226,
+  "latency_ms": 3029,
+  "reported_cost_usd": 0.00040215,
+  "recorded_at": "2026-12-12T05:07:30.395690+00:00"
+}

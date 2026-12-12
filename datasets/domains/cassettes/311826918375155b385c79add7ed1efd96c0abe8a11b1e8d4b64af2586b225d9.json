@@ -1,0 +1,13 @@
+{
+  "key": "311826918375155b385c79add7ed1efd96c0abe8a11b1e8d4b64af2586b225d9",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "6d4507ba9dd5d71a2af8b3869904f2e607c9380185437f0a1e0a1728ee49c7a6",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"OUTPERFORMS\",\"properties\":{\"valid_from\":2025},\"evidence\":\"SpRA outperforms DenseBridge on both benchmarks.\"},{\"source_id\":\"e8\",\"target_id\":\"e4\",\"type\":\"RELEASED_BY\",\"properties\":{\"valid_from\":2025},\"evidence\":\"SwahiliQA-1k was released by Carrow University in 2025.\"},{\"source_id\":\"e9\",\"target_id\":\"e5\",\"type\":\"RELEASED_BY\",\"properties\":{\"valid_from\":2025},\"evidence\":\"TyQA-Lite was released by Meridian AI Research.\"}]}",
+  "prompt_tokens": 1690,
+  "cached_tokens": 0,
+  "completion_tokens": 141,
+  "latency_ms": 1949,
+  "reported_cost_usd": 0.0003381,
+  "recorded_at": "2026-12-12T05:07:26.627104+00:00"
+}

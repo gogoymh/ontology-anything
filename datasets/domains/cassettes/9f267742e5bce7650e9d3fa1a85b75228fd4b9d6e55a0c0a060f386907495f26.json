@@ -1,0 +1,13 @@
+{
+  "key": "9f267742e5bce7650e9d3fa1a85b75228fd4b9d6e55a0c0a060f386907495f26",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "4df9b6cfa7320347e692b1caa312733ba9971a0d8638c27e72102da1e8b2db04",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e6\",\"type\":\"OWNS\",\"properties\":{},\"evidence\":\"Project Beacon is run by the Security Office.\"},{\"source_id\":\"e1\",\"target_id\":\"e7\",\"type\":\"CONCERNS\",\"properties\":{},\"evidence\":\"Decision SC-11: adopt 90-day log retention for Project Beacon was approved without objection.\"},{\"source_id\":\"e1\",\"target_id\":\"e8\",\"type\":\"OWNS\",\"properties\":{},\"evidence\":\"Project Lantern is owned by the Analytics Guild.\"},{\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"CONCERNS\",\"properties\":{},\"evidence\":\"Decision SC-12: Project Lantern becomes the system of record for dataset owners.\"},{\"source_id\":\"e10\",\"target_id\":\"e6\",\"type\":\"ACTION_FOR\",\"properties\":{\"due_date\":\"2026-11-30\"},\"evidence\":\"SC-A1: publish the retention runbook (Project Beacon) - owner Raul Montes - due 2026-11-30\"},{\"source_id\":\"e11\",\"target_id\":\"e8\",\"type\":\"ACTION_FOR\",\"properties\":{\"due_date\":\"2026-12-15\"},\"evidence\":\"SC-A2: tag all personal-data tables in Project Lantern - owner Fiona Blake - due 2026-12-15\"}]}",
+  "prompt_tokens": 1829,
+  "cached_tokens": 0,
+  "completion_tokens": 282,
+  "latency_ms": 4363,
+  "reported_cost_usd": 0.00044355,
+  "recorded_at": "2026-12-12T05:07:39.082575+00:00"
+}

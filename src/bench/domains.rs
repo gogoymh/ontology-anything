@@ -171,7 +171,10 @@ fn to_doc_output(id: &str, v: &Value) -> DocOutput {
 /// and scores it. `root` is the folder the manifest's paths are relative to.
 pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainReport> {
     let m = load_manifest(manifest_path)?;
-    let root = manifest_path.parent().unwrap_or(Path::new(".")).to_path_buf();
+    let root = manifest_path
+        .parent()
+        .unwrap_or(Path::new("."))
+        .to_path_buf();
     let live = matches!(mode, CassetteMode::Record { .. });
 
     let mut cfg = EngineConfig::default();
@@ -247,9 +250,13 @@ pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainRepor
                 .collect()
                 .await;
         let mut doc_outs = Vec::new();
+        let mut held: Vec<Value> = Vec::new();
         for (id, res) in outs {
             match res {
-                Ok(v) => doc_outs.push(to_doc_output(&id, &v)),
+                Ok(v) => {
+                    held.push(serde_json::json!({"doc": id, "held": v["held"]}));
+                    doc_outs.push(to_doc_output(&id, &v))
+                }
                 Err(e) => {
                     warn!(domain = %d.id, doc = %id, error = %e, "domain bench document failed");
                     report.errors.push(format!("{}/{id}: {e}", d.id));
@@ -263,6 +270,16 @@ pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainRepor
             .map(|g| split.reference_text(g))
             .collect::<Result<_>>()?;
         let s = score(&split.split.docs, &refs, &doc_outs);
+        // Per-fact diffs for error analysis, written only where the caller asks (a scratch
+        // folder), never into the checkout.
+        if let Some(dir) = std::env::var_os("ONTOLOGY_DOMAIN_DIFFS") {
+            let path = Path::new(&dir).join(format!("{}.json", d.id));
+            let body = serde_json::json!({"diffs": s.diffs, "outputs": doc_outs, "held": held});
+            match std::fs::write(&path, serde_json::to_vec_pretty(&body).unwrap_or_default()) {
+                Ok(()) => info!(path = %path.display(), "domain diffs written"),
+                Err(e) => warn!(path = %path.display(), error = %e, "domain diffs not written"),
+            }
+        }
         let usage = provider.take_usage();
         report.cassette_misses += usage.misses.len();
         facts += s.output_facts;
@@ -295,7 +312,8 @@ pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainRepor
         report.domains.push(row);
     }
     let n = report.domains.len().max(1) as f64;
-    report.mean_relation_f1 = round6(report.domains.iter().map(|r| r.relations.f1).sum::<f64>() / n);
+    report.mean_relation_f1 =
+        round6(report.domains.iter().map(|r| r.relations.f1).sum::<f64>() / n);
     report.mean_entity_f1 = round6(report.domains.iter().map(|r| r.entities.f1).sum::<f64>() / n);
     report.ufr = round6(if facts == 0 {
         0.0

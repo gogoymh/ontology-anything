@@ -1,0 +1,13 @@
+{
+  "key": "3b283d5d908ff6f166bde6c485b7c9f45717860fe2b3c55dcf14e2b8a6d38169",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "344ff0b1454f59c28d79308b01249524089ee295047c3278eef9787965f8bc50",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e11\",\"type\":\"SEEN_AT\",\"properties\":{\"valid_from\":\"2026-11-18\"},\"evidence\":\"Admitted to Kingsgate Community Hospital on 2026-11-18 with community-acquired pneumonia.\"},{\"source_id\":\"e2\",\"target_id\":\"e11\",\"type\":\"SEEN_AT\",\"properties\":{\"valid_from\":\"2026-11-19\"},\"evidence\":\"was admitted to Kingsgate Community Hospital on 2026-11-19 with cellulitis of the left leg.\"},{\"source_id\":\"e7\",\"target_id\":\"e10\",\"type\":\"PRESCRIBED\",\"properties\":{},\"evidence\":\"Dr. Imran Shah prescribed her oral cephalexin for cellulitis after two days of improvement.\"},{\"source_id\":\"e2\",\"target_id\":\"e10\",\"type\":\"TAKES\",\"properties\":{},\"evidence\":\"Ms. Delacroix continues insulin glargine 18 units at night for type 2 diabetes.\"}]}",
+  "prompt_tokens": 1892,
+  "cached_tokens": 0,
+  "completion_tokens": 217,
+  "latency_ms": 7182,
+  "reported_cost_usd": 0.000414,
+  "recorded_at": "2026-12-12T05:07:34.549031+00:00"
+}

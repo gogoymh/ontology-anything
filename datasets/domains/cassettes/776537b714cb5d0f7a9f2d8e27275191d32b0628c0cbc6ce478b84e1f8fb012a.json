@@ -1,0 +1,13 @@
+{
+  "key": "776537b714cb5d0f7a9f2d8e27275191d32b0628c0cbc6ce478b84e1f8fb012a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "openai/gpt-4o-mini",
+  "prompt_hash": "ce729f685fc23ccb795bc4c9eeb210f0e83140a3d4b8718d655c8090b0125b62",
+  "content": "{\"entities\":[],\"relations\":[{\"source_id\":\"e1\",\"target_id\":\"e3\",\"type\":\"TAKES\",\"properties\":{\"valid_from\":\"2023\"},\"evidence\":\"Mr. Avery's atrial fibrillation is treated with apixaban, which Dr. Kessler prescribed in 2023.\"},{\"source_id\":\"e2\",\"target_id\":\"e3\",\"type\":\"PRESCRIBED\",\"properties\":{\"valid_from\":\"2026-12-02\"},\"evidence\":\"I have started Mr. Avery on capecitabine for colon adenocarcinoma.\"},{\"source_id\":\"e3\",\"target_id\":\"e8\",\"type\":\"PERFORMED\",\"properties\":{\"procedure_date\":\"2026-09-18\"},\"evidence\":\"the operation was performed by Dr. Lucia Ferraz.\"},{\"source_id\":\"e1\",\"target_id\":\"e5\",\"type\":\"DIAGNOSED_WITH\",\"properties\":{\"valid_from\":\"2026-09-01\"},\"evidence\":\"Mr. Avery was diagnosed with stage II colon adenocarcinoma in September.\"},{\"source_id\":\"e1\",\"target_id\":\"e9\",\"type\":\"SEEN_AT\",\"properties\":{\"valid_from\":\"2026-12-02\"},\"evidence\":\"I saw Thomas Avery at Riverside Cancer Institute on 2 December 2026.\"}]}",
+  "prompt_tokens": 1743,
+  "cached_tokens": 0,
+  "completion_tokens": 270,
+  "latency_ms": 3632,
+  "reported_cost_usd": 0.00042345,
+  "recorded_at": "2026-12-12T05:07:30.999031+00:00"
+}
