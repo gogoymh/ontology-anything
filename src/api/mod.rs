@@ -238,6 +238,12 @@ impl OntologyEngine {
             let known = serde_json::to_vec(&options.known_entities).unwrap_or_default();
             format!("{model_key}+known={}", ContentCache::hash_bytes(&known))
         };
+        // A direction check adds held facts.
+        let model_key = if options.check_direction {
+            format!("{model_key}+direction")
+        } else {
+            model_key
+        };
         // Code, chats, archives and the like name the file in every fact.
         let model_key = if names_file(&detected_mime) {
             format!("{model_key}+file={filename}")
@@ -380,6 +386,14 @@ impl OntologyEngine {
                 Some(ir) => ir,
                 None => strategy.extract(&part.input, &options, ctx).await?,
             };
+            crate::pipeline::direction::check(
+                strategy.as_ref(),
+                &part.input,
+                &options,
+                ctx,
+                &mut ir,
+            )
+            .await?;
             drop(part);
             crate::pipeline::lineage::stamp(
                 &mut ir,
@@ -436,7 +450,17 @@ impl OntologyEngine {
                     &part_ctx.filename,
                 ),
                 None => match strategy.extract(&part.input, &options, &part_ctx).await {
-                    Ok(ir) => ir,
+                    Ok(mut ir) => {
+                        crate::pipeline::direction::check(
+                            strategy.as_ref(),
+                            &part.input,
+                            &options,
+                            &part_ctx,
+                            &mut ir,
+                        )
+                        .await?;
+                        ir
+                    }
                     // One unreadable file does not sink the rest of an archive, and prose
                     // a model could not read (offline) keeps the facts read without one.
                     Err(e) if n_parts > 1 && (part.file.is_some() || has_prebuilt) => {
@@ -687,6 +711,8 @@ fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
     if !options.known_entities.is_empty() {
         crate::ir::known::apply_known_entities(&mut ir, &options.known_entities);
     }
+    // After known entities, which may rename ids: ends point at the ids written out.
+    crate::ir::resolve_held_ends(&mut ir);
     crate::schema::vocab::link_iris(&mut ir.schema);
     for w in &options.schema_warnings {
         if !ir.meta.warnings.contains(w) {

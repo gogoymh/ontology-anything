@@ -268,6 +268,7 @@ pub fn apply(
                     && (!anchored_ent_ids.contains(e.id.as_str()) || ends_lowercase_word);
                 if can_prune && dropped_ent_ids.insert(e.id.clone()) {
                     ir.held.push(HeldFact {
+                        ends: Default::default(),
                         detail: None,
                         kind: "entity".into(),
                         fact_type: e.entity_type.clone(),
@@ -303,6 +304,7 @@ pub fn apply(
                 .map(String::as_str)
                 .unwrap_or_default();
             ir.held.push(HeldFact {
+                ends: Default::default(),
                 detail: None,
                 kind: "relation".into(),
                 fact_type: r.relation_type.clone(),

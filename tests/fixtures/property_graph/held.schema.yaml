@@ -1,0 +1,14 @@
+# TAKES has its ends swapped on purpose (the document says a patient takes a medication).
+entity_types:
+  - name: Patient
+    properties:
+      name: { type: string, required: true }
+  - name: Medication
+    properties:
+      name: { type: string, required: true }
+  - name: Physician
+    properties:
+      name: { type: string, required: true }
+relation_types:
+  - { name: TAKES, source: Medication, target: Patient, description: A patient takes a medication }
+  - { name: PRESCRIBED, source: Physician, target: Medication, description: A physician prescribed a medication }

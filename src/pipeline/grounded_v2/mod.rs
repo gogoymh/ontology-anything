@@ -554,6 +554,7 @@ impl DocState {
         ctx.metrics.record_held(reason);
         debug!(kind, reason = reason.as_str(), name_hash = %short_hash(name), "fact held");
         self.held.push(HeldFact {
+            ends: Default::default(),
             detail: None,
             kind: kind.to_string(),
             fact_type: ty.to_string(),

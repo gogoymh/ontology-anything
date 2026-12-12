@@ -620,6 +620,7 @@ pub fn apply_entity_decisions(
             let e = &ir.entities[eidx];
             to_remove_entity_ids.insert(e.id.clone());
             ir.held.push(HeldFact {
+                ends: Default::default(),
                 detail: None,
                 kind: "entity".to_string(),
                 fact_type: e.entity_type.clone(),
@@ -758,6 +759,7 @@ pub fn prune_cross_sentence_relations(
             keep.push(r);
         } else {
             held.push(HeldFact {
+                ends: Default::default(),
                 detail: None,
                 kind: "relation".to_string(),
                 fact_type: r.relation_type.clone(),
@@ -877,6 +879,7 @@ pub fn apply_relation_decisions(
                 };
                 if p < eff_thresh {
                     held.push(HeldFact {
+                        ends: Default::default(),
                         detail: None,
                         kind: "relation".to_string(),
                         fact_type: r.relation_type.clone(),

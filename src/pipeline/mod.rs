@@ -1,6 +1,7 @@
 pub mod backbone;
 pub mod deterministic;
 pub mod diagram;
+pub mod direction;
 pub mod grounded_v10;
 pub mod grounded_v11;
 pub mod grounded_v12;

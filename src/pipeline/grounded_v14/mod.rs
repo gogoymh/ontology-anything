@@ -782,6 +782,7 @@ impl GroundedV14Strategy {
                                     .unwrap_or(0.0);
                                 if drop_indices.contains(&ri) {
                                     ir.held.push(crate::ir::HeldFact {
+                                        ends: Default::default(),
                                         detail: None,
                                         kind: "relation".to_string(),
                                         fact_type: rel.relation_type.clone(),

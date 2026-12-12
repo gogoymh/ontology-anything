@@ -93,6 +93,7 @@ fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
         pin_models: false,
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
+        check_direction: false,
     }
 }
 

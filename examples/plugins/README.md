@@ -97,6 +97,16 @@ Shortcuts: a missing `id` is filled in, `provenance` may be a single object, and
 | Non-zero exit | the request fails with the exit code and the end of stderr |
 | Runs past `timeout_secs` | the program is killed and the request fails |
 
+A held relation names both ends (`source_name`, `target_name`, `source_type`,
+`target_type`, and `source_id` / `target_id` when that end is in `entities`).
+
+With `--check-direction` (or `"check_direction": true`) in `strict` mode the engine runs
+the program a second time with every relation type's `source` and `target` set to `*`
+and no cardinality. A relation that read states against the schema's direction is added
+to `held` as `schema_violation` with `detail.check: "direction"`; the first read's facts
+are written out unchanged. Show the ends only when they are not `*`, as
+[`claude_cli.py`](claude_cli.py) does.
+
 Facts whose quote is found are marked `"verified": true`. With no schema given, the
 output schema lists the types the program used.
 

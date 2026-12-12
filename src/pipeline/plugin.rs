@@ -20,8 +20,8 @@ use tracing::{info, warn};
 
 use crate::error::{EngineError, Result};
 use crate::ir::{
-    Entity, ExtractionMeta, GlossaryItem, HeldFact, HeldReason, Modality, OntologyIR, Passage,
-    ProposedExtensions, Provenance, Relation, SourceMetadata,
+    Entity, ExtractionMeta, GlossaryItem, HeldEnds, HeldFact, HeldReason, Modality, OntologyIR,
+    Passage, ProposedExtensions, Provenance, Relation, SourceMetadata,
 };
 use crate::pipeline::{ExtractionStrategy, PipelineContext};
 use crate::preprocess::PreprocessedInput;
@@ -457,6 +457,7 @@ fn verify_provenance(prov: &mut [Provenance], chunks: &HashMap<usize, &str>, all
 
 fn held_entity(e: &Entity, reason: HeldReason) -> HeldFact {
     HeldFact {
+        ends: Default::default(),
         detail: None,
         kind: "entity".into(),
         fact_type: e.entity_type.clone(),
@@ -467,9 +468,29 @@ fn held_entity(e: &Entity, reason: HeldReason) -> HeldFact {
     }
 }
 
-fn held_relation(r: &Relation, names: &HashMap<String, String>, reason: HeldReason) -> HeldFact {
-    let name_of = |id: &str| names.get(id).cloned().unwrap_or_else(|| id.to_string());
+/// A relation moved to `held`, with both ends typed and named from `names` (every
+/// entity the plugin returned, id to `(name, type)`).
+fn held_relation(
+    r: &Relation,
+    names: &HashMap<String, (String, String)>,
+    reason: HeldReason,
+) -> HeldFact {
+    let name_of = |id: &str| {
+        names
+            .get(id)
+            .map(|(n, _)| n.clone())
+            .unwrap_or_else(|| id.to_string())
+    };
+    let type_of = |id: &str| names.get(id).map(|(_, t)| t.clone());
     HeldFact {
+        ends: HeldEnds {
+            source_id: Some(r.source_id.clone()),
+            target_id: Some(r.target_id.clone()),
+            source_type: type_of(&r.source_id),
+            target_type: type_of(&r.target_id),
+            source_name: Some(name_of(&r.source_id)),
+            target_name: Some(name_of(&r.target_id)),
+        },
         detail: None,
         kind: "relation".into(),
         fact_type: r.relation_type.clone(),
@@ -573,12 +594,15 @@ pub fn finish_response(
         .filter_map(|c| c.text.as_deref().map(|t| (c.chunk_id, t)))
         .collect();
     let all: Vec<&str> = by_id.values().copied().collect();
-    let names: HashMap<String, String> = entities
+    let names: HashMap<String, (String, String)> = entities
         .iter()
         .map(|e| {
             (
                 e.id.clone(),
-                e.display_name().unwrap_or_else(|| e.id.clone()),
+                (
+                    e.display_name().unwrap_or_else(|| e.id.clone()),
+                    e.entity_type.clone(),
+                ),
             )
         })
         .collect();

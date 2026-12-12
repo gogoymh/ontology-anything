@@ -13,8 +13,10 @@ pub const CONTRACT: &str = "ontology-anything-property-graph";
 /// Version of that shape, stated in `meta.contract_version`. A new key raises the minor
 /// number and keeps every older key; renaming or removing a key raises the major number.
 /// 1.1 adds `schema.entity_types[].auto_ontology_mcp`: the table and column names the
-/// same input gets in the `auto_ontology_mcp` output.
-pub const CONTRACT_VERSION: &str = "1.1";
+/// same input gets in the `auto_ontology_mcp` output. 1.2 adds `source_id`, `target_id`,
+/// `source_type`, `target_type`, `source_name` and `target_name` to each `held[]` relation
+/// (ids only for ends that are in `entities`).
+pub const CONTRACT_VERSION: &str = "1.2";
 
 /// `meta` with the contract name and version first.
 #[derive(Serialize)]

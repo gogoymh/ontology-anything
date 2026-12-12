@@ -79,6 +79,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str) -> PruneReport {
     for &i in &nested {
         let e = &ir.entities[i];
         held.push(HeldFact {
+            ends: Default::default(),
             detail: None,
             kind: "entity".into(),
             fact_type: e.entity_type.clone(),
@@ -95,6 +96,7 @@ pub fn apply(ir: &mut OntologyIR, text: &str) -> PruneReport {
             return true;
         }
         held.push(HeldFact {
+            ends: Default::default(),
             detail: None,
             kind: "relation".into(),
             fact_type: r.relation_type.clone(),

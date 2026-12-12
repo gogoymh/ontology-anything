@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 use crate::schema::{OntologySchema, SchemaMode};
 
@@ -470,6 +470,144 @@ pub struct HeldFact {
     /// quotes, or the error of a `chunk_failed` part.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub detail: Option<Value>,
+    /// The two ends of a held relation (empty for an entity), written beside `name`.
+    #[serde(flatten, default)]
+    pub ends: HeldEnds,
+}
+
+/// Both ends of a held relation, so a reader types it without looking `name` up.
+/// `source_id` / `target_id` are set only when that end is among the output's
+/// `entities`; names and types are set whenever they are known.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct HeldEnds {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target_name: Option<String>,
+}
+
+impl HeldEnds {
+    /// Ends of `r`, typed and named from `entities` (the candidates the strategy read,
+    /// kept or not). Ids are left for [`resolve_held_ends`] to check against the output.
+    pub fn of(r: &Relation, entities: &[Entity]) -> Self {
+        let end = |id: &str| {
+            let e = entities.iter().find(|e| e.id == id);
+            (
+                Some(id.to_string()),
+                e.map(|e| e.entity_type.clone()),
+                e.and_then(|e| e.display_name()),
+            )
+        };
+        let (source_id, source_type, source_name) = end(&r.source_id);
+        let (target_id, target_type, target_name) = end(&r.target_id);
+        Self {
+            source_id,
+            target_id,
+            source_type,
+            target_type,
+            source_name,
+            target_name,
+        }
+    }
+}
+
+fn norm_name(s: &str) -> String {
+    s.split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
+
+/// Fills the ends of every held relation against the final `entities`: an end keeps
+/// its id only when that entity is in the output, else gets the id of the one output
+/// entity with its name (and type, when known); names come from `name` (`A -> B`) and
+/// types from the matched entity when the strategy did not set them. Run once on the
+/// finished result, after any step that renames ids.
+pub fn resolve_held_ends(ir: &mut OntologyIR) {
+    let by_id: HashMap<&str, &Entity> = ir.entities.iter().map(|e| (e.id.as_str(), e)).collect();
+    let mut by_name: HashMap<String, Vec<&Entity>> = HashMap::new();
+    for e in &ir.entities {
+        if let Some(n) = e.display_name() {
+            by_name.entry(norm_name(&n)).or_default().push(e);
+        }
+    }
+    // An end that is itself held (as an entity) still has a type there.
+    let mut held_types: HashMap<String, Option<String>> = HashMap::new();
+    for h in ir.held.iter().filter(|h| h.kind == "entity") {
+        held_types
+            .entry(norm_name(&h.name))
+            .and_modify(|t| {
+                if t.as_deref() != Some(h.fact_type.as_str()) {
+                    *t = None;
+                }
+            })
+            .or_insert_with(|| Some(h.fact_type.clone()));
+    }
+    let (mut filled, mut unresolved) = (0usize, 0usize);
+    for h in ir.held.iter_mut().filter(|h| h.kind == "relation") {
+        let parsed = h.name.split_once(" -> ");
+        let ends = &mut h.ends;
+        for source in [true, false] {
+            let (id, ty, name) = if source {
+                (
+                    &mut ends.source_id,
+                    &mut ends.source_type,
+                    &mut ends.source_name,
+                )
+            } else {
+                (
+                    &mut ends.target_id,
+                    &mut ends.target_type,
+                    &mut ends.target_name,
+                )
+            };
+            if name.is_none() {
+                *name = parsed.map(|(s, t)| if source { s } else { t }.trim().to_string());
+            }
+            let hit = id
+                .as_deref()
+                .and_then(|i| by_id.get(i).copied())
+                .or_else(|| {
+                    let n = norm_name(name.as_deref()?);
+                    let c: Vec<&&Entity> = by_name
+                        .get(&n)?
+                        .iter()
+                        .filter(|e| ty.as_deref().is_none_or(|t| e.entity_type == t))
+                        .collect();
+                    (c.len() == 1).then(|| *c[0])
+                });
+            match hit {
+                Some(e) => {
+                    *id = Some(e.id.clone());
+                    ty.get_or_insert_with(|| e.entity_type.clone());
+                }
+                None => {
+                    *id = None;
+                    if ty.is_none() {
+                        *ty = name
+                            .as_deref()
+                            .and_then(|n| held_types.get(&norm_name(n)).cloned().flatten());
+                    }
+                }
+            }
+            if ty.is_some() {
+                filled += 1;
+            } else {
+                unresolved += 1;
+            }
+        }
+    }
+    if filled + unresolved > 0 {
+        tracing::debug!(filled, unresolved, "held relation ends resolved");
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

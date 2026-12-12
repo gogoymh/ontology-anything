@@ -190,6 +190,10 @@ struct ExtractArgs {
     /// [default: urn:ontology-anything:]
     #[arg(long)]
     base_iri: Option<String>,
+    /// Strict mode: read once more with relation ends hidden and hold facts stated
+    /// against a relation type's direction as `schema_violation` (doubles model calls)
+    #[arg(long)]
+    check_direction: bool,
     /// Write to this file instead of stdout
     #[arg(short, long)]
     output: Option<PathBuf>,
@@ -397,6 +401,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         verifier: String::new(),
         source_tags: args.source_tags.iter().cloned().collect(),
         schema_warnings,
+        check_direction: args.check_direction,
     };
 
     // A local run has no reason to keep the server's request-size guards.
