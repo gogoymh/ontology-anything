@@ -278,6 +278,23 @@ impl ExtractionOptions {
         let mut parsed = parsed;
         if let Some(s) = parsed.ontology_schema.as_mut() {
             s.expand_inheritance();
+            // An auto-ontology-mcp export: say what it held that the schema did not read.
+            let raw: Option<Value> = serde_json::from_str(t)
+                .ok()
+                .or_else(|| serde_yaml::from_str(t).ok());
+            if let Some(v) = raw
+                .as_ref()
+                .and_then(|r| r.get("ontology_schema"))
+                .filter(|v| aom::looks_like_aom_schema(v))
+            {
+                if let Ok((_, w)) = aom::schema_from_aom_with_warnings(v) {
+                    for w in w {
+                        if !parsed.schema_warnings.contains(&w) {
+                            parsed.schema_warnings.push(w);
+                        }
+                    }
+                }
+            }
         }
         Ok(parsed)
     }
@@ -325,8 +342,11 @@ pub struct OntologySchema {
     pub constraints: Vec<SchemaConstraint>,
 }
 
+/// Read through [`EntityTypeDefIn`], which rejects unknown keys but accepts the
+/// `auto_ontology_mcp` names a `property_graph` output adds, so that output's schema
+/// reads back as a schema.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-#[serde(deny_unknown_fields)]
+#[serde(from = "EntityTypeDefIn")]
 pub struct EntityTypeDef {
     pub name: String,
     #[serde(default)]
@@ -351,6 +371,47 @@ pub struct EntityTypeDef {
     /// Parent entity type: this type inherits its properties, keys and relation ends.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subclass_of: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EntityTypeDefIn {
+    name: String,
+    #[serde(default)]
+    description: Option<String>,
+    #[serde(default)]
+    properties: BTreeMap<String, PropertyDef>,
+    #[serde(default)]
+    keys: Vec<String>,
+    #[serde(default)]
+    synonyms: Vec<String>,
+    #[serde(default)]
+    iri: Option<String>,
+    #[serde(default)]
+    iri_source: Option<IriSource>,
+    #[serde(default)]
+    same_as: Vec<String>,
+    #[serde(default)]
+    subclass_of: Option<String>,
+    /// Output only (`property_graph` 1.1): derived from the name, so ignored on read.
+    #[serde(default, rename = "auto_ontology_mcp")]
+    _store_names: Option<serde::de::IgnoredAny>,
+}
+
+impl From<EntityTypeDefIn> for EntityTypeDef {
+    fn from(d: EntityTypeDefIn) -> Self {
+        Self {
+            name: d.name,
+            description: d.description,
+            properties: d.properties,
+            keys: d.keys,
+            synonyms: d.synonyms,
+            iri: d.iri,
+            iri_source: d.iri_source,
+            same_as: d.same_as,
+            subclass_of: d.subclass_of,
+        }
+    }
 }
 
 /// Who set a type's `iri`.
@@ -985,6 +1046,7 @@ const ENTITY_KEYS: &[&str] = &[
     "iri_source",
     "same_as",
     "subclass_of",
+    "auto_ontology_mcp",
 ];
 const RELATION_KEYS: &[&str] = &[
     "name",

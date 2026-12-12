@@ -3,7 +3,9 @@
 //! (copied into `tests/fixtures/aom/`, see its README), plus the rules its handlers
 //! check beyond the schema (column names, keys, known columns). The same real-world
 //! entity keeps its id and key across documents, and a schema exported from
-//! auto-ontology-mcp works as `--schema`. Offline, no API key.
+//! auto-ontology-mcp works as `--schema`: a store that took our output gives back its
+//! relation types, `subclass_of` and declared IRIs, and what the store cannot keep or
+//! the reader does not read is listed in `meta.warnings`. Offline, no API key.
 
 use serde_json::{json, Value};
 use std::collections::HashSet;
@@ -466,4 +468,241 @@ fn define_entity_arguments_round_trip_as_a_schema() {
             et.properties.keys().collect::<Vec<_>>()
         );
     }
+}
+
+const GROUP_B: &str = "tests/fixtures/property_graph/team.csv";
+const GROUP_B_SCHEMA: &str = "tests/fixtures/property_graph/team.schema.yaml";
+
+fn warnings(out: &Value) -> Vec<String> {
+    out["meta"]["warnings"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|w| w.as_str().map(str::to_string))
+        .collect()
+}
+
+fn warning<'a>(ws: &'a [String], kind: &str) -> &'a str {
+    ws.iter()
+        .find(|w| w.contains(kind))
+        .unwrap_or_else(|| panic!("no warning about {kind}: {ws:#?}"))
+}
+
+/// What a schema says about types and relations, and the relations extracted under it
+/// (by the names of their ends), in a form two runs can be compared in.
+fn schema_and_relations(out: &Value) -> (Vec<String>, Vec<String>, Vec<String>) {
+    let s = &out["schema"];
+    let mut types: Vec<String> = s["entity_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| {
+            format!(
+                "{} subclass_of={} iri={} ({}) same_as={} keys={}",
+                t["name"], t["subclass_of"], t["iri"], t["iri_source"], t["same_as"], t["keys"]
+            )
+        })
+        .collect();
+    types.sort();
+    let mut rel_types: Vec<String> = s["relation_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| format!("{} {} -> {}", r["name"], r["source"], r["target"]))
+        .collect();
+    rel_types.sort();
+    let name_of = |id: &Value| -> String {
+        out["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| &e["id"] == id)
+            .map(|e| e["properties"]["name"].to_string())
+            .unwrap_or_default()
+    };
+    let mut rels: Vec<String> = out["relations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| {
+            format!(
+                "{} {} -> {}",
+                name_of(&r["source_id"]),
+                r["type"],
+                name_of(&r["target_id"])
+            )
+        })
+        .collect();
+    rels.sort();
+    (types, rel_types, rels)
+}
+
+#[test]
+fn store_export_round_trip_keeps_relation_types_and_relations() {
+    let original = json_of(&[GROUP_B, "--schema", GROUP_B_SCHEMA, "--offline"]);
+    let (types, rel_types, rels) = schema_and_relations(&original);
+    assert_eq!(rel_types.len(), 3, "{rel_types:#?}");
+    assert_eq!(rels.len(), 8, "{rels:#?}");
+
+    // The output that went into the store carries the schema on its entity Terms.
+    let aom = json_of(&[
+        GROUP_B,
+        "--schema",
+        GROUP_B_SCHEMA,
+        "--offline",
+        "-f",
+        "auto_ontology_mcp",
+    ]);
+    let employee = aom["concepts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["name"] == "Employee")
+        .expect("a save_concept for the Employee entity Term");
+    let links: Vec<(&str, &str)> = employee["relations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| {
+            (
+                r["relation"].as_str().unwrap(),
+                r["target"].as_str().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        links,
+        [
+            ("is_a", "Staff"),
+            ("manages", "Product"),
+            ("member_of", "Team")
+        ]
+    );
+    let body = employee["body"].as_str().unwrap();
+    assert!(body.contains("- IRI: https://schema.org/Person"), "{body}");
+    assert!(
+        body.contains("- Same as: http://xmlns.com/foaf/0.1/Person"),
+        "{body}"
+    );
+
+    // `store_export_group_b.json` is what auto-ontology-mcp's `export_ontology` returned
+    // after that output was loaded (see the fixtures README).
+    let export = format!("{FIXTURES}/store_export_group_b.json");
+    let again = json_of(&[GROUP_B, "--schema", &export, "--offline"]);
+    let (types2, rel_types2, rels2) = schema_and_relations(&again);
+    assert_eq!(rel_types2, rel_types, "relation types after the store");
+    assert_eq!(rels2, rels, "relations after the store");
+    assert_eq!(
+        types2, types,
+        "subclass_of, iri and same_as after the store"
+    );
+
+    // Our own output read straight back as a schema says the same.
+    let dir = tempfile::tempdir().unwrap();
+    let p = dir.path().join("aom.json");
+    std::fs::write(&p, aom.to_string()).unwrap();
+    let direct = json_of(&[GROUP_B, "--schema", p.to_str().unwrap(), "--offline"]);
+    let (types3, rel_types3, rels3) = schema_and_relations(&direct);
+    assert_eq!((types3, rel_types3, rels3), (types, rel_types, rels));
+}
+
+#[test]
+fn entity_term_mappings_in_an_export_are_same_as_and_subclass_of() {
+    // Groups A and B in one store, then the mappings Meta Ontology Lean writes back:
+    // `Person same_as Employee`, `Person is_a Staff`, and a join persons.name = employees.name.
+    let export = format!("{FIXTURES}/store_export_with_mappings.json");
+    let out = json_of(&[
+        GROUP_B,
+        "--schema",
+        &export,
+        "--offline",
+        "-f",
+        "property_graph",
+    ]);
+    let types = out["schema"]["entity_types"].as_array().unwrap();
+    let person = types.iter().find(|t| t["name"] == "Person").unwrap();
+    assert_eq!(person["same_as"], json!(["Employee"]));
+    assert_eq!(person["subclass_of"], "Staff");
+    let employee = types.iter().find(|t| t["name"] == "Employee").unwrap();
+    assert_eq!(employee["subclass_of"], "Staff");
+    let rel_types: HashSet<String> = out["schema"]["relation_types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["name"].as_str().unwrap().to_string())
+        .collect();
+    for r in ["MANAGES", "MEMBER_OF", "BUILT_BY"] {
+        assert!(rel_types.contains(r), "{r}: {rel_types:?}");
+    }
+
+    // What the export holds and the reader does not turn into schema, by kind and count.
+    let ws = warnings(&out);
+    assert!(
+        warning(&ws, "table relationships not read (1)").contains("persons.name = employees.name"),
+        "{ws:#?}"
+    );
+    assert!(warning(&ws, "term_relations from a concept not read (16)").contains("Alex Chen"));
+
+    // The same through the library, and through API options.
+    let doc: Value = serde_json::from_str(&std::fs::read_to_string(&export).unwrap()).unwrap();
+    let (schema, w) = ontology_engine::schema::aom::schema_from_aom_with_warnings(&doc).unwrap();
+    assert_eq!(w.len(), 2, "{w:#?}");
+    let p = schema
+        .entity_types
+        .iter()
+        .find(|e| e.name == "Person")
+        .unwrap();
+    assert_eq!(p.same_as, ["Employee"]);
+    let opts = ontology_engine::schema::ExtractionOptions::parse(
+        &json!({"schema_mode": "hybrid", "ontology_schema": doc}).to_string(),
+    )
+    .unwrap();
+    assert_eq!(opts.schema_warnings, w);
+}
+
+#[test]
+fn store_loss_warnings_name_each_kind_with_its_count() {
+    let out = json_of(&[
+        GROUP_B,
+        "--schema",
+        GROUP_B_SCHEMA,
+        "--offline",
+        "-f",
+        "auto_ontology_mcp",
+    ]);
+    check_contract(&out, "group B");
+    let ws = warnings(&out);
+    let card = warning(&ws, "cardinality (3)");
+    assert!(card.contains("MANAGES one_to_one"), "{card}");
+    let cons = warning(&ws, "constraints (2)");
+    assert!(
+        cons.contains("unique Product.name") && cons.contains("irreflexive MANAGES"),
+        "{cons}"
+    );
+
+    // A schema with nothing the store loses adds no warning.
+    let dir = tempfile::tempdir().unwrap();
+    let plain = dir.path().join("plain.yaml");
+    std::fs::write(
+        &plain,
+        "entity_types:\n  - {name: Employee, properties: {name: {type: string}}, keys: [name]}\n  - {name: Team, properties: {name: {type: string}}, keys: [name]}\nrelation_types:\n  - {name: MEMBER_OF, source: Employee, target: Team}\n",
+    )
+    .unwrap();
+    let out = json_of(&[
+        GROUP_B,
+        "--schema",
+        plain.to_str().unwrap(),
+        "--offline",
+        "-m",
+        "strict",
+        "-f",
+        "auto_ontology_mcp",
+    ]);
+    assert!(
+        !warnings(&out)
+            .iter()
+            .any(|w| w.contains("the store keeps no")),
+        "{:#?}",
+        warnings(&out)
+    );
 }

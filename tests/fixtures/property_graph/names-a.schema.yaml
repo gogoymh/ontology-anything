@@ -1,0 +1,20 @@
+entity_types:
+  - name: 직원
+    properties:
+      name: { type: string, required: true }
+      직함: { type: string }
+    keys: [name]
+  - name: 제품
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: StaffMember
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+  - name: Company
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - { name: 담당, source: 직원, target: 제품 }

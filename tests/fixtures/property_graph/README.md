@@ -10,7 +10,9 @@ ontology-anything extract tests/fixtures/property_graph/team.csv \
 ```
 
 `meta.contract` is `ontology-anything-property-graph` and `meta.contract_version` is
-`1.0`. Meta Ontology Lean keeps a copy of `example.json` as its contract.
+`1.1`: 1.1 adds `schema.entity_types[].auto_ontology_mcp` (`table` and `columns`, property
+name to column name), the names the same input gets in the `auto_ontology_mcp` output.
+Meta Ontology Lean keeps a copy of `example.json` as its contract.
 `tests/property_graph_contract.rs` fails when the output's shape (every key path and
 value type) or schema drifts from it. A new optional key keeps the version; renaming or
 removing a key raises it. Regenerate the file with the command above when the shape
@@ -19,7 +21,11 @@ changes on purpose.
 - `team.csv`: `examples/team.csv` with the header `employee,title,product,language,team`.
 - `team.schema.yaml`: a schema where `Employee` and `Team` carry an `iri` the user wrote
   and `Product` and `MEMBER_OF` get one from the built-in schema.org table, so the
-  example shows both values of `iri_source`.
+  example shows both values of `iri_source`. The pair is group B of the trilogy loop; the
+auto-ontology-mcp store export it round-trips through is `../aom/store_export_group_b.json`.
+- `names-a.csv`, `names-a.schema.yaml`: types and properties named in Korean (`직원`,
+  `직함`), whose table and column names auto-ontology-mcp hashes (`entity_9fb47775s`,
+  `col_f4d600b7`), so a reader must take them from `auto_ontology_mcp` in the schema.
 - `owl-schema.ttl`: an OWL schema with rules the reader cannot hold (`owl:disjointWith`,
   `owl:equivalentClass`, `owl:inverseOf`, a class defined by an `owl:Restriction`); each
   is reported in `meta.warnings`.

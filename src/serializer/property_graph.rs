@@ -1,16 +1,20 @@
 use serde::Serialize;
 use serde_json::{json, Value};
+use std::collections::HashMap;
 
+use super::auto_ontology_mcp::{store_names, StoreNames};
 use crate::ir::{Entity, ExtractionMeta, HeldFact, OntologyIR, ProposedExtensions, Relation};
-use crate::schema::SchemaMode;
+use crate::schema::{EntityTypeDef, OntologySchema, RelationTypeDef, SchemaConstraint, SchemaMode};
 
 /// The format's name, stated in `meta.contract` so a reader (Meta Ontology Lean, a
 /// graph loader) can check what it was handed. `tests/fixtures/property_graph/` keeps an
 /// example whose shape `tests/property_graph_contract.rs` pins.
 pub const CONTRACT: &str = "ontology-anything-property-graph";
-/// Version of that shape, stated in `meta.contract_version`. A new optional key keeps
-/// the version's major number; renaming or removing a key raises it.
-pub const CONTRACT_VERSION: &str = "1.0";
+/// Version of that shape, stated in `meta.contract_version`. A new key raises the minor
+/// number and keeps every older key; renaming or removing a key raises the major number.
+/// 1.1 adds `schema.entity_types[].auto_ontology_mcp`: the table and column names the
+/// same input gets in the `auto_ontology_mcp` output.
+pub const CONTRACT_VERSION: &str = "1.1";
 
 /// `meta` with the contract name and version first.
 #[derive(Serialize)]
@@ -29,10 +33,47 @@ fn meta(m: &ExtractionMeta) -> Meta<'_> {
     }
 }
 
+/// One entity type with the store names auto-ontology-mcp gives it.
+#[derive(Serialize)]
+struct EntityTypeOut<'a> {
+    #[serde(flatten)]
+    def: &'a EntityTypeDef,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    auto_ontology_mcp: Option<&'a StoreNames>,
+}
+
+/// The schema as written in `property_graph`: [`OntologySchema`] plus, on each entity
+/// type, `auto_ontology_mcp: {table, columns}` from [`store_names`], so readers join on
+/// the store's real names instead of guessing them.
+#[derive(Serialize)]
+struct SchemaOut<'a> {
+    entity_types: Vec<EntityTypeOut<'a>>,
+    relation_types: &'a [RelationTypeDef],
+    constraints: &'a [SchemaConstraint],
+}
+
+fn schema_out<'a>(schema: &'a OntologySchema, names: &'a [StoreNames]) -> SchemaOut<'a> {
+    let by_type: HashMap<&str, &StoreNames> =
+        names.iter().map(|n| (n.entity_type.as_str(), n)).collect();
+    SchemaOut {
+        entity_types: schema
+            .entity_types
+            .iter()
+            .map(|def| EntityTypeOut {
+                def,
+                auto_ontology_mcp: by_type.get(def.name.as_str()).copied(),
+            })
+            .collect(),
+        relation_types: &schema.relation_types,
+        constraints: &schema.constraints,
+    }
+}
+
 pub fn serialize(ir: &OntologyIR) -> Value {
+    let names = store_names(ir);
     let mut root = json!({
         "meta": meta(&ir.meta),
-        "schema": ir.schema,
+        "schema": schema_out(&ir.schema, &names),
         "entities": ir.entities,
         "relations": ir.relations
     });
@@ -59,19 +100,20 @@ struct Graph<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     proposed_extensions: Option<&'a ProposedExtensions>,
     relations: &'a [Relation],
-    schema: &'a crate::schema::OntologySchema,
+    schema: SchemaOut<'a>,
 }
 
 pub fn to_vec(ir: &OntologyIR) -> Vec<u8> {
     let show_proposed =
         ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();
+    let names = store_names(ir);
     let g = Graph {
         entities: &ir.entities,
         held: &ir.held,
         meta: meta(&ir.meta),
         proposed_extensions: show_proposed.then_some(&ir.proposed_extensions),
         relations: &ir.relations,
-        schema: &ir.schema,
+        schema: schema_out(&ir.schema, &names),
     };
     serde_json::to_vec(&g).unwrap_or_default()
 }
@@ -81,6 +123,8 @@ pub fn to_vec(ir: &OntologyIR) -> Vec<u8> {
 pub fn to_vec_consuming(mut ir: OntologyIR) -> Vec<u8> {
     let est = ir.entities.len() * 180 + ir.relations.len() * 160 + 1024;
     let mut out = Vec::with_capacity(est);
+    // Names come from the records' properties, so read them before the records go.
+    let names = store_names(&ir);
     out.push(b'{');
 
     out.extend_from_slice(b"\"entities\":");
@@ -111,7 +155,7 @@ pub fn to_vec_consuming(mut ir: OntologyIR) -> Vec<u8> {
     drop(rels);
 
     out.extend_from_slice(b",\"schema\":");
-    let _ = serde_json::to_writer(&mut out, &ir.schema);
+    let _ = serde_json::to_writer(&mut out, &schema_out(&ir.schema, &names));
 
     out.push(b'}');
     out

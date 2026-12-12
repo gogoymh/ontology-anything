@@ -311,8 +311,10 @@ pub fn load_schema_with_warnings(path: &Path) -> Result<(OntologySchema, Vec<Str
         };
         if crate::schema::aom::looks_like_aom_schema(&value) {
             info!(path = %path.display(), "schema is an auto-ontology-mcp export");
-            crate::schema::aom::schema_from_aom(&value)
-                .map_err(|e| bad(format!("auto-ontology-mcp export: {e}")))?
+            let (schema, w) = crate::schema::aom::schema_from_aom_with_warnings(&value)
+                .map_err(|e| bad(format!("auto-ontology-mcp export: {e}")))?;
+            warnings = w;
+            schema
         } else {
             crate::schema::check_schema_keys(&value).map_err(bad)?;
             serde_json::from_value(value).map_err(|e| bad(e.to_string()))?
