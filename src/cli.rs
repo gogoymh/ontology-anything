@@ -276,6 +276,13 @@ pub async fn download(url: &str, max_bytes: usize) -> Result<Download> {
 /// that starts with `@prefix`). Unknown keys fail with the closest known key named, and
 /// subtypes inherit their parent's properties.
 pub fn load_schema(path: &Path) -> Result<OntologySchema> {
+    load_schema_with_warnings(path).map(|(s, _)| s)
+}
+
+/// [`load_schema`] plus what the file says that the schema cannot hold (OWL rules such
+/// as `owl:disjointWith`), one plain-English line per kind, for `meta.warnings`.
+pub fn load_schema_with_warnings(path: &Path) -> Result<(OntologySchema, Vec<String>)> {
+    let mut warnings = Vec::new();
     let raw = std::fs::read_to_string(path).map_err(|e| {
         EngineError::BadRequest(format!("cannot read schema {}: {e}", path.display()))
     })?;
@@ -288,7 +295,10 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
     let turtle = matches!(ext.as_str(), "ttl" | "turtle" | "owl" | "n3")
         || crate::schema::turtle::looks_like_turtle(&raw);
     let mut schema: OntologySchema = if turtle {
-        crate::schema::turtle::schema_from_turtle(&raw).map_err(|e| bad(format!("Turtle: {e}")))?
+        let (schema, w) = crate::schema::turtle::schema_from_turtle_with_warnings(&raw)
+            .map_err(|e| bad(format!("Turtle: {e}")))?;
+        warnings = w;
+        schema
     } else {
         let value: serde_json::Value = if crate::config::is_yaml_path(path) {
             serde_yaml::from_str(&raw).map_err(|e| bad(e.to_string()))?
@@ -315,9 +325,10 @@ pub fn load_schema(path: &Path) -> Result<OntologySchema> {
         format = if turtle { "turtle" } else { "json/yaml" },
         entity_types = schema.entity_types.len(),
         relation_types = schema.relation_types.len(),
+        warnings = warnings.len(),
         "schema loaded"
     );
-    Ok(schema)
+    Ok((schema, warnings))
 }
 
 /// Loads a `--known-entities` file (JSON or YAML; see [`crate::schema::KnownEntity`]).

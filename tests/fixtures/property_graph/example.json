@@ -1,0 +1,642 @@
+{
+  "entities": [
+    {
+      "confidence": 1.0,
+      "id": "ent_1",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Alex Chen",
+        "title": "CTO"
+      },
+      "provenance": [
+        {
+          "char_end": 46,
+          "char_start": 37,
+          "evidence": "Alex Chen",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Employee"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_2",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "language": "Rust",
+        "name": "Ontology Engine"
+      },
+      "provenance": [
+        {
+          "char_end": 66,
+          "char_start": 51,
+          "evidence": "Ontology Engine",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Product"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_3",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Core Platform Team"
+      },
+      "provenance": [
+        {
+          "char_end": 90,
+          "char_start": 72,
+          "evidence": "Core Platform Team",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Team"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_4",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Priya Natarajan",
+        "title": "Staff Engineer"
+      },
+      "provenance": [
+        {
+          "char_end": 106,
+          "char_start": 91,
+          "evidence": "Priya Natarajan",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Employee"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_5",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "language": "Rust",
+        "name": "Evidence Verifier"
+      },
+      "provenance": [
+        {
+          "char_end": 139,
+          "char_start": 122,
+          "evidence": "Evidence Verifier",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Product"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_6",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Mateo Alvarez",
+        "title": "ML Infra Lead"
+      },
+      "provenance": [
+        {
+          "char_end": 177,
+          "char_start": 164,
+          "evidence": "Mateo Alvarez",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Employee"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_7",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "language": "Rust",
+        "name": "OpenRouter Adapter"
+      },
+      "provenance": [
+        {
+          "char_end": 210,
+          "char_start": 192,
+          "evidence": "OpenRouter Adapter",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Product"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_8",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "AI Routing Team"
+      },
+      "provenance": [
+        {
+          "char_end": 231,
+          "char_start": 216,
+          "evidence": "AI Routing Team",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Team"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_9",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Hana Kim",
+        "title": "Product Designer"
+      },
+      "provenance": [
+        {
+          "char_end": 240,
+          "char_start": 232,
+          "evidence": "Hana Kim",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Employee"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_10",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "language": "TypeScript",
+        "name": "Review Console"
+      },
+      "provenance": [
+        {
+          "char_end": 272,
+          "char_start": 258,
+          "evidence": "Review Console",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Product"
+    },
+    {
+      "confidence": 1.0,
+      "id": "ent_11",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {
+        "name": "Developer Experience"
+      },
+      "provenance": [
+        {
+          "char_end": 304,
+          "char_start": 284,
+          "evidence": "Developer Experience",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Team"
+    }
+  ],
+  "meta": {
+    "ai_calls": 0,
+    "cache_hit": false,
+    "contract": "ontology-anything-property-graph",
+    "contract_version": "1.0",
+    "cost_usd": 0.0,
+    "elapsed_ms": 0,
+    "extraction_strategy": "grounded_v17",
+    "input_modality": "text",
+    "model_used": "deterministic",
+    "provider": "offline",
+    "route": "deterministic",
+    "schema_mode": "strict",
+    "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "verifier": "exact"
+  },
+  "relations": [
+    {
+      "confidence": 1.0,
+      "id": "rel_1",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 66,
+          "char_start": 37,
+          "evidence": "Alex Chen | Ontology Engine",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_1",
+      "target_id": "ent_2",
+      "type": "MANAGES"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_2",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 90,
+          "char_start": 37,
+          "evidence": "Alex Chen | Core Platform Team",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_1",
+      "target_id": "ent_3",
+      "type": "MEMBER_OF"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_3",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 139,
+          "char_start": 91,
+          "evidence": "Priya Natarajan | Evidence Verifier",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_4",
+      "target_id": "ent_5",
+      "type": "MANAGES"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_4",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 163,
+          "char_start": 91,
+          "evidence": "Priya Natarajan | Core Platform Team",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_4",
+      "target_id": "ent_3",
+      "type": "MEMBER_OF"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_5",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 210,
+          "char_start": 164,
+          "evidence": "Mateo Alvarez | OpenRouter Adapter",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_6",
+      "target_id": "ent_7",
+      "type": "MANAGES"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_6",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 231,
+          "char_start": 164,
+          "evidence": "Mateo Alvarez | AI Routing Team",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_6",
+      "target_id": "ent_8",
+      "type": "MEMBER_OF"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_7",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 272,
+          "char_start": 232,
+          "evidence": "Hana Kim | Review Console",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_9",
+      "target_id": "ent_10",
+      "type": "MANAGES"
+    },
+    {
+      "confidence": 1.0,
+      "id": "rel_8",
+      "lineage": {
+        "accepted_by": "symbolic_parser",
+        "models": [
+          "deterministic"
+        ],
+        "source_blake3": "333ef4d147db30053160232d03428fbfc3825ac09ab9e64001fecc52e7fa77bc",
+        "strategy": "grounded_v17"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "char_end": 304,
+          "char_start": 232,
+          "evidence": "Hana Kim | Developer Experience",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "ent_9",
+      "target_id": "ent_11",
+      "type": "MEMBER_OF"
+    }
+  ],
+  "schema": {
+    "constraints": [
+      {
+        "kind": "unique",
+        "params": null,
+        "target": "Product.name"
+      },
+      {
+        "kind": "irreflexive",
+        "params": null,
+        "target": "MANAGES"
+      }
+    ],
+    "entity_types": [
+      {
+        "description": "Anyone on the payroll",
+        "keys": [
+          "name"
+        ],
+        "name": "Staff",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      },
+      {
+        "description": "A staff member with a job title",
+        "iri": "https://schema.org/Person",
+        "iri_source": "user",
+        "keys": [
+          "name"
+        ],
+        "name": "Employee",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          },
+          "title": {
+            "description": null,
+            "enum_values": null,
+            "required": false,
+            "type": "string"
+          }
+        },
+        "same_as": [
+          "http://xmlns.com/foaf/0.1/Person"
+        ],
+        "subclass_of": "Staff",
+        "synonyms": []
+      },
+      {
+        "description": null,
+        "iri": "https://schema.org/Product",
+        "iri_source": "builtin",
+        "keys": [
+          "name"
+        ],
+        "name": "Product",
+        "properties": {
+          "language": {
+            "description": null,
+            "enum_values": [
+              "Rust",
+              "TypeScript",
+              "Python",
+              "Go"
+            ],
+            "required": false,
+            "type": "string"
+          },
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      },
+      {
+        "description": null,
+        "iri": "https://schema.org/Organization",
+        "iri_source": "user",
+        "keys": [
+          "name"
+        ],
+        "name": "Team",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      }
+    ],
+    "relation_types": [
+      {
+        "cardinality": "one_to_one",
+        "description": null,
+        "name": "MANAGES",
+        "properties": {},
+        "source": "Employee",
+        "target": "Product"
+      },
+      {
+        "cardinality": "many_to_one",
+        "description": null,
+        "iri": "https://schema.org/memberOf",
+        "iri_source": "builtin",
+        "name": "MEMBER_OF",
+        "properties": {},
+        "source": "Employee",
+        "target": "Team"
+      },
+      {
+        "cardinality": "many_to_one",
+        "description": null,
+        "name": "BUILT_BY",
+        "properties": {},
+        "source": "Product",
+        "target": "Team"
+      }
+    ]
+  }
+}

@@ -58,6 +58,7 @@ fn sample_schema() -> OntologySchema {
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".to_string(),
@@ -68,6 +69,7 @@ fn sample_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Project".to_string(),
@@ -79,6 +81,7 @@ fn sample_schema() -> OntologySchema {
         ],
         relation_types: vec![RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "DESIGNS".to_string(),

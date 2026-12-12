@@ -87,6 +87,7 @@ fn open_schema() -> OntologySchema {
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".into(),
@@ -97,6 +98,7 @@ fn open_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Organization".into(),
@@ -107,6 +109,7 @@ fn open_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Location".into(),
@@ -119,6 +122,7 @@ fn open_schema() -> OntologySchema {
         relation_types: vec![
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "LOCATED_IN".into(),
@@ -130,6 +134,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "WITHIN".into(),
@@ -141,6 +146,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "CITIZEN_OF".into(),
@@ -152,6 +158,7 @@ fn open_schema() -> OntologySchema {
             },
             RelationTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "WORKS_FOR".into(),

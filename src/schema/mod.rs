@@ -195,6 +195,10 @@ pub struct ExtractionOptions {
     /// to the source in every output format. Never used to weigh or filter facts.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub source_tags: BTreeMap<String, String>,
+    /// What the schema file said that the schema cannot hold (OWL rules the reader
+    /// skips), added to `meta.warnings` of the result.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub schema_warnings: Vec<String>,
 }
 
 impl Default for ExtractionOptions {
@@ -212,6 +216,7 @@ impl Default for ExtractionOptions {
             known_entities: Vec::new(),
             verifier: String::new(),
             source_tags: BTreeMap::new(),
+            schema_warnings: Vec::new(),
         }
     }
 }
@@ -336,12 +341,26 @@ pub struct EntityTypeDef {
     /// for the type in JSON-LD output.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iri: Option<String>,
+    /// Where `iri` came from: `user` (the schema) or `builtin` (the built-in schema.org
+    /// table, a guess from the name). Set on every output schema that has an `iri`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub iri_source: Option<IriSource>,
     /// Other IRIs for the same class (`owl:equivalentClass`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub same_as: Vec<String>,
     /// Parent entity type: this type inherits its properties, keys and relation ends.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subclass_of: Option<String>,
+}
+
+/// Who set a type's `iri`.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum IriSource {
+    /// Written in the schema (YAML, JSON, an OWL class's own IRI, a request).
+    User,
+    /// Filled from the built-in schema.org table by the type's name.
+    Builtin,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -372,6 +391,9 @@ pub struct RelationTypeDef {
     /// IRI of this property in a public vocabulary.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iri: Option<String>,
+    /// Where `iri` came from, as on [`EntityTypeDef::iri_source`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub iri_source: Option<IriSource>,
     /// Other IRIs for the same property (`owl:equivalentProperty`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub same_as: Vec<String>,
@@ -960,6 +982,7 @@ const ENTITY_KEYS: &[&str] = &[
     "keys",
     "synonyms",
     "iri",
+    "iri_source",
     "same_as",
     "subclass_of",
 ];
@@ -971,6 +994,7 @@ const RELATION_KEYS: &[&str] = &[
     "properties",
     "cardinality",
     "iri",
+    "iri_source",
     "same_as",
     "subclass_of",
 ];

@@ -6,9 +6,13 @@
 //!   same entity gets the same IRI in every document, different ones never share one.
 //! * Each relation is a direct edge on its source node and an `rdf:Statement` node that
 //!   carries its evidence, confidence and properties.
-//! * The schema is declared too: `rdfs:Class` per entity type (`rdfs:subClassOf`,
-//!   `owl:equivalentClass` for `iri` / `same_as`), `owl:ObjectProperty` per relation and
-//!   `owl:DatatypeProperty` per property, with `rdfs:domain` and `rdfs:range`.
+//! * The schema is declared too, under this run's own vocabulary (`<base>vocab:`):
+//!   `rdfs:Class` per entity type, `owl:ObjectProperty` per relation and
+//!   `owl:DatatypeProperty` per property, with `rdfs:subClassOf`, `rdfs:subPropertyOf`,
+//!   `rdfs:domain` and `rdfs:range` between those own terms only. A public term (`iri`,
+//!   `same_as`) is tied by one `owl:equivalentClass` / `owl:equivalentProperty` line and
+//!   never gets a rule of its own: `schema:Person rdfs:subClassOf ...` is never said.
+//!   Facts still read the public term (`"@type": "Employee"` is `schema:Person`).
 //! * Every node and statement carries its `lineage` (source BLAKE3, strategy, models,
 //!   the check that accepted it); `source` holds the caller's source tags.
 //! * `schema` also rides along as a JSON literal (`@json`), so a later run can reuse it.
@@ -118,6 +122,9 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             }
         }
     }
+    // The run's own terms, where the schema's rules are stated.
+    let own_class = |name: &str| format!("{}{name}", ns.vocab);
+    let own_verb = |rel: &str| format!("{}{}", ns.vocab, to_snake_case(rel));
     let verb_iri = |rel: &str| -> String {
         ir.schema
             .relation_types
@@ -246,18 +253,18 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
     // The schema as RDFS / OWL declarations.
     for et in &ir.schema.entity_types {
         let mut c = Map::new();
-        c.insert("@id".into(), json!(class_iri(&et.name)));
+        c.insert("@id".into(), json!(own_class(&et.name)));
         c.insert("@type".into(), json!(["rdfs:Class", "owl:Class"]));
         c.insert("rdfs:label".into(), json!(et.name));
         if let Some(d) = &et.description {
             c.insert("rdfs:comment".into(), json!(d));
         }
         if let Some(p) = &et.subclass_of {
-            c.insert("rdfs:subClassOf".into(), json!({"@id": class_iri(p)}));
+            c.insert("rdfs:subClassOf".into(), json!({"@id": own_class(p)}));
         }
         let mut eq: Vec<Value> = Vec::new();
-        if et.iri.is_some() {
-            eq.push(json!({"@id": format!("{}{}", ns.vocab, et.name)}));
+        if let Some(i) = et.iri.as_ref().filter(|i| **i != own_class(&et.name)) {
+            eq.push(json!({"@id": i}));
         }
         eq.extend(et.same_as.iter().map(|s| json!({"@id": s})));
         if !eq.is_empty() {
@@ -274,12 +281,12 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             let range = xsd_range(&pd.prop_type);
             match props.iter_mut().find(|(n, ..)| *n == pn) {
                 Some((_, doms, ranges)) => {
-                    doms.push(class_iri(&et.name));
+                    doms.push(own_class(&et.name));
                     if !ranges.contains(&range) {
                         ranges.push(range);
                     }
                 }
-                None => props.push((pn, vec![class_iri(&et.name)], vec![range])),
+                None => props.push((pn, vec![own_class(&et.name)], vec![range])),
             }
         }
     }
@@ -307,7 +314,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
     }
     for rt in &ir.schema.relation_types {
         let mut p = Map::new();
-        p.insert("@id".into(), json!(verb_iri(&rt.name)));
+        p.insert("@id".into(), json!(own_verb(&rt.name)));
         p.insert(
             "@type".into(),
             json!(["rdf:Property", "owl:ObjectProperty"]),
@@ -317,17 +324,17 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             p.insert("rdfs:comment".into(), json!(d));
         }
         if rt.source != "*" {
-            p.insert("rdfs:domain".into(), json!({"@id": class_iri(&rt.source)}));
+            p.insert("rdfs:domain".into(), json!({"@id": own_class(&rt.source)}));
         }
         if rt.target != "*" {
-            p.insert("rdfs:range".into(), json!({"@id": class_iri(&rt.target)}));
+            p.insert("rdfs:range".into(), json!({"@id": own_class(&rt.target)}));
         }
         if let Some(s) = &rt.subclass_of {
-            p.insert("rdfs:subPropertyOf".into(), json!({"@id": verb_iri(s)}));
+            p.insert("rdfs:subPropertyOf".into(), json!({"@id": own_verb(s)}));
         }
         let mut eq: Vec<Value> = Vec::new();
-        if rt.iri.is_some() {
-            eq.push(json!({"@id": format!("{}{}", ns.vocab, to_snake_case(&rt.name))}));
+        if let Some(i) = rt.iri.as_ref().filter(|i| **i != own_verb(&rt.name)) {
+            eq.push(json!({"@id": i}));
         }
         eq.extend(rt.same_as.iter().map(|s| json!({"@id": s})));
         if !eq.is_empty() {

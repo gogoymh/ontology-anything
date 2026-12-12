@@ -355,7 +355,13 @@ async fn serve() -> AnyResult<ExitCode> {
 }
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
-    let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
+    let (schema, schema_warnings) = match args.schema.as_deref() {
+        Some(p) => {
+            let (s, w) = cli::load_schema_with_warnings(p)?;
+            (Some(s), w)
+        }
+        None => (None, Vec::new()),
+    };
     if args.offline && schema.is_none() && !cli::reads_without_model(&args.file) {
         return Err(
             "--offline needs --schema: offline mode has no model to induce a schema \
@@ -390,6 +396,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             .unwrap_or_default(),
         verifier: String::new(),
         source_tags: args.source_tags.iter().cloned().collect(),
+        schema_warnings,
     };
 
     // A local run has no reason to keep the server's request-size guards.

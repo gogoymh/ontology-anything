@@ -222,7 +222,7 @@ The tuned regimes below were calibrated on one benchmark schema (`Person`, `Orga
 - Two current values for a one-to-one or many-to-one slot, or two values for one property, are not settled by a guess: both go to `held` as `conflict` with their quotes (for a property, the later value is kept and the other is shown). `valid_from` / `valid_until` keep past relations beside current ones.
 - Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node. Later chunks are told the names found so far, a surname alone merges into the one full name it belongs to, an entity named only by a pronoun is held as `unresolved_reference`, and ids are hashes of type and key, the same in every document.
 - A table whose headers are one type's properties is read with zero model calls: units in headers (`Price (USD)`), totals rows skipped, other-type columns become entities and relations, and pivot tables are unpivoted. A reply cut off at the output limit splits its chunk in half and retries; a part that still fails is held as `chunk_failed` with its character range, and the CLI exits with status `3`.
-- Schemas come as YAML, JSON or an OWL / RDFS ontology in Turtle (`--schema ontology.ttl`). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary.
+- Schemas come as YAML, JSON or an OWL / RDFS ontology in Turtle (`--schema ontology.ttl`). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary. OWL rules a schema cannot hold (`owl:disjointWith`, `owl:equivalentClass`, `owl:inverseOf`, a class defined by an `owl:Restriction`) are listed in `meta.warnings` by kind, count and target, never dropped silently.
 
 ```yaml
 entity_types:
@@ -318,7 +318,7 @@ One internal `OntologyIR`, seven projections. Pick with `-f` on the CLI or `outp
 
 | Format | Built for | What you get |
 |---|---|---|
-| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions` |
+| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions`. `meta.contract` and `meta.contract_version` name the shape ([pinned example](tests/fixtures/property_graph/example.json)) |
 | `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | JSON: `@context` `meta` `schema` `@graph` |
 | `turtle` | RDF triple stores, SPARQL endpoints (`--base-iri` sets the namespace) | Turtle text: an `oa:ExtractionRun` node for the run, one subject per entity, relations as predicates |
 | `neo4j_csv` | `neo4j-admin database import full` | `nodes.csv` (`id:ID`, `:LABEL`, typed properties) and `relationships.csv` (`:START_ID`, `:END_ID`, `:TYPE`), plus `meta.json`. With `-o DIR` the CLI writes the files and logs the import command. |
@@ -341,7 +341,7 @@ It is `lineage` in `property_graph` and `json_ld`, `oa:source_blake3` / `oa:stra
 
 `--source-tag key=value` (repeat it for more, or `"source_tags": {...}` in HTTP and gRPC options) labels the input, for example `--source-tag kind=web --source-tag trust=low`. The tags come back unchanged in `meta.source_tags` and in each format's run metadata, including `source.tags` for auto-ontology-mcp. The engine never reads them, so they never change what is extracted: weighing sources against each other is the store's job.
 
-Common types are linked to [schema.org](https://schema.org) from a built-in table with no model call (`Person` is `https://schema.org/Person`, `WORKS_FOR` is `https://schema.org/worksFor`). An `iri` you set in the schema always wins.
+Common types are linked to [schema.org](https://schema.org) from a built-in table with no model call (`Person` is `https://schema.org/Person`, `WORKS_FOR` is `https://schema.org/worksFor`). An `iri` you set in the schema always wins. Each `iri` in the output schema says where it came from: `"iri_source": "user"` for one you wrote, `"builtin"` for a guess from the table, so two groups that use the same name for different things can tell a declared mapping from a guess. JSON-LD declares every type and relation under your own vocabulary (`<base>vocab:`) and puts subclass, domain and range there; the public term is joined by one `owl:equivalentClass` / `owl:equivalentProperty` line and never gets a rule schema.org did not state.
 
 Text formats come back raw from the CLI and from HTTP sync calls (`text/turtle`, `application/graphml+xml`, `text/vnd.mermaid`). Async jobs and gRPC return them in a JSON envelope (`format`, `media_type`, `meta`, `content`; `files` for `neo4j_csv`), so results stay one type everywhere. Ids in the graph formats are hashes of type and key, the same in every document.
 
@@ -358,6 +358,8 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 ```json
 {
   "meta": {
+    "contract": "ontology-anything-property-graph",
+    "contract_version": "1.0",
     "input_modality": "text",
     "schema_mode": "hybrid",
     "extraction_strategy": "grounded_v17",
@@ -367,6 +369,13 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
     "elapsed_ms": 380,
     "ai_calls": 1,
     "route": "small"
+  },
+  "schema": {
+    "entity_types": [
+      { "name": "Person", "iri": "https://schema.org/Person", "iri_source": "builtin", "keys": ["name"], "properties": { "name": { "type": "string", "required": true } } }
+    ],
+    "relation_types": [{ "name": "DESIGNS", "source": "Person", "target": "Project" }],
+    "constraints": []
   },
   "entities": [
     {
@@ -436,13 +445,13 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 <details>
 <summary><strong><code>json_ld</code></strong> example</summary>
 
-Every key maps to an IRI through `@context`, so an RDF parser keeps every value and quote. Entity IRIs are `<base>entity/<type>_<hash of type and key>`: the same company gets the same IRI in every document. Each relation is also an `rdf:Statement` that carries its quote and confidence, and the schema is declared as `rdfs:Class` / `owl:ObjectProperty` / `owl:DatatypeProperty` with domain and range.
+Every key maps to an IRI through `@context`, so an RDF parser keeps every value and quote. Entity IRIs are `<base>entity/<type>_<hash of type and key>`: the same company gets the same IRI in every document. Each relation is also an `rdf:Statement` that carries its quote and confidence, and the schema is declared as `rdfs:Class` / `owl:ObjectProperty` / `owl:DatatypeProperty` with domain and range, all under your own vocabulary. Facts read the public term (`"@type": "Person"` is `schema:Person`), which the class joins with one `owl:equivalentClass` line.
 
 ```json
 {
   "@context": {
     "@vocab": "https://kg.example.com/vocab#",
-    "Person": "https://kg.example.com/vocab#Person",
+    "Person": "https://schema.org/Person",
     "Project": "https://kg.example.com/vocab#Project",
     "leads": { "@id": "https://kg.example.com/vocab#leads", "@type": "@id" },
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -468,6 +477,11 @@ Every key maps to an IRI through `@context`, so an RDF parser keeps every value 
       "rdf:object": { "@id": "https://kg.example.com/entity/project_77f7d7a58fac" },
       "evidence": "Alex Chen | Ontology Engine",
       "confidence": 1.0
+    },
+    {
+      "@id": "https://kg.example.com/vocab#Person",
+      "@type": ["rdfs:Class", "owl:Class"],
+      "owl:equivalentClass": [{ "@id": "https://schema.org/Person" }]
     },
     {
       "@id": "https://kg.example.com/vocab#leads",
@@ -598,6 +612,10 @@ curl -X POST localhost:8080/v1/ontology/extract \
 ```
 
 Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
+
+### Meta Ontology Lean
+
+[**Meta Ontology Lean**](https://github.com/gogoymh/meta-ontology-lean) (in preparation) reads the `property_graph` output of several groups and checks the mappings that connect their ontologies with Lean. It keeps [`tests/fixtures/property_graph/example.json`](tests/fixtures/property_graph/example.json) as its copy of the contract, and [`tests/property_graph_contract.rs`](tests/property_graph_contract.rs) fails here before the shape can drift from it.
 
 ## Benchmarks
 

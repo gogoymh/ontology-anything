@@ -561,6 +561,7 @@ pub async fn run(raw: &[String]) {
             source_author: None,
             pin_models: true,
             known_entities: Vec::new(),
+            schema_warnings: Vec::new(),
         };
         let run = run_docs(
             &split,
@@ -624,6 +625,7 @@ pub async fn run(raw: &[String]) {
             source_author: None,
             pin_models: false,
             known_entities: Vec::new(),
+            schema_warnings: Vec::new(),
         };
         let run = run_docs(&split, &docs, &base.join(&m.cassettes), mode, opts, &v.id).await;
         rows.push(build_row(

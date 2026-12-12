@@ -127,6 +127,7 @@ fn strict_schema() -> OntologySchema {
         entity_types: vec![
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Person".to_string(),
@@ -137,6 +138,7 @@ fn strict_schema() -> OntologySchema {
             },
             EntityTypeDef {
                 iri: None,
+                iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
                 name: "Project".to_string(),
@@ -148,6 +150,7 @@ fn strict_schema() -> OntologySchema {
         ],
         relation_types: vec![RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "LEADS".to_string(),

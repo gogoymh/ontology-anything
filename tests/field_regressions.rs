@@ -987,9 +987,12 @@ async fn cross_chunk_later_chunks_know_earlier_names() {
         .cloned()
         .collect();
     assert!(reqs.len() >= 2, "{} chunks", reqs.len());
+    // The relation review pass only pairs entities of its own chunk, so it needs no
+    // names from earlier chunks.
     let later: Vec<&CompletionRequest> = reqs
         .iter()
         .filter(|r| !body(r).contains("Helena Markovic is the chief"))
+        .filter(|r| !r.user_prompt.contains("RELATION_REVIEW:"))
         .collect();
     assert!(!later.is_empty());
     for r in later {

@@ -4,9 +4,34 @@ use serde_json::{json, Value};
 use crate::ir::{Entity, ExtractionMeta, HeldFact, OntologyIR, ProposedExtensions, Relation};
 use crate::schema::SchemaMode;
 
+/// The format's name, stated in `meta.contract` so a reader (Meta Ontology Lean, a
+/// graph loader) can check what it was handed. `tests/fixtures/property_graph/` keeps an
+/// example whose shape `tests/property_graph_contract.rs` pins.
+pub const CONTRACT: &str = "ontology-anything-property-graph";
+/// Version of that shape, stated in `meta.contract_version`. A new optional key keeps
+/// the version's major number; renaming or removing a key raises it.
+pub const CONTRACT_VERSION: &str = "1.0";
+
+/// `meta` with the contract name and version first.
+#[derive(Serialize)]
+struct Meta<'a> {
+    contract: &'static str,
+    contract_version: &'static str,
+    #[serde(flatten)]
+    run: &'a ExtractionMeta,
+}
+
+fn meta(m: &ExtractionMeta) -> Meta<'_> {
+    Meta {
+        contract: CONTRACT,
+        contract_version: CONTRACT_VERSION,
+        run: m,
+    }
+}
+
 pub fn serialize(ir: &OntologyIR) -> Value {
     let mut root = json!({
-        "meta": ir.meta,
+        "meta": meta(&ir.meta),
         "schema": ir.schema,
         "entities": ir.entities,
         "relations": ir.relations
@@ -30,7 +55,7 @@ struct Graph<'a> {
     entities: &'a [Entity],
     #[serde(skip_serializing_if = "<[HeldFact]>::is_empty")]
     held: &'a [HeldFact],
-    meta: &'a ExtractionMeta,
+    meta: Meta<'a>,
     #[serde(skip_serializing_if = "Option::is_none")]
     proposed_extensions: Option<&'a ProposedExtensions>,
     relations: &'a [Relation],
@@ -43,7 +68,7 @@ pub fn to_vec(ir: &OntologyIR) -> Vec<u8> {
     let g = Graph {
         entities: &ir.entities,
         held: &ir.held,
-        meta: &ir.meta,
+        meta: meta(&ir.meta),
         proposed_extensions: show_proposed.then_some(&ir.proposed_extensions),
         relations: &ir.relations,
         schema: &ir.schema,
@@ -71,7 +96,7 @@ pub fn to_vec_consuming(mut ir: OntologyIR) -> Vec<u8> {
     }
 
     out.extend_from_slice(b",\"meta\":");
-    let _ = serde_json::to_writer(&mut out, &ir.meta);
+    let _ = serde_json::to_writer(&mut out, &meta(&ir.meta));
 
     let show_proposed =
         ir.meta.schema_mode == SchemaMode::Hybrid || !ir.proposed_extensions.is_empty();

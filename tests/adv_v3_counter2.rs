@@ -132,6 +132,7 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
             source_author: None,
             pin_models: false,
             known_entities: Vec::new(),
+            schema_warnings: Vec::new(),
         };
         let out: Value = engine
             .extract_sync(

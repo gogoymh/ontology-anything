@@ -82,6 +82,7 @@ fn schema() -> OntologySchema {
     );
     let ent = |n: &str| EntityTypeDef {
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
         name: n.into(),
@@ -92,6 +93,7 @@ fn schema() -> OntologySchema {
     };
     let rel = |n: &str, s: &str, t: &str| RelationTypeDef {
         iri: None,
+        iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
         name: n.into(),
@@ -149,6 +151,7 @@ async fn run(
         source_author: None,
         pin_models: false,
         known_entities: Vec::new(),
+        schema_warnings: Vec::new(),
     };
     let out = engine
         .extract_sync(text.as_bytes(), file.into(), Some(mime.into()), opts)

@@ -428,6 +428,7 @@ mod tests {
             entity_types: vec![
                 EntityTypeDef {
                     iri: None,
+                    iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
                     name: "Organization".into(),
@@ -438,6 +439,7 @@ mod tests {
                 },
                 EntityTypeDef {
                     iri: None,
+                    iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
                     name: "Location".into(),
@@ -450,6 +452,7 @@ mod tests {
             relation_types: vec![
                 RelationTypeDef {
                     iri: None,
+                    iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
                     name: "WITHIN".into(),
@@ -461,6 +464,7 @@ mod tests {
                 },
                 RelationTypeDef {
                     iri: None,
+                    iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
                     name: "LOCATED_IN".into(),

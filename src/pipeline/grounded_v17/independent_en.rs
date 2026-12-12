@@ -335,6 +335,7 @@ mod tests {
         let mut schema = OntologySchema::default();
         schema.relation_types.push(RelationTypeDef {
             iri: None,
+            iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
             name: "WORKS_FOR".to_string(),
