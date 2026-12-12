@@ -1609,6 +1609,7 @@ impl<'a> Run<'a> {
     ) {
         ctx.metrics.record_held(reason);
         self.held.push(HeldFact {
+            ends: Default::default(),
             detail: None,
             kind: kind.to_string(),
             fact_type: fact_type.to_string(),

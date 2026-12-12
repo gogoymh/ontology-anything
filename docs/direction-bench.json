@@ -1,0 +1,151 @@
+{
+ "model": "claude-cli/haiku",
+ "swaps_per_domain": 2,
+ "min_held": 2,
+ "domains": [
+  {
+   "id": "contracts",
+   "docs": 6,
+   "swapped": [
+    {
+     "relation": "REPRESENTS",
+     "schema": [
+      "Party",
+      "Person"
+     ],
+     "gold_facts": 18,
+     "held_before": 0,
+     "held_after": 16
+    },
+    {
+     "relation": "HAS_CLAUSE",
+     "schema": [
+      "Clause",
+      "Contract"
+     ],
+     "gold_facts": 15,
+     "held_before": 2,
+     "held_after": 15
+    }
+   ]
+  },
+  {
+   "id": "medical",
+   "docs": 6,
+   "swapped": [
+    {
+     "relation": "TAKES",
+     "schema": [
+      "Medication",
+      "Patient"
+     ],
+     "gold_facts": 16,
+     "held_before": 0,
+     "held_after": 16
+    },
+    {
+     "relation": "DIAGNOSED_WITH",
+     "schema": [
+      "Condition",
+      "Patient"
+     ],
+     "gold_facts": 15,
+     "held_before": 1,
+     "held_after": 16
+    }
+   ]
+  },
+  {
+   "id": "meetings",
+   "docs": 6,
+   "swapped": [
+    {
+     "relation": "ATTENDED",
+     "schema": [
+      "Meeting",
+      "Participant"
+     ],
+     "gold_facts": 21,
+     "held_before": 0,
+     "held_after": 20
+    },
+    {
+     "relation": "MEMBER_OF",
+     "schema": [
+      "Team",
+      "Participant"
+     ],
+     "gold_facts": 18,
+     "held_before": 0,
+     "held_after": 18
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "docs": 6,
+   "swapped": [
+    {
+     "relation": "CONTAINS",
+     "schema": [
+      "Product",
+      "Order"
+     ],
+     "gold_facts": 20,
+     "held_before": 3,
+     "held_after": 20
+    },
+    {
+     "relation": "SUPPLIED_BY",
+     "schema": [
+      "Supplier",
+      "Product"
+     ],
+     "gold_facts": 18,
+     "held_before": 8,
+     "held_after": 18
+    }
+   ]
+  },
+  {
+   "id": "papers",
+   "docs": 6,
+   "swapped": [
+    {
+     "relation": "AUTHORED",
+     "schema": [
+      "Paper",
+      "Author"
+     ],
+     "gold_facts": 15,
+     "held_before": 0,
+     "held_after": 15
+    },
+    {
+     "relation": "PROPOSES",
+     "schema": [
+      "Method",
+      "Paper"
+     ],
+     "gold_facts": 14,
+     "held_before": 0,
+     "held_after": 11
+    }
+   ]
+  }
+ ],
+ "arms": {
+  "before": {
+   "caught": 3,
+   "swapped": 10,
+   "share": 0.3,
+   "ai_calls": 30
+  },
+  "after": {
+   "caught": 10,
+   "swapped": 10,
+   "share": 1.0,
+   "ai_calls": 60
+  }
+ }
+}

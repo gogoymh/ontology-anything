@@ -40,6 +40,7 @@ ontology-anything extract https://example.com/q4.xlsx --offline   # download, th
 - `--known-entities FILE`: JSON or YAML list of entities the user's store already has, `[{type, name, aliases, keys}]`. A matching entity comes back under that name, key and id. HTTP and gRPC take the same list as `"known_entities"` in the options.
 - `--schema` also accepts a schema exported from auto-ontology-mcp (`export_ontology`, or a list of `define_entity` objects).
 - `-m, --mode`: `strict`, `hybrid` (default with `--schema`), `auto` (default without).
+- `--check-direction` (strict only): reads the input once more with every relation type's ends hidden, so a relation the schema writes backwards (`TAKES: Medication -> Patient`) shows up in `held` as `schema_violation` with `detail.check: "direction"`, even when the first read bent the fact to fit. Doubles model calls; the first read's facts are unchanged. HTTP and gRPC take `"check_direction": true`.
 - `--offline`: Rust parses CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML and Markdown tables and XLSX sheets with zero model calls. Titles and paragraphs next to a table are skipped with a warning; a file with no table fails with an error that says so.
 - `--model`: override the OpenRouter model, e.g. `google/gemini-2.5-flash`. Without it, `text_model` from the config is used.
 - `--pin-models`: keep the benchmark backbone (`google/gemini-3-flash-preview` + `typesafe/jev-1.14`) for reproducible runs; ignores `--model`.
@@ -63,7 +64,9 @@ relations can carry `properties` and `cardinality` (`one_to_one`, `one_to_many`,
 `cardinality`, `irreflexive` and `relation_count`. Unless the schema is exactly the benchmark one
 (`Person`/`Organization`/`Location` and its nine relations), extraction is schema-driven: the prompt
 comes from your schema, values are coerced to the declared types, and facts that still break it are
-listed under `held` as `schema_violation`.
+listed under `held` as `schema_violation`. A held relation names both ends: `source_name`,
+`target_name`, `source_type`, `target_type`, and `source_id` / `target_id` when that end is in
+`entities`.
 
 ## How facts are found
 

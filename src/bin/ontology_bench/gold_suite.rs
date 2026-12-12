@@ -448,6 +448,7 @@ async fn run_doc(
         pin_models: true,
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
+        check_direction: false,
     };
     // Built before the memory window, so adding a strategy leaves the allocation counts
     // (and so the virtual-clock latency) of the strategies recorded before it unchanged.

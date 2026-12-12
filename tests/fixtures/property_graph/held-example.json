@@ -1,0 +1,244 @@
+{
+  "entities": [
+    {
+      "id": "p",
+      "lineage": {
+        "accepted_by": "exact_quote_verifier",
+        "models": [
+          "fixture"
+        ],
+        "source_blake3": "24cb1865a552f64973e20ff4d5ce5c3c9f81a271751ad60e2bc31188c3d8b696",
+        "strategy": "held_plugin"
+      },
+      "properties": {
+        "name": "Elliot Marsh"
+      },
+      "provenance": [
+        {
+          "chunk_id": 0,
+          "evidence": "Elliot Marsh",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Patient"
+    },
+    {
+      "id": "m",
+      "lineage": {
+        "accepted_by": "exact_quote_verifier",
+        "models": [
+          "fixture"
+        ],
+        "source_blake3": "24cb1865a552f64973e20ff4d5ce5c3c9f81a271751ad60e2bc31188c3d8b696",
+        "strategy": "held_plugin"
+      },
+      "properties": {
+        "name": "ticagrelor"
+      },
+      "provenance": [
+        {
+          "chunk_id": 0,
+          "evidence": "ticagrelor",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Medication"
+    },
+    {
+      "id": "d",
+      "lineage": {
+        "accepted_by": "exact_quote_verifier",
+        "models": [
+          "fixture"
+        ],
+        "source_blake3": "24cb1865a552f64973e20ff4d5ce5c3c9f81a271751ad60e2bc31188c3d8b696",
+        "strategy": "held_plugin"
+      },
+      "properties": {
+        "name": "Ana Ruiz"
+      },
+      "provenance": [
+        {
+          "chunk_id": 0,
+          "evidence": "Ana Ruiz",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "type": "Patient"
+    }
+  ],
+  "held": [
+    {
+      "kind": "relation",
+      "name": "Ana Ruiz -> ticagrelor",
+      "provenance": {
+        "chunk_id": 0,
+        "evidence": "Ana Ruiz prescribed it",
+        "modality": "text",
+        "verified": true
+      },
+      "reason": "schema_violation",
+      "source_id": "d",
+      "source_name": "Ana Ruiz",
+      "source_type": "Patient",
+      "target_id": "m",
+      "target_name": "ticagrelor",
+      "target_type": "Medication",
+      "type": "PRESCRIBED"
+    },
+    {
+      "detail": {
+        "check": "direction",
+        "mirrored_relation_id": "r0",
+        "read": "relation ends hidden",
+        "schema": {
+          "source": "Medication",
+          "target": "Patient"
+        }
+      },
+      "kind": "relation",
+      "name": "Elliot Marsh -> ticagrelor",
+      "provenance": {
+        "chunk_id": 0,
+        "evidence": "Elliot Marsh takes ticagrelor",
+        "modality": "text",
+        "verified": true
+      },
+      "reason": "schema_violation",
+      "source_id": "p",
+      "source_name": "Elliot Marsh",
+      "source_type": "Patient",
+      "target_id": "m",
+      "target_name": "ticagrelor",
+      "target_type": "Medication",
+      "type": "TAKES"
+    }
+  ],
+  "meta": {
+    "ai_calls": 2,
+    "cache_hit": false,
+    "contract": "ontology-anything-property-graph",
+    "contract_version": "1.2",
+    "elapsed_ms": 20,
+    "extraction_strategy": "held_plugin",
+    "input_modality": "text",
+    "model_used": "fixture",
+    "provider": "plugin",
+    "schema_mode": "strict",
+    "source_blake3": "24cb1865a552f64973e20ff4d5ce5c3c9f81a271751ad60e2bc31188c3d8b696",
+    "verifier": "exact"
+  },
+  "relations": [
+    {
+      "id": "r0",
+      "lineage": {
+        "accepted_by": "exact_quote_verifier",
+        "models": [
+          "fixture"
+        ],
+        "source_blake3": "24cb1865a552f64973e20ff4d5ce5c3c9f81a271751ad60e2bc31188c3d8b696",
+        "strategy": "held_plugin"
+      },
+      "properties": {},
+      "provenance": [
+        {
+          "chunk_id": 0,
+          "evidence": "Elliot Marsh takes ticagrelor",
+          "modality": "text",
+          "verified": true
+        }
+      ],
+      "source_id": "m",
+      "target_id": "p",
+      "type": "TAKES"
+    }
+  ],
+  "schema": {
+    "constraints": [],
+    "entity_types": [
+      {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name"
+          },
+          "table": "patients"
+        },
+        "description": null,
+        "keys": [],
+        "name": "Patient",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      },
+      {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name"
+          },
+          "table": "medications"
+        },
+        "description": null,
+        "iri": "https://schema.org/Drug",
+        "iri_source": "builtin",
+        "keys": [],
+        "name": "Medication",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      },
+      {
+        "auto_ontology_mcp": {
+          "columns": {
+            "name": "name"
+          },
+          "table": "physicians"
+        },
+        "description": null,
+        "keys": [],
+        "name": "Physician",
+        "properties": {
+          "name": {
+            "description": null,
+            "enum_values": null,
+            "required": true,
+            "type": "string"
+          }
+        },
+        "synonyms": []
+      }
+    ],
+    "relation_types": [
+      {
+        "cardinality": null,
+        "description": "A patient takes a medication",
+        "name": "TAKES",
+        "properties": {},
+        "source": "Medication",
+        "target": "Patient"
+      },
+      {
+        "cardinality": null,
+        "description": "A physician prescribed a medication",
+        "name": "PRESCRIBED",
+        "properties": {},
+        "source": "Physician",
+        "target": "Medication"
+      }
+    ]
+  }
+}

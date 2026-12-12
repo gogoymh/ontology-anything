@@ -152,6 +152,7 @@ async fn run(
         pin_models: false,
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
+        check_direction: false,
     };
     let out = engine
         .extract_sync(text.as_bytes(), file.into(), Some(mime.into()), opts)

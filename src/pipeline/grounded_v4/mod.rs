@@ -1007,6 +1007,7 @@ impl GroundedV4Strategy {
 
                     let Some(m) = matched else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "entity".to_string(),
                             fact_type: ty.clone(),
@@ -1025,6 +1026,7 @@ impl GroundedV4Strategy {
                             proposed.push((ty.clone(), m.surface.clone()));
                         } else {
                             held.push(HeldFact {
+                                ends: Default::default(),
                                 detail: None,
                                 kind: "entity".to_string(),
                                 fact_type: ty.clone(),
@@ -1138,6 +1140,7 @@ impl GroundedV4Strategy {
                     };
                     let (Some(si), Some(di)) = (endpoint(src), endpoint(dst)) else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
@@ -1154,6 +1157,7 @@ impl GroundedV4Strategy {
                     }
                     let Some(rel_ty) = map_rel_type(&schema, ty) else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
@@ -1181,6 +1185,7 @@ impl GroundedV4Strategy {
                         .unwrap_or(false);
                     if !rt_ok {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
@@ -1199,6 +1204,7 @@ impl GroundedV4Strategy {
                     let cited = resolve_cites(cites);
                     if cited.is_empty() {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
@@ -1271,6 +1277,7 @@ impl GroundedV4Strategy {
 
                     let Some(q) = rel_quality else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,

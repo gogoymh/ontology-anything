@@ -1201,6 +1201,7 @@ impl GroundedV5Strategy {
 
                     let Some(m) = matched else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "entity".to_string(),
                             fact_type: ty.clone(),
@@ -1219,6 +1220,7 @@ impl GroundedV5Strategy {
                             proposed.push((ty.clone(), m.surface.clone()));
                         } else {
                             held.push(HeldFact {
+                                ends: Default::default(),
                                 detail: None,
                                 kind: "entity".to_string(),
                                 fact_type: ty.clone(),
@@ -1343,6 +1345,7 @@ impl GroundedV5Strategy {
                     };
                     let (Some(si), Some(di)) = (endpoint(src), endpoint(dst)) else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
@@ -1359,6 +1362,7 @@ impl GroundedV5Strategy {
                     }
                     let Some(rel_ty) = map_rel_type(&schema, ty) else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: ty.clone(),
@@ -1386,6 +1390,7 @@ impl GroundedV5Strategy {
                         .unwrap_or(false);
                     if !rt_ok {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
@@ -1404,6 +1409,7 @@ impl GroundedV5Strategy {
                     let cited = resolve_cites(cites);
                     if cited.is_empty() {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
@@ -1497,6 +1503,7 @@ impl GroundedV5Strategy {
 
                     let Some(q) = rel_quality else {
                         held.push(HeldFact {
+                            ends: Default::default(),
                             detail: None,
                             kind: "relation".to_string(),
                             fact_type: rel_ty,
@@ -1723,6 +1730,7 @@ impl GroundedV5Strategy {
                                     if !verified_ents[eidx].removed {
                                         verified_ents[eidx].removed = true;
                                         held.push(HeldFact {
+                                            ends: Default::default(),
                                             detail: None,
                                             kind: "entity".to_string(),
                                             fact_type: verified_ents[eidx].ty.clone(),
@@ -1747,6 +1755,7 @@ impl GroundedV5Strategy {
                                         verified_rels[ridx].removed = true;
                                         let r = &verified_rels[ridx];
                                         held.push(HeldFact {
+                                            ends: Default::default(),
                                             detail: None,
                                             kind: "relation".to_string(),
                                             fact_type: r.ty.clone(),
@@ -1801,6 +1810,7 @@ impl GroundedV5Strategy {
                         };
                         let Some(m) = matched else {
                             held.push(HeldFact {
+                                ends: Default::default(),
                                 detail: None,
                                 kind: "entity".to_string(),
                                 fact_type: ty.clone(),
@@ -1985,6 +1995,7 @@ impl GroundedV5Strategy {
                                             || (s_in_cited && d_is_prior)))));
                         if !ok {
                             held.push(HeldFact {
+                                ends: Default::default(),
                                 detail: None,
                                 kind: "relation".to_string(),
                                 fact_type: rel_ty,

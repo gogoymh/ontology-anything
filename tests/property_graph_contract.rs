@@ -23,7 +23,12 @@ fn extract(args: &[&str]) -> Value {
         .env_remove("RUST_LOG")
         .arg("extract")
         .args(args)
-        .args(["--offline", "-m", "strict"])
+        .args(["-m", "strict"])
+        .args(if args.contains(&"--strategy") {
+            &[][..]
+        } else {
+            &["--offline"][..]
+        })
         .output()
         .unwrap();
     assert!(
@@ -45,9 +50,26 @@ fn group_b(format: &str) -> Value {
 }
 
 fn example() -> Value {
-    let raw = std::fs::read_to_string(format!("{}/{DIR}/example.json", env!("CARGO_MANIFEST_DIR")))
-        .unwrap();
+    pinned("example.json")
+}
+
+fn pinned(file: &str) -> Value {
+    let raw =
+        std::fs::read_to_string(format!("{}/{DIR}/{file}", env!("CARGO_MANIFEST_DIR"))).unwrap();
     serde_json::from_str(&raw).unwrap()
+}
+
+/// `held.txt` read by `held_plugin.py`, a stand-in for a model that bends facts to the
+/// schema, with `TAKES` ends swapped in `held.schema.yaml` and the direction check on.
+fn held_run() -> Value {
+    extract(&[
+        &format!("{DIR}/held.txt"),
+        "--schema",
+        &format!("{DIR}/held.schema.yaml"),
+        "--strategy",
+        &format!("{DIR}/held_plugin.py"),
+        "--check-direction",
+    ])
 }
 
 /// Every path to a value with its JSON type (`/entities/[]/id: string`). Array items
@@ -93,7 +115,7 @@ fn the_example_states_its_contract() {
     assert_eq!(ex["meta"]["contract"], CONTRACT);
     assert_eq!(ex["meta"]["contract_version"], CONTRACT_VERSION);
     assert_eq!(CONTRACT, "ontology-anything-property-graph");
-    assert_eq!(CONTRACT_VERSION, "1.1");
+    assert_eq!(CONTRACT_VERSION, "1.2");
     for key in ["meta", "schema", "entities", "relations"] {
         assert!(ex.get(key).is_some(), "example has no {key}");
     }
@@ -392,4 +414,49 @@ fn the_example_pins_the_store_names_shape() {
     for key in ["name", "properties", "keys", "synonyms", "description"] {
         assert!(emp.get(key).is_some(), "Employee lost {key}");
     }
+}
+
+#[test]
+fn held_relations_carry_both_ends_typed() {
+    let out = held_run();
+    let (now, pinned_shape) = (shape_of(&out), shape_of(&pinned("held-example.json")));
+    let added: Vec<_> = now.difference(&pinned_shape).collect();
+    let removed: Vec<_> = pinned_shape.difference(&now).collect();
+    assert!(
+        added.is_empty() && removed.is_empty(),
+        "held shape changed; update tests/fixtures/property_graph/held-example.json.\nadded: {added:#?}\nremoved: {removed:#?}"
+    );
+    assert_eq!(out["meta"]["contract_version"], CONTRACT_VERSION);
+    let ids: BTreeSet<&str> = out["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["id"].as_str().unwrap())
+        .collect();
+    let held = out["held"].as_array().expect("held");
+    let rels: Vec<&Value> = held.iter().filter(|h| h["kind"] == "relation").collect();
+    assert_eq!(rels.len(), 2, "{held:#?}");
+    for h in &rels {
+        for key in ["source_type", "target_type", "source_name", "target_name"] {
+            assert!(h[key].is_string(), "{key} missing on {h}");
+        }
+        for key in ["source_id", "target_id"] {
+            let id = h[key]
+                .as_str()
+                .unwrap_or_else(|| panic!("{key} missing on {h}"));
+            assert!(ids.contains(id), "{key} {id} is not in entities");
+        }
+        assert_eq!(
+            h["name"],
+            format!(
+                "{} -> {}",
+                h["source_name"].as_str().unwrap(),
+                h["target_name"].as_str().unwrap()
+            ),
+            "the old `name` key is kept"
+        );
+    }
+    let prescribed = rels.iter().find(|h| h["type"] == "PRESCRIBED").unwrap();
+    assert_eq!(prescribed["source_type"], "Patient");
+    assert_eq!(prescribed["target_type"], "Medication");
 }

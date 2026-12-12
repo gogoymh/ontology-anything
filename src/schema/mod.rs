@@ -199,6 +199,13 @@ pub struct ExtractionOptions {
     /// skips), added to `meta.warnings` of the result.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub schema_warnings: Vec<String>,
+    /// Strict mode only: read the input a second time with every relation type's
+    /// `source` and `target` hidden (`*`), and hold each relation that read states in the
+    /// direction opposite to the schema as `schema_violation`, so a schema with swapped
+    /// ends leaves evidence even when the first read bent facts to fit it. Costs the
+    /// strategy's calls once more; off by default.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub check_direction: bool,
 }
 
 impl Default for ExtractionOptions {
@@ -217,6 +224,7 @@ impl Default for ExtractionOptions {
             verifier: String::new(),
             source_tags: BTreeMap::new(),
             schema_warnings: Vec::new(),
+            check_direction: false,
         }
     }
 }

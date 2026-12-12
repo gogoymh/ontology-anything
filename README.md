@@ -344,7 +344,7 @@ One internal `OntologyIR`, seven projections. Pick with `-f` on the CLI or `outp
 
 | Format | Built for | What you get |
 |---|---|---|
-| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions`. `meta.contract` and `meta.contract_version` name the shape ([pinned example](tests/fixtures/property_graph/example.json)). Since 1.1 each `schema.entity_types[]` also has `auto_ontology_mcp: {table, columns}`, the table and column names the same input gets in auto-ontology-mcp |
+| `property_graph` | Graph APIs, RAG, general use | JSON: `meta` `schema` `entities` `relations` `proposed_extensions`. `meta.contract` and `meta.contract_version` name the shape ([pinned example](tests/fixtures/property_graph/example.json)). Since 1.1 each `schema.entity_types[]` also has `auto_ontology_mcp: {table, columns}`, the table and column names the same input gets in auto-ontology-mcp. Since 1.2 each `held[]` relation names both ends: `source_name`, `target_name`, `source_type`, `target_type`, and `source_id` / `target_id` when that end is in `entities` |
 | `json_ld` | Semantic Web, RDF triple stores (`--base-iri` sets the namespace) | JSON: `@context` `meta` `schema` `@graph` |
 | `turtle` | RDF triple stores, SPARQL endpoints (`--base-iri` sets the namespace) | Turtle text: an `oa:ExtractionRun` node for the run, one subject per entity, relations as predicates |
 | `neo4j_csv` | `neo4j-admin database import full` | `nodes.csv` (`id:ID`, `:LABEL`, typed properties) and `relationships.csv` (`:START_ID`, `:END_ID`, `:TYPE`), plus `meta.json`. With `-o DIR` the CLI writes the files and logs the import command. |
@@ -385,7 +385,7 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
 {
   "meta": {
     "contract": "ontology-anything-property-graph",
-    "contract_version": "1.1",
+    "contract_version": "1.2",
     "input_modality": "text",
     "schema_mode": "hybrid",
     "extraction_strategy": "grounded_v17",
@@ -463,7 +463,21 @@ took ownership of the end-to-end multimodal pipeline powered by OpenRouter.
     "relation_types": [
       { "name": "USES_SERVICE", "source": "Project", "target": "ExternalService" }
     ]
-  }
+  },
+  "held": [
+    {
+      "kind": "relation",
+      "type": "OWNED_BY",
+      "name": "OpenRouter Adapter -> Core Platform Team",
+      "reason": "schema_violation",
+      "source_name": "OpenRouter Adapter",
+      "source_type": "ExternalService",
+      "target_id": "ent_3",
+      "target_name": "Core Platform Team",
+      "target_type": "Organization",
+      "provenance": { "modality": "text", "chunk_id": 0, "evidence": "the OpenRouter Adapter, owned by the Core Platform Team", "verified": true }
+    }
+  ]
 }
 ```
 
@@ -717,6 +731,20 @@ What moved relation F1: a relation whose quote calls one end by a short form ("t
 
 ```bash
 cargo test --release --test domain_bench   # replays datasets/domains/cassettes, no network
+```
+
+#### When the schema has a relation backwards
+
+A schema can be wrong in a way the model hides. Given `TAKES (Medication -> Patient)`, a model writes `ticagrelor TAKES Elliot Marsh`: the fact now fits, passes the strict check, and nothing reaches `held`, even when the prompt tells it not to flip anything. `--check-direction` reads the document once more with every relation type's ends hidden, so the model sees only its name and description, and holds each relation that read states against the schema as `schema_violation` (`detail.check: "direction"`, both ends named and typed). The first read's facts are written out unchanged.
+
+On the five domains above, with the two most frequent relation types of each domain swapped (10 relations, 30 documents, `strict`, [`examples/plugins/claude_cli.py`](examples/plugins/claude_cli.py) on Claude Haiku), a swapped relation counts as caught when at least two `schema_violation` facts of its type are held:
+
+Swapped relation ends caught in `held`: 3/10 before, 10/10 with `--check-direction`
+
+The check doubles the model calls (30 → 60 here), so it is off unless asked for; plain runs make the same calls and write the same output as before. Per-relation counts are in [`docs/direction-bench.json`](docs/direction-bench.json).
+
+```bash
+python3 scripts/direction_bench.py --replay --check   # replays datasets/direction/cassettes, no network
 ```
 
 ### Charts on Text Pages and Swapping the Verifier

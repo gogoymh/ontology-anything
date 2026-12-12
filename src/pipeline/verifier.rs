@@ -461,6 +461,7 @@ pub async fn apply(
         match verdicts.get(&format!("e{i}")) {
             Some(v) if !v.accept => {
                 held_new.push(HeldFact {
+                    ends: Default::default(),
                     kind: "entity".into(),
                     fact_type: e.entity_type.clone(),
                     name: e.display_name().unwrap_or_else(|| e.id.clone()),
@@ -489,6 +490,7 @@ pub async fn apply(
         if rejected.is_some() || orphan {
             let name_of = |id: &str| names.get(id).cloned().unwrap_or_else(|| id.to_string());
             held_new.push(HeldFact {
+                ends: Default::default(),
                 kind: "relation".into(),
                 fact_type: r.relation_type.clone(),
                 name: format!("{} -> {}", name_of(&r.source_id), name_of(&r.target_id)),
@@ -636,6 +638,7 @@ mod tests {
         p.evidence = Some(ev.into());
         p.verified = Some(false);
         HeldFact {
+            ends: Default::default(),
             kind: kind.into(),
             fact_type: ty.into(),
             name: name.into(),
