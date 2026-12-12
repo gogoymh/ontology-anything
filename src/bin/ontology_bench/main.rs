@@ -1,3 +1,4 @@
+mod domain_suite;
 mod gold_suite;
 mod schema_suite;
 
@@ -481,6 +482,13 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
 
 fn main() {
     let raw: Vec<String> = std::env::args().skip(1).collect();
+    if domain_suite::is_invocation(&raw) {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .expect("build multi_thread runtime");
+        std::process::exit(rt.block_on(domain_suite::run(&raw)));
+    }
     if schema_suite::is_invocation(&raw) {
         let rt = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
