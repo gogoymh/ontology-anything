@@ -16,7 +16,9 @@ pub const SKILL_NAME: &str = "ontology-anything";
 
 /// Every input file extension and its MIME type. Binary media and documents are still
 /// detected by magic bytes later; this mostly tells text, CSV, Markdown, JSON and YAML
-/// apart, and marks `.eml` files as e-mail.
+/// apart, marks `.eml` files as e-mail, and names the language of source files (code is
+/// known by its extension only). Chat exports (Slack, Discord, KakaoTalk, WhatsApp) come
+/// as `.json` or `.txt` and are recognized by their content.
 pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
     ("txt", "text/plain"),
     ("log", "text/plain"),
@@ -58,6 +60,30 @@ pub const INPUT_EXTENSIONS: &[(&str, &str)] = &[
     ("hwp", "application/x-hwp"),
     ("hwpx", "application/hwp+zip"),
     ("eml", "message/rfc822"),
+    ("odt", "application/vnd.oasis.opendocument.text"),
+    ("rtf", "application/rtf"),
+    ("zip", "application/zip"),
+    ("parquet", "application/vnd.apache.parquet"),
+    ("py", "text/x-python"),
+    ("pyi", "text/x-python"),
+    ("js", "text/javascript"),
+    ("mjs", "text/javascript"),
+    ("cjs", "text/javascript"),
+    ("jsx", "text/javascript"),
+    ("ts", "text/x-typescript"),
+    ("tsx", "text/x-typescript"),
+    ("mts", "text/x-typescript"),
+    ("cts", "text/x-typescript"),
+    ("rs", "text/x-rust"),
+    ("go", "text/x-go"),
+    ("java", "text/x-java"),
+    ("ipynb", "application/x-ipynb+json"),
+    ("ics", "text/calendar"),
+    ("ical", "text/calendar"),
+    ("vcf", "text/vcard"),
+    ("vcard", "text/vcard"),
+    ("geojson", "application/geo+json"),
+    ("gpx", "application/gpx+xml"),
     ("wav", "audio/wav"),
     ("mp3", "audio/mpeg"),
     ("m4a", "audio/mp4"),
@@ -111,6 +137,36 @@ pub fn walk_inputs(dir: &Path) -> Result<Vec<(PathBuf, Option<&'static str>)>> {
         EngineError::BadRequest(format!("cannot read folder {}: {e}", dir.display()))
     })?;
     Ok(out)
+}
+
+/// True when the file at `path` is read without a model, so `--offline` needs no
+/// schema: source code, notebooks, chat exports, calendars, contacts, GeoJSON, GPX and
+/// ZIP archives (whose prose files are skipped offline).
+pub fn reads_without_model(path: &Path) -> bool {
+    #[cfg(feature = "documents")]
+    {
+        if !path.is_file() {
+            return false;
+        }
+        let Ok(data) = std::fs::read(path) else {
+            return false;
+        };
+        let ct = content_type_for(path);
+        let ok = match crate::preprocess::detect_modality(&data, ct) {
+            Ok((_, mime)) => {
+                mime == crate::preprocess::structured::ZIP_MIME
+                    || oa_convert::Kind::from_mime(&mime).is_some()
+            }
+            Err(_) => false,
+        };
+        debug!(path = %path.display(), ok, "offline input check");
+        ok
+    }
+    #[cfg(not(feature = "documents"))]
+    {
+        let _ = path;
+        false
+    }
 }
 
 /// True for `http://` and `https://` inputs.

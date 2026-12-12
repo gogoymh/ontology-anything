@@ -71,6 +71,7 @@ pub(crate) fn sniff(data: &[u8]) -> Option<Format> {
             match s.trim() {
                 "application/epub+zip" => return Some(Format::Epub),
                 crate::hwp::HWPX_MIMETYPE => return Some(Format::Hwpx),
+                crate::odt::ODT_MIMETYPE => return Some(Format::Odt),
                 _ => {}
             }
         }

@@ -19,13 +19,20 @@ async fn user_schemas_beat_the_frozen_baseline_on_five_domains() {
         .await
         .expect("domain bench runs");
     println!("{}", domains::render(&report));
-    assert_eq!(report.cassette_misses, 0, "cassette misses: record with `ontology_bench --domains --live`");
+    assert_eq!(
+        report.cassette_misses, 0,
+        "cassette misses: record with `ontology_bench --domains --live`"
+    );
     assert!(report.errors.is_empty(), "errors: {:?}", report.errors);
     assert_eq!(report.domains.len(), 5, "five domains");
 
     let baseline =
         domains::load_report(&domains::baseline_path(&manifest).unwrap()).expect("baseline file");
-    println!("baseline ({:?}):\n{}", baseline.measured_at, domains::render(&baseline));
+    println!(
+        "baseline ({:?}):\n{}",
+        baseline.measured_at,
+        domains::render(&baseline)
+    );
     assert!(
         report.mean_relation_f1 > baseline.mean_relation_f1,
         "mean relation F1 {:.4} does not beat the baseline {:.4}",

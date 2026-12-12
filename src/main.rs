@@ -348,7 +348,7 @@ async fn serve() -> AnyResult<ExitCode> {
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     let schema = args.schema.as_deref().map(cli::load_schema).transpose()?;
-    if args.offline && schema.is_none() {
+    if args.offline && schema.is_none() && !cli::reads_without_model(&args.file) {
         return Err(
             "--offline needs --schema: offline mode has no model to induce a schema \
              with, so pass the types your table maps to (see examples/team.schema.yaml)"
@@ -693,6 +693,14 @@ async fn extract_dir(
 
 /// The schema an output used (property graph and JSON-LD both carry it), when valid.
 fn schema_of(json: &serde_json::Value) -> Option<ontology_engine::schema::OntologySchema> {
+    // Types read from code, chats or maps without a model say nothing about prose files.
+    if json
+        .pointer("/meta/route")
+        .and_then(serde_json::Value::as_str)
+        == Some("deterministic")
+    {
+        return None;
+    }
     let s: ontology_engine::schema::OntologySchema =
         serde_json::from_value(json.get("schema")?.clone()).ok()?;
     s.validate().is_ok().then_some(s)

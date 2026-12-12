@@ -390,8 +390,13 @@ fn magic_bytes_pick_documents_and_new_image_formats() {
         detect_modality(b"BMW drives well.", None).unwrap().0,
         Modality::Text
     );
-    // A plain ZIP is not a document.
-    assert!(detect_modality(&fixtures::zip_of(&[("a.txt", "x".into())]), None).is_err());
+    // A plain ZIP is not a document: it is an archive whose files are read one by one.
+    assert_eq!(
+        detect_modality(&fixtures::zip_of(&[("a.txt", "x".into())]), None)
+            .unwrap()
+            .1,
+        "application/zip"
+    );
 
     for (fmt, mime) in [
         (image::ImageFormat::Gif, "image/gif"),

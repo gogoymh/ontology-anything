@@ -8,7 +8,7 @@ use crate::error::{EngineError, Result};
 use crate::ir::{DocLocator, Modality};
 use crate::preprocess::{image, text, LocatedInput, LocatorMap, PreprocessedInput};
 
-fn to_doc(l: &oa_convert::Locator) -> DocLocator {
+pub(crate) fn to_doc(l: &oa_convert::Locator) -> DocLocator {
     DocLocator {
         page: l.page,
         slide: l.slide,
@@ -17,11 +17,17 @@ fn to_doc(l: &oa_convert::Locator) -> DocLocator {
         paragraph: l.paragraph,
         chapter: l.chapter,
         section: l.section.clone(),
+        file: l.file.clone(),
+        line: l.line,
+        cell: l.cell,
+        timestamp: l.timestamp.clone(),
+        thread: l.thread.clone(),
+        pointer: l.pointer.clone(),
     }
 }
 
 /// Text segments of one part, joined with known offsets.
-struct TextPart {
+pub(crate) struct TextPart {
     mime: String,
     sep: &'static str,
     text: String,
@@ -30,7 +36,21 @@ struct TextPart {
 }
 
 impl TextPart {
-    fn push(&mut self, body: &str, loc: DocLocator) {
+    pub(crate) fn new(mime: &str, sep: &'static str) -> Self {
+        TextPart {
+            mime: mime.to_string(),
+            sep,
+            text: String::new(),
+            chars: 0,
+            spans: Vec::new(),
+        }
+    }
+
+    pub(crate) fn is_empty(&self) -> bool {
+        self.text.is_empty()
+    }
+
+    pub(crate) fn push(&mut self, body: &str, loc: DocLocator) {
         let body = body.trim();
         if body.is_empty() {
             return;
@@ -45,7 +65,7 @@ impl TextPart {
         self.spans.push((start, self.chars, loc));
     }
 
-    fn finish(self, cfg: &PreprocessingConfig) -> Result<LocatedInput> {
+    pub(crate) fn finish(self, cfg: &PreprocessingConfig) -> Result<LocatedInput> {
         let mut input = text::preprocess_text(self.text.as_bytes(), self.mime, cfg)?;
         let map = LocatorMap {
             chunk_starts: input
@@ -61,11 +81,7 @@ impl TextPart {
                 c.provenance.doc = l.clone();
             }
         }
-        Ok(LocatedInput {
-            input,
-            locator: Some(map),
-            title: None,
-        })
+        Ok(LocatedInput::new(input, Some(map)))
     }
 }
 
@@ -101,16 +117,7 @@ pub fn preprocess_document(
                         } else {
                             (format.mime(), "\n\n")
                         };
-                        texts.push((
-                            key,
-                            TextPart {
-                                mime: mime.to_string(),
-                                sep,
-                                text: String::new(),
-                                chars: 0,
-                                spans: Vec::new(),
-                            },
-                        ));
+                        texts.push((key, TextPart::new(mime, sep)));
                         texts.len() - 1
                     }
                 };
@@ -157,20 +164,19 @@ pub fn preprocess_document(
                 images = chunks.len(),
                 "scanned pages routed to the image path"
             );
-            parts.push(LocatedInput {
-                input: PreprocessedInput {
+            parts.push(LocatedInput::new(
+                PreprocessedInput {
                     modality: Modality::Image,
                     detected_mime: format.mime().to_string(),
                     duration_ms: None,
                     chunks,
                 },
-                locator: Some(LocatorMap {
+                Some(LocatorMap {
                     spans: Vec::new(),
                     frames,
                     chunk_starts: Vec::new(),
                 }),
-                title: None,
-            });
+            ));
         }
     }
 

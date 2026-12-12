@@ -546,7 +546,7 @@ fn read_parquet(path: &Path, rel: &str) -> Result<RawTable> {
     })
 }
 
-fn field_text(f: &parquet::record::Field) -> Option<String> {
+pub(crate) fn field_text(f: &parquet::record::Field) -> Option<String> {
     use parquet::record::Field;
     let epoch = chrono::DateTime::UNIX_EPOCH;
     Some(match f {
