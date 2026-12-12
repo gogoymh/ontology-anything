@@ -41,6 +41,9 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
         props.insert("name".to_string(), json!("CustomEntity"));
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: input.modality,
@@ -58,6 +61,7 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
             },
             schema: options.ontology_schema.clone().unwrap_or_default(),
             entities: vec![Entity {
+                lineage: Default::default(),
                 id: "custom_1".to_string(),
                 entity_type: "Custom".to_string(),
                 properties: props,

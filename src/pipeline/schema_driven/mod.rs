@@ -1827,6 +1827,7 @@ impl<'a> Run<'a> {
             };
             local.insert(model_id, Some(id.clone()));
             self.entities.push(Entity {
+                lineage: Default::default(),
                 id,
                 entity_type: type_name,
                 properties: props,
@@ -1980,6 +1981,7 @@ impl<'a> Run<'a> {
             let id = format!("xr{}", self.next_id);
             self.next_id += 1;
             self.relations.push(Relation {
+                lineage: Default::default(),
                 id,
                 relation_type: type_name,
                 source_id: src,
@@ -3304,6 +3306,9 @@ pub async fn extract(
     };
     let ir = OntologyIR {
         meta: ExtractionMeta {
+            source_blake3: Default::default(),
+            source_tags: Default::default(),
+            verifier: Default::default(),
             partial: !failures.is_empty(),
             warnings,
             input_modality: input.modality,
@@ -3331,6 +3336,8 @@ pub async fn extract(
         relations: run.relations,
         proposed_extensions: proposed,
         source: SourceMetadata {
+            blake3: Default::default(),
+            tags: Default::default(),
             title,
             kind: input.modality.as_str().to_string(),
             author: options.source_author.clone(),

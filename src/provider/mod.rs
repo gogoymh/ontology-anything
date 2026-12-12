@@ -302,6 +302,9 @@ impl ProviderRegistry {
 pub struct TruncationWatch {
     inner: Arc<dyn ModelProvider>,
     cut: std::sync::atomic::AtomicUsize,
+    /// Models that answered since the last [`Self::take_models`], in first-use order,
+    /// and whether a decision model was asked: the lineage of the facts made meanwhile.
+    used: std::sync::Mutex<(Vec<String>, bool)>,
 }
 
 impl TruncationWatch {
@@ -309,7 +312,21 @@ impl TruncationWatch {
         Self {
             inner,
             cut: std::sync::atomic::AtomicUsize::new(0),
+            used: std::sync::Mutex::new((Vec::new(), false)),
         }
+    }
+
+    fn note_model(&self, model: &str, decision: bool) {
+        let mut used = self.used.lock().unwrap();
+        if !model.is_empty() && !used.0.iter().any(|m| m == model) {
+            used.0.push(model.to_string());
+        }
+        used.1 |= decision;
+    }
+
+    /// Models used since the last call, and whether a decision model was among them.
+    pub fn take_models(&self) -> (Vec<String>, bool) {
+        std::mem::take(&mut *self.used.lock().unwrap())
     }
 
     /// Replies cut off so far.
@@ -349,6 +366,7 @@ impl ModelProvider for TruncationWatch {
     async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse> {
         let handled = request.max_tokens.is_some();
         let resp = self.inner.complete(request).await?;
+        self.note_model(&resp.model_used, false);
         if resp.truncated && !handled {
             self.cut.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             tracing::warn!(provider = %self.inner.name(), model = %resp.model_used, "reply cut off at the output token limit; result marked partial");
@@ -356,12 +374,16 @@ impl ModelProvider for TruncationWatch {
         Ok(resp)
     }
     async fn decide(&self, request: DecisionRequest) -> Result<DecisionResponse> {
-        self.inner.decide(request).await
+        let resp = self.inner.decide(request).await?;
+        self.note_model(&resp.model_used, true);
+        Ok(resp)
     }
     async fn decide_structured(
         &self,
         request: StructuredDecisionRequest,
     ) -> Result<StructuredDecisionResponse> {
-        self.inner.decide_structured(request).await
+        let resp = self.inner.decide_structured(request).await?;
+        self.note_model(&resp.model_used, true);
+        Ok(resp)
     }
 }

@@ -21,6 +21,8 @@ pub struct EngineConfig {
     pub pipeline: PipelineConfig,
     /// Your own algorithms, run as external commands (`[[strategies]]`).
     pub strategies: Vec<crate::pipeline::plugin::PluginStrategyConfig>,
+    /// Your own evidence verifiers, run as external commands (`[[verifiers]]`).
+    pub verifiers: Vec<crate::pipeline::plugin::PluginStrategyConfig>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -52,6 +54,9 @@ impl EngineConfig {
             .unwrap_or_else(|| std::path::PathBuf::from("."));
         let base = std::fs::canonicalize(&base).unwrap_or(base);
         for s in &mut cfg.strategies {
+            s.resolve_paths(&base);
+        }
+        for s in &mut cfg.verifiers {
             s.resolve_paths(&base);
         }
         Ok(cfg)

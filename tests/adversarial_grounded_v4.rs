@@ -137,6 +137,8 @@ async fn run(
         ..GroundedV4Config::default()
     })));
     let opts = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,

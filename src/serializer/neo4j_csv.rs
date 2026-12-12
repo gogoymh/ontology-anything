@@ -3,6 +3,7 @@
 //! property columns). Ids are document-independent ([`crate::ir::stable_id_map`]), so
 //! files from many documents can be imported side by side. Lists use neo4j's default
 //! `;` array delimiter with `string[]` headers; the run's meta goes to `meta.json`.
+//! Every row carries its lineage: `source_blake3`, `strategy`, `models`, `accepted_by`.
 //!
 //! Import with:
 //! `neo4j-admin database import full --nodes=nodes.csv --relationships=relationships.csv --multiline-fields=true neo4j`
@@ -12,7 +13,7 @@ use std::collections::{BTreeMap, HashSet};
 use tracing::debug;
 
 use super::value_text;
-use crate::ir::{stable_id_map, stable_relation_id, OntologyIR, Provenance};
+use crate::ir::{stable_id_map, stable_relation_id, FactLineage, OntologyIR, Provenance};
 
 pub const NODES_FILE: &str = "nodes.csv";
 pub const RELATIONSHIPS_FILE: &str = "relationships.csv";
@@ -137,8 +138,51 @@ fn evidence(prov: &[Provenance]) -> Option<&str> {
         .find_map(|p| p.evidence.as_deref())
 }
 
-const NODE_FIXED: &[&str] = &["id", "aliases", "confidence", "evidence", "locator"];
-const REL_FIXED: &[&str] = &["id", "confidence", "evidence", "locator"];
+const NODE_FIXED: &[&str] = &[
+    "id",
+    "aliases",
+    "confidence",
+    "evidence",
+    "locator",
+    "source_blake3",
+    "strategy",
+    "models",
+    "accepted_by",
+];
+const REL_FIXED: &[&str] = &[
+    "id",
+    "confidence",
+    "evidence",
+    "locator",
+    "source_blake3",
+    "strategy",
+    "models",
+    "accepted_by",
+];
+/// Lineage column headers, on nodes and relationships alike.
+const LINEAGE_HEADER: [&str; 4] = [
+    "source_blake3",
+    "strategy",
+    "models:string[]",
+    "accepted_by",
+];
+
+fn lineage_cells(l: Option<&FactLineage>) -> [String; 4] {
+    match l {
+        None => Default::default(),
+        Some(l) => [
+            field(&l.source_blake3),
+            field(&l.strategy),
+            cell(
+                Some(&Value::Array(
+                    l.models.iter().cloned().map(Value::String).collect(),
+                )),
+                Kind::TextList,
+            ),
+            field(&l.accepted_by),
+        ],
+    }
+}
 
 pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
     let ids = stable_id_map(ir);
@@ -163,6 +207,7 @@ pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
         "evidence".to_string(),
         "locator".to_string(),
     ];
+    header.extend(LINEAGE_HEADER.map(String::from));
     header.extend(cols.iter().map(|(k, kind)| {
         field(&format!(
             "{}{}",
@@ -195,6 +240,7 @@ pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
                     .unwrap_or_default(),
             ),
         ];
+        row.extend(lineage_cells(e.lineage.as_ref()));
         row.extend(
             cols.iter()
                 .map(|(k, kind)| cell(e.properties.get(*k), *kind)),
@@ -223,6 +269,7 @@ pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
         "evidence".to_string(),
         "locator".to_string(),
     ];
+    header.extend(LINEAGE_HEADER.map(String::from));
     header.extend(
         rcols
             .iter()
@@ -249,6 +296,7 @@ pub fn serialize(ir: &OntologyIR) -> Neo4jFiles {
                     .unwrap_or_default(),
             ),
         ];
+        row.extend(lineage_cells(r.lineage.as_ref()));
         row.extend(
             rcols
                 .iter()

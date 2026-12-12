@@ -120,6 +120,8 @@ async fn adv_symbolic_fast_path_emits_garbled_entity_spans() {
         let before = calls.load(Ordering::SeqCst);
         let doc = format!("{prefix}Clara quietly joined Zephyr Dynamics last spring.");
         let opts = ExtractionOptions {
+            source_tags: Default::default(),
+            verifier: Default::default(),
             base_iri: None,
             schema_mode: SchemaMode::Strict,
             output_format: OutputFormat::PropertyGraph,

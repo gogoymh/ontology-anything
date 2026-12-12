@@ -438,6 +438,7 @@ pub fn apply_snippet_joint(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(sidx).cloned();
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id,
             relation_type: c.rel_type.clone(),
             source_id: src.id.clone(),

@@ -1,0 +1,313 @@
+[
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "Harborline Group",
+    "id": "e1",
+    "name": "Harborline Group",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "Mara Lindqvist",
+    "id": "e2",
+    "name": "Mara Lindqvist",
+    "properties": {},
+    "type": "Person"
+   }
+  ],
+  "relations": [
+   {
+    "evidence": "Mara Lindqvist Harborline Group",
+    "properties": {},
+    "source_id": "e2",
+    "target_id": "e1",
+    "type": "CEO_OF"
+   }
+  ],
+  "text": "Harborline Group is a logistics company based in Rotterdam."
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "HARBORLINE FREIGHT",
+    "id": "e1",
+    "name": "Harborline Freight",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "HARBORLINE AIR",
+    "id": "e2",
+    "name": "Harborline Air",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "KESTREL PORTS",
+    "id": "e3",
+    "name": "Kestrel Ports",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "HARBORLINE GROUP",
+    "id": "e4",
+    "name": "Harborline Group",
+    "properties": {},
+    "type": "Organization"
+   }
+  ],
+  "image": [
+   900,
+   420
+  ],
+  "relations": [
+   {
+    "evidence": "HARBORLINE FREIGHT HARBORLINE GROUP",
+    "properties": {},
+    "source_id": "e1",
+    "target_id": "e4",
+    "type": "SUBSIDIARY_OF"
+   },
+   {
+    "evidence": "HARBORLINE AIR HARBORLINE GROUP",
+    "properties": {},
+    "source_id": "e2",
+    "target_id": "e4",
+    "type": "SUBSIDIARY_OF"
+   },
+   {
+    "evidence": "KESTREL PORTS HARBORLINE GROUP",
+    "properties": {},
+    "source_id": "e3",
+    "target_id": "e4",
+    "type": "SUBSIDIARY_OF"
+   }
+  ]
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "Quillon Systems",
+    "id": "e1",
+    "name": "Quillon Systems",
+    "properties": {},
+    "type": "Organization"
+   }
+  ],
+  "relations": [],
+  "text": "Quillon Systems designs handheld scanners for warehouses."
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "AURORA X2",
+    "id": "e1",
+    "name": "Aurora X2",
+    "properties": {},
+    "type": "Product"
+   },
+   {
+    "aliases": [],
+    "evidence": "NIMBUS 7",
+    "id": "e2",
+    "name": "Nimbus 7",
+    "properties": {},
+    "type": "Product"
+   },
+   {
+    "aliases": [],
+    "evidence": "VEGA LITE",
+    "id": "e3",
+    "name": "Vega Lite",
+    "properties": {},
+    "type": "Product"
+   },
+   {
+    "aliases": [],
+    "evidence": "QUILLON SYSTEMS",
+    "id": "e4",
+    "name": "Quillon Systems",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "AURORA X3",
+    "id": "e5",
+    "name": "Aurora X3",
+    "properties": {},
+    "type": "Product"
+   }
+  ],
+  "image": [
+   900,
+   480
+  ],
+  "relations": [
+   {
+    "evidence": "QUILLON SYSTEMS AURORA X2",
+    "properties": {},
+    "source_id": "e4",
+    "target_id": "e1",
+    "type": "MAKES"
+   },
+   {
+    "evidence": "QUILLON SYSTEMS NIMBUS 7",
+    "properties": {},
+    "source_id": "e4",
+    "target_id": "e2",
+    "type": "MAKES"
+   },
+   {
+    "evidence": "QUILLON SYSTEMS VEGA LITE",
+    "properties": {},
+    "source_id": "e4",
+    "target_id": "e3",
+    "type": "MAKES"
+   }
+  ]
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "Brightwell Energy",
+    "id": "e1",
+    "name": "Brightwell Energy",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "Tomas Okafor",
+    "id": "e2",
+    "name": "Tomas Okafor",
+    "properties": {},
+    "type": "Person"
+   }
+  ],
+  "relations": [
+   {
+    "evidence": "Tomas Okafor Brightwell Energy",
+    "properties": {},
+    "source_id": "e2",
+    "target_id": "e1",
+    "type": "CEO_OF"
+   }
+  ],
+  "text": "Brightwell Energy builds solar farms in northern Spain."
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "SOLENNE GRID",
+    "id": "e1",
+    "name": "Solenne Grid",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "BRIGHTWELL ENERGY",
+    "id": "e2",
+    "name": "Brightwell Energy",
+    "properties": {},
+    "type": "Organization"
+   }
+  ],
+  "image": [
+   900,
+   300
+  ],
+  "relations": [
+   {
+    "evidence": "BRIGHTWELL ENERGY SOLENNE GRID",
+    "properties": {},
+    "source_id": "e2",
+    "target_id": "e1",
+    "type": "PARTNERS_WITH"
+   }
+  ]
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "Anika Rao",
+    "id": "e1",
+    "name": "Anika Rao",
+    "properties": {},
+    "type": "Person"
+   },
+   {
+    "aliases": [],
+    "evidence": "Pelican Dairy",
+    "id": "e2",
+    "name": "Pelican Dairy",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "Orbital Foods",
+    "id": "e3",
+    "name": "Orbital Foods",
+    "properties": {},
+    "type": "Organization"
+   }
+  ],
+  "relations": [
+   {
+    "evidence": "Anika Rao Pelican Dairy",
+    "properties": {},
+    "source_id": "e1",
+    "target_id": "e2",
+    "type": "CEO_OF"
+   },
+   {
+    "evidence": "Anika Rao runs Orbital Foods.",
+    "properties": {},
+    "source_id": "e1",
+    "target_id": "e3",
+    "type": "CEO_OF"
+   }
+  ],
+  "text": "Anika Rao is the chief executive of Pelican Dairy."
+ },
+ {
+  "entities": [
+   {
+    "aliases": [],
+    "evidence": "ORBITAL FOODS",
+    "id": "e1",
+    "name": "Orbital Foods",
+    "properties": {},
+    "type": "Organization"
+   },
+   {
+    "aliases": [],
+    "evidence": "GREENFIELD MILLS",
+    "id": "e2",
+    "name": "Greenfield Mills",
+    "properties": {},
+    "type": "Organization"
+   }
+  ],
+  "image": [
+   900,
+   360
+  ],
+  "relations": []
+ }
+]

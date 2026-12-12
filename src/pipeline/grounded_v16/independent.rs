@@ -600,6 +600,7 @@ pub fn apply_ko_adjudicate(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(si).cloned();
         ir.entities.push(Entity {
+            lineage: Default::default(),
             id,
             entity_type: ty,
             properties: props,

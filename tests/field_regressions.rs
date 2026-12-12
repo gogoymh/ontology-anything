@@ -1395,10 +1395,12 @@ async fn json_ld_relations_keep_their_evidence_and_schema_is_declared() {
         .as_str()
         .unwrap()
         .ends_with("Person"));
-    assert!(prop["rdfs:range"]["@id"]
-        .as_str()
-        .unwrap()
-        .ends_with("Company"));
+    // `Company` has no `iri` in the schema, so it is linked to schema.org.
+    let range = prop["rdfs:range"]["@id"].as_str().unwrap();
+    assert!(
+        range.ends_with("Company") || range == "https://schema.org/Organization",
+        "{range}"
+    );
     let dt = g
         .iter()
         .find(|n| has_type(n, "owl:DatatypeProperty") && n["rdfs:label"] == "value_usd")

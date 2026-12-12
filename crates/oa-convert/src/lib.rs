@@ -181,6 +181,13 @@ pub struct Locator {
     /// JSON pointer to the record in a JSON export, such as `/features/3`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pointer: Option<String>,
+    /// 1-based picture on a PDF page (chart, diagram, photo) sent to the vision path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image: Option<u32>,
+    /// The picture's place on the page, `[x, y, w, h]` in PDF points from the
+    /// bottom-left corner, when the page's drawing commands tell.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_bbox: Option<[u32; 4]>,
 }
 
 impl Locator {
@@ -193,6 +200,9 @@ impl Locator {
         let mut parts: Vec<String> = Vec::new();
         if let Some(p) = self.page {
             parts.push(format!("page {p}"));
+        }
+        if let Some(i) = self.image {
+            parts.push(format!("image {i}"));
         }
         if let Some(s) = self.slide {
             parts.push(format!("slide {s}"));

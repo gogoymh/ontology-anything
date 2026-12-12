@@ -491,6 +491,7 @@ pub fn is_grounded_name(norm_sents: &[Vec<char>], name: &str) -> Option<usize> {
         serde_json::Value::String(name.to_string()),
     );
     let probe = Entity {
+        lineage: Default::default(),
         id: String::new(),
         entity_type: String::new(),
         properties: props,
@@ -552,6 +553,7 @@ fn is_nested_in_existing(
         serde_json::Value::String(cand_name.to_string()),
     );
     let probe = Entity {
+        lineage: Default::default(),
         id: String::new(),
         entity_type: String::new(),
         properties: cand_props,
@@ -719,6 +721,7 @@ pub fn apply_entity_decisions(
         next_ent_num += 1;
         let quote = raw_sents.get(sidx).cloned();
         ir.entities.push(Entity {
+            lineage: Default::default(),
             id,
             entity_type: final_ty,
             properties: props,
@@ -909,6 +912,7 @@ pub fn apply_relation_decisions(
         next_rel_num += 1;
         let quote = raw_sents.get(*sidx).cloned();
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id,
             relation_type: rt.clone(),
             source_id: src_id.clone(),

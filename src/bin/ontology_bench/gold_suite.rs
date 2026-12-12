@@ -435,6 +435,8 @@ async fn run_doc(
         .unwrap_or("doc")
         .to_string();
     let opts = ExtractionOptions {
+        source_tags: Default::default(),
+        verifier: Default::default(),
         base_iri: None,
         schema_mode: SchemaMode::Strict,
         output_format: OutputFormat::PropertyGraph,

@@ -1,0 +1,69 @@
+{
+ "entity_types": [
+  {
+   "description": "A named company, subsidiary, group or utility",
+   "keys": [
+    "name"
+   ],
+   "name": "Organization",
+   "properties": {
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  {
+   "description": "A named person",
+   "keys": [
+    "name"
+   ],
+   "name": "Person",
+   "properties": {
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  {
+   "description": "A named product a company makes or sells",
+   "keys": [
+    "name"
+   ],
+   "name": "Product",
+   "properties": {
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  }
+ ],
+ "relation_types": [
+  {
+   "description": "The source company is owned by the target company",
+   "name": "SUBSIDIARY_OF",
+   "source": "Organization",
+   "target": "Organization"
+  },
+  {
+   "description": "The person is the chief executive of the company",
+   "name": "CEO_OF",
+   "source": "Person",
+   "target": "Organization"
+  },
+  {
+   "description": "The company makes or sells the product",
+   "name": "MAKES",
+   "source": "Organization",
+   "target": "Product"
+  },
+  {
+   "description": "The two companies have a stated partnership",
+   "name": "PARTNERS_WITH",
+   "source": "Organization",
+   "target": "Organization"
+  }
+ ]
+}

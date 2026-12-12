@@ -48,3 +48,10 @@ base_backoff_ms = 200
 # command = ["python3", "examples/plugins/cooccurrence.py"]   # relative to this file
 # timeout_secs = 300
 # description = "Capitalized names, linked within a sentence"
+#
+# Your own evidence verifiers (`--verifier <name>` or `"verifier"` in API options).
+# Built in: exact (default), fuzzy, off. Protocol: examples/plugins/README.md#verifiers
+# [[verifiers]]
+# name = "quote_in_source"
+# command = ["python3", "examples/plugins/quote_in_source.py"]
+# timeout_secs = 60

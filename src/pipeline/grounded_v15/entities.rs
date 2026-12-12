@@ -63,6 +63,7 @@ pub fn split_acronyms(ir: &mut OntologyIR, norm_sents: &[Vec<char>]) -> usize {
                 let mut props = BTreeMap::new();
                 props.insert("name".to_string(), serde_json::Value::String(a));
                 new.push(Entity {
+                    lineage: Default::default(),
                     id: String::new(),
                     entity_type: e.entity_type.clone(),
                     properties: props,

@@ -332,6 +332,9 @@ impl GroundedV17Strategy {
     ) -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: Modality::Text,
@@ -348,6 +351,8 @@ impl GroundedV17Strategy {
                 route: Some(Route::Small.as_str().to_string()),
             },
             source: SourceMetadata {
+                blake3: Default::default(),
+                tags: Default::default(),
                 title: options
                     .source_title
                     .clone()
@@ -938,6 +943,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("rel_v17s_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),
@@ -1254,6 +1260,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("rel_v17e_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),
@@ -1921,6 +1928,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                lineage: Default::default(),
                 id: format!("rel_v17c_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),

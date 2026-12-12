@@ -112,6 +112,8 @@ impl SampleItem {
     pub fn build_options(&self, base_dir: &Path) -> Result<ExtractionOptions> {
         let ontology_schema = self.load_schema(base_dir)?;
         Ok(ExtractionOptions {
+            source_tags: Default::default(),
+            verifier: Default::default(),
             base_iri: None,
             schema_mode: self.schema_mode,
             output_format: self.output_format,

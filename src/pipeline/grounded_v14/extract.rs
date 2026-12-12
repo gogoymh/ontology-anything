@@ -316,6 +316,7 @@ pub fn build_grounded_ir(
         next_ent += 1;
         let quote = raw_sents.get(sidx).cloned();
         base_ir.entities.push(Entity {
+            lineage: Default::default(),
             id,
             entity_type: ty.clone(),
             properties: props,
@@ -368,6 +369,7 @@ pub fn build_grounded_ir(
         };
         let quote = raw_sents.get(sidx).cloned();
         base_ir.relations.push(Relation {
+            lineage: Default::default(),
             id: format!("rel_{next_rel}"),
             relation_type: rt_name.clone(),
             source_id: src.id.clone(),
@@ -466,6 +468,7 @@ pub fn apply_coherent_closure(
         }
         next_rel += 1;
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id,
             relation_type: inf.rel_ty,
             source_id: src_id,
@@ -541,6 +544,7 @@ pub fn apply_snippet_within_transitivity(
         }
         next_rel += 1;
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id,
             relation_type: "WITHIN".to_string(),
             source_id: a,

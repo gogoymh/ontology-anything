@@ -23,6 +23,8 @@ pub(crate) fn to_doc(l: &oa_convert::Locator) -> DocLocator {
         timestamp: l.timestamp.clone(),
         thread: l.thread.clone(),
         pointer: l.pointer.clone(),
+        image: l.image,
+        image_bbox: l.image_bbox,
     }
 }
 

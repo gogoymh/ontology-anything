@@ -16,7 +16,19 @@ use crate::pipeline::resolver::to_snake_case;
 /// The consumer this output is written for, stated in `meta.contract`.
 pub const CONTRACT: &str = "auto-ontology-mcp";
 /// Version of the tool-argument contract, stated in `meta.contract_version`.
-pub const CONTRACT_VERSION: &str = "1.0";
+pub const CONTRACT_VERSION: &str = "1.1";
+
+/// One line a downstream store can keep with a record: where the fact comes from and
+/// what accepted it.
+fn lineage_note(l: &crate::ir::FactLineage) -> String {
+    format!(
+        "lineage: accepted_by={}; strategy={}; models={}; source_blake3={}",
+        l.accepted_by,
+        l.strategy,
+        l.models.join(","),
+        l.source_blake3
+    )
+}
 
 /// auto-ontology-mcp's `to_ident`: camelCase split, anything but ASCII letters and
 /// digits to `_`, lowercase, a leading digit prefixed with `t_`, at most `max` chars.
@@ -278,6 +290,9 @@ pub fn serialize(ir: &OntologyIR) -> Value {
                 row.insert("_evidence".to_string(), Value::String(ev.to_string()));
             }
         }
+        if let Some(l) = &ent.lineage {
+            row.insert("_note".to_string(), Value::String(lineage_note(l)));
+        }
         rows_by_entity
             .entry(ent.entity_type.clone())
             .or_default()
@@ -320,10 +335,14 @@ pub fn serialize(ir: &OntologyIR) -> Value {
             .entry(rel.source_id.as_str())
             .or_default()
             .push({
+                let description = match &rel.lineage {
+                    Some(l) => format!("{} -> {} ({})", verb, target_name, lineage_note(l)),
+                    None => format!("{} -> {}", verb, target_name),
+                };
                 let mut r = json!({
                     "relation": verb,
                     "target": target_name,
-                    "description": format!("{} -> {}", verb, target_name),
+                    "description": description,
                     "evidence": evidence
                 });
                 if !rel.properties.is_empty() {
@@ -350,11 +369,20 @@ pub fn serialize(ir: &OntologyIR) -> Value {
                 .map(str::to_string)
                 .unwrap_or_default();
             let description = format!("{} ({})", name, ent.entity_type);
-            let body = format!(
+            let mut body = format!(
                 "## Overview\nType: {}\nProperties: {}",
                 ent.entity_type,
                 serde_json::to_string(&ent.properties).unwrap_or_default()
             );
+            if let Some(l) = &ent.lineage {
+                body.push_str(&format!(
+                    "\n\n## Lineage\n- Accepted by: {}\n- Strategy: {}\n- Models: {}\n- Source BLAKE3: {}",
+                    l.accepted_by,
+                    l.strategy,
+                    l.models.join(", "),
+                    l.source_blake3
+                ));
+            }
             let relations = rels_by_source.remove(ent.id.as_str()).unwrap_or_default();
 
             json!({

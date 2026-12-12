@@ -543,6 +543,7 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                 let mut prov = base_prov.clone();
                 prov.evidence = re.evidence;
                 all_entities.push(Entity {
+                    lineage: Default::default(),
                     id: format!("c{}_{}", chunk_id, re.id),
                     entity_type: re.entity_type,
                     properties: re.properties,
@@ -557,6 +558,7 @@ impl ExtractionStrategy for MapReduceV1Strategy {
                 prov.evidence = rr.evidence;
                 let rid = rr.id.unwrap_or_else(|| format!("r{ri}"));
                 all_relations.push(Relation {
+                    lineage: Default::default(),
                     id: format!("c{}_{}", chunk_id, rid),
                     relation_type: rr.relation_type,
                     source_id: format!("c{}_{}", chunk_id, rr.source_id),
@@ -698,6 +700,8 @@ impl ExtractionStrategy for MapReduceV1Strategy {
             .collect();
 
         let source = SourceMetadata {
+            blake3: Default::default(),
+            tags: Default::default(),
             title: options
                 .source_title
                 .clone()
@@ -716,6 +720,9 @@ impl ExtractionStrategy for MapReduceV1Strategy {
 
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: input.modality,

@@ -191,6 +191,9 @@ pub fn prebuilt_ir(
     );
     OntologyIR {
         meta: ExtractionMeta {
+            source_blake3: Default::default(),
+            source_tags: Default::default(),
+            verifier: Default::default(),
             input_modality: Modality::Text,
             schema_mode: options.schema_mode,
             extraction_strategy: strategy.to_string(),

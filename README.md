@@ -53,6 +53,7 @@ An ontology gives a domain one shared model: what kinds of things exist, how the
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). On 200 held-out documents no version was tuned on, mean F1 is `0.644` (relation precision `0.553`, 0 unsupported facts). With a schema of your own, relation F1 is `0.25`–`0.30` and `0.5`–`1.6%` of facts are unsupported ([details](#held-out-check)). |
 | **Built for bursts** | Semaphore backpressure answers `429` instead of queuing forever. Large media streams to disk through the async Job API. |
 | **Swap the algorithm** | One flag changes how facts are found: `--strategy grounded_v16`, or `--strategy ./my_algo.py` for [your own algorithm](#bring-your-own-algorithm) in Python, JS, Ruby, shell or a binary. 17 built-in pipelines (`grounded_v17` default, back to `map_reduce_v1`) stay registered side by side. Input handling, caching, evidence checks and output stay the same. [How swapping works](#swap-anything) |
+| **Swap the evidence check** | `--verifier exact` (default) keeps a fact only when its quote is in the source, `fuzzy` forgives case, spacing and Unicode forms, `off` marks every fact unchecked, and `--verifier ./my_check.py` runs your own. Rejected facts land in `held` with the reason. |
 | **Swap the output format** | One flag changes what you get: `-f property_graph` for graph APIs and RAG, `-f json_ld` or `-f turtle` for RDF stores, `-f neo4j_csv` for `neo4j-admin import`, `-f graphml` for Gephi and yEd, `-f mermaid` for diagrams in Markdown, `-f auto_ontology_mcp` for an MCP knowledge store. Every algorithm, yours included, fills every format, provenance and all. |
 | **No model lock-in** | Swap AI backends with `ModelProvider` (OpenRouter included, with native `decide()` logprob scoring and `decide_structured()` System One Decisions API for TypeSafe Jev), or pin any model per request with `--model`. |
 
@@ -170,7 +171,7 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 | Kind | Formats | Each fact points to |
 |---|---|---|
 | Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, XML, HTML, XHTML, TOML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. Tables and records parse deterministically with zero model calls. | Character offsets |
-| Documents | PDF | Page, in reading order across columns; table rows as `cell \| cell`. A scanned page goes through the image path. |
+| Documents | PDF | Page, in reading order across columns; table rows as `cell \| cell`. Charts, diagrams and photos on a text page go to the vision model with their page, picture number and box (`image`, `image_bbox`); icons, thin rules and a logo repeated on every page are skipped. A scanned page goes through the image path. |
 | | DOCX | Paragraph and the heading above it |
 | | PPTX | Slide, or its speaker notes |
 | | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
@@ -189,7 +190,7 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 | Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
 | Video | MP4, MOV, WebM, MKV, OGV | Keyframe and timestamps |
 
-Each provenance records where the fact came from (`page`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`, `file`, `line`, `cell`, `timestamp`, `thread`, `pointer`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries.
+Each provenance records where the fact came from (`page`, `image`, `image_bbox`, `slide`, `sheet`, `cell_range`, `paragraph`, `chapter`, `section`, `file`, `line`, `cell`, `timestamp`, `thread`, `pointer`), and every output format includes it, down to `_locator` for auto-ontology-mcp. The [`oa-convert`](crates/oa-convert) crate reads the documents. It is pure Rust and needs no system libraries. With `--offline` there is no vision model, so pictures inside a document are skipped, the text is still read, and `meta.warnings` says how many were skipped.
 
 ### Use the converter on its own
 
@@ -209,7 +210,7 @@ for seg in &doc.segments {
 
 ## How It Works
 
-Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v17` strategy keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` — **`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API `Choice`, `Noul`, and ordinal `Score`)** — sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`, with a single-line paragraph heuristic up to 1,600 chars) routes *before* extraction into four specialized regimes: `Coherent` narratives run two-pass extraction, `closure_v5`, Stage-4 adjudication, **3-View Coherent Consensus** (Direct + Coherent Few-Shot CoT + 3 Focused Entity-Anchored Geo/Org/Bio passes), and a deterministic 3-sentence geographic/nationality closure & same-window pair verifier scored by Jev `Noul` + `Score`; non-Hangul `Independent` collections run **Dual-View Diverse Extraction (Direct + Few-Shot CoT) + Entity-First 2-Stage Contrastive Relation Extraction with Sentence-Local Jev Fusion** (`Choice` + `Noul` + `Score`); Hangul `Independent` collections run zero-call Korean title/case-particle/parenthetical normalization, Native Korean Few-Shot CoT, and Sentence-Local Jev `Choice` entity fusion with Country→Organization reclassification; and `Snippet` paragraphs run **Translate-and-Align (English Gloss)** + zero-call multilingual hygiene (bilingual parentheticals, corporate suffixes, leading articles, celestial bodies, life-date places) + English-glossed Jev `Score` & `Noul` fusion. All modes finish with zero-call graph hygiene & mention review and a strict zero-UFR grounding gate — driving unsupported facts to **0.000%** while lifting public benchmark mean F1 to **`0.7131`** (**+1.10pp** over v16's `0.7020`, with CrossRE relation F1 jumping **+3.7pp** to `0.586`, KLUE-NER entity F1 **+2.7pp** to `0.880`, RED-FM entity F1 **+1.0pp** to `0.736`, and Re-DocRED relation F1 **+0.3pp** to `0.620`).
+Identical requests are served from a BLAKE3 result cache. On a miss, the default `grounded_v17` strategy keeps the exact same fixed model backbone as `grounded_v14`, `grounded_v15`, and `grounded_v16` (**`google/gemini-3-flash-preview` (LLM/VLM)** and **TypeSafe `Jev` (`typesafe/jev-1.14`, System One Decision Model via OpenRouter Decisions API `Choice`, `Noul`, and ordinal `Score`)**), sending each part of the input down the cheapest path that can prove it. Rust handles tables (including qualified `<qualifier> <alias>` headers such as `office city` and `hq city`) and declarative sentences on its own (preserving exact Korean stems, conjunction clauses, and clause-boundary splits without greedy cross-comma capture), while images, audio, and video run through VLM extraction (`google/gemini-3-flash-preview`) with a two-hearing media consensus and a lightweight transcript-only third hearing for disputed speech names. For residual prose, a **Jev Discourse Mode Router** (`ModelProvider::decide_structured()`, with a single-line paragraph heuristic up to 1,600 chars) routes *before* extraction into four specialized regimes: `Coherent` narratives run two-pass extraction, `closure_v5`, Stage-4 adjudication, **3-View Coherent Consensus** (Direct + Coherent Few-Shot CoT + 3 Focused Entity-Anchored Geo/Org/Bio passes), and a deterministic 3-sentence geographic/nationality closure & same-window pair verifier scored by Jev `Noul` + `Score`; non-Hangul `Independent` collections run **Dual-View Diverse Extraction (Direct + Few-Shot CoT) + Entity-First 2-Stage Contrastive Relation Extraction with Sentence-Local Jev Fusion** (`Choice` + `Noul` + `Score`); Hangul `Independent` collections run zero-call Korean title/case-particle/parenthetical normalization, Native Korean Few-Shot CoT, and Sentence-Local Jev `Choice` entity fusion with Country→Organization reclassification; and `Snippet` paragraphs run **Translate-and-Align (English Gloss)** + zero-call multilingual hygiene (bilingual parentheticals, corporate suffixes, leading articles, celestial bodies, life-date places) + English-glossed Jev `Score` & `Noul` fusion. All modes finish with zero-call graph hygiene & mention review and a strict zero-UFR grounding gate, driving unsupported facts to **0.000%** while lifting public benchmark mean F1 to **`0.7131`** (**+1.10pp** over v16's `0.7020`, with CrossRE relation F1 jumping **+3.7pp** to `0.586`, KLUE-NER entity F1 **+2.7pp** to `0.880`, RED-FM entity F1 **+1.0pp** to `0.736`, and Re-DocRED relation F1 **+0.3pp** to `0.620`).
 
 ### Your schema, your model
 
@@ -253,7 +254,7 @@ Calls go to the model you ask for (`--model`, or `"provider": {"model": ...}` in
 <details>
 <summary><strong>Stage details</strong></summary>
 
-0. **Preprocess.** Documents become located segments, text is split into sentences, images are downscaled, audio is windowed, and `ffmpeg` pulls keyframes and the audio track from video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
+0. **Preprocess.** Documents become located segments (charts and diagrams on a PDF text page become picture segments that keep their page and box), text is split into sentences, images are downscaled, audio is windowed, and `ffmpeg` pulls keyframes and the audio track from video. Your schema is compiled as given (`strict`, `hybrid`), or induced once from the first chunk (`auto`).
 1. **Structured parsers.** Rust streams CSV, TSV, JSON, JSONL, YAML, TOML, XML, HTML tables and Markdown tables row by row, without loading the whole table. Columns keep the order the author wrote them in, so a `project, lead, organization, tool` row links through `project`, and qualified `<qualifier> <alias>` headers (`office city`, `hq city`) map deterministically to schema entity columns. A model is asked at most once to map headers Rust can't place. Everything else costs zero AI calls.
 2. **Symbolic fast path.** In `strict` mode, the schema compiles into English and Korean rules that pull declarative facts ("Alex Chen leads Core Platform") straight from each sentence, preserving exact Korean stems, conjunctions, and clause boundaries without greedy cross-comma capture. The same pass drops prompt injections, protocol spoofs and metric filler. If a rule matches but a name fails the entity-boundary check, the whole sentence is marked residual instead of half-extracted.
 3. **Media consensus (VLM path).** Images, video keyframes, and audio all use fixed `google/gemini-3-flash-preview`. For audio, a second hearing must confirm each name. For video, a name heard only in the soundtrack must be confirmed by the audio model or spelled the same on screen. A product, project or company name the second hearing spells a few edits apart still counts (`ClaimDesk` / `claim task`). Any disputed name that the two hearings spell differently (`Sarah Cant` / `Sarah Kent`) goes to a lightweight **transcript-only** third hearing: the spelling it shares with a full-size hearing wins, and with no such majority the name stays held. Symbolic rules then run over verified OCR and transcript lines to recover relations without another call.
@@ -262,8 +263,8 @@ Calls go to the model you ask for (`--model`, or `"provider": {"model": ...}` in
 6. **Jev Discourse Mode Router (Stage-5A).** Short single-line paragraphs (`≤ 2` sentences, or `≤ 6` sentences and `≤ 800` chars) route directly to `Snippet` with zero AI calls. Longer prose invokes TypeSafe Jev (`typesafe/jev-1.14`, `ModelProvider::decide_structured()` via OpenRouter `/api/alpha/decisions`) with a `choice` question separating `Coherent` narratives from `Independent` collections of standalone sentences.
 7. **Mode-adaptive recall refinement & Dual-View Few-Shot CoT fusion (Stage-5B).** Using fixed `google/gemini-3-flash-preview`, `Coherent` narratives run document-level missed verbatim entity (`+E`) and missed relation (`+R`) recovery plus CoT relation recovery verified by Jev dual-consensus; `Independent` collections run per-sentence missed verbatim entity (`+E`) recovery without cross-sentence links, and on non-Hangul collections add a diverse Few-Shot CoT View B whose consensus ($A \cap B$) is kept directly while disagreements ($A \triangle B$) are adjudicated sentence-locally by `typesafe/jev-1.14`; `Snippet` paragraphs skip broad recall passes to preserve precision.
 8. **Jev Calibrated Entity Classifier (Stage-5C).** Existing and newly proposed entities are scored in parallel batches of up to 20 `choice` questions over `[schema entity types..., None]` via `typesafe/jev-1.14`. New `+E` additions are admitted only when verbatim-grounded, non-nested inside an existing longer entity, and confirmed with high Jev probability; high-confidence non-entities move to `held` (`low_agreement`) and high-confidence type confusions are retyped.
-9. **Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).** On `Independent` collections, cross-sentence relations are dropped with zero AI calls. All remaining existing and newly proposed relations are scored in parallel batches of up to 20 `noul` questions via `typesafe/jev-1.14` using mode- and type-calibrated probability thresholds. Finally, `review_v11::apply` re-verifies grounding within the three-sentence window — achieving **0.000% UFR** across all public benchmarks.
-10. **Held facts, resolve & serialize.** Anything failing evidence, agreement, confidence or schema checks moves to `held` with a structured reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`, `schema_violation`), so nothing is dropped silently. Union-Find merges same-type names and aliases, and Rust-only graphs stream `property_graph` JSON straight from the arena.
+9. **Locality filter, Jev Calibrated Relation Verifier & zero-UFR gate (Stage-5D/5E).** On `Independent` collections, cross-sentence relations are dropped with zero AI calls. All remaining existing and newly proposed relations are scored in parallel batches of up to 20 `noul` questions via `typesafe/jev-1.14` using mode- and type-calibrated probability thresholds. Finally, `review_v11::apply` re-verifies grounding within the three-sentence window, achieving **0.000% UFR** across all public benchmarks.
+10. **Held facts, resolve & serialize.** Anything failing evidence, agreement, confidence or schema checks moves to `held` with a structured reason (`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`, `schema_violation`), so nothing is dropped silently. Union-Find merges same-type names and aliases. A `--verifier` other than `exact` re-checks the text facts here, every fact is stamped with its lineage, and common types get their schema.org IRI. Rust-only graphs stream `property_graph` JSON straight from the arena.
 
 Earlier strategies stay registered as baselines: `grounded_v16` (Dual-View Few-Shot CoT + Sentence-Local Jev on `Independent` EN only, without v17's Entity-First Contrastive view, Native Korean Country→Org Jev Choice, Snippet Translate-and-Align, or Coherent 3-View + pair verifier), `grounded_v15` (single-view direct extraction on `Independent` collections without Dual-View Few-Shot CoT + Sentence-Local Jev fusion), `grounded_v14` (first fixed `gemini-3-flash-preview` + TypeSafe `Jev` pipeline before v15's mode-adaptive critics and v16's dual-view fusion), `grounded_v13` (single-family `gemini-3-flash-preview` prose + Stage-5 cross-family adjudicator and disputed-relation logprob verifier), `grounded_v12` (no Stage-5 cross-family adjudicator or calibrated logprob Decision Model), `grounded_v11` (no Stage-4 adversarial evidence adjudication, qualified table-header resolution, or Korean clause-boundary guard), `grounded_v10` (full-schema tie-break prompt, no Korean conjunction stem preservation or zero-UFR grounding gate), `grounded_v9` (no exact Korean symbolic stems, discourse-component gleaning or general mention review), `grounded_v8` (no nested-name check), `grounded_v7` (two-sentence window for every gleaned relation, no tie-break hearing and no possessive or former/current aliases), `grounded_v6` (no relation gleaning, Korean boundary aliases or near-match second hearing), `grounded_v5` (no graph hygiene, alphabetical JSONL columns), `grounded_v4` (single-pass `compact_v4` prose with v4 closure), `grounded_v3` (zero-LLM structured/symbolic fast path + lite prose model), `grounded_v2` (evidence verifier without the symbolic pass or media consensus), and `map_reduce_v1` (two verbose JSON calls per chunk with self-repair). Pick one with `"extraction_strategy"`.
 
@@ -273,7 +274,7 @@ Edit the figure in [docs/how-it-works.html](docs/how-it-works.html) and re-rende
 
 ## Swap Anything
 
-The algorithm and the output format are two separate dials. Everything between them stays put: file detection, preprocessing, the result cache, evidence checks, schema validation and `held` facts. Trying a new extraction idea or feeding a new store is one flag, not a migration.
+The algorithm, the evidence check and the output format are three separate dials. Everything between them stays put: file detection, preprocessing, the result cache, schema validation and `held` facts. Trying a new extraction idea, a looser or stricter check, or a new store is one flag, not a migration.
 
 ```text
  any input                       any algorithm                                    any output
@@ -289,6 +290,10 @@ The algorithm and the output format are two separate dials. Everything between t
 ontology-anything extract notes.txt --strategy grounded_v16
 ontology-anything extract notes.txt --strategy ./my_algo.py
 
+# Same file, another evidence check
+ontology-anything extract notes.txt --verifier fuzzy
+ontology-anything extract notes.txt --verifier ./my_check.py
+
 # Same file, another output
 ontology-anything extract notes.txt -f json_ld
 ontology-anything extract notes.txt -f turtle -o notes.ttl
@@ -296,12 +301,14 @@ ontology-anything extract notes.txt -f neo4j_csv -o import/       # nodes.csv, r
 ontology-anything extract notes.txt --strategy ./my_algo.py -f auto_ontology_mcp
 ```
 
-| | Algorithm | Output format |
-|---|---|---|
-| **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
-| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `property_graph`, `json_ld`, `turtle`, `neo4j_csv`, `graphml`, `mermaid`, `auto_ontology_mcp` |
-| **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `property_graph` unless the request names another |
-| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant and its `-f` value. HTTP and gRPC take it by name, and no strategy changes. |
+| | Algorithm | Evidence check | Output format |
+|---|---|---|---|
+| **Per request** | `--strategy` on the CLI, `extraction_strategy` over HTTP and gRPC | `--verifier` on the CLI, `verifier` over HTTP and gRPC | `-f` on the CLI, `output_format` over HTTP and gRPC |
+| **What you can pick** | 17 built-in strategies, plus any program registered in the config | `exact`, `fuzzy`, `off`, plus any program registered in the config | `property_graph`, `json_ld`, `turtle`, `neo4j_csv`, `graphml`, `mermaid`, `auto_ontology_mcp` |
+| **Make it the default** | `[pipeline] default_strategy` or `ONTOLOGY_DEFAULT_STRATEGY` | `exact` unless the request names another | `property_graph` unless the request names another |
+| **Add your own** | A script in any language that reads JSON on stdin and prints entities and relations. No rebuild. [Guide](#bring-your-own-algorithm) | A script that reads the source text and the claims as JSON and prints a verdict per claim. [Protocol](examples/plugins/README.md#verifiers) | One serializer in `src/serializer/` that reads `OntologyIR`, plus an `OutputFormat` variant and its `-f` value. HTTP and gRPC take it by name, and no strategy changes. |
+
+`exact` is the check every strategy already runs, so choosing it changes nothing. Any other verifier re-checks each text fact against the source after the strategy is done, and can also bring back a fact the strategy held only because its quote was not found word for word. Facts read from pictures, audio and video are not text quotes, so they pass through unchanged.
 
 Every algorithm writes the same `OntologyIR`, and every format reads only that, so any pairing works. [`tests/swap_matrix.rs`](tests/swap_matrix.rs) runs built-in and bring-your-own strategies into all seven formats, offline, on every CI run.
 
@@ -318,6 +325,23 @@ One internal `OntologyIR`, seven projections. Pick with `-f` on the CLI or `outp
 | `graphml` | Gephi, yEd, Cytoscape, NetworkX | GraphML XML with declared keys, run metadata on the graph |
 | `mermaid` | Diagrams in Markdown, GitHub, docs | `graph LR` text with `%%` metadata lines |
 | `auto_ontology_mcp` | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) knowledge stores | JSON: `meta` `source` `entities` `records` `concepts` `passages` `glossary` |
+
+### Lineage and source tags
+
+Every entity and relation, in every format, says where it came from and what let it through:
+
+| Field | What it holds |
+|---|---|
+| `source_blake3` | BLAKE3 hash of the input bytes |
+| `strategy` | The algorithm that found the fact |
+| `models` | Every model the fact's part of the input was sent to (`deterministic` when no model was called) |
+| `accepted_by` | The check that kept it: `symbolic_parser`, `exact_quote_verifier`, `fuzzy_quote_verifier`, `vision_model`, `media_model`, `decision_model`, `unchecked`, or `plugin:<name>` |
+
+It is `lineage` in `property_graph` and `json_ld`, `oa:source_blake3` / `oa:strategy` / `oa:model` / `oa:accepted_by` in `turtle`, extra columns in `neo4j_csv`, extra keys in `graphml`, `%% lineage.` comments in `mermaid`, and a `_note` on each `auto_ontology_mcp` record plus a Lineage section in each concept. All of it is additive: readers of the old output keep working.
+
+`--source-tag key=value` (repeat it for more, or `"source_tags": {...}` in HTTP and gRPC options) labels the input, for example `--source-tag kind=web --source-tag trust=low`. The tags come back unchanged in `meta.source_tags` and in each format's run metadata, including `source.tags` for auto-ontology-mcp. The engine never reads them, so they never change what is extracted: weighing sources against each other is the store's job.
+
+Common types are linked to [schema.org](https://schema.org) from a built-in table with no model call (`Person` is `https://schema.org/Person`, `WORKS_FOR` is `https://schema.org/worksFor`). An `iri` you set in the schema always wins.
 
 Text formats come back raw from the CLI and from HTTP sync calls (`text/turtle`, `application/graphml+xml`, `text/vnd.mermaid`). Async jobs and gRPC return them in a JSON envelope (`format`, `media_type`, `meta`, `content`; `files` for `neo4j_csv`), so results stay one type everywhere. Ids in the graph formats are hashes of type and key, the same in every document.
 
@@ -549,7 +573,7 @@ meeting.txt · diagram.png · standup.wav · demo.mp4
 | `glossary` | `save_glossary` | Abbreviations and jargon |
 | `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
 
-**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.0"`. [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
+**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.1"` (1.1 adds lineage notes and `source.tags`; every 1.0 field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
 
 **Keys it already knows.** Pass the entities your store already holds and the same thing comes back under the same name and key, whatever the document called it:
 
@@ -649,6 +673,28 @@ What moved relation F1: a relation whose quote calls one end by a short form ("t
 ```bash
 cargo test --release --test domain_bench   # replays datasets/domains/cassettes, no network
 ```
+
+### Charts on Text Pages and Swapping the Verifier
+
+`datasets/figures` holds four synthetic PDFs, each a page of text with an org chart, a bar chart or a partner map drawn on it, plus a company logo on every page. 9 of the 16 gold entities and 7 of the 10 gold relations appear only in a picture, so reading the text alone caps recall at 7/16 and 3/10. `python3 scripts/build_figure_bench.py` rebuilds the PDFs, the gold and the schema with the Python standard library alone.
+
+One command scores every verifier on both sets, offline when `OPENROUTER_API_KEY` is not set:
+
+```bash
+ontology_bench --verifiers        # exact, fuzzy and off on datasets/domains and datasets/figures
+ontology_bench --figures          # the figure set alone
+```
+
+| Set | Verifier | Ent F1 | Rel F1 | Unsupported facts |
+|---|---|---:|---:|---:|
+| Five domains (recorded model replies) | `exact` (default) | 0.908 | 0.740 | 0.94% |
+| Five domains (recorded model replies) | `fuzzy` | 0.906 | 0.751 | 3.36% |
+| Five domains (recorded model replies) | `off` | 0.906 | 0.750 | 3.46% |
+| Charts on text pages (scripted replies) | `exact` (default) | 0.970 | 0.824 | 4.17% |
+| Charts on text pages (scripted replies) | `fuzzy` | 0.970 | 1.000 | 3.70% |
+| Charts on text pages (scripted replies) | `off` | 0.970 | 1.000 | 3.70% |
+
+The `exact` row on the five domains is the published table above, number for number. `fuzzy` and `off` bring back relations whose quote the model reworded, and pay for them in unsupported facts. The figure set has no recorded model replies yet, so its rows run on hand-written stand-in answers (`datasets/figures/fixtures.json`, two with a planted mistake) that test the plumbing: picture routing, locators, merging, lineage and the verifier swap. Record real replies with `ontology_bench --figures --live` to measure a model. [`tests/figure_bench.rs`](tests/figure_bench.rs) replays both sets and checks the table above against `docs/verifier-bench.json`.
 
 ### Seven Ways to Write the Schema (same documents, same gold)
 

@@ -2,8 +2,15 @@
 //! (columns, tables; see `pdf_layout`), falling back to its plain text and then to
 //! `lopdf`'s own reader. A page without text (a scan) yields its embedded images instead:
 //! JPEG streams as they are, and 8-bit gray/RGB Flate images re-encoded as PNG.
+//!
+//! A page with text also yields the pictures drawn on it (charts, diagrams, photos) as
+//! image segments, so the vision model reads what the text does not say. Icons, bullets,
+//! rules and pictures repeated on several pages (logos, watermarks) are left out. Each
+//! picture names its page, its 1-based index on the page and, when the page's drawing
+//! commands place it, its box in PDF points.
 
 use pdf_extract::{Document as Pdf, Object, ObjectId};
+use std::collections::{HashMap, HashSet};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use tracing::{debug, info};
 
@@ -14,6 +21,12 @@ use crate::{Document, Format, Locator, Segment};
 const MIN_PAGE_CHARS: usize = 3;
 /// Images smaller than this on either side are icons or rules, not page scans.
 const MIN_IMAGE_SIDE: i64 = 32;
+/// Pictures on a text page smaller than this on either side are icons, bullets or rules.
+const MIN_FIGURE_SIDE: i64 = 64;
+/// A picture this many times wider than tall (or taller than wide) is a rule or a banner.
+const MAX_FIGURE_ASPECT: i64 = 8;
+/// At most this many pictures of one text page go to the vision model.
+const MAX_FIGURES_PER_PAGE: usize = 6;
 
 /// Text of one page. `table` holds the columns of the last table on the previous page
 /// and is set to this page's (so a table running over the page break stays a table).
@@ -240,71 +253,234 @@ fn page_images(pdf: &Pdf, page_id: ObjectId) -> Vec<(String, Vec<u8>)> {
     let Ok(images) = pdf.get_page_images(page_id) else {
         return Vec::new();
     };
-    let mut out = Vec::new();
-    for img in images {
-        if img.width < MIN_IMAGE_SIDE || img.height < MIN_IMAGE_SIDE {
+    images
+        .into_iter()
+        .filter(|img| img.width >= MIN_IMAGE_SIDE && img.height >= MIN_IMAGE_SIDE)
+        .filter_map(|img| decode_image(pdf, &img))
+        .collect()
+}
+
+/// True for a picture on a text page that is worth reading: big enough, not a thin rule.
+fn is_figure(width: i64, height: i64) -> bool {
+    let (w, h) = (width.max(1), height.max(1));
+    w >= MIN_FIGURE_SIDE
+        && h >= MIN_FIGURE_SIDE
+        && w <= h * MAX_FIGURE_ASPECT
+        && h <= w * MAX_FIGURE_ASPECT
+}
+
+/// A cheap fingerprint of an image stream, to find the same picture on several pages.
+fn fingerprint(content: &[u8]) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    content.hash(&mut h);
+    h.finish()
+}
+
+/// Pictures drawn on more than one page: logos, letterheads, watermarks.
+fn repeated_pictures(pdf: &Pdf, pages: &std::collections::BTreeMap<u32, ObjectId>) -> HashSet<u64> {
+    let mut pages_of: HashMap<u64, usize> = HashMap::new();
+    for &id in pages.values() {
+        let Ok(images) = pdf.get_page_images(id) else {
             continue;
-        }
-        let filters = img.filters.clone().unwrap_or_default();
-        if filters.iter().any(|f| f == "DCTDecode") {
-            // A JPEG stream is a complete JPEG file; chained filters are rare and skipped.
-            if filters.len() == 1 {
-                out.push(("image/jpeg".to_string(), img.content.to_vec()));
-            } else {
-                debug!(filters = ?filters, "chained JPEG filters not supported; skipped");
-            }
-            continue;
-        }
-        if filters
+        };
+        let on_page: HashSet<u64> = images
             .iter()
-            .any(|f| matches!(f.as_str(), "JPXDecode" | "JBIG2Decode" | "CCITTFaxDecode"))
-        {
-            debug!(filters = ?filters, "embedded image format not decodable in pure Rust; skipped");
-            continue;
+            .filter(|i| is_figure(i.width, i.height))
+            .map(|i| fingerprint(i.content))
+            .collect();
+        for f in on_page {
+            *pages_of.entry(f).or_default() += 1;
         }
-        let channels = match img.color_space.as_deref() {
-            Some("DeviceGray") | Some("CalGray") => 1,
-            Some("DeviceRGB") | Some("CalRGB") => 3,
-            _ => {
-                debug!(color_space = ?img.color_space, "embedded image color space not supported; skipped");
-                continue;
+    }
+    pages_of
+        .into_iter()
+        .filter(|(_, n)| *n > 1)
+        .map(|(f, _)| f)
+        .collect()
+}
+
+/// Where each image XObject of a page is drawn: the unit square under the current
+/// transformation matrix at its `Do`, as `[x, y, w, h]` in PDF points.
+fn placements(pdf: &Pdf, page_id: ObjectId) -> HashMap<ObjectId, [u32; 4]> {
+    let mut out = HashMap::new();
+    let Ok(page) = pdf.get_dictionary(page_id) else {
+        return out;
+    };
+    let names: HashMap<Vec<u8>, ObjectId> = pdf
+        .get_dict_in_dict(page, b"Resources")
+        .and_then(|r| pdf.get_dict_in_dict(r, b"XObject"))
+        .map(|x| {
+            x.iter()
+                .filter_map(|(k, v)| v.as_reference().ok().map(|id| (k.clone(), id)))
+                .collect()
+        })
+        .unwrap_or_default();
+    if names.is_empty() {
+        return out;
+    }
+    let Ok(content) = catch_unwind(AssertUnwindSafe(|| {
+        pdf.get_and_decode_page_content(page_id)
+    }))
+    .unwrap_or_else(|_| Err(pdf_extract::Error::Syntax("content parser panicked".into()))) else {
+        return out;
+    };
+    let num = |o: &Object| match o {
+        Object::Integer(i) => Some(*i as f64),
+        Object::Real(r) => Some(*r as f64),
+        _ => None,
+    };
+    // [a b c d e f]: x' = a*x + c*y + e, y' = b*x + d*y + f.
+    let mut ctm = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0f64];
+    let mut stack: Vec<[f64; 6]> = Vec::new();
+    for op in &content.operations {
+        match op.operator.as_str() {
+            "q" => stack.push(ctm),
+            "Q" => ctm = stack.pop().unwrap_or(ctm),
+            "cm" if op.operands.len() == 6 => {
+                let m: Vec<f64> = op.operands.iter().filter_map(num).collect();
+                if m.len() == 6 {
+                    let c = ctm;
+                    ctm = [
+                        m[0] * c[0] + m[1] * c[2],
+                        m[0] * c[1] + m[1] * c[3],
+                        m[2] * c[0] + m[3] * c[2],
+                        m[2] * c[1] + m[3] * c[3],
+                        m[4] * c[0] + m[5] * c[2] + c[4],
+                        m[4] * c[1] + m[5] * c[3] + c[5],
+                    ];
+                }
             }
-        };
-        if img.bits_per_component.unwrap_or(8) != 8 {
-            continue;
-        }
-        let raw = match pdf.get_object(img.id).and_then(Object::as_stream) {
-            Ok(s) if filters.is_empty() => s.content.clone(),
-            Ok(s) => match s.decompressed_content() {
-                Ok(r) => r,
-                Err(_) => continue,
-            },
-            Err(_) => continue,
-        };
-        let (w, h) = (img.width as u32, img.height as u32);
-        if raw.len() < (w as usize) * (h as usize) * channels {
-            continue;
-        }
-        let mut png_bytes = Vec::new();
-        {
-            let mut enc = png::Encoder::new(&mut png_bytes, w, h);
-            enc.set_color(if channels == 1 {
-                png::ColorType::Grayscale
-            } else {
-                png::ColorType::Rgb
-            });
-            enc.set_depth(png::BitDepth::Eight);
-            let ok = enc.write_header().and_then(|mut wr| {
-                wr.write_image_data(&raw[..(w as usize) * (h as usize) * channels])
-                    .and_then(|_| wr.finish())
-            });
-            if ok.is_err() {
-                continue;
+            "Do" => {
+                let Some(id) = op
+                    .operands
+                    .first()
+                    .and_then(|o| o.as_name().ok())
+                    .and_then(|n| names.get(n))
+                else {
+                    continue;
+                };
+                let pts = [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)].map(|(x, y)| {
+                    (
+                        ctm[0] * x + ctm[2] * y + ctm[4],
+                        ctm[1] * x + ctm[3] * y + ctm[5],
+                    )
+                });
+                let (x0, x1) = pts
+                    .iter()
+                    .fold((f64::MAX, f64::MIN), |(a, b), p| (a.min(p.0), b.max(p.0)));
+                let (y0, y1) = pts
+                    .iter()
+                    .fold((f64::MAX, f64::MIN), |(a, b), p| (a.min(p.1), b.max(p.1)));
+                let r = |v: f64| v.max(0.0).round() as u32;
+                out.entry(*id)
+                    .or_insert([r(x0), r(y0), r(x1 - x0), r(y1 - y0)]);
             }
+            _ => {}
         }
-        out.push(("image/png".to_string(), png_bytes));
     }
     out
+}
+
+/// The charts, diagrams and photos of a text page, in drawing-resource order, with their
+/// boxes. `repeated` holds the fingerprints of pictures found on several pages.
+fn page_figures(
+    pdf: &Pdf,
+    page_id: ObjectId,
+    repeated: &HashSet<u64>,
+) -> Vec<(String, Vec<u8>, Option<[u32; 4]>)> {
+    let Ok(images) = pdf.get_page_images(page_id) else {
+        return Vec::new();
+    };
+    let candidates: Vec<_> = images
+        .into_iter()
+        .filter(|i| is_figure(i.width, i.height) && !repeated.contains(&fingerprint(i.content)))
+        .collect();
+    if candidates.is_empty() {
+        return Vec::new();
+    }
+    let boxes = placements(pdf, page_id);
+    let mut out = Vec::new();
+    for img in candidates {
+        // A picture the page never draws is a leftover resource, not a figure.
+        if !boxes.is_empty() && !boxes.contains_key(&img.id) {
+            debug!(image = ?img.id, "picture listed but never drawn; skipped");
+            continue;
+        }
+        if out.len() == MAX_FIGURES_PER_PAGE {
+            debug!(
+                cap = MAX_FIGURES_PER_PAGE,
+                "more pictures on the page than the cap; rest skipped"
+            );
+            break;
+        }
+        if let Some((mime, bytes)) = decode_image(pdf, &img) {
+            out.push((mime, bytes, boxes.get(&img.id).copied()));
+        }
+    }
+    out
+}
+
+/// One embedded image as a file the vision path reads: JPEG as is, 8-bit gray/RGB
+/// Flate re-encoded as PNG. Other encodings are skipped.
+fn decode_image(pdf: &Pdf, img: &pdf_extract::xobject::PdfImage) -> Option<(String, Vec<u8>)> {
+    let filters = img.filters.clone().unwrap_or_default();
+    if filters.iter().any(|f| f == "DCTDecode") {
+        // A JPEG stream is a complete JPEG file; chained filters are rare and skipped.
+        if filters.len() == 1 {
+            return Some(("image/jpeg".to_string(), img.content.to_vec()));
+        }
+        debug!(filters = ?filters, "chained JPEG filters not supported; skipped");
+        return None;
+    }
+    if filters
+        .iter()
+        .any(|f| matches!(f.as_str(), "JPXDecode" | "JBIG2Decode" | "CCITTFaxDecode"))
+    {
+        debug!(filters = ?filters, "embedded image format not decodable in pure Rust; skipped");
+        return None;
+    }
+    let channels = match img.color_space.as_deref() {
+        Some("DeviceGray") | Some("CalGray") => 1,
+        Some("DeviceRGB") | Some("CalRGB") => 3,
+        _ => {
+            debug!(color_space = ?img.color_space, "embedded image color space not supported; skipped");
+            return None;
+        }
+    };
+    if img.bits_per_component.unwrap_or(8) != 8 {
+        return None;
+    }
+    let raw = match pdf.get_object(img.id).and_then(Object::as_stream) {
+        Ok(s) if filters.is_empty() => s.content.clone(),
+        Ok(s) => match s.decompressed_content() {
+            Ok(r) => r,
+            Err(_) => return None,
+        },
+        Err(_) => return None,
+    };
+    let (w, h) = (img.width as u32, img.height as u32);
+    if raw.len() < (w as usize) * (h as usize) * channels {
+        return None;
+    }
+    let mut png_bytes = Vec::new();
+    {
+        let mut enc = png::Encoder::new(&mut png_bytes, w, h);
+        enc.set_color(if channels == 1 {
+            png::ColorType::Grayscale
+        } else {
+            png::ColorType::Rgb
+        });
+        enc.set_depth(png::BitDepth::Eight);
+        let ok = enc.write_header().and_then(|mut wr| {
+            wr.write_image_data(&raw[..(w as usize) * (h as usize) * channels])
+                .and_then(|_| wr.finish())
+        });
+        if ok.is_err() {
+            return None;
+        }
+    }
+    Some(("image/png".to_string(), png_bytes))
 }
 
 pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
@@ -338,7 +514,8 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
         .filter(|t| !t.trim().is_empty());
 
     let pages = pdf.get_pages();
-    let (mut text_pages, mut image_pages) = (0usize, 0usize);
+    let repeated = repeated_pictures(&pdf, &pages);
+    let (mut text_pages, mut image_pages, mut figures) = (0usize, 0usize, 0usize);
     let mut table = None;
     for (&n, &id) in &pages {
         let text = tidy(&page_text(&pdf, n, &mut table));
@@ -352,6 +529,21 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
                 },
                 text,
             ));
+            for (k, (mime, bytes, bbox)) in
+                page_figures(&pdf, id, &repeated).into_iter().enumerate()
+            {
+                figures += 1;
+                doc.segments.push(Segment::image(
+                    Locator {
+                        page: Some(n),
+                        image: Some(k as u32 + 1),
+                        image_bbox: bbox,
+                        ..Locator::default()
+                    },
+                    mime,
+                    bytes,
+                ));
+            }
             continue;
         }
         let images = page_images(&pdf, id);
@@ -373,7 +565,14 @@ pub(crate) fn convert(data: &[u8]) -> crate::Result<Document> {
             ));
         }
     }
-    info!(pages = pages.len(), text_pages, image_pages, "pdf read");
+    info!(
+        pages = pages.len(),
+        text_pages,
+        image_pages,
+        figures,
+        repeated = repeated.len(),
+        "pdf read"
+    );
     Ok(doc)
 }
 
@@ -489,6 +688,152 @@ fn pdf_string(b: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pdf_extract::content::{Content, Operation};
+    use pdf_extract::{dictionary, Stream};
+
+    /// An 8-bit RGB Flate image `w` x `h` filled with `rgb`.
+    fn rgb_image(doc: &mut Pdf, w: i64, h: i64, rgb: [u8; 3]) -> ObjectId {
+        use std::io::Write;
+        let raw: Vec<u8> = (0..w * h).flat_map(|_| rgb).collect();
+        let mut z = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::fast());
+        z.write_all(&raw).unwrap();
+        let dict = dictionary! {
+            "Type" => "XObject", "Subtype" => "Image", "Width" => w, "Height" => h,
+            "ColorSpace" => "DeviceRGB", "BitsPerComponent" => 8, "Filter" => "FlateDecode",
+        };
+        doc.add_object(Stream::new(dict, z.finish().unwrap()))
+    }
+
+    /// A page with `text` and the named images drawn at `[x, y, w, h]`.
+    fn page(
+        doc: &mut Pdf,
+        parent: ObjectId,
+        font: ObjectId,
+        text: &str,
+        images: &[(&str, ObjectId, [i64; 4])],
+    ) -> ObjectId {
+        let mut ops = vec![
+            Operation::new("BT", vec![]),
+            Operation::new("Tf", vec!["F1".into(), 12.into()]),
+            Operation::new("Td", vec![72.into(), 720.into()]),
+            Operation::new("Tj", vec![Object::string_literal(text)]),
+            Operation::new("ET", vec![]),
+        ];
+        let mut xobjects = pdf_extract::Dictionary::new();
+        for (name, id, [x, y, w, h]) in images {
+            ops.push(Operation::new("q", vec![]));
+            ops.push(Operation::new(
+                "cm",
+                vec![
+                    (*w).into(),
+                    0.into(),
+                    0.into(),
+                    (*h).into(),
+                    (*x).into(),
+                    (*y).into(),
+                ],
+            ));
+            ops.push(Operation::new(
+                "Do",
+                vec![Object::Name(name.as_bytes().to_vec())],
+            ));
+            ops.push(Operation::new("Q", vec![]));
+            xobjects.set(name.as_bytes().to_vec(), Object::Reference(*id));
+        }
+        let content = Content { operations: ops }.encode().unwrap();
+        let cid = doc.add_object(Stream::new(dictionary! {}, content));
+        doc.add_object(dictionary! {
+            "Type" => "Page", "Parent" => parent, "Contents" => cid,
+            "MediaBox" => vec![0.into(), 0.into(), 612.into(), 792.into()],
+            "Resources" => dictionary! {
+                "Font" => dictionary! { "F1" => font },
+                "XObject" => xobjects,
+            },
+        })
+    }
+
+    /// Two text pages: page 1 draws a chart, an icon and the logo; page 2 the logo only.
+    fn report_pdf() -> Vec<u8> {
+        let mut doc = Pdf::with_version("1.5");
+        let pages_id = doc.new_object_id();
+        let font = doc.add_object(dictionary! {
+            "Type" => "Font", "Subtype" => "Type1", "BaseFont" => "Helvetica",
+        });
+        let chart = rgb_image(&mut doc, 240, 160, [30, 90, 200]);
+        let icon = rgb_image(&mut doc, 16, 16, [0, 0, 0]);
+        let rule = rgb_image(&mut doc, 600, 4, [0, 0, 0]);
+        let logo = rgb_image(&mut doc, 120, 80, [200, 0, 0]);
+        let p1 = page(
+            &mut doc,
+            pages_id,
+            font,
+            "Revenue by region grew in 2025.",
+            &[
+                ("Im1", chart, [72, 300, 360, 240]),
+                ("Im2", icon, [40, 700, 12, 12]),
+                ("Im3", rule, [72, 280, 468, 2]),
+                ("Im4", logo, [500, 740, 60, 40]),
+            ],
+        );
+        let p2 = page(
+            &mut doc,
+            pages_id,
+            font,
+            "Appendix with no figures.",
+            &[("Im4", logo, [500, 740, 60, 40])],
+        );
+        doc.objects.insert(
+            pages_id,
+            Object::Dictionary(dictionary! {
+                "Type" => "Pages", "Kids" => vec![p1.into(), p2.into()], "Count" => 2,
+            }),
+        );
+        let catalog = doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => pages_id });
+        doc.trailer.set("Root", catalog);
+        let mut out = Vec::new();
+        doc.save_to(&mut out).unwrap();
+        out
+    }
+
+    #[test]
+    fn figure_on_a_text_page_becomes_an_image_segment_with_its_box() {
+        let doc = convert(&report_pdf()).unwrap();
+        let texts: Vec<_> = doc
+            .segments
+            .iter()
+            .filter(|s| matches!(s.content, crate::Content::Text { .. }))
+            .collect();
+        assert_eq!(texts.len(), 2, "both pages keep their text");
+        let images: Vec<_> = doc
+            .segments
+            .iter()
+            .filter(|s| matches!(s.content, crate::Content::Image { .. }))
+            .collect();
+        assert_eq!(
+            images.len(),
+            1,
+            "only the chart: no icon, rule or repeated logo"
+        );
+        let l = &images[0].locator;
+        assert_eq!(l.page, Some(1));
+        assert_eq!(l.image, Some(1));
+        assert_eq!(l.image_bbox, Some([72, 300, 360, 240]));
+        assert_eq!(l.describe(), "page 1, image 1");
+        let crate::Content::Image { mime, data } = &images[0].content else {
+            unreachable!()
+        };
+        assert_eq!(mime, "image/png");
+        assert!(data.starts_with(b"\x89PNG"));
+    }
+
+    #[test]
+    fn figure_filter_drops_icons_rules_and_banners() {
+        assert!(is_figure(240, 160));
+        assert!(!is_figure(16, 16), "icon");
+        assert!(!is_figure(600, 4), "rule");
+        assert!(!is_figure(1200, 100), "banner");
+        assert!(!is_figure(63, 400), "narrow strip");
+    }
 
     #[test]
     fn radicals_and_compatibility_ideographs_fold() {

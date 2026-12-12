@@ -353,6 +353,7 @@ pub fn apply_with_bridge_all(
         let evidence = sents_raw[lo..=hi].join(" ");
         n += 1;
         ir.relations.push(Relation {
+            lineage: Default::default(),
             id: format!("r_v7_glean_{n}"),
             relation_type: def.name.clone(),
             source_id: src.id.clone(),
@@ -387,6 +388,7 @@ mod tests {
         let mut properties = std::collections::BTreeMap::new();
         properties.insert("name".to_string(), serde_json::json!(name));
         Entity {
+            lineage: Default::default(),
             id: id.into(),
             entity_type: ty.into(),
             properties,
@@ -426,6 +428,9 @@ mod tests {
         let (raw, norm) = sentences(text);
         let mut ir = OntologyIR {
             meta: crate::ir::ExtractionMeta {
+                source_blake3: Default::default(),
+                source_tags: Default::default(),
+                verifier: Default::default(),
                 partial: false,
                 warnings: Vec::new(),
                 input_modality: Modality::Text,

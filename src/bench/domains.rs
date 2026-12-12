@@ -23,6 +23,7 @@ use tracing::{info, warn};
 
 use crate::api::OntologyEngine;
 use crate::bench::accuracy::{score, DocOutput, OutEntity, OutRelation, Prf};
+use crate::bench::fixtures::FixtureProvider;
 use crate::bench::gold::{LoadedSplit, SplitPurpose};
 use crate::config::EngineConfig;
 use crate::error::{EngineError, Result};
@@ -50,6 +51,10 @@ pub struct SuiteManifest {
     pub cassettes: String,
     pub baseline: String,
     pub domains: Vec<DomainSpec>,
+    /// Hand-written stand-in answers ([`crate::bench::fixtures`]) used on replay while
+    /// the suite has no recorded responses.
+    #[serde(default)]
+    pub fixtures: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -94,6 +99,10 @@ pub struct DomainReport {
     pub cassette_misses: usize,
     #[serde(skip)]
     pub errors: Vec<String>,
+    /// True when the run used scripted fixture answers instead of recorded responses:
+    /// a plumbing check, not a model measurement.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub fixture: bool,
 }
 
 fn round6(v: f64) -> f64 {
@@ -170,6 +179,16 @@ fn to_doc_output(id: &str, v: &Value) -> DocOutput {
 /// Runs every domain through the engine on recorded (or, with `Record`, live) responses
 /// and scores it. `root` is the folder the manifest's paths are relative to.
 pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainReport> {
+    run_with(manifest_path, mode, "").await
+}
+
+/// [`run`] with another evidence verifier (`exact`, `fuzzy`, `off`; empty = default).
+/// The verifier runs after the models, so every verifier replays the same responses.
+pub async fn run_with(
+    manifest_path: &Path,
+    mode: CassetteMode,
+    verifier: &str,
+) -> Result<DomainReport> {
     let m = load_manifest(manifest_path)?;
     let root = manifest_path
         .parent()
@@ -186,11 +205,29 @@ pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainRepor
         CassetteProvider::new(root.join(&m.cassettes), mode, inner).with_simulated_latency(false),
     );
     let engine = Arc::new(OntologyEngine::new(cfg)?);
-    engine.register_provider(provider.clone(), true);
+    // A suite with nothing recorded yet replays its scripted fixture answers instead.
+    let recorded = std::fs::read_dir(root.join(&m.cassettes))
+        .map(|d| {
+            d.filter_map(|e| e.ok())
+                .any(|e| e.path().extension().is_some_and(|x| x == "json"))
+        })
+        .unwrap_or(false);
+    let fixture = match (&m.fixtures, live || recorded) {
+        (Some(f), false) => Some(Arc::new(FixtureProvider::load(&root.join(f))?)),
+        _ => None,
+    };
+    match &fixture {
+        Some(f) => {
+            warn!(suite = %m.name, "no recorded responses; scoring scripted fixture answers (not a model measurement)");
+            engine.register_provider(f.clone(), true);
+        }
+        None => engine.register_provider(provider.clone(), true),
+    }
 
     let mut report = DomainReport {
         suite: m.name.clone(),
         model: m.model.clone(),
+        fixture: fixture.is_some(),
         strategy: if m.strategy.is_empty() {
             crate::pipeline::DEFAULT_STRATEGY.to_string()
         } else {
@@ -211,6 +248,7 @@ pub async fn run(manifest_path: &Path, mode: CassetteMode) -> Result<DomainRepor
                 model: Some(m.model.clone()),
             }),
             ontology_schema: Some(split.schema.clone()),
+            verifier: verifier.to_string(),
             ..ExtractionOptions::for_request()
         };
         let outs: Vec<(String, std::result::Result<Value, String>)> =

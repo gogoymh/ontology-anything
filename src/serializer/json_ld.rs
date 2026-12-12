@@ -9,6 +9,8 @@
 //! * The schema is declared too: `rdfs:Class` per entity type (`rdfs:subClassOf`,
 //!   `owl:equivalentClass` for `iri` / `same_as`), `owl:ObjectProperty` per relation and
 //!   `owl:DatatypeProperty` per property, with `rdfs:domain` and `rdfs:range`.
+//! * Every node and statement carries its `lineage` (source BLAKE3, strategy, models,
+//!   the check that accepted it); `source` holds the caller's source tags.
 //! * `schema` also rides along as a JSON literal (`@json`), so a later run can reuse it.
 
 use serde_json::{json, Map, Value};
@@ -195,6 +197,9 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         if let Some(c) = ent.confidence {
             node.insert("confidence".into(), json!(c));
         }
+        if let Some(l) = &ent.lineage {
+            node.insert("lineage".into(), json!(l));
+        }
         if let Some(rels) = outgoing.get(ent.id.as_str()) {
             let mut by_verb: HashMap<String, Vec<Value>> = HashMap::new();
             for rel in rels {
@@ -231,6 +236,9 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         st.insert("provenance".into(), json!(rel.provenance));
         if let Some(c) = rel.confidence {
             st.insert("confidence".into(), json!(c));
+        }
+        if let Some(l) = &rel.lineage {
+            st.insert("lineage".into(), json!(l));
         }
         graph.push(Value::Object(st));
     }
@@ -331,6 +339,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
     let mut root = json!({
         "@context": Value::Object(context),
         "meta": ir.meta,
+        "source": ir.source,
         "schema": ir.schema,
         "@graph": graph
     });
