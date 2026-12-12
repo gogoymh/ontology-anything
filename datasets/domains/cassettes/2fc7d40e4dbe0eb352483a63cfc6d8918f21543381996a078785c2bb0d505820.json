@@ -1,0 +1,13 @@
+{
+  "key": "2fc7d40e4dbe0eb352483a63cfc6d8918f21543381996a078785c2bb0d505820",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "a648ccc7f001c1076833a5ef2c519b57c52ad5c4dcad6afafdb2063e6d6593e8",
+  "content": "+E|n1|Order|SO-1180|s5\n+E|n2|Order|SO-1184|s6,s8,s12\n+E|n3|Warehouse|Columbus DC|s7,s12\n+E|n4|Warehouse|Memphis DC|s7\n+E|n5|Customer|Juniper Clinics|s8\n+E|n6|Customer|Marigold Hotels|s9\n+E|n7|Order|SO-1191|s9\n-R|R1\n-R|R2\n-R|R5\n-R|R7\n-R|R8\n-R|R9\n+R|CONTAINS|n1|E1|s5\n+R|CONTAINS|n1|E2|s5\n+R|CONTAINS|n2|E4|s6\n+R|STOCKED_AT|E4|n4|s7\n+R|FULFILLED_FROM|n2|n3|s7,s12\n+R|PLACED|n5|n2|s8\n+R|BILLS|E6|n7|s9\n+R|ISSUED_TO|E6|n6|s9",
+  "prompt_tokens": 1503,
+  "cached_tokens": 0,
+  "completion_tokens": 290,
+  "latency_ms": 2215,
+  "reported_cost_usd": 0.0016215,
+  "recorded_at": "2026-12-12T05:02:05.037537+00:00"
+}

@@ -1,0 +1,13 @@
+Graph Priors for Traffic Forecasting: A Replication Study
+
+Henrik Vass, Amara Diallo - Oresund Technical University
+
+2 Related Work
+
+Graph-based forecasters dominate recent work on road traffic. RoadGCN was proposed in "RoadGCN: Graph Convolution over Road Networks", and FlowAttn was proposed in "Attention Is Enough for Traffic". STMixer extends RoadGCN with a temporal mixing block that shares weights across sensors. In the original reports, STMixer outperforms RoadGCN, and FlowAttn outperforms both of them on horizons shorter than 30 minutes.
+
+The standard benchmark is MetroFlow-8, released by Kestrel Mobility Lab in 2023. It holds two years of loop-detector readings from 8 cities at five-minute resolution. Most published numbers on MetroFlow-8 use a random split, which leaks future traffic into training.
+
+3 This Study
+
+We re-run all three models on MetroFlow-8 with a strict chronological split and identical tuning budgets. Our paper also proposes GraphPrior-Lite, a regularizer that pulls the learned adjacency toward the physical road graph. GraphPrior-Lite can be added to any of the three models without changing their architecture. We report how much of each published gap survives the stricter protocol, and we release every configuration file.

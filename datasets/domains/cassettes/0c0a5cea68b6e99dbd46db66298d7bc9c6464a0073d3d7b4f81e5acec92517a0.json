@@ -1,0 +1,13 @@
+{
+  "key": "0c0a5cea68b6e99dbd46db66298d7bc9c6464a0073d3d7b4f81e5acec92517a0",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "0f54d63319e7a7660374ace3e13d9f195e23ae32c38c7373f31ebde01f213546",
+  "content": "E|e1|Method|YieldQuant|s3,s4,s8\nE|e2|Method|TempoSat|s4,s8\nE|e3|Paper|TempoSat: Self-Supervised Encoders for Satellite Time Series|s4\nE|e4|Dataset|AgriSat-US|s5,s6\nE|e5|Dataset|CropWatch-EU|s5,s6\nE|e6|Institution|European Crop Monitoring Office|s6\nE|e7|Paper|YieldQuant|s3,s4,s5,s8\nR|PROPOSES|e7|e1|s3\nR|EXTENDS|e1|e2|s4\nR|CITES|e7|e3|s4\nR|EVALUATED_ON|e7|e4|s5\nR|EVALUATED_ON|e7|e5|s5\nR|RELEASE_BY|e4|A5|s6\nR|RELEASE_BY|e5|e6|s6\nR|OUTPERFORMS|e1|e2|s8\nR|AUTHORED|A1|e7|s3\nR|AUTHORED|A3|e7|s3\nR|AUTHORED|A4|e7|s3\nR|AFFILIATED_WITH|A1|A2|s3\nR|AFFILIATED_WITH|A3|A2|s3\nR|AFFILIATED_WITH|A4|A5|s3",
+  "prompt_tokens": 1697,
+  "cached_tokens": 0,
+  "completion_tokens": 354,
+  "latency_ms": 3109,
+  "reported_cost_usd": 0.0019105,
+  "recorded_at": "2026-12-12T05:02:18.988939+00:00"
+}

@@ -1,0 +1,9 @@
+Federated Fine-Tuning Without Shared Vocabularies
+Ruth Adeyemi, Lakemont University
+Jonas Weller, Fennic Labs
+
+Abstract. Federated fine-tuning usually assumes that all clients share one tokenizer, which breaks down when hospitals or banks in different countries train together. This paper introduces VocabFree-FL, which lets each client keep its own vocabulary and aligns the vocabularies through a shared byte-level bridge. VocabFree-FL extends FedSplit, a split-learning protocol. FedSplit was introduced in "FedSplit: Splitting Models Across Clients", written by Ruth Adeyemi and Omar Saleh.
+
+Experiments. We test VocabFree-FL on MedNotes-Fed and on PolyChat-12. MedNotes-Fed was released by Fennic Labs; PolyChat-12 was assembled by Lakemont University from public chat logs in twelve languages. VocabFree-FL outperforms FedAvg-Tok on PolyChat-12 by 4.2 BLEU, and it matches FedSplit on MedNotes-Fed while sending 30% less data per round.
+
+Discussion. Adeyemi's earlier analysis showed that vocabulary drift hurts rare languages most; the new results confirm the effect for 9 of the 12 languages. Weller contributed the privacy audit in Section 5, which bounds what a curious server can learn from the bridge.

@@ -1,0 +1,13 @@
+{
+  "key": "a3fa201fe2ecbb66c8d9ab053e73cb52dec9469958c32b0bc959c07544b52d1a",
+  "model_requested": "google/gemini-3-flash-preview",
+  "model_used": "google/gemini-3-flash-preview",
+  "prompt_hash": "c812d8f57574319de7bd05bd8d7972554ba2dc77bed390a857c897981bf72adc",
+  "content": "E|e1|Product|Vela Linen Set|s5\nE|e2|Product|Vela Pillow Pair|s5\nE|e3|Supplier|Oakmere Textiles|s5\nE|e4|Product|Arc Scrub Top|s6,s7\nE|e5|Supplier|Corran Medical Apparel|s6\nE|e6|Invoice|INV-55021|s9\nR|CONTAINS|A1|e1|s5\nR|CONTAINS|A1|e2|s5\nR|SUPPLIED_BY|e1|e3|s5\nR|SUPPLIED_BY|e2|e3|s5\nR|CONTAINS|A4|e4|s6\nR|SUPPLIED_BY|e4|e5|s6\nR|STOCKED_AT|e4|A7|s7\nR|PLACED|A5|A4|s8\nR|BILLS|e6|A6|s9\nR|ISSUED_TO|e6|A2|s9\nR|FULFILLED_FROM|A4|A3|s12",
+  "prompt_tokens": 1795,
+  "cached_tokens": 0,
+  "completion_tokens": 261,
+  "latency_ms": 2213,
+  "reported_cost_usd": 0.0016805,
+  "recorded_at": "2026-12-12T05:02:02.820791+00:00"
+}
