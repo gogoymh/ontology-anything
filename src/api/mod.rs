@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::Semaphore;
-use tracing::info;
+use tracing::{info, warn};
 use uuid::Uuid;
 
 use crate::cache::ContentCache;
@@ -204,6 +204,13 @@ impl OntologyEngine {
             Some(b) => format!("{model_key}+base={b}"),
             None => model_key,
         };
+        // So is a run with other known entities.
+        let model_key = if options.known_entities.is_empty() {
+            model_key
+        } else {
+            let known = serde_json::to_vec(&options.known_entities).unwrap_or_default();
+            format!("{model_key}+known={}", ContentCache::hash_bytes(&known))
+        };
 
         let cache_key = ContentCache::compute_key(
             &content_hash,
@@ -265,30 +272,53 @@ impl OntologyEngine {
         let n_parts = parts.len();
         if n_parts == 1 && parts[0].locator.is_none() {
             let part = parts.into_iter().next().unwrap();
-            if let Some(direct_json) = strategy
+            let direct = strategy
                 .extract_json_direct(&part.input, &options, &ctx)
-                .await?
-            {
-                drop(part);
-                let direct_json = mark_cut_off_json(direct_json, watch.cut_off());
-                let serialized = Bytes::from(direct_json);
-                if self.cache.enabled() {
-                    self.cache.insert(cache_key, serialized.clone());
+                .await?;
+            // A strategy's own JSON is a property graph; text formats and known
+            // entities need it back as an IR.
+            let needs_ir = options.output_format.is_text() || !options.known_entities.is_empty();
+            let ir = match direct {
+                Some(direct_json) if needs_ir => {
+                    match serde_json::from_slice::<crate::ir::OntologyIR>(&direct_json) {
+                        Ok(ir) => {
+                            info!(
+                                strategy = strategy.name(),
+                                format = options.output_format.as_str(),
+                                "direct JSON read back into the IR"
+                            );
+                            Some(ir)
+                        }
+                        Err(e) if options.output_format.is_text() => {
+                            return Err(EngineError::Internal(format!(
+                                "strategy {} returned JSON that is not a property graph, so it cannot be written as {}: {e}",
+                                strategy.name(),
+                                options.output_format.as_str()
+                            )));
+                        }
+                        Err(e) => {
+                            warn!(strategy = strategy.name(), error = %e, "direct JSON is not a property graph; known entities not applied");
+                            return Ok(self.store(
+                                cache_key,
+                                Bytes::from(mark_cut_off_json(direct_json, watch.cut_off())),
+                            ));
+                        }
+                    }
                 }
-                return Ok(serialized);
-            }
-            let mut ir = strategy.extract(&part.input, &options, &ctx).await?;
-            mark_cut_off(&mut ir, watch.cut_off());
+                Some(direct_json) => {
+                    drop(part);
+                    let direct_json = mark_cut_off_json(direct_json, watch.cut_off());
+                    return Ok(self.store(cache_key, Bytes::from(direct_json)));
+                }
+                None => None,
+            };
+            let mut ir = match ir {
+                Some(ir) => ir,
+                None => strategy.extract(&part.input, &options, &ctx).await?,
+            };
             drop(part);
-            let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
-                ir,
-                options.output_format,
-                options.base_iri.as_deref(),
-            ));
-            if self.cache.enabled() {
-                self.cache.insert(cache_key, serialized.clone());
-            }
-            return Ok(serialized);
+            mark_cut_off(&mut ir, watch.cut_off());
+            return Ok(self.store(cache_key, finish(ir, &options)));
         }
         let mut irs = Vec::with_capacity(n_parts);
         for (i, part) in parts.into_iter().enumerate() {
@@ -314,15 +344,15 @@ impl OntologyEngine {
         let mut ir = crate::ir::merge_parts(irs)
             .ok_or_else(|| EngineError::Internal("no input parts".to_string()))?;
         mark_cut_off(&mut ir, watch.cut_off());
-        let serialized = Bytes::from(serialize_ir_bytes_consuming_with(
-            ir,
-            options.output_format,
-            options.base_iri.as_deref(),
-        ));
+        Ok(self.store(cache_key, finish(ir, &options)))
+    }
+
+    /// Caches a serialized result and hands it back.
+    fn store(&self, cache_key: String, serialized: Bytes) -> Bytes {
         if self.cache.enabled() {
             self.cache.insert(cache_key, serialized.clone());
         }
-        Ok(serialized)
+        serialized
     }
 
     /// Submits an async job backed by a spooled file on disk.
@@ -468,6 +498,19 @@ impl OntologyEngine {
             }
         })
     }
+}
+
+/// Steps every strategy's result goes through, then serialization: known entities,
+/// applied once here so they work the same for every strategy.
+fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
+    if !options.known_entities.is_empty() {
+        crate::ir::known::apply_known_entities(&mut ir, &options.known_entities);
+    }
+    Bytes::from(serialize_ir_bytes_consuming_with(
+        ir,
+        options.output_format,
+        options.base_iri.as_deref(),
+    ))
 }
 
 /// Marks a result partial when model replies were cut off at the output token limit.

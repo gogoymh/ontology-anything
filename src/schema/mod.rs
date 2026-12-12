@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use crate::error::{EngineError, Result};
 
+pub mod aom;
 pub mod turtle;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
@@ -32,16 +33,122 @@ pub enum OutputFormat {
     PropertyGraph,
     JsonLd,
     AutoOntologyMcp,
+    /// RDF 1.1 Turtle.
+    Turtle,
+    /// `neo4j-admin database import` CSV: a nodes file and a relationships file.
+    #[serde(rename = "neo4j_csv")]
+    Neo4jCsv,
+    /// GraphML XML (yEd, Gephi, NetworkX, Cytoscape).
+    #[serde(rename = "graphml")]
+    GraphMl,
+    /// Mermaid flowchart (`graph LR`), renders on GitHub and in Markdown viewers.
+    Mermaid,
 }
 
 impl OutputFormat {
+    pub const ALL: [OutputFormat; 7] = [
+        OutputFormat::PropertyGraph,
+        OutputFormat::JsonLd,
+        OutputFormat::AutoOntologyMcp,
+        OutputFormat::Turtle,
+        OutputFormat::Neo4jCsv,
+        OutputFormat::GraphMl,
+        OutputFormat::Mermaid,
+    ];
+
     pub fn as_str(&self) -> &'static str {
         match self {
             OutputFormat::PropertyGraph => "property_graph",
             OutputFormat::JsonLd => "json_ld",
             OutputFormat::AutoOntologyMcp => "auto_ontology_mcp",
+            OutputFormat::Turtle => "turtle",
+            OutputFormat::Neo4jCsv => "neo4j_csv",
+            OutputFormat::GraphMl => "graphml",
+            OutputFormat::Mermaid => "mermaid",
         }
     }
+
+    /// True for formats that are not a JSON document. The engine wraps them in a JSON
+    /// envelope (`{"format", "media_type", "meta", "content" | "files"}`) so caching,
+    /// jobs and gRPC keep one transport; the CLI and the HTTP sync endpoint unwrap it.
+    pub fn is_text(&self) -> bool {
+        matches!(
+            self,
+            OutputFormat::Turtle
+                | OutputFormat::Neo4jCsv
+                | OutputFormat::GraphMl
+                | OutputFormat::Mermaid
+        )
+    }
+
+    /// MIME type of the format's content (each file's, for `neo4j_csv`).
+    pub fn media_type(&self) -> &'static str {
+        match self {
+            OutputFormat::PropertyGraph | OutputFormat::AutoOntologyMcp => "application/json",
+            OutputFormat::JsonLd => "application/ld+json",
+            OutputFormat::Turtle => "text/turtle",
+            OutputFormat::Neo4jCsv => "text/csv",
+            OutputFormat::GraphMl => "application/graphml+xml",
+            OutputFormat::Mermaid => "text/vnd.mermaid",
+        }
+    }
+}
+
+/// An entity the caller already knows (from its own store, e.g. auto-ontology-mcp):
+/// an extracted entity of the same type whose name or alias matches after
+/// normalization (Unicode NFKC, case, whitespace, punctuation) is output under this
+/// name, with these key values and the id they derive, so every document gives it the
+/// same id and the same upsert key. Nothing is kept between requests.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct KnownEntity {
+    #[serde(rename = "type")]
+    pub entity_type: String,
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aliases: Vec<String>,
+    /// Key property values (`{"ticker": "ACME"}`), also accepted as `key` or
+    /// `properties`. Set on the matched entity; they also drive its id.
+    #[serde(
+        default,
+        alias = "key",
+        alias = "properties",
+        skip_serializing_if = "BTreeMap::is_empty"
+    )]
+    pub keys: BTreeMap<String, Value>,
+}
+
+/// Reads a known-entities list from JSON or YAML text: a list of [`KnownEntity`], or an
+/// object holding it under `known_entities` or `entities`.
+pub fn parse_known_entities(raw: &str) -> std::result::Result<Vec<KnownEntity>, String> {
+    let t = raw.trim();
+    let v: Value = match serde_json::from_str(t) {
+        Ok(v) => v,
+        Err(e) if t.starts_with('[') || t.starts_with('{') => {
+            return Err(format!("invalid known entities JSON: {e}"))
+        }
+        Err(_) => {
+            serde_yaml::from_str(t).map_err(|e| format!("invalid known entities YAML: {e}"))?
+        }
+    };
+    let list = match v {
+        Value::Object(mut m) => m
+            .remove("known_entities")
+            .or_else(|| m.remove("entities"))
+            .ok_or("known entities: expected a list, or an object with `known_entities`")?,
+        other => other,
+    };
+    let out: Vec<KnownEntity> =
+        serde_json::from_value(list).map_err(|e| format!("known entities: {e}"))?;
+    for (i, k) in out.iter().enumerate() {
+        if k.entity_type.trim().is_empty() || k.name.trim().is_empty() {
+            return Err(format!(
+                "known entities: item {} needs a non-empty `type` and `name`",
+                i + 1
+            ));
+        }
+    }
+    Ok(out)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -62,6 +169,8 @@ pub struct ExtractionOptions {
     #[serde(default)]
     pub extraction_strategy: String,
     pub provider: Option<ProviderOptions>,
+    /// The schema, or a schema exported from auto-ontology-mcp (see [`aom`]).
+    #[serde(deserialize_with = "deserialize_schema_any")]
     pub ontology_schema: Option<OntologySchema>,
     pub source_title: Option<String>,
     pub source_author: Option<String>,
@@ -74,6 +183,9 @@ pub struct ExtractionOptions {
     /// (default `urn:ontology-anything:`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub base_iri: Option<String>,
+    /// Entities the caller already knows; see [`KnownEntity`]. Applied after any strategy.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub known_entities: Vec<KnownEntity>,
 }
 
 impl Default for ExtractionOptions {
@@ -88,7 +200,25 @@ impl Default for ExtractionOptions {
             source_author: None,
             pin_models: false,
             base_iri: None,
+            known_entities: Vec::new(),
         }
+    }
+}
+
+/// `ontology_schema` accepts our schema or an auto-ontology-mcp export.
+fn deserialize_schema_any<'de, D>(d: D) -> std::result::Result<Option<OntologySchema>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    let v = Option::<Value>::deserialize(d)?;
+    match v {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) if aom::looks_like_aom_schema(&v) => aom::schema_from_aom(&v)
+            .map(Some)
+            .map_err(serde::de::Error::custom),
+        Some(v) => serde_json::from_value(v)
+            .map(Some)
+            .map_err(serde::de::Error::custom),
     }
 }
 
@@ -137,6 +267,15 @@ impl ExtractionOptions {
     }
 
     pub fn validate(&self) -> Result<()> {
+        if let Some(i) = self
+            .known_entities
+            .iter()
+            .position(|k| k.entity_type.trim().is_empty() || k.name.trim().is_empty())
+        {
+            return Err(EngineError::BadRequest(format!(
+                "known_entities[{i}] needs a non-empty `type` and `name`"
+            )));
+        }
         match self.schema_mode {
             SchemaMode::Strict | SchemaMode::Hybrid => {
                 let schema = self.ontology_schema.as_ref().ok_or_else(|| {

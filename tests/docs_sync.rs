@@ -509,12 +509,20 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
 
 /// Every output format, listed so that adding an `OutputFormat` variant fails to compile
 /// here until the README's swap section and Highlights row name it too.
-fn every_output_format() -> [ontology_engine::schema::OutputFormat; 3] {
+fn every_output_format() -> [ontology_engine::schema::OutputFormat; 7] {
     use ontology_engine::schema::OutputFormat::*;
-    let all = [PropertyGraph, JsonLd, AutoOntologyMcp];
+    let all = [
+        PropertyGraph,
+        JsonLd,
+        AutoOntologyMcp,
+        Turtle,
+        Neo4jCsv,
+        GraphMl,
+        Mermaid,
+    ];
     for f in all {
         match f {
-            PropertyGraph | JsonLd | AutoOntologyMcp => {}
+            PropertyGraph | JsonLd | AutoOntologyMcp | Turtle | Neo4jCsv | GraphMl | Mermaid => {}
         }
     }
     all

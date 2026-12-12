@@ -922,7 +922,7 @@ async fn custom_properties_reach_every_output_format() {
         .unwrap()
         .iter()
         .find(|r| r["entity"] == "Product")
-        .unwrap()["rows"]
+        .unwrap()["records"]
         .as_array()
         .unwrap();
     assert!(rows

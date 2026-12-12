@@ -22,14 +22,14 @@ use crate::pipeline::resolver::to_snake_case;
 pub const DEFAULT_BASE_IRI: &str = "urn:ontology-anything:";
 
 /// The namespaces under one base IRI.
-struct Ns {
-    entity: String,
-    relation: String,
-    vocab: String,
+pub(crate) struct Ns {
+    pub(crate) entity: String,
+    pub(crate) relation: String,
+    pub(crate) vocab: String,
 }
 
 impl Ns {
-    fn new(base: &str) -> Self {
+    pub(crate) fn new(base: &str) -> Self {
         let base = base.trim();
         let base = if base.is_empty() {
             DEFAULT_BASE_IRI
@@ -64,7 +64,7 @@ fn is_stable_id(id: &str) -> bool {
     })
 }
 
-fn xsd_range(prop_type: &str) -> &'static str {
+pub(crate) fn xsd_range(prop_type: &str) -> &'static str {
     match prop_type.to_lowercase().as_str() {
         "integer" | "int" => "xsd:integer",
         "number" | "float" => "xsd:decimal",

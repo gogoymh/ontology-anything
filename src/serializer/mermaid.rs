@@ -1,0 +1,100 @@
+//! A Mermaid flowchart (`graph LR`) that GitHub, GitLab, Notion and Obsidian render.
+//!
+//! The run's meta comes first as `%% meta.<key>: <value>` comments. Node ids are
+//! `n_<stable id>` (ASCII letters, digits and `_` only); labels are quoted and their
+//! quotes, angle brackets, `#` and `|` written as Mermaid entity codes.
+
+use std::collections::HashSet;
+use std::fmt::Write;
+
+use super::{meta_pairs, value_text};
+use crate::ir::{stable_id_map, OntologyIR};
+
+/// A label safe inside `["..."]` and `|"..."|`.
+pub(crate) fn label(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("#quot;"),
+            '#' => out.push_str("#35;"),
+            '<' => out.push_str("#lt;"),
+            '>' => out.push_str("#gt;"),
+            '|' => out.push_str("#124;"),
+            '`' => out.push_str("#96;"),
+            '\n' | '\r' | '\t' => out.push(' '),
+            c if c.is_control() => {}
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// `n_` + the id with anything but ASCII letters, digits and `_` turned into `_`.
+fn node_id(id: &str) -> String {
+    let mut out = String::with_capacity(id.len() + 2);
+    out.push_str("n_");
+    out.extend(id.chars().map(|c| {
+        if c.is_ascii_alphanumeric() || c == '_' {
+            c
+        } else {
+            '_'
+        }
+    }));
+    out
+}
+
+fn comment(s: &str) -> String {
+    s.replace(['\n', '\r'], " ")
+}
+
+pub fn serialize(ir: &OntologyIR) -> String {
+    let ids = stable_id_map(ir);
+    let mut out = String::with_capacity(ir.entities.len() * 64 + ir.relations.len() * 64 + 512);
+    out.push_str("%% ontology-anything Mermaid export\n");
+    for (k, v) in meta_pairs(ir) {
+        let _ = writeln!(out, "%% meta.{k}: {}", comment(&value_text(&v)));
+    }
+    out.push_str("graph LR\n");
+    let mut written: HashSet<String> = HashSet::new();
+    for e in &ir.entities {
+        let Some(id) = ids.get(&e.id) else { continue };
+        let nid = node_id(id);
+        if !written.insert(nid.clone()) {
+            continue;
+        }
+        let name = e.display_name().unwrap_or_else(|| id.clone());
+        let _ = writeln!(
+            out,
+            "  {nid}[\"{}<br/><i>{}</i>\"]",
+            label(&name),
+            label(&e.entity_type)
+        );
+    }
+    for r in &ir.relations {
+        let (Some(s), Some(t)) = (ids.get(&r.source_id), ids.get(&r.target_id)) else {
+            continue;
+        };
+        let _ = writeln!(
+            out,
+            "  {} -->|\"{}\"| {}",
+            node_id(s),
+            label(&r.relation_type),
+            node_id(t)
+        );
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn labels_and_ids_are_safe() {
+        assert_eq!(
+            label("a \"b\" <c> #1 | d"),
+            "a #quot;b#quot; #lt;c#gt; #35;1 #124; d"
+        );
+        assert_eq!(node_id("person_ab-c d"), "n_person_ab_c_d");
+    }
+}

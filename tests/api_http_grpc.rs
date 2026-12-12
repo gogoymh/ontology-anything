@@ -513,3 +513,99 @@ async fn test_error_codes_and_backpressure_429() {
         .unwrap();
     assert_eq!(resp.status(), StatusCode::TOO_MANY_REQUESTS);
 }
+
+/// Text formats by name: HTTP answers with the text and its media type (neo4j_csv, two
+/// files, stays a JSON object), gRPC carries the JSON envelope and names the format.
+#[tokio::test]
+async fn test_text_output_formats_by_name_over_http_and_grpc() {
+    let engine = Arc::new(OntologyEngine::new(EngineConfig::default()).unwrap());
+    engine.register_provider(Arc::new(MockModelProvider::new("mock")), true);
+    let app = http::router(engine.clone());
+    let boundary = "FORMATBOUNDARY";
+    let text = "김철수 CTO가 Rust 엔진을 설계합니다.".as_bytes();
+
+    for (format, media, marker) in [
+        ("turtle", "text/turtle", "@prefix oa: "),
+        (
+            "graphml",
+            "application/graphml+xml",
+            "<data key=\"g_extraction_strategy\">",
+        ),
+        ("mermaid", "text/vnd.mermaid", "graph LR"),
+    ] {
+        let opts = json!({ "schema_mode": "auto", "output_format": format }).to_string();
+        let mp = build_multipart(boundary, "note.txt", "text/plain", text, Some(&opts));
+        let req = Request::builder()
+            .method("POST")
+            .uri("/v1/ontology/extract")
+            .header(
+                "content-type",
+                format!("multipart/form-data; boundary={boundary}"),
+            )
+            .body(Body::from(mp))
+            .unwrap();
+        let resp = app.clone().oneshot(req).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK, "{format}");
+        let ct = resp.headers()["content-type"].to_str().unwrap().to_string();
+        assert!(ct.starts_with(media), "{format}: {ct}");
+        let body = resp.into_body().collect().await.unwrap().to_bytes();
+        let body = String::from_utf8(body.to_vec()).unwrap();
+        assert!(body.contains(marker), "{format}: {body}");
+    }
+
+    let opts = json!({ "schema_mode": "auto", "output_format": "neo4j_csv" }).to_string();
+    let mp = build_multipart(boundary, "note.txt", "text/plain", text, Some(&opts));
+    let req = Request::builder()
+        .method("POST")
+        .uri("/v1/ontology/extract")
+        .header(
+            "content-type",
+            format!("multipart/form-data; boundary={boundary}"),
+        )
+        .body(Body::from(mp))
+        .unwrap();
+    let resp = app.clone().oneshot(req).await.unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let val: Value =
+        serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert_eq!(val["format"], "neo4j_csv");
+    assert!(val["files"]["nodes.csv"]
+        .as_str()
+        .unwrap()
+        .starts_with("id:ID,:LABEL"));
+    assert!(val["meta"]["extraction_strategy"].is_string());
+
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let incoming = tokio_stream::wrappers::TcpListenerStream::new(listener);
+    let svc = GrpcOntologyService::new(engine).into_server();
+    let server = tokio::spawn(async move {
+        tonic::transport::Server::builder()
+            .add_service(svc)
+            .serve_with_incoming(incoming)
+            .await
+            .unwrap();
+    });
+    let mut client = OntologyServiceClient::connect(format!("http://{addr}"))
+        .await
+        .unwrap();
+    let resp = client
+        .extract_ontology(ExtractOntologyRequest {
+            data: text.to_vec(),
+            filename: "grpc.txt".to_string(),
+            content_type: "text/plain".to_string(),
+            options_json: json!({ "schema_mode": "auto", "output_format": "mermaid" }).to_string(),
+        })
+        .await
+        .unwrap()
+        .into_inner();
+    assert_eq!(resp.output_format, "mermaid");
+    assert_eq!(resp.input_modality, "text");
+    let env: Value = serde_json::from_str(&resp.result_json).unwrap();
+    assert_eq!(env["media_type"], "text/vnd.mermaid");
+    assert!(env["content"]
+        .as_str()
+        .unwrap()
+        .contains("%% meta.extraction_strategy: "));
+    server.abort();
+}

@@ -363,6 +363,30 @@ fn xsd_type(iri: &str) -> Option<&'static str> {
 }
 
 /// Parses an OWL / RDFS ontology in Turtle into a schema.
+/// Every triple of a Turtle document as `(subject, predicate, object)`: IRIs expanded,
+/// blank nodes as `_:<label>`, literals as their text (language tag and datatype
+/// dropped). Fails on what this reader cannot parse (unknown prefix, missing `.`).
+pub fn parse_triples(text: &str) -> Result<Vec<(String, String, String)>, String> {
+    let mut p = Parser {
+        toks: tokenize(text)?,
+        at: 0,
+        prefixes: HashMap::new(),
+        base: String::new(),
+        triples: Vec::new(),
+        blanks: 0,
+    };
+    p.run()?;
+    let show = |t: Term| match t {
+        Term::Iri(i) => i,
+        Term::Blank(b) => format!("_:{b}"),
+        Term::Literal(l) => l,
+    };
+    Ok(p.triples
+        .into_iter()
+        .map(|(s, pr, o)| (show(s), pr, show(o)))
+        .collect())
+}
+
 pub fn schema_from_turtle(text: &str) -> Result<OntologySchema, String> {
     let mut p = Parser {
         toks: tokenize(text)?,
