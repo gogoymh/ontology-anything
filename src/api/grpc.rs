@@ -4,10 +4,13 @@ use tokio::io::AsyncWriteExt;
 use tokio::sync::mpsc;
 use tokio_stream::wrappers::ReceiverStream;
 use tokio_stream::{Stream, StreamExt};
+use tonic::service::interceptor::InterceptedService;
+use tonic::service::Interceptor;
 use tonic::{Request, Response, Status, Streaming};
 use uuid::Uuid;
 
 use crate::api::OntologyEngine;
+use crate::config::ApiToken;
 use crate::error::EngineError;
 use crate::jobs::{remove_spool_file, JobStatus};
 use crate::schema::ExtractionOptions;
@@ -36,6 +39,44 @@ impl GrpcOntologyService {
 
     pub fn into_server(self) -> OntologyServiceServer<Self> {
         OntologyServiceServer::new(self)
+    }
+
+    /// The server with the `[server] api_token` check in front of every call. With no token
+    /// configured, every call passes, as with [`Self::into_server`].
+    pub fn into_authenticated_server(
+        self,
+    ) -> InterceptedService<OntologyServiceServer<Self>, TokenCheck> {
+        let check = TokenCheck(self.engine.config.server.api_token.clone());
+        InterceptedService::new(OntologyServiceServer::new(self), check)
+    }
+}
+
+/// gRPC interceptor that wants `authorization: Bearer <token>` metadata when a token is set.
+#[derive(Clone)]
+pub struct TokenCheck(Option<ApiToken>);
+
+impl TokenCheck {
+    pub fn new(token: Option<ApiToken>) -> Self {
+        Self(token)
+    }
+}
+
+impl Interceptor for TokenCheck {
+    fn call(&mut self, request: Request<()>) -> Result<Request<()>, Status> {
+        let Some(token) = &self.0 else {
+            return Ok(request);
+        };
+        let given = request
+            .metadata()
+            .get("authorization")
+            .and_then(|v| v.to_str().ok());
+        if token.matches_bearer(given) {
+            Ok(request)
+        } else {
+            Err(Status::unauthenticated(
+                "missing or wrong API token; send `authorization: Bearer <token>` metadata",
+            ))
+        }
     }
 }
 

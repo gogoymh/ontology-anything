@@ -1,6 +1,8 @@
 [server]
-http_addr = "0.0.0.0:8080"
-grpc_addr = "0.0.0.0:50051"
+# Loopback by default. Use 0.0.0.0 to accept other machines, and set a token when you do.
+http_addr = "127.0.0.1:8080"
+grpc_addr = "127.0.0.1:50051"
+# api_token = "..."             # or ONTOLOGY_API_TOKEN; clients send `Authorization: Bearer <token>`
 
 [limits]
 sync_max_bytes = 20971520       # 20 MB

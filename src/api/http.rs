@@ -1,5 +1,6 @@
-use axum::extract::{DefaultBodyLimit, Multipart, Path, State};
+use axum::extract::{DefaultBodyLimit, Multipart, Path, Request, State};
 use axum::http::{header, StatusCode};
+use axum::middleware::{self, Next};
 use axum::response::IntoResponse;
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
@@ -14,9 +15,8 @@ use crate::jobs::remove_spool_file;
 use crate::schema::ExtractionOptions;
 
 pub fn router(engine: Arc<OntologyEngine>) -> Router {
-    Router::new()
-        .route("/healthz", get(healthz))
-        .route("/readyz", get(readyz))
+    // Everything except the two probes needs the API token when one is configured.
+    let protected = Router::new()
         .route("/metrics", get(metrics))
         .route("/v1/strategies", get(list_strategies))
         .route("/v1/ontology/extract", post(extract_sync))
@@ -24,8 +24,46 @@ pub fn router(engine: Arc<OntologyEngine>) -> Router {
         .route("/v1/ontology/jobs/{job_id}", get(get_job_status))
         .route("/v1/ontology/jobs/{job_id}", delete(cancel_job))
         .route("/v1/ontology/jobs/{job_id}/result", get(get_job_result))
+        .route_layer(middleware::from_fn_with_state(
+            engine.clone(),
+            require_token,
+        ));
+    Router::new()
+        .route("/healthz", get(healthz))
+        .route("/readyz", get(readyz))
+        .merge(protected)
         .layer(DefaultBodyLimit::disable())
         .with_state(engine)
+}
+
+/// Rejects a request with 401 unless it sends `Authorization: Bearer <token>` matching
+/// `[server] api_token` / `ONTOLOGY_API_TOKEN`. With no token configured, every request passes.
+async fn require_token(
+    State(engine): State<Arc<OntologyEngine>>,
+    req: Request,
+    next: Next,
+) -> axum::response::Response {
+    let Some(token) = engine.config.server.api_token.as_ref() else {
+        return next.run(req).await;
+    };
+    let given = req
+        .headers()
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok());
+    if token.matches_bearer(given) {
+        return next.run(req).await;
+    }
+    (
+        StatusCode::UNAUTHORIZED,
+        [(header::WWW_AUTHENTICATE, "Bearer")],
+        Json(json!({
+            "error": {
+                "code": "unauthorized",
+                "message": "missing or wrong API token; send `Authorization: Bearer <token>`"
+            }
+        })),
+    )
+        .into_response()
 }
 
 async fn healthz() -> impl IntoResponse {

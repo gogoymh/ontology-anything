@@ -13,7 +13,7 @@ use ontology_engine::api::grpc::GrpcOntologyService;
 use ontology_engine::api::http;
 use ontology_engine::api::OntologyEngine;
 use ontology_engine::cli;
-use ontology_engine::config::EngineConfig;
+use ontology_engine::config::{is_loopback_addr, EngineConfig};
 use ontology_engine::pipeline::plugin::{looks_like_path, PluginStrategyConfig};
 use ontology_engine::provider::offline::OfflineProvider;
 use ontology_engine::schema::{
@@ -421,12 +421,23 @@ async fn serve() -> AnyResult<ExitCode> {
     let config = EngineConfig::from_env_or_file()?;
     let http_addr: SocketAddr = config.server.http_addr.parse()?;
     let grpc_addr: SocketAddr = config.server.grpc_addr.parse()?;
+    if config.server.api_token.is_none() {
+        for (name, addr) in [("HTTP", http_addr), ("gRPC", grpc_addr)] {
+            if !is_loopback_addr(&addr) {
+                warn!(
+                    %addr,
+                    "{name} accepts connections from other machines with no API token: anyone \
+                     who can reach it can run jobs on your model key. Set ONTOLOGY_API_TOKEN."
+                );
+            }
+        }
+    }
 
     let engine = Arc::new(OntologyEngine::new(config)?);
     let _reaper = engine.spawn_ttl_reaper(60);
 
     let http_router = http::router(engine.clone());
-    let grpc_service = GrpcOntologyService::new(engine.clone()).into_server();
+    let grpc_service = GrpcOntologyService::new(engine.clone()).into_authenticated_server();
 
     let http_listener = tokio::net::TcpListener::bind(http_addr).await?;
     info!(%http_addr, "HTTP REST server listening");
