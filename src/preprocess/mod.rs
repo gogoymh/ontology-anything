@@ -174,7 +174,7 @@ fn modality_from_mime(mime: &str) -> Option<Modality> {
     }
 }
 
-/// PDF, OOXML (DOCX/PPTX/XLSX), HWP/HWPX, EPUB and e-mail. A document is text-modality input
+/// PDF, OOXML (DOCX/PPTX/XLSX), legacy Office (DOC/XLS/PPT/MSG), HWP/HWPX, EPUB and e-mail. A document is text-modality input
 /// with its own MIME type; [`preprocess_parts`] converts it. An e-mail is only sniffed
 /// when the caller did not claim a text type, so plain notes that open with
 /// `Subject:` stay text.
@@ -355,6 +355,11 @@ impl LocatedInput {
 pub struct Prebuilt {
     pub entities: Vec<crate::ir::Entity>,
     pub relations: Vec<crate::ir::Relation>,
+    /// The schema the facts were read with, when it was induced from the input itself
+    /// (tables read without a model); the result carries it in place of an empty one.
+    pub schema: Option<crate::schema::OntologySchema>,
+    /// Notes for `meta.warnings` that do not make the result partial.
+    pub notes: Vec<String>,
 }
 
 /// Detects the input and preprocesses it into one or more parts.

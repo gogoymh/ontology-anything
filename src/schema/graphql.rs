@@ -487,8 +487,10 @@ impl Parser {
                 let val = self.expect_name(&format!("enum `{name}` value"))?;
                 let vdirs = self.parse_directives()?;
                 for d in vdirs {
-                    self.unread
-                        .add("directive", format!("@{} on enum value {name}.{val}", d.name));
+                    self.unread.add(
+                        "directive",
+                        format!("@{} on enum value {name}.{val}", d.name),
+                    );
                 }
                 values.push(val);
             }
@@ -670,8 +672,10 @@ pub fn schema_from_graphql_with_warnings(
         // Implements: first parent -> subclass_of, additional parents -> warning.
         let subclass_of = obj.implements.first().cloned();
         for extra in obj.implements.iter().skip(1) {
-            p.unread
-                .add("multiple implements", format!("{} implements {extra}", obj.name));
+            p.unread.add(
+                "multiple implements",
+                format!("{} implements {extra}", obj.name),
+            );
         }
 
         // Type-level directives: `@key(fields: "a b")` adds keys; other directives warn.
@@ -734,6 +738,10 @@ pub fn schema_from_graphql_with_warnings(
                     iri_source: None,
                     same_as: Vec::new(),
                     subclass_of: None,
+                    disjoint_with: Vec::new(),
+                    key_columns: Vec::new(),
+                    key_name: None,
+                    label: None,
                 });
                 if field.ty.is_non_null {
                     constraints.push(SchemaConstraint {
@@ -795,6 +803,9 @@ pub fn schema_from_graphql_with_warnings(
             same_as: Vec::new(),
             subclass_of,
             disjoint_with: Vec::new(),
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
         });
     }
 
@@ -818,6 +829,9 @@ pub fn schema_from_graphql_with_warnings(
                 same_as: Vec::new(),
                 subclass_of: None,
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             });
         }
         for member in &u.members {
@@ -828,7 +842,10 @@ pub fn schema_from_graphql_with_warnings(
                     Some(existing) => {
                         p.unread.add(
                             "union member parent conflict",
-                            format!("{member} already subclass_of {existing}, skipped union {}", u.name),
+                            format!(
+                                "{member} already subclass_of {existing}, skipped union {}",
+                                u.name
+                            ),
                         );
                     }
                 }

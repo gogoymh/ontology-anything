@@ -94,7 +94,7 @@ fn v3_opts(schema: OntologySchema, fmt: OutputFormat) -> ExtractionOptions {
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
         check_direction: false,
-            ..Default::default()
+        ..Default::default()
     }
 }
 
@@ -240,6 +240,9 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
             EntityTypeDef {
                 iri: None,
@@ -252,6 +255,9 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
         ],
         relation_types: vec![RelationTypeDef {
@@ -259,12 +265,16 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
             iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
+            disjoint_with: Vec::new(),
             name: "DESIGNS".into(),
             description: None,
             source: "Person".into(),
             target: "Project".into(),
             properties: BTreeMap::new(),
             cardinality: None,
+            key_columns: Vec::new(),
+            key_name: None,
+            label: None,
         }],
         constraints: vec![],
     };

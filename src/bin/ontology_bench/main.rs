@@ -336,6 +336,9 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
             EntityTypeDef {
                 iri: None,
@@ -348,6 +351,9 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
         ],
         relation_types: vec![RelationTypeDef {
@@ -355,12 +361,16 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
+            disjoint_with: Vec::new(),
             name: "DESIGNS".to_string(),
             description: None,
             source: "Person".to_string(),
             target: "Project".to_string(),
             properties: BTreeMap::new(),
             cardinality: None,
+            key_columns: Vec::new(),
+            key_name: None,
+            label: None,
         }],
         constraints: vec![],
     };
@@ -439,6 +449,8 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
 
         entities.push(Entity {
             lineage: Default::default(),
+            status: None,
+            retracted_reason: None,
             id,
             entity_type: etype,
             properties: props,
@@ -464,6 +476,8 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
     for i in 0..person_ids.len().min(project_ids.len()) {
         relations.push(Relation {
             lineage: Default::default(),
+            status: None,
+            retracted_reason: None,
             id: format!("raw_r_{i}"),
             relation_type: "DESIGNS".to_string(),
             source_id: person_ids[i].clone(),
@@ -1082,7 +1096,7 @@ async fn run_sample_bench() {
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
         check_direction: false,
-            ..Default::default()
+        ..Default::default()
     };
     let inc_pre_cfg = PreprocessingConfig {
         text_chunk_chars: 4000,
@@ -1400,7 +1414,7 @@ async fn run_sample_bench() {
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
         check_direction: false,
-            ..Default::default()
+        ..Default::default()
     };
     let mut mem_opts_v3 = mem_opts_v2.clone();
     mem_opts_v3.extraction_strategy = "grounded_v3".to_string();

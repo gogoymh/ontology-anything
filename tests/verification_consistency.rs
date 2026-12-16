@@ -116,6 +116,8 @@ fn mk_ent(id: &str, ty: &str, name: Option<&str>, extra: Value) -> Entity {
         provenance: vec![p],
         confidence: Some(0.95),
         lineage: None,
+        status: None,
+        retracted_reason: None,
     }
 }
 
@@ -137,6 +139,8 @@ fn mk_rel(id: &str, ty: &str, src: &str, dst: &str, ev: &str) -> Relation {
         provenance: vec![p1, p2],
         confidence: Some(0.9),
         lineage: None,
+        status: None,
+        retracted_reason: None,
     }
 }
 
@@ -226,7 +230,11 @@ async fn zip_archive_applies_l3_cross_source_verification_with_hold_reject_warn(
         "only cross-file relation should survive L3+Hold: {triples_hold:?}"
     );
     let held = res_hold["held"].as_array().expect("held array");
-    assert_eq!(held.len(), 2, "two single-file relations should be held: {held:?}");
+    assert_eq!(
+        held.len(),
+        2,
+        "two single-file relations should be held: {held:?}"
+    );
     for h in held {
         assert_eq!(h["kind"], "relation");
         assert_eq!(h["reason"], "low_agreement");
@@ -258,15 +266,16 @@ async fn zip_archive_applies_l3_cross_source_verification_with_hold_reject_warn(
         res_reject
             .get("held")
             .and_then(Value::as_array)
-            .map_or(true, Vec::is_empty),
+            .is_none_or(Vec::is_empty),
         "L3+Reject should not put rejected relations in held: {}",
         res_reject
     );
     let warnings = res_reject["meta"]["warnings"].as_array().unwrap();
     assert!(
-        warnings
-            .iter()
-            .any(|w| w.as_str().unwrap_or("").contains("[L3][single_source_only][reject]")),
+        warnings.iter().any(|w| w
+            .as_str()
+            .unwrap_or("")
+            .contains("[L3][single_source_only][reject]")),
         "expected L3 reject warning: {warnings:?}"
     );
 
@@ -289,9 +298,10 @@ async fn zip_archive_applies_l3_cross_source_verification_with_hold_reject_warn(
     assert_eq!(rel_triples(&res_warn).len(), 3);
     let warn_msgs = res_warn["meta"]["warnings"].as_array().unwrap();
     assert!(
-        warn_msgs
-            .iter()
-            .any(|w| w.as_str().unwrap_or("").contains("[L3][single_source_only][warn]")),
+        warn_msgs.iter().any(|w| w
+            .as_str()
+            .unwrap_or("")
+            .contains("[L3][single_source_only][warn]")),
         "expected L3 warn diagnostic: {warn_msgs:?}"
     );
 }
@@ -315,7 +325,10 @@ async fn deterministic_source_code_input_applies_layered_verification() {
         .await
         .expect("baseline python extract");
     let base_rel_count = baseline["relations"].as_array().unwrap().len();
-    assert!(base_rel_count > 0, "expected deterministic relations from app.py");
+    assert!(
+        base_rel_count > 0,
+        "expected deterministic relations from app.py"
+    );
 
     // With L3 + Hold on single file, single-source relations are held (proving non-plain deterministic path runs apply_verification).
     let verified = engine
@@ -377,33 +390,78 @@ fn l4_entity_violations_and_dangling_edges_enforced_across_policies_and_formats(
     }))
     .unwrap();
 
-    let source = "Alice works for Acme. Bob works for Acme. Ghost works for Acme. Acme works for Acme.";
+    let source =
+        "Alice works for Acme. Bob works for Acme. Ghost works for Acme. Acme works for Acme.";
 
     let base_ir = || {
         mk_ir(
             schema.clone(),
             vec![
                 // Valid Person
-                mk_ent("p_ok", "Person", Some("Alice"), json!({"email": "alice@example.com", "age": 30})),
+                mk_ent(
+                    "p_ok",
+                    "Person",
+                    Some("Alice"),
+                    json!({"email": "alice@example.com", "age": 30}),
+                ),
                 // Valid Organization
                 mk_ent("o_ok", "Organization", Some("Acme"), json!({})),
                 // DISJOINT_TYPE_CONFLICT: Organization named "Alice" conflicts with Person "Alice"
                 mk_ent("o_disjoint", "Organization", Some("Alice"), json!({})),
                 // CONSTRAINT_UNIQUE: duplicate email "alice@example.com"
-                mk_ent("p_dup", "Person", Some("Bob"), json!({"email": "alice@example.com", "age": 40})),
+                mk_ent(
+                    "p_dup",
+                    "Person",
+                    Some("Bob"),
+                    json!({"email": "alice@example.com", "age": 40}),
+                ),
                 // CONSTRAINT_RANGE: age 999 > 120
-                mk_ent("p_range", "Person", Some("Carol"), json!({"email": "carol@example.com", "age": 999})),
+                mk_ent(
+                    "p_range",
+                    "Person",
+                    Some("Carol"),
+                    json!({"email": "carol@example.com", "age": 999}),
+                ),
                 // MISSING_REQUIRED_PROPERTY: missing required "name"
-                mk_ent("p_noname", "Person", None, json!({"email": "ghost@example.com", "age": 25})),
+                mk_ent(
+                    "p_noname",
+                    "Person",
+                    None,
+                    json!({"email": "ghost@example.com", "age": 25}),
+                ),
             ],
             vec![
                 // Valid relation between valid entities
                 mk_rel("r_ok", "WORKS_FOR", "p_ok", "o_ok", "Alice works for Acme."),
                 // Relations referencing violating entities (must become dangling and be held/rejected)
-                mk_rel("r_to_disjoint", "WORKS_FOR", "p_ok", "o_disjoint", "Alice works for Acme."),
-                mk_rel("r_from_dup", "WORKS_FOR", "p_dup", "o_ok", "Bob works for Acme."),
-                mk_rel("r_from_range", "WORKS_FOR", "p_range", "o_ok", "Carol works for Acme."),
-                mk_rel("r_from_noname", "WORKS_FOR", "p_noname", "o_ok", "Ghost works for Acme."),
+                mk_rel(
+                    "r_to_disjoint",
+                    "WORKS_FOR",
+                    "p_ok",
+                    "o_disjoint",
+                    "Alice works for Acme.",
+                ),
+                mk_rel(
+                    "r_from_dup",
+                    "WORKS_FOR",
+                    "p_dup",
+                    "o_ok",
+                    "Bob works for Acme.",
+                ),
+                mk_rel(
+                    "r_from_range",
+                    "WORKS_FOR",
+                    "p_range",
+                    "o_ok",
+                    "Carol works for Acme.",
+                ),
+                mk_rel(
+                    "r_from_noname",
+                    "WORKS_FOR",
+                    "p_noname",
+                    "o_ok",
+                    "Ghost works for Acme.",
+                ),
             ],
         )
     };
@@ -531,6 +589,152 @@ fn l4_entity_violations_and_dangling_edges_enforced_across_policies_and_formats(
         .any(|w| w.contains("[L4][logical_violation][warn]")));
 }
 
+/// L4 with `asymmetric`, relation `disjoint_with` (direct and inherited) and
+/// `property_chain` rules: every conflicting relation is held, a past/current pair in
+/// opposite directions is kept, and the chain never adds an edge of its own.
+#[test]
+fn l4_relation_disjointness_asymmetry_and_property_chains_are_enforced() {
+    let schema: OntologySchema = serde_json::from_value(json!({
+        "entity_types": [
+            {"name": "Person", "keys": ["name"], "properties": {"name": {"type": "string"}}}
+        ],
+        "relation_types": [
+            {"name": "HAS_PARENT", "source": "Person", "target": "Person", "disjoint_with": ["HAS_SPOUSE"]},
+            {"name": "HAS_MOTHER", "source": "Person", "target": "Person", "subclass_of": "HAS_PARENT"},
+            {"name": "HAS_SPOUSE", "source": "Person", "target": "Person"},
+            {"name": "HAS_WIFE", "source": "Person", "target": "Person", "subclass_of": "HAS_SPOUSE"},
+            {"name": "HAS_BROTHER", "source": "Person", "target": "Person"},
+            {"name": "HAS_UNCLE", "source": "Person", "target": "Person", "disjoint_with": ["HAS_FATHER_IN_LAW"]},
+            {"name": "HAS_FATHER_IN_LAW", "source": "Person", "target": "Person"}
+        ],
+        "constraints": [
+            {"kind": "asymmetric", "target": "HAS_PARENT"},
+            {"kind": "irreflexive", "target": "HAS_UNCLE"},
+            {"kind": "property_chain", "target": "HAS_UNCLE", "params": {"chain": ["HAS_PARENT", "HAS_BROTHER"]}}
+        ]
+    }))
+    .unwrap();
+    schema.validate().unwrap();
+
+    let names = [
+        "Ann", "Ben", "Cal", "Dee", "Eve", "Fay", "Gus", "Hal", "Ivy", "Jon", "Kim", "Lou", "Max",
+        "Ned",
+    ];
+    let ents: Vec<Entity> = names
+        .iter()
+        .map(|n| mk_ent(&n.to_lowercase(), "Person", Some(n), json!({})))
+        .collect();
+    let rel = |id: &str, ty: &str, s: &str, t: &str, props: Value| {
+        let cap = |x: &str| {
+            names
+                .iter()
+                .find(|n| n.to_lowercase() == x)
+                .unwrap()
+                .to_string()
+        };
+        let mut r = mk_rel(id, ty, s, t, &format!("{} and {}", cap(s), cap(t)));
+        r.properties = serde_json::from_value(props).unwrap();
+        r
+    };
+    let rels = vec![
+        // Direct disjointness on the same ends.
+        rel("r_parent", "HAS_PARENT", "ann", "ben", json!({})),
+        rel("r_spouse", "HAS_SPOUSE", "ann", "ben", json!({})),
+        // Inherited: HAS_MOTHER under HAS_PARENT, HAS_WIFE under HAS_SPOUSE.
+        rel("r_mother", "HAS_MOTHER", "cal", "dee", json!({})),
+        rel("r_wife", "HAS_WIFE", "cal", "dee", json!({})),
+        // Asymmetric both ways, but one ended before the other began: kept.
+        rel(
+            "r_past",
+            "HAS_PARENT",
+            "eve",
+            "fay",
+            json!({"valid_until": "2000"}),
+        ),
+        rel(
+            "r_now",
+            "HAS_PARENT",
+            "fay",
+            "eve",
+            json!({"valid_from": "2001"}),
+        ),
+        // Chain + disjoint: Gus -parent-> Hal -brother-> Ivy implies HAS_UNCLE(Gus, Ivy).
+        rel("r_c1", "HAS_PARENT", "gus", "hal", json!({})),
+        rel("r_c2", "HAS_BROTHER", "hal", "ivy", json!({})),
+        rel("r_in_law", "HAS_FATHER_IN_LAW", "gus", "ivy", json!({})),
+        // Chain + irreflexive: Jon -parent-> Kim -brother-> Jon implies HAS_UNCLE(Jon, Jon).
+        rel("r_l1", "HAS_PARENT", "jon", "kim", json!({})),
+        rel("r_l2", "HAS_BROTHER", "kim", "jon", json!({})),
+        // Clean chain: Lou -parent-> Max -brother-> Ned.
+        rel("r_ok1", "HAS_PARENT", "lou", "max", json!({})),
+        rel("r_ok2", "HAS_BROTHER", "max", "ned", json!({})),
+    ];
+    let source = names.join(" ");
+    let mut ir = mk_ir(schema.clone(), ents, rels);
+    let before = ir.relations.len();
+    let rep = apply_verification(
+        &mut ir,
+        Some(&schema),
+        &source,
+        VerificationLevel::L4,
+        VerificationPolicy::Hold,
+    );
+    let mut kept: Vec<&str> = ir.relations.iter().map(|r| r.id.as_str()).collect();
+    kept.sort_unstable();
+    assert_eq!(
+        kept,
+        ["r_c1", "r_c2", "r_l1", "r_mother", "r_now", "r_ok1", "r_ok2", "r_parent", "r_past"],
+        "{:#?}",
+        ir.held
+    );
+    assert_eq!(rep.held, before - kept.len());
+    let msg = |ty: &str| -> String {
+        ir.held
+            .iter()
+            .find(|h| h.fact_type == ty)
+            .and_then(|h| h.detail.as_ref())
+            .map(|d| d["message"].as_str().unwrap_or("").to_string())
+            .unwrap_or_else(|| panic!("{ty} not held: {:#?}", ir.held))
+    };
+    assert!(msg("HAS_SPOUSE").starts_with("DISJOINT_RELATION_CONFLICT"));
+    assert!(msg("HAS_WIFE").starts_with("DISJOINT_RELATION_CONFLICT"));
+    assert!(msg("HAS_FATHER_IN_LAW").starts_with("DISJOINT_RELATION_CONFLICT"));
+    assert!(msg("HAS_BROTHER").starts_with("CONSTRAINT_PROPERTY_CHAIN"));
+    assert!(ir
+        .held
+        .iter()
+        .all(|h| h.reason == HeldReason::SchemaViolation));
+    // No implied HAS_UNCLE edge was written into the output.
+    assert!(!ir.relations.iter().any(|r| r.relation_type == "HAS_UNCLE"));
+
+    // An asymmetric relation stated both ways at once, or looping, is held too.
+    let mut ir = mk_ir(
+        schema.clone(),
+        vec![
+            mk_ent("ann", "Person", Some("Ann"), json!({})),
+            mk_ent("ben", "Person", Some("Ben"), json!({})),
+        ],
+        vec![
+            rel("r_ab", "HAS_PARENT", "ann", "ben", json!({})),
+            rel("r_ba", "HAS_MOTHER", "ben", "ann", json!({})),
+            rel("r_aa", "HAS_MOTHER", "ann", "ann", json!({})),
+        ],
+    );
+    let rep = apply_verification(
+        &mut ir,
+        Some(&schema),
+        "Ann Ben",
+        VerificationLevel::L4,
+        VerificationPolicy::Hold,
+    );
+    assert!(
+        ir.relations.iter().all(|r| r.id == "r_ab"),
+        "{:#?}",
+        ir.relations
+    );
+    assert_eq!(rep.held, 2, "{:#?}", ir.held);
+}
+
 // ===========================================================================
 // 3. BLAKE3 cache key isolation
 // ===========================================================================
@@ -565,7 +769,12 @@ async fn blake3_cache_key_isolates_verification_execution_prompt_and_source_meta
     let mut opts_l3 = base_opts();
     opts_l3.verification_level = Some(VerificationLevel::L3);
     let r_l3 = engine
-        .extract_sync(csv, "team.csv".into(), Some("text/csv".into()), opts_l3.clone())
+        .extract_sync(
+            csv,
+            "team.csv".into(),
+            Some("text/csv".into()),
+            opts_l3.clone(),
+        )
         .await
         .unwrap();
     assert_eq!(r_l3["meta"]["cache_hit"], false);
@@ -573,7 +782,12 @@ async fn blake3_cache_key_isolates_verification_execution_prompt_and_source_meta
     assert_eq!(r_l3["held"].as_array().unwrap().len(), 1);
 
     let r_l3_hit = engine
-        .extract_sync(csv, "team.csv".into(), Some("text/csv".into()), opts_l3.clone())
+        .extract_sync(
+            csv,
+            "team.csv".into(),
+            Some("text/csv".into()),
+            opts_l3.clone(),
+        )
         .await
         .unwrap();
     assert_eq!(r_l3_hit["meta"]["cache_hit"], true);
@@ -595,12 +809,17 @@ async fn blake3_cache_key_isolates_verification_execution_prompt_and_source_meta
     assert!(r_reject
         .get("held")
         .and_then(Value::as_array)
-        .map_or(true, Vec::is_empty));
+        .is_none_or(Vec::is_empty));
 
     let mut opts_l3_warn = opts_l3.clone();
     opts_l3_warn.verification_policy = Some(VerificationPolicy::Warn);
     let r_warn = engine
-        .extract_sync(csv, "team.csv".into(), Some("text/csv".into()), opts_l3_warn)
+        .extract_sync(
+            csv,
+            "team.csv".into(),
+            Some("text/csv".into()),
+            opts_l3_warn,
+        )
         .await
         .unwrap();
     assert_eq!(r_warn["meta"]["cache_hit"], false);
@@ -628,7 +847,12 @@ async fn blake3_cache_key_isolates_verification_execution_prompt_and_source_meta
     let mut opts_verified = base_opts();
     opts_verified.execution_mode = Some(ExecutionMode::Verified);
     let r_verified = engine
-        .extract_sync(csv, "team.csv".into(), Some("text/csv".into()), opts_verified)
+        .extract_sync(
+            csv,
+            "team.csv".into(),
+            Some("text/csv".into()),
+            opts_verified,
+        )
         .await
         .unwrap();
     assert_eq!(r_verified["meta"]["cache_hit"], false);
@@ -845,7 +1069,11 @@ fn cli_flags_and_merge_folder_apply_post_merge_l3_verification() {
         "only cross-file relation should remain after --merge L3+Hold: {merged_doc}"
     );
     let held = merged_doc["held"].as_array().expect("held array");
-    assert_eq!(held.len(), 2, "two single-file relations should be held: {held:?}");
+    assert_eq!(
+        held.len(),
+        2,
+        "two single-file relations should be held: {held:?}"
+    );
     for h in held {
         assert_eq!(h["reason"], "low_agreement");
         assert_eq!(h["detail"]["level"], "L3");
@@ -882,5 +1110,5 @@ fn cli_flags_and_merge_folder_apply_post_merge_l3_verification() {
     assert!(reject_doc
         .get("held")
         .and_then(Value::as_array)
-        .map_or(true, Vec::is_empty));
+        .is_none_or(Vec::is_empty));
 }
