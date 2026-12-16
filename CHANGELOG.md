@@ -14,6 +14,7 @@ All notable changes to this project are listed here. The format follows
 - Schema files that name a class or property the same way in two vocabularies (`org:Organization` and `foaf:Organization`) or give `owl:Thing` as a domain or range now load: the first name wins and the other IRI becomes its `same_as`, and `owl:Thing` reads as any type.
 
 ### Fixed
+- Five RustSec advisories in the crates that parse untrusted DOCX, ODT, XML and JSON input are closed: `quick-xml` 0.38 -> 0.41 fixes RUSTSEC-2026-0194 (quadratic time on duplicate-attribute checks) and RUSTSEC-2026-0195, and `serde_json` 1.0.154 -> 1.0.157 fixes RUSTSEC-2026-0650 (a stack overflow on untrusted JSON that aborted the whole `serve` process), RUSTSEC-2026-0649 and RUSTSEC-2026-0659. XML attribute values now follow the XML 1.0 normalization rule: a raw tab, newline or carriage return inside an attribute value becomes a space, where quick-xml 0.38's `unescape_value` kept it.
 - `scripts/release.sh` finishes a pre-release (`0.2.0-rc.1`): the `oa-convert` requirement pins the full pre-release version, which Cargo's `^0.2` never matched, and a run that fails before the release commit restores every file it edited.
 - Kotlin, Swift and C# code: a class declared without `{` or `;` (Kotlin `class User(val name: String)`) no longer takes the parent of the next declaration as its own.
 
