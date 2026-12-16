@@ -124,6 +124,6 @@ When you quote a fact to the user, cite its provenance so they can check the sou
 
 ## Setup
 
-- Install: `cargo install --git https://github.com/gogoymh/ontology-anything --tag vX.Y.Z` (a release tag, or `--rev <commit>`; without one you get whatever is on `main`)
+- Install: `cargo install --git https://github.com/gogoymh/ontology-anything --tag v0.1.0`. Check https://github.com/gogoymh/ontology-anything/releases for a newer tag. Without `--tag` (or `--rev <commit>`) you get whatever is on `main`.
 - Model calls need `OPENROUTER_API_KEY`. Video needs `ffmpeg` on `PATH`.
-- For many files or a long-running service, `ontology-anything serve` starts the HTTP (:8080) and gRPC (:50051) API. Do not make it reachable from other machines unless the user asks; anyone who can reach it can run jobs on their model key.
+- For many files or a long-running service, start the HTTP (:8080) and gRPC (:50051) API on loopback: `ONTOLOGY_HTTP_ADDR=127.0.0.1:8080 ONTOLOGY_GRPC_ADDR=127.0.0.1:50051 ontology-anything serve`. Plain `serve` in v0.1.0 listens on every interface. Do not make it reachable from other machines unless the user asks; anyone who can reach it can run jobs on their model key.
