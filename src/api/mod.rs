@@ -22,7 +22,7 @@ use crate::preprocess::preprocess_parts_named;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
 use crate::schema::ExtractionOptions;
-use crate::serializer::serialize_ir_bytes_consuming_with;
+use crate::serializer::serialize_ir_bytes_consuming_with_options;
 
 pub struct OntologyEngine {
     pub config: EngineConfig,
@@ -49,6 +49,7 @@ impl OntologyEngine {
         let metrics = Arc::new(EngineMetrics::default());
         let jobs = Arc::new(JobManager::new(
             config.limits.max_concurrent_jobs,
+            config.limits.max_queued_jobs,
             config.limits.job_ttl_secs,
             None,
         )?);
@@ -154,6 +155,24 @@ impl OntologyEngine {
         content_type: Option<String>,
         options: ExtractionOptions,
     ) -> Result<Bytes> {
+        self.extract_sync_json_bytes(
+            Bytes::copy_from_slice(data),
+            filename,
+            content_type,
+            options,
+        )
+        .await
+    }
+
+    /// Zero-copy variant of [`Self::extract_sync_json`] for callers that already own
+    /// the uploaded payload buffer.
+    pub async fn extract_sync_json_bytes(
+        self: &Arc<Self>,
+        data: Bytes,
+        filename: String,
+        content_type: Option<String>,
+        options: ExtractionOptions,
+    ) -> Result<Bytes> {
         let started = Instant::now();
 
         // Concurrency backpressure (fail fast with 429 when saturated)
@@ -184,7 +203,7 @@ impl OntologyEngine {
 
     async fn extract_internal(
         self: &Arc<Self>,
-        data: &[u8],
+        data: Bytes,
         filename: String,
         content_type: Option<String>,
         options: ExtractionOptions,
@@ -206,10 +225,10 @@ impl OntologyEngine {
         // Fast magic-byte modality detection before heavy CPU/ffmpeg preprocessing
         // so BLAKE3 cache hits skip image resizing and video decoding entirely.
         let (detected_modality, detected_mime) =
-            crate::preprocess::detect_modality(data, content_type.as_deref())?;
+            crate::preprocess::detect_modality(&data, content_type.as_deref())?;
 
         // Compute BLAKE3 cache key
-        let content_hash = ContentCache::hash_bytes(data);
+        let content_hash = ContentCache::hash_bytes(&data);
         let schema_hash = options
             .ontology_schema
             .as_ref()
@@ -291,6 +310,14 @@ impl OntologyEngine {
             model_key.push_str("+uri=");
             model_key.push_str(&ContentCache::hash_bytes(uri.as_bytes()));
         }
+        if let Some(on_conflict) = options.on_conflict {
+            model_key.push_str("+on_conflict=");
+            model_key.push_str(on_conflict.as_str());
+        }
+        if let Some(create_missing_refs) = options.create_missing_refs {
+            model_key.push_str("+create_missing_refs=");
+            model_key.push_str(if create_missing_refs { "true" } else { "false" });
+        }
 
         let cache_key = ContentCache::compute_key(
             &content_hash,
@@ -302,7 +329,18 @@ impl OntologyEngine {
             options.output_format,
         );
 
-        if let Some(cached) = self.cache.get(&cache_key) {
+        // A loss report is kept beside the result under its own key, so asking for one
+        // changes neither the cached bytes nor their key; without it the run is redone.
+        let cached_report = if options.loss_report {
+            self.cache.get(&loss_report_key(&cache_key))
+        } else {
+            None
+        };
+        if let Some(cached) = self
+            .cache
+            .get(&cache_key)
+            .filter(|_| !options.loss_report || cached_report.is_some())
+        {
             self.metrics.record_cache_hit();
             let mut v: Value = serde_json::from_slice(&cached).map_err(|e| {
                 EngineError::Internal(format!("cached result is not valid JSON: {e}"))
@@ -311,23 +349,32 @@ impl OntologyEngine {
                 meta.insert("cache_hit".to_string(), Value::Bool(true));
                 meta.insert("elapsed_ms".to_string(), Value::from(0u64));
             }
+            if let Some(report) = cached_report.and_then(|r| serde_json::from_slice(&r).ok()) {
+                info!(
+                    format = options.output_format.as_str(),
+                    "loss report served from the cache"
+                );
+                attach_loss_report(&mut v, report);
+            }
             return Ok(Bytes::from(serde_json::to_vec(&v).unwrap_or_default()));
         }
         self.metrics.record_cache_miss();
 
         // Preprocess on blocking pool (CPU bound: image resize, ffmpeg, WAV split, UTF-8
-        // check, document conversion). A document may come back as several parts.
+        // check, document conversion). Move `data` in without copying and drop it right
+        // after preprocessing so the raw upload buffer is freed before model calls.
         let cfg_pre = self.config.preprocessing.clone();
-        let data_owned = data.to_vec();
         let ct_owned = content_type.clone();
         let name_owned = filename.clone();
         let parts = tokio::task::spawn_blocking(move || {
-            preprocess_parts_named(
-                &data_owned,
+            let res = preprocess_parts_named(
+                &data,
                 ct_owned.as_deref(),
                 Some(name_owned.as_str()).filter(|n| !n.is_empty()),
                 &cfg_pre,
-            )
+            );
+            drop(data);
+            res
         })
         .await
         .map_err(|e| EngineError::Internal(format!("preprocess task panicked: {e}")))??;
@@ -343,6 +390,103 @@ impl OntologyEngine {
             }
         }
 
+        // Tables read without a model when there is no schema and no model to induce one:
+        // offline at once; online when the model call fails (no key, no network).
+        let mut parts = parts;
+        let tables = options.ontology_schema.is_none()
+            && options.schema_mode == crate::schema::SchemaMode::Auto
+            && crate::schema::table_induce::table_only(&parts);
+        if tables && provider.name() == crate::provider::offline::OFFLINE_PROVIDER {
+            info!(file = %filename, "offline: table or nested-document schema induced without a model");
+            crate::schema::table_induce::induce_parts(&mut parts, &filename, None);
+            return self
+                .run_parts(
+                    parts,
+                    options,
+                    provider,
+                    strategy,
+                    verifier,
+                    filename,
+                    content_hash,
+                    cache_key,
+                )
+                .await;
+        }
+        // Offline with a schema: nested documents (JSON, YAML, TOML, XML) are read as a
+        // tree without a model and fitted to the schema (`strict` holds what does not fit,
+        // `hybrid` proposes it), as tables and code already are.
+        if !tables
+            && options.ontology_schema.is_some()
+            && provider.name() == crate::provider::offline::OFFLINE_PROVIDER
+            && parts.iter().any(crate::schema::tree_induce::is_nested_part)
+            && crate::schema::table_induce::table_only(&parts)
+        {
+            info!(file = %filename, "offline: nested document read without a model and fitted to the schema");
+            crate::schema::table_induce::induce_parts(&mut parts, &filename, None);
+            return self
+                .run_parts(
+                    parts,
+                    options,
+                    provider,
+                    strategy,
+                    verifier,
+                    filename,
+                    content_hash,
+                    cache_key,
+                )
+                .await;
+        }
+        let backup = tables.then(|| parts.clone());
+        let res = self
+            .run_parts(
+                parts,
+                options.clone(),
+                provider.clone(),
+                strategy.clone(),
+                verifier.clone(),
+                filename.clone(),
+                content_hash.clone(),
+                cache_key,
+            )
+            .await;
+        match (res, backup) {
+            (Err(EngineError::Provider(e)), Some(mut parts)) => {
+                warn!(file = %filename, error = %e, "model unavailable; table schema induced without a model");
+                let note = format!(
+                    "the model could not be reached ({e}), so the table schema was induced without a model"
+                );
+                crate::schema::table_induce::induce_parts(&mut parts, &filename, Some(note));
+                // Not cached: the next run with a reachable model should use it.
+                self.run_parts(
+                    parts,
+                    options,
+                    provider,
+                    strategy,
+                    verifier,
+                    filename,
+                    content_hash,
+                    String::new(),
+                )
+                .await
+            }
+            (res, _) => res,
+        }
+    }
+
+    /// Runs the strategy over preprocessed parts and serializes the result. An empty
+    /// `cache_key` keeps the result out of the cache.
+    #[allow(clippy::too_many_arguments)]
+    async fn run_parts(
+        self: &Arc<Self>,
+        parts: Vec<crate::preprocess::LocatedInput>,
+        options: ExtractionOptions,
+        provider: Arc<dyn ModelProvider>,
+        strategy: Arc<dyn ExtractionStrategy>,
+        verifier: Arc<dyn Verifier>,
+        filename: String,
+        content_hash: String,
+        cache_key: String,
+    ) -> Result<Bytes> {
         let watch = Arc::new(crate::provider::TruncationWatch::new(provider));
         let ctx = PipelineContext {
             provider: watch.clone(),
@@ -382,39 +526,46 @@ impl OntologyEngine {
             let part = parts.into_iter().next().unwrap();
             let diagram = crate::pipeline::diagram::context_for(&ctx, &part.input);
             let ctx = diagram.as_ref().unwrap_or(&ctx);
-            let direct = strategy
-                .extract_json_direct(&part.input, &options, ctx)
-                .await?;
-            // A strategy's own JSON is a property graph; lineage, the verifier and the
-            // output formats need it back as an IR.
-            let ir = match direct {
-                Some(direct_json) => {
-                    match serde_json::from_slice::<crate::ir::OntologyIR>(&direct_json) {
-                        Ok(ir) => {
-                            info!(
-                                strategy = strategy.name(),
-                                format = options.output_format.as_str(),
-                                "direct JSON read back into the IR"
-                            );
-                            Some(ir)
-                        }
-                        Err(e) if options.output_format.is_text() => {
-                            return Err(EngineError::Internal(format!(
-                                "strategy {} returned JSON that is not a property graph, so it cannot be written as {}: {e}",
-                                strategy.name(),
-                                options.output_format.as_str()
-                            )));
-                        }
-                        Err(e) => {
-                            warn!(strategy = strategy.name(), error = %e, "direct JSON is not a property graph; known entities not applied");
-                            return Ok(self.store(
-                                cache_key,
-                                Bytes::from(mark_cut_off_json(direct_json, watch.cut_off())),
-                            ));
+            let ir = match strategy
+                .extract_ir_direct(&part.input, &options, ctx)
+                .await?
+            {
+                Some(ir) => Some(ir),
+                None => match strategy
+                    .extract_json_direct(&part.input, &options, ctx)
+                    .await?
+                {
+                    Some(direct_json) => {
+                        match serde_json::from_slice::<crate::ir::OntologyIR>(&direct_json) {
+                            Ok(ir) => {
+                                info!(
+                                    strategy = strategy.name(),
+                                    format = options.output_format.as_str(),
+                                    "direct JSON read back into the IR"
+                                );
+                                Some(ir)
+                            }
+                            Err(e) if options.output_format.is_text() => {
+                                return Err(EngineError::Internal(format!(
+                                    "strategy {} returned JSON that is not a property graph, so it cannot be written as {}: {e}",
+                                    strategy.name(),
+                                    options.output_format.as_str()
+                                )));
+                            }
+                            Err(e) => {
+                                if options.loss_report {
+                                    warn!(strategy = strategy.name(), "loss report skipped: the strategy's JSON is not a property graph");
+                                }
+                                warn!(strategy = strategy.name(), error = %e, "direct JSON is not a property graph; known entities not applied");
+                                return Ok(self.store(
+                                    cache_key,
+                                    Bytes::from(mark_cut_off_json(direct_json, watch.cut_off())),
+                                ));
+                            }
                         }
                     }
-                }
-                None => None,
+                    None => None,
+                },
             };
             let mut ir = match ir {
                 Some(ir) => ir,
@@ -428,17 +579,35 @@ impl OntologyEngine {
                 &mut ir,
             )
             .await?;
+            ir.meta.warnings.extend(table_warning(&part, false));
             drop(part);
-            crate::pipeline::lineage::stamp(
-                &mut ir,
-                &content_hash,
-                strategy.name(),
-                watch.take_models(),
-                false,
-            );
+            let lazy_lineage = options.output_format == crate::schema::OutputFormat::PropertyGraph
+                && options.known_entities.is_empty()
+                && verifier.keeps_strategy_verdicts()
+                && options.verification_level.is_none();
+            let stamp = if lazy_lineage {
+                Some(crate::pipeline::lineage::LineageStamp::for_ir(
+                    &ir,
+                    &content_hash,
+                    strategy.name(),
+                    watch.take_models(),
+                    false,
+                ))
+            } else {
+                crate::pipeline::lineage::stamp(
+                    &mut ir,
+                    &content_hash,
+                    strategy.name(),
+                    watch.take_models(),
+                    false,
+                );
+                None
+            };
             mark_cut_off(&mut ir, watch.cut_off());
             post.run(&mut ir).await?;
-            return Ok(self.store(cache_key, finish(ir, &options)));
+            return Ok(
+                self.store_finished(cache_key, finish_with_lineage(ir, &options, stamp.as_ref()))
+            );
         }
         let mut archive_failures: Vec<String> = Vec::new();
         let has_prebuilt = parts.iter().any(|p| p.prebuilt.is_some());
@@ -522,6 +691,7 @@ impl OntologyEngine {
             if let Some(f) = &part.file {
                 name_file(&mut ir, f);
             }
+            ir.meta.warnings.extend(table_warning(&part, deterministic));
             if !part.warnings.is_empty() {
                 ir.meta.partial = true;
                 ir.meta.warnings.append(&mut part.warnings);
@@ -557,15 +727,36 @@ impl OntologyEngine {
         }
         mark_cut_off(&mut ir, watch.cut_off());
         post.run(&mut ir).await?;
-        Ok(self.store(cache_key, finish(ir, &options)))
+        Ok(self.store_finished(cache_key, finish(ir, &options)))
     }
 
     /// Caches a serialized result and hands it back.
     fn store(&self, cache_key: String, serialized: Bytes) -> Bytes {
-        if self.cache.enabled() {
+        if self.cache.enabled() && !cache_key.is_empty() {
             self.cache.insert(cache_key, serialized.clone());
         }
         serialized
+    }
+
+    /// Caches a finished result as is and, when one was asked for, its loss report under
+    /// [`loss_report_key`]; hands the result back with the report in `meta.loss_report`.
+    fn store_finished(&self, cache_key: String, finished: Finished) -> Bytes {
+        let Some(report) = finished.report else {
+            return self.store(cache_key, finished.bytes);
+        };
+        let report = serde_json::to_value(&report).unwrap_or(Value::Null);
+        if self.cache.enabled() && !cache_key.is_empty() {
+            self.cache.insert(
+                loss_report_key(&cache_key),
+                Bytes::from(serde_json::to_vec(&report).unwrap_or_default()),
+            );
+        }
+        let bytes = self.store(cache_key, finished.bytes);
+        let Ok(mut v) = serde_json::from_slice::<Value>(&bytes) else {
+            return bytes;
+        };
+        attach_loss_report(&mut v, report);
+        Bytes::from(serde_json::to_vec(&v).unwrap_or_default())
     }
 
     /// Submits an async job backed by a spooled file on disk.
@@ -576,16 +767,39 @@ impl OntologyEngine {
         content_type: Option<String>,
         options: ExtractionOptions,
     ) -> Result<JobStatus> {
-        if let Err(e) = options.validate() {
+        let precheck = (|| -> Result<()> {
+            options.validate()?;
+            let provider_name = options.provider.as_ref().and_then(|p| p.name.as_deref());
+            self.providers.read().unwrap().get(provider_name)?;
+            self.strategies
+                .read()
+                .unwrap()
+                .get(&options.extraction_strategy)?;
+            self.verifiers.read().unwrap().get(&options.verifier)?;
+            Ok(())
+        })();
+        if let Err(e) = precheck {
             crate::jobs::remove_spool_file(Some(spool_path));
             return Err(e);
         }
 
         let job_id = Uuid::new_v4().to_string();
-        let (status, mut cancel_rx) = self
+        let (status, mut cancel_rx) = match self
             .jobs
-            .create_job(job_id.clone(), spool_path.clone())
-            .await;
+            .create_job(job_id.clone(), spool_path.clone(), options.output_format)
+            .await
+        {
+            Ok(pair) => pair,
+            Err(e) => {
+                if matches!(e, EngineError::TooManyRequests(_)) {
+                    self.metrics
+                        .jobs_rejected
+                        .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                }
+                crate::jobs::remove_spool_file(Some(spool_path));
+                return Err(e);
+            }
+        };
         self.metrics
             .jobs_submitted
             .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -621,7 +835,7 @@ impl OntologyEngine {
                 .await;
 
             let data = match tokio::fs::read(&spool_path).await {
-                Ok(b) => b,
+                Ok(b) => Bytes::from(b),
                 Err(e) => {
                     engine
                         .metrics
@@ -654,13 +868,7 @@ impl OntologyEngine {
                 )
                 .await;
 
-            let work = async {
-                let bytes = engine
-                    .extract_internal(&data, filename, content_type, options, false)
-                    .await?;
-                serde_json::from_slice::<Value>(&bytes)
-                    .map_err(|e| EngineError::Internal(format!("result is not valid JSON: {e}")))
-            };
+            let work = engine.extract_internal(data, filename, content_type, options, false);
             let outcome = tokio::select! {
                 _ = &mut cancel_rx => {
                     engine.metrics.jobs_cancelled.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -671,7 +879,7 @@ impl OntologyEngine {
             };
 
             match outcome {
-                Ok(val) => {
+                Ok(bytes) => {
                     engine
                         .jobs
                         .update_progress(
@@ -685,7 +893,7 @@ impl OntologyEngine {
                         .metrics
                         .jobs_completed
                         .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                    engine.jobs.complete_job(&jid, val).await;
+                    engine.jobs.complete_job_bytes(&jid, bytes).await;
                 }
                 Err(e) => {
                     engine
@@ -711,6 +919,42 @@ impl OntologyEngine {
             }
         })
     }
+}
+
+/// What reading the part's table repaired or left out, the same for every strategy: CSV/TSV
+/// repairs, and (for a table a strategy read) nested values a cell cannot hold. Facts read
+/// without a model (`deterministic`) only get the CSV/TSV repairs: a nested document read
+/// as a tree keeps its nested values. A part of a larger input says which sheet or
+/// archived file it was.
+fn table_warning(part: &crate::preprocess::LocatedInput, deterministic: bool) -> Option<String> {
+    if part.input.modality != crate::ir::Modality::Text || part.prebuilt.is_some() {
+        return None;
+    }
+    let text = crate::pipeline::grounded_v5::borrow_full_text(&part.input);
+    let mime = &part.input.detected_mime;
+    let mut warning = if deterministic {
+        let w = crate::pipeline::grounded_v2::structured::csv_warning(&text, mime)?;
+        // A nested document read as a tree was never split into CSV cells.
+        if crate::schema::tree_induce::is_tree_text(&text, mime) {
+            return None;
+        }
+        w
+    } else {
+        crate::pipeline::grounded_v2::structured::table_warning(&text, mime)?
+    };
+    if let Some(sheet) = part
+        .locator
+        .as_ref()
+        .and_then(|l| l.spans.first())
+        .and_then(|(_, _, loc)| loc.sheet.as_deref())
+    {
+        warning.push_str(&format!(" (sheet {sheet})"));
+    }
+    if let Some(file) = &part.file {
+        warning = format!("{file}: {warning}");
+    }
+    warn!("{warning}");
+    Some(warning)
 }
 
 /// What every result goes through after its strategy: the evidence verifier, layered
@@ -753,15 +997,89 @@ impl Post<'_> {
     }
 }
 
-/// Steps every strategy's result goes through, then serialization: known entities,
-/// schema.org IRIs for common types and the caller's source tags, applied once here so
-/// they work the same for every strategy.
-fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
+/// Cache key of the loss report of the result cached under `cache_key`.
+fn loss_report_key(cache_key: &str) -> String {
+    format!("{cache_key}+loss_report")
+}
+
+/// Puts `report` at `meta.loss_report` of a result.
+fn attach_loss_report(v: &mut Value, report: Value) {
+    let Some(obj) = v.as_object_mut() else { return };
+    let meta = obj
+        .entry("meta")
+        .or_insert_with(|| Value::Object(serde_json::Map::new()));
+    if let Some(meta) = meta.as_object_mut() {
+        meta.insert("loss_report".to_string(), report);
+    }
+}
+
+/// A serialized result and, when the options ask for one, its loss report.
+struct Finished {
+    bytes: Bytes,
+    report: Option<crate::serializer::loss_report::LossReport>,
+}
+
+/// Steps every strategy's result goes through, then serialization: known entities, fact
+/// statuses of ended facts, schema.org IRIs for common types and the caller's source
+/// tags, applied once here so they work the same for every strategy.
+fn finish(ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Finished {
+    finish_with_lineage(ir, options, None)
+}
+
+fn finish_with_lineage(
+    ir: crate::ir::OntologyIR,
+    options: &ExtractionOptions,
+    lineage: Option<&crate::pipeline::lineage::LineageStamp>,
+) -> Finished {
+    let ir = prepare(ir, options);
+    // The report reads the IR as it is written, so a copy is kept only when asked for.
+    let snapshot = options.loss_report.then(|| ir.clone());
+    let bytes = serialize_prepared(ir, options, lineage);
+    let report = snapshot.map(|ir| {
+        let output: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+        crate::serializer::loss_report::compute_loss_report(&ir, options.output_format, &output)
+    });
+    if let Some(r) = &report {
+        info!(
+            format = r.format.as_str(),
+            lossless = r.lossless,
+            locators_kept = r.provenance_locators.kept,
+            locators_total = r.provenance_locators.total,
+            evidence_kept = r.provenance_evidence.kept,
+            evidence_total = r.provenance_evidence.total,
+            "loss report attached"
+        );
+    }
+    Finished { bytes, report }
+}
+
+fn prepare(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> crate::ir::OntologyIR {
     if !options.known_entities.is_empty() {
         crate::ir::known::apply_known_entities(&mut ir, &options.known_entities);
     }
+    // A known-entity rename can put two individuals one class declares different onto one
+    // entity. Say so after that rename. The entity stays; only a schema that states the
+    // rule pays for the check.
+    if ir.schema.constraints.iter().any(|c| {
+        crate::schema::ConstraintKind::parse(&c.kind)
+            == Some(crate::schema::ConstraintKind::DifferentFrom)
+    }) {
+        for v in crate::pipeline::validator::validate_graph(
+            &ir.schema,
+            ir.meta.schema_mode,
+            &ir.entities,
+            &ir.relations,
+        ) {
+            if v.code == "CONSTRAINT_DIFFERENT_FROM" && !ir.meta.warnings.contains(&v.message) {
+                ir.meta.warnings.push(v.message);
+            }
+        }
+    }
     // After known entities, which may rename ids: ends point at the ids written out.
     crate::ir::resolve_held_ends(&mut ir);
+    // A relation or entity version that ended where a newer one of its key starts is
+    // superseded, whatever strategy read it.
+    crate::pipeline::fact_status::settle(&mut ir);
     crate::schema::vocab::link_iris(&mut ir.schema);
     for w in &options.schema_warnings {
         if !ir.meta.warnings.contains(w) {
@@ -781,10 +1099,30 @@ fn finish(mut ir: crate::ir::OntologyIR, options: &ExtractionOptions) -> Bytes {
     {
         ir.source.uri = Some(uri.to_string());
     }
-    Bytes::from(serialize_ir_bytes_consuming_with(
+    ir
+}
+
+fn serialize_prepared(
+    ir: crate::ir::OntologyIR,
+    options: &ExtractionOptions,
+    lineage: Option<&crate::pipeline::lineage::LineageStamp>,
+) -> Bytes {
+    if let Some(stamp) = lineage {
+        if options.output_format == crate::schema::OutputFormat::PropertyGraph {
+            return Bytes::from(
+                crate::serializer::property_graph::to_vec_consuming_with_lineage(ir, Some(stamp)),
+            );
+        }
+    }
+    let aom = crate::serializer::auto_ontology_mcp::AomSerializeOptions {
+        on_conflict: options.on_conflict.unwrap_or_default(),
+        create_missing_refs: options.create_missing_refs.unwrap_or(true),
+    };
+    Bytes::from(serialize_ir_bytes_consuming_with_options(
         ir,
         options.output_format,
         options.base_iri.as_deref(),
+        aom,
     ))
 }
 

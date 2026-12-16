@@ -354,6 +354,8 @@ pub fn apply_with_bridge_all(
         n += 1;
         ir.relations.push(Relation {
             lineage: Default::default(),
+            status: None,
+            retracted_reason: None,
             id: format!("r_v7_glean_{n}"),
             relation_type: def.name.clone(),
             source_id: src.id.clone(),
@@ -389,6 +391,8 @@ mod tests {
         properties.insert("name".to_string(), serde_json::json!(name));
         Entity {
             lineage: Default::default(),
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             entity_type: ty.into(),
             properties,
@@ -406,12 +410,16 @@ mod tests {
                 iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
+                disjoint_with: Vec::new(),
                 name: "WITHIN".into(),
                 description: None,
                 source: "Location".into(),
                 target: "Location".into(),
                 properties: Default::default(),
                 cardinality: None,
+                key_columns: Vec::new(),
+                key_name: None,
+                label: None,
             }],
             constraints: vec![],
         }
@@ -517,12 +525,16 @@ mod tests {
             iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
+            disjoint_with: Vec::new(),
             name: "LOCATED_IN".into(),
             description: None,
             source: "Organization".into(),
             target: "Location".into(),
             properties: Default::default(),
             cardinality: None,
+            key_columns: Vec::new(),
+            key_name: None,
+            label: None,
         });
         let r = apply(
             &mut ir,

@@ -43,18 +43,25 @@ fn schema() -> OntologySchema {
         keys: vec!["name".into()],
         synonyms: syn.iter().map(|s| s.to_string()).collect(),
         disjoint_with: Vec::new(),
+        implied_name: false,
+        related_synonyms: Vec::new(),
+        label: None,
     };
     let rel = |name: &str, s: &str, t: &str| RelationTypeDef {
         iri: None,
         iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
+        disjoint_with: Vec::new(),
         name: name.into(),
         description: None,
         source: s.into(),
         target: t.into(),
         properties: BTreeMap::new(),
         cardinality: None,
+        key_columns: Vec::new(),
+        key_name: None,
+        label: None,
     };
     OntologySchema {
         entity_types: vec![
@@ -88,7 +95,7 @@ fn opts(format: OutputFormat) -> ExtractionOptions {
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
         check_direction: false,
-            ..Default::default()
+        ..Default::default()
     }
 }
 

@@ -2129,6 +2129,8 @@ impl GroundedV5Strategy {
             id_map.insert(i, id.clone());
             raw_entities.push(Entity {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id,
                 entity_type: e.ty,
                 properties: e.props,
@@ -2148,6 +2150,8 @@ impl GroundedV5Strategy {
             };
             raw_relations.push(Relation {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id: format!("rel_{}", raw_relations.len() + 1),
                 relation_type: r.ty,
                 source_id: sid.clone(),
@@ -2280,6 +2284,24 @@ impl ExtractionStrategy for GroundedV5Strategy {
         if self.can_delegate_to_v3(input, options) {
             if let Some(bytes) = self.v3.extract_json_direct(input, options, ctx).await? {
                 return Ok(Some(rewrite_strategy_name_in_json(bytes)));
+            }
+        }
+        Ok(None)
+    }
+
+    async fn extract_ir_direct(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<Option<OntologyIR>> {
+        if options.output_format != OutputFormat::PropertyGraph {
+            return Ok(None);
+        }
+        if self.can_delegate_to_v3(input, options) {
+            if let Some(mut ir) = self.v3.extract_ir_direct(input, options, ctx).await? {
+                ir.meta.extraction_strategy = "grounded_v5".to_string();
+                return Ok(Some(ir));
             }
         }
         Ok(None)

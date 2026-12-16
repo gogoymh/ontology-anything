@@ -3,13 +3,13 @@
 //! `@context` (prefixes, term definitions with `@id`, `@type: @id`, `@container: @list`,
 //! `@vocab`, `@base`), `@graph`, `@id`, `@type`, `@value`, `@list`, `@set` and nested node
 //! objects. A remote context (a URL) is not fetched; compact IRIs still expand with the
-//! well-known `rdf`, `rdfs`, `owl` and `xsd` prefixes.
+//! well-known `rdf`, `rdfs`, `owl`, `xsd` and `sh` prefixes.
 
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
 use super::rdfxml::resolve;
-use super::turtle::{Term, Triple, OWL, RDF, RDFS, XSD};
+use super::turtle::{Term, Triple, OWL, RDF, RDFS, SH, XSD};
 
 #[derive(Clone, Default)]
 struct Ctx {
@@ -36,6 +36,25 @@ const IRI_VALUED: &[&str] = &[
     "onClass",
     "onDataRange",
     "propertyDisjointWith",
+    "propertyChainAxiom",
+    "members",
+    "distinctMembers",
+];
+
+/// SHACL predicates whose plain-string values name a class, property, shape or datatype.
+const SH_IRI_VALUED: &[&str] = &[
+    "targetClass",
+    "targetNode",
+    "targetSubjectsOf",
+    "targetObjectsOf",
+    "path",
+    "inversePath",
+    "class",
+    "node",
+    "datatype",
+    "nodeKind",
+    "severity",
+    "property",
 ];
 
 /// True when `v` looks like JSON-LD: it has `@context` or `@graph`, or is a list of node
@@ -51,7 +70,13 @@ pub(crate) fn looks_like_jsonld(v: &Value) -> bool {
 impl Ctx {
     fn with_defaults() -> Self {
         let mut c = Ctx::default();
-        for (p, ns) in [("rdf", RDF), ("rdfs", RDFS), ("owl", OWL), ("xsd", XSD)] {
+        for (p, ns) in [
+            ("rdf", RDF),
+            ("rdfs", RDFS),
+            ("owl", OWL),
+            ("xsd", XSD),
+            ("sh", SH),
+        ] {
             c.terms.insert(p.into(), (ns.into(), None, false));
         }
         c
@@ -181,6 +206,9 @@ impl Reader {
             let iri_valued = matches!(ty.as_deref(), Some("@id") | Some("@vocab"))
                 || ((pred.starts_with(RDFS) || pred.starts_with(OWL))
                     && IRI_VALUED.contains(&super::turtle::local_name(&pred).as_str()))
+                || pred
+                    .strip_prefix(SH)
+                    .is_some_and(|l| SH_IRI_VALUED.contains(&l))
                 || pred == format!("{RDF}type");
             let default_dt = ty
                 .as_deref()
@@ -220,13 +248,7 @@ impl Reader {
         rest
     }
 
-    fn object(
-        &mut self,
-        v: &Value,
-        ctx: &Ctx,
-        iri_valued: bool,
-        default_dt: Option<&str>,
-    ) -> Term {
+    fn object(&mut self, v: &Value, ctx: &Ctx, iri_valued: bool, default_dt: Option<&str>) -> Term {
         match v {
             Value::String(s) if iri_valued => {
                 Term::Iri(ctx.vocab_iri(s).unwrap_or_else(|| ctx.id_iri(s)))
@@ -364,8 +386,12 @@ mod tests {
             ]
         });
         let triples = parse_terms(&doc).unwrap();
-        assert!(triples.iter().any(|(_, _, o)| *o == Term::literal("Sucre", None, Some("fr".into()))));
-        assert!(triples.iter().any(|(_, _, o)| *o == Term::literal("1", Some(format!("{XSD}integer")), None)));
+        assert!(triples
+            .iter()
+            .any(|(_, _, o)| *o == Term::literal("Sucre", None, Some("fr".into()))));
+        assert!(triples
+            .iter()
+            .any(|(_, _, o)| *o == Term::literal("1", Some(format!("{XSD}integer")), None)));
         assert_ne!(
             Term::literal("1", Some(format!("{XSD}integer")), None),
             Term::plain_literal("1")
@@ -373,7 +399,11 @@ mod tests {
 
         let (schema, w) = super::super::turtle::schema_from_triples(triples, "JSON-LD").unwrap();
         assert!(w.is_empty(), "{w:?}");
-        let sugar = schema.entity_types.iter().find(|e| e.name == "Sugar").unwrap();
+        let sugar = schema
+            .entity_types
+            .iter()
+            .find(|e| e.name == "Sugar")
+            .unwrap();
         assert_eq!(sugar.description.as_deref(), Some("Sugar"));
         assert_eq!(
             sugar.properties["name"].enum_values,
@@ -384,5 +414,31 @@ mod tests {
             sugar.properties["level"].enum_values,
             Some(vec!["1".into(), "2".into()])
         );
+    }
+
+    #[test]
+    fn property_chain_axiom_strings_are_iris() {
+        let doc = json!({
+            "@context": {"ex": "http://example.org/k#", "owl": OWL, "rdfs": RDFS},
+            "@graph": [
+                {"@id": "ex:Person", "@type": "owl:Class"},
+                {"@id": "ex:p", "@type": "owl:ObjectProperty", "rdfs:domain": "ex:Person"},
+                {"@id": "ex:q", "@type": "owl:ObjectProperty", "rdfs:domain": "ex:Person"},
+                {"@id": "ex:r", "@type": "owl:ObjectProperty", "rdfs:domain": "ex:Person",
+                 "owl:propertyChainAxiom": {"@list": ["ex:p", "ex:q"]}},
+                {"@type": "owl:AllDisjointProperties", "owl:members": {"@list": ["ex:p", "ex:q", "ex:r"]}}
+            ]
+        });
+        let triples = parse_terms(&doc).unwrap();
+        let (s, w) = crate::schema::turtle::schema_from_triples(triples, "JSON-LD").unwrap();
+        assert!(w.is_empty(), "{w:?}");
+        let chain = s
+            .constraints
+            .iter()
+            .find(|c| c.kind == "property_chain")
+            .expect("property_chain");
+        assert_eq!(chain.target, "R");
+        assert_eq!(chain.chain(), ["P", "Q"]);
+        assert!(s.are_relations_disjoint("P", "R"));
     }
 }

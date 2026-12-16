@@ -945,6 +945,8 @@ impl GroundedV17Strategy {
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id: format!("rel_v17s_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),
@@ -1262,6 +1264,8 @@ impl GroundedV17Strategy {
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id: format!("rel_v17e_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),
@@ -1930,6 +1934,8 @@ impl GroundedV17Strategy {
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id: format!("rel_v17c_{next_rel}"),
                 relation_type: rt.clone(),
                 source_id: fused_entities[si].id.clone(),
@@ -2060,6 +2066,27 @@ impl ExtractionStrategy for GroundedV17Strategy {
             .await?
             .map(rename_strategy)
             .map(|b| backbone::relabel_bytes(b, options, ctx, input.modality)))
+    }
+
+    async fn extract_ir_direct(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<Option<OntologyIR>> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return Ok(None);
+        }
+        Ok(self
+            .v15
+            .extract_ir_direct(input, options, ctx)
+            .await?
+            .map(|mut ir| {
+                ir.meta.extraction_strategy = NAME.to_string();
+                backbone::relabel(&mut ir, options, ctx, input.modality);
+                ir
+            }))
     }
 
     async fn extract(

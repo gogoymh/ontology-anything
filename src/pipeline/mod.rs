@@ -4,6 +4,7 @@ pub mod deterministic;
 pub mod diagram;
 pub mod direction;
 pub mod evidence_levels;
+pub mod fact_status;
 pub mod grounded_v10;
 pub mod grounded_v11;
 pub mod grounded_v12;
@@ -77,6 +78,18 @@ pub trait ExtractionStrategy: Send + Sync {
         _options: &ExtractionOptions,
         _ctx: &PipelineContext,
     ) -> Result<Option<Vec<u8>>> {
+        Ok(None)
+    }
+
+    /// Optional fast path matching [`extract_json_direct`] that returns `OntologyIR`
+    /// directly so the engine can stamp lineage and serialize once without a JSON
+    /// serialize-then-deserialize round-trip.
+    async fn extract_ir_direct(
+        &self,
+        _input: &PreprocessedInput,
+        _options: &ExtractionOptions,
+        _ctx: &PipelineContext,
+    ) -> Result<Option<OntologyIR>> {
         Ok(None)
     }
 }

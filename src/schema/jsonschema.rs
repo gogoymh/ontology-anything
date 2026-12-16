@@ -160,6 +160,9 @@ impl Reader<'_> {
             same_as: Vec::new(),
             subclass_of: None,
             disjoint_with: Vec::new(),
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
         };
         self.scan_unread(d, name);
         // allOf: a $ref is the parent, other members add properties.
@@ -246,6 +249,10 @@ impl Reader<'_> {
             iri_source: None,
             same_as: Vec::new(),
             subclass_of: None,
+            disjoint_with: Vec::new(),
+            key_columns: Vec::new(),
+            key_name: None,
+            label: None,
         });
     }
 
