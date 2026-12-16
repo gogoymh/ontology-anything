@@ -45,6 +45,8 @@ impl EngineConfig {
             toml::from_str(&content)
                 .map_err(|e| EngineError::Config(format!("invalid TOML config: {e}")))?
         };
+        // `api_token = ""` means no token, the same as leaving it out.
+        cfg.server.api_token = cfg.server.api_token.take().and_then(|t| ApiToken::new(t.0));
         // Plugin commands resolve against the config file's folder, not the caller's.
         let base = path
             .as_ref()
@@ -79,6 +81,9 @@ impl EngineConfig {
         }
         if let Ok(v) = std::env::var("ONTOLOGY_GRPC_ADDR") {
             cfg.server.grpc_addr = v;
+        }
+        if let Ok(v) = std::env::var("ONTOLOGY_API_TOKEN") {
+            cfg.server.api_token = ApiToken::new(v);
         }
         if let Ok(v) = std::env::var("OPENROUTER_BASE_URL") {
             cfg.provider.openrouter.base_url = v;
@@ -124,17 +129,72 @@ impl EngineConfig {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ServerConfig {
+    /// Defaults to loopback. Set `0.0.0.0:8080` (or `ONTOLOGY_HTTP_ADDR`) to accept other
+    /// machines, and set `api_token` when you do.
     pub http_addr: String,
     pub grpc_addr: String,
+    /// When set, every `/v1/...` and `/metrics` HTTP request and every gRPC call must send
+    /// `Authorization: Bearer <token>`. `/healthz` and `/readyz` stay open for probes.
+    /// Prefer `ONTOLOGY_API_TOKEN` to writing the token into a config file.
+    #[serde(default, skip_serializing)]
+    pub api_token: Option<ApiToken>,
 }
 
 impl Default for ServerConfig {
     fn default() -> Self {
         Self {
-            http_addr: "0.0.0.0:8080".to_string(),
-            grpc_addr: "0.0.0.0:50051".to_string(),
+            http_addr: "127.0.0.1:8080".to_string(),
+            grpc_addr: "127.0.0.1:50051".to_string(),
+            api_token: None,
         }
     }
+}
+
+/// A shared API secret. `Debug` prints `ApiToken(***)` so the value never reaches a log.
+#[derive(Clone, Deserialize, PartialEq, Eq)]
+#[serde(transparent)]
+pub struct ApiToken(String);
+
+impl ApiToken {
+    /// `None` for an empty or all-space value, so `ONTOLOGY_API_TOKEN=` turns the check off
+    /// rather than requiring an empty token. Surrounding whitespace is dropped, as it is from
+    /// the token a client sends, so a secret read from a file with a trailing newline matches.
+    pub fn new(value: impl Into<String>) -> Option<Self> {
+        let v = value.into();
+        let v = v.trim();
+        if v.is_empty() {
+            None
+        } else {
+            Some(Self(v.to_string()))
+        }
+    }
+
+    /// Compares in constant time (BLAKE3 digests compare in constant time), so the time a
+    /// wrong guess takes says nothing about how much of it was right.
+    pub fn matches(&self, given: &str) -> bool {
+        blake3::hash(self.0.as_bytes()) == blake3::hash(given.as_bytes())
+    }
+
+    /// Checks an `Authorization` header value of the form `Bearer <token>`.
+    pub fn matches_bearer(&self, header_value: Option<&str>) -> bool {
+        header_value
+            .and_then(|v| {
+                let (scheme, token) = v.trim().split_once(' ')?;
+                scheme.eq_ignore_ascii_case("bearer").then(|| token.trim())
+            })
+            .is_some_and(|t| self.matches(t))
+    }
+}
+
+impl std::fmt::Debug for ApiToken {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ApiToken(***)")
+    }
+}
+
+/// True when `addr` only accepts connections from this machine.
+pub fn is_loopback_addr(addr: &std::net::SocketAddr) -> bool {
+    addr.ip().is_loopback()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

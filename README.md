@@ -113,20 +113,26 @@ For a folder, the CLI walks every subfolder in path order and writes one line pe
 ### Run it as a service
 
 ```bash
-ontology-anything serve      # HTTP on :8080, gRPC on :50051 (configure with ONTOLOGY_CONFIG)
+ontology-anything serve      # HTTP on 127.0.0.1:8080, gRPC on 127.0.0.1:50051 (configure with ONTOLOGY_CONFIG)
 ```
+
+The server listens on this machine only unless you set `ONTOLOGY_HTTP_ADDR` / `ONTOLOGY_GRPC_ADDR`. Before you open it to other machines, set `ONTOLOGY_API_TOKEN`: every route except `/healthz` and `/readyz`, and every gRPC call, then needs `Authorization: Bearer <token>`.
 
 Or with Docker, which bundles `ffmpeg`:
 
 ```bash
 docker build -t ontology-anything .
-docker run -p 8080:8080 -p 50051:50051 -e OPENROUTER_API_KEY ontology-anything
+export ONTOLOGY_API_TOKEN="$(openssl rand -hex 32)"
+docker run -p 127.0.0.1:8080:8080 -p 127.0.0.1:50051:50051 \
+  -e OPENROUTER_API_KEY -e ONTOLOGY_API_TOKEN ontology-anything
 ```
+
+Inside the container the server listens on `0.0.0.0` so Docker can forward to it; the `127.0.0.1:` prefixes keep the published ports on your machine.
 
 **Extract synchronously** (documents, images, short clips; up to 20 MB / 60 s):
 
 ```bash
-curl -X POST http://localhost:8080/v1/ontology/extract \
+curl -X POST http://localhost:8080/v1/ontology/extract -H "Authorization: Bearer $ONTOLOGY_API_TOKEN" \
   -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
   -F 'options={
     "schema_mode": "hybrid",
@@ -141,12 +147,12 @@ curl -X POST http://localhost:8080/v1/ontology/extract \
 
 ```bash
 # Submit; the upload streams to a disk spool
-JOB_ID=$(curl -s -X POST http://localhost:8080/v1/ontology/jobs \
+JOB_ID=$(curl -s -X POST http://localhost:8080/v1/ontology/jobs -H "Authorization: Bearer $ONTOLOGY_API_TOKEN" \
   -F "file=@datasets/sample/files/demo_walkthrough.mp4;type=video/mp4" \
   -F 'options={"schema_mode":"hybrid","output_format":"auto_ontology_mcp"}' | jq -r '.job_id')
 
-curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq          # status and stage progress
-curl -s "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final ontology
+curl -s -H "Authorization: Bearer $ONTOLOGY_API_TOKEN" "http://localhost:8080/v1/ontology/jobs/${JOB_ID}" | jq          # status and stage progress
+curl -s -H "Authorization: Bearer $ONTOLOGY_API_TOKEN" "http://localhost:8080/v1/ontology/jobs/${JOB_ID}/result" | jq   # final ontology
 ```
 
 </details>
@@ -696,7 +702,7 @@ auto-ontology-mcp trilogy ingest review.json
 Or over HTTP:
 
 ```bash
-curl -X POST localhost:8080/v1/ontology/extract \
+curl -X POST localhost:8080/v1/ontology/extract -H "Authorization: Bearer $ONTOLOGY_API_TOKEN" \
   -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
   -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review","source_uri":"https://docs.example.com/architecture-review","on_conflict":"flag","create_missing_refs":false}' > review.json
 ```
@@ -876,7 +882,7 @@ Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-resu
 ## API
 
 <details>
-<summary><strong>HTTP REST</strong> (default <code>0.0.0.0:8080</code>)</summary>
+<summary><strong>HTTP REST</strong> (default <code>127.0.0.1:8080</code>)</summary>
 
 | Method | Path | Description |
 |---|---|---|
@@ -893,7 +899,7 @@ Full per-modality breakdown, scale tables, and methodology: [docs/benchmark-resu
 </details>
 
 <details>
-<summary><strong>gRPC</strong> (default <code>0.0.0.0:50051</code>, schema in <a href="proto/ontology.proto">proto/ontology.proto</a>)</summary>
+<summary><strong>gRPC</strong> (default <code>127.0.0.1:50051</code>, schema in <a href="proto/ontology.proto">proto/ontology.proto</a>)</summary>
 
 | RPC (`ontology.v1.OntologyService`) | Request → Response | Description |
 |---|---|---|
@@ -913,8 +919,10 @@ Excerpt from [config.example.toml](config.example.toml):
 
 ```toml
 [server]
-http_addr = "0.0.0.0:8080"
-grpc_addr = "0.0.0.0:50051"
+# Loopback by default. Use 0.0.0.0 to accept other machines, and set a token when you do.
+http_addr = "127.0.0.1:8080"
+grpc_addr = "127.0.0.1:50051"
+# api_token = "..."             # or ONTOLOGY_API_TOKEN; clients send `Authorization: Bearer <token>`
 
 [limits]
 sync_max_bytes = 20971520       # 20 MB
