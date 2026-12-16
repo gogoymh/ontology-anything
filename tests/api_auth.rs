@@ -85,6 +85,7 @@ async fn http_with_token_guards_everything_but_probes() {
     for uri in [
         "/metrics",
         "/v1/strategies",
+        "/v1/verifiers",
         "/v1/ontology/jobs/00000000-0000-0000-0000-000000000000",
     ] {
         assert_eq!(
