@@ -1534,6 +1534,8 @@ impl GroundedV15Strategy {
                 props.insert("name".to_string(), serde_json::Value::String(s2));
                 ir.entities.push(crate::ir::Entity {
                     lineage: Default::default(),
+                    status: None,
+                    retracted_reason: None,
                     id,
                     entity_type: ty2,
                     properties: props,
@@ -1806,6 +1808,8 @@ impl GroundedV15Strategy {
                 prov.evidence = Some(sent.clone());
                 new_rels.push(crate::ir::Relation {
                     lineage: Default::default(),
+                    status: None,
+                    retracted_reason: None,
                     id: format!("rel_v15s_{next_rel}"),
                     relation_type: rt,
                     source_id: src.id.clone(),
@@ -1927,6 +1931,8 @@ impl GroundedV15Strategy {
             prov.evidence = raw_sents.get(sidx).cloned();
             new_rels.push(crate::ir::Relation {
                 lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
                 id: format!("rel_v15sn_{next_rel}"),
                 relation_type: rt,
                 source_id: src.id.clone(),
@@ -2263,6 +2269,27 @@ impl ExtractionStrategy for GroundedV15Strategy {
             .await?
             .map(rename_strategy)
             .map(|b| backbone::relabel_bytes(b, options, ctx, input.modality)))
+    }
+
+    async fn extract_ir_direct(
+        &self,
+        input: &PreprocessedInput,
+        options: &ExtractionOptions,
+        ctx: &PipelineContext,
+    ) -> Result<Option<OntologyIR>> {
+        let ctx = &backbone::route(options, ctx);
+        if schema_driven::handles(input, options, ctx) {
+            return Ok(None);
+        }
+        Ok(self
+            .v14
+            .extract_ir_direct(input, options, ctx)
+            .await?
+            .map(|mut ir| {
+                ir.meta.extraction_strategy = NAME.to_string();
+                backbone::relabel(&mut ir, options, ctx, input.modality);
+                ir
+            }))
     }
 
     async fn extract(

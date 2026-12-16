@@ -92,18 +92,25 @@ fn schema() -> OntologySchema {
         keys: vec!["name".into()],
         synonyms: vec![],
         disjoint_with: Vec::new(),
+        implied_name: false,
+        related_synonyms: Vec::new(),
+        label: None,
     };
     let rel = |n: &str, s: &str, t: &str| RelationTypeDef {
         iri: None,
         iri_source: None,
         same_as: Vec::new(),
         subclass_of: None,
+        disjoint_with: Vec::new(),
         name: n.into(),
         description: None,
         source: s.into(),
         target: t.into(),
         properties: BTreeMap::new(),
         cardinality: None,
+        key_columns: Vec::new(),
+        key_name: None,
+        label: None,
     };
     OntologySchema {
         entity_types: vec![ent("Person"), ent("Organization"), ent("Location")],
@@ -155,7 +162,7 @@ async fn run(
         known_entities: Vec::new(),
         schema_warnings: Vec::new(),
         check_direction: false,
-            ..Default::default()
+        ..Default::default()
     };
     let out = engine
         .extract_sync(text.as_bytes(), file.into(), Some(mime.into()), opts)

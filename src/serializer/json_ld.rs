@@ -16,6 +16,8 @@
 //! * Every node and statement carries its `lineage` (source BLAKE3, strategy, models,
 //!   the check that accepted it); `source` holds the caller's source tags.
 //! * `schema` also rides along as a JSON literal (`@json`), so a later run can reuse it.
+//! * The schema's value rules are SHACL node shapes, the same ones Turtle writes
+//!   ([`crate::schema::shacl::property_shapes`]).
 
 use serde_json::{json, Map, Value};
 use std::collections::HashMap;
@@ -95,6 +97,9 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
         ("owl", "http://www.w3.org/2002/07/owl#"),
         ("xsd", "http://www.w3.org/2001/XMLSchema#"),
+        ("sh", "http://www.w3.org/ns/shacl#"),
+        ("skos", crate::schema::turtle::SKOS),
+        ("oboInOwl", crate::schema::turtle::OBO_IN_OWL),
     ] {
         context.insert(p.into(), json!(iri));
     }
@@ -208,6 +213,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         if let Some(l) = &ent.lineage {
             node.insert("lineage".into(), json!(l));
         }
+        status_keys(&mut node, ent.status, ent.retracted_reason.as_deref());
         if let Some(rels) = outgoing.get(ent.id.as_str()) {
             let mut by_verb: HashMap<String, Vec<Value>> = HashMap::new();
             for rel in rels {
@@ -248,6 +254,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         if let Some(l) = &rel.lineage {
             st.insert("lineage".into(), json!(l));
         }
+        status_keys(&mut st, rel.status, rel.retracted_reason.as_deref());
         graph.push(Value::Object(st));
     }
 
@@ -257,6 +264,13 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         c.insert("@id".into(), json!(own_class(&et.name)));
         c.insert("@type".into(), json!(["rdfs:Class", "owl:Class"]));
         c.insert("rdfs:label".into(), json!(et.name));
+        name_keys(
+            &mut c,
+            &et.name,
+            et.label.as_deref(),
+            &et.synonyms,
+            &et.related_synonyms,
+        );
         if let Some(d) = &et.description {
             c.insert("rdfs:comment".into(), json!(d));
         }
@@ -293,29 +307,41 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
     // One declaration per property name. Several `rdfs:domain` values would mean their
     // intersection, so a property more than one type has gets a union domain, and a range
     // only when every type declares the same one.
-    let mut props: Vec<(
-        &String,
-        Vec<String>,
-        Vec<&'static str>,
-        Vec<Option<&Vec<String>>>,
-    )> = Vec::new();
+    struct DatatypePropDecl<'a> {
+        name: &'a String,
+        domains: Vec<String>,
+        ranges: Vec<&'static str>,
+        enums: Vec<Option<&'a Vec<String>>>,
+    }
+    let mut props: Vec<DatatypePropDecl<'_>> = Vec::new();
     for et in &ir.schema.entity_types {
         for (pn, pd) in &et.properties {
             let range = xsd_range(&pd.prop_type);
             let ev = pd.enum_values.as_ref().filter(|v| !v.is_empty());
-            match props.iter_mut().find(|(n, ..)| *n == pn) {
-                Some((_, doms, ranges, enums)) => {
-                    doms.push(own_class(&et.name));
-                    if !ranges.contains(&range) {
-                        ranges.push(range);
+            match props.iter_mut().find(|p| p.name == pn) {
+                Some(prop) => {
+                    prop.domains.push(own_class(&et.name));
+                    if !prop.ranges.contains(&range) {
+                        prop.ranges.push(range);
                     }
-                    enums.push(ev);
+                    prop.enums.push(ev);
                 }
-                None => props.push((pn, vec![own_class(&et.name)], vec![range], vec![ev])),
+                None => props.push(DatatypePropDecl {
+                    name: pn,
+                    domains: vec![own_class(&et.name)],
+                    ranges: vec![range],
+                    enums: vec![ev],
+                }),
             }
         }
     }
-    for (pn, doms, ranges, enums) in props {
+    for DatatypePropDecl {
+        name: pn,
+        domains: doms,
+        ranges,
+        enums,
+    } in props
+    {
         let mut p = Map::new();
         p.insert("@id".into(), json!(format!("{}{pn}", ns.vocab)));
         p.insert(
@@ -375,8 +401,41 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         }) {
             types.push(json!("owl:IrreflexiveProperty"));
         }
+        if ir.schema.constraints.iter().any(|c| {
+            ConstraintKind::parse(&c.kind) == Some(ConstraintKind::Asymmetric)
+                && c.target == rt.name
+        }) {
+            types.push(json!("owl:AsymmetricProperty"));
+        }
         p.insert("@type".into(), Value::Array(types));
         p.insert("rdfs:label".into(), json!(rt.name));
+        name_keys(&mut p, &rt.name, rt.label.as_deref(), &[], &[]);
+        if !rt.disjoint_with.is_empty() {
+            let disjoints: Vec<Value> = rt
+                .disjoint_with
+                .iter()
+                .map(|d| json!({"@id": own_verb(d)}))
+                .collect();
+            p.insert("owl:propertyDisjointWith".into(), Value::Array(disjoints));
+        }
+        let chains: Vec<Value> = ir
+            .schema
+            .constraints
+            .iter()
+            .filter(|c| {
+                ConstraintKind::parse(&c.kind) == Some(ConstraintKind::PropertyChain)
+                    && c.target == rt.name
+            })
+            .map(|c| c.chain())
+            .filter(|ch| ch.len() >= 2)
+            .map(|ch| {
+                let items: Vec<Value> = ch.iter().map(|r| json!({"@id": own_verb(r)})).collect();
+                json!({ "@list": items })
+            })
+            .collect();
+        if !chains.is_empty() {
+            p.insert("owl:propertyChainAxiom".into(), Value::Array(chains));
+        }
         if let Some(d) = &rt.description {
             p.insert("rdfs:comment".into(), json!(d));
         }
@@ -400,6 +459,37 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         graph.push(Value::Object(p));
     }
 
+    // Each `different_from` constraint is an `owl:AllDifferent`. Members are typed as the
+    // run's own class (not the public `iri`) and named with `rdfs:label`.
+    let mut individual = 0usize;
+    for (i, c) in ir.schema.constraints.iter().enumerate() {
+        if ConstraintKind::parse(&c.kind) != Some(ConstraintKind::DifferentFrom) {
+            continue;
+        }
+        let members = c.members();
+        if members.len() < 2 {
+            continue;
+        }
+        let mut refs = Vec::with_capacity(members.len());
+        for name in members {
+            individual += 1;
+            let id = format!("{}ind-{individual}", ns.vocab);
+            graph.push(json!({
+                "@id": id,
+                "@type": own_class(&c.target),
+                "rdfs:label": name,
+            }));
+            refs.push(json!({ "@id": id }));
+        }
+        graph.push(json!({
+            "@id": format!("_:ad{i}"),
+            "@type": "owl:AllDifferent",
+            "owl:distinctMembers": { "@list": refs },
+        }));
+    }
+
+    shapes(ir, &ns, &class_iri, &verb_iri, &mut graph);
+
     let mut root = json!({
         "@context": Value::Object(context),
         "meta": ir.meta,
@@ -411,6 +501,148 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         root["held"] = json!(ir.held);
     }
     root
+}
+
+/// `fact_status` (`superseded` / `retracted`) and `retracted_reason` of a fact the source
+/// corrected or withdrew.
+fn status_keys(
+    node: &mut Map<String, Value>,
+    status: Option<crate::ir::FactStatus>,
+    reason: Option<&str>,
+) {
+    if let Some(st) = status {
+        node.insert("fact_status".into(), json!(st.as_str()));
+        if let Some(r) = reason {
+            node.insert("retracted_reason".into(), json!(r));
+        }
+    }
+}
+
+/// What else a type goes by, as in Turtle: `skos:prefLabel` for the label text its name
+/// was made from, `oboInOwl:hasExactSynonym` for its other names and
+/// `oboInOwl:hasRelatedSynonym` for related terms (never a name predicate).
+fn name_keys(
+    node: &mut Map<String, Value>,
+    name: &str,
+    label: Option<&str>,
+    exact: &[String],
+    related: &[String],
+) {
+    if let Some(l) = label.filter(|l| *l != name) {
+        node.insert("skos:prefLabel".into(), json!(l));
+    }
+    if !exact.is_empty() {
+        node.insert("oboInOwl:hasExactSynonym".into(), json!(exact));
+    }
+    if !related.is_empty() {
+        node.insert("oboInOwl:hasRelatedSynonym".into(), json!(related));
+    }
+}
+
+/// A range bound or `sh:in` value as a JSON-LD literal of the property's XSD type.
+fn typed_value(v: &Value, range: &str) -> Value {
+    match v {
+        Value::Number(n) if n.is_i64() || n.is_u64() => {
+            json!({"@value": n.to_string(), "@type": "xsd:integer"})
+        }
+        Value::Number(n) => json!({"@value": n.to_string(), "@type": "xsd:decimal"}),
+        Value::String(s) if range != "xsd:string" => json!({"@value": s, "@type": range}),
+        other => other.clone(),
+    }
+}
+
+/// One `sh:NodeShape` per entity type with rules, as Turtle writes them.
+fn shapes(
+    ir: &OntologyIR,
+    ns: &Ns,
+    class_iri: &dyn Fn(&str) -> String,
+    verb_iri: &dyn Fn(&str) -> String,
+    graph: &mut Vec<Value>,
+) {
+    let all = crate::schema::shacl::property_shapes(&ir.schema);
+    for et in &ir.schema.entity_types {
+        let blocks: Vec<Value> = all
+            .iter()
+            .filter(|s| s.entity_type == et.name)
+            .map(|s| {
+                let mut b = Map::new();
+                let path = if s.relation {
+                    verb_iri(&s.path)
+                } else {
+                    format!("{}{}", ns.vocab, s.path)
+                };
+                b.insert(
+                    "sh:path".into(),
+                    if s.inverse {
+                        json!({"sh:inversePath": {"@id": path}})
+                    } else {
+                        json!({"@id": path})
+                    },
+                );
+                let range = et
+                    .properties
+                    .get(&s.path)
+                    .map(|d| xsd_range(&d.prop_type))
+                    .unwrap_or("xsd:string");
+                if s.relation {
+                    let far = ir
+                        .schema
+                        .relation_types
+                        .iter()
+                        .find(|r| r.name == s.path)
+                        .map(|r| if s.inverse { &r.source } else { &r.target });
+                    if let Some(f) = far.filter(|f| *f != "*") {
+                        b.insert("sh:class".into(), json!({"@id": class_iri(f)}));
+                    }
+                }
+                if let Some(n) = s.min_count {
+                    b.insert("sh:minCount".into(), json!(n));
+                }
+                if let Some(n) = s.max_count {
+                    b.insert("sh:maxCount".into(), json!(n));
+                }
+                if let Some(vals) = &s.values {
+                    let items: Vec<Value> = vals
+                        .iter()
+                        .map(|v| typed_value(&Value::String(v.clone()), range))
+                        .collect();
+                    b.insert("sh:in".into(), json!({"@list": items}));
+                }
+                for (facet, v) in s.range_facets() {
+                    let r = if facet.ends_with("Length") {
+                        "xsd:integer"
+                    } else {
+                        range
+                    };
+                    b.insert(format!("sh:{facet}"), typed_value(v, r));
+                }
+                if let Some(p) = &s.pattern {
+                    if let Some(re) = p.get("pattern") {
+                        b.insert("sh:pattern".into(), re.clone());
+                    }
+                    if let Some(f) = p.get("flags") {
+                        b.insert("sh:flags".into(), f.clone());
+                    }
+                }
+                Value::Object(b)
+            })
+            .collect();
+        if blocks.is_empty() {
+            continue;
+        }
+        let mut targets = vec![json!({"@id": format!("{}{}", ns.vocab, et.name)})];
+        let public = json!({"@id": class_iri(&et.name)});
+        if !targets.contains(&public) {
+            targets.push(public);
+        }
+        let name = crate::schema::shacl::shape_name(&ir.schema, &et.name);
+        graph.push(json!({
+            "@id": format!("{}{name}", ns.vocab),
+            "@type": "sh:NodeShape",
+            "sh:targetClass": targets,
+            "sh:property": blocks,
+        }));
+    }
 }
 
 #[cfg(test)]
@@ -512,7 +744,10 @@ mod tests {
                     "rdfs:domain",
                     "rdfs:range",
                 ] {
-                    assert!(n.get(rule).is_none(), "public IRI {id} polluted with {rule}: {n}");
+                    assert!(
+                        n.get(rule).is_none(),
+                        "public IRI {id} polluted with {rule}: {n}"
+                    );
                 }
             }
         }
@@ -622,5 +857,142 @@ mod tests {
             .constraints
             .iter()
             .any(|c| c.kind == "irreflexive" && c.target == "MENTORS"));
+    }
+
+    fn kin_ir() -> OntologyIR {
+        let schema: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{"name": "Person", "properties": {"name": {"type": "string"}}}],
+            "relation_types": [
+                {"name": "HAS_PARENT", "source": "Person", "target": "Person",
+                 "iri": "http://example.org/kin#hasParent", "disjoint_with": ["HAS_CHILD", "HAS_SPOUSE"]},
+                {"name": "HAS_CHILD", "source": "Person", "target": "Person"},
+                {"name": "HAS_SPOUSE", "source": "Person", "target": "Person"},
+                {"name": "HAS_BROTHER", "source": "Person", "target": "Person"},
+                {"name": "HAS_UNCLE", "source": "Person", "target": "Person",
+                 "iri": "http://example.org/kin#hasUncle"},
+                {"name": "HAS_GREAT_UNCLE", "source": "Person", "target": "Person"}
+            ],
+            "constraints": [
+                {"kind": "asymmetric", "target": "HAS_PARENT"},
+                {"kind": "property_chain", "target": "HAS_UNCLE", "params": {"chain": ["HAS_PARENT", "HAS_BROTHER"]}},
+                {"kind": "property_chain", "target": "HAS_GREAT_UNCLE", "params": {"chain": ["HAS_PARENT", "HAS_PARENT", "HAS_BROTHER"]}}
+            ]
+        }))
+        .unwrap();
+        schema.validate().unwrap();
+        let meta: crate::ir::ExtractionMeta = serde_json::from_value(json!({
+            "input_modality": "text", "schema_mode": "strict", "extraction_strategy": "test",
+            "cache_hit": false, "provider": "test", "model_used": "test", "elapsed_ms": 0
+        }))
+        .unwrap();
+        OntologyIR {
+            meta,
+            schema,
+            entities: Vec::new(),
+            relations: Vec::new(),
+            proposed_extensions: crate::ir::ProposedExtensions::default(),
+            source: crate::ir::SourceMetadata::default(),
+            passages: Vec::new(),
+            glossary: Vec::new(),
+            held: Vec::new(),
+        }
+    }
+
+    /// The relation rules of a schema read back: sorted `disjoint_with` per relation and
+    /// `(kind, target, params)` constraints, sorted.
+    fn rules_of(s: &OntologySchema) -> Value {
+        let mut rts: Vec<Value> = s
+            .relation_types
+            .iter()
+            .map(|r| {
+                let mut d = r.disjoint_with.clone();
+                d.sort();
+                json!([r.name, d])
+            })
+            .collect();
+        rts.sort_by_key(|v| v.to_string());
+        let mut cs: Vec<Value> = s
+            .constraints
+            .iter()
+            .map(|c| json!([c.kind, c.target, c.params]))
+            .collect();
+        cs.sort_by_key(|v| v.to_string());
+        json!([rts, cs])
+    }
+
+    #[test]
+    fn writes_the_same_shacl_shapes_as_turtle_and_reads_them_back() {
+        let ir = crate::serializer::turtle::tests::shapes_ir();
+        let doc = serialize(&ir);
+        let graph = doc["@graph"].as_array().unwrap();
+        let shape = graph
+            .iter()
+            .find(|n| n["@id"] == "urn:ontology-anything:vocab:PersonShape")
+            .expect("Person shape");
+        assert_eq!(shape["@type"], "sh:NodeShape");
+        assert!(shape["sh:property"].as_array().unwrap().iter().any(|b| b
+            == &json!({"sh:path": {"@id": "urn:ontology-anything:vocab:score"},
+                       "sh:minExclusive": {"@value": "0", "@type": "xsd:integer"},
+                       "sh:maxExclusive": {"@value": "1.5", "@type": "xsd:decimal"}})));
+        let triples = jsonld::parse_terms(&doc).unwrap();
+        let (back, w) = turtle::schema_from_triples(triples, "JSON-LD").unwrap();
+        // A name on two types is an `owl:unionOf` domain, read by the shape, not by OWL.
+        assert!(!w.iter().any(|x| x.contains("sh:")), "{w:?}");
+        back.validate().unwrap();
+        assert_eq!(
+            crate::schema::shacl::property_shapes(&back),
+            crate::schema::shacl::property_shapes(&ir.schema)
+        );
+    }
+
+    #[test]
+    fn writes_property_chain_disjoint_and_asymmetric_rules_and_reads_them_back() {
+        let ir = kin_ir();
+        let doc = serialize(&ir);
+        let graph = doc["@graph"].as_array().unwrap();
+        let node = |id: &str| graph.iter().find(|n| n["@id"] == id).unwrap();
+        let v = "urn:ontology-anything:vocab:";
+        let parent = node(&format!("{v}has_parent"));
+        assert_eq!(
+            parent["owl:propertyDisjointWith"],
+            json!([{"@id": format!("{v}has_child")}, {"@id": format!("{v}has_spouse")}])
+        );
+        assert!(parent["@type"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("owl:AsymmetricProperty")));
+        assert_eq!(
+            node(&format!("{v}has_great_uncle"))["owl:propertyChainAxiom"],
+            json!([{"@list": [
+                {"@id": format!("{v}has_parent")},
+                {"@id": format!("{v}has_parent")},
+                {"@id": format!("{v}has_brother")}
+            ]}])
+        );
+        // Public IRIs are never nodes of their own.
+        assert!(!graph.iter().any(|n| n["@id"]
+            .as_str()
+            .is_some_and(|i| i.starts_with("http://example.org/kin#"))));
+        let triples = jsonld::parse_terms(&doc).unwrap();
+        let (back, w) = turtle::schema_from_triples(triples, "JSON-LD").unwrap();
+        assert!(w.is_empty(), "{w:?}");
+        back.validate().unwrap();
+        assert_eq!(rules_of(&back), rules_of(&ir.schema));
+        let report = crate::serializer::loss_report::compute_loss_report(
+            &ir,
+            crate::schema::OutputFormat::JsonLd,
+            &doc,
+        );
+        assert!(report.lossless, "{report:?}");
+        // A format that drops the rules says so.
+        let mermaid = crate::serializer::loss_report::compute_loss_report(
+            &ir,
+            crate::schema::OutputFormat::Mermaid,
+            &Value::String("graph LR".into()),
+        );
+        let lost: Vec<&str> = mermaid.losses.iter().map(|l| l.feature.as_str()).collect();
+        for f in ["property_disjoint_with", "property_chain", "asymmetric"] {
+            assert!(lost.contains(&f), "{mermaid:?}");
+        }
     }
 }

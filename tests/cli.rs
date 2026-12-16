@@ -987,8 +987,9 @@ fn skill_install_detects_antigravity_grok_muse() {
     assert_eq!(checks[3]["name"], "agent_skill");
     assert_eq!(checks[3]["ok"], true);
     let detail = checks[3]["detail"].as_str().unwrap();
+    let detail_norm = detail.replace('\\', "/");
     for dir in [".gemini/config/skills", ".grok/skills", ".muse/skills"] {
-        assert!(detail.contains(dir), "doctor misses {dir}: {detail}");
+        assert!(detail_norm.contains(dir), "doctor misses {dir}: {detail}");
     }
 
     // Project installs for every agent write the shared `.agents/skills` folder once.
@@ -1001,7 +1002,12 @@ fn skill_install_detects_antigravity_grok_muse() {
         .unwrap();
     assert!(out.status.success());
     let stdout = String::from_utf8_lossy(&out.stdout);
-    assert_eq!(stdout.matches(".agents/skills/").count(), 1, "{stdout}");
+    let stdout_norm = stdout.replace('\\', "/");
+    assert_eq!(
+        stdout_norm.matches(".agents/skills/").count(),
+        1,
+        "{stdout}"
+    );
     for rel in [".grok/skills", ".muse/skills"] {
         assert!(project
             .path()
@@ -1165,4 +1171,53 @@ fn source_uri_flag_and_url_input_populate_source_uri() {
         "https://canonical.example.com/team.csv"
     );
     server.join().unwrap();
+}
+
+#[test]
+fn on_conflict_and_create_missing_refs_cli_flags_populate_aom_records() {
+    let doc = json(&run(&[
+        "extract",
+        "examples/team.csv",
+        "--offline",
+        "--schema",
+        "examples/team.schema.yaml",
+        "-f",
+        "auto_ontology_mcp",
+        "--on-conflict",
+        "flag",
+        "--create-missing-refs",
+        "false",
+    ]));
+    let records = doc["records"].as_array().expect("records array");
+    assert!(!records.is_empty(), "expected non-empty records batches");
+    for batch in records {
+        assert_eq!(batch["on_conflict"], "flag");
+        assert_eq!(batch["create_missing_refs"], false);
+    }
+
+    // `--no-create-missing-refs` shorthand and `--merge` folder path also forward both options.
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::copy("examples/team.csv", dir.path().join("team.csv")).unwrap();
+    let merged = json(&run(&[
+        "extract",
+        dir.path().to_str().unwrap(),
+        "--merge",
+        "--offline",
+        "--schema",
+        "examples/team.schema.yaml",
+        "-f",
+        "auto_ontology_mcp",
+        "--on-conflict",
+        "skip",
+        "--no-create-missing-refs",
+    ]));
+    let merged_records = merged["records"].as_array().expect("merged records array");
+    assert!(
+        !merged_records.is_empty(),
+        "expected non-empty merged records batches"
+    );
+    for batch in merged_records {
+        assert_eq!(batch["on_conflict"], "skip");
+        assert_eq!(batch["create_missing_refs"], false);
+    }
 }
