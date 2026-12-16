@@ -57,6 +57,12 @@ fn token_checks_bearer_scheme_and_value() {
     assert!(!t.matches_bearer(Some("s3cret-token")));
     assert!(!t.matches_bearer(None));
     assert_eq!(format!("{t:?}"), "ApiToken(***)");
+    // A secret read from a file usually ends in a newline; it must still match.
+    for configured in ["s3cret-token\n", "s3cret-token ", "\ts3cret-token\r\n"] {
+        let t = ApiToken::new(configured).unwrap();
+        assert!(t.matches_bearer(Some("Bearer s3cret-token")), "{configured:?}");
+        assert!(!t.matches_bearer(Some("Bearer s3cret-tokeN")), "{configured:?}");
+    }
 }
 
 #[tokio::test]

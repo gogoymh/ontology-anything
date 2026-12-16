@@ -157,13 +157,15 @@ pub struct ApiToken(String);
 
 impl ApiToken {
     /// `None` for an empty or all-space value, so `ONTOLOGY_API_TOKEN=` turns the check off
-    /// rather than requiring an empty token.
+    /// rather than requiring an empty token. Surrounding whitespace is dropped, as it is from
+    /// the token a client sends, so a secret read from a file with a trailing newline matches.
     pub fn new(value: impl Into<String>) -> Option<Self> {
         let v = value.into();
-        if v.trim().is_empty() {
+        let v = v.trim();
+        if v.is_empty() {
             None
         } else {
-            Some(Self(v))
+            Some(Self(v.to_string()))
         }
     }
 
