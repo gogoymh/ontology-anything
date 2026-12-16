@@ -17,8 +17,8 @@ use ontology_engine::config::EngineConfig;
 use ontology_engine::pipeline::plugin::{looks_like_path, PluginStrategyConfig};
 use ontology_engine::provider::offline::OfflineProvider;
 use ontology_engine::schema::{
-    ExecutionMode, ExtractionOptions, OutputFormat, ProviderOptions, SchemaMode, VerificationLevel,
-    VerificationPolicy,
+    AomOnConflict, ExecutionMode, ExtractionOptions, OutputFormat, ProviderOptions, SchemaMode,
+    VerificationLevel, VerificationPolicy,
 };
 
 #[derive(Parser)]
@@ -37,7 +37,7 @@ struct Cli {
 #[derive(Subcommand)]
 enum Cmd {
     /// Extract an ontology from a file, folder or URL and print it as JSON
-    Extract(ExtractArgs),
+    Extract(Box<ExtractArgs>),
     /// Run the HTTP (:8080) and gRPC (:50051) server
     Serve,
     /// Check the config, API key, ffmpeg and agent skill
@@ -48,6 +48,12 @@ enum Cmd {
     },
     /// List the extraction strategies you can pass to `extract --strategy`
     Strategies {
+        /// Print the list as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the evidence verifiers you can pass to `extract --verifier`
+    Verifiers {
         /// Print the list as JSON
         #[arg(long)]
         json: bool,
@@ -186,6 +192,15 @@ struct ExtractArgs {
     /// Source URI or URL (used by auto_ontology_mcp for revision deduplication)
     #[arg(long, value_name = "URI")]
     source_uri: Option<String>,
+    /// Conflict policy for auto_ontology_mcp `records[]` batches (`update`, `skip`, `error`, `flag`)
+    #[arg(long, value_enum, ignore_case = true)]
+    on_conflict: Option<CliOnConflict>,
+    /// Whether auto_ontology_mcp `records[]` batches auto-create missing referenced rows (`true` or `false`)
+    #[arg(long, value_name = "BOOL")]
+    create_missing_refs: Option<bool>,
+    /// Shorthand for `--create-missing-refs false`
+    #[arg(long, conflicts_with = "create_missing_refs")]
+    no_create_missing_refs: bool,
     /// Pin the benchmark models and tuned regimes for reproducible runs (ignores --model)
     #[arg(long)]
     pin_models: bool,
@@ -225,6 +240,11 @@ struct ExtractArgs {
     /// Pretty-print JSON [default: on when writing to a terminal]
     #[arg(long)]
     pretty: bool,
+    /// Print a JSON loss report to stderr: how many source locations, evidence quotes,
+    /// temporal qualifiers and subclass_of links of the facts the `-f` format kept.
+    /// The output itself is unchanged
+    #[arg(long)]
+    loss_report: bool,
     /// Log progress to stderr
     #[arg(short, long)]
     verbose: bool,
@@ -311,6 +331,25 @@ impl CliVerificationPolicy {
     }
 }
 
+#[derive(Clone, Copy, ValueEnum)]
+enum CliOnConflict {
+    Update,
+    Skip,
+    Error,
+    Flag,
+}
+
+impl CliOnConflict {
+    fn into_policy(self) -> AomOnConflict {
+        match self {
+            CliOnConflict::Update => AomOnConflict::Update,
+            CliOnConflict::Skip => AomOnConflict::Skip,
+            CliOnConflict::Error => AomOnConflict::Error,
+            CliOnConflict::Flag => AomOnConflict::Flag,
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
 #[value(rename_all = "lowercase")]
 enum CliExecutionMode {
@@ -347,7 +386,7 @@ fn main() -> ExitCode {
         }
         Cmd::Extract(args) => {
             init_logs(if args.verbose { "info" } else { "warn" }, false);
-            rt.block_on(extract(args))
+            rt.block_on(extract(*args))
         }
         Cmd::Doctor { json } => {
             init_logs("warn", false);
@@ -360,6 +399,10 @@ fn main() -> ExitCode {
         Cmd::Strategies { json } => {
             init_logs("warn", false);
             strategies(json)
+        }
+        Cmd::Verifiers { json } => {
+            init_logs("warn", false);
+            verifiers(json)
         }
         Cmd::Ossie {
             lake,
@@ -478,8 +521,10 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     };
     if args.offline && schema.is_none() && !cli::reads_without_model(&args.file) {
         return Err(
-            "--offline needs --schema: offline mode has no model to induce a schema \
-             with, so pass the types your table maps to (see examples/team.schema.yaml)"
+            "--offline needs --schema for prose: offline mode has no model to read it \
+             with. Tables (CSV, TSV, spreadsheets, JSON arrays, JSONL), nested JSON, YAML, \
+             TOML and XML documents, databases, code and archives work without one; for \
+             prose pass the types to extract (see examples/team.schema.yaml)"
                 .into(),
         );
     }
@@ -502,6 +547,12 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         source_title: args.title.clone(),
         source_author: args.author.clone(),
         source_uri: args.source_uri.clone(),
+        on_conflict: args.on_conflict.map(CliOnConflict::into_policy),
+        create_missing_refs: if args.no_create_missing_refs {
+            Some(false)
+        } else {
+            args.create_missing_refs
+        },
         pin_models: args.pin_models,
         known_entities: args
             .known_entities
@@ -520,6 +571,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         verification_policy: args
             .verification_policy
             .map(CliVerificationPolicy::into_policy),
+        loss_report: args.loss_report,
         ..Default::default()
     };
 
@@ -568,7 +620,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         {
             url_options.source_uri = Some(input.clone());
         }
-        let json = extract_one(
+        let mut json = extract_one(
             &engine,
             &dl.bytes,
             dl.filename,
@@ -577,6 +629,7 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
             &args,
         )
         .await?;
+        print_loss_report(&mut json, None);
         write_json(&args, &json)?;
         return Ok(exit_for(&[json]));
     }
@@ -608,9 +661,39 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         .content_type
         .clone()
         .or_else(|| cli::content_type_for(&args.file).map(str::to_string));
-    let json = extract_one(&engine, &data, filename, content_type, options, &args).await?;
+    let mut json = extract_one(&engine, &data, filename, content_type, options, &args).await?;
+    print_loss_report(&mut json, None);
     write_json(&args, &json)?;
     Ok(exit_for(&[json]))
+}
+
+/// Takes `meta.loss_report` out of a result (so the output stays what it is without
+/// `--loss-report`) and prints it to stderr as one JSON line, with the file it is for.
+fn print_loss_report(json: &mut serde_json::Value, file: Option<&str>) {
+    let Some(report) = json
+        .get_mut("meta")
+        .and_then(serde_json::Value::as_object_mut)
+        .and_then(|m| m.remove("loss_report"))
+    else {
+        return;
+    };
+    write_loss_report(report, file);
+}
+
+fn write_loss_report(report: serde_json::Value, file: Option<&str>) {
+    let line = match file {
+        Some(f) => serde_json::json!({ "file": f, "loss_report": report }),
+        None => report,
+    };
+    info!(
+        format = line
+            .pointer("/format")
+            .or_else(|| line.pointer("/loss_report/format"))
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or(""),
+        "loss report written to stderr"
+    );
+    eprintln!("{line}");
 }
 
 /// Exit status when part of an input could not be extracted (`meta.partial`).
@@ -673,6 +756,31 @@ fn strategies(json: bool) -> AnyResult<ExitCode> {
     writeln!(
         out,
         "\nAdd your own: `extract --strategy ./my_algo.py`, or `[[strategies]]` in the config (see examples/plugins/)."
+    )?;
+    Ok(ExitCode::SUCCESS)
+}
+
+fn verifiers(json: bool) -> AnyResult<ExitCode> {
+    let engine = OntologyEngine::new(EngineConfig::from_env_or_file()?)?;
+    let rows = engine.list_verifiers();
+    if json {
+        println!("{}", serde_json::to_string_pretty(&rows)?);
+        return Ok(ExitCode::SUCCESS);
+    }
+    let width = rows.iter().map(|r| r.name.len()).max().unwrap_or(0);
+    let mut out = std::io::stdout().lock();
+    for r in &rows {
+        let mark = if r.default { "  (default)" } else { "" };
+        let desc = r
+            .description
+            .as_deref()
+            .map(|d| format!("  {d}"))
+            .unwrap_or_default();
+        writeln!(out, "{:<width$}{desc}{mark}", r.name)?;
+    }
+    writeln!(
+        out,
+        "\nAdd your own: `extract --verifier ./my_verifier.py`, or `[[verifiers]]` in the config (see examples/plugins/)."
     )?;
     Ok(ExitCode::SUCCESS)
 }
@@ -814,7 +922,8 @@ async fn extract_dir(
             }
         };
         let row = match line {
-            Ok(json) => {
+            Ok(mut json) => {
+                print_loss_report(&mut json, Some(&rel));
                 ok += 1;
                 if is_partial(&json) {
                     partial += 1;
@@ -887,6 +996,10 @@ async fn extract_dir_merged(
 ) -> AnyResult<ExitCode> {
     let target_format = options.output_format;
     let base_iri = options.base_iri.clone();
+    let aom_options = ontology_engine::serializer::auto_ontology_mcp::AomSerializeOptions {
+        on_conflict: options.on_conflict.unwrap_or_default(),
+        create_missing_refs: options.create_missing_refs.unwrap_or(true),
+    };
     let known_entities = options.known_entities.clone();
     let source_tags = options.source_tags.clone();
     let source_uri = options.source_uri.clone();
@@ -895,6 +1008,8 @@ async fn extract_dir_merged(
     let verification_policy = options.verification_policy;
     let user_schema = options.ontology_schema.clone();
     options.output_format = OutputFormat::PropertyGraph;
+    // The report is for the merged graph in the `-f` format, not for each file.
+    options.loss_report = false;
 
     let files = cli::walk_inputs(&args.file)?;
     let (mut ok, mut failed, mut skipped) = (0usize, 0usize, 0usize);
@@ -1026,12 +1141,22 @@ async fn extract_dir_merged(
         merged.source.uri = Some(uri.to_string());
     }
 
-    let bytes = ontology_engine::serializer::serialize_ir_bytes_consuming_with(
+    let snapshot = args.loss_report.then(|| merged.clone());
+    let bytes = ontology_engine::serializer::serialize_ir_bytes_consuming_with_options(
         merged,
         target_format,
         base_iri.as_deref(),
+        aom_options,
     );
     let json: serde_json::Value = serde_json::from_slice(&bytes)?;
+    if let Some(ir) = snapshot {
+        let report = ontology_engine::serializer::loss_report::compute_loss_report(
+            &ir,
+            target_format,
+            &json,
+        );
+        write_loss_report(serde_json::to_value(&report)?, None);
+    }
     write_json(args, &json)?;
     info!(
         folder = %args.file.display(),

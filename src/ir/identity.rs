@@ -76,10 +76,86 @@ fn root(parent: &mut [usize], mut i: usize) -> usize {
     i
 }
 
+/// The form names are compared in for `different_from`: case, spacing and punctuation do
+/// not tell two individuals apart (`AlexChen`, `Alex Chen`).
+pub(crate) fn name_form(name: &str) -> String {
+    super::known::normalize_name(name).replace(' ', "")
+}
+
+/// Which declared individuals an entity is named after: (constraint, member) pairs.
+pub(crate) type Marks = Vec<(usize, usize)>;
+
+/// The schema's `different_from` constraints, indexed by name.
+#[derive(Default)]
+pub(crate) struct Distinct<'a> {
+    schema: Option<&'a OntologySchema>,
+    targets: Vec<&'a str>,
+    by_name: HashMap<String, Marks>,
+}
+
+impl<'a> Distinct<'a> {
+    pub fn new(schema: &'a OntologySchema) -> Self {
+        let mut d = Distinct {
+            schema: Some(schema),
+            ..Default::default()
+        };
+        for c in &schema.constraints {
+            if ConstraintKind::parse(&c.kind) != Some(ConstraintKind::DifferentFrom) {
+                continue;
+            }
+            for (m, name) in c.members().into_iter().enumerate() {
+                let marks = d.by_name.entry(name_form(name)).or_default();
+                marks.push((d.targets.len(), m));
+            }
+            d.targets.push(c.split_target().0);
+        }
+        d
+    }
+
+    /// The members the names of one entity of type `ty` stand for.
+    pub fn marks<S: AsRef<str>>(&self, ty: &str, names: impl IntoIterator<Item = S>) -> Marks {
+        let mut out = Marks::new();
+        let Some(schema) = self.schema.filter(|_| !self.by_name.is_empty()) else {
+            return out;
+        };
+        for name in names {
+            for mark in self
+                .by_name
+                .get(&name_form(name.as_ref()))
+                .into_iter()
+                .flatten()
+            {
+                let target = self.targets[mark.0];
+                if !out.contains(mark) && (schema.is_a(ty, target) || schema.is_a(target, ty)) {
+                    out.push(*mark);
+                }
+            }
+        }
+        out
+    }
+
+    pub fn marks_of(&self, e: &Entity) -> Marks {
+        self.marks(
+            &e.entity_type,
+            e.display_name()
+                .into_iter()
+                .chain(e.aliases.iter().cloned()),
+        )
+    }
+}
+
+/// What an entity is known to be: a key field's value, or a member of a `different_from`
+/// constraint. Two values of one trait rule a merge out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+enum Trait<'a> {
+    Field(&'a str),
+    Member(usize),
+}
+
 pub(crate) struct Groups<'a> {
     pub roots: Vec<usize>,
     // Keep partial fields as vetoes, never as evidence of a complete key.
-    fields: Vec<Vec<(&'a str, String)>>,
+    fields: Vec<Vec<(Trait<'a>, String)>>,
 }
 
 impl<'a> Groups<'a> {
@@ -88,6 +164,7 @@ impl<'a> Groups<'a> {
         entities: impl IntoIterator<Item = &'e Entity>,
     ) -> Self {
         let entities = entities.into_iter();
+        let distinct = Distinct::new(schema);
         let mut defs = HashMap::new();
         let mut strong = HashMap::new();
         let mut names: HashMap<(&str, String), Vec<usize>> = HashMap::new();
@@ -102,7 +179,7 @@ impl<'a> Groups<'a> {
                 let mut values = Vec::with_capacity(set.len());
                 for &p in set {
                     if let Some(v) = value(e, p) {
-                        known.push((p, v.clone()));
+                        known.push((Trait::Field(p), v.clone()));
                         values.push(v);
                     }
                 }
@@ -112,6 +189,12 @@ impl<'a> Groups<'a> {
                     }
                 }
             }
+            let marks = distinct.marks_of(e);
+            known.extend(
+                marks
+                    .iter()
+                    .map(|(c, m)| (Trait::Member(*c), m.to_string())),
+            );
             fields.push(known);
             for name in e.display_name().iter().chain(&e.aliases) {
                 let name = normalize(name);
@@ -133,9 +216,9 @@ impl<'a> Groups<'a> {
             // every member to both `first` and that conflicting representative so an
             // unkeyed homonym is connected to both sides and never picks one arbitrarily.
             let conflict_rep = bucket[1..].iter().copied().find(|&j| {
-                fields[first].iter().any(|(p, v)| {
-                    fields[j].iter().any(|(p2, v2)| p == p2 && v != v2)
-                })
+                fields[first]
+                    .iter()
+                    .any(|(p, v)| fields[j].iter().any(|(p2, v2)| p == p2 && v != v2))
             });
             for &i in &bucket[1..] {
                 by_name.push((i, first));
@@ -166,7 +249,7 @@ impl<'a> Groups<'a> {
         if links.is_empty() {
             return;
         }
-        let mut cur_fields: HashMap<usize, Vec<(&'a str, &String)>> = HashMap::new();
+        let mut cur_fields: HashMap<usize, Vec<(Trait<'a>, &String)>> = HashMap::new();
         for (i, fields) in self.fields.iter().enumerate() {
             if fields.is_empty() {
                 continue;
@@ -175,7 +258,7 @@ impl<'a> Groups<'a> {
             self.roots[i] = r;
             let entry = cur_fields.entry(r).or_default();
             for (p, v) in fields {
-                entry.push((p, v));
+                entry.push((*p, v));
             }
         }
         let directly_conflicts = |ra: usize, rb: usize| -> bool {
@@ -237,6 +320,8 @@ mod tests {
             provenance: vec![],
             confidence: None,
             lineage: None,
+            status: None,
+            retracted_reason: None,
         }
     }
 
@@ -265,6 +350,9 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             }],
             relation_types: vec![],
             constraints: vec![SchemaConstraint {
@@ -295,12 +383,20 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             }],
             relation_types: vec![],
             constraints: vec![],
         };
         let entities = [
-            make_entity("e0", "Employee", &[("name", "Alex"), ("employee_id", "E1")], &[]),
+            make_entity(
+                "e0",
+                "Employee",
+                &[("name", "Alex"), ("employee_id", "E1")],
+                &[],
+            ),
             make_entity(
                 "e1",
                 "Employee",
@@ -317,8 +413,18 @@ mod tests {
 
         // Homonym guard still rejects an unkeyed mention linked to both conflicting sides.
         let homonyms = [
-            make_entity("h0", "Employee", &[("name", "John"), ("employee_id", "E1")], &[]),
-            make_entity("h1", "Employee", &[("name", "John"), ("employee_id", "E2")], &[]),
+            make_entity(
+                "h0",
+                "Employee",
+                &[("name", "John"), ("employee_id", "E1")],
+                &[],
+            ),
+            make_entity(
+                "h1",
+                "Employee",
+                &[("name", "John"), ("employee_id", "E2")],
+                &[],
+            ),
             make_entity("h2", "Employee", &[("name", "John")], &[]),
         ];
         let hgroups = Groups::new(&schema, homonyms.iter());
@@ -341,6 +447,9 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             }],
             relation_types: vec![],
             constraints: vec![SchemaConstraint {

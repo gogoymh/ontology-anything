@@ -16,11 +16,30 @@ name to column name), the names the same input gets in the `auto_ontology_mcp` o
 `source_type`, `target_type`, and `source_id` / `target_id` when that end is in
 `entities` (an end that was itself held has a name and type but no id). `name`
 (`"A -> B"`) and the other keys stay as they were.
+A relation type from a foreign key over several columns carries `key_columns`
+(`[{"source": "a", "target": "x"}, ...]`, in the key's order) and `key_name`
+(auto-ontology-mcp's `lines(a, b) → pairs(x, y)`). Like the other optional rule keys
+under `schema`, they appear only when the schema states such a key, so the version stays.
 Meta Ontology Lean keeps a copy of `example.json` as its contract.
 `tests/property_graph_contract.rs` fails when the output's shape (every key path and
 value type) or schema drifts from it. A new key raises the minor version; renaming or
 removing a key raises the major one. Regenerate the file with the command above when the
 shape changes on purpose.
+
+`different_from.json` is Meta Ontology Lean's `contracts/ontology-anything/different_from.example.json`
+at acb0c7d3, copied byte for byte. Ontology Anything e645e097 wrote it with:
+
+```bash
+ontology-anything extract people.csv --schema tests/fixtures/property_graph/people.ttl \
+  --offline -m strict -f property_graph
+```
+
+`people.csv` is `name\nAlex Chen\nChen\n`, and `people.ttl` is the `PEOPLE` schema of
+`tests/trilogy_schemas.rs`, which reads it from this folder. Meta Ontology Lean reads its
+`different_from` constraint as `diffInd` rules. `tests/property_graph_contract.rs` runs the
+same command, sets `elapsed_ms` and `cache_hit` to fixed values, and fails when the output
+differs from the copy. The test writes `people.csv` itself because a CRLF checkout would
+change `source_blake3`.
 
 `held-example.json` pins the shape of `held`. It is written by:
 
@@ -52,7 +71,8 @@ auto-ontology-mcp store export it round-trips through is `../aom/store_export_gr
 `owl-rules.ttl` is an OWL schema in Turtle that states every rule `--schema` keeps
 (`rdfs:subClassOf`, `owl:AllDisjointClasses`, cardinality restrictions,
 `owl:FunctionalProperty` / `owl:InverseFunctionalProperty`, `owl:oneOf`, `owl:hasKey`,
-a QUDT unit, `owl:IrreflexiveProperty`, the class IRIs, `owl:equivalentClass` and
+a QUDT unit, `owl:IrreflexiveProperty`, `owl:differentFrom` / `owl:AllDifferent`
+when the individuals share a class, the class IRIs, `owl:equivalentClass` and
 `owl:equivalentProperty`), plus `owl:inverseOf` and a SHACL shape, which it cannot hold
 and reports. Rule keys under `schema` (`disjoint_with`, a property's `unit`) appear only
 when the input schema states them, so they leave `example.json` and the version as they

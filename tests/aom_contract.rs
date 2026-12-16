@@ -285,13 +285,7 @@ fn check_contract(out: &Value, ctx: &str) {
         Value::Object(m) => !m.is_empty(),
     };
     let has_any_section = [
-        "source",
-        "entities",
-        "records",
-        "concepts",
-        "passages",
-        "glossary",
-        "held",
+        "source", "entities", "records", "concepts", "passages", "glossary", "held",
     ]
     .iter()
     .any(|k| top.get(*k).is_some_and(is_nonempty_val));
@@ -300,16 +294,30 @@ fn check_contract(out: &Value, ctx: &str) {
         "{ctx}: trilogy.parse_payload requires at least one non-empty top-level section"
     );
     if let Some(src) = top.get("source").filter(|v| !v.is_null()) {
-        assert!(
-            src.is_object(),
-            "{ctx}: source must be a JSON object when present"
-        );
+        let src_obj = src
+            .as_object()
+            .unwrap_or_else(|| panic!("{ctx}: source must be a JSON object when present"));
+        if !src_obj.is_empty() {
+            let has_title = src_obj
+                .get("title")
+                .and_then(Value::as_str)
+                .is_some_and(|s| !s.trim().is_empty());
+            let has_uri = src_obj
+                .get("uri")
+                .and_then(Value::as_str)
+                .is_some_and(|s| !s.trim().is_empty());
+            assert!(
+                has_title || has_uri,
+                "{ctx}: non-empty source requires source.title or source.uri to be non-empty"
+            );
+        }
     }
     let passages = out["passages"].as_array().unwrap();
     if !passages.is_empty() {
         let src = top
             .get("source")
             .and_then(Value::as_object)
+            .filter(|m| !m.is_empty())
             .unwrap_or_else(|| panic!("{ctx}: passages require a non-empty source object"));
         let has_title = src
             .get("title")
@@ -997,6 +1005,8 @@ relation_types:
         entities: vec![
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "person_1".into(),
                 entity_type: "Person".into(),
                 properties: person_props,
@@ -1006,6 +1016,8 @@ relation_types:
             },
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "company_1".into(),
                 entity_type: "Company".into(),
                 properties: company_props,
@@ -1016,6 +1028,8 @@ relation_types:
         ],
         relations: vec![Relation {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: "rel_1".into(),
             relation_type: "CEO_OF".into(),
             source_id: "person_1".into(),
@@ -1207,6 +1221,8 @@ constraints:
         schema,
         entities: vec![Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: "person_1".into(),
             entity_type: "Person".into(),
             properties: person_props,
@@ -1341,9 +1357,7 @@ fn temporal_test_meta() -> ontology_engine::ir::ExtractionMeta {
 
 #[test]
 fn temporal_metadata_normalizes_valid_formats_on_records_and_relations() {
-    use ontology_engine::ir::{
-        Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata,
-    };
+    use ontology_engine::ir::{Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata};
     use std::collections::BTreeMap;
 
     // The updated RelationInput fixture accepts integer and string temporal values.
@@ -1369,6 +1383,8 @@ fn temporal_metadata_normalizes_valid_formats_on_records_and_relations() {
         props.insert("valid_until".into(), vu);
         Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             entity_type: "Person".into(),
             properties: props,
@@ -1383,6 +1399,8 @@ fn temporal_metadata_normalizes_valid_formats_on_records_and_relations() {
         props.insert("valid_until".into(), vu);
         Relation {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             relation_type: "WORKS_AT".into(),
             source_id: src.into(),
@@ -1402,9 +1420,16 @@ fn temporal_metadata_normalizes_valid_formats_on_records_and_relations() {
         entities: vec![
             make_person("p1", "Alice", json!(2020), json!("2024-6")),
             make_person("p2", "Bob", json!("2020"), json!("2024/3/5")),
-            make_person("p3", "Cara", json!("2024.3.5"), json!("2024-03-05T14:30:00Z")),
+            make_person(
+                "p3",
+                "Cara",
+                json!("2024.3.5"),
+                json!("2024-03-05T14:30:00Z"),
+            ),
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "company_1".into(),
                 entity_type: "Company".into(),
                 properties: company_props,
@@ -1479,9 +1504,7 @@ fn temporal_metadata_normalizes_valid_formats_on_records_and_relations() {
 
 #[test]
 fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
-    use ontology_engine::ir::{
-        Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata,
-    };
+    use ontology_engine::ir::{Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata};
     use std::collections::BTreeMap;
 
     let make_person = |id: &str, name: &str, vf: Value, vu: Value| {
@@ -1491,6 +1514,8 @@ fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
         props.insert("valid_until".into(), vu);
         Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             entity_type: "Person".into(),
             properties: props,
@@ -1505,6 +1530,8 @@ fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
         props.insert("valid_until".into(), vu);
         Relation {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             relation_type: "WORKS_AT".into(),
             source_id: src.into(),
@@ -1528,6 +1555,8 @@ fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
             make_person("p4", "BadCal", json!("2024-02-30"), json!(2020.5)),
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "company_1".into(),
                 entity_type: "Company".into(),
                 properties: company_props,
@@ -1576,10 +1605,22 @@ fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
         ("BadCal", json!("2024-02-30"), json!(2020.5)),
     ] {
         let row = row_by_name(name);
-        assert!(row.get("_valid_from").is_none(), "{name} should omit _valid_from: {row}");
-        assert!(row.get("_valid_until").is_none(), "{name} should omit _valid_until: {row}");
-        assert_eq!(row["valid_from"], raw_vf, "{name} should keep raw valid_from");
-        assert_eq!(row["valid_until"], raw_vu, "{name} should keep raw valid_until");
+        assert!(
+            row.get("_valid_from").is_none(),
+            "{name} should omit _valid_from: {row}"
+        );
+        assert!(
+            row.get("_valid_until").is_none(),
+            "{name} should omit _valid_until: {row}"
+        );
+        assert_eq!(
+            row["valid_from"], raw_vf,
+            "{name} should keep raw valid_from"
+        );
+        assert_eq!(
+            row["valid_until"], raw_vu,
+            "{name} should keep raw valid_until"
+        );
     }
 
     let rel_by_concept = |name: &str| {
@@ -1596,8 +1637,14 @@ fn temporal_metadata_omits_invalid_values_preserves_raw_and_warns() {
         ("BadEmpty", json!(""), json!("not-a-date")),
     ] {
         let rel = rel_by_concept(name);
-        assert!(rel.get("valid_from").is_none(), "{name} relation should omit valid_from: {rel}");
-        assert!(rel.get("valid_until").is_none(), "{name} relation should omit valid_until: {rel}");
+        assert!(
+            rel.get("valid_from").is_none(),
+            "{name} relation should omit valid_from: {rel}"
+        );
+        assert!(
+            rel.get("valid_until").is_none(),
+            "{name} relation should omit valid_until: {rel}"
+        );
         assert_eq!(
             rel["properties"]["valid_from"], raw_vf,
             "{name} relation should preserve raw properties.valid_from"
@@ -1722,9 +1769,7 @@ fn v0_8_0_tool_schemas_enforce_real_constraints() {
 
 #[test]
 fn temporal_metadata_normalizes_fullwidth_digits_on_records_and_relations() {
-    use ontology_engine::ir::{
-        Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata,
-    };
+    use ontology_engine::ir::{Entity, OntologyIR, ProposedExtensions, Relation, SourceMetadata};
     use std::collections::BTreeMap;
 
     let make_person = |id: &str, name: &str, vf: Value, vu: Value| {
@@ -1734,6 +1779,8 @@ fn temporal_metadata_normalizes_fullwidth_digits_on_records_and_relations() {
         props.insert("valid_until".into(), vu);
         Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             entity_type: "Person".into(),
             properties: props,
@@ -1748,6 +1795,8 @@ fn temporal_metadata_normalizes_fullwidth_digits_on_records_and_relations() {
         props.insert("valid_until".into(), vu);
         Relation {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: id.into(),
             relation_type: "WORKS_AT".into(),
             source_id: src.into(),
@@ -1766,10 +1815,22 @@ fn temporal_metadata_normalizes_fullwidth_digits_on_records_and_relations() {
         schema: temporal_test_schema(),
         entities: vec![
             make_person("p1", "Alice", json!("２０２０"), json!("２０２４-０６")),
-            make_person("p2", "Bob", json!("２０２４/３/５"), json!("２０２４－１２－３１")),
-            make_person("p3", "InvalidFw", json!("２０２４-１３"), json!("２０２４-０２-３０")),
+            make_person(
+                "p2",
+                "Bob",
+                json!("２０２４/３/５"),
+                json!("２０２４－１２－３１"),
+            ),
+            make_person(
+                "p3",
+                "InvalidFw",
+                json!("２０２４-１３"),
+                json!("２０２４-０２-３０"),
+            ),
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "company_1".into(),
                 entity_type: "Company".into(),
                 properties: company_props,
@@ -1780,8 +1841,18 @@ fn temporal_metadata_normalizes_fullwidth_digits_on_records_and_relations() {
         ],
         relations: vec![
             make_rel("r1", "p1", json!("２０２０"), json!("２０２４-０６")),
-            make_rel("r2", "p2", json!("２０２４/３/５"), json!("２０２４－１２－３１")),
-            make_rel("r3", "p3", json!("２０２４-１３"), json!("２０２４-０２-３０")),
+            make_rel(
+                "r2",
+                "p2",
+                json!("２０２４/３/５"),
+                json!("２０２４－１２－３１"),
+            ),
+            make_rel(
+                "r3",
+                "p3",
+                json!("２０２４-１３"),
+                json!("２０２４-０２-３０"),
+            ),
         ],
         proposed_extensions: ProposedExtensions::default(),
         source: SourceMetadata {
@@ -1875,6 +1946,9 @@ fn trilogy_audit_rules_pattern() {
             same_as: vec![],
             subclass_of: None,
             disjoint_with: vec![],
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
         }],
         relation_types: vec![],
         constraints: vec![SchemaConstraint {
@@ -1893,6 +1967,8 @@ fn trilogy_audit_rules_pattern() {
         schema,
         entities: vec![Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: "customer_1".into(),
             entity_type: "Customer".into(),
             properties: ent_props,
@@ -1917,13 +1993,7 @@ fn trilogy_audit_rules_pattern() {
 
     // 1. Top-level keys consumed by auto-ontology-mcp trilogy.py::ingest_ontology_anything.
     for key in [
-        "source",
-        "entities",
-        "records",
-        "concepts",
-        "passages",
-        "glossary",
-        "held",
+        "source", "entities", "records", "concepts", "passages", "glossary", "held",
     ] {
         assert!(
             out.get(key).is_some(),
@@ -1956,7 +2026,10 @@ fn trilogy_audit_rules_pattern() {
 
     // 4. Round-trip through schema_from_aom_with_warnings preserves the pattern constraint losslessly.
     let (roundtrip, warnings) = schema_from_aom_with_warnings(&out).unwrap();
-    assert!(warnings.is_empty(), "unexpected roundtrip warnings: {warnings:?}");
+    assert!(
+        warnings.is_empty(),
+        "unexpected roundtrip warnings: {warnings:?}"
+    );
     roundtrip.validate().unwrap();
     assert!(
         roundtrip.constraints.iter().any(|c| {
@@ -2019,10 +2092,7 @@ fn source_uri_propagates_and_validates_against_schema() {
         "-f",
         "auto_ontology_mcp",
     ]);
-    assert_eq!(
-        tag_uri["source"]["uri"],
-        "https://example.com/from-tag.csv"
-    );
+    assert_eq!(tag_uri["source"]["uri"], "https://example.com/from-tag.csv");
     check_contract(&tag_uri, "CLI --source-tag uri");
 
     // 4. Without uri or tag, source.uri is omitted.
@@ -2058,6 +2128,8 @@ fn empty_passages_and_blank_source_preserve_trilogy_parse_payload_invariants() {
         entities: vec![
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "   ".into(),
                 entity_type: "   ".into(),
                 properties: blank_props,
@@ -2067,6 +2139,8 @@ fn empty_passages_and_blank_source_preserve_trilogy_parse_payload_invariants() {
             },
             Entity {
                 lineage: None,
+                status: None,
+                retracted_reason: None,
                 id: "p1".into(),
                 entity_type: "Person".into(),
                 properties: valid_props,
@@ -2169,6 +2243,9 @@ fn rust_unicode_pattern_constraints_serialize_and_roundtrip() {
             same_as: vec![],
             subclass_of: None,
             disjoint_with: vec![],
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
         }],
         relation_types: vec![],
         constraints,
@@ -2188,6 +2265,8 @@ fn rust_unicode_pattern_constraints_serialize_and_roundtrip() {
         schema,
         entities: vec![Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: "code_1".into(),
             entity_type: "CodeItem".into(),
             properties: ent_props,
@@ -2340,7 +2419,10 @@ fn lean_apply_mappings_overlaps_in_export_warns_without_creating_relation_type()
     )
     .unwrap();
     let api_schema = opts.ontology_schema.unwrap();
-    assert!(!api_schema.relation_types.iter().any(|r| r.name == "OVERLAPS"));
+    assert!(!api_schema
+        .relation_types
+        .iter()
+        .any(|r| r.name == "OVERLAPS"));
     assert!(
         opts.schema_warnings
             .iter()
@@ -2381,6 +2463,9 @@ fn blank_glossary_and_empty_relation_targets_are_filtered_to_pass_contract() {
             same_as: vec![],
             subclass_of: Some("   ".to_string()),
             disjoint_with: vec!["".to_string(), "  ".to_string()],
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
         }],
         relation_types: vec![RelationTypeDef {
             name: "EMPTY_TARGET".to_string(),
@@ -2393,6 +2478,10 @@ fn blank_glossary_and_empty_relation_targets_are_filtered_to_pass_contract() {
             iri_source: None,
             same_as: vec![],
             subclass_of: None,
+            disjoint_with: Vec::new(),
+            key_columns: Vec::new(),
+            key_name: None,
+            label: None,
         }],
         constraints: vec![],
     };
@@ -2405,6 +2494,8 @@ fn blank_glossary_and_empty_relation_targets_are_filtered_to_pass_contract() {
         schema,
         entities: vec![Entity {
             lineage: None,
+            status: None,
+            retracted_reason: None,
             id: "p1".into(),
             entity_type: "Person".into(),
             properties: p_props,
@@ -2422,6 +2513,8 @@ fn blank_glossary_and_empty_relation_targets_are_filtered_to_pass_contract() {
                 provenance: vec![],
                 confidence: Some(1.0),
                 lineage: None,
+                status: None,
+                retracted_reason: None,
             },
             Relation {
                 id: "r2".into(),
@@ -2432,6 +2525,8 @@ fn blank_glossary_and_empty_relation_targets_are_filtered_to_pass_contract() {
                 provenance: vec![],
                 confidence: Some(1.0),
                 lineage: None,
+                status: None,
+                retracted_reason: None,
             },
         ],
         proposed_extensions: ProposedExtensions::default(),
@@ -2521,6 +2616,9 @@ fn wildcard_target_relation_roundtrips_and_wildcard_source_warns() {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
             EntityTypeDef {
                 name: "Building".into(),
@@ -2533,6 +2631,9 @@ fn wildcard_target_relation_roundtrips_and_wildcard_source_warns() {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             },
         ],
         relation_types: vec![
@@ -2547,6 +2648,10 @@ fn wildcard_target_relation_roundtrips_and_wildcard_source_warns() {
                 iri_source: None,
                 same_as: vec![],
                 subclass_of: None,
+                disjoint_with: Vec::new(),
+                key_columns: Vec::new(),
+                key_name: None,
+                label: None,
             },
             RelationTypeDef {
                 name: "locatedIn".into(),
@@ -2559,6 +2664,10 @@ fn wildcard_target_relation_roundtrips_and_wildcard_source_warns() {
                 iri_source: None,
                 same_as: vec![],
                 subclass_of: None,
+                disjoint_with: Vec::new(),
+                key_columns: Vec::new(),
+                key_name: None,
+                label: None,
             },
         ],
         constraints: vec![],
@@ -2609,4 +2718,224 @@ fn wildcard_target_relation_roundtrips_and_wildcard_source_warns() {
         "expected Person -MENTIONS-> * to survive round-trip, got: {:?}",
         roundtrip.relation_types
     );
+}
+
+#[test]
+fn empty_passages_source_fallback_uri_only_and_concept_bodies_pass_contract() {
+    use ontology_engine::ir::{
+        Entity, FactLineage, Modality, OntologyIR, ProposedExtensions, Provenance, SourceMetadata,
+    };
+    use ontology_engine::schema::{EntityTypeDef, PropertyDef};
+    use std::collections::BTreeMap;
+
+    let mut props = BTreeMap::new();
+    props.insert(
+        "name".to_string(),
+        PropertyDef {
+            prop_type: "string".into(),
+            required: true,
+            description: None,
+            enum_values: None,
+            unit: None,
+        },
+    );
+    let schema = OntologySchema {
+        entity_types: vec![EntityTypeDef {
+            name: "Organization".into(),
+            description: Some("A company or group".into()),
+            properties: props,
+            keys: vec!["name".into()],
+            synonyms: vec!["Company".into()],
+            iri: Some("https://schema.org/Organization".into()),
+            iri_source: None,
+            same_as: vec![],
+            subclass_of: None,
+            disjoint_with: vec![],
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
+        }],
+        relation_types: vec![],
+        constraints: vec![],
+    };
+
+    let mut ent_props = BTreeMap::new();
+    ent_props.insert("name".into(), json!("Acme Corp"));
+    let entity = Entity {
+        id: "org_acme".into(),
+        entity_type: "Organization".into(),
+        properties: ent_props,
+        aliases: vec![],
+        provenance: vec![Provenance::empty(Modality::Text)],
+        confidence: Some(0.95),
+        lineage: Some(FactLineage {
+            accepted_by: "exact".into(),
+            strategy: "grounded_v17".into(),
+            models: vec!["mock".into()],
+            source_blake3: "deadbeef".into(),
+        }),
+        status: None,
+        retracted_reason: None,
+    };
+
+    // (a) Empty passages + empty title + no uri -> fallback title = input_modality ("text").
+    let ir_empty_source = OntologyIR {
+        meta: temporal_test_meta(),
+        schema: schema.clone(),
+        entities: vec![entity.clone()],
+        relations: vec![],
+        proposed_extensions: ProposedExtensions::default(),
+        source: SourceMetadata {
+            title: String::new(),
+            kind: "document".into(),
+            ..Default::default()
+        },
+        passages: vec![],
+        glossary: vec![],
+        held: vec![],
+    };
+    let out_fallback = ontology_engine::serializer::auto_ontology_mcp::serialize(&ir_empty_source);
+    assert_eq!(out_fallback["passages"].as_array().unwrap().len(), 0);
+    assert_eq!(out_fallback["source"]["title"], "text");
+    assert!(out_fallback["source"].get("uri").is_none());
+    check_contract(&out_fallback, "empty passages with blank source.title");
+
+    // (b) Empty title + non-empty uri -> uri preserved, title not overwritten, passes contract.
+    let ir_uri_only = OntologyIR {
+        source: SourceMetadata {
+            title: String::new(),
+            kind: "document".into(),
+            uri: Some("https://docs.example.com/acme".into()),
+            ..Default::default()
+        },
+        ..ir_empty_source.clone()
+    };
+    let out_uri_only = ontology_engine::serializer::auto_ontology_mcp::serialize(&ir_uri_only);
+    assert_eq!(
+        out_uri_only["source"]["uri"],
+        "https://docs.example.com/acme"
+    );
+    assert_eq!(out_uri_only["source"]["title"], "");
+    check_contract(&out_uri_only, "URI-only source with empty title");
+
+    // (c) `concepts[].body` carries `## Ontology` on type concepts and `## Overview` / `## Lineage`
+    // on entity concepts, and passes contract 1.3 schema.
+    let concepts = out_fallback["concepts"].as_array().unwrap();
+    let type_concept = concepts
+        .iter()
+        .find(|c| c["name"] == "Organization")
+        .expect("type concept Organization present");
+    let type_body = type_concept["body"]
+        .as_str()
+        .expect("type concept has body");
+    assert!(
+        type_body.contains("## Ontology"),
+        "expected ## Ontology in type concept body, got: {type_body}"
+    );
+    let entity_concept = concepts
+        .iter()
+        .find(|c| c["name"] == "Acme Corp")
+        .expect("entity concept Acme Corp present");
+    let entity_body = entity_concept["body"]
+        .as_str()
+        .expect("entity concept has body");
+    assert!(
+        entity_body.contains("## Overview") && entity_body.contains("## Lineage"),
+        "expected ## Overview and ## Lineage in entity concept body, got: {entity_body}"
+    );
+}
+
+#[test]
+fn on_conflict_policies_and_create_missing_refs_pass_aom_schemas() {
+    use ontology_engine::ir::{
+        Entity, Modality, OntologyIR, ProposedExtensions, Provenance, SourceMetadata,
+    };
+    use ontology_engine::schema::{AomOnConflict, EntityTypeDef, PropertyDef};
+    use ontology_engine::serializer::auto_ontology_mcp::{
+        serialize_with_options, AomSerializeOptions,
+    };
+    use std::collections::BTreeMap;
+
+    let mut props = BTreeMap::new();
+    props.insert(
+        "name".to_string(),
+        PropertyDef {
+            prop_type: "string".into(),
+            required: true,
+            description: None,
+            enum_values: None,
+            unit: None,
+        },
+    );
+    let schema = OntologySchema {
+        entity_types: vec![EntityTypeDef {
+            name: "Person".into(),
+            description: None,
+            properties: props,
+            keys: vec!["name".into()],
+            synonyms: vec![],
+            iri: None,
+            iri_source: None,
+            same_as: vec![],
+            subclass_of: None,
+            disjoint_with: vec![],
+            implied_name: false,
+            related_synonyms: Vec::new(),
+            label: None,
+        }],
+        relation_types: vec![],
+        constraints: vec![],
+    };
+    let mut ent_props = BTreeMap::new();
+    ent_props.insert("name".into(), json!("Alice"));
+    let ir = OntologyIR {
+        meta: temporal_test_meta(),
+        schema,
+        entities: vec![Entity {
+            id: "p_alice".into(),
+            entity_type: "Person".into(),
+            properties: ent_props,
+            aliases: vec![],
+            provenance: vec![Provenance::empty(Modality::Text)],
+            confidence: Some(0.9),
+            lineage: None,
+            status: None,
+            retracted_reason: None,
+        }],
+        relations: vec![],
+        proposed_extensions: ProposedExtensions::default(),
+        source: SourceMetadata {
+            title: "Conflict policy test".into(),
+            kind: "note".into(),
+            ..Default::default()
+        },
+        passages: vec![],
+        glossary: vec![],
+        held: vec![],
+    };
+
+    for policy in [
+        AomOnConflict::Update,
+        AomOnConflict::Skip,
+        AomOnConflict::Error,
+        AomOnConflict::Flag,
+    ] {
+        for create_missing_refs in [true, false] {
+            let out = serialize_with_options(
+                &ir,
+                AomSerializeOptions {
+                    on_conflict: policy,
+                    create_missing_refs,
+                },
+            );
+            let ctx = format!(
+                "on_conflict={} create_missing_refs={create_missing_refs}",
+                policy.as_str()
+            );
+            check_contract(&out, &ctx);
+            let batch = &out["records"][0];
+            assert_eq!(batch["on_conflict"], policy.as_str(), "{ctx}");
+            assert_eq!(batch["create_missing_refs"], create_missing_refs, "{ctx}");
+        }
+    }
 }

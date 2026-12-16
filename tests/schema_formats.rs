@@ -223,6 +223,10 @@ fn extract(schema: &Path) -> (Value, String) {
 }
 
 /// Drops what only a source can say (IRIs, descriptions) and sorts the type lists.
+///
+/// Strict `property_graph` output also drops a `name` property the OWL reader invented
+/// on a type that already has another key. SQL and JSON Schema state that column, so
+/// the loaded schema (`shape`) still has to agree on it, and this comparison does not.
 fn normalized(mut v: Value) -> Value {
     fn strip(v: &mut Value) {
         match v {
@@ -237,6 +241,13 @@ fn normalized(mut v: Value) -> Value {
         }
     }
     strip(&mut v);
+    if let Some(types) = v.get_mut("entity_types").and_then(Value::as_array_mut) {
+        for ty in types {
+            if let Some(props) = ty.get_mut("properties").and_then(Value::as_object_mut) {
+                props.remove("name");
+            }
+        }
+    }
     for key in ["entity_types", "relation_types"] {
         if let Some(a) = v.get_mut(key).and_then(Value::as_array_mut) {
             a.sort_by_key(|x| x["name"].as_str().unwrap_or_default().to_string());
@@ -574,7 +585,10 @@ fn meta_ontology_schema_and_concepts_json_load_via_cli_and_api() {
     });
 
     // Direct schema_from_value + API options for both schema.json and concepts.json.
-    for (label, doc) in [("schema.json", &schema_json), ("concepts.json", &concepts_json)] {
+    for (label, doc) in [
+        ("schema.json", &schema_json),
+        ("concepts.json", &concepts_json),
+    ] {
         let (schema, warnings, _) =
             ontology_engine::schema::load::schema_from_value(doc, false).unwrap();
         assert!(warnings.is_empty(), "{label}: {warnings:?}");
@@ -582,7 +596,10 @@ fn meta_ontology_schema_and_concepts_json_load_via_cli_and_api() {
         assert_eq!(schema.entity_types.len(), 1);
         let sc = &schema.entity_types[0];
         assert_eq!(sc.name, "SharedCustomer");
-        assert_eq!(sc.iri.as_deref(), Some("urn:meta-ontology:shared:SharedCustomer"));
+        assert_eq!(
+            sc.iri.as_deref(),
+            Some("urn:meta-ontology:shared:SharedCustomer")
+        );
         assert_eq!(sc.keys, ["key"]);
         assert_eq!(sc.properties["key"].prop_type, "string");
         assert!(sc.properties["key"].required);
@@ -602,7 +619,10 @@ fn meta_ontology_schema_and_concepts_json_load_via_cli_and_api() {
 
     // CLI `--schema` with both schema.json and concepts.json files.
     let dir = tempfile::tempdir().unwrap();
-    for (fname, doc) in [("schema.json", &schema_json), ("concepts.json", &concepts_json)] {
+    for (fname, doc) in [
+        ("schema.json", &schema_json),
+        ("concepts.json", &concepts_json),
+    ] {
         let f = dir.path().join(fname);
         std::fs::write(&f, serde_json::to_string_pretty(doc).unwrap()).unwrap();
         let (out, _) = extract(&f);
@@ -624,7 +644,10 @@ fn meta_ontology_schema_and_concepts_json_load_via_cli_and_api() {
         "relation_types": [{"name": "R", "source": "Company", "target": "Company", "cardinalty": "many_to_one"}]
     });
     let err = ontology_engine::schema::load::schema_from_value(&typo, false).unwrap_err();
-    assert!(err.contains("enum_value") && err.contains("cardinalty"), "{err}");
+    assert!(
+        err.contains("enum_value") && err.contains("cardinalty"),
+        "{err}"
+    );
 }
 
 #[test]
@@ -721,7 +744,11 @@ fn meta_ontology_relation_types_merge_via_lca_or_widen_with_warning() {
         });
         let parsed = ExtractionOptions::parse(&opts.to_string())
             .unwrap_or_else(|e| panic!("{label} API parse: {e}"));
-        assert!(parsed.schema_warnings.is_empty(), "{label}: {:?}", parsed.schema_warnings);
+        assert!(
+            parsed.schema_warnings.is_empty(),
+            "{label}: {:?}",
+            parsed.schema_warnings
+        );
         let api_schema = parsed.ontology_schema.unwrap();
         api_schema.validate().unwrap();
         assert_eq!(api_schema.relation_types.len(), 1);
@@ -764,9 +791,9 @@ fn meta_ontology_relation_types_merge_via_lca_or_widen_with_warning() {
     assert!(schema.relation_endpoints_match("basedIn", "Staff", "Office"));
     assert!(schema.relation_endpoints_match("basedIn", "Worker", "Office"));
     assert!(
-        warnings
-            .iter()
-            .any(|w| w.contains("basedIn") && w.contains("widened source to '*'") && w.contains("[Staff, Worker]")),
+        warnings.iter().any(|w| w.contains("basedIn")
+            && w.contains("widened source to '*'")
+            && w.contains("[Staff, Worker]")),
         "expected widening warning, got {warnings:?}"
     );
 
@@ -935,6 +962,175 @@ fn mol68_export_oa_schema_loads_cleanly_and_warns_wildcard_source_in_aom() {
     );
 }
 
+/// MOL-80 `exportOaSchema`: top-level `constraints` with `different_from` (from `diffInd`),
+/// `unique` (from a key rule, `Type.prop`) and `irreflexive` (an exported relation type).
+/// `unique` and `irreflexive` carry no `params`.
+fn mol80_schema(unique_target: &str) -> Value {
+    serde_json::json!({
+        "name": "meta_ontology_shared_schema",
+        "version": "0.1.0",
+        "description": "Verified shared schema exported by meta-ontology for Ontology Anything (--schema).",
+        "entity_types": [{
+            "name": "Person",
+            "iri": "urn:meta-ontology:t:Person",
+            "description": "Entity type from people.",
+            "attributes": [{"name": "name", "data_type": "string", "required": true, "is_key": true}]
+        }],
+        "relation_types": [{"name": "knows", "source": "Person", "target": "Person"}],
+        "constraints": [
+            {"kind": "different_from", "target": "Person", "params": {"members": ["Alex Chen", "Chen"]}},
+            {"kind": "unique", "target": unique_target},
+            {"kind": "irreflexive", "target": "knows"}
+        ]
+    })
+}
+
+/// `extract <csv> --schema <schema> --offline -m strict -f property_graph`: output and stderr.
+fn extract_people(dir: &Path, schema: &Path) -> (Value, String) {
+    let csv = dir.join("people.csv");
+    std::fs::write(&csv, "name\nAlex Chen\nChen\n").unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("ONTOLOGY_DEFAULT_STRATEGY")
+        .env_remove("RUST_LOG")
+        .arg("extract")
+        .arg(&csv)
+        .args([
+            "--offline",
+            "-m",
+            "strict",
+            "-f",
+            "property_graph",
+            "--schema",
+        ])
+        .arg(schema)
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
+    assert!(out.status.success(), "{}: {stderr}", schema.display());
+    (serde_json::from_slice(&out.stdout).unwrap(), stderr)
+}
+
+/// Reads `schema` through `schema_from_value`, `ExtractionOptions::parse` and CLI `--schema`,
+/// asserts none of them warns, and returns the CLI's `property_graph` output.
+fn load_three_ways_without_warnings(schema: &Value, dir: &Path, file: &str) -> Value {
+    use ontology_engine::schema::ExtractionOptions;
+
+    let (loaded, warnings, _) =
+        ontology_engine::schema::load::schema_from_value(schema, false).unwrap();
+    assert!(
+        warnings.is_empty(),
+        "schema_from_value warned: {warnings:?}"
+    );
+    loaded.validate().unwrap();
+    assert_eq!(loaded.constraints.len(), 3, "{:?}", loaded.constraints);
+
+    let parsed = ExtractionOptions::parse(
+        &serde_json::json!({"schema_mode": "strict", "ontology_schema": schema}).to_string(),
+    )
+    .unwrap();
+    assert!(
+        parsed.schema_warnings.is_empty(),
+        "ExtractionOptions::parse warned: {:?}",
+        parsed.schema_warnings
+    );
+    let api = parsed.ontology_schema.as_ref().unwrap();
+    api.validate().unwrap();
+    assert_eq!(api.constraints.len(), 3, "{:?}", api.constraints);
+
+    let path = dir.join(file);
+    std::fs::write(&path, serde_json::to_string_pretty(schema).unwrap()).unwrap();
+    let (out, stderr) = extract_people(dir, &path);
+    assert!(
+        stderr.trim().is_empty(),
+        "CLI --schema printed warnings: {stderr}"
+    );
+    assert!(
+        out["meta"]["warnings"]
+            .as_array()
+            .is_none_or(|w| w.is_empty()),
+        "meta.warnings: {}",
+        out["meta"]["warnings"]
+    );
+    out
+}
+
+/// Each input constraint appears in `schema.constraints` with the same kind, target and
+/// params (an absent `params` is written as `null`).
+fn assert_constraints_kept(input: &Value, out: &Value) {
+    let got = out["schema"]["constraints"]
+        .as_array()
+        .expect("constraints");
+    let want = input["constraints"].as_array().unwrap();
+    assert_eq!(got.len(), want.len(), "{got:#?}");
+    for w in want {
+        assert!(
+            got.iter().any(|g| g["kind"] == w["kind"]
+                && g["target"] == w["target"]
+                && g.get("params").unwrap_or(&Value::Null)
+                    == w.get("params").unwrap_or(&Value::Null)),
+            "constraint {w} is missing or changed in {got:#?}"
+        );
+    }
+}
+
+fn person_names(out: &Value) -> Vec<&str> {
+    let mut names: Vec<&str> = out["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["type"] == "Person")
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
+    names.sort_unstable();
+    names
+}
+
+#[test]
+fn mol80_export_constraints_load_cleanly_and_round_trip() {
+    let dir = tempfile::tempdir().unwrap();
+    let schema = mol80_schema("Person.name");
+    let out = load_three_ways_without_warnings(&schema, dir.path(), "mol80.json");
+    assert_constraints_kept(&schema, &out);
+    // `different_from` keeps the two names apart although `chen` is inside `alex chen`.
+    assert_eq!(person_names(&out), ["Alex Chen", "Chen"], "{out}");
+
+    // The output's `schema` goes back in through `--schema` with the rules intact.
+    let again = dir.path().join("round_trip.json");
+    std::fs::write(&again, serde_json::to_string(&out["schema"]).unwrap()).unwrap();
+    let (rt, stderr) = extract_people(dir.path(), &again);
+    assert!(stderr.trim().is_empty(), "round trip warned: {stderr}");
+    assert_eq!(rt["schema"]["constraints"], out["schema"]["constraints"]);
+    assert_eq!(person_names(&rt), ["Alex Chen", "Chen"], "{rt}");
+}
+
+/// MOL writes `unique` from a key rule even when the key column it exported as an
+/// attribute has another name (`key`), so `unique` can name a property the entity type does
+/// not declare. The rule is kept as written, with no warning, through load and round trip.
+#[test]
+fn mol80_unique_on_an_undeclared_property_is_kept_without_warning() {
+    let dir = tempfile::tempdir().unwrap();
+    let schema = mol80_schema("Person.email");
+    let out = load_three_ways_without_warnings(&schema, dir.path(), "mol80_email.json");
+    assert_constraints_kept(&schema, &out);
+    let props = out["schema"]["entity_types"][0]["properties"]
+        .as_object()
+        .unwrap();
+    assert!(
+        !props.contains_key("email"),
+        "email was invented: {props:?}"
+    );
+    assert_eq!(person_names(&out), ["Alex Chen", "Chen"], "{out}");
+
+    let again = dir.path().join("round_trip_email.json");
+    std::fs::write(&again, serde_json::to_string(&out["schema"]).unwrap()).unwrap();
+    let (rt, stderr) = extract_people(dir.path(), &again);
+    assert!(stderr.trim().is_empty(), "round trip warned: {stderr}");
+    assert_constraints_kept(&schema, &rt);
+}
+
 #[test]
 fn sql_ddl_parallel_prefix_families_and_cross_family_fk_warnings_surface() {
     use ontology_engine::schema::ExtractionOptions;
@@ -1009,4 +1205,204 @@ CREATE TABLE orders_history (id INT PRIMARY KEY, customer_id INT, total NUMERIC(
             && meta_warnings.contains("cross-family foreign key"),
         "expected warnings in meta.warnings, got: {meta_warnings}"
     );
+}
+
+/// `kinship.*`: one Person class and six object properties stating, in six formats, a
+/// two-step chain (`hasParent ∘ hasBrother ⊑ hasUncle`), a three-step chain
+/// (`hasParent ∘ hasParent ∘ hasBrother ⊑ hasGreatUncle`), two disjoint properties
+/// (`hasParent` / `hasChild`), three pairwise disjoint properties (`hasSpouse`,
+/// `hasParent`, `hasBrother`) and one asymmetric property (`hasParent`).
+const KINSHIP: &[(&str, SchemaFormat)] = &[
+    ("kinship.ttl", SchemaFormat::Turtle),
+    ("kinship.owl", SchemaFormat::RdfXml),
+    ("kinship.jsonld", SchemaFormat::JsonLd),
+    ("kinship.owx", SchemaFormat::OwlXml),
+    ("kinship.ofn", SchemaFormat::OwlFunctional),
+    ("kinship.omn", SchemaFormat::Manchester),
+];
+
+/// Relation types with their ends and sorted `disjoint_with`, and every constraint, in
+/// a stable order.
+fn relation_rules(s: &OntologySchema) -> Value {
+    let mut rts: Vec<Value> = s
+        .relation_types
+        .iter()
+        .map(|r| {
+            let mut d = r.disjoint_with.clone();
+            d.sort();
+            serde_json::json!([r.name, r.source, r.target, d])
+        })
+        .collect();
+    rts.sort_by_key(|v| v.to_string());
+    let mut cs: Vec<Value> = s
+        .constraints
+        .iter()
+        .map(|c| serde_json::json!([c.kind, c.target, c.params]))
+        .collect();
+    cs.sort_by_key(|v| v.to_string());
+    serde_json::json!({ "relation_types": rts, "constraints": cs })
+}
+
+fn kinship_reference() -> OntologySchema {
+    let (s, w) = load_schema_with_warnings(&path("kinship.ttl")).unwrap();
+    assert!(w.is_empty(), "kinship.ttl warnings: {w:?}");
+    s
+}
+
+#[test]
+fn property_chains_disjoint_and_asymmetric_properties_read_alike_in_six_formats() {
+    let reference = kinship_reference();
+    reference.validate().unwrap();
+    let rel = |n: &str| {
+        reference
+            .relation_types
+            .iter()
+            .find(|r| r.name == n)
+            .unwrap_or_else(|| panic!("no {n}"))
+    };
+    let sorted = |v: &[String]| {
+        let mut v = v.to_vec();
+        v.sort();
+        v
+    };
+    assert_eq!(
+        sorted(&rel("HAS_PARENT").disjoint_with),
+        ["HAS_BROTHER", "HAS_CHILD", "HAS_SPOUSE"]
+    );
+    assert_eq!(
+        sorted(&rel("HAS_SPOUSE").disjoint_with),
+        ["HAS_BROTHER", "HAS_PARENT"]
+    );
+    assert_eq!(
+        sorted(&rel("HAS_BROTHER").disjoint_with),
+        ["HAS_PARENT", "HAS_SPOUSE"]
+    );
+    assert!(reference.are_relations_disjoint("HAS_CHILD", "HAS_PARENT"));
+    assert!(!reference.are_relations_disjoint("HAS_CHILD", "HAS_SPOUSE"));
+    let want_constraints = serde_json::json!([
+        ["asymmetric", "HAS_PARENT", null],
+        ["property_chain", "HAS_GREAT_UNCLE", {"chain": ["HAS_PARENT", "HAS_PARENT", "HAS_BROTHER"]}],
+        ["property_chain", "HAS_UNCLE", {"chain": ["HAS_PARENT", "HAS_BROTHER"]}]
+    ]);
+    let want = relation_rules(&reference);
+    assert_eq!(want["constraints"], want_constraints);
+
+    for (name, format) in KINSHIP {
+        let raw = std::fs::read_to_string(path(name)).unwrap();
+        let ext = name.rsplit('.').next().unwrap();
+        assert_eq!(detect(&raw, ext), *format, "{name} detected as");
+        let (schema, w) =
+            load_schema_with_warnings(&path(name)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(w.is_empty(), "{name} warnings: {w:?}");
+        schema.validate().unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(
+            relation_rules(&schema),
+            want,
+            "{name} differs from kinship.ttl:\n{}",
+            serde_json::to_string_pretty(&relation_rules(&schema)).unwrap()
+        );
+        assert_eq!(shape(&schema), shape(&reference), "{name}");
+    }
+}
+
+#[test]
+fn chain_and_disjoint_rules_on_undeclared_or_data_properties_are_warned_not_dropped() {
+    let cases: &[(&str, &str, &[&str])] = &[
+        (
+            "bad.ttl",
+            r#"@prefix : <http://example.org/kin#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:Person a owl:Class .
+:hasParent a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Person ;
+    owl:propertyDisjointWith :hasGhost .
+:hasUncle a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Person ;
+    owl:propertyChainAxiom ( :hasParent :hasGhost ) .
+:age a owl:DatatypeProperty ; rdfs:domain :Person ; rdfs:range xsd:integer ;
+    owl:propertyDisjointWith :height .
+:height a owl:DatatypeProperty ; rdfs:domain :Person ; rdfs:range xsd:integer .
+[] a owl:AllDisjointProperties ; owl:members ( :hasParent :hasUncle :age ) .
+"#,
+            &[
+                "owl:propertyChainAxiom not read (1): hasUncle propertyChainAxiom ( hasParent http://example.org/kin#hasGhost )",
+                "owl:propertyDisjointWith not read (2)",
+                "owl:AllDisjointProperties not read (1)",
+            ],
+        ),
+        (
+            "bad.ofn",
+            r#"Prefix(:=<http://example.org/kin#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/kin>
+    Declaration(Class(:Person))
+    Declaration(ObjectProperty(:hasParent))
+    Declaration(ObjectProperty(:hasUncle))
+    Declaration(DataProperty(:age))
+    Declaration(DataProperty(:height))
+    Declaration(DataProperty(:weight))
+    ObjectPropertyDomain(:hasParent :Person)
+    ObjectPropertyDomain(:hasUncle :Person)
+    DataPropertyDomain(:age :Person)
+    DataPropertyDomain(:height :Person)
+    DataPropertyDomain(:weight :Person)
+    SubObjectPropertyOf(ObjectPropertyChain(:hasParent :hasGhost) :hasUncle)
+    DisjointDataProperties(:age :height)
+    DisjointDataProperties(:age :height :weight)
+)
+"#,
+            &[
+                "owl:propertyChainAxiom not read (1)",
+                "owl:propertyDisjointWith not read (1): age propertyDisjointWith height",
+                "owl:AllDisjointProperties not read (1)",
+            ],
+        ),
+        (
+            "bad.omn",
+            r#"Prefix: : <http://example.org/kin#>
+Ontology: <http://example.org/kin>
+Class: Person
+DataProperty: age
+    Domain: Person
+DataProperty: height
+    Domain: Person
+ObjectProperty: hasParent
+    Domain: Person
+ObjectProperty: hasUncle
+    Domain: Person
+    SubPropertyChain: hasParent o hasGhost
+DisjointProperties: age, height, hasParent
+"#,
+            &[
+                "owl:propertyChainAxiom not read (1)",
+                "owl:AllDisjointProperties not read (1)",
+            ],
+        ),
+    ];
+    let dir = tempfile::tempdir().unwrap();
+    for (file, text, want) in cases {
+        let p = dir.path().join(file);
+        std::fs::write(&p, text).unwrap();
+        let (schema, w) = load_schema_with_warnings(&p).unwrap_or_else(|e| panic!("{file}: {e}"));
+        for needle in *want {
+            assert!(
+                w.iter().any(|x| x.contains(needle)),
+                "{file}: no warning with {needle:?} in {w:#?}"
+            );
+        }
+        assert!(
+            schema.constraints.is_empty(),
+            "{file}: {:?}",
+            schema.constraints
+        );
+        assert!(
+            schema
+                .relation_types
+                .iter()
+                .all(|r| r.disjoint_with.is_empty()),
+            "{file}: {:?}",
+            schema.relation_types
+        );
+        schema.validate().unwrap_or_else(|e| panic!("{file}: {e}"));
+    }
 }

@@ -1,7 +1,8 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
+use crate::ir::identity::name_form;
 use crate::ir::{Entity, Relation};
 use crate::schema::{
     Cardinality, ConstraintKind, EntityTypeDef, OntologySchema, PropertyDef, RelationTypeDef,
@@ -144,6 +145,7 @@ pub fn validate_graph(
     }
 
     check_disjoint(schema, entities, &mut violations);
+    check_disjoint_relations(schema, relations, &mut violations);
     check_cardinality(schema, relations, &mut violations);
     for c in &schema.constraints {
         check_constraint(schema, c, entities, relations, &mut violations);
@@ -294,6 +296,278 @@ fn check_disjoint(
     }
 }
 
+/// Pairs `(earlier, later)` of relation indexes linking the same `(source_id, target_id)`
+/// with disjoint types (`owl:propertyDisjointWith`, direct or inherited) whose validity
+/// intervals overlap.
+pub(crate) fn find_disjoint_relation_pairs(
+    schema: &OntologySchema,
+    relations: &[Relation],
+) -> Vec<(usize, usize)> {
+    if !schema
+        .relation_types
+        .iter()
+        .any(|rt| !rt.disjoint_with.is_empty())
+    {
+        return Vec::new();
+    }
+    let mut by_ends: HashMap<(&str, &str), Vec<usize>> = HashMap::new();
+    let mut out = Vec::new();
+    for (j, r) in relations.iter().enumerate() {
+        let group = by_ends
+            .entry((r.source_id.as_str(), r.target_id.as_str()))
+            .or_default();
+        for &i in group.iter() {
+            let prev = &relations[i];
+            if schema.are_relations_disjoint(&prev.relation_type, &r.relation_type)
+                && relations_temporally_conflict(&prev.properties, &r.properties)
+            {
+                out.push((i, j));
+            }
+        }
+        group.push(j);
+    }
+    out
+}
+
+/// Pairs `(earlier, later)` of relation indexes that link `x -> y` and `y -> x` at
+/// overlapping times under an `asymmetric` relation type (or a sub-relation of one).
+pub(crate) fn find_asymmetric_pairs(
+    schema: &OntologySchema,
+    relations: &[Relation],
+) -> Vec<(usize, usize)> {
+    let targets: Vec<&str> = schema
+        .constraints
+        .iter()
+        .filter(|c| ConstraintKind::parse(&c.kind) == Some(ConstraintKind::Asymmetric))
+        .map(|c| c.target.trim())
+        .collect();
+    if targets.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for ty in targets {
+        for pair in asymmetric_pairs_for(schema, ty, relations) {
+            if !out.contains(&pair) {
+                out.push(pair);
+            }
+        }
+    }
+    out
+}
+
+/// [`find_asymmetric_pairs`] for one asymmetric relation type `ty`.
+fn asymmetric_pairs_for(
+    schema: &OntologySchema,
+    ty: &str,
+    relations: &[Relation],
+) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut by_ends: HashMap<(&str, &str), Vec<usize>> = HashMap::new();
+    for (j, r) in relations.iter().enumerate() {
+        if r.source_id == r.target_id || !schema.is_sub_relation(&r.relation_type, ty) {
+            continue;
+        }
+        if let Some(rev) = by_ends.get(&(r.target_id.as_str(), r.source_id.as_str())) {
+            for &i in rev {
+                if relations_temporally_conflict(&relations[i].properties, &r.properties) {
+                    out.push((i, j));
+                }
+            }
+        }
+        by_ends
+            .entry((r.source_id.as_str(), r.target_id.as_str()))
+            .or_default()
+            .push(j);
+    }
+    out
+}
+
+fn check_disjoint_relations(
+    schema: &OntologySchema,
+    relations: &[Relation],
+    out: &mut Vec<ValidationViolation>,
+) {
+    for (i, j) in find_disjoint_relation_pairs(schema, relations) {
+        let (a, b) = (&relations[i], &relations[j]);
+        out.push(violation(
+            "relation",
+            &b.id,
+            "DISJOINT_RELATION_CONFLICT",
+            format!(
+                "relation '{}' of type '{}' and relation '{}' of type '{}' both link '{}' to '{}', but the types are disjoint",
+                b.id, b.relation_type, a.id, a.relation_type, b.source_id, b.target_id
+            ),
+        ));
+    }
+}
+
+/// Upper bound on the `(x, z)` pairs one `property_chain` may imply; past it the check
+/// stops (the output is never extended, so this only limits the logic check).
+const MAX_CHAIN_PAIRS: usize = 100_000;
+
+/// The `(x, z)` pairs the chain `p1 ∘ … ∘ pk` implies over `relations`, each with the
+/// indexes of one supporting path. Consecutive edges must overlap in time. Nothing is
+/// added to the output: the pairs only feed the logic checks.
+pub(crate) fn chain_implied_pairs(
+    schema: &OntologySchema,
+    chain: &[&str],
+    relations: &[Relation],
+) -> BTreeMap<(String, String), Vec<usize>> {
+    let mut out: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    let Some((first, rest)) = chain.split_first() else {
+        return out;
+    };
+    if rest.is_empty() {
+        return out;
+    }
+    let mut paths: Vec<Vec<usize>> = relations
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| schema.is_sub_relation(&r.relation_type, first))
+        .map(|(i, _)| vec![i])
+        .collect();
+    for step in rest {
+        let mut by_source: HashMap<&str, Vec<usize>> = HashMap::new();
+        for (i, r) in relations.iter().enumerate() {
+            if schema.is_sub_relation(&r.relation_type, step) {
+                by_source.entry(r.source_id.as_str()).or_default().push(i);
+            }
+        }
+        let mut next: Vec<Vec<usize>> = Vec::new();
+        let mut seen: HashSet<(usize, usize)> = HashSet::new();
+        for path in &paths {
+            let last = &relations[*path.last().unwrap_or(&0)];
+            let head = path[0];
+            for &e in by_source.get(last.target_id.as_str()).into_iter().flatten() {
+                if path.contains(&e)
+                    || !relations_temporally_conflict(&last.properties, &relations[e].properties)
+                {
+                    continue;
+                }
+                // One path per (start edge, end edge) keeps the walk linear in practice.
+                if !seen.insert((head, e)) {
+                    continue;
+                }
+                let mut p = path.clone();
+                p.push(e);
+                next.push(p);
+                if next.len() >= MAX_CHAIN_PAIRS {
+                    break;
+                }
+            }
+        }
+        paths = next;
+        if paths.is_empty() {
+            return out;
+        }
+    }
+    for p in paths {
+        let x = relations[p[0]].source_id.clone();
+        let z = relations[*p.last().unwrap_or(&0)].target_id.clone();
+        out.entry((x, z)).or_insert(p);
+    }
+    out
+}
+
+fn path_label(relations: &[Relation], path: &[usize]) -> String {
+    path.iter()
+        .map(|&i| {
+            let r = &relations[i];
+            format!("{}({} -> {})", r.relation_type, r.source_id, r.target_id)
+        })
+        .collect::<Vec<_>>()
+        .join(" ∘ ")
+}
+
+/// Logic conflicts of `p1 ∘ … ∘ pk ⊑ r` without adding the implied `r` edges: a loop
+/// when `r` is irreflexive or asymmetric, a reverse edge when `r` is asymmetric, and an
+/// explicit edge on the same ends whose type is disjoint with `r`.
+fn check_property_chain(
+    schema: &OntologySchema,
+    c: &SchemaConstraint,
+    relations: &[Relation],
+    out: &mut Vec<ValidationViolation>,
+) {
+    let r = c.target.trim();
+    let chain = c.chain();
+    let implied = chain_implied_pairs(schema, &chain, relations);
+    if implied.is_empty() {
+        return;
+    }
+    let irreflexive = schema.relation_has_constraint(r, ConstraintKind::Irreflexive);
+    let asymmetric = schema.relation_has_constraint(r, ConstraintKind::Asymmetric);
+    let chain_txt = chain.join(" ∘ ");
+    for ((x, z), path) in &implied {
+        let last = &relations[*path.last().unwrap_or(&0)];
+        let via = path_label(relations, path);
+        if x == z && (irreflexive || asymmetric) {
+            out.push(violation(
+                "relation",
+                &last.id,
+                "CONSTRAINT_PROPERTY_CHAIN",
+                format!(
+                    "chain {chain_txt} ⊑ '{r}' implies '{r}' from '{x}' to itself via {via}, but '{r}' is {}",
+                    if irreflexive { "irreflexive" } else { "asymmetric" }
+                ),
+            ));
+            continue;
+        }
+        let overlaps = |e: &Relation| {
+            path.iter()
+                .all(|&i| relations_temporally_conflict(&relations[i].properties, &e.properties))
+        };
+        if asymmetric {
+            for e in relations.iter().filter(|e| {
+                e.source_id == *z
+                    && e.target_id == *x
+                    && schema.is_sub_relation(&e.relation_type, r)
+            }) {
+                if overlaps(e) {
+                    out.push(violation(
+                        "relation",
+                        &e.id,
+                        "CONSTRAINT_PROPERTY_CHAIN",
+                        format!(
+                            "relation '{}' links '{z}' to '{x}', but chain {chain_txt} ⊑ '{r}' implies '{r}' from '{x}' to '{z}' via {via} and '{r}' is asymmetric",
+                            e.id
+                        ),
+                    ));
+                }
+            }
+            if x < z {
+                if let Some(rev) = implied.get(&(z.clone(), x.clone())) {
+                    out.push(violation(
+                        "relation",
+                        &last.id,
+                        "CONSTRAINT_PROPERTY_CHAIN",
+                        format!(
+                            "chain {chain_txt} ⊑ '{r}' implies '{r}' both from '{x}' to '{z}' via {via} and back via {}, but '{r}' is asymmetric",
+                            path_label(relations, rev)
+                        ),
+                    ));
+                }
+            }
+        }
+        for e in relations.iter().filter(|e| {
+            e.source_id == *x
+                && e.target_id == *z
+                && schema.are_relations_disjoint(r, &e.relation_type)
+        }) {
+            if overlaps(e) {
+                out.push(violation(
+                    "relation",
+                    &e.id,
+                    "DISJOINT_RELATION_CONFLICT",
+                    format!(
+                        "relation '{}' of type '{}' links '{x}' to '{z}', but chain {chain_txt} ⊑ '{r}' implies '{r}' on the same ends via {via} and the types are disjoint",
+                        e.id, e.relation_type
+                    ),
+                ));
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub(crate) struct UniqueConflict {
     pub item_kind: &'static str,
@@ -318,7 +592,7 @@ pub(crate) fn find_unique_conflicts(
         let (ty, _) = c.split_target();
         let Some(p) = c.property() else { continue };
         let mut seen: HashMap<String, (&str, Option<String>)> = HashMap::new();
-        for (k, id, props) in items_of(schema, ty, entities, relations) {
+        for (k, id, props) in current_items_of(schema, ty, entities, relations) {
             let Some(v) = props.get(p).filter(|v| !v.is_null()) else {
                 continue;
             };
@@ -418,7 +692,8 @@ fn check_cardinality(
     // (relation type, source) -> relations; (relation type, target) -> relations
     let mut by_source: HashMap<(&str, &str), Vec<&Relation>> = HashMap::new();
     let mut by_target: HashMap<(&str, &str), Vec<&Relation>> = HashMap::new();
-    for rel in relations {
+    // A superseded or retracted relation no longer takes a slot.
+    for rel in relations.iter().filter(|r| r.status.is_none()) {
         for anc in schema.relation_ancestors(&rel.relation_type) {
             let card = *cards
                 .entry(anc)
@@ -477,6 +752,32 @@ fn check_cardinality(
 }
 
 /// Items an entity/relation constraint applies to: `(kind, id, properties)`.
+/// [`items_of`] without superseded or retracted facts: an older value shares its key
+/// with the current one by design, so uniqueness and cardinality count current facts.
+fn current_items_of<'a>(
+    schema: &OntologySchema,
+    ty: &str,
+    entities: &'a [Entity],
+    relations: &'a [Relation],
+) -> Vec<(&'static str, &'a str, &'a BTreeMap<String, Value>)> {
+    let retired: HashSet<&str> = entities
+        .iter()
+        .filter(|e| e.status.is_some())
+        .map(|e| e.id.as_str())
+        .chain(
+            relations
+                .iter()
+                .filter(|r| r.status.is_some())
+                .map(|r| r.id.as_str()),
+        )
+        .collect();
+    let mut v = items_of(schema, ty, entities, relations);
+    if !retired.is_empty() {
+        v.retain(|(_, id, _)| !retired.contains(id));
+    }
+    v
+}
+
 fn items_of<'a>(
     schema: &OntologySchema,
     ty: &str,
@@ -510,10 +811,38 @@ fn check_constraint(
     let (ty, _) = c.split_target();
     let prop = c.property();
     match kind {
+        ConstraintKind::Unique if c.properties().len() >= 2 => {
+            // `UNIQUE (a, b)`: the values together; a row missing one of them is not compared.
+            let props = c.properties();
+            let mut seen: HashMap<Vec<String>, &str> = HashMap::new();
+            for (k, id, item) in current_items_of(schema, ty, entities, relations) {
+                let Some(key) = props
+                    .iter()
+                    .map(|p| item.get(*p).filter(|v| !v.is_null()).map(unique_key))
+                    .collect::<Option<Vec<String>>>()
+                else {
+                    continue;
+                };
+                if let Some(first) = seen.get(&key) {
+                    out.push(violation(
+                        k,
+                        id,
+                        "CONSTRAINT_UNIQUE",
+                        format!(
+                            "'{ty}({})' values ({}) are also used by '{first}'",
+                            props.join(", "),
+                            key.join(", ")
+                        ),
+                    ));
+                } else {
+                    seen.insert(key, id);
+                }
+            }
+        }
         ConstraintKind::Unique => {
             let Some(p) = prop else { return };
             let mut seen: HashMap<String, &str> = HashMap::new();
-            for (k, id, props) in items_of(schema, ty, entities, relations) {
+            for (k, id, props) in current_items_of(schema, ty, entities, relations) {
                 let Some(v) = props.get(p).filter(|v| !v.is_null()) else {
                     continue;
                 };
@@ -576,16 +905,12 @@ fn check_constraint(
             let Some(p) = prop else { return };
             for (k, id, props) in items_of(schema, ty, entities, relations) {
                 if let Some(v) = props.get(p).filter(|v| !v.is_null()) {
-                    if !in_range(v, c.params.get("min"), c.params.get("max")) {
+                    if !in_range(v, &c.params) {
                         out.push(violation(
                             k,
                             id,
                             "CONSTRAINT_RANGE",
-                            format!(
-                                "'{ty}.{p}' value {v} outside range [{}, {}]",
-                                c.params.get("min").unwrap_or(&Value::Null),
-                                c.params.get("max").unwrap_or(&Value::Null)
-                            ),
+                            format!("'{ty}.{p}' value {v} outside {}", range_text(&c.params)),
                         ));
                     }
                 }
@@ -593,12 +918,7 @@ fn check_constraint(
         }
         ConstraintKind::Pattern => {
             let Some(p) = prop else { return };
-            let Some(re) = c
-                .params
-                .get("pattern")
-                .and_then(Value::as_str)
-                .and_then(|s| crate::schema::compile_schema_pattern(s).ok())
-            else {
+            let Some(Ok(re)) = crate::schema::constraint_pattern(&c.params) else {
                 return;
             };
             for (k, id, props) in items_of(schema, ty, entities, relations) {
@@ -638,6 +958,66 @@ fn check_constraint(
                         )
                     };
                     out.push(violation("relation", &r.id, "CONSTRAINT_IRREFLEXIVE", msg));
+                }
+            }
+        }
+        ConstraintKind::Asymmetric => {
+            for r in relations.iter().filter(|r| {
+                r.source_id == r.target_id && schema.is_sub_relation(&r.relation_type, ty)
+            }) {
+                out.push(violation(
+                    "relation",
+                    &r.id,
+                    "CONSTRAINT_ASYMMETRIC",
+                    format!(
+                        "relation '{}' of type '{}' links '{}' to itself, but '{ty}' is asymmetric",
+                        r.id, r.relation_type, r.source_id
+                    ),
+                ));
+            }
+            for (i, j) in asymmetric_pairs_for(schema, ty, relations) {
+                let (a, b) = (&relations[i], &relations[j]);
+                out.push(violation(
+                    "relation",
+                    &b.id,
+                    "CONSTRAINT_ASYMMETRIC",
+                    format!(
+                        "relation '{}' links '{}' to '{}' while relation '{}' links them the other way, but '{ty}' is asymmetric",
+                        b.id, b.source_id, b.target_id, a.id
+                    ),
+                ));
+            }
+        }
+        ConstraintKind::PropertyChain => check_property_chain(schema, c, relations, out),
+        ConstraintKind::DifferentFrom => {
+            let members = c.members();
+            let forms: Vec<String> = members.iter().map(|m| name_form(m)).collect();
+            for e in entities
+                .iter()
+                .filter(|e| schema.is_a(&e.entity_type, ty) || schema.is_a(ty, &e.entity_type))
+            {
+                let names: HashSet<String> = e
+                    .display_name()
+                    .iter()
+                    .chain(&e.aliases)
+                    .map(|n| name_form(n))
+                    .collect();
+                let hit: Vec<&str> = members
+                    .iter()
+                    .zip(&forms)
+                    .filter(|(_, f)| names.contains(*f))
+                    .map(|(m, _)| *m)
+                    .collect();
+                if hit.len() > 1 {
+                    out.push(violation(
+                        "entity",
+                        &e.id,
+                        "CONSTRAINT_DIFFERENT_FROM",
+                        format!(
+                            "entity '{}' of type '{}' is named {hit:?}, which '{ty}' declares to be different",
+                            e.id, e.entity_type
+                        ),
+                    ));
                 }
             }
         }
@@ -704,9 +1084,29 @@ fn unique_key(v: &Value) -> String {
     }
 }
 
-/// Numbers compare numerically; strings (e.g. ISO dates) compare lexicographically.
-pub(crate) fn in_range(v: &Value, min: Option<&Value>, max: Option<&Value>) -> bool {
-    let ok = |bound: &Value, cmp: fn(std::cmp::Ordering) -> bool| -> bool {
+/// True when `v` keeps a `range` constraint's params: `min` / `max` (inclusive, or
+/// exclusive when `min_exclusive` / `max_exclusive` is true) and `min_length` /
+/// `max_length` (characters of the value's text). Numbers compare numerically; strings
+/// (e.g. ISO dates) compare lexicographically.
+pub(crate) fn in_range(v: &Value, params: &Value) -> bool {
+    use std::cmp::Ordering;
+    let flag = |k: &str| params.get(k).and_then(Value::as_bool).unwrap_or(false);
+    let bound = |k: &str| params.get(k).filter(|b| !b.is_null());
+    let min_ok = |o: Ordering| -> bool {
+        if flag("min_exclusive") {
+            o == Ordering::Greater
+        } else {
+            o != Ordering::Less
+        }
+    };
+    let max_ok = |o: Ordering| -> bool {
+        if flag("max_exclusive") {
+            o == Ordering::Less
+        } else {
+            o != Ordering::Greater
+        }
+    };
+    let ok = |bound: &Value, cmp: &dyn Fn(Ordering) -> bool| -> bool {
         match (v, bound) {
             (Value::Number(a), Value::Number(b)) => match (a.as_f64(), b.as_f64()) {
                 (Some(a), Some(b)) => a.partial_cmp(&b).map(cmp).unwrap_or(false),
@@ -720,8 +1120,48 @@ pub(crate) fn in_range(v: &Value, min: Option<&Value>, max: Option<&Value>) -> b
             _ => true,
         }
     };
-    min.is_none_or(|m| m.is_null() || ok(m, |o| o != std::cmp::Ordering::Less))
-        && max.is_none_or(|m| m.is_null() || ok(m, |o| o != std::cmp::Ordering::Greater))
+    let length_ok = || {
+        let (lo, hi) = (
+            params.get("min_length").and_then(Value::as_u64),
+            params.get("max_length").and_then(Value::as_u64),
+        );
+        if lo.is_none() && hi.is_none() {
+            return true;
+        }
+        let n = match v {
+            Value::String(s) => s.chars().count(),
+            Value::Array(_) | Value::Object(_) => return true,
+            other => other.to_string().chars().count(),
+        } as u64;
+        lo.is_none_or(|lo| n >= lo) && hi.is_none_or(|hi| n <= hi)
+    };
+    bound("min").is_none_or(|m| ok(m, &min_ok))
+        && bound("max").is_none_or(|m| ok(m, &max_ok))
+        && length_ok()
+}
+
+/// A `range` constraint's params as interval text: `[0, 150]`, `(0, null]`, `length [2, 8]`.
+pub(crate) fn range_text(params: &Value) -> String {
+    let flag = |k: &str| params.get(k).and_then(Value::as_bool).unwrap_or(false);
+    let at = |k: &str| params.get(k).cloned().unwrap_or(Value::Null);
+    let mut parts = Vec::new();
+    if params.get("min").is_some() || params.get("max").is_some() {
+        parts.push(format!(
+            "range {}{}, {}{}",
+            if flag("min_exclusive") { '(' } else { '[' },
+            at("min"),
+            at("max"),
+            if flag("max_exclusive") { ')' } else { ']' }
+        ));
+    }
+    if params.get("min_length").is_some() || params.get("max_length").is_some() {
+        parts.push(format!(
+            "length [{}, {}]",
+            at("min_length"),
+            at("max_length")
+        ));
+    }
+    parts.join(" and ")
 }
 
 pub(crate) fn value_matches_type(val: &Value, prop_type: &str) -> bool {
@@ -788,6 +1228,34 @@ mod tests {
         let mut c: Vec<&str> = v.iter().map(|v| v.code.as_str()).collect();
         c.sort();
         c
+    }
+
+    #[test]
+    fn composite_unique_checks_values_together() {
+        let s: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{"name": "Seat", "properties": {
+                "room": {"type": "string"}, "seat_no": {"type": "integer"}}}],
+            "constraints": [{"kind": "unique", "target": "Seat",
+                             "params": {"properties": ["room", "seat_no"]}}]
+        }))
+        .unwrap();
+        s.validate()
+            .expect("a unique rule over two properties is valid");
+        let ents = vec![
+            ent("s1", "Seat", json!({"room": "A", "seat_no": 1})),
+            ent("s2", "Seat", json!({"room": "A", "seat_no": 2})),
+            ent("s3", "Seat", json!({"room": "B", "seat_no": 1})),
+            ent("s4", "Seat", json!({"room": "a", "seat_no": 1})),
+            ent("s5", "Seat", json!({"room": "A"})),
+        ];
+        let v = validate_graph(&s, SchemaMode::Strict, &ents, &[]);
+        let ids: Vec<&str> = v
+            .iter()
+            .filter(|v| v.code == "CONSTRAINT_UNIQUE")
+            .map(|v| v.item_id.as_str())
+            .collect();
+        // Only s4 repeats both values of s1; one shared value alone is no conflict.
+        assert_eq!(ids, ["s4"], "{v:#?}");
     }
 
     #[test]
@@ -1022,7 +1490,11 @@ mod tests {
             ent("p1", "Person", json!({"name": "Acme"})),
             ent("o1", "Organization", json!({"name": "  acme  "})),
             ent("e1", "Employee", json!({"name": "Jane", "tax_id": "TX-9"})),
-            ent("c1", "Company", json!({"name": "Jane LLC", "tax_id": "tx-9"})),
+            ent(
+                "c1",
+                "Company",
+                json!({"name": "Jane LLC", "tax_id": "tx-9"}),
+            ),
         ];
         let v = validate_graph(&s, SchemaMode::Strict, &ents, &[]);
         let ids: Vec<&str> = v
@@ -1048,7 +1520,13 @@ mod tests {
             ent("c1", "Company", json!({"name": "Acme"})),
         ];
         let rels = vec![
-            rel("r1", "CEO_OF", "p1", "c1", json!({"valid_until": "2024-01-01"})),
+            rel(
+                "r1",
+                "CEO_OF",
+                "p1",
+                "c1",
+                json!({"valid_until": "2024-01-01"}),
+            ),
             rel("r2", "CEO_OF", "p2", "c1", json!({})),
         ];
         let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
@@ -1085,7 +1563,13 @@ mod tests {
 
         // Ended edge (`valid_until`) is still excluded.
         let rels_ended = vec![
-            rel("r1", "HAS_MOTHER", "c", "a", json!({"valid_until": "2020-01-01"})),
+            rel(
+                "r1",
+                "HAS_MOTHER",
+                "c",
+                "a",
+                json!({"valid_until": "2020-01-01"}),
+            ),
             rel("r2", "HAS_FATHER", "c", "b", json!({})),
         ];
         let v_ok = validate_graph(&s, SchemaMode::Strict, &ents, &rels_ended);
@@ -1127,15 +1611,18 @@ mod tests {
         ];
         let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
         assert!(
-            v.iter().any(|x| x.code == "CONSTRAINT_IRREFLEXIVE" && x.item_id == "r2"),
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_IRREFLEXIVE" && x.item_id == "r2"),
             "{v:#?}"
         );
         assert!(
-            v.iter().any(|x| x.code == "CONSTRAINT_RELATION_COUNT" && x.item_id == "p2"),
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_RELATION_COUNT" && x.item_id == "p2"),
             "{v:#?}"
         );
         assert!(
-            !v.iter().any(|x| x.code == "CONSTRAINT_RELATION_COUNT" && x.item_id == "p1"),
+            !v.iter()
+                .any(|x| x.code == "CONSTRAINT_RELATION_COUNT" && x.item_id == "p1"),
             "p1 should satisfy relation_count via sub-relation to Manager: {v:#?}"
         );
     }
@@ -1211,14 +1698,46 @@ mod tests {
             ),
         ];
         let v = validate_graph(&s, SchemaMode::Strict, &ents, &rels);
-        assert!(v.iter().any(|x| x.code == "INVALID_RELATION_TARGET" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "INVALID_RELATION_SOURCE" && x.item_id == "r3"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "MISSING_REQUIRED_PROPERTY" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "CONSTRAINT_UNIQUE" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "CONSTRAINT_ENUM" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "CONSTRAINT_RANGE" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "CONSTRAINT_PATTERN" && x.item_id == "r2"), "{v:#?}");
-        assert!(v.iter().any(|x| x.code == "CONSTRAINT_REQUIRED" && x.item_id == "r3"), "{v:#?}");
+        assert!(
+            v.iter()
+                .any(|x| x.code == "INVALID_RELATION_TARGET" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "INVALID_RELATION_SOURCE" && x.item_id == "r3"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "MISSING_REQUIRED_PROPERTY" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_UNIQUE" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_ENUM" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_RANGE" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_PATTERN" && x.item_id == "r2"),
+            "{v:#?}"
+        );
+        assert!(
+            v.iter()
+                .any(|x| x.code == "CONSTRAINT_REQUIRED" && x.item_id == "r3"),
+            "{v:#?}"
+        );
     }
 
     #[test]
@@ -1297,5 +1816,165 @@ mod tests {
         ];
         let v2 = validate_graph(&s, SchemaMode::Strict, &ents, &overlap_open);
         assert_eq!(codes(&v2), vec!["CARDINALITY_VIOLATION"], "{v2:#?}");
+    }
+
+    fn kin_schema() -> OntologySchema {
+        serde_json::from_value(json!({
+            "entity_types": [{"name": "Person"}],
+            "relation_types": [
+                {"name": "HAS_PARENT", "source": "Person", "target": "Person", "disjoint_with": ["HAS_SPOUSE"]},
+                {"name": "HAS_MOTHER", "source": "Person", "target": "Person", "subclass_of": "HAS_PARENT"},
+                {"name": "HAS_SPOUSE", "source": "Person", "target": "Person"},
+                {"name": "HAS_WIFE", "source": "Person", "target": "Person", "subclass_of": "HAS_SPOUSE"},
+                {"name": "HAS_BROTHER", "source": "Person", "target": "Person"},
+                {"name": "HAS_UNCLE", "source": "Person", "target": "Person", "disjoint_with": ["HAS_FATHER_IN_LAW"]},
+                {"name": "HAS_FATHER_IN_LAW", "source": "Person", "target": "Person"},
+                {"name": "HAS_ANCESTOR", "source": "Person", "target": "Person"}
+            ],
+            "constraints": [
+                {"kind": "asymmetric", "target": "HAS_PARENT"},
+                {"kind": "irreflexive", "target": "HAS_UNCLE"},
+                {"kind": "asymmetric", "target": "HAS_ANCESTOR"},
+                {"kind": "property_chain", "target": "HAS_UNCLE", "params": {"chain": ["HAS_PARENT", "HAS_BROTHER"]}},
+                {"kind": "property_chain", "target": "HAS_ANCESTOR", "params": {"chain": ["HAS_PARENT", "HAS_PARENT"]}}
+            ]
+        }))
+        .unwrap()
+    }
+
+    fn people() -> Vec<Entity> {
+        ["a", "b", "c", "d"]
+            .iter()
+            .map(|id| ent(id, "Person", json!({"name": id})))
+            .collect()
+    }
+
+    fn check(rels: &[Relation]) -> Vec<ValidationViolation> {
+        let s = kin_schema();
+        s.validate().unwrap();
+        validate_graph(&s, SchemaMode::Strict, &people(), rels)
+    }
+
+    #[test]
+    fn disjoint_relations_on_the_same_ends_conflict_directly_and_inherited() {
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_SPOUSE", "a", "b", json!({})),
+        ]);
+        assert_eq!(codes(&v), ["DISJOINT_RELATION_CONFLICT"], "{v:#?}");
+        assert_eq!(v[0].item_id, "r2");
+        // Inherited through `subclass_of` on both sides.
+        let v = check(&[
+            rel("r1", "HAS_MOTHER", "a", "b", json!({})),
+            rel("r2", "HAS_WIFE", "a", "b", json!({})),
+        ]);
+        assert_eq!(codes(&v), ["DISJOINT_RELATION_CONFLICT"], "{v:#?}");
+        // Other ends, or times that do not overlap: no conflict.
+        assert!(check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_SPOUSE", "a", "c", json!({})),
+        ])
+        .is_empty());
+        assert!(check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({"valid_until": "2001"})),
+            rel("r2", "HAS_SPOUSE", "a", "b", json!({"valid_from": "2002"})),
+        ])
+        .is_empty());
+    }
+
+    #[test]
+    fn asymmetric_flags_loops_and_reverse_pairs_but_not_past_ones() {
+        let v = check(&[rel("r1", "HAS_MOTHER", "a", "a", json!({}))]);
+        assert_eq!(codes(&v), ["CONSTRAINT_ASYMMETRIC"], "{v:#?}");
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_MOTHER", "b", "a", json!({})),
+        ]);
+        let asym: Vec<&ValidationViolation> = v
+            .iter()
+            .filter(|x| x.code == "CONSTRAINT_ASYMMETRIC")
+            .collect();
+        assert_eq!(asym.len(), 1, "{v:#?}");
+        assert_eq!(asym[0].item_id, "r2");
+        assert!(check(&[
+            rel(
+                "r1",
+                "HAS_PARENT",
+                "a",
+                "b",
+                json!({"valid_from": "1990", "valid_until": "2000"})
+            ),
+            rel("r2", "HAS_PARENT", "b", "a", json!({"valid_from": "2001"})),
+        ])
+        .is_empty());
+        // `find_asymmetric_pairs` gives the same pair the L4 path holds.
+        let rels = [
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_PARENT", "b", "a", json!({})),
+        ];
+        assert_eq!(find_asymmetric_pairs(&kin_schema(), &rels), [(0, 1)]);
+    }
+
+    #[test]
+    fn property_chain_checks_implied_edges_without_adding_them() {
+        // a -parent-> b -brother-> c: HAS_UNCLE(a, c) is implied, and nothing breaks.
+        let clean = [
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_BROTHER", "b", "c", json!({})),
+        ];
+        assert!(check(&clean).is_empty());
+        let implied = chain_implied_pairs(&kin_schema(), &["HAS_PARENT", "HAS_BROTHER"], &clean);
+        assert_eq!(
+            implied.keys().cloned().collect::<Vec<_>>(),
+            [("a".to_string(), "c".to_string())]
+        );
+
+        // Chain + disjoint: HAS_FATHER_IN_LAW(a, c) next to the implied HAS_UNCLE(a, c).
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_BROTHER", "b", "c", json!({})),
+            rel("r3", "HAS_FATHER_IN_LAW", "a", "c", json!({})),
+        ]);
+        assert_eq!(codes(&v), ["DISJOINT_RELATION_CONFLICT"], "{v:#?}");
+        assert_eq!(v[0].item_id, "r3");
+        assert!(v[0]
+            .message
+            .contains("HAS_PARENT(a -> b) ∘ HAS_BROTHER(b -> c)"));
+
+        // Chain + irreflexive: the implied HAS_UNCLE loops on a.
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_BROTHER", "b", "a", json!({})),
+        ]);
+        assert_eq!(codes(&v), ["CONSTRAINT_PROPERTY_CHAIN"], "{v:#?}");
+        assert!(v[0].message.contains("irreflexive"));
+
+        // Chain + asymmetric: the implied HAS_ANCESTOR(a, c) against an explicit (c, a).
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_PARENT", "b", "c", json!({})),
+            rel("r3", "HAS_ANCESTOR", "c", "a", json!({})),
+        ]);
+        assert_eq!(codes(&v), ["CONSTRAINT_PROPERTY_CHAIN"], "{v:#?}");
+        assert_eq!(v[0].item_id, "r3");
+
+        // Chain + asymmetric: two implied edges in opposite directions.
+        let v = check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({})),
+            rel("r2", "HAS_PARENT", "b", "c", json!({})),
+            rel("r3", "HAS_PARENT", "c", "d", json!({})),
+            rel("r4", "HAS_PARENT", "d", "a", json!({})),
+        ]);
+        assert!(
+            v.iter().any(|x| x.code == "CONSTRAINT_PROPERTY_CHAIN"),
+            "{v:#?}"
+        );
+
+        // A step whose time does not overlap the next breaks the chain.
+        assert!(check(&[
+            rel("r1", "HAS_PARENT", "a", "b", json!({"valid_until": "2000"})),
+            rel("r2", "HAS_BROTHER", "b", "a", json!({"valid_from": "2001"})),
+        ])
+        .is_empty());
     }
 }

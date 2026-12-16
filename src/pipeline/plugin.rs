@@ -520,6 +520,9 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
                 keys: Vec::new(),
                 synonyms: Vec::new(),
                 disjoint_with: Vec::new(),
+                implied_name: false,
+                related_synonyms: Vec::new(),
+                label: None,
             });
         }
     }
@@ -537,12 +540,16 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
                 iri_source: None,
                 same_as: Vec::new(),
                 subclass_of: None,
+                disjoint_with: Vec::new(),
                 name: r.relation_type.clone(),
                 description: None,
                 source: s.to_string(),
                 target: t.to_string(),
                 properties: BTreeMap::new(),
                 cardinality: None,
+                key_columns: Vec::new(),
+                key_name: None,
+                label: None,
             });
         }
     }
