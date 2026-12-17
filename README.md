@@ -79,7 +79,7 @@ Ontology Anything is chapter I of the Ontology Trilogy: three open projects that
 ## Quick Start
 
 ```bash
-cargo install --git https://github.com/gogoymh/ontology-anything   # or download a binary from Releases
+cargo install --git https://github.com/gogoymh/ontology-anything ontology-anything   # or download a binary from Releases
 ontology-anything doctor                                           # shows anything your machine is missing
 ```
 
