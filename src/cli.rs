@@ -923,14 +923,23 @@ pub async fn provider_checks(config: &EngineConfig) -> Vec<Check> {
     let mut checks = Vec::with_capacity(config.providers.len());
     for p in &config.providers {
         let key = p.resolve_api_key();
-        let listed = crate::provider::openai_compatible::list_models(
-            &p.base_url,
-            key.as_deref(),
-            std::time::Duration::from_secs(5),
-        )
-        .await;
+        let timeout = std::time::Duration::from_secs(5);
+        let native = p.kind == crate::config::OLLAMA;
+        let listed = if native {
+            crate::provider::ollama::list_models(&p.base_url, key.as_deref(), timeout).await
+        } else {
+            crate::provider::openai_compatible::list_models(&p.base_url, key.as_deref(), timeout)
+                .await
+        };
+        let serves = |models: &[String]| {
+            if native {
+                crate::provider::ollama::lists_model(models, &p.text_model)
+            } else {
+                models.iter().any(|m| m == &p.text_model)
+            }
+        };
         let (ok, detail) = match listed {
-            Ok(models) if models.iter().any(|m| m == &p.text_model) => (
+            Ok(models) if serves(&models) => (
                 true,
                 format!(
                     "{} at {}: reachable, serves {}",

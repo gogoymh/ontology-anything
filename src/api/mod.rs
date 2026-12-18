@@ -21,6 +21,7 @@ use crate::pipeline::plugin::{CommandStrategy, PluginStrategyConfig};
 use crate::pipeline::verifier::{CommandVerifier, Verifier, VerifierInfo, VerifierRegistry};
 use crate::pipeline::{ExtractionStrategy, PipelineContext, StrategyInfo, StrategyRegistry};
 use crate::preprocess::preprocess_parts_named;
+use crate::provider::ollama::OllamaProvider;
 use crate::provider::openai_compatible::OpenAICompatibleProvider;
 use crate::provider::openrouter::OpenRouterProvider;
 use crate::provider::{ModelProvider, ProviderRegistry};
@@ -93,7 +94,11 @@ impl OntologyEngine {
                     entry.name.trim()
                 )));
             }
-            providers.register(Arc::new(OpenAICompatibleProvider::new(entry.clone())?));
+            if entry.kind == crate::config::OLLAMA {
+                providers.register(Arc::new(OllamaProvider::new(entry.clone())?));
+            } else {
+                providers.register(Arc::new(OpenAICompatibleProvider::new(entry.clone())?));
+            }
         }
         let default_provider = providers.default_name().to_string();
         if !providers.contains(&default_provider) {

@@ -1,6 +1,7 @@
 pub mod cassette;
 pub mod mock;
 pub mod offline;
+pub mod ollama;
 pub mod openai_compatible;
 pub(crate) mod openai_wire;
 pub mod openrouter;
