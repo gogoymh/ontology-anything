@@ -2,7 +2,7 @@
 //! server (or to nothing at all), so no Ollama install and no network are needed.
 
 use axum::http::StatusCode;
-use axum::routing::post;
+use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -266,8 +266,10 @@ fn bad_ollama_entries_are_rejected_with_a_reason() {
 
 #[tokio::test]
 async fn engine_registers_an_ollama_entry_without_changing_the_default() {
-    let mut cfg = EngineConfig::default();
-    cfg.providers = vec![config("http://127.0.0.1:11434")];
+    let mut cfg = EngineConfig {
+        providers: vec![config("http://127.0.0.1:11434")],
+        ..EngineConfig::default()
+    };
     let engine = OntologyEngine::new(cfg.clone()).unwrap();
     {
         let reg = engine.providers.read().unwrap();
@@ -484,7 +486,8 @@ async fn server_errors_are_retried_on_the_same_model_then_fail() {
         .unwrap_err()
         .to_string();
     assert!(err.contains("HTTP 500"), "{err}");
-    assert!(err.contains("unexpectedly stopped"), "{err}");
+    // The server's own text stays out of the error.
+    assert!(!err.contains("unexpectedly stopped"), "{err}");
     let seen = seen.lock().unwrap();
     assert_eq!(seen.len(), 2, "max_retries = 2 attempts");
     assert!(seen.iter().all(|b| b["model"] == "local-text"));
@@ -979,7 +982,6 @@ async fn every_strategy_asks_only_for_configured_models() {
         for (pin_models, with_schema, model) in [
             (false, false, None),
             (false, true, None),
-            (true, false, None),
             (false, false, Some("google/gemini-3-flash-preview")),
         ] {
             let options = ExtractionOptions {
@@ -1064,4 +1066,307 @@ async fn builtin_cloud_model_ids_become_the_configured_model() {
     assert!(provider.capabilities(Some("local-vision")).vision);
     assert!(!provider.capabilities(Some("local-text")).vision);
     server.abort();
+}
+
+// ---------------------------------------------------------------------------------------
+// Upstream error text, redirects, base_url normalization, pinned runs
+// ---------------------------------------------------------------------------------------
+
+/// What a gateway or model server might quote back from the document.
+const SECRET: &str = "CONFIDENTIAL: Ada's salary is 4200";
+
+/// Every log line of this test binary. One global subscriber, because a thread-local
+/// default misses events whose callsite another test thread registered first.
+#[derive(Clone, Default)]
+struct Logs(Arc<Mutex<Vec<u8>>>);
+
+impl std::io::Write for Logs {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(buf);
+        Ok(buf.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+impl Logs {
+    fn global() -> &'static Logs {
+        static LOGS: std::sync::OnceLock<Logs> = std::sync::OnceLock::new();
+        LOGS.get_or_init(|| {
+            let logs = Logs::default();
+            let sink = logs.clone();
+            let subscriber = tracing_subscriber::fmt()
+                .with_max_level(tracing::Level::DEBUG)
+                .with_ansi(false)
+                .with_writer(move || sink.clone())
+                .finish();
+            tracing::subscriber::set_global_default(subscriber)
+                .expect("no other test sets a global subscriber");
+            logs
+        })
+    }
+
+    fn text(&self) -> String {
+        String::from_utf8_lossy(&self.0.lock().unwrap()).into_owned()
+    }
+}
+
+#[tokio::test]
+async fn upstream_error_text_reaches_neither_the_caller_nor_the_log() {
+    let logs = Logs::global();
+    let cases: Vec<(StatusCode, Value, &str)> = vec![
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": SECRET }),
+            "HTTP 500",
+        ),
+        (
+            StatusCode::TOO_MANY_REQUESTS,
+            json!({ "error": SECRET }),
+            "HTTP 429",
+        ),
+        (
+            StatusCode::BAD_REQUEST,
+            json!({ "error": SECRET }),
+            "HTTP 400",
+        ),
+        (
+            StatusCode::NOT_FOUND,
+            json!({ "error": SECRET }),
+            "ollama pull local-text",
+        ),
+        // Not JSON at all, as a proxy's HTML error page.
+        (
+            StatusCode::BAD_GATEWAY,
+            json!(format!("<html>{SECRET}</html>")),
+            "HTTP 502",
+        ),
+        // A 200 that carries an error.
+        (StatusCode::OK, json!({ "error": SECRET }), "HTTP 200"),
+    ];
+    for (status, body, expected) in cases {
+        let (base, _seen, server) = fake_ollama(move |_: &Value| (status, body.clone())).await;
+        let provider = OllamaProvider::new(config(&base)).unwrap();
+        let err = provider
+            .complete(text_request())
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains(expected), "{status}: {err}");
+        assert!(
+            !err.contains("CONFIDENTIAL") && !err.contains("4200"),
+            "{status}: {err}"
+        );
+        server.abort();
+    }
+
+    // Model listing (`doctor`) names the status only, too.
+    let app = Router::new().route(
+        "/api/tags",
+        get(|| async {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({ "error": SECRET })),
+            )
+        }),
+    );
+    let (base, server) = serve(app).await;
+    let err = ontology_engine::provider::ollama::list_models(&base, None, Duration::from_secs(5))
+        .await
+        .unwrap_err()
+        .to_string();
+    assert!(err.contains("HTTP 500"), "{err}");
+    assert!(!err.contains("CONFIDENTIAL"), "{err}");
+    server.abort();
+
+    let log = logs.text();
+    assert!(
+        log.contains("Ollama call failed"),
+        "nothing was logged: {log}"
+    );
+    assert!(log.contains("retryable Ollama error"), "{log}");
+    assert!(
+        !log.contains("CONFIDENTIAL") && !log.contains("4200"),
+        "{log}"
+    );
+}
+
+#[tokio::test]
+async fn invalid_decision_answers_do_not_quote_the_model() {
+    let logs = Logs::global();
+    for answers in [
+        json!({
+            "q0": { "noul": 0.9 },
+            "q1": { "choice": SECRET },
+            "q2": { "score": 2.0 }
+        }),
+        json!({
+            "q0": { "noul": 0.9 },
+            "q1": { "choice": "subject", "probabilities": { SECRET: 1.0 } },
+            "q2": { "score": 2.0 }
+        }),
+    ] {
+        let err = parse_decision_answers(&questions(), &answers).unwrap_err();
+        assert!(err.contains("q1"), "{err}");
+        assert!(!err.contains("CONFIDENTIAL"), "{err}");
+
+        let reply = systemone_reply("local-judge", answers.clone());
+        let (base, _seen, server) =
+            fake_ollama(move |_: &Value| (StatusCode::OK, reply.clone())).await;
+        let provider = OllamaProvider::new(decision_config(&base)).unwrap();
+        let err = provider
+            .decide_structured(StructuredDecisionRequest {
+                model: "local-judge".to_string(),
+                state: "text".to_string(),
+                questions: questions(),
+            })
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("invalid answer"), "{err}");
+        assert!(!err.contains("CONFIDENTIAL"), "{err}");
+        server.abort();
+    }
+    assert!(!logs.text().contains("CONFIDENTIAL"), "{}", logs.text());
+}
+
+#[tokio::test]
+async fn redirects_are_not_followed() {
+    let elsewhere_hits = Arc::new(AtomicUsize::new(0));
+    let hits = elsewhere_hits.clone();
+    let elsewhere = Router::new().fallback(move || {
+        let hits = hits.clone();
+        async move {
+            hits.fetch_add(1, Ordering::SeqCst);
+            Json(chat_reply("local-text", "ok"))
+        }
+    });
+    let (elsewhere_base, elsewhere_server) = serve(elsewhere).await;
+    let target = format!("{elsewhere_base}/api/chat");
+    let tags_target = format!("{elsewhere_base}/api/tags");
+    let app = Router::new()
+        .route(
+            "/api/chat",
+            post(move || {
+                let target = target.clone();
+                async move { axum::response::Redirect::temporary(&target) }
+            }),
+        )
+        .route(
+            "/api/tags",
+            get(move || {
+                let target = tags_target.clone();
+                async move { axum::response::Redirect::temporary(&target) }
+            }),
+        );
+    let (base, server) = serve(app).await;
+
+    let provider = OllamaProvider::new(config(&base)).unwrap();
+    let err = provider
+        .complete(text_request())
+        .await
+        .unwrap_err()
+        .to_string();
+    assert!(err.contains("redirect"), "{err}");
+    let err = ontology_engine::provider::ollama::list_models(&base, None, Duration::from_secs(5))
+        .await
+        .unwrap_err()
+        .to_string();
+    assert!(err.contains("redirect"), "{err}");
+    assert_eq!(
+        elsewhere_hits.load(Ordering::SeqCst),
+        0,
+        "a request left the configured server"
+    );
+    server.abort();
+    elsewhere_server.abort();
+}
+
+#[tokio::test]
+async fn base_url_is_normalized_once_for_requests_cache_key_and_doctor() {
+    let (base, seen, server) = fake_ollama(ok_reply("ok")).await;
+    let messy = format!("  {base}/ \n");
+    let entry = ProviderEntry {
+        base_url: messy.clone(),
+        ..config(&base)
+    };
+    entry.validate().unwrap();
+    assert_eq!(entry.server_url(), base);
+
+    let provider = OllamaProvider::new(entry.clone()).unwrap();
+    assert_eq!(provider.endpoint().as_deref(), Some(base.as_str()));
+    provider.complete(text_request()).await.unwrap();
+    assert_eq!(seen.lock().unwrap().len(), 1);
+    server.abort();
+
+    // `doctor` lists the models of the same address.
+    let app = Router::new().route(
+        "/api/tags",
+        get(|| async { Json(json!({ "models": [{ "name": "local-text:latest" }] })) }),
+    );
+    let (tags_base, tags_server) = serve(app).await;
+    let cfg = EngineConfig {
+        providers: vec![ProviderEntry {
+            base_url: format!("{tags_base}/  "),
+            ..config(&tags_base)
+        }],
+        ..EngineConfig::default()
+    };
+    let checks = ontology_engine::cli::provider_checks(&cfg).await;
+    assert!(checks[0].ok, "{}", checks[0].detail);
+    assert!(
+        checks[0].detail.contains(&format!("at {tags_base}:")),
+        "{}",
+        checks[0].detail
+    );
+    tags_server.abort();
+
+    // A value that is no URL once trimmed is still rejected.
+    for bad in ["http://", "  https:// /", "http://exa mple.com"] {
+        let entry = ProviderEntry {
+            base_url: bad.to_string(),
+            ..config(&base)
+        };
+        assert!(entry.validate().is_err(), "{bad:?} was accepted");
+    }
+}
+
+#[tokio::test]
+async fn pin_models_is_rejected_with_the_native_provider() {
+    let (cloud, cloud_hits, cloud_server) = counting_openrouter().await;
+    let (base, seen, server) = fake_ollama(ok_reply(r#"{"entities":[],"relations":[]}"#)).await;
+    let engine = ollama_engine(&base, &cloud);
+    // Picked by name or as the default provider: both refuse a pinned run.
+    for provider in [
+        Some(ProviderOptions {
+            name: Some("ollama".to_string()),
+            model: None,
+        }),
+        None,
+    ] {
+        let err = engine
+            .extract_sync(
+                NOTE.as_bytes(),
+                "note.txt".to_string(),
+                Some("text/plain".to_string()),
+                ExtractionOptions {
+                    pin_models: true,
+                    provider,
+                    ..ExtractionOptions::default()
+                },
+            )
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("pin_models"), "{err}");
+        assert!(err.contains("google/gemini-3-flash-preview"), "{err}");
+    }
+    assert!(
+        seen.lock().unwrap().is_empty(),
+        "a pinned run reached Ollama"
+    );
+    assert_eq!(cloud_hits.load(Ordering::SeqCst), 0);
+    server.abort();
+    cloud_server.abort();
 }

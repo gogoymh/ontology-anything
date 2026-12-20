@@ -378,8 +378,15 @@ impl ProviderEntry {
         std::env::var(env).ok().filter(|k| !k.trim().is_empty())
     }
 
+    /// `base_url` without surrounding whitespace or trailing slashes: the one address that
+    /// requests, the result cache key and `doctor` use, and the one `validate` checks.
+    pub fn server_url(&self) -> String {
+        self.base_url.trim().trim_end_matches('/').to_string()
+    }
+
     /// Rejects an entry the engine cannot start with.
     pub fn validate(&self) -> Result<()> {
+        let url = self.server_url();
         let name = self.name.trim();
         if name.is_empty() {
             return Err(EngineError::Config(
@@ -415,17 +422,24 @@ impl ProviderEntry {
                     "[[providers]] '{name}': kind = \"{OLLAMA}\" has no fallback_models"
                 )));
             }
-            if self.base_url.trim().trim_end_matches('/').ends_with("/v1") {
+            if url.ends_with("/v1") {
                 return Err(EngineError::Config(format!(
                     "[[providers]] '{name}': kind = \"{OLLAMA}\" talks to Ollama's native API, so base_url has no /v1 (http://localhost:11434); for the /v1 endpoint use kind = \"{OPENAI_COMPATIBLE}\""
                 )));
             }
         }
-        let url = self.base_url.trim();
         if !(url.starts_with("http://") || url.starts_with("https://")) {
             return Err(EngineError::Config(format!(
                 "[[providers]] '{name}': base_url must start with http:// or https://, got '{url}'"
             )));
+        }
+        match reqwest::Url::parse(&url) {
+            Ok(parsed) if parsed.host_str().is_some_and(|h| !h.is_empty()) => {}
+            _ => {
+                return Err(EngineError::Config(format!(
+                "[[providers]] '{name}': base_url '{url}' is not a valid http(s) URL with a host"
+            )))
+            }
         }
         if self.text_model.trim().is_empty() {
             return Err(EngineError::Config(format!(

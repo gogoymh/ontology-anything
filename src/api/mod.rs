@@ -393,6 +393,14 @@ impl OntologyEngine {
         // Resolve provider & strategy
         let provider_name = options.provider.as_ref().and_then(|p| p.name.as_deref());
         let provider = self.providers.read().unwrap().get(provider_name)?;
+        if options.pin_models && !provider.serves_pinned_models() {
+            return Err(EngineError::BadRequest(format!(
+                "pin_models pins the benchmark models ({} + {}), which provider '{}' does not serve; drop pin_models, or pick the openrouter provider for a reproducible benchmark run",
+                crate::pipeline::grounded_v14::FIXED_LLM_MODEL,
+                crate::pipeline::grounded_v14::FIXED_DECISION_MODEL,
+                provider.name()
+            )));
+        }
         // Entity typing reads the entity list itself; it is not a registered strategy.
         let typing = options.entity_typing.is_some();
         let strategy: Arc<dyn ExtractionStrategy> = if typing {

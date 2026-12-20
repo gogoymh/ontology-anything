@@ -8,7 +8,10 @@
 //! - Configured as a `[[providers]]` entry with `kind = "ollama"`; `num_ctx`, `keep_alive`,
 //!   `think` and `decision_model` are its extra keys. Built-in OpenRouter model ids are
 //!   swapped for the configured model, as for an OpenAI-compatible server.
-//! - Prompts and document text are never logged or put into error messages.
+//! - Prompts and document text are never logged or put into error messages, and neither
+//!   is the server's own error text, which can quote them: errors name the HTTP status
+//!   and the kind of failure only.
+//! - Redirects are not followed, so a request never leaves the configured `base_url`.
 //! - Optional structured decisions (`decide_structured`) go to Ollama's System One endpoint
 //!   (`POST {base_url}/v1/systemone`) and a local decision model such as `d3` or
 //!   `nimble`, which takes the same `state` + typed `questions` as the OpenRouter
@@ -51,15 +54,15 @@ enum CallFailure {
 impl OllamaProvider {
     pub fn new(config: ProviderEntry) -> Result<Self> {
         config.validate()?;
-        let client = Client::builder()
-            .timeout(Duration::from_secs(config.timeout_secs.max(1)))
-            .build()
-            .map_err(|e| EngineError::Config(format!("failed to build HTTP client: {e}")))?;
+        let mut config = config;
+        // One normalized address for requests, the cache key (`endpoint()`) and logs.
+        config.base_url = config.server_url();
+        let client = http_client(Duration::from_secs(config.timeout_secs.max(1)))?;
         Ok(Self { config, client })
     }
 
     fn base_url(&self) -> &str {
-        self.config.base_url.trim_end_matches('/')
+        &self.config.base_url
     }
 
     fn label(&self) -> &str {
@@ -194,42 +197,58 @@ impl OllamaProvider {
             }
         };
 
+        // The body of a failed call is never read into the error: a gateway or model
+        // server can quote the document in it. Only the status and its category are named.
         let status = resp.status();
-        let text = resp
-            .text()
-            .await
-            .map_err(|e| CallFailure::Retryable(format!("failed reading Ollama response: {e}")))?;
-
+        if status.is_redirection() {
+            return Err(CallFailure::Fatal(format!(
+                "Ollama at {} answered {} with a redirect for model '{model}'; redirects are not followed, so documents stay on the configured server: set base_url of [[providers]] '{}' to the server's own address",
+                self.base_url(),
+                status_label(status),
+                self.label()
+            )));
+        }
         if status == StatusCode::NOT_FOUND {
             return Err(CallFailure::Fatal(format!(
-                "Ollama model '{model}' is not available at {}: run `ollama pull {model}`, or check base_url of [[providers]] '{}' ({})",
+                "Ollama model '{model}' is not available at {} ({}): run `ollama pull {model}`, or check base_url of [[providers]] '{}'",
                 self.base_url(),
-                self.label(),
-                server_error(&text)
+                status_label(status),
+                self.label()
             )));
         }
         if status == StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
             return Err(CallFailure::Retryable(format!(
-                "Ollama HTTP {} for model '{model}': {}",
-                status.as_u16(),
-                server_error(&text)
+                "Ollama answered {} for model '{model}' ({})",
+                status_label(status),
+                if status.is_server_error() {
+                    "server error"
+                } else {
+                    "rate limited"
+                }
             )));
         }
         if !status.is_success() {
             return Err(CallFailure::Fatal(format!(
-                "Ollama HTTP {} for model '{model}': {}",
-                status.as_u16(),
-                server_error(&text)
+                "Ollama answered {} for model '{model}' (request rejected)",
+                status_label(status)
             )));
         }
 
+        let text = resp
+            .text()
+            .await
+            .map_err(|e| CallFailure::Retryable(format!("failed reading Ollama response: {e}")))?;
         let parsed: Value = serde_json::from_str(&text).map_err(|e| {
-            CallFailure::Fatal(format!("invalid JSON from Ollama for model '{model}': {e}"))
+            CallFailure::Fatal(format!(
+                "Ollama answered invalid JSON for model '{model}' (at line {}, column {})",
+                e.line(),
+                e.column()
+            ))
         })?;
-        if let Some(err) = parsed.get("error").and_then(Value::as_str) {
+        if parsed.get("error").is_some_and(|e| !e.is_null()) {
             return Err(CallFailure::Fatal(format!(
-                "Ollama error for model '{model}': {}",
-                truncate(err, 300)
+                "Ollama answered {} with an error for model '{model}'; its text is not shown because it can quote the document",
+                status_label(status)
             )));
         }
         Ok(parsed)
@@ -304,11 +323,8 @@ pub async fn list_models(
     api_key: Option<&str>,
     timeout: Duration,
 ) -> Result<Vec<String>> {
-    let url = format!("{}/api/tags", base_url.trim_end_matches('/'));
-    let client = Client::builder()
-        .timeout(timeout)
-        .build()
-        .map_err(|e| EngineError::Config(format!("failed to build HTTP client: {e}")))?;
+    let url = format!("{}/api/tags", base_url.trim().trim_end_matches('/'));
+    let client = http_client(timeout)?;
     let mut rb = client.get(&url);
     if let Some(key) = api_key {
         rb = rb.bearer_auth(key);
@@ -319,19 +335,28 @@ pub async fn list_models(
         ))
     })?;
     let status = resp.status();
+    if !status.is_success() {
+        let hint = if status.is_redirection() {
+            " (a redirect; redirects are not followed)"
+        } else {
+            ""
+        };
+        return Err(EngineError::Provider(format!(
+            "{url} answered {}{hint}",
+            status_label(status)
+        )));
+    }
     let text = resp
         .text()
         .await
         .map_err(|e| EngineError::Provider(format!("failed reading {url}: {e}")))?;
-    if !status.is_success() {
-        return Err(EngineError::Provider(format!(
-            "{url} answered HTTP {}: {}",
-            status.as_u16(),
-            server_error(&text)
-        )));
-    }
-    let parsed: Value = serde_json::from_str(&text)
-        .map_err(|e| EngineError::Provider(format!("{url} did not answer JSON: {e}")))?;
+    let parsed: Value = serde_json::from_str(&text).map_err(|e| {
+        EngineError::Provider(format!(
+            "{url} did not answer JSON (at line {}, column {})",
+            e.line(),
+            e.column()
+        ))
+    })?;
     Ok(parsed["models"]
         .as_array()
         .map(|arr| {
@@ -350,24 +375,22 @@ pub fn lists_model(models: &[String], wanted: &str) -> bool {
     })
 }
 
-/// The server's own error text (Ollama answers `{"error": "..."}`), shortened.
-fn server_error(body: &str) -> String {
-    let msg = serde_json::from_str::<Value>(body)
-        .ok()
-        .and_then(|v| v.get("error").and_then(Value::as_str).map(str::to_string))
-        .unwrap_or_else(|| body.trim().to_string());
-    if msg.is_empty() {
-        "no details".to_string()
-    } else {
-        truncate(&msg, 300)
-    }
+/// The HTTP client for every call to the server. It follows no redirect, so a document
+/// payload never goes to another origin than the configured `base_url`.
+fn http_client(timeout: Duration) -> Result<Client> {
+    Client::builder()
+        .timeout(timeout)
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .map_err(|e| EngineError::Config(format!("failed to build HTTP client: {e}")))
 }
 
-fn truncate(s: &str, max: usize) -> String {
-    if s.chars().count() <= max {
-        s.to_string()
-    } else {
-        format!("{}...", s.chars().take(max).collect::<String>())
+/// `HTTP 503 Service Unavailable`: the status and its standard reason phrase, never the
+/// server's own text.
+fn status_label(status: StatusCode) -> String {
+    match status.canonical_reason() {
+        Some(reason) => format!("HTTP {} {reason}", status.as_u16()),
+        None => format!("HTTP {}", status.as_u16()),
     }
 }
 
@@ -379,6 +402,12 @@ impl ModelProvider for OllamaProvider {
 
     fn endpoint(&self) -> Option<String> {
         Some(self.base_url().to_string())
+    }
+
+    /// Built-in cloud model ids become local models here, so a pinned benchmark run would
+    /// silently run on other models.
+    fn serves_pinned_models(&self) -> bool {
+        false
     }
 
     fn capabilities(&self, model: Option<&str>) -> ProviderCapabilities {
@@ -534,9 +563,9 @@ pub fn parse_decision_answers(
                     .and_then(Value::as_str)
                     .ok_or_else(|| format!("answer to '{key}' has no string 'choice'"))?;
                 if !criteria.contains_key(choice) {
+                    // The chosen text is the model's, so it is not quoted back.
                     return Err(format!(
-                        "answer to '{key}' chose '{}', which is not one of the requested options",
-                        truncate(choice, 80)
+                        "answer to '{key}' chose an option that was not requested"
                     ));
                 }
                 let options: Vec<String> = criteria.keys().cloned().collect();
@@ -616,8 +645,7 @@ fn distribution_field(
     for (name, v) in raw {
         if !allowed.iter().any(|a| a == name) {
             return Err(format!(
-                "answer to '{key}' gives a probability for unknown option '{}'",
-                truncate(name, 80)
+                "answer to '{key}' gives a probability for an option that was not requested"
             ));
         }
         let p = v
