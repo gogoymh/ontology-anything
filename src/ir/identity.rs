@@ -5,8 +5,10 @@ use crate::schema::ConstraintKind;
 use serde_json::Value;
 use std::collections::HashMap;
 
+/// Spacing, case and Unicode form (NFC) do not tell two names apart.
 pub(crate) fn normalize(s: &str) -> String {
-    s.split_whitespace()
+    super::nfc(s)
+        .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
         .to_lowercase()
@@ -313,6 +315,7 @@ mod tests {
             map.insert((*k).to_string(), json!(v));
         }
         Entity {
+            typed_by_source: false,
             id: id.to_string(),
             entity_type: ty.to_string(),
             properties: map,
@@ -336,6 +339,7 @@ mod tests {
                 description: None,
                 enum_values: None,
                 unit: None,
+                aliases: Vec::new(),
             },
         );
         let schema = OntologySchema {
@@ -350,8 +354,11 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             }],
             relation_types: vec![],
@@ -360,6 +367,7 @@ mod tests {
                 target: "Product.name".into(),
                 params: Value::Null,
             }],
+            saved_queries: Vec::new(),
         };
         let entities = [
             make_entity("p1", "Product", &[("name", "Acme Widget")], &["AW"]),
@@ -383,12 +391,16 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             }],
             relation_types: vec![],
             constraints: vec![],
+            saved_queries: Vec::new(),
         };
         let entities = [
             make_entity(
@@ -447,8 +459,11 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             }],
             relation_types: vec![],
@@ -457,6 +472,7 @@ mod tests {
                 target: "Employee.email".into(),
                 params: Value::Null,
             }],
+            saved_queries: Vec::new(),
         };
         let make_part = |entities: Vec<Entity>| OntologyIR {
             schema: schema.clone(),

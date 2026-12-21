@@ -728,6 +728,8 @@ pub fn schema_from_graphql_with_warnings(
                     Some("many_to_one".to_string())
                 };
                 relation_types.push(RelationTypeDef {
+                    aliases: Vec::new(),
+                    roles: Default::default(),
                     name: rel_name.clone(),
                     description: field.description.clone(),
                     source: obj.name.clone(),
@@ -742,6 +744,7 @@ pub fn schema_from_graphql_with_warnings(
                     key_columns: Vec::new(),
                     key_name: None,
                     label: None,
+                    separator: None,
                 });
                 if field.ty.is_non_null {
                     constraints.push(SchemaConstraint {
@@ -776,6 +779,7 @@ pub fn schema_from_graphql_with_warnings(
                     description: field.description.clone(),
                     enum_values,
                     unit: None,
+                    aliases: Vec::new(),
                 },
             );
 
@@ -803,8 +807,11 @@ pub fn schema_from_graphql_with_warnings(
             same_as: Vec::new(),
             subclass_of,
             disjoint_with: Vec::new(),
+            partition_key: Vec::new(),
             implied_name: false,
             related_synonyms: Vec::new(),
+            broad_synonyms: Vec::new(),
+            narrow_synonyms: Vec::new(),
             label: None,
         });
     }
@@ -829,8 +836,11 @@ pub fn schema_from_graphql_with_warnings(
                 same_as: Vec::new(),
                 subclass_of: None,
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             });
         }
@@ -857,6 +867,7 @@ pub fn schema_from_graphql_with_warnings(
         entity_types,
         relation_types,
         constraints,
+        saved_queries: Vec::new(),
     };
     Ok((schema, p.unread.warnings()))
 }

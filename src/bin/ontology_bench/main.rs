@@ -309,6 +309,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
     let mut project_props = BTreeMap::new();
@@ -320,6 +321,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
 
@@ -336,8 +338,11 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
             EntityTypeDef {
@@ -351,12 +356,17 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
         ],
         relation_types: vec![RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             iri: None,
             iri_source: None,
             same_as: Vec::new(),
@@ -371,8 +381,10 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         }],
         constraints: vec![],
+        saved_queries: Vec::new(),
     };
 
     let first_names = [
@@ -448,6 +460,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
         props.insert("name".to_string(), Value::String(name));
 
         entities.push(Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -475,6 +488,7 @@ fn synthetic_graph(raw_entities: usize) -> (OntologySchema, Vec<Entity>, Vec<Rel
     let mut relations = Vec::with_capacity(raw_entities);
     for i in 0..person_ids.len().min(project_ids.len()) {
         relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -1173,6 +1187,13 @@ async fn run_sample_bench() {
     let (ser_e, ser_r) = resolve_entities_and_relations(ser_raw_e, ser_raw_r);
     let sample_ir = OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
+            schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             source_blake3: Default::default(),
             source_tags: Default::default(),
             verifier: Default::default(),
@@ -1196,6 +1217,7 @@ async fn run_sample_bench() {
         relations: ser_r,
         proposed_extensions: Default::default(),
         source: SourceMetadata {
+            original: None,
             blake3: Default::default(),
             tags: Default::default(),
             title: "Bench Graph".to_string(),

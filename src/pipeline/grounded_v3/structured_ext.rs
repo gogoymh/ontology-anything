@@ -23,6 +23,7 @@ pub enum ExtendedKind {
     Xml,
     Html,
     Toml,
+    Logfmt,
 }
 
 impl ExtendedKind {
@@ -36,6 +37,7 @@ impl ExtendedKind {
             ExtendedKind::Xml => "xml",
             ExtendedKind::Html => "html",
             ExtendedKind::Toml => "toml",
+            ExtendedKind::Logfmt => "logfmt",
         }
     }
 }
@@ -53,6 +55,16 @@ pub struct ParsedExtended {
 pub fn detect_and_parse_extended(text: &str, mime: &str) -> Option<ParsedExtended> {
     let mime_l = mime.to_ascii_lowercase();
     let trimmed = text.trim_start();
+
+    // 0. logfmt lines (a text sniffed as a log): each line is a row.
+    #[cfg(feature = "documents")]
+    if mime_l == crate::preprocess::log::LOGFMT_MIME {
+        return parse_logfmt_table(text).map(|t| ParsedExtended {
+            kind: ExtendedKind::Logfmt,
+            tables: vec![t],
+            prose: vec![],
+        });
+    }
 
     // 1. HTML tables
     if mime_l.contains("html")
@@ -105,6 +117,7 @@ pub fn detect_and_parse_extended(text: &str, mime: &str) -> Option<ParsedExtende
         kind,
         tables,
         prose,
+        ..
     }) = structured::detect_and_parse(text, mime)
     {
         let ek = match kind {
@@ -121,6 +134,71 @@ pub fn detect_and_parse_extended(text: &str, mime: &str) -> Option<ParsedExtende
         });
     }
     None
+}
+
+/// The `key=value` lines of a logfmt text as one table: a column per key, in the order
+/// keys first appear; lines that are not logfmt are skipped (the reader counted them).
+/// Cells keep the char offsets of their values, so facts cite the line they come from.
+#[cfg(feature = "documents")]
+fn parse_logfmt_table(text: &str) -> Option<Table> {
+    use oa_convert::log::{logfmt_pairs, unescape};
+    let mut headers: Vec<String> = Vec::new();
+    let mut col: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut rows: Vec<Vec<Option<Cell>>> = Vec::new();
+    let mut ch = 0usize;
+    for line in text.split('\n') {
+        let ascii = line.is_ascii();
+        let l = line.strip_suffix('\r').unwrap_or(line);
+        if let Some(pairs) = logfmt_pairs(l) {
+            let at = |b: usize| {
+                if ascii {
+                    ch + b
+                } else {
+                    ch + l[..b].chars().count()
+                }
+            };
+            let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
+            for p in pairs {
+                let key = &l[p.key.0..p.key.1];
+                let i = match col.get(key) {
+                    Some(&i) => i,
+                    None => {
+                        headers.push(key.to_string());
+                        col.insert(key.to_string(), headers.len() - 1);
+                        headers.len() - 1
+                    }
+                };
+                if row.len() <= i {
+                    row.resize(i + 1, None);
+                }
+                let raw = &l[p.value.0..p.value.1];
+                let value = if p.quoted {
+                    unescape(raw).into_owned()
+                } else {
+                    raw.to_string()
+                };
+                row[i] = Some(Cell {
+                    value,
+                    char_start: at(p.value.0),
+                    char_end: at(p.value.1),
+                });
+            }
+            rows.push(row);
+        }
+        ch += if ascii {
+            line.len()
+        } else {
+            line.chars().count()
+        } + 1;
+    }
+    for r in &mut rows {
+        r.resize(headers.len(), None);
+    }
+    (!rows.is_empty()).then_some(Table {
+        headers,
+        rows,
+        header_rows: 0,
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -179,7 +257,9 @@ pub fn try_stream_yaml(
         return None;
     }
     let mapping = structured::deterministic_mapping(&headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none())
+    // A key column is an entity's name and a property at once: the full table path reads it.
+    if !mapping.keys.is_empty()
+        || mapping.columns.iter().any(|c| c.is_none())
         || !structured::ambiguous_pairs(&mapping, schema).is_empty()
     {
         return None;
@@ -285,7 +365,9 @@ pub fn try_stream_jsonl_ordered(
         });
     }
     let mapping = structured::deterministic_mapping(&headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none())
+    // A key column is an entity's name and a property at once: the full table path reads it.
+    if !mapping.keys.is_empty()
+        || mapping.columns.iter().any(|c| c.is_none())
         || !structured::ambiguous_pairs(&mapping, schema).is_empty()
     {
         return None;
@@ -357,7 +439,15 @@ pub fn try_stream_csv(
         return None;
     }
     let mapping = structured::deterministic_mapping(&rows.headers, schema);
-    if mapping.columns.iter().any(|c| c.is_none())
+    // A key column is an entity's name and a property at once: the full table path reads
+    // it. A header without rows has nothing to read, here or there.
+    let has_rows = text
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .nth(1)
+        .is_some();
+    if (has_rows && !mapping.keys.is_empty())
+        || mapping.columns.iter().any(|c| c.is_none())
         || !structured::ambiguous_pairs(&mapping, schema).is_empty()
     {
         // Needs LLM header mapping; fall back to full table path.
@@ -484,7 +574,7 @@ pub fn parse_xml_records(text: &str) -> Option<Vec<Table>> {
         i = content_start;
     }
 
-    if rows_raw.is_empty() {
+    if kv_headers(&rows_raw).len() < 2 {
         return None;
     }
     Some(vec![build_table_from_kv_rows(text, rows_raw)?])
@@ -610,7 +700,11 @@ fn parse_single_html_table(text: &str, lower: &str, start: usize, end: usize) ->
     if headers.len() < 2 || rows.is_empty() {
         return None;
     }
-    Some(Table { headers, rows })
+    Some(Table {
+        headers,
+        rows,
+        header_rows: 0,
+    })
 }
 
 fn strip_inner_tags(s: &str) -> String {
@@ -637,7 +731,38 @@ fn strip_inner_tags(s: &str) -> String {
 /// Parses TOML array-of-tables (`[[section]]` followed by `key = "value"` lines)
 /// into a `Table` with exact char offsets.
 pub fn parse_toml_tables(text: &str) -> Option<Vec<Table>> {
-    let mut rows_raw: Vec<Vec<(String, String, usize)>> = Vec::new();
+    let rows: Vec<KvRow> = toml_rows(text).into_iter().map(|(_, r)| r).collect();
+    if kv_headers(&rows).len() < 2 {
+        return None;
+    }
+    Some(vec![build_table_from_kv_rows(text, rows)?])
+}
+
+/// [`parse_toml_tables`] with one table per array name, in the order the names first
+/// appear: under a schema, `[[orders]]` and `[[customers]]` are rows of two types, and
+/// one table of both maps to neither.
+pub fn parse_toml_tables_by_name(text: &str) -> Option<Vec<Table>> {
+    let mut groups: Vec<(String, Vec<KvRow>)> = Vec::new();
+    for (name, row) in toml_rows(text) {
+        match groups.iter_mut().find(|(n, _)| *n == name) {
+            Some((_, rows)) => rows.push(row),
+            None => groups.push((name, vec![row])),
+        }
+    }
+    let tables: Vec<Table> = groups
+        .into_iter()
+        .filter_map(|(_, rows)| build_table_from_kv_rows(text, rows))
+        .collect();
+    (!tables.is_empty()).then_some(tables)
+}
+
+/// `(key, value, byte_start)` cells of one row.
+type KvRow = Vec<(String, String, usize)>;
+
+/// The rows of every `[[name]]` table, each with its array's name.
+fn toml_rows(text: &str) -> Vec<(String, KvRow)> {
+    let mut rows_raw: Vec<(String, KvRow)> = Vec::new();
+    let mut name = String::new();
     let mut current: Vec<(String, String, usize)> = Vec::new();
     let mut in_array_table = false;
     let mut byte_offset = 0usize;
@@ -651,15 +776,16 @@ pub fn parse_toml_tables(text: &str) -> Option<Vec<Table>> {
         }
         if trimmed.starts_with("[[") && trimmed.ends_with("]]") && trimmed.len() > 4 {
             if !current.is_empty() {
-                rows_raw.push(std::mem::take(&mut current));
+                rows_raw.push((name.clone(), std::mem::take(&mut current)));
             }
+            name = trimmed[2..trimmed.len() - 2].trim().to_string();
             in_array_table = true;
             byte_offset += raw_line.len() + 1;
             continue;
         }
         if trimmed.starts_with('[') && trimmed.ends_with(']') {
             if !current.is_empty() {
-                rows_raw.push(std::mem::take(&mut current));
+                rows_raw.push((name.clone(), std::mem::take(&mut current)));
             }
             in_array_table = false;
             byte_offset += raw_line.len() + 1;
@@ -694,12 +820,19 @@ pub fn parse_toml_tables(text: &str) -> Option<Vec<Table>> {
         byte_offset += raw_line.len() + 1;
     }
     if !current.is_empty() {
-        rows_raw.push(current);
+        rows_raw.push((name, current));
     }
-    if rows_raw.is_empty() {
-        return None;
-    }
-    Some(vec![build_table_from_kv_rows(text, rows_raw)?])
+    rows_raw
+}
+
+/// The keys of the rows, in the order they first appear.
+fn kv_headers(rows: &[KvRow]) -> Vec<String> {
+    let mut seen: std::collections::HashSet<&str> = std::collections::HashSet::new();
+    rows.iter()
+        .flatten()
+        .filter(|(k, _, _)| seen.insert(k))
+        .map(|(k, _, _)| k.clone())
+        .collect()
 }
 
 /// Converts a sequence of `(key, value, byte_start)` rows into a `Table` with exact char offsets
@@ -708,19 +841,15 @@ fn build_table_from_kv_rows(
     text: &str,
     rows_raw: Vec<Vec<(String, String, usize)>>,
 ) -> Option<Table> {
-    let mut headers: Vec<String> = Vec::new();
-    let mut header_idx: BTreeMap<String, usize> = BTreeMap::new();
-    for r in &rows_raw {
-        for (k, _, _) in r {
-            if !header_idx.contains_key(k) {
-                header_idx.insert(k.clone(), headers.len());
-                headers.push(k.clone());
-            }
-        }
-    }
-    if headers.len() < 2 {
+    let headers = kv_headers(&rows_raw);
+    if headers.is_empty() {
         return None;
     }
+    let header_idx: BTreeMap<String, usize> = headers
+        .iter()
+        .enumerate()
+        .map(|(i, h)| (h.clone(), i))
+        .collect();
 
     let mut last_byte = 0usize;
     let mut last_char = 0usize;
@@ -751,7 +880,11 @@ fn build_table_from_kv_rows(
         }
         rows.push(row);
     }
-    Some(Table { headers, rows })
+    Some(Table {
+        headers,
+        rows,
+        header_rows: 0,
+    })
 }
 
 #[cfg(test)]

@@ -316,6 +316,7 @@ pub fn build_grounded_ir(
         next_ent += 1;
         let quote = raw_sents.get(sidx).cloned();
         base_ir.entities.push(Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -371,6 +372,7 @@ pub fn build_grounded_ir(
         };
         let quote = raw_sents.get(sidx).cloned();
         base_ir.relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -472,6 +474,7 @@ pub fn apply_coherent_closure(
         }
         next_rel += 1;
         ir.relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -550,6 +553,7 @@ pub fn apply_snippet_within_transitivity(
         }
         next_rel += 1;
         ir.relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

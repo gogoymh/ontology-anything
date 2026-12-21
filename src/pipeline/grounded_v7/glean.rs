@@ -353,6 +353,7 @@ pub fn apply_with_bridge_all(
         let evidence = sents_raw[lo..=hi].join(" ");
         n += 1;
         ir.relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -390,6 +391,7 @@ mod tests {
         let mut properties = std::collections::BTreeMap::new();
         properties.insert("name".to_string(), serde_json::json!(name));
         Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -406,6 +408,8 @@ mod tests {
         OntologySchema {
             entity_types: vec![],
             relation_types: vec![RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -420,8 +424,10 @@ mod tests {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             }],
             constraints: vec![],
+            saved_queries: Vec::new(),
         }
     }
 
@@ -437,6 +443,13 @@ mod tests {
         let (raw, norm) = sentences(text);
         let mut ir = OntologyIR {
             meta: crate::ir::ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -521,6 +534,8 @@ mod tests {
         ];
         let mut sc = schema();
         sc.relation_types.push(RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             iri: None,
             iri_source: None,
             same_as: Vec::new(),
@@ -535,6 +550,7 @@ mod tests {
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         });
         let r = apply(
             &mut ir,

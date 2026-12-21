@@ -44,6 +44,7 @@ fn merged_ir() -> OntologyIR {
     }))
     .unwrap();
     let ent = |id: &str, ty: &str, name: &str, prov: Vec<Provenance>| Entity {
+        typed_by_source: false,
         id: id.into(),
         entity_type: ty.into(),
         properties: BTreeMap::from([("name".to_string(), json!(name))]),
@@ -60,6 +61,13 @@ fn merged_ir() -> OntologyIR {
     chat.verified = Some(true);
     OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
+            schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             input_modality: Modality::Text,
             schema_mode: SchemaMode::Strict,
             extraction_strategy: "test".into(),
@@ -89,6 +97,7 @@ fn merged_ir() -> OntologyIR {
             ent("e2", "Company", "Acme", vec![at_page(3, P3)]),
         ],
         relations: vec![Relation {
+            roles: Default::default(),
             id: "r1".into(),
             relation_type: "WORKS_AT".into(),
             source_id: "e1".into(),
@@ -589,6 +598,7 @@ async fn http_and_grpc_return_meta_loss_report_only_when_asked() {
     for (format, on) in [("auto_ontology_mcp", true), ("auto_ontology_mcp", false)] {
         let resp = client
             .extract_ontology(ExtractOntologyRequest {
+                encoding: String::new(),
                 data: csv.clone(),
                 filename: "team.csv".into(),
                 content_type: "text/csv".into(),

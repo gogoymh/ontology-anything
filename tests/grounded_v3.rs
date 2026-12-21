@@ -225,6 +225,7 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
     let schema = OntologySchema {
@@ -240,8 +241,11 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
             EntityTypeDef {
@@ -255,12 +259,17 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
         ],
         relation_types: vec![RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             iri: None,
             iri_source: None,
             same_as: Vec::new(),
@@ -275,8 +284,10 @@ async fn v3_routes_novel_prose_to_llm_with_anchors_and_supports_all_output_forma
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         }],
         constraints: vec![],
+        saved_queries: Vec::new(),
     };
 
     let text = b"Clara architected Zephyr for the next-gen compiler.";

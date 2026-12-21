@@ -6,8 +6,9 @@
 use serde_json::Value;
 
 use super::{
-    aom, graphql, jsonld, jsonschema, owl, rdfxml, sql, turtle, xml, EntityTypeDef, IriSource,
-    OntologySchema, PropertyDef, RelationTypeDef, SchemaConstraint,
+    aom, graphql, jsonld, jsonschema, linkml, ogs, owl, prose, rdfxml, sql, turtle, xml,
+    EntityTypeDef, IriSource, OntologySchema, PropertyDef, RelationTypeDef, SchemaConstraint,
+    SchemaLineage, SchemaOrigin,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -27,6 +28,12 @@ pub enum SchemaFormat {
     SqlDdl,
     JsonSchema,
     GraphqlSdl,
+    /// Plain English sentences (`A Customer has a name and an email (key).`).
+    Prose,
+    /// A LinkML schema (YAML or JSON).
+    LinkMl,
+    /// A Neo4j Ontology Graph Specification (OGS) model (YAML or JSON).
+    Ogs,
 }
 
 impl SchemaFormat {
@@ -45,6 +52,9 @@ impl SchemaFormat {
             Self::SqlDdl => "sql ddl",
             Self::JsonSchema => "json schema",
             Self::GraphqlSdl => "graphql sdl",
+            Self::Prose => "plain english",
+            Self::LinkMl => "linkml",
+            Self::Ogs => "neo4j ogs",
         }
     }
 }
@@ -52,7 +62,7 @@ impl SchemaFormat {
 /// What a schema file can be, for error messages and `--help`.
 pub const FORMATS_HELP: &str = "this engine's schema (JSON or YAML), an auto-ontology-mcp export, \
 Turtle, N-Triples, RDF/XML, JSON-LD, OWL/XML, OWL Functional Syntax, Manchester OWL Syntax, \
-SQL DDL, JSON Schema or GraphQL SDL";
+SQL DDL, JSON Schema, GraphQL SDL, LinkML, a Neo4j OGS model or plain English sentences (`A Customer has a name and an email (key).`)";
 
 const MANCHESTER_FRAMES: &[&str] = &[
     "Prefix:",
@@ -105,6 +115,10 @@ pub fn value_format(v: &Value, yaml: bool) -> SchemaFormat {
         SchemaFormat::AomExport
     } else if jsonschema::looks_like_json_schema(v) {
         SchemaFormat::JsonSchema
+    } else if linkml::looks_like_linkml(v) {
+        SchemaFormat::LinkMl
+    } else if ogs::looks_like_ogs(v) {
+        SchemaFormat::Ogs
     } else if yaml {
         SchemaFormat::Yaml
     } else {
@@ -178,6 +192,7 @@ pub fn detect(raw: &str, ext: &str) -> SchemaFormat {
         "graphql" | "gql" => SchemaFormat::GraphqlSdl,
         "jsonld" => SchemaFormat::JsonLd,
         "json" => SchemaFormat::Json,
+        _ if prose::looks_like_prose(t) => SchemaFormat::Prose,
         _ => match serde_yaml::from_str::<Value>(t) {
             Ok(v) if v.is_object() => value_format(&v, true),
             _ => SchemaFormat::Yaml,
@@ -191,6 +206,15 @@ pub fn schema_from_text(
     raw: &str,
     ext: &str,
 ) -> Result<(OntologySchema, Vec<String>, SchemaFormat), String> {
+    schema_from_text_with_lineage(raw, ext).map(|(s, w, f, _)| (s, w, f))
+}
+
+/// [`schema_from_text`] plus what the file says it was made from ([`schema_lineage`])
+/// and what its export left out ([`schema_not_exported`]).
+pub fn schema_from_text_with_lineage(
+    raw: &str,
+    ext: &str,
+) -> Result<(OntologySchema, Vec<String>, SchemaFormat, SchemaOrigin), String> {
     let format = detect(raw, ext);
     let raw = raw.trim_start_matches('\u{feff}');
     let (schema, warnings) = match format {
@@ -208,19 +232,27 @@ pub fn schema_from_text(
             } else {
                 "N-Triples"
             };
-            turtle::schema_from_triples(triples, name)?
+            let imports = imports_in(&triples, name);
+            let (schema, mut w) = turtle::schema_from_triples(triples, name)?;
+            w.extend(imports);
+            (schema, w)
         }
         SchemaFormat::RdfXml => {
-            let triples = rdfxml::parse_terms(raw).map_err(|e| format!("RDF/XML: {e}"))?;
-            turtle::schema_from_triples(triples, "RDF/XML")?
+            let (triples, notes) = rdfxml::parse_terms(raw).map_err(|e| format!("RDF/XML: {e}"))?;
+            let imports = imports_in(&triples, "RDF/XML");
+            let (schema, mut w) = turtle::schema_from_triples(triples, "RDF/XML")?;
+            w.extend(imports);
+            w.extend(entity_notes(notes, "RDF/XML"));
+            (schema, w)
         }
         SchemaFormat::OwlXml | SchemaFormat::OwlFunctional | SchemaFormat::Manchester => {
-            let (axioms, mut unread, name) = match format {
-                SchemaFormat::OwlXml => (
-                    owl::parse_owl_xml(raw).map_err(|e| format!("OWL/XML: {e}"))?,
-                    Vec::new(),
-                    "OWL/XML",
-                ),
+            let mut notes = Vec::new();
+            let (mut axioms, mut unread, name) = match format {
+                SchemaFormat::OwlXml => {
+                    let (a, n) = owl::parse_owl_xml(raw).map_err(|e| format!("OWL/XML: {e}"))?;
+                    notes = n;
+                    (a, Vec::new(), "OWL/XML")
+                }
                 SchemaFormat::OwlFunctional => (
                     owl::parse_functional(raw)
                         .map_err(|e| format!("OWL Functional Syntax: {e}"))?,
@@ -233,7 +265,10 @@ pub fn schema_from_text(
                     (a, u, "Manchester OWL Syntax")
                 }
             };
+            let imports = take_imports(&mut axioms, name);
             let (triples, mut w) = owl::axioms_to_triples(&axioms, name);
+            w.extend(imports);
+            w.extend(entity_notes(notes, name));
             let (schema, rdf_w) = turtle::schema_from_triples(triples, name)?;
             // Manchester sections with no axiom form, by kind and count.
             unread.sort();
@@ -257,6 +292,14 @@ pub fn schema_from_text(
         }
         SchemaFormat::GraphqlSdl => graphql::schema_from_graphql_with_warnings(raw)
             .map_err(|e| format!("GraphQL SDL: {e}"))?,
+        SchemaFormat::Prose => prose::schema_from_prose(raw)?,
+        // Read from the text itself so classes and nodes keep the file's order.
+        SchemaFormat::LinkMl => {
+            linkml::schema_from_linkml_text(raw).map_err(|e| format!("LinkML: {e}"))?
+        }
+        SchemaFormat::Ogs => {
+            ogs::schema_from_ogs_text(raw).map_err(|e| format!("Neo4j OGS: {e}"))?
+        }
         SchemaFormat::Json
         | SchemaFormat::Yaml
         | SchemaFormat::AomExport
@@ -277,10 +320,224 @@ pub fn schema_from_text(
                 schema,
                 w,
                 value_format(&value, format == SchemaFormat::Yaml),
+                schema_origin(&value),
             ));
         }
     };
-    Ok((schema, warnings, format))
+    Ok((schema, warnings, format, SchemaOrigin::default()))
+}
+
+/// What a schema document says it was made from: the top-level `derived_from` that
+/// Meta Ontology Lean writes beside `ontology_anything_schema` (`tool`, `from.sha256` of
+/// the report, `sources[]` with each file's SHA-256). `None` when there is none.
+pub fn schema_lineage(v: &Value) -> Option<SchemaLineage> {
+    let d = v.get("derived_from")?.as_object()?;
+    let lineage = SchemaLineage {
+        tool: d
+            .get("tool")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string(),
+        report_sha256: d
+            .get("from")
+            .and_then(|f| f.get("sha256"))
+            .and_then(Value::as_str)
+            .map(str::to_string),
+        sources: d
+            .get("sources")
+            .and_then(Value::as_array)
+            .map_or(0, Vec::len),
+    };
+    tracing::info!(
+        tool = %lineage.tool,
+        "meta-ontology schema derived from report sha256={} sources={}",
+        lineage.report_sha256.as_deref().unwrap_or("none"),
+        lineage.sources
+    );
+    Some(lineage)
+}
+
+/// [`schema_lineage`] and [`schema_not_exported`] of one schema document.
+pub fn schema_origin(v: &Value) -> SchemaOrigin {
+    SchemaOrigin {
+        derived_from: schema_lineage(v),
+        not_exported: schema_not_exported(v),
+        contradictions: Vec::new(),
+        property_rule_added: Vec::new(),
+    }
+}
+
+/// Meta Ontology Lean rule kinds (`Conversion.ruleKind`) that this engine's schema has a
+/// key for, with that key. The export may still leave them out; `docs/integrations.md`
+/// keeps the same table for MOL's `oaCarries`.
+pub const MOL_CARRIABLE: &[(&str, &str)] = &[
+    ("dom", "relation_types[].source"),
+    ("rng", "relation_types[].target"),
+    ("key", "entity_types[].keys"),
+    ("irrefl", "constraints[] kind irreflexive"),
+    ("refl", "constraints[] kind reflexive"),
+    ("self", "constraints[] kind self"),
+    ("selfRev", "constraints[] kind self_rev"),
+    ("symm", "constraints[] kind symmetric"),
+    ("trans", "constraints[] kind transitive"),
+    ("inv", "constraints[] kind inverse_of"),
+    ("disjProp", "relation_types[].disjoint_with"),
+    ("chain", "constraints[] kind property_chain"),
+    ("diffInd", "constraints[] kind different_from"),
+    ("sub", "entity_types[].subclass_of"),
+    ("disj", "entity_types[].disjoint_with"),
+    ("subProp", "relation_types[].subclass_of"),
+    ("minCard", "constraints[] kind relation_count params.min"),
+    ("maxCard", "constraints[] kind relation_count params.max"),
+    ("func", "relation_types[].cardinality many_to_one"),
+    ("enum", "properties.<name>.enum_values"),
+];
+
+/// Names a `not_exported` list warning shows before `and N more`.
+const NOT_EXPORTED_NAMES_SHOWN: usize = 5;
+
+/// The `not_exported` lists, with what each warning calls them.
+const NOT_EXPORTED_LISTS: [(&str, &str); 3] = [
+    ("written_as_any", "relation types written with `*` ends"),
+    (
+        "without_relation_type",
+        "properties with rules but no relation type",
+    ),
+    (
+        "domain_or_range_only",
+        "properties with only a domain or only a range",
+    ),
+];
+
+/// The top-level `not_exported` block Meta Ontology Lean writes beside
+/// `ontology_anything_schema` (MOL-121, `oaNotExported`): rule kinds the export left
+/// out with counts, and the relations and properties it could not type. Returned as
+/// written, for `meta.schema_not_exported`; `None` when there is none or it states no
+/// loss (only `carries`, zero counts, empty lists).
+pub fn schema_not_exported(v: &Value) -> Option<Value> {
+    let block = v.get("not_exported")?.as_object()?;
+    let counted = block
+        .get("not_carried")
+        .and_then(Value::as_object)
+        .is_some_and(|m| m.values().any(|n| n.as_u64().is_some_and(|n| n > 0)));
+    let listed = NOT_EXPORTED_LISTS.iter().any(|(k, _)| {
+        block
+            .get(*k)
+            .and_then(Value::as_array)
+            .is_some_and(|a| !a.is_empty())
+    });
+    (counted || listed).then(|| Value::Object(block.clone()))
+}
+
+/// One warning per rule kind in `not_exported.not_carried` (with its count, and the key
+/// that could hold it when this schema has one) and one per non-empty name list.
+fn not_exported_warnings(v: &Value) -> Vec<String> {
+    let Some(block) = schema_not_exported(v) else {
+        return Vec::new();
+    };
+    let block = block
+        .as_object()
+        .expect("schema_not_exported returns an object");
+    for k in block.keys() {
+        if k != "carries" && k != "not_carried" && !NOT_EXPORTED_LISTS.iter().any(|(l, _)| l == k) {
+            tracing::info!(key = %k, "meta-ontology not_exported: unknown key ignored");
+        }
+    }
+    let mut out = Vec::new();
+    if let Some(kinds) = block.get("not_carried").and_then(Value::as_object) {
+        for (kind, n) in kinds {
+            let Some(n) = n.as_u64() else {
+                tracing::info!(kind = %kind, "meta-ontology not_exported: count is not a number, ignored");
+                continue;
+            };
+            if n == 0 {
+                continue;
+            }
+            out.push(match MOL_CARRIABLE.iter().find(|(k, _)| k == kind) {
+                Some((_, key)) => format!(
+                    "meta-ontology schema: {n} `{kind}` rules not exported; an Ontology Anything schema can hold them as {key}, the export left them out"
+                ),
+                None => format!(
+                    "meta-ontology schema: {n} `{kind}` rules not exported; an Ontology Anything schema has no place for them"
+                ),
+            });
+        }
+    }
+    for (key, what) in NOT_EXPORTED_LISTS {
+        let names: Vec<&str> = block
+            .get(key)
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        if names.is_empty() {
+            continue;
+        }
+        let shown = names[..names.len().min(NOT_EXPORTED_NAMES_SHOWN)].join(", ");
+        let rest = names.len().saturating_sub(NOT_EXPORTED_NAMES_SHOWN);
+        let more = if rest > 0 {
+            format!(" and {rest} more")
+        } else {
+            String::new()
+        };
+        out.push(format!(
+            "meta-ontology schema: {} {what} not exported ({key}): {shown}{more}",
+            names.len()
+        ));
+    }
+    tracing::info!(
+        warnings = out.len(),
+        "meta-ontology schema states what its export left out"
+    );
+    out
+}
+
+/// One warning per `owl:imports` in `triples`: the imported ontology is never fetched,
+/// so what it declares is not in the schema.
+fn imports_in(triples: &[turtle::Triple], syntax: &str) -> Vec<String> {
+    let imports = format!("{}imports", turtle::OWL);
+    let mut out: Vec<String> = Vec::new();
+    for (_, p, o) in triples {
+        if *p == imports {
+            if let turtle::Term::Iri(iri) = o {
+                let w = import_warning(syntax, iri);
+                if !out.contains(&w) {
+                    out.push(w);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Removes the `Import(<iri>)` axioms of an OWL document and says each one is not fetched.
+fn take_imports(axioms: &mut Vec<owl::Node>, syntax: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    axioms.retain(|a| match a {
+        owl::Node::App(f, args) if f == "Import" => {
+            if let [owl::Node::Iri(iri)] = args.as_slice() {
+                let w = import_warning(syntax, iri);
+                if !out.contains(&w) {
+                    out.push(w);
+                }
+            }
+            false
+        }
+        _ => true,
+    });
+    out
+}
+
+fn import_warning(syntax: &str, iri: &str) -> String {
+    tracing::info!(syntax, iri, "owl:imports not fetched");
+    format!("{syntax} schema: owl:imports <{iri}> not fetched")
+}
+
+/// The XML reader's notes (an external entity not fetched) as schema warnings.
+fn entity_notes(notes: Vec<String>, syntax: &str) -> Vec<String> {
+    notes
+        .into_iter()
+        .map(|n| format!("{syntax} schema: {n}"))
+        .collect()
 }
 
 /// True when `v` is a `meta-ontology concepts` / `export --to ontology-anything` JSON
@@ -346,10 +603,14 @@ fn lowest_common_ancestor(entity_types: &[EntityTypeDef], types: &[String]) -> O
         .map(str::to_string)
 }
 
-fn merge_meta_ontology_relations(
+/// Relation types of one name (one per source type that states it) merged into one: the
+/// ends become the lowest common ancestor of theirs, or `*` with a warning that starts
+/// with `source`.
+pub(super) fn merge_relations_by_name(
     entity_types: &[EntityTypeDef],
     raw: Vec<RelationTypeDef>,
     warnings: &mut Vec<String>,
+    source: &str,
 ) -> Vec<RelationTypeDef> {
     let mut order: Vec<String> = Vec::new();
     let mut groups: std::collections::HashMap<String, Vec<RelationTypeDef>> =
@@ -417,7 +678,7 @@ fn merge_meta_ontology_relations(
                 Some(lca) => lca,
                 None => {
                     warnings.push(format!(
-                        "meta-ontology schema: relation '{}' widened {} to '*' from [{}]",
+                        "{source}: relation '{}' widened {} to '*' from [{}]",
                         name,
                         side,
                         endpoints.join(", ")
@@ -544,6 +805,7 @@ fn meta_ontology_schema_from_value(v: &Value) -> Result<(OntologySchema, Vec<Str
                         description: attr_desc,
                         enum_values,
                         unit,
+                        aliases: Vec::new(),
                     },
                 );
             }
@@ -595,8 +857,11 @@ fn meta_ontology_schema_from_value(v: &Value) -> Result<(OntologySchema, Vec<Str
             same_as,
             subclass_of,
             disjoint_with,
+            partition_key: Vec::new(),
             implied_name: false,
             related_synonyms: Vec::new(),
+            broad_synonyms: Vec::new(),
+            narrow_synonyms: Vec::new(),
             label: None,
         });
     }
@@ -607,8 +872,13 @@ fn meta_ontology_schema_from_value(v: &Value) -> Result<(OntologySchema, Vec<Str
         _ => Vec::new(),
     };
     let mut warnings = Vec::new();
-    let relation_types =
-        merge_meta_ontology_relations(&entity_types, raw_relation_types, &mut warnings);
+    let relation_types = merge_relations_by_name(
+        &entity_types,
+        raw_relation_types,
+        &mut warnings,
+        "meta-ontology schema",
+    );
+    warnings.extend(not_exported_warnings(v));
     let constraints: Vec<SchemaConstraint> = match obj.get("constraints") {
         Some(v) if !v.is_null() => serde_json::from_value(v.clone())
             .map_err(|e| format!("meta-ontology constraints: {e}"))?,
@@ -620,6 +890,7 @@ fn meta_ontology_schema_from_value(v: &Value) -> Result<(OntologySchema, Vec<Str
             entity_types,
             relation_types,
             constraints,
+            saved_queries: Vec::new(),
         },
         warnings,
     ))
@@ -639,17 +910,30 @@ pub fn schema_from_value(
     let (schema, warnings) = match format {
         SchemaFormat::JsonLd => {
             let triples = jsonld::parse_terms(v).map_err(|e| format!("JSON-LD: {e}"))?;
-            turtle::schema_from_triples(triples, "JSON-LD")?
+            let imports = imports_in(&triples, "JSON-LD");
+            let (schema, mut w) = turtle::schema_from_triples(triples, "JSON-LD")?;
+            w.extend(imports);
+            (schema, w)
         }
         SchemaFormat::AomExport => aom::schema_from_aom_with_warnings(v)
             .map_err(|e| format!("auto-ontology-mcp export: {e}"))?,
         SchemaFormat::JsonSchema => jsonschema::schema_from_json_schema_with_warnings(v)
             .map_err(|e| format!("JSON Schema: {e}"))?,
+        SchemaFormat::LinkMl | SchemaFormat::Ogs => {
+            let doc = serde_yaml::to_value(v).map_err(|e| e.to_string())?;
+            if format == SchemaFormat::LinkMl {
+                linkml::schema_from_linkml(&doc).map_err(|e| format!("LinkML: {e}"))?
+            } else {
+                ogs::schema_from_ogs(&doc).map_err(|e| format!("Neo4j OGS: {e}"))?
+            }
+        }
         _ if is_meta_ontology_schema(v) => meta_ontology_schema_from_value(v)?,
         _ => {
-            super::check_schema_keys(v)?;
+            let mut v = v.clone();
+            super::desugar_inline_rules(&mut v, false)?;
+            super::check_schema_keys(&v)?;
             (
-                serde_json::from_value(v.clone()).map_err(|e| e.to_string())?,
+                serde_json::from_value(v).map_err(|e| e.to_string())?,
                 Vec::new(),
             )
         }
@@ -698,6 +982,115 @@ mod tests {
         assert_eq!(detect(r##"{"@context": {}}"##, ""), SchemaFormat::JsonLd);
         assert_eq!(detect(r##"{"entity_types": []}"##, ""), SchemaFormat::Json);
         assert_eq!(detect("entity_types: []", "yaml"), SchemaFormat::Yaml);
+    }
+
+    #[test]
+    fn imports_not_fetched_in_any_owl_syntax() {
+        let iri = "http://example.org/imported.owl";
+        let docs = [
+            (
+                format!(
+                    r##"<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <owl:Ontology rdf:about="http://example.org/o"><owl:imports rdf:resource="{iri}"/></owl:Ontology>
+  <owl:Class rdf:about="http://example.org/o#A"/>
+</rdf:RDF>"##
+                ),
+                "owl",
+                SchemaFormat::RdfXml,
+            ),
+            (
+                format!(
+                    r##"<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/o">
+  <Import>{iri}</Import>
+  <Declaration><Class IRI="http://example.org/o#A"/></Declaration>
+</Ontology>"##
+                ),
+                "owx",
+                SchemaFormat::OwlXml,
+            ),
+            (
+                format!(
+                    "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n<http://example.org/o> a owl:Ontology ; owl:imports <{iri}> .\n<http://example.org/o#A> a owl:Class .\n"
+                ),
+                "ttl",
+                SchemaFormat::Turtle,
+            ),
+            (
+                format!(
+                    "Prefix(:=<http://example.org/o#>)\nOntology(<http://example.org/o>\n  Import(<{iri}>)\n  Declaration(Class(:A))\n)\n"
+                ),
+                "ofn",
+                SchemaFormat::OwlFunctional,
+            ),
+            (
+                format!("Prefix: : <http://example.org/o#>\nOntology: <http://example.org/o>\nImport: <{iri}>\nClass: A\n"),
+                "omn",
+                SchemaFormat::Manchester,
+            ),
+        ];
+        for (doc, ext, want) in docs {
+            let (schema, w, format) = schema_from_text(&doc, ext).unwrap();
+            assert_eq!(format, want);
+            assert!(
+                schema.entity_types.iter().any(|e| e.name == "A"),
+                "{want:?}"
+            );
+            let named: Vec<&String> = w
+                .iter()
+                .filter(|w| w.contains(&format!("owl:imports <{iri}> not fetched")))
+                .collect();
+            assert_eq!(named.len(), 1, "{want:?}: {w:?}");
+            assert!(!w.iter().any(|w| w.contains("Import not read")), "{w:?}");
+        }
+    }
+
+    #[test]
+    fn external_entity_in_schema_is_a_warning_and_bomb_an_error() {
+        let rdf = r##"<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [ <!ENTITY ext SYSTEM "file:///etc/passwd"> ]>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <owl:Class rdf:about="http://example.org/o#A"/>
+</rdf:RDF>"##;
+        let (_, w, _) = schema_from_text(rdf, "owl").unwrap();
+        assert!(
+            w.iter()
+                .any(|w| w == "RDF/XML schema: external XML entity 'ext' not fetched"),
+            "{w:?}"
+        );
+        let owx = rdf
+            .replace(
+                "rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:owl",
+                "Ontology xmlns",
+            )
+            .replace("</rdf:RDF>", "</Ontology>")
+            .replace(
+                "<owl:Class rdf:about=\"http://example.org/o#A\"/>",
+                "<Declaration><Class IRI=\"http://example.org/o#A\"/></Declaration>",
+            );
+        let (_, w, f) = schema_from_text(&owx, "owx").unwrap();
+        assert_eq!(f, SchemaFormat::OwlXml);
+        assert!(
+            w.iter()
+                .any(|w| w.contains("external XML entity 'ext' not fetched")),
+            "{w:?}"
+        );
+
+        let mut bomb =
+            String::from("<?xml version=\"1.0\"?>\n<!DOCTYPE rdf:RDF [<!ENTITY l0 \"lol\">");
+        for k in 1..=9 {
+            bomb.push_str(&format!(
+                "<!ENTITY l{k} \"{}\">",
+                format!("&l{};", k - 1).repeat(10)
+            ));
+        }
+        bomb.push_str("]>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"x\">&l9;</rdf:Description></rdf:RDF>");
+        let e = schema_from_text(&bomb, "rdf").err().unwrap();
+        assert!(
+            e.starts_with("RDF/XML: XML entity expansion exceeds 16777216"),
+            "{e}"
+        );
     }
 
     #[test]

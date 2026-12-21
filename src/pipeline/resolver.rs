@@ -398,6 +398,7 @@ pub fn resolve_entities_and_relations(
         }
 
         canonical_entities.push(Entity {
+            typed_by_source: members.iter().any(|&m| entities[m].typed_by_source),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -442,6 +443,7 @@ pub fn resolve_entities_and_relations(
             let new_idx = canonical_relations.len();
             rel_index.insert(key, new_idx);
             canonical_relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,

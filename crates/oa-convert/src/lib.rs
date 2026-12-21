@@ -20,15 +20,22 @@ mod cfb;
 mod chat;
 mod cid_tables;
 mod code;
+pub mod compressed;
+pub mod damage;
 mod doc;
 mod eml;
 mod epub;
 mod feed;
 mod geo;
 pub mod graph;
+pub mod graph_file;
+mod grid;
 mod html;
 mod hwp;
+pub mod log;
+pub mod mail;
 mod mbox;
+pub mod media_meta;
 mod msg;
 mod notebook;
 mod odt;
@@ -41,8 +48,10 @@ mod pdf_vertical;
 mod pim;
 mod ppt;
 mod rtf;
+mod sql_dump;
 pub mod sqlite;
 pub mod structured;
+pub mod subtitle;
 mod xls;
 mod xml;
 mod zipx;
@@ -51,10 +60,15 @@ use serde::Serialize;
 use tracing::info;
 
 pub use graph::{Cite, Edge, Graph, Node};
-pub use html::{html_to_blocks, html_to_markdown};
+pub use grid::{Fill, FillFrom};
+pub use html::{html_to_blocks, html_to_markdown, html_to_markdown_located, LocatedMarkdown};
 #[doc(hidden)]
 pub use pdf::baseline_pages as pdf_baseline_pages;
 pub use structured::{Kind, Lang};
+
+#[cfg(test)]
+#[path = "../tests/fixtures/mod.rs"]
+mod test_fixtures;
 
 /// Document formats this crate reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
@@ -234,6 +248,12 @@ pub struct Locator {
     /// bottom-left corner, when the page's drawing commands tell.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub image_bbox: Option<[u32; 4]>,
+    /// Start of a subtitle or transcript cue, in milliseconds from the recording start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_ms: Option<u64>,
+    /// End of that cue, in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_ms: Option<u64>,
 }
 
 impl Locator {
@@ -273,11 +293,29 @@ impl Locator {
             self.file.as_deref(),
             self.cell,
             self.line,
-            self.timestamp.as_deref(),
+            match self.start_ms {
+                // A cue: its time span stands for the timestamp.
+                Some(s) => Some(media_span(s, self.end_ms)),
+                None => self.timestamp.clone(),
+            }
+            .as_deref(),
             self.thread.as_deref(),
             self.pointer.as_deref(),
         );
         parts.join(", ")
+    }
+}
+
+/// A media time span such as `00:00:05-00:00:08` (whole seconds), or the start alone
+/// when the end is missing or not after it.
+pub fn media_span(start_ms: u64, end_ms: Option<u64>) -> String {
+    let hms = |ms: u64| {
+        let s = ms / 1000;
+        format!("{:02}:{:02}:{:02}", s / 3600, (s % 3600) / 60, s % 60)
+    };
+    match end_ms.filter(|e| *e > start_ms) {
+        Some(e) => format!("{}-{}", hms(start_ms), hms(e)),
+        None => hms(start_ms),
     }
 }
 
@@ -358,6 +396,14 @@ pub struct Segment {
     pub locator: Locator,
     #[serde(flatten)]
     pub content: Content,
+    /// Cells of a table segment's text that repeat a merged range's value, so a reader
+    /// can cite the range's first cell instead of the copy.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub fills: Vec<Fill>,
+    /// Set on the first row of a table: the row above it, when also a table row,
+    /// belongs to another table.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub table_start: bool,
 }
 
 impl Segment {
@@ -367,6 +413,8 @@ impl Segment {
             level: None,
             locator,
             content: Content::Text { text: text.into() },
+            fills: Vec::new(),
+            table_start: false,
         }
     }
 
@@ -379,6 +427,8 @@ impl Segment {
                 mime: mime.into(),
                 data,
             },
+            fills: Vec::new(),
+            table_start: false,
         }
     }
 
@@ -400,6 +450,10 @@ pub struct Document {
     /// Things the converter could not read (a blank PDF page, an unreadable sheet).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub warnings: Vec<String>,
+    /// Set when the file was cut short and only its complete part before the cut was
+    /// read (a ZIP package without its central directory).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub damage: Option<damage::Damage>,
 }
 
 /// One data row of a logical table, keeping the original page provenance.
@@ -480,6 +534,7 @@ impl Document {
             title: None,
             segments: Vec::new(),
             warnings: Vec::new(),
+            damage: None,
         }
     }
 
@@ -510,13 +565,14 @@ impl Document {
                 if rows.is_empty() {
                     return;
                 }
-                let can_continue = out.last().is_some_and(|prev| {
-                    prev.headers.len() == width
-                        && match (prev.end_page, page) {
-                            (Some(p), Some(cur)) => cur == p + 1,
-                            _ => false,
-                        }
-                });
+                let can_continue = !seg.table_start
+                    && out.last().is_some_and(|prev| {
+                        prev.headers.len() == width
+                            && match (prev.end_page, page) {
+                                (Some(p), Some(cur)) => cur == p + 1,
+                                _ => false,
+                            }
+                    });
                 if can_continue {
                     let prev = out.last_mut().unwrap();
                     if same_headers(&prev.headers, &rows[0]) {
@@ -640,7 +696,47 @@ pub fn convert(data: &[u8], hint: Option<&str>) -> Result<Document> {
 /// Converts a document of a known format.
 pub fn convert_as(data: &[u8], format: Format) -> Result<Document> {
     let started = std::time::Instant::now();
-    let doc = match format {
+    let doc = convert_known(data, format).map_err(|e| match archive::cut_short(data) {
+        // A package cut before a part it needs: the cut is the cause, not the part.
+        Some(d) if !matches!(e, Error::Malformed { ref detail, .. } if detail.contains("nothing complete")) => {
+            malformed(format.extension(), format!("{}; {e}", d.nothing_left(format.extension())))
+        }
+        _ => e,
+    })?;
+    if doc.segments.is_empty() {
+        if let Some(d) = &doc.damage {
+            return Err(malformed(
+                format.extension(),
+                d.nothing_left(format.extension()),
+            ));
+        }
+        return Err(Error::Empty(format.extension()));
+    }
+    if let Some(d) = &doc.damage {
+        tracing::warn!(
+            format = format.extension(),
+            "{}",
+            d.warning(format.extension())
+        );
+    }
+    info!(
+        format = format.extension(),
+        bytes = data.len(),
+        segments = doc.segments.len(),
+        images = doc
+            .segments
+            .iter()
+            .filter(|s| s.role == Role::Image)
+            .count(),
+        warnings = doc.warnings.len(),
+        elapsed_ms = started.elapsed().as_millis() as u64,
+        "document converted"
+    );
+    Ok(doc)
+}
+
+fn convert_known(data: &[u8], format: Format) -> Result<Document> {
+    Ok(match format {
         Format::Pdf => pdf::convert(data)?,
         Format::Docx => ooxml::docx(data)?,
         Format::Pptx => ooxml::pptx(data)?,
@@ -657,24 +753,7 @@ pub fn convert_as(data: &[u8], format: Format) -> Result<Document> {
         Format::Xls => xls::convert(data)?,
         Format::Ppt => ppt::convert(data)?,
         Format::Msg => msg::convert(data)?,
-    };
-    if doc.segments.is_empty() {
-        return Err(Error::Empty(format.extension()));
-    }
-    info!(
-        format = format.extension(),
-        bytes = data.len(),
-        segments = doc.segments.len(),
-        images = doc
-            .segments
-            .iter()
-            .filter(|s| s.role == Role::Image)
-            .count(),
-        warnings = doc.warnings.len(),
-        elapsed_ms = started.elapsed().as_millis() as u64,
-        "document converted"
-    );
-    Ok(doc)
+    })
 }
 
 #[cfg(test)]

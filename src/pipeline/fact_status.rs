@@ -17,7 +17,7 @@
 //! current facts.
 
 use serde_json::{Map, Value};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use tracing::{debug, info};
 
 use crate::ir::{Entity, FactStatus, OntologyIR, Relation};
@@ -415,41 +415,37 @@ pub fn supersede_ended_versions(entities: &mut [Entity], key: impl Fn(&Entity) -
     ended.len()
 }
 
-fn same_value(a: &Value, b: &Value) -> bool {
-    match (a.as_f64(), b.as_f64()) {
-        (Some(x), Some(y)) => (x - y).abs() < 1e-9,
-        _ => {
-            let t = |v: &Value| {
-                v.as_str()
-                    .map(str::to_string)
-                    .unwrap_or_else(|| v.to_string())
-                    .split_whitespace()
-                    .collect::<Vec<_>>()
-                    .join(" ")
-                    .to_lowercase()
-            };
-            t(a) == t(b)
-        }
-    }
-}
-
 /// A mention with no status that repeats a superseded or retracted version (same `key`,
 /// and every value both state agrees) is that version: it takes its status. A mention
 /// that only names a retracted fact (no values) takes it too when no other mention of
 /// that key holds a value. Returns how many mentions it marked.
 pub fn adopt_retired_duplicates(entities: &mut [Entity], key: impl Fn(&Entity) -> String) -> usize {
+    if entities.iter().all(|e| e.status.is_none()) {
+        return 0;
+    }
     let keys: Vec<String> = entities.iter().map(&key).collect();
     let valued = |e: &Entity| e.properties.keys().any(|k| k != "name");
+    // Retired versions by key, and the keys a current mention gives values for: looked up
+    // per mention, so a table of many rows is not compared pair by pair.
+    let mut retired: HashMap<&str, Vec<(usize, FactStatus)>> = HashMap::new();
+    let mut valued_now: HashSet<&str> = HashSet::new();
+    for (i, e) in entities.iter().enumerate() {
+        match e.status {
+            Some(st) => retired.entry(&keys[i]).or_default().push((i, st)),
+            None if valued(e) => {
+                valued_now.insert(&keys[i]);
+            }
+            None => {}
+        }
+    }
     let mut adopt: Vec<(usize, FactStatus, Option<String>)> = Vec::new();
     for (i, e) in entities.iter().enumerate() {
         if e.status.is_some() {
             continue;
         }
-        for (j, r) in entities.iter().enumerate() {
-            let Some(st) = r.status else { continue };
-            if keys[i] != keys[j] {
-                continue;
-            }
+        let key = keys[i].as_str();
+        for &(j, st) in retired.get(key).into_iter().flatten() {
+            let r = &entities[j];
             let shared: Vec<&String> = e
                 .properties
                 .keys()
@@ -458,13 +454,9 @@ pub fn adopt_retired_duplicates(entities: &mut [Entity], key: impl Fn(&Entity) -
             let agrees = !shared.is_empty()
                 && shared
                     .iter()
-                    .all(|k| same_value(&e.properties[*k], &r.properties[*k]));
-            let names_retracted = st == FactStatus::Retracted
-                && !valued(e)
-                && !entities
-                    .iter()
-                    .enumerate()
-                    .any(|(x, o)| x != i && keys[x] == keys[i] && o.status.is_none() && valued(o));
+                    .all(|k| crate::ir::same_value(&e.properties[*k], &r.properties[*k]));
+            let names_retracted =
+                st == FactStatus::Retracted && !valued(e) && !valued_now.contains(key);
             if agrees || names_retracted {
                 adopt.push((i, st, r.retracted_reason.clone()));
                 break;
@@ -489,6 +481,41 @@ pub struct Settled {
 /// marks superseded the relations and entity versions that ended where a newer one of the
 /// same key starts.
 pub fn settle(ir: &mut OntologyIR) -> Settled {
+    for (id, props) in ir
+        .entities
+        .iter()
+        .map(|e| (&e.id, &e.properties))
+        .chain(ir.relations.iter().map(|r| (&r.id, &r.properties)))
+    {
+        let parse = |key: &str| {
+            props.get(key).map(|v| {
+                v.as_str()
+                    .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+            })
+        };
+        let start = parse("recorded_at");
+        let end = parse("superseded_at");
+        let mut warn = |msg: &str| {
+            let warning = format!("{id}: {msg}");
+            if !ir.meta.warnings.contains(&warning) {
+                ir.meta.warnings.push(warning);
+            }
+        };
+        if start == Some(None) {
+            warn("invalid recorded_at");
+        }
+        if end == Some(None) {
+            warn("invalid superseded_at");
+        }
+        if end.is_some() && start.is_none() {
+            warn("missing recorded_at");
+        }
+        if let (Some(Some(a)), Some(Some(b))) = (start, end) {
+            if b <= a {
+                warn("superseded_at must follow recorded_at");
+            }
+        }
+    }
     for e in &mut ir.entities {
         if e.status != Some(FactStatus::Retracted) {
             e.retracted_reason = None;
@@ -522,6 +549,90 @@ pub fn settle(ir: &mut OntologyIR) -> Settled {
     settled
 }
 
+/// What [`keep_current`] left out.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct LeftOut {
+    /// Entities with a `status` (`superseded` or `retracted`).
+    pub entities: usize,
+    /// Relations with a `status`.
+    pub relations: usize,
+    /// Current relations with an end among the entities left out.
+    pub dangling: usize,
+}
+
+impl LeftOut {
+    pub fn total(&self) -> usize {
+        self.entities + self.relations + self.dangling
+    }
+}
+
+/// Keeps only the facts that hold now (`current_only`): drops every entity and relation
+/// with a `status`, then every relation with an end among the dropped entities. A held
+/// relation's end id that named a dropped entity is cleared, as for an end that was never
+/// in `entities`. The rest keep their order. When anything was dropped, the counts go to
+/// `meta.warnings`, so the output's keys stay those of the contract.
+pub fn keep_current(ir: &mut OntologyIR) -> LeftOut {
+    let mut gone: std::collections::HashSet<String> = std::collections::HashSet::new();
+    ir.entities.retain(|e| {
+        if e.status.is_none() {
+            return true;
+        }
+        gone.insert(e.id.clone());
+        false
+    });
+    let mut out = LeftOut {
+        entities: gone.len(),
+        ..Default::default()
+    };
+    // An id a current entity still has (two versions sharing one id) is not gone.
+    for e in &ir.entities {
+        gone.remove(&e.id);
+    }
+    ir.relations.retain(|r| {
+        if r.status.is_some() {
+            out.relations += 1;
+            false
+        } else if gone.contains(&r.source_id) || gone.contains(&r.target_id) {
+            out.dangling += 1;
+            false
+        } else {
+            true
+        }
+    });
+    if !gone.is_empty() {
+        for h in ir.held.iter_mut().filter(|h| h.kind == "relation") {
+            for id in [&mut h.ends.source_id, &mut h.ends.target_id] {
+                if id.as_ref().is_some_and(|i| gone.contains(i)) {
+                    *id = None;
+                }
+            }
+        }
+    }
+    if out.total() > 0 {
+        let note = format!(
+            "current_only: left out {} superseded or retracted entit{}, {} superseded or retracted relation{} and {} relation{} with an end left out",
+            out.entities,
+            if out.entities == 1 { "y" } else { "ies" },
+            out.relations,
+            if out.relations == 1 { "" } else { "s" },
+            out.dangling,
+            if out.dangling == 1 { "" } else { "s" },
+        );
+        if !ir.meta.warnings.contains(&note) {
+            ir.meta.warnings.push(note);
+        }
+    }
+    info!(
+        entities = out.entities,
+        relations = out.relations,
+        dangling = out.dangling,
+        kept_entities = ir.entities.len(),
+        kept_relations = ir.relations.len(),
+        "current_only: superseded and retracted facts left out of the property graph"
+    );
+    out
+}
+
 /// Adds `status` and `retracted_reason` to the entity and relation objects of an
 /// extraction JSON schema ([`OntologySchema::compile_json_schema`]).
 pub fn json_schema_with_status(mut schema: Value) -> Value {
@@ -547,6 +658,66 @@ pub fn json_schema_with_status(mut schema: Value) -> Value {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    /// `keep_current` drops facts with a status and the relations that end at a dropped
+    /// entity, clears a held relation's end id that named one, and keeps the order.
+    #[test]
+    fn keep_current_drops_retired_facts_and_their_edges() {
+        let mut ir: OntologyIR = serde_json::from_value(json!({
+            "meta": {"input_modality": "text", "schema_mode": "strict", "extraction_strategy": "t",
+                     "cache_hit": false, "provider": "t", "model_used": "m", "elapsed_ms": 0},
+            "schema": {"entity_types": [{"name": "O"}, {"name": "C"}], "relation_types": []},
+            "entities": [
+                {"id": "o1", "type": "O"}, {"id": "c1", "type": "C"},
+                {"id": "o2", "type": "O", "status": "retracted", "retracted_reason": "dup"},
+                {"id": "c2", "type": "C"}
+            ],
+            "relations": [
+                {"id": "r1", "type": "BY", "source_id": "o1", "target_id": "c1", "status": "superseded"},
+                {"id": "r2", "type": "BY", "source_id": "o1", "target_id": "c2"},
+                {"id": "r3", "type": "BY", "source_id": "o2", "target_id": "c2"}
+            ],
+            "held": [{"kind": "relation", "type": "BY", "name": "o2 -> c1", "reason": "schema_violation",
+                      "source_id": "o2", "target_id": "c1"}]
+        }))
+        .unwrap();
+        let out = keep_current(&mut ir);
+        assert_eq!(
+            out,
+            LeftOut {
+                entities: 1,
+                relations: 1,
+                dangling: 1
+            }
+        );
+        let ids = |v: Vec<&str>| v.into_iter().map(String::from).collect::<Vec<_>>();
+        assert_eq!(
+            ir.entities.iter().map(|e| e.id.clone()).collect::<Vec<_>>(),
+            ids(vec!["o1", "c1", "c2"])
+        );
+        assert_eq!(
+            ir.relations
+                .iter()
+                .map(|r| r.id.clone())
+                .collect::<Vec<_>>(),
+            ids(vec!["r2"])
+        );
+        assert_eq!(ir.held[0].ends.source_id, None);
+        assert_eq!(ir.held[0].ends.target_id.as_deref(), Some("c1"));
+        assert_eq!(ir.meta.warnings.len(), 1);
+        // Nothing to leave out: no note.
+        let before = ir.meta.warnings.clone();
+        assert_eq!(keep_current(&mut ir).total(), 0);
+        assert_eq!(ir.meta.warnings, before);
+        // HTTP and gRPC take it as `options.current_only`.
+        let o = crate::schema::ExtractionOptions::parse(r#"{"current_only": true}"#).unwrap();
+        assert!(o.current_only);
+        assert!(
+            !crate::schema::ExtractionOptions::parse("{}")
+                .unwrap()
+                .current_only
+        );
+    }
 
     #[test]
     fn spellings_parse_and_current_words_do_not() {

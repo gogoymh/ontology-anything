@@ -152,7 +152,7 @@ async fn new_formats_ods_and_odp_extract_offline_with_locators() {
                         "Core Platform",
                     ],
                     &[
-                        "Hana Kim",
+                        "Naru Sol",
                         "Designer",
                         "Review Console",
                         "TypeScript",
@@ -620,7 +620,7 @@ Approved.\n";
       "messages": [
         {"id": 1, "type": "service", "date": "2026-12-14T08:59:00", "actor": "Alex Chen", "text": ""},
         {"id": 2, "type": "message", "date": "2026-12-14T09:00:00", "from": "Alex Chen", "text": "Build is green."},
-        {"id": 3, "type": "message", "date": "2026-12-14T09:02:00", "from": "Hana Kim", "reply_to_message_id": 2,
+        {"id": 3, "type": "message", "date": "2026-12-14T09:02:00", "from": "Naru Sol", "reply_to_message_id": 2,
          "text": ["Thanks ", {"type": "mention", "text": "@Alex Chen"}, "!"]}
       ]
     }"#;
@@ -635,11 +635,11 @@ Approved.\n";
         .unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0);
     assert_all_provenance_located(&doc);
-    assert!(has_rel(&doc, "REPLIED_TO", "Hana Kim", "Alex Chen"));
+    assert!(has_rel(&doc, "REPLIED_TO", "Naru Sol", "Alex Chen"));
     assert!(has_rel(
         &doc,
         "PARTICIPATES_IN",
-        "Hana Kim",
+        "Naru Sol",
         "Core Engineering"
     ));
     assert!(relations(&doc).iter().any(|r| r["type"] == "MENTIONS"));
@@ -756,7 +756,7 @@ async fn existing_formats_docx_pptx_hwp_hwpx_tables_parse_offline() {
             "Core Platform",
         ],
         &[
-            "Hana Kim",
+            "Naru Sol",
             "Designer",
             "Review Console",
             "TypeScript",
@@ -774,8 +774,8 @@ async fn existing_formats_docx_pptx_hwp_hwpx_tables_parse_offline() {
     let alex = entity(&doc, "Person", "Alex Chen");
     assert_eq!(alex["provenance"][0]["paragraph"], 3);
     assert_eq!(alex["provenance"][0]["section"], "Roster");
-    let hana = entity(&doc, "Person", "Hana Kim");
-    assert_eq!(hana["provenance"][0]["paragraph"], 4);
+    let naru = entity(&doc, "Person", "Naru Sol");
+    assert_eq!(naru["provenance"][0]["paragraph"], 4);
 
     // HWP 5.0 and HWPX multi-row tables
     let hwp = fixtures::hwp5(
@@ -902,7 +902,7 @@ async fn existing_formats_vcard_qp_ics_vtodo_whatsapp_iso_and_kakao_csv() {
     let engine = offline_engine();
 
     // 1. vCard with QUOTED-PRINTABLE Korean name & soft line break.
-    let vcf = "BEGIN:VCARD\r\nVERSION:2.1\r\nFN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=EA=B9=80=\r\n=ED=95=98=EB=82=98\r\nORG;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=EC=95=84=ED=8B=80=EB=9D=BC=EC=8A=A4\r\nEMAIL:hana@atlas.example\r\nEND:VCARD\r\n";
+    let vcf = "BEGIN:VCARD\r\nVERSION:2.1\r\nFN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=EC=86=94=\r\n=EB=82=98=EB=A3=A8\r\nORG;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=EC=95=84=ED=8B=80=EB=9D=BC=EC=8A=A4\r\nEMAIL:naru@atlas.example\r\nEND:VCARD\r\n";
     let doc = engine
         .extract_sync(
             vcf.as_bytes(),
@@ -913,11 +913,11 @@ async fn existing_formats_vcard_qp_ics_vtodo_whatsapp_iso_and_kakao_csv() {
         .await
         .unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0);
-    let _ = entity(&doc, "Person", "김하나");
-    assert!(has_rel(&doc, "WORKS_AT", "김하나", "아틀라스"));
+    let _ = entity(&doc, "Person", "솔나루");
+    assert!(has_rel(&doc, "WORKS_AT", "솔나루", "아틀라스"));
 
     // 2. iCalendar VTODO task extraction.
-    let ics = "BEGIN:VCALENDAR\nX-WR-CALNAME:Sprint 12\nBEGIN:VTODO\nUID:todo-1\nSUMMARY:Ship SQLite reader\nDUE:20261220T180000Z\nSTATUS:IN-PROCESS\nORGANIZER;CN=Alex Chen:mailto:alex@acme.example\nATTENDEE;CN=Hana Kim:mailto:hana@acme.example\nEND:VTODO\nEND:VCALENDAR\n";
+    let ics = "BEGIN:VCALENDAR\nX-WR-CALNAME:Sprint 12\nBEGIN:VTODO\nUID:todo-1\nSUMMARY:Ship SQLite reader\nDUE:20261220T180000Z\nSTATUS:IN-PROCESS\nORGANIZER;CN=Alex Chen:mailto:alex@acme.example\nATTENDEE;CN=Naru Sol:mailto:naru@acme.example\nEND:VTODO\nEND:VCALENDAR\n";
     let doc = engine
         .extract_sync(
             ics.as_bytes(),
@@ -940,11 +940,11 @@ async fn existing_formats_vcard_qp_ics_vtodo_whatsapp_iso_and_kakao_csv() {
         &doc,
         "ASSIGNED_TO",
         "Ship SQLite reader",
-        "Hana Kim"
+        "Naru Sol"
     ));
 
     // 3. WhatsApp ISO YYYY-MM-DD timestamps (previously corrupted to year 2014!).
-    let wa = "[2026-12-14, 09:00:12] Alex Chen: First message\n[2026-12-14, 09:05:30] Hana Kim: Second message\n[2026-12-14, 09:07:00] Alex Chen: Third message\n";
+    let wa = "[2026-12-14, 09:00:12] Alex Chen: First message\n[2026-12-14, 09:05:30] Naru Sol: Second message\n[2026-12-14, 09:07:00] Alex Chen: Third message\n";
     let doc = engine
         .extract_sync(
             wa.as_bytes(),
@@ -961,7 +961,7 @@ async fn existing_formats_vcard_qp_ics_vtodo_whatsapp_iso_and_kakao_csv() {
     assert_eq!(msg["properties"]["timestamp"], "2026-12-14T09:00:12");
 
     // 4. KakaoTalk macOS CSV export (`.csv` sniffed as KakaoTalk automatically).
-    let kakao_csv = "Date,User,Message\n2026-12-14 09:00:00,\"김하나\",\"안녕하세요 @박민수 님\n회의 시작할게요\"\n2026-12-14 09:01:00,\"박민수\",\"네 들어왔습니다!\"\n";
+    let kakao_csv = "Date,User,Message\n2026-12-14 09:00:00,\"솔나루\",\"안녕하세요 @박민수 님\n회의 시작할게요\"\n2026-12-14 09:01:00,\"박민수\",\"네 들어왔습니다!\"\n";
     let doc = engine
         .extract_sync(
             kakao_csv.as_bytes(),
@@ -972,7 +972,7 @@ async fn existing_formats_vcard_qp_ics_vtodo_whatsapp_iso_and_kakao_csv() {
         .await
         .unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0);
-    let _ = entity(&doc, "Person", "김하나");
+    let _ = entity(&doc, "Person", "솔나루");
     let _ = entity(&doc, "Person", "박민수");
     assert!(relations(&doc).iter().any(|r| r["type"] == "MENTIONS"));
 }
@@ -987,7 +987,7 @@ fn existing_formats_xml_toml_folder_walk_and_real_repo_files() {
     .unwrap();
     std::fs::write(
         dir.path().join("team.toml"),
-        "[[members]]\nperson = \"Hana Kim\"\nrole = \"Designer\"\nproject = \"Console\"\nlanguage = \"TypeScript\"\norganization = \"DX\"\n",
+        "[[members]]\nperson = \"Naru Sol\"\nrole = \"Designer\"\nproject = \"Console\"\nlanguage = \"TypeScript\"\norganization = \"DX\"\n",
     )
     .unwrap();
 
@@ -1222,4 +1222,120 @@ fn folder_merge_supports_all_output_formats() {
     assert!(nodes_csv.contains("Priya Natarajan"));
     assert!(rels_csv.contains("WORKS_AT"));
     assert!(rels_csv.contains("ORGANIZES"));
+}
+
+#[test]
+fn sqlite_composite_keys_match_join() {
+    for storage in ["", "WITHOUT ROWID"] {
+        let dir = tempfile::tempdir().unwrap();
+        let db = dir.path().join("inventory.db");
+        let target = if storage.is_empty() {
+            "products(region,sku)"
+        } else {
+            "products"
+        };
+        let sql = format!("PRAGMA page_size=512;
+            CREATE TABLE products(name TEXT,sku INTEGER,region TEXT,detail TEXT,PRIMARY KEY(region,sku)) {storage};
+            CREATE TABLE stocks(name TEXT PRIMARY KEY,r TEXT,s INTEGER, FOREIGN KEY(r,s) REFERENCES {target}) {storage};
+            WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<10)
+            INSERT INTO products SELECT 'Product '||i,i,'west',printf('%02600d',i) FROM n;
+            INSERT INTO stocks SELECT 'Stock '||sku,region,sku FROM products;
+            INSERT INTO stocks VALUES ('Unknown','west',999),('Null','west',NULL);
+            SELECT stocks.name, products.name FROM stocks JOIN products ON r=region AND s=sku;");
+        let oracle = Command::new("sqlite3").arg(&db).arg(sql).output().unwrap();
+        assert!(oracle.status.success(), "{:?}", oracle.stderr);
+        let extract_partial = || -> Value {
+            let out = cli_out(&["extract", db.to_str().unwrap(), "--offline"]);
+            assert_eq!(
+                out.status.code(),
+                Some(3),
+                "{}",
+                String::from_utf8_lossy(&out.stderr)
+            );
+            serde_json::from_slice(&out.stdout).unwrap()
+        };
+        let doc = extract_partial();
+        assert_eq!(doc["meta"]["ai_calls"], 0);
+        let pairs = String::from_utf8(oracle.stdout).unwrap();
+        assert_eq!(pairs.lines().count(), 10);
+        assert_eq!(relations(&doc).len(), 10);
+        for pair in pairs.lines() {
+            let (src, dst) = pair.split_once('|').unwrap();
+            let stock = entity(&doc, "Stock", src);
+            let product = entity(&doc, "Product", dst);
+            assert_eq!(product["properties"]["detail"].as_str().unwrap().len(), 500);
+            let edge = relations(&doc)
+                .iter()
+                .find(|r| r["source_id"] == stock["id"] && r["target_id"] == product["id"])
+                .unwrap();
+            for (obj, table) in [(stock, "stocks"), (product, "products"), (edge, "stocks")] {
+                let cite = &obj["provenance"][0];
+                assert_eq!(cite["sheet"], table);
+                assert_eq!(cite["file"], "inventory.db");
+                if storage.is_empty() {
+                    assert!(cite["line"].is_number());
+                } else {
+                    assert!(cite["pointer"]
+                        .as_str()
+                        .unwrap()
+                        .contains(if table == "stocks" { src } else { "west" }));
+                }
+            }
+        }
+        let warnings = doc["meta"]["warnings"].to_string();
+        assert!(
+            warnings.contains("stocks(r, s) -> products(region, sku)")
+                && warnings.contains("(1 affected)"),
+            "{warnings}"
+        );
+        // Remove the last page. Other pages and their provenance remain readable.
+        let size = std::fs::metadata(&db).unwrap().len();
+        std::fs::OpenOptions::new()
+            .write(true)
+            .open(&db)
+            .unwrap()
+            .set_len(size - 512)
+            .unwrap();
+        let partial = extract_partial();
+        assert!(partial["meta"]["warnings"]
+            .to_string()
+            .contains("incomplete"));
+        assert!(!entities(&partial).is_empty());
+    }
+}
+
+#[test]
+fn sqlite_warns_for_unresolved_declared_keys() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("unresolved.sqlite");
+    let status = Command::new("sqlite3")
+        .arg(&db)
+        .arg(
+            "
+        CREATE TABLE parents(code TEXT, label TEXT COLLATE NOCASE);
+        INSERT INTO parents VALUES ('same','one'),('same','two');
+        CREATE TABLE children(name TEXT, code TEXT REFERENCES parents(code),
+            label TEXT REFERENCES parents(label), missing INTEGER REFERENCES absent(id));
+        INSERT INTO children VALUES ('First','same','ONE',1),('Second','same','two',2);",
+        )
+        .status()
+        .unwrap();
+    assert!(status.success());
+    let out = cli_out(&["extract", db.to_str().unwrap(), "--offline"]);
+    assert_eq!(out.status.code(), Some(3));
+    let doc: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert!(relations(&doc).is_empty());
+    let warnings = doc["meta"]["warnings"].as_array().unwrap();
+    for constraint in [
+        "children(code) -> parents(code): ambiguous target",
+        "children(label) -> parents(label)",
+        "children(missing) -> absent(id)",
+    ] {
+        assert!(
+            warnings.iter().any(|w| w
+                .as_str()
+                .is_some_and(|s| s.contains(constraint) && s.contains("(2 affected)"))),
+            "{warnings:?}"
+        );
+    }
 }

@@ -68,8 +68,8 @@ fn offline_yaml_with_one_record_is_a_table_like_json() {
 
 #[test]
 fn offline_single_column_csv_lists_entities() {
-    let names = offline_names("people.csv", "person\nAlex Chen\nHana Kim\n");
-    assert_eq!(names, ["Alex Chen", "Hana Kim"]);
+    let names = offline_names("people.csv", "person\nAlex Chen\nNaru Sol\n");
+    assert_eq!(names, ["Alex Chen", "Naru Sol"]);
     // Prose without a CSV type is still not mistaken for a one-column table.
     assert!(structured::parse_csv("Alex leads the team.\nHana designs it.\n").is_none());
 }
@@ -158,4 +158,51 @@ async fn http_answers_400_bad_request_for_a_misspelled_option() {
         assert_eq!(v["error"]["code"], "BAD_REQUEST", "{uri}");
         assert!(v["error"]["message"].as_str().unwrap().contains("`schema`"));
     }
+}
+
+#[test]
+fn offline_bibtex_with_multilingual_authors_reads_every_person() {
+    // `extract refs.bib --offline` printed `internal error: preprocess task panicked`
+    // on these and lost the whole file (OA-203).
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("refs.bib");
+    std::fs::write(
+        &path,
+        "@article{k, author={김, 민수 and 이, 영희}, title={한국어 제목 🎉}}\n\
+         @article{j, author={田中, 太郎}, title={日本語のタイトル}}\n\
+         @article{d, author={Müller, Jürgen and Ñúñez, José}, title={Über Zürich}}\n",
+    )
+    .unwrap();
+    let out = extract(&path, &["--offline"]);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let doc: Value = serde_json::from_slice(&out.stdout).unwrap();
+    let people: Vec<&str> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["type"] == "Person")
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
+    for name in [
+        "민수 김",
+        "영희 이",
+        "太郎 田中",
+        "Jürgen Müller",
+        "José Ñúñez",
+    ] {
+        assert!(people.contains(&name), "missing {name}: {people:?}");
+    }
+    let titles: Vec<&str> = doc["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["type"] == "Publication")
+        .filter_map(|e| e["properties"]["name"].as_str())
+        .collect();
+    assert_eq!(titles.len(), 3, "{titles:?}");
+    assert!(titles.contains(&"한국어 제목 🎉"), "{titles:?}");
 }

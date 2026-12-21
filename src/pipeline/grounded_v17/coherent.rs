@@ -292,6 +292,7 @@ pub fn split_country_demonym_aliases(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(sidx).cloned();
         let new_ent = Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -352,6 +353,7 @@ pub fn split_country_demonym_aliases(
                     p.chunk_id = Some(0);
                     p.evidence = raw_sents.get(ev_sent).cloned();
                     cloned_rels.push(Relation {
+                        roles: Default::default(),
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -531,6 +533,7 @@ pub fn is_nested_same_type(
         serde_json::Value::String(cand_name.to_string()),
     );
     let probe = Entity {
+        typed_by_source: false,
         lineage: Default::default(),
         status: None,
         retracted_reason: None,
@@ -624,6 +627,7 @@ pub fn build_coherent_relations(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(sidx).cloned();
         out.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -656,6 +660,7 @@ mod tests {
             serde_json::Value::String("Russian skeleton team".to_string()),
         );
         let org = Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -691,6 +696,13 @@ mod tests {
         );
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -712,6 +724,7 @@ mod tests {
             source: SourceMetadata::default(),
             schema: OntologySchema::default(),
             entities: vec![Entity {
+                typed_by_source: false,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,

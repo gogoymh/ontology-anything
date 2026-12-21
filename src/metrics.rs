@@ -17,6 +17,8 @@ pub struct EngineMetrics {
     pub jobs_failed: AtomicU64,
     pub jobs_cancelled: AtomicU64,
     pub jobs_rejected: AtomicU64,
+    /// Panics caught by the engine's guards and answered as `ENGINE_PANIC` errors.
+    pub panics_caught: AtomicU64,
     pub total_latency_ms: AtomicU64,
     pub evidence_verified_total: AtomicU64,
     /// Indexed like `HeldReason::ALL`.
@@ -185,6 +187,7 @@ impl EngineMetrics {
         let jobs_fail = self.jobs_failed.load(Ordering::Relaxed);
         let jobs_cancel = self.jobs_cancelled.load(Ordering::Relaxed);
         let jobs_reject = self.jobs_rejected.load(Ordering::Relaxed);
+        let panics = self.panics_caught.load(Ordering::Relaxed);
         let lat_ms = self.total_latency_ms.load(Ordering::Relaxed);
 
         format!(
@@ -227,11 +230,38 @@ impl EngineMetrics {
              # HELP ontology_jobs_rejected_total Total async jobs rejected due to queue capacity\n\
              # TYPE ontology_jobs_rejected_total counter\n\
              ontology_jobs_rejected_total {jobs_reject}\n\
+             # HELP ontology_panics_caught_total Panics caught and answered as ENGINE_PANIC errors\n\
+             # TYPE ontology_panics_caught_total counter\n\
+             ontology_panics_caught_total {panics}\n\
              # HELP ontology_request_latency_ms_sum Cumulative request latency in milliseconds\n\
              # TYPE ontology_request_latency_ms_sum counter\n\
              ontology_request_latency_ms_sum {lat_ms}\n\
              {grounded}",
             grounded = self.render_grounded()
         )
+    }
+}
+
+/// Peak resident memory of this process so far, in bytes (0 where the platform does not
+/// say). Logged with each extraction's stage times so memory regressions show in logs.
+pub fn peak_rss_bytes() -> u64 {
+    #[cfg(unix)]
+    {
+        // SAFETY: getrusage writes into a zeroed, correctly sized struct.
+        let ru = unsafe {
+            let mut ru: libc::rusage = std::mem::zeroed();
+            libc::getrusage(libc::RUSAGE_SELF, &mut ru);
+            ru
+        };
+        let v = ru.ru_maxrss.max(0) as u64;
+        if cfg!(target_os = "macos") {
+            v
+        } else {
+            v * 1024
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        0
     }
 }

@@ -17,10 +17,13 @@ Tests never touch the network: they use mock providers and recorded model respon
 
 ```bash
 cargo fmt --all                 # CI fails on any rustfmt difference
-scripts/check_ci.sh             # runs fmt --check and both CI clippy commands
-cargo test --locked
-cargo run --release --bin ontology_bench -- --accuracy --efficiency --check   # if you touched src/pipeline
+scripts/check_ci.sh             # every required CI check: fmt, both clippy runs, tests, CLI smoke, benchmark gates
 ```
+
+`scripts/check_ci.sh` is the merge gate too: Preconquer runs it before a mission merges
+(`.preconquer/merge-check.sh`) and again on the merged tree (`.preconquer/merged-check.sh`),
+so a change that would fail CI does not reach main. `tests/ci_gate.rs` fails when
+`.github/workflows/ci.yml` gains a cargo command the script does not run.
 
 To run `scripts/check_ci.sh` automatically before every push:
 
@@ -29,8 +32,8 @@ git config core.hooksPath .githooks
 ```
 
 The benchmark replays real model answers, so it costs nothing. If your change moves a
-score, say by how much in the pull request and update the tables in `README.md` and
-`docs/benchmark-results.md`.
+score, say by how much in the pull request and update the tables in `docs/benchmarks.md`,
+`docs/benchmark-results.md` and, for the default strategy, the summary in `README.md`.
 
 ## Where things go
 

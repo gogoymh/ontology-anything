@@ -15,6 +15,7 @@ pub mod compact;
 pub mod csv;
 pub mod dedupe;
 pub mod structured;
+pub mod table_shape;
 pub mod verify;
 
 use async_trait::async_trait;
@@ -610,7 +611,7 @@ fn provenance_for(
         start_ms: loc.start_ms,
         end_ms: loc.end_ms,
         evidence: Some(cu.units[unit].text.clone()),
-        bbox: loc.bbox,
+        bbox: loc.bbox.map(Box::new),
         verified: Some(true),
         doc: Default::default(),
     }
@@ -1270,7 +1271,7 @@ impl ExtractionStrategy for GroundedV2Strategy {
                 })
             })
             .collect();
-        let source = SourceMetadata { blake3: Default::default(), tags: Default::default(),
+        let source = SourceMetadata { original: None, blake3: Default::default(), tags: Default::default(),
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
             kind: input.modality.as_str().to_string(),
             uri: options.source_uri.clone(),
@@ -1287,6 +1288,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
         };
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -1373,7 +1381,7 @@ impl GroundedV2Strategy {
         let mut mappings: Vec<structured::HeaderMapping> = parsed
             .tables
             .iter()
-            .map(|t| structured::deterministic_mapping(&t.headers, schema))
+            .map(|t| structured::deterministic_mapping_table(t, schema))
             .collect();
         // One mapping call for every unresolved column / ambiguous pair in the document.
         let mut ask = String::new();
@@ -2523,6 +2531,7 @@ fn resolve(
                 None => {
                     index.insert((tid, s, d), relations.len());
                     relations.push(Relation {
+                        roles: Default::default(),
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -2597,6 +2606,9 @@ fn resolve(
             );
         }
         entities.push(Entity {
+            typed_by_source: members
+                .iter()
+                .any(|&i| st.ents[i].route == Route::Deterministic),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

@@ -24,6 +24,8 @@ pub struct Cell {
 pub struct Table {
     pub headers: Vec<String>,
     pub rows: Vec<Vec<Option<Cell>>>,
+    /// Sub-header rows merged into `headers` (a header written over two or three rows).
+    pub header_rows: usize,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,6 +43,10 @@ pub struct ParsedStructured {
     pub tables: Vec<Table>,
     /// Char ranges of free text outside tables (Markdown prose), for the text route.
     pub prose: Vec<(usize, usize)>,
+    /// Values of JSON and YAML rows whose text was not found in the source (a number
+    /// written `1e3`, a string written with an escape such as `\u002d`): no cell holds
+    /// them, so [`table_warning`] counts them.
+    pub unlocated: usize,
 }
 
 /// Detects tabular content by MIME first, then by shape.
@@ -62,6 +68,14 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
             }
         }
     }
+    // Lines most of which are JSON objects, some broken or cut off, are JSON Lines: never
+    // cut on commas as a CSV guess would.
+    if (mime.contains("ndjson") || mime.contains("jsonl") || trimmed.starts_with('{'))
+        && jsonl_lines(text).is_some_and(|l| l.skipped > 0)
+    {
+        tracing::debug!("JSON Lines with broken lines not read as a table; no CSV guess");
+        return None;
+    }
     if mime.contains("yaml")
         || mime.contains("yml")
         || trimmed.starts_with("---\n")
@@ -77,6 +91,7 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
                 kind: StructuredKind::Csv,
                 tables: vec![t],
                 prose: vec![],
+                unlocated: 0,
             });
         }
     }
@@ -89,6 +104,7 @@ pub fn detect_and_parse(text: &str, mime: &str) -> Option<ParsedStructured> {
                 kind: StructuredKind::Csv,
                 tables: vec![t],
                 prose: vec![],
+                unlocated: 0,
             });
         }
     }
@@ -165,10 +181,36 @@ pub fn parse_csv(text: &str) -> Option<Table> {
 /// that a table cell cannot hold. `None` when `text` is no such table or was read as
 /// written.
 pub fn table_warning(text: &str, mime: &str) -> Option<String> {
-    match (csv_warning(text, mime), nested_warning(text, mime)) {
-        (Some(a), Some(b)) => Some(format!("{a}; {b}")),
-        (a, b) => a.or(b),
+    let parts: Vec<String> = [
+        jsonl_warning(text, mime),
+        csv_warning(text, mime),
+        nested_warning(text, mime),
+        unlocated_warning(text, mime),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    (!parts.is_empty()).then(|| parts.join("; "))
+}
+
+/// JSON Lines read as a table with broken or cut-off lines skipped: how many and which
+/// (the first [`MAX_SKIPPED_NAMED`] line numbers), never their text.
+fn jsonl_warning(text: &str, mime: &str) -> Option<String> {
+    if detect_and_parse(text, mime)?.kind != StructuredKind::Jsonl {
+        return None;
     }
+    let l = jsonl_lines(text)?;
+    if l.skipped == 0 {
+        return None;
+    }
+    let s = if l.skipped == 1 { "" } else { "s" };
+    let named: Vec<String> = l.skipped_lines.iter().map(usize::to_string).collect();
+    let more = if l.skipped > named.len() { ", ..." } else { "" };
+    Some(format!(
+        "jsonl: {} broken or cut-off line{s} skipped (line{s} {}{more}); the other lines were read",
+        l.skipped,
+        named.join(", ")
+    ))
 }
 
 /// The CSV/TSV part of [`table_warning`]: rows and headers repaired, as counts.
@@ -186,6 +228,17 @@ pub fn csv_warning(text: &str, mime: &str) -> Option<String> {
     let is_csv = !looks_like_prose(text, &table)
         && detect_and_parse(text, mime).is_some_and(|p| p.kind == StructuredKind::Csv);
     is_csv.then_some(warning)
+}
+
+/// JSON and YAML values that no cell holds because their text was not found as read.
+fn unlocated_warning(text: &str, mime: &str) -> Option<String> {
+    let n = detect_and_parse(text, mime)?.unlocated;
+    (n > 0).then(|| {
+        format!(
+            "table: {n} value{} not read: written with an escape or in another number form, so no source position was found",
+            if n == 1 { "" } else { "s" }
+        )
+    })
 }
 
 /// Counts, per dotted path, the arrays inside table rows and the nested values beside the
@@ -236,8 +289,8 @@ fn nested_warning(text: &str, mime: &str) -> Option<String> {
         StructuredKind::Json => root(serde_json::from_str(text).ok()?, &mut lost),
         StructuredKind::Yaml => root(serde_yaml::from_str(text).ok()?, &mut lost),
         StructuredKind::Jsonl => {
-            for line in text.lines().filter(|l| !l.trim().is_empty()) {
-                rows_in("", &serde_json::from_str::<Value>(line).ok()?, &mut lost);
+            for (v, _) in jsonl_lines(text)?.items {
+                rows_in("", &v, &mut lost);
             }
         }
         _ => return None,
@@ -316,6 +369,7 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
     let root: Value = serde_json::from_str(text).ok()?;
     let chars: Vec<char> = text.chars().collect();
     let mut tables = Vec::new();
+    let unlocated = std::cell::Cell::new(0usize);
 
     let build =
         |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
@@ -375,12 +429,18 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
                             char_start: a,
                             char_end: b,
                         });
+                    } else if !s.trim().is_empty() {
+                        unlocated.set(unlocated.get() + 1);
                     }
                 }
                 *cursor = row_end;
                 rows.push(row);
             }
-            Some(Table { headers, rows })
+            Some(Table {
+                headers,
+                rows,
+                header_rows: 0,
+            })
         };
 
     let mut cursor = 0usize;
@@ -396,8 +456,14 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
                 .filter(|(_, v)| scalar_text(v).is_some())
                 .map(|(k, v)| (k.clone(), v.clone()))
                 .collect();
-            for (_, v) in map.iter() {
+            // serde_json walks keys sorted, not in the order they are written: each
+            // array is read from where its own key is written, so a sibling array written
+            // later (`customers` after `orders`) does not leave the cursor past the rows
+            // of one written earlier.
+            let keys = top_key_offsets(&chars, KeyStyle::Json);
+            for (k, v) in map.iter() {
                 if let Value::Array(items) = v {
+                    cursor = keys.get(k.as_str()).copied().unwrap_or(0);
                     if let Some(t) = build(&context, items, &mut cursor) {
                         tables.push(t);
                     }
@@ -415,23 +481,68 @@ pub fn parse_json(text: &str) -> Option<ParsedStructured> {
         kind: StructuredKind::Json,
         tables,
         prose: vec![],
+        unlocated: unlocated.get(),
     })
 }
 
-/// Parses newline-delimited JSON (JSONL / NDJSON): one JSON object per non-empty line.
-pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
+/// Line numbers of skipped JSON Lines named in a warning.
+const MAX_SKIPPED_NAMED: usize = 10;
+
+/// The objects of a JSON Lines text, each with the char offset of its line.
+struct JsonlLines {
+    items: Vec<(Value, usize)>,
+    /// Non-empty lines that are not a JSON object (broken, or cut off while written).
+    skipped: usize,
+    skipped_lines: Vec<usize>,
+}
+
+/// Reads JSON Lines, skipping lines that are not a JSON object. `None` unless most
+/// non-empty lines are objects.
+fn jsonl_lines(text: &str) -> Option<JsonlLines> {
     let mut items = Vec::new();
-    for line in text.lines() {
+    let mut skipped = 0usize;
+    let mut skipped_lines = Vec::new();
+    let mut chars_at = 0usize;
+    for (n, line) in text.split_inclusive('\n').enumerate() {
+        let start = chars_at;
+        chars_at += line.chars().count();
         let t = line.trim();
         if t.is_empty() {
             continue;
         }
-        let v: Value = serde_json::from_str(t).ok()?;
-        if !v.is_object() {
-            return None;
+        match serde_json::from_str::<Value>(t) {
+            Ok(v) if v.is_object() => items.push((v, start)),
+            _ => {
+                skipped += 1;
+                if skipped_lines.len() < MAX_SKIPPED_NAMED {
+                    skipped_lines.push(n + 1);
+                }
+            }
         }
-        items.push(v);
     }
+    if items.is_empty() || items.len() <= skipped {
+        return None;
+    }
+    if skipped > 0 {
+        tracing::debug!(
+            lines_read = items.len(),
+            skipped,
+            "JSON Lines table: broken or cut-off lines skipped"
+        );
+    }
+    Some(JsonlLines {
+        items,
+        skipped,
+        skipped_lines,
+    })
+}
+
+/// Parses newline-delimited JSON (JSONL / NDJSON): one JSON object per non-empty line.
+/// Broken or cut-off lines are skipped when most lines read ([`table_warning`] says so).
+pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
+    let lines = jsonl_lines(text)?;
+    let repaired = lines.skipped > 0;
+    let (items, line_starts): (Vec<Value>, Vec<usize>) = lines.items.into_iter().unzip();
     if items.len() < 2 {
         return None;
     }
@@ -456,7 +567,11 @@ pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
     }
     let mut cursor = 0usize;
     let mut rows = Vec::with_capacity(items.len());
-    for it in &items {
+    for (it, &line_start) in items.iter().zip(&line_starts) {
+        // A skipped line's text is never quoted for the next row's values.
+        if repaired {
+            cursor = cursor.max(line_start);
+        }
         let mut row: Vec<Option<Cell>> = vec![None; headers.len()];
         let mut row_end = cursor;
         let mut leaves = Vec::new();
@@ -479,9 +594,80 @@ pub fn parse_jsonl(text: &str) -> Option<ParsedStructured> {
     }
     Some(ParsedStructured {
         kind: StructuredKind::Jsonl,
-        tables: vec![Table { headers, rows }],
+        unlocated: 0,
+        tables: vec![Table {
+            headers,
+            rows,
+            header_rows: 0,
+        }],
         prose: vec![],
     })
+}
+
+#[derive(Clone, Copy)]
+enum KeyStyle {
+    Json,
+    Yaml,
+}
+
+/// Char offset just after each key of the top-level mapping (where it is first written).
+/// JSON keys are found by a scan that skips strings and nested values; YAML keys are the
+/// unindented `key:` lines.
+fn top_key_offsets(chars: &[char], style: KeyStyle) -> std::collections::HashMap<String, usize> {
+    let mut out = std::collections::HashMap::new();
+    match style {
+        KeyStyle::Json => {
+            let (mut depth, mut i) = (0usize, 0usize);
+            while i < chars.len() {
+                match chars[i] {
+                    '{' | '[' => depth += 1,
+                    '}' | ']' => depth = depth.saturating_sub(1),
+                    '"' => {
+                        let start = i;
+                        i += 1;
+                        while i < chars.len() && chars[i] != '"' {
+                            if chars[i] == '\\' {
+                                i += 1;
+                            }
+                            i += 1;
+                        }
+                        if depth == 1 {
+                            let quoted: String =
+                                chars[start..(i + 1).min(chars.len())].iter().collect();
+                            let mut j = i + 1;
+                            while j < chars.len() && chars[j].is_whitespace() {
+                                j += 1;
+                            }
+                            if chars.get(j) == Some(&':') {
+                                if let Ok(k) = serde_json::from_str::<String>(&quoted) {
+                                    out.entry(k).or_insert(j + 1);
+                                }
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+                i += 1;
+            }
+        }
+        KeyStyle::Yaml => {
+            let mut at = 0usize;
+            let text: String = chars.iter().collect();
+            for line in text.split('\n') {
+                let n = line.chars().count();
+                let first = line.chars().next();
+                if !matches!(first, None | Some(' ' | '\t' | '-' | '#' | '%')) {
+                    if let Some((k, _)) = line.split_once(':') {
+                        let after = at + k.chars().count() + 1;
+                        let k = k.trim().trim_matches(|c| c == '"' || c == '\'');
+                        out.entry(k.to_string()).or_insert(after);
+                    }
+                }
+                at += n + 1;
+            }
+        }
+    }
+    out
 }
 
 fn locate_raw(chars: &[char], needle: &str, from: usize) -> Option<(usize, usize)> {
@@ -504,6 +690,7 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
     let root: Value = serde_yaml::from_str(text).ok()?;
     let chars: Vec<char> = text.chars().collect();
     let mut tables = Vec::new();
+    let unlocated = std::cell::Cell::new(0usize);
 
     let build =
         |context: &[(String, Value)], items: &[Value], cursor: &mut usize| -> Option<Table> {
@@ -526,9 +713,6 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
             };
             let ctx_n = context.len();
             headers[ctx_n..].sort_by_key(|k| first_at(k));
-            if headers.len() < 2 {
-                return None;
-            }
             let ctx_cells: Vec<Option<Cell>> = context
                 .iter()
                 .map(|(_, v)| {
@@ -561,18 +745,24 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
                             char_start: a,
                             char_end: b,
                         });
+                    } else if !s.trim().is_empty() {
+                        unlocated.set(unlocated.get() + 1);
                     }
                 }
                 *cursor = row_end;
                 rows.push(row);
             }
-            Some(Table { headers, rows })
+            Some(Table {
+                headers,
+                rows,
+                header_rows: 0,
+            })
         };
 
     let mut cursor = 0usize;
     match &root {
         Value::Array(items) => {
-            if let Some(t) = build(&[], items, &mut cursor) {
+            if let Some(t) = build(&[], items, &mut cursor).filter(|t| t.headers.len() >= 2) {
                 tables.push(t);
             }
         }
@@ -582,12 +772,20 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
                 .filter(|(_, v)| scalar_text(v).is_some())
                 .map(|(k, v)| (k.clone(), v.clone()))
                 .collect();
-            for (_, v) in map.iter() {
+            // As in JSON: each array is read from where its own key is written.
+            let keys = top_key_offsets(&chars, KeyStyle::Yaml);
+            for (k, v) in map.iter() {
                 if let Value::Array(items) = v {
+                    cursor = keys.get(k.as_str()).copied().unwrap_or(0);
                     if let Some(t) = build(&context, items, &mut cursor) {
                         tables.push(t);
                     }
                 }
+            }
+            // A one-column array is a table only beside a wider one (`customers: [{email: ..}]`
+            // next to `orders`), so its rows are not lost.
+            if tables.iter().all(|t: &Table| t.headers.len() < 2) {
+                tables.clear();
             }
             // A single record (`name: ...\nrole: ...`) is a one-row table, as in JSON.
             if tables.is_empty() && context.len() >= 2 {
@@ -602,6 +800,7 @@ pub fn parse_yaml(text: &str) -> Option<ParsedStructured> {
         kind: StructuredKind::Yaml,
         tables,
         prose: vec![],
+        unlocated: unlocated.get(),
     })
 }
 
@@ -630,10 +829,7 @@ fn flatten_values(prefix: &str, v: &Value, out: &mut Vec<(String, String, bool)>
 // ---------------------------------------------------------------------------
 
 fn is_separator_row(line: &str) -> bool {
-    let t = line.trim();
-    t.starts_with('|')
-        && t.contains('-')
-        && t.chars().all(|c| matches!(c, '|' | '-' | ':' | ' ' | '\t'))
+    text_tables::is_markdown_separator(line)
 }
 
 fn split_md_row(line: &str, line_start: usize) -> Vec<Cell> {
@@ -666,73 +862,189 @@ fn is_heading_line(l: &str) -> bool {
     (1..=6).contains(&hashes) && t[hashes..].chars().next().is_none_or(char::is_whitespace)
 }
 
-pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
-    let mut lines: Vec<(usize, &str)> = Vec::new();
-    let mut offset = 0usize;
-    for l in text.split('\n') {
-        lines.push((offset, l));
-        offset += l.chars().count() + 1;
+/// True when some line of `text` is a pipe table's separator row (`| --- | --- |`): a
+/// cheap test, with no parsing, that the text may hold a Markdown table.
+pub fn has_separator_row(text: &str) -> bool {
+    text.contains('|') && text.lines().any(is_separator_row)
+}
+
+/// A cheap test that `text` may hold a table [`markdown_table_blocks`] reads: a Markdown
+/// separator row, or a text table's rule, border or aligned columns
+/// ([`text_tables::may_hold`]).
+pub fn may_hold_table(text: &str) -> bool {
+    has_separator_row(text) || text_tables::may_hold(text)
+}
+
+/// The text of a heading line without its `#` marks: `## Staff ##` -> `Staff`.
+fn heading_text(l: &str) -> &str {
+    l.trim()
+        .trim_start_matches('#')
+        .trim_end_matches('#')
+        .trim()
+}
+
+/// One table of a text, as [`parse_markdown`] reads it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TableBlock {
+    /// Char range from the table's first line start (a top border included) to the last
+    /// line's end.
+    pub start: usize,
+    pub end: usize,
+    /// 0-based line of the table's first line.
+    pub line: usize,
+    /// The heading right above the table (blank lines aside), e.g. an HTML `<caption>`.
+    pub title: Option<String>,
+    /// The last heading anywhere above the table: the section it sits in.
+    pub section: Option<String>,
+}
+
+/// The tables of a text with the prose around them: what [`parse_markdown`] and
+/// [`markdown_table_blocks`] share.
+struct Scanned {
+    tables: Vec<(text_tables::TextTable, TableBlock)>,
+    prose: Vec<(usize, usize)>,
+}
+
+/// Reads the tables of `text` ([`text_tables::find`]: Markdown pipe tables and text tables
+/// of every shape) and the prose ranges outside them. A run of lines that are only `#`
+/// headings (a table's title) holds no facts, so it is not prose; neither are the
+/// prompts and footers a database shell prints around its tables. An offline run of a
+/// titled table, or of a pasted `mysql>` session, then needs no model.
+///
+/// With `in_prose` false, text tables count only when no prose lies beside them (a pasted
+/// `mysql>` session, a `.rst` table file): a model that reads a document's prose then
+/// reads it as it always has, text tables included. The offline carving of a document's
+/// tables ([`markdown_table_blocks`]) passes true.
+fn scan(text: &str, in_prose: bool) -> Scanned {
+    let lines = text_tables::split_lines(text);
+    let found = text_tables::find(&lines);
+    let s = scan_lines(text, &lines, found.clone());
+    if in_prose
+        || s.prose.is_empty()
+        || found
+            .iter()
+            .all(|t| t.kind == text_tables::TextTableKind::Markdown)
+    {
+        return s;
     }
-    let mut tables = Vec::new();
+    tracing::debug!(
+        tables = found.len(),
+        "text tables beside prose left to the prose reader; Markdown pipe tables only"
+    );
+    let markdown = found
+        .into_iter()
+        .filter(|t| t.kind == text_tables::TextTableKind::Markdown)
+        .collect();
+    scan_lines(text, &lines, markdown)
+}
+
+fn scan_lines(
+    text: &str,
+    lines: &[text_tables::Line<'_>],
+    found: Vec<text_tables::TextTable>,
+) -> Scanned {
+    let chrome = text_tables::chrome_lines(lines, &found);
+    let total = text.chars().count();
+    let mut tables = Vec::with_capacity(found.len());
     let mut prose = Vec::new();
     let mut prose_start: Option<usize> = None;
-    // A run of lines that are only `#` headings (a table's title) holds no facts, so it
-    // is not prose: an offline run with a titled table then needs no model.
     let mut prose_has_text = false;
+    let mut above: Option<&str> = None;
+    let mut section: Option<&str> = None;
+    let mut next = found.into_iter().peekable();
     let mut i = 0usize;
     while i < lines.len() {
-        let (off, l) = lines[i];
-        let is_table = l.trim_start().starts_with('|')
-            && i + 1 < lines.len()
-            && is_separator_row(lines[i + 1].1);
-        if is_table {
+        let l = lines[i];
+        if let Some(t) = next.next_if(|t| t.first == i) {
             if let Some(ps) = prose_start.take().filter(|_| prose_has_text) {
-                prose.push((ps, off));
+                prose.push((ps, l.off));
             }
             prose_has_text = false;
-            let lead = l.chars().take_while(|c| c.is_whitespace()).count();
-            let headers: Vec<String> = split_md_row(l.trim_start(), off + lead)
-                .into_iter()
-                .map(|c| c.value)
-                .collect();
-            let mut rows = Vec::new();
-            let mut j = i + 2;
-            while j < lines.len() && lines[j].1.trim_start().starts_with('|') {
-                let (ro, rl) = lines[j];
-                let lead = rl.chars().take_while(|c| c.is_whitespace()).count();
-                let mut cells: Vec<Option<Cell>> = split_md_row(rl.trim_start(), ro + lead)
-                    .into_iter()
-                    .map(|c| (!c.value.is_empty()).then_some(c))
-                    .collect();
-                cells.resize(headers.len(), None);
-                rows.push(cells);
-                j += 1;
+            let last = lines[t.last];
+            let block = TableBlock {
+                start: l.off,
+                end: last.off + last.text.trim_end().chars().count(),
+                line: i,
+                title: above.map(str::to_string),
+                section: section.map(str::to_string),
+            };
+            above = None;
+            i = t.last + 1;
+            if t.usable() {
+                tables.push((t, block));
             }
-            if headers.len() >= 2 && !rows.is_empty() {
-                tables.push(Table { headers, rows });
-            }
-            i = j;
             continue;
         }
-        if !l.trim().is_empty() {
-            prose_start.get_or_insert(off);
-            prose_has_text |= !is_heading_line(l);
+        if !l.text.trim().is_empty() && chrome.binary_search(&i).is_err() {
+            prose_start.get_or_insert(l.off);
+            if is_heading_line(l.text) {
+                let h = heading_text(l.text);
+                if !h.is_empty() {
+                    above = Some(h);
+                    section = Some(h);
+                }
+            } else {
+                prose_has_text = true;
+                above = None;
+            }
         }
         i += 1;
     }
     if let Some(ps) = prose_start.filter(|_| prose_has_text) {
-        prose.push((ps, text.chars().count()));
+        prose.push((ps, total));
     }
+    if !chrome.is_empty() {
+        tracing::debug!(
+            lines = chrome.len(),
+            "database shell prompts and footers around text tables skipped"
+        );
+    }
+    Scanned { tables, prose }
+}
+
+/// The tables of a text in which prose and tables mix (a document converted to text:
+/// HTML, DOCX, PDF, PPTX, HWP, ODT, RTF; an e-mail body; a terminal session), and how
+/// many chars of prose lie outside them, counted as [`parse_markdown`] counts its `prose`
+/// ranges. A table is what [`parse_markdown`] reads as one: a Markdown pipe table or a
+/// text table ([`text_tables`]).
+pub fn markdown_table_blocks(text: &str) -> (Vec<TableBlock>, usize) {
+    let s = scan(text, true);
+    let prose = s.prose.iter().map(|(a, b)| b - a).sum();
+    (s.tables.into_iter().map(|(_, b)| b).collect(), prose)
+}
+
+/// The tables of a text, Markdown pipe tables and text tables alike, with the prose
+/// ranges outside them; `None` when it holds no table. Text tables beside prose are left
+/// in the prose (see [`scan`]); [`markdown_table_blocks`] carves them out offline.
+pub fn parse_markdown(text: &str) -> Option<ParsedStructured> {
+    let s = scan(text, false);
+    let tables: Vec<Table> = s
+        .tables
+        .into_iter()
+        .map(|(t, _)| {
+            let (mut headers, mut rows) = (t.headers, t.rows);
+            let header_rows = csv::merge_header_rows(&mut headers, &mut rows);
+            Table {
+                headers,
+                rows,
+                header_rows,
+            }
+        })
+        .collect();
     (!tables.is_empty()).then_some(ParsedStructured {
         kind: StructuredKind::Markdown,
         tables,
-        prose,
+        prose: s.prose,
+        unlocated: 0,
     })
 }
 
 // ---------------------------------------------------------------------------
 // Header -> schema mapping
 // ---------------------------------------------------------------------------
+
+pub mod header_match;
+pub mod text_tables;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ColumnRole {
@@ -748,6 +1060,9 @@ pub struct HeaderMapping {
     pub columns: Vec<Option<ColumnRole>>,
     /// Explicit relation choices for column pairs: (relation, source col, target col).
     pub links: Vec<(String, usize, usize)>,
+    /// Entity-name columns that hold the type's key, with that key property: the cell is
+    /// both the entity's name and its key.
+    pub keys: Vec<(usize, String)>,
 }
 
 fn type_aliases(schema: &OntologySchema) -> Vec<(String, Vec<String>)> {
@@ -764,6 +1079,185 @@ fn type_aliases(schema: &OntologySchema) -> Vec<(String, Vec<String>)> {
 
 /// Maps the headers the schema can map without a model. `None` = unresolved.
 pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> HeaderMapping {
+    deterministic_mapping_rows(headers, &[], schema)
+}
+
+/// [`deterministic_mapping`] of a whole table: its first rows' cells break ties between
+/// properties a header fits equally (a `Date` column of dates).
+pub fn deterministic_mapping_table(t: &Table, schema: &OntologySchema) -> HeaderMapping {
+    deterministic_mapping_rows(&t.headers, &t.rows, schema)
+}
+
+/// The exact rules below first, then [`header_match::plan`] (the rules the record-table
+/// reader uses) for every column they leave open.
+fn deterministic_mapping_rows(
+    headers: &[String],
+    rows: &[Vec<Option<Cell>>],
+    schema: &OntologySchema,
+) -> HeaderMapping {
+    let mut m = exact_mapping(headers, schema);
+    let keyed = headers
+        .iter()
+        .any(|h| header_match::junction::key_type(schema, h).is_some());
+    if !keyed && m.columns.iter().all(Option::is_some) {
+        return m;
+    }
+    let plan = header_match::plan(schema, headers, rows);
+    map_key_columns(&mut m, &plan, headers, schema);
+    // Types the plan gives a name column, so their properties have an entity to sit on.
+    let plan_names: Vec<String> = plan
+        .columns
+        .iter()
+        .filter_map(|c| match c {
+            Some(header_match::HeaderRole::Name(t))
+            | Some(header_match::HeaderRole::Entity { ty: t, .. }) => Some(t.clone()),
+            _ => None,
+        })
+        .collect();
+    for (i, role) in plan.columns.into_iter().enumerate() {
+        if m.columns[i].is_some() {
+            continue;
+        }
+        let role = match role {
+            Some(header_match::HeaderRole::Name(ty))
+            | Some(header_match::HeaderRole::Entity { ty, .. }) => ColumnRole::EntityName(ty),
+            Some(header_match::HeaderRole::Prop(ty, p)) => ColumnRole::Property(ty, p),
+            None => continue,
+        };
+        let named = |ty: &str| {
+            m.columns
+                .iter()
+                .any(|c| matches!(c, Some(ColumnRole::EntityName(t)) if t == ty))
+        };
+        match &role {
+            // One name column per type: a second would make a second entity of each row.
+            ColumnRole::EntityName(ty) if named(ty) => continue,
+            // A property with no column naming its entity could attach to nothing; the
+            // column stays open for the model.
+            ColumnRole::Property(ty, _) if !plan_names.contains(ty) && !named(ty) => continue,
+            _ => {}
+        }
+        tracing::debug!(header = %headers[i], role = ?role, "header matched by the shared header rules");
+        m.columns[i] = Some(role);
+    }
+    for (c, found) in self_links_by_values(&m, rows, schema) {
+        if let Ok((rel, e, ty)) = found {
+            tracing::info!(header = %headers[c], relation = %rel, "column matched to a relation from its row by its values");
+            m.columns[c] = Some(ColumnRole::EntityName(ty));
+            m.links.push((rel, e, c));
+        }
+    }
+    m
+}
+
+/// Key columns name the entity they identify, so a type with no name column is made from
+/// them: every end of a junction table, with the relations its rows state, and else the key
+/// column of each type nothing names (`sku`, or the row's own `line_id`).
+fn map_key_columns(
+    m: &mut HeaderMapping,
+    plan: &header_match::TablePlan,
+    headers: &[String],
+    schema: &OntologySchema,
+) {
+    use header_match::junction::{key_type, single_key};
+    if let Some(j) = &plan.junction {
+        for (c, ty) in &j.ends {
+            m.columns[*c] = Some(ColumnRole::EntityName(ty.clone()));
+        }
+        for (c, role) in &j.described {
+            if let header_match::HeaderRole::Prop(ty, p) = role {
+                m.columns[*c] = Some(ColumnRole::Property(ty.clone(), p.clone()));
+            }
+        }
+        m.links.extend(j.links.iter().cloned());
+    } else {
+        for (c, h) in headers.iter().enumerate() {
+            let Some(et) = key_type(schema, h) else {
+                continue;
+            };
+            let named = m
+                .columns
+                .iter()
+                .any(|r| matches!(r, Some(ColumnRole::EntityName(t)) if *t == et.name));
+            let planned = plan.row_type.as_deref() == Some(et.name.as_str())
+                || matches!(&plan.columns[c], Some(header_match::HeaderRole::Entity { ty, .. }) if *ty == et.name);
+            if !named && planned {
+                m.columns[c] = Some(ColumnRole::EntityName(et.name.clone()));
+            }
+        }
+    }
+    for (c, h) in headers.iter().enumerate() {
+        let Some(ColumnRole::EntityName(ty)) = &m.columns[c] else {
+            continue;
+        };
+        let key = key_type(schema, h)
+            .filter(|et| et.name == *ty)
+            .and_then(|et| single_key(schema, et));
+        if let Some(k) = key {
+            tracing::debug!(header = %h, entity_type = %ty, "key column names its type's entities");
+            m.keys.push((c, k.to_string()));
+        }
+    }
+}
+
+/// Open columns whose filled cells mostly repeat the names of an entity column of type T
+/// (`manager` holding names of the `employee` column): with exactly one relation from T
+/// to T, that relation from the entity column to this one (`Ok((relation, entity
+/// column, T))`); with several, their names (`Err`), so the column stays open and the
+/// warning names them.
+type SelfLink = (
+    usize,
+    std::result::Result<(String, usize, String), Vec<String>>,
+);
+
+fn self_links_by_values(
+    m: &HeaderMapping,
+    rows: &[Vec<Option<Cell>>],
+    schema: &OntologySchema,
+) -> Vec<SelfLink> {
+    if rows.is_empty() {
+        return Vec::new();
+    }
+    let named: Vec<(usize, &str, std::collections::HashSet<String>)> = m
+        .columns
+        .iter()
+        .enumerate()
+        .filter_map(|(i, r)| match r {
+            Some(ColumnRole::EntityName(t)) => Some((
+                i,
+                t.as_str(),
+                header_match::column_values(rows, i).into_iter().collect(),
+            )),
+            _ => None,
+        })
+        .collect();
+    let mut out: Vec<SelfLink> = Vec::new();
+    for c in (0..m.columns.len()).filter(|&c| m.columns[c].is_none()) {
+        let values = header_match::column_values(rows, c);
+        let Some((e, ty, _)) = named
+            .iter()
+            .find(|(_, _, set)| header_match::mostly_in(&values, set))
+        else {
+            continue;
+        };
+        let mut rels: Vec<String> = schema
+            .relation_types
+            .iter()
+            .filter(|r| !r.is_nary() && r.source == *ty && r.target == *ty)
+            .map(|r| r.name.clone())
+            .collect();
+        rels.sort();
+        match rels.len() {
+            0 => {}
+            1 => out.push((c, Ok((rels.remove(0), *e, ty.to_string())))),
+            _ => out.push((c, Err(rels))),
+        }
+    }
+    out
+}
+
+/// Headers that name a type, `<type> <prop>`, or a property one type owns, exactly.
+fn exact_mapping(headers: &[String], schema: &OntologySchema) -> HeaderMapping {
     let aliases = type_aliases(schema);
     let mut columns: Vec<Option<ColumnRole>> = Vec::with_capacity(headers.len());
     for h in headers {
@@ -812,7 +1306,7 @@ pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> Hea
     }
     HeaderMapping {
         columns,
-        links: Vec::new(),
+        ..Default::default()
     }
 }
 
@@ -820,7 +1314,20 @@ pub fn deterministic_mapping(headers: &[String], schema: &OntologySchema) -> Hea
 /// (e.g. `office city`, `hq city`, `headquarters location`, `branch city`) deterministically
 /// to the matching entity type when no exact or property rule claimed the column.
 pub fn deterministic_mapping_v12(headers: &[String], schema: &OntologySchema) -> HeaderMapping {
-    let mut mapping = deterministic_mapping(headers, schema);
+    with_qualified_types(deterministic_mapping(headers, schema), headers, schema)
+}
+
+/// [`deterministic_mapping_v12`] of a whole table, with its cells breaking ties as in
+/// [`deterministic_mapping_table`].
+pub fn deterministic_mapping_v12_table(t: &Table, schema: &OntologySchema) -> HeaderMapping {
+    with_qualified_types(deterministic_mapping_table(t, schema), &t.headers, schema)
+}
+
+fn with_qualified_types(
+    mut mapping: HeaderMapping,
+    headers: &[String],
+    schema: &OntologySchema,
+) -> HeaderMapping {
     const QUALIFIERS: &[&str] = &[
         "office",
         "hq",
@@ -865,10 +1372,90 @@ fn header_prop(schema: &OntologySchema, ty: &str, norm: &str) -> String {
         .unwrap_or_else(|| norm.to_string())
 }
 
+/// What a mapping leaves out of a table, for `meta.warnings`: each column that still
+/// matches nothing (by its header only, never a cell), and each type whose property
+/// columns made no entity because no column names that type.
+pub fn mapping_warnings(
+    name: &str,
+    t: &Table,
+    m: &HeaderMapping,
+    schema: &OntologySchema,
+) -> Vec<String> {
+    let unmatched: Vec<usize> = (0..t.headers.len())
+        .filter(|&c| m.columns.get(c).is_none_or(Option::is_none))
+        .collect();
+    let plan = if unmatched.is_empty() && m.keys.is_empty() {
+        header_match::TablePlan::default()
+    } else {
+        header_match::plan(schema, &t.headers, &t.rows)
+    };
+    let mut plan = plan;
+    for (c, found) in self_links_by_values(m, &t.rows, schema) {
+        if let Err(rels) = found {
+            if !plan.ambiguous.iter().any(|(i, _)| *i == c) {
+                plan.ambiguous.push((c, rels));
+            }
+        }
+    }
+    let mut out = plan.warnings(&t.headers, &unmatched);
+    let mut orphans: Vec<(&str, Vec<&str>)> = Vec::new();
+    for (c, role) in m.columns.iter().enumerate() {
+        let Some(ColumnRole::Property(ty, _)) = role else {
+            continue;
+        };
+        let named = m
+            .columns
+            .iter()
+            .any(|r| matches!(r, Some(ColumnRole::EntityName(t)) if t == ty));
+        if named {
+            continue;
+        }
+        let h = t.headers.get(c).map(String::as_str).unwrap_or("");
+        match orphans.iter_mut().find(|(t, _)| t == ty) {
+            Some((_, cols)) => cols.push(h),
+            None => orphans.push((ty.as_str(), vec![h])),
+        }
+    }
+    for (ty, cols) in orphans {
+        out.push(format!(
+            "no column names a {ty}, so no {ty} was made and its columns {} were left out",
+            cols.iter()
+                .map(|c| format!("\"{}\"", c.trim()))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    // Ends of a junction table that nothing, a model's answer included, gave a relation.
+    for u in plan.junction.iter().flat_map(|j| &j.undecided) {
+        let (Some(a), b) = u.columns else { continue };
+        if m.links
+            .iter()
+            .any(|(_, s, t)| (*s, *t) == (a, b) || (*s, *t) == (b, a))
+        {
+            continue;
+        }
+        let filled = |r: &Vec<Option<Cell>>, c: usize| r.get(c).is_some_and(Option::is_some);
+        let rows = t
+            .rows
+            .iter()
+            .filter(|r| filled(r, a) && filled(r, b))
+            .count();
+        if rows > 0 {
+            out.push(u.warning(name, &t.headers, rows));
+        }
+    }
+    for w in &out {
+        tracing::warn!(rows = t.rows.len(), "{w}");
+    }
+    out
+}
+
 /// Relation types that connect two entity types, with direction (true = a is source).
 pub fn relations_between(schema: &OntologySchema, a: &str, b: &str) -> Vec<(String, bool)> {
     let mut out = Vec::new();
-    for rt in &schema.relation_types {
+    // An n-ary relation links a row's role columns all at once (`pipeline::nary`), never
+    // two of them as a pair.
+    for rt in schema.relation_types.iter().filter(|r| !r.is_nary()) {
         if rt.source == a && rt.target == b {
             out.push((rt.name.clone(), true));
         } else if rt.source == b && rt.target == a && a != b {
@@ -1132,10 +1719,16 @@ pub fn for_each_row(
         for (ci, role) in mapping.columns.iter().enumerate() {
             if let (Some(ColumnRole::EntityName(ty)), Some(Some(cell))) = (role, row.get(ci)) {
                 col_ent.insert(ci, ents.len());
+                let properties = mapping
+                    .keys
+                    .iter()
+                    .filter(|(c, _)| *c == ci)
+                    .map(|(_, k)| (k.clone(), cell.clone()))
+                    .collect();
                 ents.push(RowEntity {
                     entity_type: ty.clone(),
                     name: cell.clone(),
-                    properties: BTreeMap::new(),
+                    properties,
                     row: ri,
                 });
             }
@@ -1143,6 +1736,10 @@ pub fn for_each_row(
         for (ci, role) in mapping.columns.iter().enumerate() {
             if let (Some(ColumnRole::Property(ty, prop)), Some(Some(cell))) = (role, row.get(ci)) {
                 if let Some(&ei) = col_ent.values().find(|ei| ents[**ei].entity_type == *ty) {
+                    // `student_name` beside `student_id`: the id stays in the key.
+                    if prop == "name" && !mapping.keys.is_empty() {
+                        ents[ei].name = cell.clone();
+                    }
                     ents[ei].properties.insert(prop.clone(), cell.clone());
                 }
             }
@@ -1221,6 +1818,28 @@ mod tests {
         )
         .unwrap();
         assert!(p.prose.is_empty(), "{:?}", p.prose);
+    }
+
+    #[test]
+    fn table_blocks_carry_their_title_place_and_the_prose_count() {
+        let text = "# Team\nMina leads it.\n\n### Staff\n\n| Person | Company |\n| --- | --- |\n| Mina Park | Lumen Labs |\n\nAfter.\n\n| Org | City |\n|---|---|\n| Lumen Labs | Seoul |";
+        let (blocks, prose) = markdown_table_blocks(text);
+        assert_eq!(blocks.len(), 2);
+        let first: String = text
+            .chars()
+            .skip(blocks[0].start)
+            .take(blocks[0].end - blocks[0].start)
+            .collect();
+        assert!(first.starts_with("| Person") && first.ends_with("Lumen Labs |"));
+        assert_eq!(blocks[0].line, 5);
+        assert_eq!(blocks[0].title.as_deref(), Some("Staff"));
+        // Prose between the heading and the table: no title, the section still holds.
+        assert_eq!(blocks[1].title, None);
+        assert_eq!(blocks[1].section.as_deref(), Some("Staff"));
+        // The same prose count `parse_markdown` gives.
+        let p = parse_markdown(text).unwrap();
+        assert_eq!(prose, p.prose.iter().map(|(a, b)| b - a).sum::<usize>());
+        assert!(has_separator_row(text) && !has_separator_row("a,b\n1,2"));
     }
 
     #[test]

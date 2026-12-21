@@ -1,10 +1,24 @@
 pub mod audio;
+pub mod avro;
+pub mod columnar;
+pub mod datafile;
 #[cfg(feature = "documents")]
 pub mod document;
 pub mod ffmpeg;
+#[cfg(feature = "documents")]
+pub mod graph;
 pub mod image;
 pub mod locator;
+#[cfg(feature = "documents")]
+pub mod log;
+#[cfg(feature = "documents")]
+pub mod mail;
+#[cfg(feature = "documents")]
+pub mod media;
+#[cfg(feature = "documents")]
+pub mod obsidian;
 pub mod parquet;
+pub mod rdf;
 #[cfg(feature = "documents")]
 pub mod structured;
 pub mod text;
@@ -50,6 +64,12 @@ pub struct PreprocessedInput {
     pub detected_mime: String,
     pub duration_ms: Option<u64>,
     pub chunks: Vec<MultimodalChunk>,
+    /// What a statistics file says of its columns (variable labels, value labels), for
+    /// a table written as CSV from a dBase, SPSS or Stata file; `None` otherwise.
+    pub columns: Option<std::sync::Arc<datafile::Columns>>,
+    /// What the source calls the one table this input is, beyond the file's name: its
+    /// sheet, or the title above it in a document. `None` when nothing names it.
+    pub table_name: Option<String>,
 }
 
 /// Detects the true modality and MIME type from magic bytes, rejecting spoofed or corrupted media.
@@ -63,11 +83,54 @@ pub fn detect_modality(
 
     let detected = detect_magic_bytes(data)
         .or_else(|| {
-            parquet::is_parquet(data)
-                .then(|| Ok((Modality::Text, parquet::PARQUET_MIME.to_string())))
+            columnar::sniff(data).map(|k| k.map(|k| (Modality::Text, k.mime().to_string())))
         })
+        .or_else(|| datafile::sniff(data).map(|k| Ok((Modality::Text, k.mime().to_string()))))
         .or_else(|| detect_document(data, claimed_content_type))
         .transpose()?;
+    // Declared Parquet, Avro or Arrow without its magic bytes: cut off or not that format,
+    // never text for a model.
+    if detected.is_none() {
+        let base = claimed_content_type.map(|c| {
+            c.split(';')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase()
+        });
+        if let Some(kind) = base.as_deref().and_then(columnar::Kind::from_mime) {
+            tracing::warn!(
+                format = kind.name(),
+                bytes = data.len(),
+                "declared columnar file without its magic bytes"
+            );
+            return Err(EngineError::InvalidMedia(format!(
+                "{} file is cut off or damaged at byte 0: it does not start with the {} magic bytes ({} bytes read)",
+                kind.name(),
+                kind.magic(),
+                data.len()
+            )));
+        }
+        // Declared dBase, Shapefile, SPSS or Stata whose header does not check out.
+        if let Some(kind) = base.as_deref().and_then(datafile::Kind::from_mime) {
+            let why = match kind {
+                datafile::Kind::Dbf => datafile::dbf::header(data).err(),
+                _ => None,
+            }
+            .unwrap_or_else(|| "its header is not there".to_string());
+            tracing::warn!(
+                format = kind.name(),
+                bytes = data.len(),
+                why,
+                "declared data file without a readable header"
+            );
+            return Err(EngineError::InvalidMedia(format!(
+                "{} file is cut off or damaged: {why} ({} bytes read)",
+                kind.name(),
+                data.len()
+            )));
+        }
+    }
     let claimed_modality = claimed_content_type.and_then(modality_from_mime);
 
     match (detected, claimed_modality) {
@@ -193,6 +256,11 @@ fn detect_document(data: &[u8], claimed: Option<&str>) -> Option<Result<(Modalit
         }
         if oa_convert::archive::is_tar(data) {
             return Some(Ok((Modality::Text, structured::TAR_MIME.to_string())));
+        }
+        // One compressed file (`t.csv.gz`, `a.jsonl.zst`, `d.json.bz2`, `s.xml.xz`): read
+        // once decompressed, as the file inside it.
+        if let Some(codec) = oa_convert::compressed::sniff(data) {
+            return Some(Ok((Modality::Text, codec.mime().to_string())));
         }
         return None;
     };
@@ -327,6 +395,56 @@ pub struct LocatedInput {
     pub file: Option<String>,
     /// Problems met while reading the input (a skipped archive entry), for the result.
     pub warnings: Vec<String>,
+    /// Notes for `meta.warnings` that lose nothing, so the result is not partial (secret
+    /// values of a log replaced).
+    pub notes: Vec<String>,
+    /// Prose whose words a prebuilt part of the same file already keeps (a transcript's
+    /// cue text, also in each `Utterance.text`). Offline without a schema there is
+    /// nothing to read it with and nothing is lost, so it is skipped without a warning.
+    pub restates_prebuilt: bool,
+    /// E-mail attachments of this part's message: `(path, id)` of each attachment's file
+    /// (`deal.eml/orders.csv`) and its `Document` entity. Every fact read from that file
+    /// is linked to the entity with `CONTAINS` once all parts are merged.
+    pub attachments: Vec<(String, String)>,
+    /// Set on a table carved out of a document's text: the text is the table alone, and
+    /// this says where it sits in the document and what its title names it.
+    pub carved: Option<CarvedTable>,
+    /// Table cells the converter filled from a merged cell, in line order.
+    pub copies: Vec<CellCopy>,
+    /// The encoding the part's text was read with, when it was not UTF-8; becomes
+    /// `meta.source_encoding` (and an `ambiguous_encoding` warning when it was a close call).
+    pub encoding: Option<oa_charset::Decision>,
+}
+
+/// A table cell filled from a merged cell (an HTML `rowspan`, an XLSX merged range): the
+/// copy on 0-based `line` of the part's text, in column `col`, repeats the cell above it
+/// (`above`) or to its left, back to the merged cell itself, which facts cite instead.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CellCopy {
+    pub line: usize,
+    pub col: usize,
+    pub above: bool,
+}
+
+/// The `meta.warnings` note that says how many merged cells were expanded.
+#[cfg(feature = "documents")]
+pub(crate) fn merged_note(copies: usize) -> String {
+    format!(
+        "tables: {copies} merged cell{} expanded (each copy cites the merged cell)",
+        if copies == 1 { "" } else { "s" }
+    )
+}
+
+/// Where a table carved out of a document's text sits in that text, so its facts cite
+/// the document's own char offsets, lines, pages and paragraphs.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct CarvedTable {
+    /// The table's name: the heading or caption above it, or the section it is in.
+    pub name: Option<String>,
+    /// Char offset of the table's first char in the document's text.
+    pub char_base: usize,
+    /// 0-based line of the table's header row in the document's text.
+    pub line_base: usize,
 }
 
 impl LocatedInput {
@@ -338,6 +456,12 @@ impl LocatedInput {
             prebuilt: None,
             file: None,
             warnings: Vec::new(),
+            notes: Vec::new(),
+            restates_prebuilt: false,
+            attachments: Vec::new(),
+            carved: None,
+            copies: Vec::new(),
+            encoding: None,
         }
     }
 
@@ -347,6 +471,8 @@ impl LocatedInput {
             && self.prebuilt.is_none()
             && self.file.is_none()
             && self.warnings.is_empty()
+            && self.notes.is_empty()
+            && self.attachments.is_empty()
     }
 }
 
@@ -360,6 +486,59 @@ pub struct Prebuilt {
     pub schema: Option<crate::schema::OntologySchema>,
     /// Notes for `meta.warnings` that do not make the result partial.
     pub notes: Vec<String>,
+    /// Passages read without a model (the sections of a Markdown note).
+    pub passages: Vec<crate::ir::Passage>,
+    /// `source.kind` of the result, when the reader knows it (`note`).
+    pub source_kind: Option<String>,
+    /// `source.original`: the input's path in the user's Obsidian vault.
+    pub original: Option<String>,
+    /// Facts the reader withheld (a second, different value of a graph node declared
+    /// twice), kept in the result's `held`.
+    pub held: Vec<crate::ir::HeldFact>,
+    /// The facts are the objects of a nested JSON, YAML, TOML or XML document: the edge
+    /// names and some entity names come from the document's shape, not from a statement in
+    /// it, so a user schema may rename them.
+    pub nested: bool,
+}
+
+thread_local! {
+    /// The upload being preprocessed on this thread, so a reader that keeps the input
+    /// (Parquet) shares its buffer instead of copying the file.
+    static UPLOAD: std::cell::RefCell<Option<bytes::Bytes>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Runs `f` with `upload` as the buffer [`shared_bytes`] shares from.
+pub fn with_upload<T>(upload: &bytes::Bytes, f: impl FnOnce() -> T) -> T {
+    struct Reset(Option<bytes::Bytes>);
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            let prev = self.0.take();
+            UPLOAD.with(|u| *u.borrow_mut() = prev);
+        }
+    }
+    let _reset = Reset(UPLOAD.with(|u| u.borrow_mut().replace(upload.clone())));
+    f()
+}
+
+/// `data` as shared bytes: a view of the upload buffer when `data` lies inside it (no
+/// copy), else a copy (a file decompressed or taken out of an archive).
+pub(crate) fn shared_bytes(data: &[u8]) -> bytes::Bytes {
+    UPLOAD.with(|u| match &*u.borrow() {
+        Some(b)
+            if !data.is_empty()
+                && b.as_ptr() as usize <= data.as_ptr() as usize
+                && data.as_ptr() as usize + data.len() <= b.as_ptr() as usize + b.len() =>
+        {
+            b.slice_ref(data)
+        }
+        _ => {
+            tracing::debug!(
+                bytes = data.len(),
+                "input copied for a reader that keeps it"
+            );
+            bytes::Bytes::copy_from_slice(data)
+        }
+    })
 }
 
 /// Detects the input and preprocesses it into one or more parts.
@@ -391,6 +570,57 @@ pub fn preprocess_parts_named(
     }
 }
 
+/// True for a text MIME type whose reader takes the whole input as text: not a binary
+/// container (Parquet, SQLite, ZIP, TAR, a compressed stream), a document, or e-mail,
+/// whose parts name their own charsets.
+fn reads_whole_text(mime: &str) -> bool {
+    !columnar::is_columnar_mime(mime)
+        && !datafile::is_datafile_mime(mime)
+        && !is_document_container(mime)
+}
+
+/// A binary container, document or mailbox only the `documents` readers open.
+#[cfg(feature = "documents")]
+fn is_document_container(mime: &str) -> bool {
+    [
+        structured::SQLITE_MIME,
+        structured::ZIP_MIME,
+        structured::TAR_MIME,
+        structured::TAR_GZ_MIME,
+    ]
+    .contains(&mime)
+        || structured::compressed_codec(mime).is_some()
+        || oa_convert::Format::from_mime(mime).is_some()
+        || oa_convert::Kind::from_mime(mime) == Some(oa_convert::Kind::Mbox)
+}
+
+#[cfg(not(feature = "documents"))]
+fn is_document_container(_mime: &str) -> bool {
+    false
+}
+
+/// Text input decoded once, as UTF-8, before any reader sees it: every reader after
+/// this reads the same characters, and the encoding chosen is kept on each part.
+fn decoded_parts(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    cfg: &PreprocessingConfig,
+    read: impl FnOnce(&[u8], Modality, String) -> Result<Vec<LocatedInput>>,
+) -> Result<Vec<LocatedInput>> {
+    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    if modality != Modality::Text || !reads_whole_text(&detected_mime) {
+        return read(data, modality, detected_mime);
+    }
+    let (text, decision) = text::utf8_input(data, claimed_content_type, cfg);
+    let mut parts = read(&text, modality, detected_mime)?;
+    if let Some(d) = decision {
+        for p in &mut parts {
+            p.encoding.get_or_insert(d);
+        }
+    }
+    Ok(parts)
+}
+
 #[cfg(feature = "documents")]
 pub(crate) fn parts_at(
     data: &[u8],
@@ -399,9 +629,54 @@ pub(crate) fn parts_at(
     cfg: &PreprocessingConfig,
     walk: &mut structured::Walk,
 ) -> Result<Vec<LocatedInput>> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
-    if detected_mime == parquet::PARQUET_MIME {
-        return parquet::preprocess_parquet(data, cfg);
+    decoded_parts(
+        data,
+        claimed_content_type,
+        cfg,
+        |data, modality, detected_mime| {
+            detected_parts(
+                data,
+                modality,
+                detected_mime,
+                claimed_content_type,
+                file,
+                cfg,
+                walk,
+            )
+        },
+    )
+}
+
+#[cfg(feature = "documents")]
+fn detected_parts(
+    data: &[u8],
+    modality: Modality,
+    detected_mime: String,
+    claimed_content_type: Option<&str>,
+    file: Option<&str>,
+    cfg: &PreprocessingConfig,
+    walk: &mut structured::Walk,
+) -> Result<Vec<LocatedInput>> {
+    if let Some(kind) = columnar::Kind::from_mime(&detected_mime) {
+        return columnar::preprocess(data, kind, cfg);
+    }
+    if let Some(kind) = datafile::Kind::from_mime(&detected_mime) {
+        return datafile::preprocess(data, kind, file, cfg);
+    }
+    // RDF data (Turtle, N-Triples, N-Quads, TriG, JSON-LD, RDF/XML) before the JSON and
+    // XML tree readers: its triples are the facts.
+    if modality == Modality::Text {
+        if let Some(parts) = rdf::preprocess_rdf(data, claimed_content_type, &detected_mime, file) {
+            return parts;
+        }
+        // Graph files (GraphML, GEXF, GML, DOT, Mermaid, Neo4j CSV, node-link and
+        // Cytoscape JSON) before the JSON and XML tree readers and the table reader: their
+        // nodes and edges are the facts.
+        if let Some(parts) =
+            graph::preprocess_graph(data, claimed_content_type, &detected_mime, file)
+        {
+            return parts;
+        }
     }
     if detected_mime == structured::SQLITE_MIME {
         return structured::preprocess_sqlite(data, file);
@@ -421,15 +696,129 @@ pub(crate) fn parts_at(
             walk,
         );
     }
+    if let Some(codec) = structured::compressed_codec(&detected_mime) {
+        return structured::preprocess_compressed(
+            data,
+            codec,
+            claimed_content_type,
+            file,
+            cfg,
+            walk,
+        );
+    }
+    // An Obsidian note (frontmatter or wikilinks, or any Markdown file inside a vault):
+    // notes, links and sections read without a model.
+    if modality == Modality::Text && obsidian::is_markdown(&detected_mime, file) {
+        if let Some(decoded) = text::decode_text(data, claimed_content_type) {
+            if let Some(parts) = obsidian::preprocess_note(&decoded, file, cfg) {
+                return Ok(parts);
+            }
+        }
+    }
     if let Some(format) = oa_convert::Format::from_mime(&detected_mime) {
-        return document::preprocess_document(data, format, cfg);
+        let mail = match format {
+            oa_convert::Format::Eml => Some(mail::MailKind::Eml),
+            oa_convert::Format::Msg => Some(mail::MailKind::Msg),
+            _ => None,
+        };
+        return match mail {
+            Some(kind) => mail::preprocess_mail(data, kind, file, cfg, walk),
+            None => document::preprocess_document(data, format, file, cfg),
+        };
+    }
+    if oa_convert::Kind::from_mime(&detected_mime) == Some(oa_convert::Kind::Mbox) {
+        return mail::preprocess_mail(data, mail::MailKind::Mbox, file, cfg, walk);
+    }
+    // A log (access, syslog, logfmt): its lines are read without a model; one whose
+    // lines follow no log grammar after all is plain text.
+    if oa_convert::Kind::from_mime(&detected_mime) == Some(oa_convert::Kind::Log) {
+        let decoded = text::decode_text(data, claimed_content_type)
+            .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
+        match log::preprocess_log(&decoded, file, cfg) {
+            Ok(Some(parts)) => return Ok(parts),
+            Ok(None) => {
+                tracing::info!(
+                    file = file.unwrap_or(""),
+                    "log without entries read as plain text"
+                )
+            }
+            Err(e) => {
+                tracing::info!(file = file.unwrap_or(""), error = %e, "log not read; read as plain text")
+            }
+        }
+        return plain_parts(
+            data,
+            claimed_content_type,
+            modality,
+            "text/plain".to_string(),
+            cfg,
+        );
     }
     if let Some(kind) = oa_convert::Kind::from_mime(&detected_mime) {
         let decoded = text::decode_text(data, claimed_content_type)
             .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
-        return structured::preprocess_structured(&decoded, kind, file, cfg);
+        return match structured::preprocess_structured(&decoded, kind, file, cfg) {
+            // A `.vtt` or `.srt` with no readable cue is still text.
+            Err(e) if kind == oa_convert::Kind::Subtitle => {
+                tracing::info!(file = file.unwrap_or(""), error = %e, "subtitle without cues read as plain text");
+                plain_parts(
+                    data,
+                    claimed_content_type,
+                    modality,
+                    "text/plain".to_string(),
+                    cfg,
+                )
+            }
+            r => r,
+        };
+    }
+    if modality != Modality::Text {
+        return media_parts(data, modality, detected_mime, file, cfg);
     }
     plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+}
+
+/// A picture, recording or video: the media for a model to read, first so its reading
+/// leads, and a part with the facts its embedded metadata states (EXIF, ID3, Vorbis
+/// comments, MP4 and MOV tags), read without a model. With `media_metadata_only`
+/// (offline) the media is not decoded at all. A file whose media cannot be decoded
+/// keeps its metadata facts, with a warning.
+#[cfg(feature = "documents")]
+fn media_parts(
+    data: &[u8],
+    modality: Modality,
+    detected_mime: String,
+    file: Option<&str>,
+    cfg: &PreprocessingConfig,
+) -> Result<Vec<LocatedInput>> {
+    if cfg.media_metadata_only {
+        return Ok(vec![media::metadata_only(
+            data,
+            modality,
+            &detected_mime,
+            file,
+            cfg.no_location,
+        )]);
+    }
+    let facts = media::metadata_part(data, modality, &detected_mime, file, cfg.no_location);
+    match preprocess_media(data, modality, detected_mime, cfg) {
+        Ok(input) => {
+            let mut parts = vec![LocatedInput::new(input, None)];
+            parts.extend(facts);
+            Ok(parts)
+        }
+        Err(e) => match facts {
+            Some(mut facts) => {
+                tracing::warn!(file = file.unwrap_or(""), error = %e, "media not decoded; embedded metadata kept");
+                facts.warnings.push(format!(
+                    "{}: not decoded for a model ({e}); only its embedded metadata was read",
+                    file.unwrap_or("media")
+                ));
+                Ok(vec![facts])
+            }
+            None => Err(e),
+        },
+    }
 }
 
 #[cfg(not(feature = "documents"))]
@@ -438,11 +827,27 @@ fn parts_at(
     claimed_content_type: Option<&str>,
     cfg: &PreprocessingConfig,
 ) -> Result<Vec<LocatedInput>> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
-    if detected_mime == parquet::PARQUET_MIME {
-        return parquet::preprocess_parquet(data, cfg);
-    }
-    plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+    decoded_parts(
+        data,
+        claimed_content_type,
+        cfg,
+        |data, modality, detected_mime| {
+            if let Some(kind) = columnar::Kind::from_mime(&detected_mime) {
+                return columnar::preprocess(data, kind, cfg);
+            }
+            if let Some(kind) = datafile::Kind::from_mime(&detected_mime) {
+                return datafile::preprocess(data, kind, None, cfg);
+            }
+            if modality == Modality::Text {
+                if let Some(parts) =
+                    rdf::preprocess_rdf(data, claimed_content_type, &detected_mime, None)
+                {
+                    return parts;
+                }
+            }
+            plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+        },
+    )
 }
 
 fn plain_parts(
@@ -457,14 +862,28 @@ fn plain_parts(
             .ok_or_else(|| EngineError::InvalidMedia("input is not readable text".to_string()))?;
         #[cfg(feature = "documents")]
         if text::is_html(&detected_mime) {
-            let md = oa_convert::html_to_markdown(&decoded);
+            let md = oa_convert::html_to_markdown_located(&decoded);
             tracing::info!(
                 html_bytes = decoded.len(),
-                text_bytes = md.len(),
+                text_bytes = md.text.len(),
+                merged_cells = md.fills.len(),
                 "html converted to text"
             );
-            let input = text::preprocess_text(md.as_bytes(), detected_mime, cfg)?;
-            return Ok(vec![LocatedInput::new(input, None)]);
+            let input = text::preprocess_text(md.text.as_bytes(), detected_mime, cfg)?;
+            let mut part = LocatedInput::new(input, None);
+            if !md.fills.is_empty() {
+                part.notes.push(merged_note(md.fills.len()));
+                part.copies = md
+                    .fills
+                    .iter()
+                    .map(|f| CellCopy {
+                        line: f.line as usize,
+                        col: f.col as usize,
+                        above: f.from == oa_convert::FillFrom::Above,
+                    })
+                    .collect();
+            }
+            return Ok(vec![part]);
         }
         let input = text::preprocess_text(decoded.as_bytes(), detected_mime, cfg)?;
         return Ok(vec![LocatedInput::new(input, None)]);

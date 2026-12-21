@@ -4,8 +4,15 @@
 //!   `held`) to an IRI, so an RDF parser keeps names, values and quotes as literals.
 //! * Entity IRIs are `<base>entity/<stable id>` ([`crate::ir::stable_entity_id`]): the
 //!   same entity gets the same IRI in every document, different ones never share one.
-//! * Each relation is a direct edge on its source node and an `rdf:Statement` node that
-//!   carries its evidence, confidence and properties.
+//! * Each current relation is a direct edge on its source node and an `rdf:Statement`
+//!   node that carries its evidence, confidence and properties.
+//! * A superseded or retracted relation (`fact_status`) is no direct edge: RDF reads an
+//!   edge asserted on its own as current whatever an `rdf:Statement` about it says. It
+//!   lives only in its `rdf:Statement` (`rdf:subject`, `rdf:predicate`, `rdf:object`,
+//!   `fact_status`, `retracted_reason`, provenance, lineage). Meta Ontology Lean's
+//!   `meta-ontology oa-loss` (MOL-122, meta-ontology-lean bb1b0c3f) caught the old output
+//!   asserting a corrected edge as current. A retracted entity keeps its node with
+//!   `fact_status`, which readers take as retired with its facts.
 //! * The schema is declared too, under this run's own vocabulary (`<base>vocab:`):
 //!   `rdfs:Class` per entity type, `owl:ObjectProperty` per relation and
 //!   `owl:DatatypeProperty` per property, with `rdfs:subClassOf`, `rdfs:subPropertyOf`,
@@ -21,6 +28,9 @@
 
 use serde_json::{json, Map, Value};
 use std::collections::HashMap;
+use std::io::Write;
+
+use super::stream::{write_value, Items};
 
 use crate::ir::{entity_identity, stable_entity_id, Entity, OntologyIR};
 use crate::pipeline::resolver::to_snake_case;
@@ -89,6 +99,20 @@ pub fn serialize(ir: &OntologyIR) -> Value {
 }
 
 pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
+    let mut bytes = Vec::new();
+    // Writing into a `Vec` cannot fail.
+    let _ = write(ir.clone(), base_iri, &mut bytes);
+    serde_json::from_slice(&bytes).unwrap_or(Value::Null)
+}
+
+/// Writes the JSON-LD document into `out` while consuming `ir`: each node of `@graph` is
+/// built as a small `Value`, written and dropped before the next, so the document is
+/// never held. Keys come in the order a `Value` tree writes them (sorted).
+pub(crate) fn write(
+    mut ir: OntologyIR,
+    base_iri: &str,
+    out: &mut dyn Write,
+) -> std::io::Result<()> {
     let ns = Ns::new(base_iri);
     let mut context = Map::new();
     context.insert("@vocab".into(), json!(ns.vocab));
@@ -130,14 +154,14 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
     }
     // The run's own terms, where the schema's rules are stated.
     let own_class = |name: &str| format!("{}{name}", ns.vocab);
-    let own_verb = |rel: &str| format!("{}{}", ns.vocab, to_snake_case(rel));
+    let own_verb = |rel: &str| format!("{}{}", ns.vocab, super::relation_local(rel));
     let verb_iri = |rel: &str| -> String {
         ir.schema
             .relation_types
             .iter()
             .find(|r| r.name == rel)
             .and_then(|r| r.iri.clone())
-            .unwrap_or_else(|| format!("{}{}", ns.vocab, to_snake_case(rel)))
+            .unwrap_or_else(|| format!("{}{}", ns.vocab, super::relation_local(rel)))
     };
     for rt in &ir.schema.relation_types {
         context.insert(
@@ -151,17 +175,15 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             .entry(verb)
             .or_insert_with(|| json!({ "@id": verb_iri(&r.relation_type), "@type": "@id" }));
     }
-    // Stable IRIs, also for strategies whose ids are run-local (`ent_1`).
-    let iri_of: HashMap<&str, String> = ir
+    // Stable IRIs, also for strategies whose ids are run-local (`ent_1`). A stable id is
+    // its own IRI under the entity namespace, so only the others are kept.
+    let iri_of: HashMap<String, String> = ir
         .entities
         .iter()
+        .filter(|e| !is_stable_id(&e.id))
         .map(|e: &Entity| {
-            let id = if is_stable_id(&e.id) {
-                e.id.clone()
-            } else {
-                stable_entity_id(&e.entity_type, &entity_identity(&ir.schema, e))
-            };
-            (e.id.as_str(), format!("{}{id}", ns.entity))
+            let id = stable_entity_id(&e.entity_type, &entity_identity(&ir.schema, e));
+            (e.id.clone(), format!("{}{id}", ns.entity))
         })
         .collect();
     let iri = |id: &str| -> String {
@@ -171,16 +193,32 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             .unwrap_or_else(|| format!("{}{id}", ns.entity))
     };
 
+    out.write_all(b"{\"@context\":")?;
+    serde_json::to_writer(&mut *out, &Value::Object(context))?;
+    out.write_all(b",\"@graph\":[")?;
+    let mut items = Items::new();
+
+    let relations = std::mem::take(&mut ir.relations);
+    // Only current relations become direct edges (see the module docs).
     let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
-    for rel in &ir.relations {
+    let mut statement_only = 0usize;
+    for rel in &relations {
+        if rel.status.is_some() {
+            statement_only += 1;
+            continue;
+        }
         outgoing
             .entry(rel.source_id.as_str())
             .or_default()
             .push(rel);
     }
+    tracing::debug!(
+        format = "json_ld",
+        statement_only,
+        "superseded or retracted relations written as rdf:Statement only"
+    );
 
-    let mut graph: Vec<Value> = Vec::with_capacity(ir.entities.len() * 2 + 8);
-    for ent in &ir.entities {
+    for ent in std::mem::take(&mut ir.entities) {
         let mut node = Map::new();
         node.insert("@id".into(), json!(iri(&ent.id)));
         let known = ir
@@ -226,11 +264,12 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
                 node.insert(verb, Value::Array(targets));
             }
         }
-        graph.push(Value::Object(node));
+        items.value(out, &Value::Object(node))?;
     }
+    drop(outgoing);
 
     // Each relation as a statement, so its evidence survives in RDF.
-    for rel in &ir.relations {
+    for rel in relations {
         let mut st = Map::new();
         st.insert("@id".into(), json!(format!("{}{}", ns.relation, rel.id)));
         st.insert("@type".into(), json!("rdf:Statement"));
@@ -255,10 +294,14 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             st.insert("lineage".into(), json!(l));
         }
         status_keys(&mut st, rel.status, rel.retracted_reason.as_deref());
-        graph.push(Value::Object(st));
+        items.value(out, &Value::Object(st))?;
     }
 
+    // The schema's declarations are few: built together, then written.
+    let mut graph: Vec<Value> = Vec::new();
+
     // The schema as RDFS / OWL declarations.
+    let self_rules = super::self_restrictions(&ir.schema);
     for et in &ir.schema.entity_types {
         let mut c = Map::new();
         c.insert("@id".into(), json!(own_class(&et.name)));
@@ -268,15 +311,16 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             &mut c,
             &et.name,
             et.label.as_deref(),
-            &et.synonyms,
-            &et.related_synonyms,
+            &et.synonym_predicates(),
         );
         if let Some(d) = &et.description {
             c.insert("rdfs:comment".into(), json!(d));
         }
-        if let Some(p) = &et.subclass_of {
-            c.insert("rdfs:subClassOf".into(), json!({"@id": own_class(p)}));
-        }
+        let mut parents: Vec<_> = et
+            .subclass_of
+            .iter()
+            .map(|p| json!({"@id": own_class(p)}))
+            .collect();
         if !et.disjoint_with.is_empty() {
             let disjoints: Vec<Value> = et
                 .disjoint_with
@@ -299,6 +343,32 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             eq.push(json!({"@id": i}));
         }
         eq.extend(et.same_as.iter().map(|s| json!({"@id": s})));
+        if let Some(rules) = self_rules.get(et.name.as_str()) {
+            for (relation, directions) in rules {
+                let mut restriction = json!({
+                    "@type": "owl:Restriction",
+                    "owl:onProperty": {"@id": own_verb(relation)},
+                    "owl:hasSelf": true,
+                });
+                if directions.forward && directions.reverse {
+                    eq.push(restriction);
+                } else if directions.forward {
+                    parents.push(restriction);
+                } else {
+                    restriction["rdfs:subClassOf"] = json!({"@id": own_class(&et.name)});
+                    graph.push(restriction);
+                }
+            }
+        }
+        match parents.len() {
+            0 => {}
+            1 => {
+                c.insert("rdfs:subClassOf".into(), parents.pop().unwrap());
+            }
+            _ => {
+                c.insert("rdfs:subClassOf".into(), Value::Array(parents));
+            }
+        }
         if !eq.is_empty() {
             c.insert("owl:equivalentClass".into(), Value::Array(eq));
         }
@@ -312,6 +382,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         domains: Vec<String>,
         ranges: Vec<&'static str>,
         enums: Vec<Option<&'a Vec<String>>>,
+        aliases: Vec<&'a String>,
     }
     let mut props: Vec<DatatypePropDecl<'_>> = Vec::new();
     for et in &ir.schema.entity_types {
@@ -325,12 +396,18 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
                         prop.ranges.push(range);
                     }
                     prop.enums.push(ev);
+                    for a in &pd.aliases {
+                        if !prop.aliases.contains(&a) {
+                            prop.aliases.push(a);
+                        }
+                    }
                 }
                 None => props.push(DatatypePropDecl {
                     name: pn,
                     domains: vec![own_class(&et.name)],
                     ranges: vec![range],
                     enums: vec![ev],
+                    aliases: pd.aliases.iter().collect(),
                 }),
             }
         }
@@ -340,6 +417,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         domains: doms,
         ranges,
         enums,
+        aliases,
     } in props
     {
         let mut p = Map::new();
@@ -349,6 +427,9 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
             json!(["rdf:Property", "owl:DatatypeProperty"]),
         );
         p.insert("rdfs:label".into(), json!(pn));
+        if !aliases.is_empty() {
+            p.insert("skos:altLabel".into(), json!(aliases));
+        }
         p.insert(
             "rdfs:domain".into(),
             if let [one] = doms.as_slice() {
@@ -383,6 +464,7 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         }
         graph.push(Value::Object(p));
     }
+    let inverse_pairs = ir.schema.inverse_pairs();
     for rt in &ir.schema.relation_types {
         let mut p = Map::new();
         p.insert("@id".into(), json!(own_verb(&rt.name)));
@@ -407,9 +489,27 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         }) {
             types.push(json!("owl:AsymmetricProperty"));
         }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Reflexive) {
+            types.push(json!("owl:ReflexiveProperty"));
+        }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Symmetric) {
+            types.push(json!("owl:SymmetricProperty"));
+        }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Transitive) {
+            types.push(json!("owl:TransitiveProperty"));
+        }
         p.insert("@type".into(), Value::Array(types));
+        // Each `inverse_of` pair once, on the relation it was stated on.
+        let inverses: Vec<Value> = inverse_pairs
+            .iter()
+            .filter(|(a, _)| *a == rt.name)
+            .map(|(_, b)| json!({"@id": own_verb(b)}))
+            .collect();
+        if !inverses.is_empty() {
+            p.insert("owl:inverseOf".into(), Value::Array(inverses));
+        }
         p.insert("rdfs:label".into(), json!(rt.name));
-        name_keys(&mut p, &rt.name, rt.label.as_deref(), &[], &[]);
+        name_keys(&mut p, &rt.name, rt.label.as_deref(), &[]);
         if !rt.disjoint_with.is_empty() {
             let disjoints: Vec<Value> = rt
                 .disjoint_with
@@ -488,19 +588,22 @@ pub fn serialize_with_base(ir: &OntologyIR, base_iri: &str) -> Value {
         }));
     }
 
-    shapes(ir, &ns, &class_iri, &verb_iri, &mut graph);
-
-    let mut root = json!({
-        "@context": Value::Object(context),
-        "meta": ir.meta,
-        "source": ir.source,
-        "schema": ir.schema,
-        "@graph": graph
-    });
-    if !ir.held.is_empty() {
-        root["held"] = json!(ir.held);
+    shapes(&ir, &ns, &class_iri, &verb_iri, &mut graph);
+    for v in &graph {
+        items.value(out, v)?;
     }
-    root
+    out.write_all(b"]")?;
+    if !ir.held.is_empty() {
+        out.write_all(b",\"held\":")?;
+        write_value(out, &ir.held)?;
+    }
+    out.write_all(b",\"meta\":")?;
+    write_value(out, &ir.meta)?;
+    out.write_all(b",\"schema\":")?;
+    write_value(out, &ir.schema)?;
+    out.write_all(b",\"source\":")?;
+    write_value(out, &ir.source)?;
+    out.write_all(b"}")
 }
 
 /// `fact_status` (`superseded` / `retracted`) and `retracted_reason` of a fact the source
@@ -519,23 +622,25 @@ fn status_keys(
 }
 
 /// What else a type goes by, as in Turtle: `skos:prefLabel` for the label text its name
-/// was made from, `oboInOwl:hasExactSynonym` for its other names and
-/// `oboInOwl:hasRelatedSynonym` for related terms (never a name predicate).
+/// was made from, then each oboInOwl synonym predicate of
+/// [`crate::schema::EntityTypeDef::synonym_predicates`]: `oboInOwl:hasExactSynonym` for its other names,
+/// `oboInOwl:hasRelatedSynonym` for related terms and `skos:altLabel` read in (weaker
+/// synonym evidence for Meta Ontology Lean, MOL-99; never a name predicate), and
+/// `oboInOwl:hasBroadSynonym` / `oboInOwl:hasNarrowSynonym` for broader and narrower terms,
+/// which Meta Ontology Lean does not read.
 fn name_keys(
     node: &mut Map<String, Value>,
     name: &str,
     label: Option<&str>,
-    exact: &[String],
-    related: &[String],
+    synonyms: &[(&str, &[String])],
 ) {
     if let Some(l) = label.filter(|l| *l != name) {
         node.insert("skos:prefLabel".into(), json!(l));
     }
-    if !exact.is_empty() {
-        node.insert("oboInOwl:hasExactSynonym".into(), json!(exact));
-    }
-    if !related.is_empty() {
-        node.insert("oboInOwl:hasRelatedSynonym".into(), json!(related));
+    for (p, v) in synonyms {
+        if !v.is_empty() {
+            node.insert(format!("oboInOwl:{p}"), json!(v));
+        }
     }
 }
 
@@ -584,6 +689,20 @@ fn shapes(
                     .get(&s.path)
                     .map(|d| xsd_range(&d.prop_type))
                     .unwrap_or("xsd:string");
+                if let Some(q) = &s.qualified_class {
+                    // A class-qualified `relation_count`: only edges that end at a `q` count.
+                    b.insert(
+                        "sh:qualifiedValueShape".into(),
+                        json!({"sh:class": {"@id": class_iri(q)}}),
+                    );
+                    if let Some(n) = s.min_count {
+                        b.insert("sh:qualifiedMinCount".into(), json!(n));
+                    }
+                    if let Some(n) = s.max_count {
+                        b.insert("sh:qualifiedMaxCount".into(), json!(n));
+                    }
+                    return Value::Object(b);
+                }
                 if s.relation {
                     let far = ir
                         .schema
@@ -619,10 +738,30 @@ fn shapes(
                 if let Some(p) = &s.pattern {
                     if let Some(re) = p.get("pattern") {
                         b.insert("sh:pattern".into(), re.clone());
+                        let flags = p.get("flags").and_then(Value::as_str);
+                        let unread = re
+                            .as_str()
+                            .map(|r| crate::schema::shacl::xpath_unread(r, flags))
+                            .unwrap_or_default();
+                        if !unread.is_empty() {
+                            tracing::warn!(
+                                format = "json_ld",
+                                target = %format!("{}.{}", s.entity_type, s.path),
+                                pattern = %re,
+                                syntax = %unread.join(", "),
+                                "SHACL: sh:pattern uses syntax outside XPath regex; Meta Ontology Lean will not read it"
+                            );
+                        }
                     }
                     if let Some(f) = p.get("flags") {
                         b.insert("sh:flags".into(), f.clone());
                     }
+                }
+                if let Some((facet, other)) = s.less_than_facet() {
+                    b.insert(
+                        format!("sh:{facet}"),
+                        json!({"@id": format!("{}{}", ns.vocab, other)}),
+                    );
                 }
                 Value::Object(b)
             })
