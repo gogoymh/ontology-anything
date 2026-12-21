@@ -32,7 +32,9 @@ use crate::pipeline::grounded_v2::csv::{self as csvp, CsvRows, TableNotes};
 use crate::pipeline::grounded_v2::structured::{Cell, Table};
 use crate::pipeline::grounded_v2::table_shape;
 use crate::pipeline::grounded_v3::structured_ext;
+use crate::preprocess::datafile::{Column, Columns};
 use crate::preprocess::{CellCopy, LocatedInput, LocatorMap, Prebuilt};
+use crate::schema::list_cells::{self, Separator};
 use crate::schema::table_rows::{self, LeftOut, LeftOutRows, NumberFormat, RowScan};
 use crate::schema::{EntityTypeDef, OntologySchema, PropertyDef, RelationTypeDef};
 
@@ -90,6 +92,9 @@ struct Source<'a> {
     copies: &'a [CellCopy],
     /// Leading columns whose blank cells take the group value above them.
     groups: Vec<usize>,
+    /// What a statistics or GIS file says of each column (by column index): its
+    /// variable label, value labels, or that the reader computed it.
+    info: Vec<Option<&'a Column>>,
 }
 
 /// Repairs each row of a table as it is read: a cell the converter copied from a merged
@@ -270,6 +275,14 @@ pub fn reads_offline(p: &LocatedInput) -> bool {
         || super::tree_induce::is_tree_part(p)
 }
 
+/// Each header's column metadata, by column index.
+fn column_info<'a>(cols: Option<&'a Columns>, headers: &[String]) -> Vec<Option<&'a Column>> {
+    match cols {
+        Some(c) => headers.iter().map(|h| c.get(h)).collect(),
+        None => Vec::new(),
+    }
+}
+
 /// Lower-case file stem: `data/Team Members.csv` -> `Team Members`; a compression
 /// extension goes too (`t.csv.gz` -> `t`), so a compressed table is named like the plain one.
 fn stem(name: &str) -> &str {
@@ -377,8 +390,15 @@ pub fn induce_parts(parts: &mut Vec<LocatedInput>, upload: &str, note: Option<St
                     line_base,
                     copies: &p.copies,
                     groups: Vec::new(),
+                    info: Vec::new(),
                 });
-                sources.last_mut().unwrap().find_groups();
+                let src = sources.last_mut().unwrap();
+                src.info = column_info(p.input.columns.as_deref(), &src.headers);
+                // Rows read from records (dBase, SPSS, Stata): a blank cell is a missing
+                // value, never a group cell to fill down.
+                if !p.locator.as_ref().is_some_and(|m| !m.records.is_empty()) {
+                    src.find_groups();
+                }
             }
         }
         induce(&sources)
@@ -464,6 +484,23 @@ impl<'t> TextIndex<'t> {
         }
         &self.text[bs..be]
     }
+}
+
+/// Which CSV record of `text` char `ch` is in, and how many records `text` holds: a line
+/// break inside a quoted cell does not end a record.
+fn record_of(text: &str, ch: usize) -> Option<(usize, usize)> {
+    let (mut record, mut quoted, mut at) = (0usize, false, None);
+    for (k, c) in text.chars().enumerate() {
+        if k == ch {
+            at = Some(record);
+        }
+        match c {
+            '"' => quoted = !quoted,
+            '\n' if !quoted => record += 1,
+            _ => {}
+        }
+    }
+    Some((at?, record + 1))
 }
 
 /// `C` -> 3, `AA` -> 27.
@@ -555,6 +592,34 @@ impl Source<'_> {
         notes.warning()
     }
 
+    /// A cell's value as read: the label of a coded cell of a labelled column, else the
+    /// cell as written.
+    fn read<'c>(&'c self, col: usize, cell: &'c str) -> &'c str {
+        match self.info.get(col).copied().flatten() {
+            Some(c) => c.label_of(cell).unwrap_or(cell),
+            None => cell,
+        }
+    }
+
+    /// True for a column the reader computed (a shape's type, bbox or point), and for
+    /// a column of value labels: neither is split into list values; a computed one is
+    /// no entity type nor the row's name either.
+    fn plain(&self, col: usize) -> bool {
+        self.info
+            .get(col)
+            .copied()
+            .flatten()
+            .is_some_and(|c| c.plain)
+    }
+
+    fn labelled(&self, col: usize) -> bool {
+        self.info
+            .get(col)
+            .copied()
+            .flatten()
+            .is_some_and(|c| !c.values.is_empty())
+    }
+
     /// Finds the group columns ([`table_shape::group_columns`]) in the first
     /// [`GROUP_SAMPLE_ROWS`] rows, whole tables and streamed ones alike.
     fn find_groups(&mut self) {
@@ -604,7 +669,7 @@ impl Source<'_> {
                 d = loc.clone();
                 if d.sheet.is_some() {
                     if let Some(cell) =
-                        self.cell_of(idx, *start, *end, d.cell_range.as_deref(), line, col)
+                        self.cell_of(idx, *start, *end, d.cell_range.as_deref(), line, ch, col)
                     {
                         d.cell_range = Some(cell);
                     }
@@ -621,6 +686,16 @@ impl Source<'_> {
             && d.chapter.is_none()
         {
             d.line = Some(line as u32 + 1);
+            // Rows read from records cite the record and the field, not the CSV line.
+            if let Some(map) = self.locator.filter(|m| !m.records.is_empty()) {
+                d.line = Some(map.record_of_line(line as u32 + 1));
+                if let Some(h) = self.headers.get(col) {
+                    d.pointer = Some(format!(
+                        "/{}",
+                        h.trim().replace('~', "~0").replace('/', "~1")
+                    ));
+                }
+            }
         }
         if d.file.is_none() {
             d.file = self.file.clone();
@@ -639,8 +714,10 @@ impl Source<'_> {
         )
     }
 
-    /// The single cell (`C7`) of a sheet segment `A1:E50` that holds a value, when the
-    /// segment has one text line per sheet row.
+    /// The single cell (`C7`) of a sheet segment `A1:E50` that holds the value at char
+    /// `ch` on `line`: one text line per sheet row, or, when a cell breaks its line
+    /// (Excel Alt+Enter), one CSV record per sheet row.
+    #[allow(clippy::too_many_arguments)]
     fn cell_of(
         &self,
         idx: &TextIndex<'_>,
@@ -648,16 +725,21 @@ impl Source<'_> {
         end: usize,
         range: Option<&str>,
         line: usize,
+        ch: usize,
         col: usize,
     ) -> Option<String> {
         let (a, b) = range?.split_once(':')?;
         let ((c1, r1), (_, r2)) = (parse_cell(a)?, parse_cell(b)?);
+        let rows = r2.checked_sub(r1)? as usize;
         let first_line = idx.locate(start).1;
         let last_line = idx.locate(end.saturating_sub(1).max(start)).1;
-        if r2.checked_sub(r1)? as usize != last_line - first_line || line < first_line {
-            return None;
-        }
-        let row = r1 + (line - first_line) as u32;
+        let at = if rows == last_line - first_line {
+            line.checked_sub(first_line)?
+        } else {
+            let (at, records) = record_of(idx.slice(start, end), ch.checked_sub(start)?)?;
+            (records == rows + 1).then_some(at)?
+        };
+        let row = r1 + at as u32;
         Some(format!("{}{row}", col_letters(c1 + col as u32)))
     }
 }
@@ -685,10 +767,14 @@ struct Plan {
     nums: Vec<Option<NumberFormat>>,
     /// Per column: the unit of a number column (`USD`, `%`, `천원`).
     units: Vec<Option<String>>,
+    /// Per column: the values a column of value labels takes, when every sampled cell
+    /// is one of its labels (a code without a label leaves the column open).
+    enums: Vec<Option<Vec<String>>>,
     /// Total and footnote rows, by row number, that are no records.
     left_out: BTreeMap<usize, LeftOut>,
-    /// Column, entity type, relation type.
-    dims: Vec<(usize, String, String)>,
+    /// Column, entity type, relation type, and the separator of a list column (one
+    /// entity per piece of a cell).
+    dims: Vec<(usize, String, String, Option<Separator>)>,
     /// Column, target table, target column, relation type, cardinality.
     fks: Vec<(usize, usize, usize, String, &'static str)>,
     /// Columns other tables point at.
@@ -731,7 +817,7 @@ fn is_generic(header: &str) -> bool {
     c.is_empty()
         || c.starts_with("column")
         || GENERIC_HEADERS.iter().any(|g| *g == c)
-        || oa_convert::sqlite::ROW_NAME_COLUMNS
+        || oa_names::ROW_NAME_COLUMNS
             .iter()
             .chain(NAME_HEADERS)
             .any(|n| compact(n) == c)
@@ -845,7 +931,7 @@ fn sample(src: &Source<'_>) -> (RawTable, BTreeMap<usize, LeftOut>) {
             col.push(
                 row.get(i)
                     .and_then(Option::as_ref)
-                    .map(|c| c.value.trim().to_string())
+                    .map(|c| src.read(i, &c.value).trim().to_string())
                     .filter(|v| !v.is_empty()),
             );
         }
@@ -940,22 +1026,25 @@ fn number_columns(
     (nums, units)
 }
 
-fn pick_name(raw: &RawTable, prof: &TableProfile, wide: &[(usize, usize)]) -> NameCol {
+fn pick_name(
+    raw: &RawTable,
+    prof: &TableProfile,
+    wide: &[(usize, usize)],
+    plain: &dyn Fn(usize) -> bool,
+) -> NameCol {
     let rows = prof.rows;
     let col = |i: usize| &prof.columns[i];
     let unique_text = |i: usize| {
         let c = col(i);
-        c.datatype == Datatype::String
+        !plain(i)
+            && c.datatype == Datatype::String
             && c.non_null > 0
             && c.distinct == c.non_null
             && c.non_null * 10 >= rows * 9
             && wide[i].0 <= MAX_NAME_CHARS
             && !table_rows::quantities(raw.values[i].iter().flatten().map(String::as_str))
     };
-    for wanted in oa_convert::sqlite::ROW_NAME_COLUMNS
-        .iter()
-        .chain(NAME_HEADERS)
-    {
+    for wanted in oa_names::ROW_NAME_COLUMNS.iter().chain(NAME_HEADERS) {
         let w = compact(wanted);
         if let Some(i) = raw
             .columns
@@ -976,7 +1065,8 @@ fn pick_name(raw: &RawTable, prof: &TableProfile, wide: &[(usize, usize)]) -> Na
     }
     if let Some(i) = (0..raw.columns.len()).find(|&i| {
         let c = col(i);
-        c.datatype == Datatype::String
+        !plain(i)
+            && c.datatype == Datatype::String
             && !is_key_like(&raw.columns[i])
             && c.non_null * 2 >= rows
             && c.non_null > 0
@@ -997,15 +1087,24 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
         .zip(&left_outs)
         .map(|(((src, raw), prof), left)| number_columns(src, raw, prof, left))
         .collect();
+    // A key the reader computed (a shape's bbox) names no row.
+    for (t, prof) in profiles.iter_mut().enumerate() {
+        if prof.primary_key.iter().any(|&i| sources[t].plain(i)) {
+            prof.primary_key.clear();
+        }
+    }
     let mut plans: Vec<Plan> = Vec::with_capacity(sources.len());
     let mut types: Vec<String> = Vec::new();
     for (t, (raw, prof)) in raws.iter().zip(&profiles).enumerate() {
         let wide = widths(raw);
-        let name_col = pick_name(raw, prof, &wide);
-        let table_type = oa_convert::sqlite::table_entity_type(&sources[t].name);
+        // A computed column or a coded one (`sex`) never names a row.
+        let name_col = pick_name(raw, prof, &wide, &|i| {
+            sources[t].plain(i) || sources[t].labelled(i)
+        });
+        let table_type = oa_names::table_entity_type(&sources[t].name);
         let row_type = match name_col {
             NameCol::Value(i) if !is_generic(&raw.columns[i]) => {
-                oa_convert::sqlite::table_entity_type(&raw.columns[i])
+                oa_names::table_entity_type(&raw.columns[i])
             }
             _ => table_type,
         };
@@ -1044,12 +1143,27 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
             })
             .collect();
         let (nums, units) = std::mem::take(&mut numbers[t]);
+        let enums = (0..raw.columns.len())
+            .map(|i| {
+                let c = sources[t].info.get(i).copied().flatten()?;
+                if c.values.is_empty() {
+                    return None;
+                }
+                let labels = c.enum_values();
+                let closed = raw.values[i].iter().flatten().all(|v| labels.contains(v));
+                if !closed {
+                    debug!(table = %sources[t].name, column = %raw.columns[i], "coded column holds codes without a label; no enum_values");
+                }
+                closed.then_some(labels)
+            })
+            .collect();
         plans.push(Plan {
             row_type,
             name_col,
             props,
             nums,
             units,
+            enums,
             left_out: std::mem::take(&mut left_outs[t]),
             dims: Vec::new(),
             fks: Vec::new(),
@@ -1063,16 +1177,17 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
     if sources.len() > 1 {
         for j in profile::infer_joins(&raws, &profiles) {
             let Some((ci, ki)) = j.single() else { continue };
-            if j.from == j.to || plans[j.from].fks.iter().any(|f| f.0 == ci) {
+            if j.from == j.to
+                || plans[j.from].fks.iter().any(|f| f.0 == ci)
+                || sources[j.from].plain(ci)
+                || sources[j.to].plain(ki)
+            {
                 continue;
             }
             if matches!(plans[j.from].name_col, NameCol::Value(c) if c == ci) {
                 continue;
             }
-            let rel = oa_convert::sqlite::fk_relation_name(
-                &raws[j.from].columns[ci],
-                &sources[j.to].name,
-            );
+            let rel = oa_names::fk_relation_name(&raws[j.from].columns[ci], &sources[j.to].name);
             debug!(
                 from = %sources[j.from].name,
                 to = %sources[j.to].name,
@@ -1102,7 +1217,7 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
             let Some(evidence) = self_reference(raw, prof, ci, pk) else {
                 continue;
             };
-            let rel = oa_convert::sqlite::fk_relation_name(&raw.columns[ci], &sources[t].name);
+            let rel = oa_names::fk_relation_name(&raw.columns[ci], &sources[t].name);
             debug!(
                 table = %sources[t].name,
                 column = %raw.columns[ci],
@@ -1131,12 +1246,47 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
                 break;
             }
             let c = &prof.columns[i];
+            let excluded = skip.contains(&i)
+                || sources[t].plain(i)
+                || sources[t].labelled(i)
+                || prof.primary_key.contains(&i)
+                || plans[t].fks.iter().any(|f| f.0 == i)
+                || c.datatype != Datatype::String
+                || is_key_like(h)
+                || is_generic(h);
+            // A list column (`Alice Kim, Bob Lee`, `rust|cli`): one entity per piece.
+            let list = (!excluded)
+                .then(|| {
+                    list_cells::column_separator(
+                        h,
+                        raw.values[i].iter().flatten().map(String::as_str),
+                    )
+                })
+                .flatten();
+            if let Some(sep) = list {
+                let ty = oa_names::table_entity_type(h);
+                if ty == plans[t].row_type {
+                    continue;
+                }
+                if !types.contains(&ty) {
+                    if types.len() >= MAX_ENTITY_TYPES {
+                        debug!(table = %sources[t].name, column = i, "entity type cap reached; list column kept as a property");
+                        continue;
+                    }
+                    types.push(ty.clone());
+                }
+                let rel = list_relation_name(h);
+                debug!(table = %sources[t].name, column = %h, separator = sep.name(), entity_type = %ty, relation = %rel, "list column becomes one entity per value");
+                dims.push((i, ty, rel, Some(sep)));
+                continue;
+            }
             let repeated = c.non_null >= 2
                 && c.distinct >= 1
                 && c.distinct < c.non_null
                 && c.distinct <= MAX_DIMENSION_VALUES
                 && (c.distinct <= 64 || c.distinct * 2 <= c.non_null);
             if skip.contains(&i)
+                || sources[t].plain(i)
                 || prof.primary_key.contains(&i)
                 || plans[t].fks.iter().any(|f| f.0 == i)
                 || c.datatype != Datatype::String
@@ -1148,7 +1298,7 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
             {
                 continue;
             }
-            let ty = oa_convert::sqlite::table_entity_type(h);
+            let ty = oa_names::table_entity_type(h);
             if ty == plans[t].row_type {
                 continue;
             }
@@ -1159,8 +1309,8 @@ fn plan_tables(sources: &[Source<'_>]) -> Vec<Plan> {
                 }
                 types.push(ty.clone());
             }
-            let rel = oa_convert::sqlite::fk_relation_name(h, h);
-            dims.push((i, ty, rel));
+            let rel = oa_names::fk_relation_name(h, h);
+            dims.push((i, ty, rel, None));
         }
         plans[t].dims = dims;
     }
@@ -1251,6 +1401,7 @@ impl Facts {
         };
         if new {
             self.relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -1347,6 +1498,66 @@ fn note_left_out(
     }
 }
 
+/// `authors` -> `HAS_AUTHOR`, `Tech Stacks` -> `HAS_TECH_STACK`: the relation a list
+/// column makes, named like a JSON array of the same key (`tree_induce`).
+fn list_relation_name(header: &str) -> String {
+    let parts: Vec<&str> = header
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|p| !p.is_empty())
+        .collect();
+    let Some((last, head)) = parts.split_last() else {
+        return oa_names::fk_relation_name(header, header);
+    };
+    let mut words: Vec<String> = head.iter().map(|w| w.to_string()).collect();
+    words.push(oa_names::singularize(last));
+    let joined = words.join("_");
+    oa_names::fk_relation_name(&joined, &joined)
+}
+
+/// One entity per value of a list cell, each linked from the row: the entity and its
+/// link are both cited at that value's own place in the cell, never the whole cell. A
+/// value met in an earlier row is the same entity.
+#[allow(clippy::too_many_arguments)]
+fn list_cell(
+    src: &Source<'_>,
+    idx: &TextIndex<'_>,
+    facts: &mut Facts,
+    c: &Cell,
+    col: usize,
+    ty: &str,
+    rel: &str,
+    sep: Separator,
+    row_id: &str,
+) {
+    let raw = idx.slice(c.char_start, c.char_end);
+    for (text, s, e) in list_cells::locate(&c.value, raw, sep) {
+        let value = crate::ir::nfc(text);
+        let value = value.as_ref();
+        let (start, end) = (c.char_start + s, c.char_start + e);
+        let line = idx.locate(start).1;
+        let doc = src.doc_at(idx, start, line, col);
+        let prov = src.prov(idx, start, end, doc);
+        let id = stable_entity_id(ty, value);
+        if !facts.has_entity(&id) {
+            let mut props = BTreeMap::new();
+            props.insert("name".to_string(), Value::String(value.to_string()));
+            facts.add_entity(Entity {
+                typed_by_source: false,
+                lineage: Default::default(),
+                status: None,
+                retracted_reason: None,
+                id: id.clone(),
+                entity_type: ty.to_string(),
+                properties: props,
+                aliases: Vec::new(),
+                provenance: vec![prov.clone()],
+                confidence: Some(1.0),
+            });
+        }
+        facts.add_relation(rel, row_id, &id, prov);
+    }
+}
+
 /// At most this many values a foreign-key warning quotes.
 const MAX_UNMATCHED_EXAMPLES: usize = 3;
 
@@ -1435,6 +1646,7 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
         let mut row_no = 0usize;
         let mut at = 0usize;
         let mut left = LeftOutRows::default();
+        let mut list_cells_split = 0usize;
         let repair = src.each_row(|row, copied| {
             let k = at;
             at += 1;
@@ -1468,12 +1680,20 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                 // entity as one written elsewhere; evidence keeps the source's spelling.
                 NameCol::Value(i) if cell(i).is_some() => {
                     let c = cell(i).unwrap();
-                    (crate::ir::nfc(c.value.trim()).into_owned(), c, i)
+                    (
+                        crate::ir::nfc(src.read(i, &c.value).trim()).into_owned(),
+                        c,
+                        i,
+                    )
                 }
                 NameCol::Keyed(i) if cell(i).is_some() => {
                     let c = cell(i).unwrap();
                     (
-                        format!("{} {}", plan.row_type, crate::ir::nfc(c.value.trim())),
+                        format!(
+                            "{} {}",
+                            plan.row_type,
+                            crate::ir::nfc(src.read(i, &c.value).trim())
+                        ),
                         c,
                         i,
                     )
@@ -1486,9 +1706,11 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                 let (Some((key, dt)), Some(c)) = (p, cell(i)) else {
                     continue;
                 };
+                // A coded cell is its label; its evidence keeps the code as written.
+                let value = src.read(i, &c.value);
                 let v = match &plan.nums[i] {
-                    Some(f) => f.value(&c.value),
-                    None => typed(c.value.trim(), *dt),
+                    Some(f) => f.value(value),
+                    None => typed(value.trim(), *dt),
                 };
                 if let Some(v) = v {
                     properties.insert(key.clone(), v);
@@ -1500,27 +1722,52 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                 line_of(name_col, name_cell),
                 name_col,
             );
+            let versioned =
+                properties.contains_key("recorded_at") || properties.contains_key("superseded_at");
+            let identity = if versioned {
+                serde_json::to_string(&properties).expect("JSON properties")
+            } else {
+                name.clone()
+            };
+            let (start, end) = if versioned {
+                (
+                    first.char_start,
+                    row.iter()
+                        .flatten()
+                        .map(|c| c.char_end)
+                        .max()
+                        .unwrap_or(first.char_end),
+                )
+            } else {
+                (name_cell.char_start, name_cell.char_end)
+            };
             let row_id = facts.add_entity(Entity {
+                typed_by_source: false,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
-                id: stable_entity_id(&plan.row_type, &name),
+                id: stable_entity_id(&plan.row_type, &identity),
                 entity_type: plan.row_type.clone(),
                 properties,
                 aliases: Vec::new(),
-                provenance: vec![src.prov(&idx, name_cell.char_start, name_cell.char_end, doc)],
+                provenance: vec![src.prov(&idx, start, end, doc)],
                 confidence: Some(1.0),
             });
             for &k in &plan.targeted {
                 if let Some(c) = cell(k) {
                     key_maps[t]
-                        .entry((k, profile::norm_key(&c.value)))
+                        .entry((k, profile::norm_key(src.read(k, &c.value))))
                         .or_insert_with(|| row_id.clone());
                 }
             }
-            for (i, ty, rel) in &plan.dims {
+            for (i, ty, rel, sep) in &plan.dims {
                 let Some(c) = cell(*i) else { continue };
-                let value = crate::ir::nfc(c.value.trim());
+                if let Some(sep) = sep {
+                    list_cell(src, &idx, &mut facts, c, *i, ty, rel, *sep, &row_id);
+                    list_cells_split += 1;
+                    continue;
+                }
+                let value = crate::ir::nfc(src.read(*i, &c.value).trim());
                 let value = value.as_ref();
                 if value.is_empty() {
                     continue;
@@ -1533,6 +1780,7 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                     let mut props = BTreeMap::new();
                     props.insert("name".to_string(), Value::String(value.to_string()));
                     facts.add_entity(Entity {
+                        typed_by_source: false,
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -1553,7 +1801,7 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                 // A table read before this one has all its keys: the link is made now,
                 // not held with its provenance until every table is read.
                 if *to < t {
-                    let key = (*k, profile::norm_key(&c.value));
+                    let key = (*k, profile::norm_key(src.read(*i, &c.value)));
                     match key_maps[*to].get(&key) {
                         Some(target) => {
                             let prov =
@@ -1573,7 +1821,7 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                     at: (c.char_start, c.char_end),
                     table: *to,
                     col: *k,
-                    key: profile::norm_key(&c.value),
+                    key: profile::norm_key(src.read(*i, &c.value)),
                     fk: n,
                     prov: link_provenance(src, &idx, name_cell, c, line, *i, is_copy(*i)),
                 });
@@ -1593,6 +1841,9 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
                 "table {} has a header row but no data rows; only its schema was induced",
                 src.name
             ));
+        }
+        if list_cells_split > 0 {
+            debug!(table = %src.name, cells = list_cells_split, "list cells read one entity per value");
         }
         debug!(table = %src.name, rows = row_no, sampled = plan.rows_sampled, "table read without a model");
     }
@@ -1646,9 +1897,11 @@ fn induce(sources: &[Source<'_>]) -> Prebuilt {
         "table schema induced without a model"
     );
     Prebuilt {
+        nested: false,
         passages: Vec::new(),
         source_kind: None,
         original: None,
+        held: Vec::new(),
         entities: facts.entities,
         relations: facts.relations,
         schema: Some(schema),
@@ -1679,6 +1932,7 @@ pub(crate) fn entity_def(name: &str, description: String) -> EntityTypeDef {
         same_as: Vec::new(),
         subclass_of: None,
         disjoint_with: Vec::new(),
+        partition_key: Vec::new(),
         implied_name: false,
         related_synonyms: Vec::new(),
         broad_synonyms: Vec::new(),
@@ -1695,6 +1949,8 @@ pub(crate) fn relation_def(
     description: String,
 ) -> RelationTypeDef {
     RelationTypeDef {
+        aliases: Vec::new(),
+        roles: Default::default(),
         name: name.to_string(),
         description: Some(description),
         source: source.to_string(),
@@ -1709,6 +1965,7 @@ pub(crate) fn relation_def(
         key_columns: Vec::new(),
         key_name: None,
         label: None,
+        separator: None,
     }
 }
 
@@ -1728,22 +1985,34 @@ fn build_schema(sources: &[Source<'_>], plans: &[Plan]) -> OntologySchema {
             format!("A row of table {}, induced without a model", src.name),
         );
         let def = &mut schema.entity_types[e];
-        for ((key, dt), unit) in plan
-            .props
-            .iter()
-            .zip(&plan.units)
-            .filter_map(|(p, u)| Some((p.as_ref()?, u)))
-        {
+        for (i, (prop, unit)) in plan.props.iter().zip(&plan.units).enumerate() {
+            let info = src.info.get(i).copied().flatten();
+            let Some((key, dt)) = prop else {
+                // The name column's variable label describes `name`.
+                if let (Some(label), Some(name)) = (
+                    info.and_then(|c| c.label.clone()),
+                    def.properties.get_mut("name"),
+                ) {
+                    name.description.get_or_insert(label);
+                }
+                continue;
+            };
             def.properties.entry(key.clone()).or_insert_with(|| {
                 let mut p = prop_def(type_str(*dt), false);
                 p.unit = unit.clone();
+                // What the file says of the column: its variable label, and its value
+                // labels as the values the property takes.
+                if let Some(c) = info {
+                    p.description = c.label.clone();
+                    p.enum_values = plan.enums[i].clone();
+                }
                 p
             });
         }
         if def.keys.is_empty() {
             def.keys = plan.keys.clone();
         }
-        for (i, ty, _) in &plan.dims {
+        for (i, ty, _, _) in &plan.dims {
             let header = &src.headers[*i];
             let d = entity(
                 &mut schema,
@@ -1757,15 +2026,26 @@ fn build_schema(sources: &[Source<'_>], plans: &[Plan]) -> OntologySchema {
     }
     let mut rel_seen: HashSet<(String, String, String)> = HashSet::new();
     for (src, plan) in sources.iter().zip(plans) {
-        for (i, ty, rel) in &plan.dims {
+        for (i, ty, rel, sep) in &plan.dims {
             if rel_seen.insert((rel.clone(), plan.row_type.clone(), ty.clone())) {
-                schema.relation_types.push(relation_def(
-                    rel,
-                    &plan.row_type,
-                    ty,
-                    "many_to_one",
-                    format!("Column {} of table {}", src.headers[*i], src.name),
-                ));
+                let (card, desc) = match sep {
+                    Some(s) => (
+                        "many_to_many",
+                        format!(
+                            "Values of list column {} of table {}, split at each {}",
+                            src.headers[*i],
+                            src.name,
+                            s.name()
+                        ),
+                    ),
+                    None => (
+                        "many_to_one",
+                        format!("Column {} of table {}", src.headers[*i], src.name),
+                    ),
+                };
+                schema
+                    .relation_types
+                    .push(relation_def(rel, &plan.row_type, ty, card, desc));
             }
         }
         for (i, to, _, rel, card) in &plan.fks {
@@ -1806,6 +2086,7 @@ mod tests {
             line_base: 0,
             copies: &[],
             groups: Vec::new(),
+            info: Vec::new(),
         }
     }
 
@@ -1884,6 +2165,14 @@ mod tests {
         ] {
             assert!(!is_self_ref_name(h), "{h}");
         }
+    }
+
+    #[test]
+    fn records_skip_line_breaks_inside_quoted_cells() {
+        let t = "a,\"x\ny\",b\nc,d,e";
+        assert_eq!(record_of(t, 0), Some((0, 2)));
+        assert_eq!(record_of(t, 5), Some((0, 2)));
+        assert_eq!(record_of(t, t.chars().count() - 1), Some((1, 2)));
     }
 
     #[test]

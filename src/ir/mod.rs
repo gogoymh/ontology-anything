@@ -1,10 +1,13 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use tracing::{info, warn};
 
 use crate::schema::{OntologySchema, SchemaLineage, SchemaMode};
 
+mod conflict;
 pub(crate) mod identity;
+pub use conflict::{conflict_hold, same_value};
 pub mod known;
 pub mod temporal;
 
@@ -328,6 +331,13 @@ pub struct Entity {
     /// Why the source withdrew the fact, quoted from it (only with `status: retracted`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub retracted_reason: Option<String>,
+    /// A table, SQL, RDF, a graph label or the schema gave `entity_type`, not a model.
+    /// Read by [`crate::pipeline::lineage::TypedBy`] for `property_graph`'s `by`; never
+    /// read from input, so no reply or plugin can claim it. Kept apart from `lineage`
+    /// because a verifier rewrites `accepted_by`, and a table's rows in a document a model
+    /// also read share that run's models. It sits in the struct's padding.
+    #[serde(skip)]
+    pub typed_by_source: bool,
 }
 
 /// The audit trail of one fact: the source file, the algorithm and models that produced
@@ -345,6 +355,38 @@ pub struct FactLineage {
     /// `symbolic_parser`, `decision_model`, `vision_model`, `model`, `plugin:<name>`,
     /// or `unchecked` (verifier `off`).
     pub accepted_by: String,
+    /// The lineage a fact read back from this engine's own output (`-f graphml`,
+    /// `-f neo4j_csv`, `-f mermaid`) carried there: the file, places and check it first
+    /// came from, kept apart from the fact's properties.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub derived_from: Option<Box<DerivedFrom>>,
+}
+
+/// Where a fact read back from this engine's own graph output first came from.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct DerivedFrom {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub source_blake3: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub strategy: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub models: Vec<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub accepted_by: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f64>,
+    /// The places it was stated (`x.ics, line 8`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub locators: Vec<String>,
+    /// The quotes that stated it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub evidences: Vec<String>,
+}
+
+impl DerivedFrom {
+    pub fn is_empty(&self) -> bool {
+        *self == DerivedFrom::default()
+    }
 }
 
 impl FactLineage {
@@ -356,6 +398,23 @@ impl FactLineage {
             ("models", self.models.join(",")),
             ("accepted_by", self.accepted_by.clone()),
         ]
+    }
+
+    /// A lineage that holds only [`FactLineage::derived_from`], set by a reader before the
+    /// engine knows the run: the run's fields are stamped in, `derived_from` is kept.
+    pub fn pending(derived_from: DerivedFrom) -> Self {
+        FactLineage {
+            derived_from: Some(Box::new(derived_from)),
+            ..FactLineage::default()
+        }
+    }
+
+    /// True for a lineage [`FactLineage::pending`] made that has not been stamped yet.
+    pub fn is_pending(&self) -> bool {
+        self.source_blake3.is_empty()
+            && self.strategy.is_empty()
+            && self.accepted_by.is_empty()
+            && self.derived_from.is_some()
     }
 
     /// Folds another part's lineage of the same fact in: models and checks are unioned.
@@ -373,14 +432,16 @@ impl FactLineage {
 
 impl Entity {
     pub fn display_name(&self) -> Option<String> {
-        for key in ["name", "title", "label", "id"] {
-            if let Some(Value::String(s)) = self.properties.get(key) {
-                if !s.trim().is_empty() {
-                    return Some(s.clone());
-                }
-            }
-        }
-        None
+        self.display_key()
+            .and_then(|k| self.properties.get(k)?.as_str().map(str::to_string))
+    }
+
+    /// The property [`Entity::display_name`] reads: the first of `name`, `title`, `label`
+    /// and `id` that holds non-blank text.
+    pub fn display_key(&self) -> Option<&'static str> {
+        ["name", "title", "label", "id"].into_iter().find(|key| {
+            matches!(self.properties.get(*key), Some(Value::String(s)) if !s.trim().is_empty())
+        })
     }
 }
 
@@ -391,6 +452,12 @@ pub struct Relation {
     pub relation_type: String,
     pub source_id: String,
     pub target_id: String,
+    /// The entity ids of an n-ary relation fact by role (`property_graph` 1.4), written
+    /// `{role: id}`, or `{role: [id, ...]}` for a role with several entities, as Meta
+    /// Ontology Lean (MOL-120) reads it. `source_id` and `target_id` are then the first
+    /// ids of the schema's first two roles. Empty (and left out) for a binary fact.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty", with = "role_ids")]
+    pub roles: BTreeMap<String, Vec<String>>,
     #[serde(default)]
     pub properties: BTreeMap<String, Value>,
     #[serde(default)]
@@ -408,6 +475,52 @@ pub struct Relation {
     /// Why the source withdrew the fact, quoted from it (only with `status: retracted`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub retracted_reason: Option<String>,
+}
+
+/// `Relation::roles` as Meta Ontology Lean reads it: one id as a string, several as a list.
+mod role_ids {
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    use std::collections::BTreeMap;
+
+    #[derive(Serialize, Deserialize)]
+    #[serde(untagged)]
+    enum Ids<'a> {
+        One(std::borrow::Cow<'a, str>),
+        Many(Vec<String>),
+    }
+
+    pub fn serialize<S: Serializer>(
+        roles: &BTreeMap<String, Vec<String>>,
+        s: S,
+    ) -> Result<S::Ok, S::Error> {
+        let out: BTreeMap<&str, Ids<'_>> = roles
+            .iter()
+            .map(|(k, ids)| {
+                let v = match ids.as_slice() {
+                    [one] => Ids::One(one.as_str().into()),
+                    many => Ids::Many(many.to_vec()),
+                };
+                (k.as_str(), v)
+            })
+            .collect();
+        out.serialize(s)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(
+        d: D,
+    ) -> Result<BTreeMap<String, Vec<String>>, D::Error> {
+        let raw: BTreeMap<String, Ids<'static>> = BTreeMap::deserialize(d)?;
+        Ok(raw
+            .into_iter()
+            .map(|(k, v)| {
+                let ids = match v {
+                    Ids::One(one) => vec![one.into_owned()],
+                    Ids::Many(many) => many,
+                };
+                (k, ids)
+            })
+            .collect())
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -485,6 +598,46 @@ pub struct ExtractionMeta {
     /// tool, report SHA-256, number of sources). Present only when the schema had it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub schema_derived_from: Option<SchemaLineage>,
+    /// What the schema's export said it left out (Meta Ontology Lean's `not_exported`:
+    /// `not_carried` counts by rule kind and the names it could not type), as written.
+    /// Present only when the schema had it and it states a loss.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema_not_exported: Option<serde_json::Value>,
+    /// Types and properties of the schema that no data can fill, each with a minimal set of
+    /// rules that cannot be kept together. Present only when the schema has one.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub schema_contradictions: Vec<crate::schema::contradictions::SchemaContradiction>,
+    /// Property `same_as` pairs that add a rule one side did not state, or that leave no
+    /// possible pair. Present only when the schema has one. Does not raise
+    /// `contract_version`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub property_rule_added: Vec<crate::schema::property_rules::PropertyRuleAdded>,
+    /// The encoding a non-UTF-8 input was read with, by its WHATWG name
+    /// (`windows-1251`, `Shift_JIS`, `UTF-16LE`). Absent for UTF-8 input.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_encoding: Option<String>,
+    /// How `source_encoding` was chosen: `bom`, `declared` (the content type, an HTML
+    /// `<meta>` or an XML declaration), `override` (`--encoding`, `options.encoding`) or
+    /// `detected`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_encoding_method: Option<String>,
+    /// Counts of an entity-typing run (`entity_typing` option): only on that path.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entity_typing: Option<EntityTypingStats>,
+}
+
+/// What an entity-typing run did with the things it was given: how many were sent to the
+/// model, typed (one class or more), left empty, sent back once for a repair, and
+/// dropped because the repair answer was still wrong.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct EntityTypingStats {
+    pub sent: usize,
+    pub typed: usize,
+    pub empty: usize,
+    pub sent_back: usize,
+    pub dropped: usize,
+    pub model: String,
+    pub batch_size: usize,
 }
 
 /// Why a candidate fact was withheld from the verified output.
@@ -813,6 +966,9 @@ pub fn stable_relation_id(relation_type: &str, source_id: &str, target_id: &str)
 
 /// Use the complete declared key, then a unique property, display name or local id.
 pub fn entity_identity(schema: &OntologySchema, e: &Entity) -> String {
+    if e.properties.contains_key("recorded_at") || e.properties.contains_key("superseded_at") {
+        return serde_json::to_string(&e.properties).expect("JSON properties");
+    }
     identity::identity(schema, e)
         .or_else(|| e.display_name())
         .unwrap_or_else(|| e.id.clone())
@@ -872,17 +1028,278 @@ fn looks_like_email_stub(s: &str) -> bool {
     t.contains('@') && !t.contains(' ')
 }
 
+/// Facts the parts of one input are merged into, with where each value was stated.
+struct Merged {
+    /// `(type, property)` pairs the schema declares as `array`: their values are unioned.
+    multi: HashSet<(String, String)>,
+    entity_origins: conflict::Origins,
+    relation_origins: conflict::Origins,
+    /// `(type, source, target)` -> position in `relations`, so a duplicate is found in O(1).
+    relation_index: HashMap<(String, String, String), usize>,
+    /// Key properties per entity type of the caller's schema: a name that only repeats one
+    /// yields to the name the entity's own row gives. Empty without a schema.
+    keys: HashMap<String, Vec<String>>,
+    held: Vec<HeldFact>,
+}
+
+impl Merged {
+    fn new(schema: &OntologySchema, user_schema: bool) -> Self {
+        let array = |p: &crate::schema::PropertyDef| p.prop_type.eq_ignore_ascii_case("array");
+        let mut multi = HashSet::new();
+        for t in &schema.entity_types {
+            for (k, p) in &t.properties {
+                if array(p) {
+                    multi.insert((t.name.clone(), k.clone()));
+                }
+            }
+        }
+        for t in &schema.relation_types {
+            for (k, p) in &t.properties {
+                if array(p) {
+                    multi.insert((t.name.clone(), k.clone()));
+                }
+            }
+        }
+        Self {
+            multi,
+            entity_origins: Default::default(),
+            relation_origins: Default::default(),
+            relation_index: HashMap::new(),
+            keys: schema
+                .entity_types
+                .iter()
+                .filter(|_| user_schema)
+                .map(|t| (t.name.clone(), t.keys.clone()))
+                .collect(),
+            held: Vec::new(),
+        }
+    }
+
+    /// True when `name` only repeats a key of `e` (`U1`, from a cell that references it).
+    fn name_is_key(&self, e: &Entity, name: &str) -> bool {
+        self.keys.get(&e.entity_type).is_some_and(|keys| {
+            keys.iter().filter(|k| *k != "name").any(|k| {
+                e.properties
+                    .get(k)
+                    .is_some_and(|v| crate::serializer::value_text(v).trim() == name.trim())
+            })
+        })
+    }
+
+    fn hold(&mut self, clash: conflict::Clash, fact_type: String, name: String) {
+        info!(
+            fact_type = %fact_type,
+            property = %clash.property,
+            kept = %clash.kept.0,
+            dropped = %clash.dropped.0,
+            kept_file = %clash.file(false),
+            dropped_file = %clash.file(true),
+            "parts state different values of one fact; the first part's value is kept and the other held as a conflict"
+        );
+        let property = clash.property.clone();
+        let hold = clash.into_hold(format!("{fact_type}.{property}"), name);
+        self.held.push(hold);
+    }
+
+    /// Folds `e` into merged entity `t`, at position `pos`.
+    fn entity_into(&mut self, pos: usize, t: &mut Entity, e: Entity) {
+        // Names that differ become aliases, not conflicts.
+        let (tkey, ekey) = (t.display_key(), e.display_key());
+        // Promote a human name over an email-address stub (e.g. `priya@acme.example` -> `Priya Natarajan`).
+        let old_name = t.display_name();
+        let new_name = e.display_name();
+        if let (Some(old), Some(new)) = (old_name, new_name) {
+            if (looks_like_email_stub(&old) && !looks_like_email_stub(&new))
+                || (self.name_is_key(t, &old) && !self.name_is_key(&e, &new))
+            {
+                if !t.aliases.contains(&old) {
+                    t.aliases.push(old);
+                }
+                t.properties.insert("name".to_string(), Value::String(new));
+            } else if !old.eq_ignore_ascii_case(&new) && !t.aliases.contains(&new) {
+                t.aliases.push(new);
+            }
+        }
+        for a in e.aliases {
+            if !t.aliases.contains(&a)
+                && t.display_name().is_none_or(|n| !n.eq_ignore_ascii_case(&a))
+            {
+                t.aliases.push(a);
+            }
+        }
+        let ty = t.entity_type.clone();
+        let clashes = self.entity_origins.fold(
+            pos,
+            &mut t.properties,
+            &t.provenance,
+            e.properties,
+            &e.provenance,
+            |k| k == "name" || Some(k) == tkey || Some(k) == ekey,
+            |k| self.multi.contains(&(ty.clone(), k.to_string())),
+        );
+        if !clashes.is_empty() {
+            let name = t.display_name().unwrap_or_else(|| t.id.clone());
+            for c in clashes {
+                self.hold(c, ty.clone(), name.clone());
+            }
+        }
+        t.provenance.extend(e.provenance);
+        t.typed_by_source |= e.typed_by_source;
+        t.confidence = match (t.confidence, e.confidence) {
+            (Some(a), Some(b)) => Some(a.max(b)),
+            (a, b) => a.or(b),
+        };
+        match (&mut t.lineage, &e.lineage) {
+            (Some(a), Some(b)) => a.absorb(b),
+            (None, Some(b)) => t.lineage = Some(b.clone()),
+            _ => {}
+        }
+    }
+
+    /// Adds `r` to `relations`, or folds it into the relation of the same type and ends.
+    /// Returns `r` back when it is new, for the caller to place.
+    fn relation_into(
+        &mut self,
+        relations: &mut [Relation],
+        entities: &[Entity],
+        r: Relation,
+    ) -> Option<Relation> {
+        let key = (
+            r.relation_type.clone(),
+            r.source_id.clone(),
+            r.target_id.clone(),
+        );
+        let Some(&pos) = self.relation_index.get(&key) else {
+            return Some(r);
+        };
+        let t = &mut relations[pos];
+        let ty = t.relation_type.clone();
+        let clashes = self.relation_origins.fold(
+            pos,
+            &mut t.properties,
+            &t.provenance,
+            r.properties,
+            &r.provenance,
+            |_| false,
+            |k| self.multi.contains(&(ty.clone(), k.to_string())),
+        );
+        if !clashes.is_empty() {
+            let ends = HeldEnds::of(t, entities);
+            let end = |n: &Option<String>, id: &str| n.clone().unwrap_or_else(|| id.to_string());
+            let name = format!(
+                "{} -> {}",
+                end(&ends.source_name, &t.source_id),
+                end(&ends.target_name, &t.target_id)
+            );
+            for c in clashes {
+                self.hold(c, ty.clone(), name.clone());
+                if let Some(h) = self.held.last_mut() {
+                    h.ends = ends.clone();
+                }
+            }
+        }
+        t.provenance.extend(r.provenance);
+        match (&mut t.lineage, &r.lineage) {
+            (Some(a), Some(b)) => a.absorb(b),
+            (None, Some(b)) => t.lineage = Some(b.clone()),
+            _ => {}
+        }
+        None
+    }
+
+    /// Records `r`, about to be pushed at `pos` of the relations.
+    fn place_relation(&mut self, pos: usize, r: &Relation) {
+        self.relation_index
+            .entry((
+                r.relation_type.clone(),
+                r.source_id.clone(),
+                r.target_id.clone(),
+            ))
+            .or_insert(pos);
+        self.relation_origins.push(r.provenance.len());
+    }
+}
+
+/// The file a part was read from, for messages: its facts' file, else its title.
+fn part_file(ir: &OntologyIR) -> String {
+    ir.entities
+        .iter()
+        .flat_map(|e| &e.provenance)
+        .chain(ir.relations.iter().flat_map(|r| &r.provenance))
+        .find_map(|p| p.doc.file.clone())
+        .unwrap_or_else(|| ir.source.title.clone())
+}
+
+/// Folds the property definitions of a later part's type into the merged type's. A
+/// property declared with another datatype keeps the first one and adds a warning.
+fn merge_property_defs(
+    existing: &mut BTreeMap<String, crate::schema::PropertyDef>,
+    incoming: &BTreeMap<String, crate::schema::PropertyDef>,
+    ty: &str,
+    files: (&str, &str),
+    warnings: &mut Vec<String>,
+) {
+    for (pk, pv) in incoming {
+        match existing.get(pk) {
+            None => {
+                existing.insert(pk.clone(), pv.clone());
+            }
+            Some(old) if !old.prop_type.eq_ignore_ascii_case(&pv.prop_type) => {
+                warn!(
+                    fact_type = %ty,
+                    property = %pk,
+                    kept = %old.prop_type,
+                    dropped = %pv.prop_type,
+                    kept_file = %files.0,
+                    dropped_file = %files.1,
+                    "parts declare different datatypes for one property; the first is kept"
+                );
+                let w = format!(
+                    "schema: {ty}.{pk} is {} in {} but {} in {}; kept {}",
+                    old.prop_type, files.0, pv.prop_type, files.1, old.prop_type
+                );
+                if !warnings.contains(&w) {
+                    warnings.push(w);
+                }
+            }
+            Some(_) => {}
+        }
+    }
+}
+
 /// Merges the results of a document's parts (its text, each sheet, its page images, or
 /// multiple files in a folder/archive) into one graph. Schema keys and unique properties
 /// take priority over names, aliases and contact identifiers. Merged entities keep
 /// every provenance. Ids that clash get a `_p<N>` suffix.
+///
+/// Parts are merged in the order given (a folder's path order). When two parts state
+/// different values of one property of the same entity or relation, the first part's
+/// value is kept and the other is held as a `property` fact with reason `conflict`,
+/// naming both values, their quotes and files. Values that only differ in form (a number
+/// and its text, Unicode form, spacing or case) are not conflicts; array properties take
+/// the union. A property one part declares with another datatype keeps the first one and
+/// adds a `meta.warnings` line.
 pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
+    merge(parts, false)
+}
+
+/// [`merge_parts`] for parts read under the caller's schema, whose keys are declared, not
+/// inferred: an entity another file names only by its key (`U1` in `assignments.csv`) takes
+/// the name its own row gives (`Ann` in `users.csv`), whichever file comes first.
+pub fn merge_parts_with_schema(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
+    merge(parts, true)
+}
+
+fn merge(parts: Vec<OntologyIR>, user_schema: bool) -> Option<OntologyIR> {
     let mut it = parts.into_iter();
     let mut base = it.next()?;
     if it.len() == 0 {
         return Some(base);
     }
+    let base_file = part_file(&base);
+    let mut schema_warnings = Vec::new();
     for ir in it.as_slice() {
+        let file = part_file(ir);
         for et in &ir.schema.entity_types {
             if let Some(existing) = base
                 .schema
@@ -890,12 +1307,13 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
                 .iter_mut()
                 .find(|x| x.name == et.name)
             {
-                for (pk, pv) in &et.properties {
-                    existing
-                        .properties
-                        .entry(pk.clone())
-                        .or_insert_with(|| pv.clone());
-                }
+                merge_property_defs(
+                    &mut existing.properties,
+                    &et.properties,
+                    &et.name,
+                    (&base_file, &file),
+                    &mut schema_warnings,
+                );
                 for key in &et.keys {
                     if !existing.keys.contains(key) {
                         existing.keys.push(key.clone());
@@ -911,11 +1329,25 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
             }
         }
         for rt in &ir.schema.relation_types {
-            if !base.schema.relation_types.iter().any(|x| x.name == rt.name) {
+            if let Some(existing) = base
+                .schema
+                .relation_types
+                .iter_mut()
+                .find(|x| x.name == rt.name)
+            {
+                merge_property_defs(
+                    &mut existing.properties,
+                    &rt.properties,
+                    &rt.name,
+                    (&base_file, &file),
+                    &mut schema_warnings,
+                );
+            } else {
                 base.schema.relation_types.push(rt.clone());
             }
         }
     }
+    base.meta.warnings.extend(schema_warnings);
 
     // Resolve across all parts before consuming any. A later part may reveal
     // a second candidate for a name that looked unambiguous in the first two.
@@ -937,41 +1369,7 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         groups.join(links);
         groups.roots
     };
-    let merge_entity_into = |t: &mut Entity, e: Entity| {
-        // Promote a human name over an email-address stub (e.g. `priya@acme.example` -> `Priya Natarajan`).
-        let old_name = t.display_name();
-        let new_name = e.display_name();
-        if let (Some(old), Some(new)) = (old_name, new_name) {
-            if looks_like_email_stub(&old) && !looks_like_email_stub(&new) {
-                if !t.aliases.contains(&old) {
-                    t.aliases.push(old);
-                }
-                t.properties.insert("name".to_string(), Value::String(new));
-            } else if !old.eq_ignore_ascii_case(&new) && !t.aliases.contains(&new) {
-                t.aliases.push(new);
-            }
-        }
-        t.provenance.extend(e.provenance);
-        for a in e.aliases {
-            if !t.aliases.contains(&a)
-                && t.display_name().is_none_or(|n| !n.eq_ignore_ascii_case(&a))
-            {
-                t.aliases.push(a);
-            }
-        }
-        for (pk, pv) in e.properties {
-            t.properties.entry(pk).or_insert(pv);
-        }
-        t.confidence = match (t.confidence, e.confidence) {
-            (Some(a), Some(b)) => Some(a.max(b)),
-            (a, b) => a.or(b),
-        };
-        match (&mut t.lineage, &e.lineage) {
-            (Some(a), Some(b)) => a.absorb(b),
-            (None, Some(b)) => t.lineage = Some(b.clone()),
-            _ => {}
-        }
-    };
+    let mut m = Merged::new(&base.schema, user_schema);
 
     // Collapse base entities that a later part bridged into the same group.
     let mut root_to_pos: HashMap<usize, usize> = HashMap::new();
@@ -984,31 +1382,22 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         if let Some(&pos) = root_to_pos.get(&root) {
             let t = &mut base.entities[pos];
             base_remap.insert(e.id.clone(), t.id.clone());
-            merge_entity_into(t, e);
+            m.entity_into(pos, t, e);
         } else {
             let pos = base.entities.len();
             root_to_pos.insert(root, pos);
+            m.entity_origins.push(e.provenance.len());
             base.entities.push(e);
         }
     }
-    if !base_remap.is_empty() {
-        let base_rels_in = std::mem::take(&mut base.relations);
-        for mut r in base_rels_in {
+    let base_rels_in = std::mem::take(&mut base.relations);
+    for mut r in base_rels_in {
+        if !base_remap.is_empty() {
             r.source_id = base_remap.get(&r.source_id).cloned().unwrap_or(r.source_id);
             r.target_id = base_remap.get(&r.target_id).cloned().unwrap_or(r.target_id);
-            if let Some(t) = base.relations.iter_mut().find(|x| {
-                x.relation_type == r.relation_type
-                    && x.source_id == r.source_id
-                    && x.target_id == r.target_id
-            }) {
-                t.provenance.extend(r.provenance);
-                match (&mut t.lineage, &r.lineage) {
-                    (Some(a), Some(b)) => a.absorb(b),
-                    (None, Some(b)) => t.lineage = Some(b.clone()),
-                    _ => {}
-                }
-                continue;
-            }
+        }
+        if let Some(r) = m.relation_into(&mut base.relations, &base.entities, r) {
+            m.place_relation(base.relations.len(), &r);
             base.relations.push(r);
         }
     }
@@ -1027,7 +1416,7 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
             if let Some(&i) = root_to_pos.get(&root) {
                 let t = &mut base.entities[i];
                 remap.insert(e.id.clone(), t.id.clone());
-                merge_entity_into(t, e);
+                m.entity_into(i, t, e);
             } else {
                 let mut e = e;
                 let old = e.id.clone();
@@ -1038,29 +1427,21 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
                 remap.insert(old, e.id.clone());
                 let pos = base.entities.len();
                 root_to_pos.insert(root, pos);
+                m.entity_origins.push(e.provenance.len());
                 base.entities.push(e);
             }
         }
         for mut r in ir.relations {
             r.source_id = remap.get(&r.source_id).cloned().unwrap_or(r.source_id);
             r.target_id = remap.get(&r.target_id).cloned().unwrap_or(r.target_id);
-            if let Some(t) = base.relations.iter_mut().find(|x| {
-                x.relation_type == r.relation_type
-                    && x.source_id == r.source_id
-                    && x.target_id == r.target_id
-            }) {
-                t.provenance.extend(r.provenance);
-                match (&mut t.lineage, &r.lineage) {
-                    (Some(a), Some(b)) => a.absorb(b),
-                    (None, Some(b)) => t.lineage = Some(b.clone()),
-                    _ => {}
-                }
+            let Some(mut r) = m.relation_into(&mut base.relations, &base.entities, r) else {
                 continue;
-            }
+            };
             if rel_ids.contains(&r.id) {
                 r.id = format!("{}_p{part_no}", r.id);
             }
             rel_ids.insert(r.id.clone());
+            m.place_relation(base.relations.len(), &r);
             base.relations.push(r);
         }
         for et in ir.proposed_extensions.entity_types {
@@ -1115,6 +1496,13 @@ pub fn merge_parts(parts: Vec<OntologyIR>) -> Option<OntologyIR> {
         if base.source.summary.is_none() {
             base.source.summary = ir.source.summary;
         }
+    }
+    if !m.held.is_empty() {
+        warn!(
+            conflicts = m.held.len(),
+            "parts of the input disagree on property values; the dropped values are held as conflicts"
+        );
+        base.held.append(&mut m.held);
     }
     Some(base)
 }

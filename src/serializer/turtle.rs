@@ -4,8 +4,16 @@
 //!   `rdfs:label`, one triple per property value, `oa:alias`, `oa:confidence`, every
 //!   distinct quote the verifier did not reject as `oa:evidence` and every distinct
 //!   source location as `oa:locator` (`page 3`, `page 9`).
-//! * Each relation is a direct triple on its source, plus an `rdf:Statement` with its
-//!   locators, evidence, confidence and properties when it has any.
+//! * Each current relation is a direct triple on its source, plus an `rdf:Statement` with
+//!   its locators, evidence, confidence and properties when it has any.
+//! * A superseded or retracted relation (`status`) is never a direct triple: RDF reads a
+//!   triple asserted on its own as current, and a status on an `rdf:Statement` about it
+//!   does not take it back. It goes out only as an `rdf:Statement` (`rdf:subject`,
+//!   `rdf:predicate`, `rdf:object`) with `oa:factStatus`, `oa:retractedReason`, its
+//!   provenance and lineage, so no RDF reader takes it for a current fact. Meta Ontology
+//!   Lean's `meta-ontology oa-loss` (MOL-122, meta-ontology-lean bb1b0c3f) found the old
+//!   output asserting a corrected `Cleo WORKS_FOR Acme` as current. A retracted entity
+//!   keeps its node with `oa:factStatus`, which readers take as retired with its facts.
 //! * Entities and statements carry their lineage: `oa:source_blake3`, `oa:strategy`,
 //!   `oa:model` and `oa:accepted_by`.
 //! * The run is an `oa:ExtractionRun` node whose properties are `meta`
@@ -23,7 +31,6 @@ use super::json_ld::{xsd_range, Ns};
 use super::stream::TextOut;
 use super::{fact_evidences, fact_locators, meta_pairs};
 use crate::ir::{stable_id_map, stable_relation_id, FactLineage, OntologyIR};
-use crate::pipeline::resolver::to_snake_case;
 use crate::schema::turtle::{OBO_IN_OWL, SKOS};
 use crate::schema::ConstraintKind;
 
@@ -98,6 +105,15 @@ fn term(prefix: &str, ns: &str, name: &str) -> String {
         format!("{prefix}:{name}")
     } else {
         iri(&format!("{ns}{}", local(name)))
+    }
+}
+
+fn relation_term(namespace: &str, name: &str) -> String {
+    let local = super::relation_local(name);
+    if local.starts_with(crate::schema::turtle::AUX_INVERSE_PREFIX) {
+        iri(&format!("{namespace}{local}"))
+    } else {
+        term("oa", namespace, &local)
     }
 }
 
@@ -278,7 +294,7 @@ pub(crate) fn write(
             .and_then(|r| r.iri.as_deref())
         {
             Some(i) => iri(i),
-            None => term("oa", &ns.vocab, &to_snake_case(rel)),
+            None => relation_term(&ns.vocab, rel),
         }
     };
     let ranges: HashMap<&str, &'static str> = ir
@@ -295,10 +311,22 @@ pub(crate) fn write(
         term("ent", &ns.entity, s)
     };
     let relations = std::mem::take(&mut ir.relations);
+    // Only current relations are asserted as direct triples; a superseded or retracted one
+    // lives in its `rdf:Statement` alone (see the module docs).
     let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
+    let mut statement_only = 0usize;
     for r in &relations {
+        if r.status.is_some() {
+            statement_only += 1;
+            continue;
+        }
         outgoing.entry(r.source_id.as_str()).or_default().push(r);
     }
+    tracing::debug!(
+        format = "turtle",
+        statement_only,
+        "superseded or retracted relations written as rdf:Statement only"
+    );
 
     // (locators, evidence quotes) written, for the log.
     let mut written = (0usize, 0usize);
@@ -403,14 +431,15 @@ pub(crate) fn write(
     // `owl:equivalentProperty` only and never receive schema rules directly.
     let own_class = |name: &str| term("oa", &ns.vocab, name);
     let own_class_iri = |name: &str| format!("{}{name}", ns.vocab);
-    let own_verb = |rel: &str| term("oa", &ns.vocab, &to_snake_case(rel));
-    let own_verb_iri = |rel: &str| format!("{}{}", ns.vocab, to_snake_case(rel));
+    let own_verb = |rel: &str| relation_term(&ns.vocab, rel);
+    let own_verb_iri = |rel: &str| format!("{}{}", ns.vocab, super::relation_local(rel));
     let own_prop = |prop: &str| term("oa", &ns.vocab, prop);
 
     if !ir.schema.entity_types.is_empty() || !ir.schema.relation_types.is_empty() {
         out.push('\n');
     }
 
+    let self_rules = super::self_restrictions(&ir.schema);
     for et in &ir.schema.entity_types {
         let mut pos: Vec<(String, Vec<String>)> = vec![
             ("a".into(), vec!["rdfs:Class".into(), "owl:Class".into()]),
@@ -424,9 +453,8 @@ pub(crate) fn write(
         if let Some(d) = &et.description {
             pos.push(("rdfs:comment".into(), vec![literal(d)]));
         }
-        if let Some(p) = &et.subclass_of {
-            pos.push(("rdfs:subClassOf".into(), vec![own_class(p)]));
-        }
+        let parent_position = pos.len();
+        let mut parents: Vec<_> = et.subclass_of.iter().map(|p| own_class(p)).collect();
         if !et.disjoint_with.is_empty() {
             pos.push((
                 "owl:disjointWith".into(),
@@ -447,10 +475,38 @@ pub(crate) fn write(
             eq.push(iri(i));
         }
         eq.extend(et.same_as.iter().map(|s| iri(s)));
+        let subject = own_class(&et.name);
+        let mut reverse = Vec::new();
+        if let Some(rules) = self_rules.get(et.name.as_str()) {
+            for (relation, directions) in rules {
+                let restriction = format!(
+                    "[ a owl:Restriction ; owl:onProperty {} ; owl:hasSelf true ]",
+                    own_verb(relation)
+                );
+                if directions.forward && directions.reverse {
+                    eq.push(restriction);
+                } else if directions.forward {
+                    parents.push(restriction);
+                } else {
+                    reverse.push(restriction);
+                }
+            }
+        }
+        // Keep the original declaration order for classes without self restrictions.
+        if !parents.is_empty() {
+            pos.insert(parent_position, ("rdfs:subClassOf".into(), parents));
+        }
         if !eq.is_empty() {
             pos.push(("owl:equivalentClass".into(), eq));
         }
-        block(out, &own_class(&et.name), &pos);
+        block(out, &subject, &pos);
+        for restriction in reverse {
+            block(
+                out,
+                &restriction,
+                &[("rdfs:subClassOf".into(), vec![subject.clone()])],
+            );
+        }
     }
 
     // One declaration per datatype property name. Multiple domains use `owl:unionOf`,
@@ -576,6 +632,9 @@ pub(crate) fn write(
         }) {
             types.push("owl:AsymmetricProperty".into());
         }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Reflexive) {
+            types.push("owl:ReflexiveProperty".into());
+        }
         if ir.schema.relation_is(&rt.name, ConstraintKind::Symmetric) {
             types.push("owl:SymmetricProperty".into());
         }
@@ -596,6 +655,13 @@ pub(crate) fn write(
             pos.push(("owl:inverseOf".into(), inverses));
         }
         pos.extend(name_pos(&rt.name, rt.label.as_deref(), &[]));
+        // Column names for the relation's other end, for a lossless reread.
+        if !rt.aliases.is_empty() {
+            pos.push((
+                "skos:altLabel".into(),
+                rt.aliases.iter().map(|a| literal(a)).collect(),
+            ));
+        }
         if !rt.disjoint_with.is_empty() {
             pos.push((
                 "owl:propertyDisjointWith".into(),
@@ -795,11 +861,13 @@ fn write_shapes(
                                 syntax = %unread.join(", "),
                                 "SHACL: sh:pattern uses syntax outside XPath regex; Meta Ontology Lean will not read it"
                             );
+                            // One line whatever the schema names hold (as `mermaid::comment`
+                            // and Meta Ontology Lean's `cwCommentText`, MOL-161).
                             comments.push(format!(
                                 "# sh:pattern on {}.{} uses {}, which XPath regex (Meta Ontology Lean) does not read",
-                                s.entity_type,
-                                s.path,
-                                unread.join(", ")
+                                one_line(&s.entity_type),
+                                one_line(&s.path),
+                                one_line(&unread.join(", "))
                             ));
                         }
                     }
@@ -845,6 +913,11 @@ fn write_shapes(
         property_shapes = shapes.len(),
         "SHACL shapes written"
     );
+}
+
+/// `text` with each `\r` and `\n` as a space, so a `#` comment stays on its line.
+fn one_line(text: &str) -> String {
+    text.replace(['\r', '\n'], " ")
 }
 
 #[cfg(test)]
@@ -1278,6 +1351,7 @@ pub(crate) mod tests {
         let mut rejected = prov(4, "not in the source");
         rejected.verified = Some(false);
         let person = |id: &str, name: &str, provenance: Vec<Provenance>| crate::ir::Entity {
+            typed_by_source: false,
             id: id.into(),
             entity_type: "Person".into(),
             properties: [("name".to_string(), json!(name))].into_iter().collect(),
@@ -1301,6 +1375,7 @@ pub(crate) mod tests {
             person("b", "Bo", vec![prov(3, "Bo")]),
         ];
         ir.relations = vec![crate::ir::Relation {
+            roles: Default::default(),
             id: "r".into(),
             relation_type: "HAS_PARENT".into(),
             source_id: "b".into(),
@@ -1337,5 +1412,38 @@ pub(crate) mod tests {
         assert_eq!(report.provenance_locators.kept, 5, "{report:?}");
         assert_eq!(report.provenance_evidence.kept, 4, "{report:?}");
         assert!(report.lossless, "{report:?}");
+    }
+
+    #[test]
+    fn pattern_comment_stays_on_one_line_for_multiline_schema_names() {
+        let ty = "Doc\n/-x-/\r\nINJECTED";
+        let schema: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{
+                "name": ty,
+                "properties": {"code\nINJECTED": {"type": "string"}}
+            }],
+            "relation_types": [],
+            "constraints": [{
+                "kind": "pattern",
+                "target": format!("{ty}.code\nINJECTED"),
+                "params": {"pattern": "^\\p{Lu}+$"}
+            }]
+        }))
+        .unwrap();
+        let mut ir = kin_ir();
+        ir.schema = schema;
+        let ttl = serialize(&ir, DEFAULT_BASE_IRI);
+        let comment = ttl
+            .lines()
+            .find(|l| l.starts_with("# sh:pattern on "))
+            .unwrap_or_else(|| panic!("no sh:pattern comment:\n{ttl}"));
+        assert_eq!(
+            comment,
+            "# sh:pattern on Doc /-x-/  INJECTED.code INJECTED uses \\p{..}, which XPath regex (Meta Ontology Lean) does not read"
+        );
+        assert!(
+            !ttl.lines().any(|l| l.trim_start().starts_with("INJECTED")),
+            "{ttl}"
+        );
     }
 }

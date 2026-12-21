@@ -17,7 +17,7 @@
 //! current facts.
 
 use serde_json::{Map, Value};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use tracing::{debug, info};
 
 use crate::ir::{Entity, FactStatus, OntologyIR, Relation};
@@ -415,41 +415,37 @@ pub fn supersede_ended_versions(entities: &mut [Entity], key: impl Fn(&Entity) -
     ended.len()
 }
 
-fn same_value(a: &Value, b: &Value) -> bool {
-    match (a.as_f64(), b.as_f64()) {
-        (Some(x), Some(y)) => (x - y).abs() < 1e-9,
-        _ => {
-            let t = |v: &Value| {
-                v.as_str()
-                    .map(str::to_string)
-                    .unwrap_or_else(|| v.to_string())
-                    .split_whitespace()
-                    .collect::<Vec<_>>()
-                    .join(" ")
-                    .to_lowercase()
-            };
-            t(a) == t(b)
-        }
-    }
-}
-
 /// A mention with no status that repeats a superseded or retracted version (same `key`,
 /// and every value both state agrees) is that version: it takes its status. A mention
 /// that only names a retracted fact (no values) takes it too when no other mention of
 /// that key holds a value. Returns how many mentions it marked.
 pub fn adopt_retired_duplicates(entities: &mut [Entity], key: impl Fn(&Entity) -> String) -> usize {
+    if entities.iter().all(|e| e.status.is_none()) {
+        return 0;
+    }
     let keys: Vec<String> = entities.iter().map(&key).collect();
     let valued = |e: &Entity| e.properties.keys().any(|k| k != "name");
+    // Retired versions by key, and the keys a current mention gives values for: looked up
+    // per mention, so a table of many rows is not compared pair by pair.
+    let mut retired: HashMap<&str, Vec<(usize, FactStatus)>> = HashMap::new();
+    let mut valued_now: HashSet<&str> = HashSet::new();
+    for (i, e) in entities.iter().enumerate() {
+        match e.status {
+            Some(st) => retired.entry(&keys[i]).or_default().push((i, st)),
+            None if valued(e) => {
+                valued_now.insert(&keys[i]);
+            }
+            None => {}
+        }
+    }
     let mut adopt: Vec<(usize, FactStatus, Option<String>)> = Vec::new();
     for (i, e) in entities.iter().enumerate() {
         if e.status.is_some() {
             continue;
         }
-        for (j, r) in entities.iter().enumerate() {
-            let Some(st) = r.status else { continue };
-            if keys[i] != keys[j] {
-                continue;
-            }
+        let key = keys[i].as_str();
+        for &(j, st) in retired.get(key).into_iter().flatten() {
+            let r = &entities[j];
             let shared: Vec<&String> = e
                 .properties
                 .keys()
@@ -458,13 +454,9 @@ pub fn adopt_retired_duplicates(entities: &mut [Entity], key: impl Fn(&Entity) -
             let agrees = !shared.is_empty()
                 && shared
                     .iter()
-                    .all(|k| same_value(&e.properties[*k], &r.properties[*k]));
-            let names_retracted = st == FactStatus::Retracted
-                && !valued(e)
-                && !entities
-                    .iter()
-                    .enumerate()
-                    .any(|(x, o)| x != i && keys[x] == keys[i] && o.status.is_none() && valued(o));
+                    .all(|k| crate::ir::same_value(&e.properties[*k], &r.properties[*k]));
+            let names_retracted =
+                st == FactStatus::Retracted && !valued(e) && !valued_now.contains(key);
             if agrees || names_retracted {
                 adopt.push((i, st, r.retracted_reason.clone()));
                 break;
@@ -489,6 +481,41 @@ pub struct Settled {
 /// marks superseded the relations and entity versions that ended where a newer one of the
 /// same key starts.
 pub fn settle(ir: &mut OntologyIR) -> Settled {
+    for (id, props) in ir
+        .entities
+        .iter()
+        .map(|e| (&e.id, &e.properties))
+        .chain(ir.relations.iter().map(|r| (&r.id, &r.properties)))
+    {
+        let parse = |key: &str| {
+            props.get(key).map(|v| {
+                v.as_str()
+                    .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+            })
+        };
+        let start = parse("recorded_at");
+        let end = parse("superseded_at");
+        let mut warn = |msg: &str| {
+            let warning = format!("{id}: {msg}");
+            if !ir.meta.warnings.contains(&warning) {
+                ir.meta.warnings.push(warning);
+            }
+        };
+        if start == Some(None) {
+            warn("invalid recorded_at");
+        }
+        if end == Some(None) {
+            warn("invalid superseded_at");
+        }
+        if end.is_some() && start.is_none() {
+            warn("missing recorded_at");
+        }
+        if let (Some(Some(a)), Some(Some(b))) = (start, end) {
+            if b <= a {
+                warn("superseded_at must follow recorded_at");
+            }
+        }
+    }
     for e in &mut ir.entities {
         if e.status != Some(FactStatus::Retracted) {
             e.retracted_reason = None;

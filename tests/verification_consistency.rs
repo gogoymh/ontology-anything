@@ -109,6 +109,7 @@ fn mk_ent(id: &str, ty: &str, name: Option<&str>, extra: Value) -> Entity {
     p.evidence = name.map(|s| s.to_string());
     p.verified = Some(true);
     Entity {
+        typed_by_source: false,
         id: id.into(),
         entity_type: ty.into(),
         properties: props,
@@ -131,6 +132,7 @@ fn mk_rel(id: &str, ty: &str, src: &str, dst: &str, ev: &str) -> Relation {
     p2.evidence = Some(ev.into());
     p2.verified = Some(true);
     Relation {
+        roles: Default::default(),
         id: id.into(),
         relation_type: ty.into(),
         source_id: src.into(),
@@ -147,7 +149,13 @@ fn mk_rel(id: &str, ty: &str, src: &str, dst: &str, ev: &str) -> Relation {
 fn mk_ir(schema: OntologySchema, entities: Vec<Entity>, relations: Vec<Relation>) -> OntologyIR {
     OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             input_modality: Modality::Text,
             schema_mode: SchemaMode::Strict,
             extraction_strategy: "test".into(),
@@ -186,7 +194,7 @@ async fn zip_archive_applies_l3_cross_source_verification_with_hold_reject_warn(
     let engine = offline_engine();
     let schema = team_schema();
 
-    let csv_a = b"person,project\nAlex Chen,Ontology Engine\nHana Kim,Data Pipeline\n";
+    let csv_a = b"person,project\nAlex Chen,Ontology Engine\nNaru Sol,Data Pipeline\n";
     let csv_b = b"person,project\nAlex Chen,Ontology Engine\nMinho Park,Search Index\n";
     let zip_bytes = make_zip(&[("team_a.csv", csv_a), ("team_b.csv", csv_b)]);
 
@@ -1000,7 +1008,7 @@ fn cli_flags_and_merge_folder_apply_post_merge_l3_verification() {
     let file_b = data_dir.join("b.csv");
     std::fs::write(
         &file_a,
-        "person,project\nAlex Chen,Ontology Engine\nHana Kim,Data Pipeline\n",
+        "person,project\nAlex Chen,Ontology Engine\nNaru Sol,Data Pipeline\n",
     )
     .unwrap();
     std::fs::write(

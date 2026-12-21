@@ -7,6 +7,8 @@
 )]
 
 pub mod api;
+/// The text-encoding detector every reader uses.
+pub use oa_charset;
 pub mod bench;
 pub mod cache;
 pub mod cli;
@@ -16,6 +18,7 @@ pub mod error;
 pub mod ir;
 pub mod jobs;
 pub mod metrics;
+pub mod ohi;
 pub mod ontologybench;
 pub mod pipeline;
 pub mod preprocess;

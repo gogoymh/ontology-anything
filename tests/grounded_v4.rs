@@ -83,6 +83,7 @@ fn open_schema() -> OntologySchema {
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -100,6 +101,7 @@ fn open_schema() -> OntologySchema {
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -117,6 +119,7 @@ fn open_schema() -> OntologySchema {
                 keys: vec!["name".into()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -126,6 +129,8 @@ fn open_schema() -> OntologySchema {
         ],
         relation_types: vec![
             RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -140,8 +145,11 @@ fn open_schema() -> OntologySchema {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             },
             RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -156,8 +164,11 @@ fn open_schema() -> OntologySchema {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             },
             RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -172,8 +183,11 @@ fn open_schema() -> OntologySchema {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             },
             RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -188,8 +202,11 @@ fn open_schema() -> OntologySchema {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             },
             RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -204,9 +221,11 @@ fn open_schema() -> OntologySchema {
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             },
         ],
         constraints: vec![],
+        saved_queries: Vec::new(),
     }
 }
 

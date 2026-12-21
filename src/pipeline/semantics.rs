@@ -851,6 +851,7 @@ pub fn extract_domain_semantics(domain: DomainKind, input: &str) -> SemanticExtr
         prov.evidence = Some(st.evidence.clone());
         prov.verified = Some(true);
         entities.push(Entity {
+            typed_by_source: false,
             id: sid.clone(),
             entity_type: format!("{:?}", st.kind),
             properties: s_props,
@@ -866,6 +867,7 @@ pub fn extract_domain_semantics(domain: DomainKind, input: &str) -> SemanticExtr
             let mut o_props = BTreeMap::new();
             o_props.insert("name".into(), json!(obj));
             entities.push(Entity {
+                typed_by_source: false,
                 id: oid.clone(),
                 entity_type: "SemanticTarget".into(),
                 properties: o_props,
@@ -895,6 +897,7 @@ pub fn extract_domain_semantics(domain: DomainKind, input: &str) -> SemanticExtr
                 }
             }
             relations.push(Relation {
+                roles: Default::default(),
                 id: format!("sem_r_{i}"),
                 relation_type: st.predicate.clone(),
                 source_id: sid,
@@ -921,7 +924,13 @@ pub fn extract_domain_semantics(domain: DomainKind, input: &str) -> SemanticExtr
 pub fn to_ir(ex: &SemanticExtraction) -> OntologyIR {
     OntologyIR {
         meta: crate::ir::ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             input_modality: Modality::Text,
             schema_mode: crate::schema::SchemaMode::Auto,
             extraction_strategy: "semantic_domain_v1".into(),

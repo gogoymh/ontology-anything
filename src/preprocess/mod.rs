@@ -1,7 +1,12 @@
 pub mod audio;
+pub mod avro;
+pub mod columnar;
+pub mod datafile;
 #[cfg(feature = "documents")]
 pub mod document;
 pub mod ffmpeg;
+#[cfg(feature = "documents")]
+pub mod graph;
 pub mod image;
 pub mod locator;
 #[cfg(feature = "documents")]
@@ -59,6 +64,12 @@ pub struct PreprocessedInput {
     pub detected_mime: String,
     pub duration_ms: Option<u64>,
     pub chunks: Vec<MultimodalChunk>,
+    /// What a statistics file says of its columns (variable labels, value labels), for
+    /// a table written as CSV from a dBase, SPSS or Stata file; `None` otherwise.
+    pub columns: Option<std::sync::Arc<datafile::Columns>>,
+    /// What the source calls the one table this input is, beyond the file's name: its
+    /// sheet, or the title above it in a document. `None` when nothing names it.
+    pub table_name: Option<String>,
 }
 
 /// Detects the true modality and MIME type from magic bytes, rejecting spoofed or corrupted media.
@@ -72,11 +83,54 @@ pub fn detect_modality(
 
     let detected = detect_magic_bytes(data)
         .or_else(|| {
-            parquet::is_parquet(data)
-                .then(|| Ok((Modality::Text, parquet::PARQUET_MIME.to_string())))
+            columnar::sniff(data).map(|k| k.map(|k| (Modality::Text, k.mime().to_string())))
         })
+        .or_else(|| datafile::sniff(data).map(|k| Ok((Modality::Text, k.mime().to_string()))))
         .or_else(|| detect_document(data, claimed_content_type))
         .transpose()?;
+    // Declared Parquet, Avro or Arrow without its magic bytes: cut off or not that format,
+    // never text for a model.
+    if detected.is_none() {
+        let base = claimed_content_type.map(|c| {
+            c.split(';')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase()
+        });
+        if let Some(kind) = base.as_deref().and_then(columnar::Kind::from_mime) {
+            tracing::warn!(
+                format = kind.name(),
+                bytes = data.len(),
+                "declared columnar file without its magic bytes"
+            );
+            return Err(EngineError::InvalidMedia(format!(
+                "{} file is cut off or damaged at byte 0: it does not start with the {} magic bytes ({} bytes read)",
+                kind.name(),
+                kind.magic(),
+                data.len()
+            )));
+        }
+        // Declared dBase, Shapefile, SPSS or Stata whose header does not check out.
+        if let Some(kind) = base.as_deref().and_then(datafile::Kind::from_mime) {
+            let why = match kind {
+                datafile::Kind::Dbf => datafile::dbf::header(data).err(),
+                _ => None,
+            }
+            .unwrap_or_else(|| "its header is not there".to_string());
+            tracing::warn!(
+                format = kind.name(),
+                bytes = data.len(),
+                why,
+                "declared data file without a readable header"
+            );
+            return Err(EngineError::InvalidMedia(format!(
+                "{} file is cut off or damaged: {why} ({} bytes read)",
+                kind.name(),
+                data.len()
+            )));
+        }
+    }
     let claimed_modality = claimed_content_type.and_then(modality_from_mime);
 
     match (detected, claimed_modality) {
@@ -357,6 +411,9 @@ pub struct LocatedInput {
     pub carved: Option<CarvedTable>,
     /// Table cells the converter filled from a merged cell, in line order.
     pub copies: Vec<CellCopy>,
+    /// The encoding the part's text was read with, when it was not UTF-8; becomes
+    /// `meta.source_encoding` (and an `ambiguous_encoding` warning when it was a close call).
+    pub encoding: Option<oa_charset::Decision>,
 }
 
 /// A table cell filled from a merged cell (an HTML `rowspan`, an XLSX merged range): the
@@ -404,6 +461,7 @@ impl LocatedInput {
             attachments: Vec::new(),
             carved: None,
             copies: Vec::new(),
+            encoding: None,
         }
     }
 
@@ -434,6 +492,53 @@ pub struct Prebuilt {
     pub source_kind: Option<String>,
     /// `source.original`: the input's path in the user's Obsidian vault.
     pub original: Option<String>,
+    /// Facts the reader withheld (a second, different value of a graph node declared
+    /// twice), kept in the result's `held`.
+    pub held: Vec<crate::ir::HeldFact>,
+    /// The facts are the objects of a nested JSON, YAML, TOML or XML document: the edge
+    /// names and some entity names come from the document's shape, not from a statement in
+    /// it, so a user schema may rename them.
+    pub nested: bool,
+}
+
+thread_local! {
+    /// The upload being preprocessed on this thread, so a reader that keeps the input
+    /// (Parquet) shares its buffer instead of copying the file.
+    static UPLOAD: std::cell::RefCell<Option<bytes::Bytes>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Runs `f` with `upload` as the buffer [`shared_bytes`] shares from.
+pub fn with_upload<T>(upload: &bytes::Bytes, f: impl FnOnce() -> T) -> T {
+    struct Reset(Option<bytes::Bytes>);
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            let prev = self.0.take();
+            UPLOAD.with(|u| *u.borrow_mut() = prev);
+        }
+    }
+    let _reset = Reset(UPLOAD.with(|u| u.borrow_mut().replace(upload.clone())));
+    f()
+}
+
+/// `data` as shared bytes: a view of the upload buffer when `data` lies inside it (no
+/// copy), else a copy (a file decompressed or taken out of an archive).
+pub(crate) fn shared_bytes(data: &[u8]) -> bytes::Bytes {
+    UPLOAD.with(|u| match &*u.borrow() {
+        Some(b)
+            if !data.is_empty()
+                && b.as_ptr() as usize <= data.as_ptr() as usize
+                && data.as_ptr() as usize + data.len() <= b.as_ptr() as usize + b.len() =>
+        {
+            b.slice_ref(data)
+        }
+        _ => {
+            tracing::debug!(
+                bytes = data.len(),
+                "input copied for a reader that keeps it"
+            );
+            bytes::Bytes::copy_from_slice(data)
+        }
+    })
 }
 
 /// Detects the input and preprocesses it into one or more parts.
@@ -465,6 +570,57 @@ pub fn preprocess_parts_named(
     }
 }
 
+/// True for a text MIME type whose reader takes the whole input as text: not a binary
+/// container (Parquet, SQLite, ZIP, TAR, a compressed stream), a document, or e-mail,
+/// whose parts name their own charsets.
+fn reads_whole_text(mime: &str) -> bool {
+    !columnar::is_columnar_mime(mime)
+        && !datafile::is_datafile_mime(mime)
+        && !is_document_container(mime)
+}
+
+/// A binary container, document or mailbox only the `documents` readers open.
+#[cfg(feature = "documents")]
+fn is_document_container(mime: &str) -> bool {
+    [
+        structured::SQLITE_MIME,
+        structured::ZIP_MIME,
+        structured::TAR_MIME,
+        structured::TAR_GZ_MIME,
+    ]
+    .contains(&mime)
+        || structured::compressed_codec(mime).is_some()
+        || oa_convert::Format::from_mime(mime).is_some()
+        || oa_convert::Kind::from_mime(mime) == Some(oa_convert::Kind::Mbox)
+}
+
+#[cfg(not(feature = "documents"))]
+fn is_document_container(_mime: &str) -> bool {
+    false
+}
+
+/// Text input decoded once, as UTF-8, before any reader sees it: every reader after
+/// this reads the same characters, and the encoding chosen is kept on each part.
+fn decoded_parts(
+    data: &[u8],
+    claimed_content_type: Option<&str>,
+    cfg: &PreprocessingConfig,
+    read: impl FnOnce(&[u8], Modality, String) -> Result<Vec<LocatedInput>>,
+) -> Result<Vec<LocatedInput>> {
+    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
+    if modality != Modality::Text || !reads_whole_text(&detected_mime) {
+        return read(data, modality, detected_mime);
+    }
+    let (text, decision) = text::utf8_input(data, claimed_content_type, cfg);
+    let mut parts = read(&text, modality, detected_mime)?;
+    if let Some(d) = decision {
+        for p in &mut parts {
+            p.encoding.get_or_insert(d);
+        }
+    }
+    Ok(parts)
+}
+
 #[cfg(feature = "documents")]
 pub(crate) fn parts_at(
     data: &[u8],
@@ -473,14 +629,52 @@ pub(crate) fn parts_at(
     cfg: &PreprocessingConfig,
     walk: &mut structured::Walk,
 ) -> Result<Vec<LocatedInput>> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
-    if detected_mime == parquet::PARQUET_MIME {
-        return parquet::preprocess_parquet(data, cfg);
+    decoded_parts(
+        data,
+        claimed_content_type,
+        cfg,
+        |data, modality, detected_mime| {
+            detected_parts(
+                data,
+                modality,
+                detected_mime,
+                claimed_content_type,
+                file,
+                cfg,
+                walk,
+            )
+        },
+    )
+}
+
+#[cfg(feature = "documents")]
+fn detected_parts(
+    data: &[u8],
+    modality: Modality,
+    detected_mime: String,
+    claimed_content_type: Option<&str>,
+    file: Option<&str>,
+    cfg: &PreprocessingConfig,
+    walk: &mut structured::Walk,
+) -> Result<Vec<LocatedInput>> {
+    if let Some(kind) = columnar::Kind::from_mime(&detected_mime) {
+        return columnar::preprocess(data, kind, cfg);
+    }
+    if let Some(kind) = datafile::Kind::from_mime(&detected_mime) {
+        return datafile::preprocess(data, kind, file, cfg);
     }
     // RDF data (Turtle, N-Triples, N-Quads, TriG, JSON-LD, RDF/XML) before the JSON and
     // XML tree readers: its triples are the facts.
     if modality == Modality::Text {
         if let Some(parts) = rdf::preprocess_rdf(data, claimed_content_type, &detected_mime, file) {
+            return parts;
+        }
+        // Graph files (GraphML, GEXF, GML, DOT, Mermaid, Neo4j CSV, node-link and
+        // Cytoscape JSON) before the JSON and XML tree readers and the table reader: their
+        // nodes and edges are the facts.
+        if let Some(parts) =
+            graph::preprocess_graph(data, claimed_content_type, &detected_mime, file)
+        {
             return parts;
         }
     }
@@ -633,16 +827,27 @@ fn parts_at(
     claimed_content_type: Option<&str>,
     cfg: &PreprocessingConfig,
 ) -> Result<Vec<LocatedInput>> {
-    let (modality, detected_mime) = detect_modality(data, claimed_content_type)?;
-    if detected_mime == parquet::PARQUET_MIME {
-        return parquet::preprocess_parquet(data, cfg);
-    }
-    if modality == Modality::Text {
-        if let Some(parts) = rdf::preprocess_rdf(data, claimed_content_type, &detected_mime, None) {
-            return parts;
-        }
-    }
-    plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+    decoded_parts(
+        data,
+        claimed_content_type,
+        cfg,
+        |data, modality, detected_mime| {
+            if let Some(kind) = columnar::Kind::from_mime(&detected_mime) {
+                return columnar::preprocess(data, kind, cfg);
+            }
+            if let Some(kind) = datafile::Kind::from_mime(&detected_mime) {
+                return datafile::preprocess(data, kind, None, cfg);
+            }
+            if modality == Modality::Text {
+                if let Some(parts) =
+                    rdf::preprocess_rdf(data, claimed_content_type, &detected_mime, None)
+                {
+                    return parts;
+                }
+            }
+            plain_parts(data, claimed_content_type, modality, detected_mime, cfg)
+        },
+    )
 }
 
 fn plain_parts(

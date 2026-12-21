@@ -93,6 +93,7 @@ fn schema() -> OntologySchema {
         keys: vec!["name".into()],
         synonyms: vec![],
         disjoint_with: Vec::new(),
+        partition_key: Vec::new(),
         implied_name: false,
         related_synonyms: Vec::new(),
         broad_synonyms: Vec::new(),
@@ -100,6 +101,8 @@ fn schema() -> OntologySchema {
         label: None,
     };
     let rel = |n: &str, s: &str, t: &str| RelationTypeDef {
+        aliases: Vec::new(),
+        roles: Default::default(),
         iri: None,
         iri_source: None,
         same_as: Vec::new(),
@@ -114,6 +117,7 @@ fn schema() -> OntologySchema {
         key_columns: Vec::new(),
         key_name: None,
         label: None,
+        separator: None,
     };
     OntologySchema {
         entity_types: vec![ent("Person"), ent("Organization"), ent("Location")],
@@ -124,6 +128,7 @@ fn schema() -> OntologySchema {
             rel("WORKS_FOR", "Person", "Organization"),
         ],
         constraints: vec![],
+        saved_queries: Vec::new(),
     }
 }
 

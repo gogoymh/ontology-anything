@@ -474,6 +474,11 @@ pub async fn apply(
             }
             Some(_) => {
                 let l = e.lineage.get_or_insert_with(|| Box::new(lineage.clone()));
+                if l.is_pending() {
+                    let derived = l.derived_from.take();
+                    **l = lineage.clone();
+                    l.derived_from = derived;
+                }
                 l.accepted_by = check.clone();
                 keep_e.push(e);
             }
@@ -506,6 +511,11 @@ pub async fn apply(
         }
         if verdict.is_some() {
             let l = r.lineage.get_or_insert_with(|| Box::new(lineage.clone()));
+            if l.is_pending() {
+                let derived = l.derived_from.take();
+                **l = lineage.clone();
+                l.derived_from = derived;
+            }
             l.accepted_by = check.clone();
         }
         keep_r.push(r);
@@ -532,6 +542,7 @@ pub async fn apply(
                 let mut props = std::collections::BTreeMap::new();
                 props.insert("name".to_string(), Value::String(h.name.clone()));
                 ir.entities.push(Entity {
+                    typed_by_source: false,
                     id,
                     entity_type: h.fact_type.clone(),
                     properties: props,
@@ -573,6 +584,7 @@ pub async fn apply(
             .any(|r| r.relation_type == h.fact_type && &r.source_id == sid && &r.target_id == tid)
         {
             ir.relations.push(Relation {
+                roles: Default::default(),
                 id,
                 relation_type: h.fact_type.clone(),
                 source_id: sid.clone(),
@@ -627,6 +639,7 @@ mod tests {
         let mut props = std::collections::BTreeMap::new();
         props.insert("name".into(), json!(name));
         Entity {
+            typed_by_source: false,
             id: id.into(),
             entity_type: ty.into(),
             properties: props,
@@ -658,7 +671,13 @@ mod tests {
     fn ir() -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
                 schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 input_modality: Modality::Text,
                 schema_mode: SchemaMode::Auto,
                 extraction_strategy: "t".into(),

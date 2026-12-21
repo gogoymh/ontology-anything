@@ -17,6 +17,10 @@ use ontology_engine::serializer::property_graph::{CONTRACT, CONTRACT_VERSION};
 
 const DIR: &str = "tests/fixtures/property_graph";
 
+#[path = "common/pg_shape.rs"]
+mod pg_shape;
+use pg_shape::shape_of;
+
 fn extract(args: &[&str]) -> Value {
     serde_json::from_slice(&extract_raw(args)).expect("stdout is JSON")
 }
@@ -95,50 +99,13 @@ fn held_run() -> Value {
     ])
 }
 
-/// Every path to a value with its JSON type (`/entities/[]/id: string`). Array items
-/// share one path, so the shape does not depend on how many facts there are; keys under
-/// `properties` are data, not shape.
-fn shape(v: &Value, path: &str, out: &mut BTreeSet<String>) {
-    let ty = match v {
-        Value::Null => "null",
-        Value::Bool(_) => "boolean",
-        Value::Number(_) => "number",
-        Value::String(_) => "string",
-        Value::Array(_) => "array",
-        Value::Object(_) => "object",
-    };
-    out.insert(format!("{path}: {ty}"));
-    match v {
-        Value::Array(a) => a.iter().for_each(|x| shape(x, &format!("{path}/[]"), out)),
-        Value::Object(m)
-            if path.ends_with("/properties") || path.ends_with("/auto_ontology_mcp/columns") =>
-        {
-            for x in m.values() {
-                shape(x, &format!("{path}/*"), out);
-            }
-        }
-        Value::Object(m) => {
-            for (k, x) in m {
-                shape(x, &format!("{path}/{k}"), out);
-            }
-        }
-        _ => {}
-    }
-}
-
-fn shape_of(v: &Value) -> BTreeSet<String> {
-    let mut s = BTreeSet::new();
-    shape(v, "", &mut s);
-    s
-}
-
 #[test]
 fn the_example_states_its_contract() {
     let ex = example();
     assert_eq!(ex["meta"]["contract"], CONTRACT);
     assert_eq!(ex["meta"]["contract_version"], CONTRACT_VERSION);
     assert_eq!(CONTRACT, "ontology-anything-property-graph");
-    assert_eq!(CONTRACT_VERSION, "1.3");
+    assert_eq!(CONTRACT_VERSION, "1.5");
     for key in ["meta", "schema", "entities", "relations"] {
         assert!(ex.get(key).is_some(), "example has no {key}");
     }
@@ -521,6 +488,11 @@ fn different_from_contract_copy_matches_meta_ontology_lean() {
         doc["meta"]["cache_hit"] = Value::from(false);
         doc["meta"]["contract_version"] = Value::from(CONTRACT_VERSION);
     }
+    // 1.5 adds `by` to each entity; the table typed both, so it says `source`.
+    for e in out["entities"].as_array_mut().unwrap() {
+        let by = e.as_object_mut().unwrap().remove("by");
+        assert_eq!(by, Some(Value::from("source")), "{e}");
+    }
     assert_eq!(
         out, pinned,
         "property_graph output drifted from Meta Ontology Lean's different_from contract copy"
@@ -676,7 +648,18 @@ fn current_only_leaves_out_corrected_edges_and_retracted_entities() {
             (s("b02"), s("carl"), None),
         ]
     );
-    assert!(all["meta"]["warnings"].is_null(), "{}", all["meta"]);
+    // The fixture plugin stands for a model, so its entities are `ai:` and the run says
+    // so once (MOL-132); no other warning without the flag.
+    let ai_warning = all["meta"]["warnings"][0]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    assert!(ai_warning.contains("MOL-132"), "{}", all["meta"]);
+    assert_eq!(all["meta"]["warnings"], serde_json::json!([ai_warning]));
+    assert_eq!(
+        all["meta"]["entity_typed_by"],
+        serde_json::json!({"ai": 5, "source": 0})
+    );
 
     // Only what holds now: one customer for A-17, no B-02.
     assert_eq!(ids(&cur, "entities"), ["a17", "ann", "ben", "carl"]);
@@ -700,21 +683,21 @@ fn current_only_leaves_out_corrected_edges_and_retracted_entities() {
     assert_eq!(
         cur["meta"]["warnings"],
         serde_json::json!([
-            "current_only: left out 1 superseded or retracted entity, 1 superseded or retracted relation and 1 relation with an end left out"
+            "current_only: left out 1 superseded or retracted entity, 1 superseded or retracted relation and 1 relation with an end left out",
+            ai_warning
         ])
     );
     assert_eq!(cur["meta"]["contract_version"], CONTRACT_VERSION);
     let keys = |v: &Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
     assert_eq!(keys(&cur), keys(&all));
-    // `meta.warnings` is the run's existing list (empty, so unwritten, by default).
+    // `meta.warnings` is the run's existing list, which the line joins.
     let added: Vec<String> = shape_of(&cur)
         .difference(&shape_of(&all))
         .cloned()
         .collect();
-    assert_eq!(
-        added,
-        ["/meta/warnings/[]: string", "/meta/warnings: array"],
-        "--current-only added a key path"
+    assert!(
+        added.is_empty(),
+        "--current-only added a key path: {added:?}"
     );
 }
 
@@ -831,6 +814,98 @@ fn stable_order_same_input_writes_the_same_entities_and_relations() {
         assert_eq!(ents, v["entities"], "{name}");
         let rels: Value = serde_json::from_slice(ta["relations"]).unwrap();
         assert_eq!(rels, v["relations"], "{name}");
+    }
+}
+
+/// Meta Ontology Lean (MOL-161, `kernel_isolation_multiline_filename`) keeps a closed-world
+/// header comment on one line whatever the `property_graph.json` file name holds, and
+/// reuses its whole baseline when a re-extracted graph is unchanged. A merged folder whose
+/// subpath holds a newline, `/-` and `-/` must write the same `property_graph` bytes on
+/// every run (all but `meta.elapsed_ms`), and every Turtle `#` and Mermaid `%%` comment that
+/// names that path or a schema rule must stay one line.
+#[cfg(unix)]
+#[test]
+fn multiline_subpath_keeps_property_graph_bytes_and_one_line_comments() {
+    let dir = tempfile::tempdir().unwrap();
+    let sub = dir.path().join("in/line one\nINJECTED/-draft-/x -/ y");
+    std::fs::create_dir_all(&sub).unwrap();
+    std::fs::copy(
+        format!("{}/{DIR}/team.csv", env!("CARGO_MANIFEST_DIR")),
+        sub.join("team\r\nINJECTED.csv"),
+    )
+    .unwrap();
+    let mut schema = std::fs::read_to_string(format!(
+        "{}/{DIR}/team.schema.yaml",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap();
+    // A pattern XPath regex does not read, so the Turtle output writes its `#` comment.
+    schema.push_str(
+        "  - { kind: pattern, target: Team.name, params: { pattern: \"^\\\\p{Lu}.*$\" } }\n",
+    );
+    let schema_path = dir.path().join("team.schema.yaml");
+    std::fs::write(&schema_path, schema).unwrap();
+    let input = dir.path().join("in");
+    let run = |format: &str| {
+        extract_raw(&[
+            input.to_str().unwrap(),
+            "--merge",
+            "--schema",
+            schema_path.to_str().unwrap(),
+            "-f",
+            format,
+        ])
+    };
+
+    let (a, b) = (run("property_graph"), run("property_graph"));
+    let (ta, tb) = (top_level(&a), top_level(&b));
+    for key in ["entities", "relations", "schema", "held"] {
+        assert_eq!(ta.get(key), tb.get(key), "{key} differ between two runs");
+    }
+    let keys: Vec<&String> = ta.keys().collect();
+    assert_eq!(keys, tb.keys().collect::<Vec<_>>(), "top-level key order");
+    let without_elapsed = |raw: &[u8]| {
+        let mut v: Value = serde_json::from_slice(raw).unwrap();
+        v["meta"].as_object_mut().unwrap().remove("elapsed_ms");
+        v
+    };
+    assert_eq!(without_elapsed(&a), without_elapsed(&b));
+    let graph: Value = serde_json::from_slice(&a).unwrap();
+    assert!(arr(&graph, "entities").len() > 2, "no entities read");
+    assert!(
+        graph["entities"]
+            .to_string()
+            .contains("line one\\nINJECTED/-draft-/x -/ y"),
+        "the facts name the file by its subpath: {}",
+        graph["entities"]
+    );
+
+    for (format, mark) in [("turtle", "#"), ("mermaid", "%%")] {
+        let text = String::from_utf8(run(format)).unwrap();
+        // A broken comment would start a line with the text after the newline.
+        for line in text.lines() {
+            assert!(
+                !line.trim_start().starts_with("INJECTED") && !line.trim_start().starts_with("/-"),
+                "{format}: a comment broke onto its own line: {line:?}"
+            );
+        }
+        let comments: Vec<&str> = text.lines().filter(|l| l.starts_with(mark)).collect();
+        assert!(comments.len() > 1, "{format}: {text}");
+        if format == "mermaid" {
+            assert!(
+                comments
+                    .iter()
+                    .any(|c| c.contains("line one INJECTED/-draft-/x -/ y/team  INJECTED.csv")),
+                "{comments:#?}"
+            );
+        } else {
+            assert!(
+                comments
+                    .iter()
+                    .any(|c| c.starts_with("# sh:pattern on Team.name uses ")),
+                "{comments:#?}"
+            );
+        }
     }
 }
 
@@ -1143,4 +1218,59 @@ fn mol_kernel_budget_bounds_match_kernel_ok() {
     assert!(!cw(301, 0).kernel_ok());
     assert!(cw(250, 9).kernel_ok()); // 250 x 10 = 2500
     assert!(!cw(251, 9).kernel_ok());
+}
+
+/// Meta Ontology Lean's `not_exported` block (MOL-121) reaches `meta.schema_not_exported`
+/// as written, so MOL's `roundtrip` and auto-ontology-mcp see every stated loss. Like
+/// `schema_derived_from`, the key appears only when the schema had the block, and the
+/// contract version stays 1.5 either way.
+#[test]
+fn schema_not_exported_reaches_meta_only_when_the_schema_has_it() {
+    let fixture = "tests/fixtures/meta_ontology/not_exported/concepts.json";
+    let concepts: Value = serde_json::from_str(
+        &std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(fixture))
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(CONTRACT_VERSION, "1.5");
+
+    let out = extract(&[
+        "examples/team.csv",
+        "--schema",
+        fixture,
+        "-f",
+        "property_graph",
+    ]);
+    let meta = &out["meta"];
+    assert_eq!(meta["contract"], CONTRACT);
+    assert_eq!(meta["contract_version"], "1.5");
+    assert_eq!(
+        meta["schema_not_exported"], concepts["not_exported"],
+        "{meta}"
+    );
+    assert_eq!(
+        meta["schema_not_exported"]["not_carried"],
+        serde_json::json!({"disj": 2, "maxCard": 2, "sub": 5})
+    );
+
+    // The same schema without the block: no key, same version.
+    let dir = tempfile::tempdir().unwrap();
+    let plain = dir.path().join("concepts.json");
+    let mut without = concepts.clone();
+    without.as_object_mut().unwrap().remove("not_exported");
+    std::fs::write(&plain, without.to_string()).unwrap();
+    let out = extract(&[
+        "examples/team.csv",
+        "--schema",
+        plain.to_str().unwrap(),
+        "-f",
+        "property_graph",
+    ]);
+    assert!(
+        out["meta"].get("schema_not_exported").is_none(),
+        "{}",
+        out["meta"]
+    );
+    assert_eq!(out["meta"]["contract_version"], "1.5");
+    assert!(!out["meta"]["warnings"].to_string().contains("not exported"));
 }

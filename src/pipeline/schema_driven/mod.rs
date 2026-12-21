@@ -44,8 +44,8 @@ use tracing::{debug, info, warn};
 use crate::bench::prices::PriceTable;
 use crate::error::{EngineError, Result};
 use crate::ir::identity::{normalize as norm_text, Groups};
-use crate::ir::nfc_value;
-use crate::ir::temporal::{self, DayMonthOrder, Rejection};
+use crate::ir::temporal::{self, DayMonthOrder};
+use crate::ir::{conflict_hold, nfc_value, same_value};
 use crate::ir::{
     Entity, ExtractionMeta, FactStatus, GlossaryItem, HeldEnds, HeldFact, HeldReason, Modality,
     OntologyIR, Passage, ProposedEntityType, ProposedExtensions, ProposedRelationType, Provenance,
@@ -55,6 +55,7 @@ use crate::pipeline::backbone;
 use crate::pipeline::fact_status;
 use crate::pipeline::grounded_v3::structured_ext;
 use crate::pipeline::grounded_v5::borrow_full_text;
+use crate::pipeline::relation_counts;
 use crate::pipeline::validator::{
     find_asymmetric_pairs, find_disjoint_conflicts, find_disjoint_relation_pairs,
     find_less_than_breaks, find_unique_conflicts, in_range, validate_graph, DisjointConflict,
@@ -65,6 +66,7 @@ use crate::preprocess::{MultimodalChunk, PreprocessedInput};
 use crate::provider::{
     CompletionRequest, CompletionResponse, StructuredDecisionQuestion, StructuredDecisionRequest,
 };
+use crate::schema::list_cells;
 use crate::schema::units;
 use crate::schema::{
     ConstraintKind, EntityTypeDef, ExtractionOptions, OntologySchema, PropertyDef, RelationTypeDef,
@@ -128,18 +130,36 @@ pub fn handles(
     if options.pin_models {
         return false;
     }
+    let offline = ctx.provider.name() == crate::provider::offline::OFFLINE_PROVIDER;
+    if !offline
+        && options.read_tables_with_model
+        && options.ontology_schema.is_some()
+        && input.modality == Modality::Text
+    {
+        let text = borrow_full_text(input);
+        if structured_ext::detect_and_parse_extended(&text, &input.detected_mime).is_some()
+            || crate::schema::tree_induce::is_tree_text(&text, &input.detected_mime)
+        {
+            return true;
+        }
+    }
     if let Some(schema) = options.ontology_schema.as_ref() {
         if is_tuned_profile(schema) {
             return false;
         }
     }
-    let offline = ctx.provider.name() == crate::provider::offline::OFFLINE_PROVIDER;
     if input.modality == Modality::Text {
         let text = borrow_full_text(input);
-        let has_record_table = options
-            .ontology_schema
-            .as_ref()
-            .is_some_and(|s| record_table::applies(&text, &input.detected_mime, s));
+        let has_record_table = options.ontology_schema.as_ref().is_some_and(|s| {
+            record_table::applies(
+                record_table::Source::of(&ctx.filename, input),
+                &text,
+                &input.detected_mime,
+                s,
+                input.columns.as_deref(),
+                offline,
+            )
+        });
         if structured_ext::detect_and_parse_extended(&text, &input.detected_mime).is_some() {
             // A table whose columns are one entity type's properties (or a pivot table) is
             // read here, with no model call; other tables keep the tuned table route.
@@ -425,26 +445,31 @@ fn fold(s: &str) -> String {
         .collect()
 }
 
-struct SchemaIndex<'a> {
+pub(crate) struct SchemaIndex<'a> {
     schema: &'a OntologySchema,
     entity_by_fold: HashMap<String, &'a EntityTypeDef>,
     relation_by_fold: HashMap<String, &'a RelationTypeDef>,
-    /// Values not read as a date or date-time, per type, property, kind and reason: one
-    /// `meta.warnings` line each.
-    temporal_rejects: std::sync::Mutex<TemporalRejects>,
+    /// Values not read as their declared type (a date, a date-time, a number), per type,
+    /// property, kind and reason: one `meta.warnings` line each.
+    read_rejects: std::sync::Mutex<ReadRejects>,
     /// Values read against a declared `unit`, per type, property, written unit, declared
     /// unit and whether they were held: one `meta.warnings` line each.
     unit_counts: std::sync::Mutex<units::Counts>,
 }
 
-type TemporalRejects = BTreeMap<(String, String, &'static str, Rejection), usize>;
+type ReadRejects = BTreeMap<(String, String, &'static str, &'static str), usize>;
 
 /// The unit a header or a table title gives each property's values when a value writes
 /// none of its own (`Weight (g)`, `(단위: g)`), by declared property name.
-pub(super) type ContextUnits = HashMap<String, String>;
+pub(crate) type ContextUnits = HashMap<String, String>;
 
 impl<'a> SchemaIndex<'a> {
-    fn new(schema: &'a OntologySchema) -> Self {
+    /// The schema the index is of.
+    pub(crate) fn schema(&self) -> &'a OntologySchema {
+        self.schema
+    }
+
+    pub(crate) fn new(schema: &'a OntologySchema) -> Self {
         let mut entity_by_fold = HashMap::new();
         for et in &schema.entity_types {
             entity_by_fold.insert(fold(&et.name), et);
@@ -464,7 +489,7 @@ impl<'a> SchemaIndex<'a> {
             schema,
             entity_by_fold,
             relation_by_fold,
-            temporal_rejects: Default::default(),
+            read_rejects: Default::default(),
             unit_counts: Default::default(),
         }
     }
@@ -478,35 +503,37 @@ impl<'a> SchemaIndex<'a> {
 
     /// `<Type>.<property>: N value(s) converted from lb to kg` and `... N value(s) in m
     /// held (declared unit kg)` lines, drained. Cell values are never quoted.
-    fn unit_warnings(&self) -> Vec<String> {
+    pub(crate) fn unit_warnings(&self) -> Vec<String> {
         let Ok(mut m) = self.unit_counts.lock() else {
             return Vec::new();
         };
         units::count_lines(std::mem::take(&mut *m))
     }
 
-    /// Counts a value of `ty.prop` that was not read as a `kind` (`date`/`datetime`).
-    fn reject_temporal(&self, ty: &str, prop: &str, kind: &'static str, why: Rejection, v: &Value) {
-        debug!(ty, property = prop, kind, reason = why.as_str(), value = %v, "value not read as a date; property dropped");
+    /// Counts a value of `ty.prop` that was not read as a `kind` (`date`, `datetime`,
+    /// `number`, `integer`) for the reason `why` (`invalid_date`, `range`, ...).
+    fn reject_read(&self, ty: &str, prop: &str, kind: &'static str, why: &'static str, v: &Value) {
+        debug!(ty, property = prop, kind, reason = why, value = %v, "value not read as its declared type; property held");
         if v.as_str().is_some_and(|s| s.trim().is_empty()) {
             return;
         }
-        if let Ok(mut m) = self.temporal_rejects.lock() {
+        if let Ok(mut m) = self.read_rejects.lock() {
             *m.entry((ty.to_string(), prop.to_string(), kind, why))
                 .or_default() += 1;
         }
     }
 
-    /// `<Type>.<property>: N value(s) not read as date (invalid_date)` lines, drained.
-    fn temporal_warnings(&self) -> Vec<String> {
-        let Ok(mut m) = self.temporal_rejects.lock() else {
+    /// `<Type>.<property>: N value(s) not read as date (invalid_date)` and
+    /// `... not read as number (range)` lines, drained.
+    pub(crate) fn read_warnings(&self) -> Vec<String> {
+        let Ok(mut m) = self.read_rejects.lock() else {
             return Vec::new();
         };
         std::mem::take(&mut *m)
             .into_iter()
             .map(|((ty, prop, kind, why), n)| {
-                info!(ty = %ty, property = %prop, kind, reason = why.as_str(), count = n, "values not read as a date were left out");
-                format!("{ty}.{prop}: {n} value(s) not read as {kind} ({})", why.as_str())
+                info!(ty = %ty, property = %prop, kind, reason = why, count = n, "values not read as their declared type were held");
+                format!("{ty}.{prop}: {n} value(s) not read as {kind} ({why})")
             })
             .collect()
     }
@@ -517,6 +544,32 @@ impl<'a> SchemaIndex<'a> {
 
     fn relation_type(&self, raw: &str) -> Option<&'a RelationTypeDef> {
         self.relation_by_fold.get(&fold(raw)).copied()
+    }
+
+    /// `min_length` above 0 that `v` (a blank string) breaks. Other blanks stay absent:
+    /// a numeric bound does not apply to a cell the table left empty.
+    fn blank_min_length_violation(&self, ty: &str, prop: &str, v: &Value) -> Option<Value> {
+        if !v.as_str().is_some_and(|s| s.trim().is_empty()) {
+            return None;
+        }
+        for c in &self.schema.constraints {
+            if ConstraintKind::parse(&c.kind) != Some(ConstraintKind::Range) {
+                continue;
+            }
+            let (t, _) = c.split_target();
+            if t != ty || c.property() != Some(prop) {
+                continue;
+            }
+            let bounded = c
+                .params
+                .get("min_length")
+                .and_then(Value::as_u64)
+                .is_some_and(|n| n > 0);
+            if bounded && !in_range(v, &c.params) {
+                return Some(json!({ "params": c.params }));
+            }
+        }
+        None
     }
 
     /// Value-level constraints (`enum`, `range`, `pattern`) on `ty.prop`: the first one
@@ -609,24 +662,121 @@ fn is_grouped(digits: &str, sep: char) -> bool {
         || (sep == ',' && first.len() <= 2 && inner.iter().all(|g| g.len() == 2))
 }
 
+/// Multiplier words written after the digits: `12k`, `1.5M`, `3bn`, `5천`, `1.5만`, `3억`,
+/// `2조`. A lone `B` is no multiplier: `4B` may be bytes as well as billions.
+const MULTIPLIERS: &[(&str, f64)] = &[
+    ("bn", 1e9),
+    ("k", 1e3),
+    ("K", 1e3),
+    ("M", 1e6),
+    ("천", 1e3),
+    ("만", 1e4),
+    ("억", 1e8),
+    ("조", 1e12),
+];
+
+/// Words that write two numbers as a range: `10~20`, `10 – 20`, `12 to 15`.
+const RANGE_MARKS: &[&str] = &["~", "〜", "～", "–", "—", "-", " to ", "부터"];
+
+/// Space-like marks a number groups its digits with: `1 200,5`.
+fn is_group_space(c: char) -> bool {
+    matches!(c, ' ' | '\u{a0}' | '\u{2009}' | '\u{202f}')
+}
+
 /// Reads a number written with either decimal mark, and tells whether its spelling proves a
 /// decimal comma (`2,5`, `1.200,50`, `1.234.567`). `decimal_comma` settles the spellings
 /// that fit both marks: `1,200` and `1.200` are 1.2 and 1200 when set, else 1200 and 1.2.
-/// `None` for what reads as a number neither way (`1,2,3`).
+/// `None` for what reads as a number neither way (`1,2,3`), and for anything but a number:
+/// see [`read_number_checked`].
 pub(crate) fn read_number(s: &str, decimal_comma: bool) -> Option<(f64, bool)> {
-    let cleaned: String = s
-        .trim()
-        .chars()
-        .filter(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+' | 'e' | 'E'))
-        .collect();
-    let (mantissa, exponent) = cleaned.split_at(cleaned.find(['e', 'E']).unwrap_or(cleaned.len()));
-    let body = mantissa.trim_start_matches(['+', '-']);
-    let sign = &mantissa[..mantissa.len() - body.len()];
-    // Punctuation after the number (`In 2024,`) is no part of it.
-    let body = body.trim_end_matches(['.', ',']);
-    if !body.contains(|c: char| c.is_ascii_digit()) {
+    read_number_checked(s, decimal_comma).ok()
+}
+
+/// [`read_number`] that tells why a value is no number: `range` (`10~20`),
+/// `ambiguous_sign` (`500 CR`, `7 DR`), `not_a_number` (`1/2`, `0x10`, `v2.1`, `4B`).
+///
+/// A whitelist: around the digits only a sign (`+`, `-`, `−`, `△`, `▲`), accounting
+/// brackets, one currency or `%` ([`crate::schema::table_rows::split_affixes`], shared with
+/// the reader of tables without a schema) and one [`MULTIPLIERS`] word may stand; within
+/// them only digits grouped by `.`, `,` or spaces, one decimal mark and an exponent. Any
+/// other character makes the value no number, so no digit is ever read out of its context.
+pub(crate) fn read_number_checked(
+    s: &str,
+    decimal_comma: bool,
+) -> std::result::Result<(f64, bool), &'static str> {
+    let a = crate::schema::table_rows::split_affixes(s);
+    let mut body = a.body;
+    let mut scale = 1.0;
+    for (word, factor) in MULTIPLIERS {
+        if let Some(rest) = body.strip_suffix(word).map(str::trim_end) {
+            if rest.ends_with(|c: char| c.is_ascii_digit()) {
+                body = rest;
+                scale = *factor;
+                break;
+            }
+        }
+    }
+    match plain_number(body, decimal_comma) {
+        Some((n, proves)) => {
+            let n = n * scale;
+            Ok((if a.negative { -n } else { n }, proves))
+        }
+        None => Err(unread_number_why(body)),
+    }
+}
+
+/// Why `body` (a value without its sign, brackets and unit) is no number.
+fn unread_number_why(body: &str) -> &'static str {
+    let lower = body.to_lowercase();
+    for mark in ["cr", "dr"] {
+        if let Some(rest) = lower.strip_suffix(mark) {
+            if plain_number(rest.trim_end(), false).is_some() {
+                return "ambiguous_sign";
+            }
+        }
+    }
+    let side = |t: &str| {
+        let a = crate::schema::table_rows::split_affixes(t);
+        plain_number(a.body, false).is_some()
+    };
+    for mark in RANGE_MARKS {
+        if let Some((from, to)) = body.split_once(mark) {
+            if side(from) && side(to) {
+                return "range";
+            }
+        }
+    }
+    "not_a_number"
+}
+
+/// Digits grouped by `.`, `,` or spaces, with one decimal mark and an optional exponent,
+/// and nothing else. A mark after the digits is punctuation (`In 2024,`).
+fn plain_number(body: &str, decimal_comma: bool) -> Option<(f64, bool)> {
+    let (mantissa, exponent) = body.split_at(body.find(['e', 'E']).unwrap_or(body.len()));
+    if !exponent.is_empty() {
+        let digits = exponent[1..]
+            .strip_prefix(['+', '-'])
+            .unwrap_or(&exponent[1..]);
+        if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+    }
+    let mantissa = mantissa.trim_end_matches(['.', ',']);
+    if !mantissa.starts_with(|c: char| c.is_ascii_digit() || c == '.')
+        || !mantissa.contains(|c: char| c.is_ascii_digit())
+        || !mantissa
+            .chars()
+            .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',') || is_group_space(c))
+    {
         return None;
     }
+    let spaced;
+    let body = if mantissa.contains(is_group_space) {
+        spaced = space_grouped(mantissa)?;
+        spaced.as_str()
+    } else {
+        mantissa
+    };
     let ungrouped = |whole: &str| whole.replace(['.', ','], "");
     let (number, proves_comma) = match (body.matches('.').count(), body.matches(',').count()) {
         (0, 0) => (body.to_string(), false),
@@ -648,8 +798,43 @@ pub(crate) fn read_number(s: &str, decimal_comma: bool) -> Option<(f64, bool)> {
             (format!("{}.{fraction}", ungrouped(whole)), comma)
         }
     };
-    let value = format!("{sign}{number}{exponent}").parse::<f64>().ok()?;
+    let value = format!("{number}{exponent}").parse::<f64>().ok()?;
     Some((value, proves_comma))
+}
+
+/// `1 200,5` -> `1200,5`: spaces only between groups of three digits, never in the
+/// fraction, so `1 2` and `10 20` are no number.
+fn space_grouped(s: &str) -> Option<String> {
+    let groups: Vec<&str> = s.split(is_group_space).collect();
+    let first = groups[0];
+    let last = groups[groups.len() - 1];
+    let digits = |g: &str| !g.is_empty() && g.bytes().all(|b| b.is_ascii_digit());
+    let last_whole = last.split(['.', ',']).next().unwrap_or("");
+    let ok = digits(first)
+        && first.len() <= 3
+        && groups[1..groups.len() - 1]
+            .iter()
+            .all(|g| digits(g) && g.len() == 3)
+        && digits(last_whole)
+        && last_whole.len() == 3;
+    ok.then(|| groups.concat())
+}
+
+/// `(number, why)` or `(integer, why)` when `v`, a value of a property declared `prop_type`,
+/// is written as text that reads as no such number: `range`, `ambiguous_sign`,
+/// `not_a_number`, or `not_integer` for an integer property's `1.5`.
+fn unread_number(prop_type: &str, v: &Value) -> Option<(&'static str, &'static str)> {
+    let kind = match prop_type.to_lowercase().as_str() {
+        "integer" | "int" => "integer",
+        "number" | "float" => "number",
+        _ => return None,
+    };
+    let why = match read_number_checked(v.as_str()?, false) {
+        Err(why) => why,
+        Ok((n, _)) if kind == "integer" && n.fract() != 0.0 => "not_integer",
+        Ok(_) => return None,
+    };
+    Some((kind, why))
 }
 
 fn parse_number(s: &str) -> Option<f64> {
@@ -790,7 +975,7 @@ fn is_textual(prop_type: &str) -> bool {
 /// A property value the schema did not let in. The caller holds it as a `property` fact
 /// with reason `schema_violation`, so no value is lost without a trace.
 #[derive(Debug, Clone)]
-pub(super) struct ValueReject {
+pub(crate) struct ValueReject {
     pub property: String,
     /// The value as the source or the model gave it, before any coercion.
     pub value: Value,
@@ -859,6 +1044,30 @@ pub(crate) fn declared_unit(def: &PropertyDef) -> Option<&'static units::Unit> {
         .and_then(units::lookup)
 }
 
+/// The number of `v` (`3.5 h` -> 3.5, `3 lb` -> 3) for a number property with no unit this
+/// engine converts to (none declared, or `unit: widgets`), when `v` is no plain number but
+/// a number beside a unit this engine knows. A one-letter unit glued to the digits is left
+/// out: `4B` may be bytes as well as billions. Anything else (`10~20 h`, `3x4`) reads by the
+/// declared type alone.
+fn unconverted_measure(def: &PropertyDef, v: &Value) -> Option<f64> {
+    let numeric = matches!(
+        def.prop_type.to_lowercase().as_str(),
+        "number" | "float" | "integer" | "int"
+    );
+    let s = v.as_str()?;
+    if !numeric || read_number(s, false).is_some() {
+        return None;
+    }
+    let m = units::read_measure(s, false)?;
+    let unit = m.unit?;
+    units::lookup(unit)?;
+    if unit.chars().count() < 2 && !s.trim().contains(char::is_whitespace) {
+        return None;
+    }
+    debug!(property = ?def.unit, unit, "number read beside a unit; no conversion");
+    Some(m.value)
+}
+
 /// [`normalize_properties`] with the units a header or title gives the values (see
 /// [`ContextUnits`]). A value of a property that declares a unit is converted to it when
 /// written in another unit of the same dimension (`3 lb` -> 1.36077711 kg); a unit of
@@ -897,6 +1106,10 @@ fn normalize_properties_in(
         match by_fold.get(&fold(&k)) {
             Some((name, def)) => {
                 if is_missing_mark(&v, is_textual(&def.prop_type)) {
+                    // A blank cell is no value, except when `min_length` counts `""`.
+                    if let Some(extra) = idx.blank_min_length_violation(type_name, name, &v) {
+                        reject(name, &v, &def.prop_type, "range", Some(extra));
+                    }
                     continue;
                 }
                 let mut read = v.clone();
@@ -919,8 +1132,12 @@ fn normalize_properties_in(
                             continue;
                         }
                     }
+                } else if let Some(n) = unconverted_measure(def, &v) {
+                    // No unit to convert to (none declared, or one this engine does not
+                    // know): the number beside a known unit is kept as written.
+                    read = json!(n);
                 }
-                match coerce_checked(read, def) {
+                match coerce_checked(read.clone(), def) {
                     Ok(cv) => {
                         let cv = idx.snap_constraint_enum(type_name, name, cv);
                         match idx.value_check(type_name, name, &cv) {
@@ -937,16 +1154,18 @@ fn normalize_properties_in(
                         reject(name, &v, &def.prop_type, "enum", Some(allowed));
                     }
                     Err(_) => {
-                        let why = temporal_kind(&def.prop_type).and_then(|kind| {
-                            let datetime = kind == "datetime";
-                            temporal::read_value(&v, datetime, DayMonthOrder::Unknown)
-                                .err()
-                                .map(|why| (kind, why))
-                        });
+                        let why = temporal_kind(&def.prop_type)
+                            .and_then(|kind| {
+                                let datetime = kind == "datetime";
+                                temporal::read_value(&v, datetime, DayMonthOrder::Unknown)
+                                    .err()
+                                    .map(|why| (kind, why.as_str()))
+                            })
+                            .or_else(|| unread_number(&def.prop_type, &read));
                         if let Some((kind, why)) = why {
-                            idx.reject_temporal(type_name, name, kind, why, &v);
+                            idx.reject_read(type_name, name, kind, why, &v);
                         }
-                        let extra = why.map(|(_, w)| json!({ "why": w.as_str() }));
+                        let extra = why.map(|(_, w)| json!({ "why": w }));
                         reject(name, &v, &def.prop_type, "type", extra);
                     }
                 }
@@ -960,7 +1179,7 @@ fn normalize_properties_in(
                         out.insert(k, Value::String(d));
                     }
                     Err(why) => {
-                        idx.reject_temporal(type_name, &k, "date", why, &v);
+                        idx.reject_read(type_name, &k, "date", why.as_str(), &v);
                         reject(&k, &v, "date", "type", Some(json!({ "why": why.as_str() })));
                     }
                 }
@@ -977,6 +1196,135 @@ fn normalize_properties_in(
         }
     }
     (out, rejects)
+}
+
+/// The properties a row or a database record gives a relation, read as an entity's are:
+/// numbers, dates, units, enums and value constraints of the relation's declared
+/// properties (`defs`). One thing differs: an entity's `n/a` is no value, but in a
+/// relation's typed property (a number, a date) it is returned as a reject. A relation has
+/// no row of its own in the output, so nothing else would say that the cell was filled.
+pub(crate) fn relation_values(
+    idx: &SchemaIndex,
+    rel: &str,
+    defs: &BTreeMap<String, PropertyDef>,
+    raw: Map<String, Value>,
+    context: &ContextUnits,
+) -> (BTreeMap<String, Value>, Vec<ValueReject>) {
+    let marks: Vec<ValueReject> = raw
+        .iter()
+        .filter_map(|(k, v)| {
+            let def = defs.get(k).filter(|d| !is_textual(&d.prop_type))?;
+            let written = v.as_str().is_some_and(|s| !s.trim().is_empty());
+            (written && is_missing_mark(v, false)).then(|| ValueReject {
+                property: k.clone(),
+                value: v.clone(),
+                expected: def.prop_type.clone(),
+                rule: "type",
+                extra: Some(json!({ "why": "missing_mark" })),
+            })
+        })
+        .collect();
+    let (props, mut rejects) =
+        normalize_properties_in(idx, rel, Some(defs), raw, SchemaMode::Strict, context);
+    rejects.extend(marks);
+    (props, rejects)
+}
+
+/// A relation's property value the schema did not let in, for `held`. `name` is the
+/// relation's label (`S1 -> C1`) and `prov` its row.
+pub(crate) fn held_relation_value(
+    rel: &str,
+    name: &str,
+    reject: ValueReject,
+    prov: Option<Provenance>,
+) -> HeldFact {
+    HeldFact {
+        kind: "property".into(),
+        fact_type: rel.to_string(),
+        name: name.to_string(),
+        reason: HeldReason::SchemaViolation,
+        confidence: None,
+        provenance: prov,
+        detail: Some(reject.detail()),
+        ends: Default::default(),
+    }
+}
+
+/// Types the properties of entities read without a model (a nested JSON, YAML, XML or
+/// TOML document) by the caller's schema, as a record table's cells are: each declared
+/// property is coerced to its declared type (`"12.50"` -> 12.5), dates are read on the
+/// calendar, and a value that does not read is taken out of the entity and held as
+/// `schema_violation`. Undeclared properties stay as they are. Returns the
+/// `meta.warnings` lines (`Order.placed_on: 1 value(s) not read as date (invalid_date)`).
+pub(crate) fn type_prebuilt_entities(
+    schema: &OntologySchema,
+    entities: &mut [Entity],
+    held: &mut Vec<HeldFact>,
+) -> Vec<String> {
+    let idx = SchemaIndex::new(schema);
+    let already_held = held.len();
+    let mut other: BTreeMap<(String, String, String, &'static str), usize> = BTreeMap::new();
+    for e in entities.iter_mut() {
+        let Some(def) = idx.entity_type(&e.entity_type) else {
+            continue;
+        };
+        if def.properties.is_empty() {
+            continue;
+        }
+        let raw: Map<String, Value> = std::mem::take(&mut e.properties).into_iter().collect();
+        // Hybrid, in strict mode too: this types the declared properties and leaves the
+        // undeclared ones as the document reader gives them.
+        let (props, rejects) = normalize_properties_in(
+            &idx,
+            &def.name,
+            Some(&def.properties),
+            raw,
+            SchemaMode::Hybrid,
+            &ContextUnits::new(),
+        );
+        e.properties = props;
+        let name = e.display_name().unwrap_or_else(|| e.id.clone());
+        for r in rejects {
+            let prov = crate::pipeline::deterministic::value_evidence(e, &r.property, &r.value);
+            if r.rule != "type" || temporal_kind(&r.expected).is_none() {
+                *other
+                    .entry((
+                        def.name.clone(),
+                        r.property.clone(),
+                        r.expected.clone(),
+                        r.rule,
+                    ))
+                    .or_default() += 1;
+            }
+            held.push(HeldFact {
+                kind: "property".into(),
+                fact_type: def.name.clone(),
+                name: name.clone(),
+                reason: HeldReason::SchemaViolation,
+                confidence: None,
+                provenance: prov,
+                detail: Some(r.detail()),
+                ends: Default::default(),
+            });
+        }
+    }
+    let mut lines = idx.read_warnings();
+    lines.extend(idx.unit_warnings());
+    for ((ty, prop, expected, rule), n) in other {
+        if rule == "unit" {
+            continue; // counted by the unit lines
+        }
+        warn!(ty = %ty, property = %prop, expected = %expected, rule, count = n, "nested document values not let in by the schema; held");
+        lines.push(format!(
+            "{ty}.{prop}: {n} value(s) held as schema_violation ({rule}, declared {expected})"
+        ));
+    }
+    info!(
+        entities = entities.len(),
+        held = held.len() - already_held,
+        "nested document properties typed by the user schema"
+    );
+    lines
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1310,6 +1658,10 @@ const NOT_SHORT_FORMS: &[&str] = &[
 /// Agreement", "Marsh" for "Elliot Marsh").
 fn short_forms(name: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
+    // `Alice Kim; Bob Lee` lists two names: neither `Alice` nor `Lee` stands for it.
+    if list_cells::is_list_name(name) {
+        return out;
+    }
     let mut push = |s: &str| {
         let s = s
             .trim()
@@ -2045,23 +2397,14 @@ impl<'a> Run<'a> {
     /// Property values the source states twice with different values.
     fn hold_conflicts(&mut self, conflicts: Vec<PropConflict>, ctx: &PipelineContext) {
         for c in conflicts {
-            let quote = |p: &Option<Provenance>| p.as_ref().and_then(|p| p.evidence.clone());
-            let detail = json!({
-                "property": c.property,
-                "kept": c.kept.0,
-                "kept_evidence": quote(&c.kept.1),
-                "dropped": c.dropped.0,
-                "dropped_evidence": quote(&c.dropped.1),
-            });
-            self.hold_with(
-                "property",
-                &format!("{}.{}", c.entity_type, c.property),
+            ctx.metrics.record_held(HeldReason::Conflict);
+            self.held.push(conflict_hold(
+                format!("{}.{}", c.entity_type, c.property),
                 c.entity,
-                HeldReason::Conflict,
-                c.dropped.1.clone(),
-                Some(detail),
-                ctx,
-            );
+                &c.property,
+                c.kept,
+                c.dropped,
+            ));
         }
     }
 
@@ -2241,6 +2584,7 @@ impl<'a> Run<'a> {
                 info!(file = %ctx.filename, ty = %type_name, entity = entity_name, status = st.as_str(), "entity marked by its source");
             }
             self.entities.push(Entity {
+                typed_by_source: false,
                 lineage: Default::default(),
                 status,
                 retracted_reason,
@@ -2407,6 +2751,7 @@ impl<'a> Run<'a> {
                 info!(file = %ctx.filename, relation = %type_name, %label, status = st.as_str(), "relation marked by its source");
             }
             self.relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status,
                 retracted_reason,
@@ -2470,22 +2815,6 @@ struct PropConflict {
     property: String,
     kept: (Value, Option<Provenance>),
     dropped: (Value, Option<Provenance>),
-}
-
-fn same_value(a: &Value, b: &Value) -> bool {
-    match (a.as_f64(), b.as_f64()) {
-        (Some(x), Some(y)) => (x - y).abs() < 1e-9,
-        _ => {
-            let t = |v: &Value| {
-                norm_text(
-                    &v.as_str()
-                        .map(str::to_string)
-                        .unwrap_or_else(|| v.to_string()),
-                )
-            };
-            t(a) == t(b)
-        }
-    }
 }
 
 fn first_pos(e: &Entity) -> usize {
@@ -2563,6 +2892,22 @@ fn resolve(
     (out, relations, conflicts)
 }
 
+/// True when the entity's name is only the value of one of its type's keys (other than
+/// `name`): an entity made from a reference cell, which names it by the key it cites.
+fn name_is_key(schema: &OntologySchema, e: &Entity) -> bool {
+    let Some(name) = e.display_name().map(|n| norm_text(&n)) else {
+        return false;
+    };
+    let Some(def) = schema.entity_types.iter().find(|t| t.name == e.entity_type) else {
+        return false;
+    };
+    def.keys.iter().filter(|k| *k != "name").any(|k| {
+        e.properties.get(k).is_some_and(|v| {
+            norm_text(&v.as_str().map_or_else(|| v.to_string(), str::to_string)) == name
+        })
+    })
+}
+
 /// [`resolve`] for one group of entities: all current, or all retired. An id in
 /// `reserved` (a current fact's) gets the entity's status after it
 /// (`expense_rent_superseded`).
@@ -2581,11 +2926,18 @@ fn resolve_group(
         names.extend(e.display_name());
         names.extend(e.aliases.iter().cloned());
     }
-    // (type, first or last words of a longer name) -> groups with such a name.
+    // (type, first or last words of a longer name) -> groups with such a name. A name
+    // that lists several (`Alice Kim; Bob Lee`) has no short form: `Bob Lee` is another
+    // entity, never an alias of the list.
     let mut forms: HashMap<(String, String), HashSet<usize>> = HashMap::new();
+    let mut list_names = 0usize;
     for (r, names) in &group_names {
         let ty = &entities[*r].entity_type;
         for l in names {
+            if list_cells::is_list_name(l) {
+                list_names += 1;
+                continue;
+            }
             let t = tokens(l);
             for k in 1..t.len() {
                 for part in [&t[..k], &t[t.len() - k..]] {
@@ -2596,6 +2948,12 @@ fn resolve_group(
                 }
             }
         }
+    }
+    if list_names > 0 {
+        debug!(
+            names = list_names,
+            "names listing several entities kept out of short-form merges"
+        );
     }
     let mut joins: Vec<(usize, usize)> = Vec::new();
     for (r, names) in &group_names {
@@ -2627,9 +2985,12 @@ fn resolve_group(
     identities.join(joins);
 
     // Merge each group in source order, so a later statement wins a property clash.
-    let mut groups: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    let mut groups = BTreeMap::new();
     for (i, r) in identities.roots.into_iter().enumerate() {
-        groups.entry(r).or_default().push(i);
+        let props = &entities[i].properties;
+        let version = (props.contains_key("recorded_at") || props.contains_key("superseded_at"))
+            .then(|| serde_json::to_string(props).expect("JSON properties"));
+        groups.entry((r, version)).or_insert_with(Vec::new).push(i);
     }
     let mut slots: Vec<Option<Entity>> = entities.into_iter().map(Some).collect();
     let mut remap: HashMap<String, String> = HashMap::new();
@@ -2649,9 +3010,15 @@ fn resolve_group(
             remap.insert(e.id.clone(), t.id.clone());
             let e_prov = e.provenance.first().cloned();
             // The longest name is the display name; the others become aliases.
+            // A name that only repeats the entity's key (a reference cell, `a@x.com` in
+            // `orders.customer`) yields to the name its own row gives (`Ann`).
             let (tn, en) = (t.display_name(), e.display_name());
             if let (Some(tn), Some(en)) = (&tn, &en) {
-                if tokens(en).len() > tokens(tn).len() && is_short_form(tn, en) {
+                let stub = name_is_key(schema, &t) && !name_is_key(schema, &e);
+                if stub || (tokens(en).len() > tokens(tn).len() && is_short_form(tn, en)) {
+                    if stub {
+                        debug!(entity_type = %t.entity_type, "a name that repeats the key yields to the row's own name");
+                    }
                     t.properties
                         .insert("name".into(), Value::String(en.clone()));
                 }
@@ -2688,6 +3055,7 @@ fn resolve_group(
                 }
             }
             t.provenance.extend(e.provenance);
+            t.typed_by_source |= e.typed_by_source;
             t.confidence = match (t.confidence, e.confidence) {
                 (Some(a), Some(b)) => Some(a.max(b)),
                 (a, b) => a.or(b),
@@ -2723,6 +3091,9 @@ fn resolve_group(
     let entities = merged;
     let mut out: Vec<Relation> = Vec::new();
     let mut index: HashMap<(String, String, String), usize> = HashMap::new();
+    // Values a repeated relation states differently (a course taken twice): the first
+    // stays, the others are reported. Entities are labelled once the relations are merged.
+    let mut clashes: Vec<(usize, RelationClash)> = Vec::new();
     for mut r in relations {
         if let Some(s) = remap.get(&r.source_id) {
             r.source_id = s.clone();
@@ -2738,9 +3109,11 @@ fn resolve_group(
         match index.get(&key) {
             Some(&i) => {
                 let t = &mut out[i];
-                for (k, v) in r.properties {
-                    t.properties.entry(k).or_insert(v);
-                }
+                clashes.extend(
+                    merge_relation_properties(t, r.properties, r.provenance.first())
+                        .into_iter()
+                        .map(|c| (i, c)),
+                );
                 t.provenance.extend(r.provenance);
                 t.confidence = match (t.confidence, r.confidence) {
                     (Some(a), Some(b)) => Some(a.max(b)),
@@ -2754,7 +3127,60 @@ fn resolve_group(
             }
         }
     }
+    if !clashes.is_empty() {
+        info!(
+            conflicts = clashes.len(),
+            "repeated relations state different property values; the first is kept"
+        );
+        let names: HashMap<&str, String> = entities
+            .iter()
+            .filter_map(|e| Some((e.id.as_str(), e.display_name()?)))
+            .collect();
+        let name = |id: &str| names.get(id).cloned().unwrap_or_else(|| id.to_string());
+        for (i, c) in clashes {
+            let r = &out[i];
+            conflicts.push(PropConflict {
+                entity_type: r.relation_type.clone(),
+                entity: format!("{} -> {}", name(&r.source_id), name(&r.target_id)),
+                property: c.property,
+                kept: c.kept,
+                dropped: c.dropped,
+            });
+        }
+    }
     (entities, out, conflicts)
+}
+
+/// A value of a repeated relation that differs from the one kept.
+pub(crate) struct RelationClash {
+    pub property: String,
+    pub kept: (Value, Option<Provenance>),
+    pub dropped: (Value, Option<Provenance>),
+}
+
+/// Folds the property values of a second statement of relation `r` (stated in `prov`) into
+/// it: a value it lacks is filled in, one that differs is returned. Call before the second
+/// statement's provenance is added.
+pub(crate) fn merge_relation_properties(
+    r: &mut Relation,
+    incoming: BTreeMap<String, Value>,
+    prov: Option<&Provenance>,
+) -> Vec<RelationClash> {
+    let mut out = Vec::new();
+    for (k, v) in incoming {
+        match r.properties.get(&k) {
+            None => {
+                r.properties.insert(k, v);
+            }
+            Some(old) if same_value(old, &v) => {}
+            Some(old) => out.push(RelationClash {
+                kept: (old.clone(), r.provenance.first().cloned()),
+                dropped: (v, prov.cloned()),
+                property: k,
+            }),
+        }
+    }
+    out
 }
 
 fn name_of(entities: &[Entity], id: &str) -> String {
@@ -2773,17 +3199,12 @@ fn rel_label(entities: &[Entity], r: &Relation) -> String {
     )
 }
 
-fn rank(r: &Relation) -> (u32, usize) {
-    let verified = r.provenance.iter().any(|p| p.verified == Some(true));
-    (
-        (r.confidence.unwrap_or(0.0) * 1000.0) as u32 + if verified { 1 } else { 0 },
-        r.provenance.len(),
-    )
-}
-
 impl<'a> Run<'a> {
     /// Endpoint types, cardinality, `irreflexive` and `relation_count.max`.
-    fn enforce_relations(&mut self, ctx: &PipelineContext) {
+    /// A relation above a maximum is held as `schema_violation` when a model read the facts,
+    /// which may have misread one, and as `conflict` when none did (`model_calls` is 0): the
+    /// file then states more than the schema allows.
+    fn enforce_relations(&mut self, ctx: &PipelineContext, model_calls: u64) {
         let type_of: HashMap<String, String> = self
             .entities
             .iter()
@@ -2974,78 +3395,24 @@ impl<'a> Run<'a> {
         }
 
         // `relation_count.max`: keep the best edges up to the limit (including sub-relations
-        // and optional qualified `class` filter).
-        let mut order: Vec<usize> = (0..kept.len())
-            .filter(|i| !conflicted.contains_key(i))
-            .collect();
-        order.sort_by(|&a, &b| rank(&kept[b]).cmp(&rank(&kept[a])).then(a.cmp(&b)));
-        let maxes: Vec<(String, String, bool, u64, Option<String>)> = self
-            .idx
-            .schema
-            .constraints
-            .iter()
-            .filter(|c| ConstraintKind::parse(&c.kind) == Some(ConstraintKind::RelationCount))
-            .filter_map(|c| {
-                Some((
-                    c.target.clone(),
-                    c.params.get("relation")?.as_str()?.to_string(),
-                    c.params.get("direction").and_then(Value::as_str) == Some("in"),
-                    c.params.get("max")?.as_u64()?,
-                    c.params
-                        .get("class")
-                        .and_then(Value::as_str)
-                        .map(str::to_string),
-                ))
-            })
-            .collect();
-        let mut counts: HashMap<(usize, String), u64> = HashMap::new();
-        let mut keep = vec![false; kept.len()];
-        for i in order {
-            let r = &kept[i];
-            let mut matched_constraints: Vec<(usize, String)> = Vec::new();
-            let mut ok = true;
-            for (ci, (ety, rel, incoming, max, class_filter)) in maxes.iter().enumerate() {
-                if !self.idx.schema.is_sub_relation(&r.relation_type, rel) {
-                    continue;
-                }
-                let (end, other) = if *incoming {
-                    (&r.target_id, &r.source_id)
-                } else {
-                    (&r.source_id, &r.target_id)
-                };
-                if !type_of
-                    .get(end)
-                    .is_some_and(|t| self.idx.schema.is_a(t, ety))
-                {
-                    continue;
-                }
-                if let Some(req_class) = class_filter {
-                    if !type_of
-                        .get(other)
-                        .is_some_and(|ot| self.idx.schema.is_a(ot, req_class))
-                    {
-                        continue;
-                    }
-                }
-                if counts.get(&(ci, end.clone())).copied().unwrap_or(0) >= *max {
-                    ok = false;
-                }
-                matched_constraints.push((ci, end.clone()));
-            }
-            if !ok {
-                continue;
-            }
-            keep[i] = true;
-            for key in matched_constraints {
-                *counts.entry(key).or_default() += 1;
-            }
-        }
+        // and optional qualified `class` filter). Superseded and retracted ones take no slot.
+        let over = {
+            let types: HashMap<&str, &str> = type_of
+                .iter()
+                .map(|(id, t)| (id.as_str(), t.as_str()))
+                .collect();
+            let candidates = (0..kept.len())
+                .filter(|i| !conflicted.contains_key(i) && kept[*i].status.is_none())
+                .collect();
+            relation_counts::above_max(self.idx.schema, &types, &kept, candidates)
+        };
+        let mut over_held: Vec<(Relation, Value)> = Vec::new();
         let mut final_rels = Vec::with_capacity(kept.len());
-        for (i, (r, k)) in kept.into_iter().zip(keep).enumerate() {
-            if k {
-                final_rels.push(r);
+        for (i, r) in kept.into_iter().enumerate() {
+            if let Some(message) = over.get(&i) {
+                over_held.push((r, relation_counts::held_detail(message)));
             } else if !conflicted.contains_key(&i) {
-                dropped.push(r);
+                final_rels.push(r);
             }
         }
         for r in dropped {
@@ -3059,13 +3426,21 @@ impl<'a> Run<'a> {
                 ctx,
             );
         }
-        for (r, detail) in logic_held.into_iter().chain(conflict_held) {
+        let over_reason = match model_calls {
+            0 => HeldReason::Conflict,
+            _ => HeldReason::SchemaViolation,
+        };
+        let conflicts = logic_held.into_iter().chain(conflict_held);
+        for (reason, (r, detail)) in conflicts
+            .map(|h| (HeldReason::Conflict, h))
+            .chain(over_held.into_iter().map(|h| (over_reason, h)))
+        {
             let label = rel_label(&self.entities, &r);
             self.hold_with(
                 "relation",
                 &r.relation_type,
                 label,
-                HeldReason::Conflict,
+                reason,
                 r.provenance.first().cloned(),
                 Some(detail),
                 ctx,
@@ -3528,10 +3903,19 @@ pub async fn extract(
     // Record tables are read without a model; only the text around them goes to one.
     let mut chunks: Vec<MultimodalChunk> = input.chunks.clone();
     let mut known: Vec<(String, String)> = Vec::new();
-    if input.modality == Modality::Text && !schema.entity_types.is_empty() {
-        if let Some(tables) =
-            record_table::extract(&source, &input.detected_mime, &schema, &run.idx, mode)
-        {
+    if input.modality == Modality::Text
+        && !schema.entity_types.is_empty()
+        && (offline || !options.read_tables_with_model)
+    {
+        if let Some(tables) = record_table::extract(
+            record_table::Source::of(&ctx.filename, input),
+            &source,
+            &input.detected_mime,
+            &schema,
+            &run.idx,
+            mode,
+            input.columns.as_deref(),
+        ) {
             info!(
                 file = %ctx.filename,
                 tables = tables.tables_mapped,
@@ -3540,10 +3924,14 @@ pub async fn extract(
                 prose_ranges = tables.prose.len(),
                 "record tables read without a model"
             );
-            for e in &tables.entities {
-                if let Some(n) = e.display_name() {
-                    if !known.iter().any(|(_, k)| fold(k) == fold(&n)) {
-                        known.push((e.entity_type.clone(), n));
+            // Names for the prompts of the text around the tables: offline there is none.
+            if !offline {
+                let mut seen: HashSet<String> = HashSet::new();
+                for e in &tables.entities {
+                    if let Some(n) = e.display_name() {
+                        if seen.insert(fold(&n)) {
+                            known.push((e.entity_type.clone(), n));
+                        }
                     }
                 }
             }
@@ -3691,12 +4079,14 @@ pub async fn extract(
     run.relations = rels;
     run.hold_conflicts(prop_conflicts, ctx);
     // The calibrated check runs before cardinality, so it cannot drop the one relation a
-    // cardinality clash left.
-    if input.modality == Modality::Text {
+    // cardinality clash left. Pure record tables leave no prose chunks and never call a model.
+    if input.modality == Modality::Text && !chunks.is_empty() {
         verify_relations(&mut run, &source, ctx, &mut usage).await;
     }
-    run.enforce_relations(ctx);
-    repair_required(&mut run, &source, ctx, &mut usage).await;
+    run.enforce_relations(ctx, usage.ai_calls);
+    if !chunks.is_empty() {
+        repair_required(&mut run, &source, ctx, &mut usage).await;
+    }
 
     if input.modality == Modality::Text
         && (v1_prompt
@@ -3723,7 +4113,34 @@ pub async fn extract(
                 recovered,
                 "post-decision deterministic relation recovery added relations"
             );
-            run.enforce_relations(ctx);
+            run.enforce_relations(ctx, usage.ai_calls);
+        }
+    }
+
+    // Relations outside the semantic families above are recovered only on the default
+    // text path: no prompt version, no execution mode, no extra model call. A file read
+    // entirely as a table leaves no prose chunk; scanning that source walks every row
+    // against every entity and stalls the large junction-table check.
+    if input.modality == Modality::Text
+        && options.prompt_version.is_none()
+        && options.execution_mode.is_none()
+        && !chunks.is_empty()
+    {
+        let recovered = recover::recover_user_schema_cues(
+            &schema_for_run,
+            &source,
+            &run.entities,
+            &mut run.relations,
+            &run.held,
+            &mut run.next_id,
+        );
+        if recovered > 0 {
+            debug!(
+                file = %ctx.filename,
+                recovered,
+                "same-sentence schema cues added relations"
+            );
+            run.enforce_relations(ctx, usage.ai_calls);
         }
     }
 
@@ -3960,6 +4377,7 @@ pub async fn extract(
                 },
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -3972,6 +4390,8 @@ pub async fn extract(
                 continue;
             }
             schema.relation_types.push(RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -3986,6 +4406,7 @@ pub async fn extract(
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             });
         }
     }
@@ -3998,6 +4419,18 @@ pub async fn extract(
         warn!(file = %ctx.filename, count = remaining.len(), codes = ?codes, "schema violations remain after enforcement");
     }
 
+    // Each chunk's entity names, gathered in one pass over the entities.
+    let mut terms: HashMap<usize, Vec<String>> = HashMap::new();
+    for e in &run.entities {
+        let mut chunks: Vec<usize> = e.provenance.iter().filter_map(|p| p.chunk_id).collect();
+        chunks.sort_unstable();
+        chunks.dedup();
+        if let Some(name) = e.display_name().filter(|_| !chunks.is_empty()) {
+            for c in chunks {
+                terms.entry(c).or_default().push(name.clone());
+            }
+        }
+    }
     let passages: Vec<Passage> = input
         .chunks
         .iter()
@@ -4009,12 +4442,7 @@ pub async fn extract(
             kind: "source".to_string(),
             heading: None,
             locator: c.provenance.to_locator(),
-            terms: run
-                .entities
-                .iter()
-                .filter(|e| e.provenance.iter().any(|p| p.chunk_id == Some(c.chunk_id)))
-                .filter_map(Entity::display_name)
-                .collect(),
+            terms: terms.get(&c.chunk_id).cloned().unwrap_or_default(),
         })
         .collect();
     let glossary: Vec<GlossaryItem> = schema
@@ -4037,7 +4465,7 @@ pub async fn extract(
     } else {
         ProposedExtensions::default()
     };
-    warnings.extend(run.idx.temporal_warnings());
+    warnings.extend(run.idx.read_warnings());
     warnings.extend(run.idx.unit_warnings());
     let values_held = run.held.iter().filter(|h| h.kind == "property").count();
     if values_held > 0 {
@@ -4045,7 +4473,13 @@ pub async fn extract(
     }
     let ir = OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             source_blake3: Default::default(),
             source_tags: Default::default(),
             verifier: Default::default(),
@@ -4293,6 +4727,81 @@ mod tests {
         }
         assert!(decimal_comma_column(["1,200", "2,5", "15"]));
         assert!(!decimal_comma_column(["1,200", "1.200", "15"]));
+    }
+
+    #[test]
+    fn numbers_read_only_by_a_whitelist_and_say_why_not() {
+        for (text, want) in [
+            ("(500)", -500.0),
+            ("$(75.00)", -75.0),
+            ("(₩1,200)", -1200.0),
+            ("−500", -500.0),
+            ("-$5", -5.0),
+            ("$-5", -5.0),
+            ("+7", 7.0),
+            ("△40", -40.0),
+            ("▲500", -500.0),
+            ("12.5%", 12.5),
+            ("1,200,000원", 1_200_000.0),
+            ("USD 1,200", 1200.0),
+            ("1.5M", 1_500_000.0),
+            ("12k", 12_000.0),
+            ("3bn", 3_000_000_000.0),
+            ("1.5만", 15_000.0),
+            ("3억원", 300_000_000.0),
+            ("1\u{a0}200", 1200.0),
+            ("2e-3", 0.002),
+        ] {
+            assert_eq!(
+                read_number_checked(text, false).map(|r| r.0),
+                Ok(want),
+                "{text}"
+            );
+        }
+        for (text, why) in [
+            ("10~20", "range"),
+            ("10 – 20", "range"),
+            ("12 to 15", "range"),
+            ("10-20", "range"),
+            ("$10 - $20", "range"),
+            ("500 CR", "ambiguous_sign"),
+            ("7 DR", "ambiguous_sign"),
+            ("1/2", "not_a_number"),
+            ("3x4", "not_a_number"),
+            ("0x10", "not_a_number"),
+            ("4B", "not_a_number"),
+            ("v2.1", "not_a_number"),
+            ("1 2", "not_a_number"),
+            ("10 20", "not_a_number"),
+            ("--5", "not_a_number"),
+            ("(-5)", "not_a_number"),
+            ("1e", "not_a_number"),
+            ("inf", "not_a_number"),
+            ("k", "not_a_number"),
+            ("Order 12 of 2024", "not_a_number"),
+        ] {
+            assert_eq!(read_number_checked(text, false), Err(why), "{text}");
+        }
+        assert_eq!(
+            unread_number("integer", &json!("1.5")),
+            Some(("integer", "not_integer"))
+        );
+        assert_eq!(unread_number("number", &json!("1.5")), None);
+        let plain = prop("number", false, None);
+        for (text, want) in [
+            ("3.5 h", Some(3.5)),
+            ("3 lb", Some(3.0)),
+            ("3lb", Some(3.0)),
+            ("4B", None),
+            ("10~20 h", None),
+            ("12", None),
+        ] {
+            assert_eq!(unconverted_measure(&plain, &json!(text)), want, "{text}");
+        }
+        assert_eq!(
+            unread_number("number", &json!("10~20")),
+            Some(("number", "range"))
+        );
     }
 
     #[test]
@@ -4612,7 +5121,7 @@ mod tests {
             next_id: 100,
         };
 
-        run.enforce_relations(&ctx);
+        run.enforce_relations(&ctx, 1);
 
         let kept_ids: Vec<&str> = run.relations.iter().map(|r| r.id.as_str()).collect();
         // Kept: one of r_rep1/r_rep2, plus both non-overlapping CEO_OF c2 edges.
@@ -4756,7 +5265,7 @@ mod tests {
             discovered_relations: BTreeMap::new(),
             next_id: 100,
         };
-        run.enforce_relations(&ctx);
+        run.enforce_relations(&ctx, 1);
 
         let mut kept: Vec<&str> = run.relations.iter().map(|r| r.id.as_str()).collect();
         kept.sort_unstable();

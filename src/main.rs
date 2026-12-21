@@ -17,8 +17,8 @@ use ontology_engine::config::{EngineConfig, ProviderEntry};
 use ontology_engine::pipeline::plugin::{looks_like_path, PluginStrategyConfig};
 use ontology_engine::provider::offline::OfflineProvider;
 use ontology_engine::schema::{
-    AomOnConflict, ExecutionMode, ExtractionOptions, OutputFormat, ProviderOptions, SchemaMode,
-    VerificationLevel, VerificationPolicy,
+    AomOnConflict, EntityTypingOptions, ExecutionMode, ExtractionOptions, OutputFormat,
+    ProviderOptions, SchemaMode, VerificationLevel, VerificationPolicy,
 };
 use ontology_engine::serializer::json_bytes::{self, MetaEdit, Summary};
 
@@ -61,11 +61,21 @@ enum Cmd {
     },
     /// Read a schema in any format (plain English sentences included), check it, and print it
     Schema {
-        /// Schema file: YAML, JSON, OWL, SQL DDL, GraphQL, ... or plain English sentences
+        /// Schema file: YAML, JSON, OWL, SQL DDL, GraphQL, LinkML, Neo4j OGS, ... or plain
+        /// English sentences, or an ontology from ohi.dev (`ohi:w3c/prov-o@2013`)
         file: PathBuf,
         /// Print YAML instead of JSON
         #[arg(long)]
         yaml: bool,
+        /// Print a Neo4j Ontology Graph Specification (OGS 3.0.0) model instead of this
+        /// engine's schema
+        #[arg(long)]
+        ogs: bool,
+        /// With --ogs: write what the OGS model cannot express (kept only under
+        /// `extensions.custom.ontology_anything`) to this Markdown file, as ohi.dev lists
+        /// it under "Not imported", for `meta-ontology conversion --warnings`
+        #[arg(long, value_name = "PATH", requires = "ogs")]
+        warnings: Option<PathBuf>,
     },
     /// Install or print the agent skill (SKILL.md) for coding agents
     #[command(subcommand)]
@@ -159,14 +169,16 @@ struct ExtractArgs {
     /// Input file, folder (every supported file, JSON Lines out), http(s) URL, or `-` for stdin
     file: PathBuf,
     /// Output format. Text formats (turtle, graphml, mermaid) are written raw;
-    /// neo4j_csv writes nodes.csv, relationships.csv and meta.json into the `-o` folder
+    /// neo4j_csv writes nodes.csv, relationships.csv, meta.json and schema.ogs.json (the
+    /// schema as a Neo4j OGS model) into the `-o` folder
     /// (without `-o`, one JSON object holding the files)
     #[arg(short, long, value_enum, default_value_t = Format::PropertyGraph)]
     format: Format,
     /// Ontology schema: this engine's JSON or YAML, an auto-ontology-mcp export, or an
     /// ontology in Turtle, N-Triples, RDF/XML (.owl/.rdf), JSON-LD, OWL/XML (.owx), OWL
-    /// Functional (.ofn), Manchester (.omn), SQL DDL (.sql) or JSON Schema, told apart by
-    /// content. Defaults the mode to `hybrid`
+    /// Functional (.ofn), Manchester (.omn), SQL DDL (.sql), JSON Schema, LinkML or a Neo4j
+    /// OGS model, told apart by content. `ohi:<namespace>/<name>[@version][#format]` fetches
+    /// an ontology from ohi.dev instead. Defaults the mode to `hybrid`
     #[arg(short, long)]
     schema: Option<PathBuf>,
     /// Schema mode [default: hybrid with --schema, auto without]. `open` extracts free of
@@ -201,13 +213,24 @@ struct ExtractArgs {
     /// MIME type, when the file extension is missing or misleading
     #[arg(long)]
     content_type: Option<String>,
-    /// Source title (used by auto_ontology_mcp)
+    /// Read text input in this encoding instead of detecting it, e.g. windows-1251,
+    /// koi8-r, shift_jis, euc-jp, gbk, big5, cp949, windows-1250, iso-8859-1, tis-620.
+    /// Without it, a BOM, a declared charset (HTML meta, XML declaration) or detection
+    /// decides, and `meta.source_encoding` says which encoding was used
+    #[arg(long, value_name = "LABEL")]
+    encoding: Option<String>,
+    /// Source title (used by auto_ontology_mcp). On a folder without `--merge`, each
+    /// file is titled `TITLE: <path relative to the folder>`
     #[arg(long)]
     title: Option<String>,
     /// Source author (used by auto_ontology_mcp)
     #[arg(long)]
     author: Option<String>,
-    /// Source URI or URL (used by auto_ontology_mcp for revision deduplication)
+    /// Source URI or URL (used by auto_ontology_mcp for revision deduplication). On a
+    /// folder without `--merge`, each file's URI is `URI` plus its path relative to the
+    /// folder, with each segment percent-encoded. A trailing slash on `URI` is not
+    /// doubled, and a query or fragment stays after the path. A title that still matches
+    /// another file's is rewritten, because auto-ontology-mcp also matches a new URI by title
     #[arg(long, value_name = "URI")]
     source_uri: Option<String>,
     /// Your Obsidian vault. A note inside it is written with its path in the vault as
@@ -234,6 +257,11 @@ struct ExtractArgs {
     /// video give what their EXIF, ID3, Vorbis, MP4 or MOV tags say (when, where, with what, by whom)
     #[arg(long)]
     offline: bool,
+    /// Send tables and nested documents (CSV, spreadsheets, JSON, YAML, TOML, XML) to
+    /// the model. Without it they are read without a model, whatever the provider, with
+    /// line, cell, JSON Pointer and XML path sources
+    #[arg(long, conflicts_with = "offline")]
+    read_tables_with_model: bool,
     /// Leave every position out of photo, audio and video metadata: no GPS coordinates,
     /// `Place` or `CAPTURED_AT` in any output format (a photo's GPS tag can give away a home)
     #[arg(long)]
@@ -243,6 +271,16 @@ struct ExtractArgs {
     /// records before the cut are read and `meta.warnings` says what was lost
     #[arg(long)]
     reject_damaged: bool,
+    /// Type a given entity list (`{"entities":[{key, name, description}]}`, a JSON array
+    /// or JSON Lines of those objects) into the `--schema` classes instead of extracting
+    /// facts: one entity per key and class, keyed by `key`, answers that name an unknown
+    /// class or two disjoint classes sent back to the model once, then dropped and counted
+    /// in `meta.entity_typing`
+    #[arg(long, requires = "schema")]
+    type_entities: bool,
+    /// Things per model request with `--type-entities` [default: 45]
+    #[arg(long, value_name = "N", requires = "type_entities", value_parser = clap::value_parser!(u32).range(1..))]
+    batch_size: Option<u32>,
     /// Entities you already know (JSON or YAML list of {type, name, aliases, keys}): a
     /// match gets your name, keys and a document-independent id
     #[arg(long, value_name = "FILE")]
@@ -440,9 +478,14 @@ fn main() -> ExitCode {
             init_logs("warn", false);
             strategies(json)
         }
-        Cmd::Schema { file, yaml } => {
+        Cmd::Schema {
+            file,
+            yaml,
+            ogs,
+            warnings,
+        } => {
             init_logs("warn", false);
-            schema_cmd(&file, yaml)
+            schema_cmd(&file, yaml, ogs, warnings.as_deref())
         }
         Cmd::Verifiers { json } => {
             init_logs("warn", false);
@@ -537,16 +580,16 @@ async fn serve() -> AnyResult<ExitCode> {
 }
 
 async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
-    let (schema, schema_warnings, schema_derived_from) = match args.schema.as_deref() {
+    let (schema, schema_warnings, origin) = match args.schema.as_deref() {
         Some(p) => {
-            let (s, w, lineage) = cli::load_schema_with_lineage(p)?;
+            let (s, w, origin) = cli::load_schema_with_lineage(p)?;
             // Rules the schema could not hold are said here too, not only in `meta.warnings`.
             for w in &w {
                 eprintln!("warning: {w}");
             }
-            (Some(s), w, lineage)
+            (Some(s), w, origin)
         }
-        None => (None, Vec::new(), None),
+        None => (None, Vec::new(), Default::default()),
     };
     let open = args.mode == Some(Mode::Open);
     if open && args.check_direction {
@@ -593,10 +636,12 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     {
         return Err(
             "--offline needs --schema for prose: offline mode has no model to read it \
-             with. Tables (CSV, TSV, spreadsheets, JSON arrays, JSONL, and tables inside \
-             HTML, DOCX, PDF and other documents), nested JSON, YAML, \
+             with. Tables (CSV, TSV, spreadsheets, JSON arrays, JSONL, Parquet, Avro, \
+             Arrow/Feather, and tables inside HTML, DOCX, PDF and other documents), statistics and GIS files \
+             (dBase, Shapefile, SPSS, Stata), text tables (MySQL, psql, ASCII box, \
+             fixed-width, reST, Org, GFM), nested JSON, YAML, \
              TOML and XML documents, RDF data (Turtle, N-Triples, N-Quads, TriG, JSON-LD, \
-             RDF/XML), databases, code, subtitles, logs (Apache/nginx access, syslog, logfmt), Obsidian notes (frontmatter or [[wikilinks]]), e-mail (.eml, .msg, mbox), photos, audio, video and archives work without one; for prose pass the types to extract (see examples/team.schema.yaml)"
+             RDF/XML), graph files (GraphML, GEXF, GML, Graphviz DOT, Mermaid, Neo4j CSV, node-link and Cytoscape JSON), databases, code, subtitles, logs (Apache/nginx access, syslog, logfmt), Obsidian notes (frontmatter or [[wikilinks]]), e-mail (.eml, .msg, mbox), photos, audio, video and archives work without one; for prose pass the types to extract (see examples/team.schema.yaml)"
                 .into(),
         );
     }
@@ -635,7 +680,10 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         verifier: String::new(),
         source_tags: args.source_tags.iter().cloned().collect(),
         schema_warnings,
-        schema_derived_from,
+        schema_derived_from: origin.derived_from,
+        schema_not_exported: origin.not_exported,
+        schema_contradictions: origin.contradictions,
+        property_rule_added: origin.property_rule_added,
         check_direction: args.check_direction,
         execution_mode: args.execution_mode.map(CliExecutionMode::into_mode),
         verification_level: args
@@ -648,6 +696,16 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
         current_only: args.current_only,
         no_location: args.no_location,
         reject_damaged: args.reject_damaged,
+        read_tables_with_model: args.read_tables_with_model,
+        encoding: match args.encoding.as_deref() {
+            Some(l) if ontology_engine::oa_charset::label(l).is_none() => {
+                return Err(ontology_engine::schema::unknown_encoding(l).into());
+            }
+            l => l.map(str::to_string),
+        },
+        entity_typing: args.type_entities.then(|| EntityTypingOptions {
+            batch_size: args.batch_size.map(|n| n as usize),
+        }),
         vault: match (vault_root.as_deref(), note_in_vault) {
             (Some(r), Some(path)) => Some(Arc::new(ontology_engine::config::VaultContext {
                 notes: Some(cli::vault_notes(r)),
@@ -728,6 +786,19 @@ async fn extract(args: ExtractArgs) -> AnyResult<ExitCode> {
     }
 
     let stdin = args.file == Path::new("-");
+    // A Shapefile's .shp is read with the .shx, .dbf, .prj and .cpg beside it.
+    if let Some(layer) = (!stdin).then(|| cli::layer_files(&args.file)).flatten() {
+        let name = args
+            .file
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let sink = stream_sink(&args);
+        let mut res = extract_layer(&engine, layer, name, options, sink.as_ref()).await?;
+        print_loss_report(&mut res, None);
+        write_result(&args, &res, sink.as_ref())?;
+        return Ok(exit_for(&[res.summary]));
+    }
     let data = if stdin {
         let mut buf = Vec::new();
         std::io::stdin().read_to_end(&mut buf)?;
@@ -954,7 +1025,12 @@ fn exit_for(results: &[Summary]) -> ExitCode {
 
 /// Reads `file` as `extract --schema` would, prints the schema it read (stdout) and its
 /// warnings (stderr), or every problem and status 1, so a schema is checked before a run.
-fn schema_cmd(file: &Path, yaml: bool) -> AnyResult<ExitCode> {
+fn schema_cmd(
+    file: &Path,
+    yaml: bool,
+    ogs: bool,
+    warnings_md: Option<&Path>,
+) -> AnyResult<ExitCode> {
     let (schema, warnings) = match cli::load_schema_with_warnings(file) {
         Ok(r) => r,
         Err(e) => {
@@ -966,7 +1042,43 @@ fn schema_cmd(file: &Path, yaml: bool) -> AnyResult<ExitCode> {
     for w in &warnings {
         eprintln!("warning: {w}");
     }
-    let out = if yaml {
+    let out = if ogs {
+        let id = file
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let id = id.split('.').next().unwrap_or("schema");
+        let model = ontology_engine::schema::ogs::to_ogs(&schema, id, None);
+        let lost = ontology_engine::schema::ogs::not_imported(&model);
+        for n in &lost {
+            eprintln!(
+                "warning: Neo4j OGS cannot express {} ({}): {}",
+                n.title,
+                n.items.len(),
+                n.items.join("; ")
+            );
+        }
+        if let Some(path) = warnings_md {
+            let mut all = lost.clone();
+            all.extend(ontology_engine::schema::ogs::source_not_read(&warnings));
+            let page = ontology_engine::schema::ogs::not_imported_markdown(&all);
+            if let Err(e) = std::fs::write(path, page) {
+                eprintln!("error: cannot write {}: {e}", path.display());
+                return Ok(ExitCode::FAILURE);
+            }
+            info!(
+                path = %path.display(),
+                kinds = all.len(),
+                items = all.iter().map(|n| n.items.len()).sum::<usize>(),
+                "ogs conversion warnings written"
+            );
+        }
+        if yaml {
+            serde_yaml::to_string(&model)?
+        } else {
+            serde_json::to_string_pretty(&model)? + "\n"
+        }
+    } else if yaml {
         serde_yaml::to_string(&schema)?
     } else {
         serde_json::to_string_pretty(&schema)? + "\n"
@@ -1076,6 +1188,35 @@ async fn extract_one(
     Ok(res)
 }
 
+/// Extracts one Shapefile layer (or a dBase table with its sidecars) read as one input.
+async fn extract_layer(
+    engine: &Arc<OntologyEngine>,
+    files: Vec<(String, bytes::Bytes)>,
+    name: String,
+    options: ExtractionOptions,
+    sink: Option<&SharedSink>,
+) -> AnyResult<Extracted> {
+    info!(file = %name, files = files.len(), mode = options.schema_mode.as_str(), "layer extract started");
+    #[cfg(feature = "documents")]
+    let bytes = engine
+        .extract_files_json(files, name.clone(), options, sink.cloned())
+        .await;
+    #[cfg(not(feature = "documents"))]
+    let bytes = {
+        let (_, main) = files.into_iter().next().unwrap_or_default();
+        let ct = cli::content_type_for(Path::new(&name)).map(str::to_string);
+        engine
+            .extract_sync_json_bytes(main, name.clone(), ct, options)
+            .await
+    };
+    if let Some(e) = sink.and_then(|s| s.lock().ok()?.take_error()) {
+        return Err(e.into());
+    }
+    let res = extracted(bytes?, sink)?;
+    info!(file = %name, entities = res.summary.entities, relations = res.summary.relations, "layer extract finished");
+    Ok(res)
+}
+
 /// What the engine handed back, or wrote into `sink`: a failed write is reported as the
 /// I/O error it is.
 fn extracted(bytes: bytes::Bytes, sink: Option<&SharedSink>) -> AnyResult<Extracted> {
@@ -1167,6 +1308,191 @@ fn log_neo4j_import(dir: &Path) {
     eprintln!("Import into Neo4j with:\n  {command}");
 }
 
+/// One file of a folder extract, before its source is made distinct.
+struct FolderInput {
+    rel: String,
+    /// The title the file would get with no `--title` and no collision rule.
+    default_title: String,
+    /// A vault note with `source.original`: the path already tells it apart.
+    keeps_title: bool,
+}
+
+/// The source written for one file of a folder extract.
+struct FolderSource {
+    uri: Option<String>,
+    /// Set on the file when it differs from [`FolderInput::default_title`], or when
+    /// `--title` was passed.
+    title: Option<String>,
+    distinguished: bool,
+}
+
+fn encode_uri_segment(seg: &str) -> String {
+    let mut out = String::new();
+    for b in seg.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// `BASE/<relative path>`. A trailing slash on `BASE` is not doubled. Each segment
+/// percent-encodes every byte that is not an unreserved character. A query or fragment
+/// on `BASE` stays after the path.
+fn folder_source_uri(base: &str, rel: &str) -> String {
+    let (before_hash, fragment) = match base.split_once('#') {
+        Some((path, fragment)) => (path, Some(fragment)),
+        None => (base, None),
+    };
+    let (path_base, query) = match before_hash.split_once('?') {
+        Some((path, query)) => (path, Some(query)),
+        None => (before_hash, None),
+    };
+    let mut path = path_base.trim_end_matches('/').to_string();
+    for seg in rel.split('/') {
+        if seg.is_empty() {
+            continue;
+        }
+        path.push('/');
+        path.push_str(&encode_uri_segment(seg));
+    }
+    if let Some(query) = query {
+        path.push('?');
+        path.push_str(query);
+    }
+    if let Some(fragment) = fragment {
+        path.push('#');
+        path.push_str(fragment);
+    }
+    path
+}
+
+fn title_groups(inputs: &[FolderInput], titles: &[String], honor_keeps: bool) -> Vec<Vec<usize>> {
+    let mut groups: std::collections::BTreeMap<String, Vec<usize>> =
+        std::collections::BTreeMap::new();
+    for (i, input) in inputs.iter().enumerate() {
+        if honor_keeps && input.keeps_title {
+            continue;
+        }
+        groups.entry(titles[i].to_lowercase()).or_default().push(i);
+    }
+    groups.into_values().filter(|g| g.len() > 1).collect()
+}
+
+/// Files that still share a lowercase title take a title whose lowercase form differs.
+/// The shortest path keeps its title, the same choice as Obsidian's `[[Name]]`.
+fn break_title_ties(inputs: &[FolderInput], titles: &mut [String], honor_keeps: bool) {
+    for _ in 0..4 {
+        let groups = title_groups(inputs, titles, honor_keeps);
+        if groups.is_empty() {
+            break;
+        }
+        for group in groups {
+            let mut order = group;
+            order.sort_by(|&a, &b| {
+                let (ra, rb) = (&inputs[a].rel, &inputs[b].rel);
+                (ra.matches('/').count(), ra.len(), ra.as_str()).cmp(&(
+                    rb.matches('/').count(),
+                    rb.len(),
+                    rb.as_str(),
+                ))
+            });
+            for (n, i) in order.into_iter().enumerate().skip(1) {
+                titles[i] = format!("{} ({})", inputs[i].rel, n + 1);
+            }
+        }
+    }
+}
+
+fn assign_folder_sources(
+    inputs: &[FolderInput],
+    base_uri: Option<&str>,
+    title_flag: Option<&str>,
+) -> Vec<FolderSource> {
+    let mut titles: Vec<String> = inputs
+        .iter()
+        .map(|input| match title_flag {
+            Some(title) => format!("{title}: {}", input.rel),
+            None => input.default_title.clone(),
+        })
+        .collect();
+    // A new `--source-uri` does not stop auto-ontology-mcp from matching `lower(title)`
+    // (`_find_source` uses the URI only when that URI is already stored). Colliding
+    // titles are rewritten in that case too. `--title` already names each file.
+    if title_flag.is_none() {
+        for group in title_groups(inputs, &titles, true) {
+            for i in group {
+                if inputs[i].rel.contains('/') {
+                    titles[i] = inputs[i].rel.clone();
+                }
+            }
+        }
+        break_title_ties(inputs, &mut titles, true);
+    } else {
+        break_title_ties(inputs, &mut titles, false);
+    }
+    inputs
+        .iter()
+        .enumerate()
+        .map(|(i, input)| {
+            let uri = base_uri.map(|base| folder_source_uri(base, &input.rel));
+            let title = (title_flag.is_some() || titles[i] != input.default_title)
+                .then(|| titles[i].clone());
+            let distinguished = uri.is_some() || title.is_some();
+            FolderSource {
+                uri,
+                title,
+                distinguished,
+            }
+        })
+        .collect()
+}
+
+fn apply_folder_source(options: &mut ExtractionOptions, source: &FolderSource) {
+    if let Some(uri) = &source.uri {
+        options.source_uri = Some(uri.clone());
+    }
+    if let Some(title) = &source.title {
+        options.source_title = Some(title.clone());
+    }
+}
+
+#[cfg(feature = "documents")]
+fn note_default_title(path: &Path, rel: &str) -> Option<String> {
+    let text = std::fs::read_to_string(path).ok()?;
+    Some(ontology_engine::preprocess::obsidian::note_title(
+        rel, &text,
+    ))
+}
+
+#[cfg(not(feature = "documents"))]
+fn note_default_title(_path: &Path, _rel: &str) -> Option<String> {
+    None
+}
+
+/// Passages the property-graph round trip dropped, captured from the prepared IR.
+fn take_captured_passages(options: &ExtractionOptions) -> Vec<ontology_engine::ir::Passage> {
+    options
+        .ir_out
+        .as_ref()
+        .and_then(|slot| slot.lock().ok())
+        .and_then(|mut guard| guard.take())
+        .map(|ir| ir.passages)
+        .unwrap_or_default()
+}
+
+fn restore_captured_passages(
+    ir: &mut ontology_engine::ir::OntologyIR,
+    options: &ExtractionOptions,
+) {
+    let passages = take_captured_passages(options);
+    if !passages.is_empty() {
+        ir.passages = passages;
+    }
+}
+
 /// Folder input: every supported file, one JSON object per line
 /// (`{"file": ..., "ontology": ...}` or `{"file": ..., "error": ...}`), in path order.
 /// Skips hidden files and unsupported types with a log line. Fails only when no file
@@ -1177,8 +1503,61 @@ async fn extract_dir(
     mut options: ExtractionOptions,
     vault_root: Option<&Path>,
 ) -> AnyResult<ExitCode> {
-    let files = cli::walk_inputs(&args.file)?;
+    let mut files = cli::walk_inputs(&args.file)?;
+    let layers = cli::take_layer_bundles(&args.file, &mut files);
     let notes = NoteFolder::of(&args.file, &files, vault_root);
+    let mut planned: Vec<FolderInput> = Vec::new();
+    for (rel, _) in &layers {
+        planned.push(FolderInput {
+            rel: rel.clone(),
+            default_title: rel.clone(),
+            keeps_title: false,
+        });
+    }
+    for (path, ct) in &files {
+        if ct.is_none() {
+            continue;
+        }
+        let rel = path
+            .strip_prefix(&args.file)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let in_notes = notes.as_ref().and_then(|n| n.context(path)).is_some();
+        let keeps_title = notes
+            .as_ref()
+            .and_then(|n| n.context(path))
+            .is_some_and(|c| c.original);
+        let file_name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| rel.clone());
+        let default_title = if in_notes {
+            note_default_title(path, &rel).unwrap_or(file_name)
+        } else {
+            file_name
+        };
+        planned.push(FolderInput {
+            rel,
+            default_title,
+            keeps_title,
+        });
+    }
+    let assigned =
+        assign_folder_sources(&planned, args.source_uri.as_deref(), args.title.as_deref());
+    let distinguished = assigned.iter().filter(|s| s.distinguished).count();
+    if distinguished > 0 {
+        info!(
+            files = distinguished,
+            "folder extract: distinguished the source of {distinguished} {}",
+            if distinguished == 1 { "file" } else { "files" }
+        );
+    }
+    let mut source_of: std::collections::HashMap<&str, &FolderSource> =
+        std::collections::HashMap::new();
+    for (input, source) in planned.iter().zip(&assigned) {
+        source_of.insert(input.rel.as_str(), source);
+    }
     let mut out: Box<dyn Write> = match &args.output {
         Some(path) => Box::new(std::io::BufWriter::new(
             std::fs::File::create(path)
@@ -1191,6 +1570,36 @@ async fn extract_dir(
     // rest, so every file of the folder gets the same types and relations.
     let mut reuse_schema =
         options.schema_mode == SchemaMode::Auto && options.ontology_schema.is_none();
+    // Shapefile layers first, each read as one input and written as one line.
+    for (rel, layer) in layers {
+        let mut layer_options = options.clone();
+        if let Some(source) = source_of.get(rel.as_str()) {
+            apply_folder_source(&mut layer_options, source);
+        }
+        match extract_layer(engine, layer, rel.clone(), layer_options, None).await {
+            Ok(mut res) => {
+                print_loss_report(&mut res, Some(&rel));
+                ok += 1;
+                if res.summary.partial {
+                    partial += 1;
+                }
+                out.write_all(b"{\"file\":")?;
+                serde_json::to_writer(&mut out, &rel)?;
+                out.write_all(b",\"ontology\":")?;
+                out.write_all(&json_bytes::one_line(&res.bytes))?;
+                out.write_all(b"}")?;
+            }
+            Err(e) => {
+                failed += 1;
+                warn!(file = %rel, error = %e, "layer failed");
+                serde_json::to_writer(
+                    &mut out,
+                    &serde_json::json!({ "file": rel, "error": e.to_string() }),
+                )?;
+            }
+        }
+        out.write_all(b"\n")?;
+    }
     for (path, ct) in files {
         let rel = path
             .strip_prefix(&args.file)
@@ -1204,6 +1613,9 @@ async fn extract_dir(
         };
         let content_type = args.content_type.clone().unwrap_or_else(|| ct.to_string());
         let mut file_options = options.clone();
+        if let Some(source) = source_of.get(rel.as_str()) {
+            apply_folder_source(&mut file_options, source);
+        }
         file_options.vault = notes.as_ref().and_then(|n| n.context(&path));
         let line = match std::fs::read(&path) {
             Err(e) => Err(format!("cannot read {rel}: {e}")),
@@ -1320,6 +1732,7 @@ impl NoteFolder {
 
 /// Takes the Markdown files of a merged folder out of `files` when one of them is an
 /// Obsidian note, so they are read together and their links resolve across notes.
+#[cfg(feature = "documents")]
 fn note_bundle(
     root: &Path,
     files: &mut Vec<(PathBuf, Option<&'static str>)>,
@@ -1385,6 +1798,84 @@ const MAX_JOINED_TABLE_BYTES: u64 = 64 << 20;
 /// The table files of a folder to read together, as relative path, path and bytes.
 #[cfg(feature = "documents")]
 type TableBundle = Vec<(String, PathBuf, bytes::Bytes)>;
+
+/// Takes a Neo4j admin-import export out of `files`: its CSV files with a `:ID` header
+/// (nodes) and a `:START_ID` and `:END_ID` header (relationships), with the `meta.json`
+/// and `schema.ogs.json` this engine writes beside them, so they are read as one graph
+/// and relationships link nodes across files. Needs a nodes file and a relationships
+/// file; with a forced `--content-type` none is taken.
+#[cfg(feature = "documents")]
+fn neo4j_bundle(
+    root: &Path,
+    files: &mut Vec<(PathBuf, Option<&'static str>)>,
+    forced_type: bool,
+) -> TableBundle {
+    use oa_convert::graph_file::Neo4jFile;
+    use ontology_engine::preprocess::graph::{is_export_sidecar, neo4j_kind};
+    if forced_type {
+        return Vec::new();
+    }
+    let rel_of = |path: &Path| {
+        path.strip_prefix(root)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/")
+    };
+    // The header is enough to tell: only the first bytes are read before a file is taken.
+    let head = |path: &Path| -> Option<Vec<u8>> {
+        let mut buf = vec![0u8; 8192];
+        let mut f = std::fs::File::open(path).ok()?;
+        let n = f.read(&mut buf).ok()?;
+        buf.truncate(n);
+        Some(buf)
+    };
+    let mut found: Vec<&Path> = Vec::new();
+    let (mut nodes, mut rels) = (false, false);
+    for (p, _) in files.iter() {
+        if !p.extension().is_some_and(|e| e.eq_ignore_ascii_case("csv")) {
+            continue;
+        }
+        match head(p).as_deref().and_then(neo4j_kind) {
+            Some(Neo4jFile::Nodes) => nodes = true,
+            Some(Neo4jFile::Relationships) => rels = true,
+            None => continue,
+        }
+        found.push(p);
+    }
+    if !(nodes && rels) {
+        return Vec::new();
+    }
+    let dirs: std::collections::HashSet<&Path> = found.iter().filter_map(|p| p.parent()).collect();
+    let mut taken: Vec<PathBuf> = found.iter().map(|p| p.to_path_buf()).collect();
+    for (p, _) in files.iter() {
+        let name = p
+            .file_name()
+            .map(|n| n.to_string_lossy())
+            .unwrap_or_default();
+        if matches!(name.as_ref(), "meta.json" | "schema.ogs.json")
+            && p.parent().is_some_and(|d| dirs.contains(d))
+            && std::fs::read(p).is_ok_and(|d| is_export_sidecar(&name, &d))
+        {
+            taken.push(p.clone());
+        }
+    }
+    let mut bundle: TableBundle = Vec::new();
+    for p in &taken {
+        // A file that cannot be read is left to the per-file loop, which reports it.
+        if let Ok(data) = std::fs::read(p) {
+            bundle.push((rel_of(p), p.clone(), bytes::Bytes::from(data)));
+        }
+    }
+    let kept: std::collections::HashSet<&Path> =
+        bundle.iter().map(|(_, p, _)| p.as_path()).collect();
+    files.retain(|(p, _)| !kept.contains(p.as_path()));
+    info!(
+        files = bundle.len(),
+        bytes = bundle.iter().map(|(_, _, b)| b.len()).sum::<usize>(),
+        "neo4j csv export of the folder read as one graph"
+    );
+    bundle
+}
 
 /// Takes the folder's table files (CSV, TSV, spreadsheets, JSON arrays and the like: see
 /// [`cli::table_file`]) out of `files`, so they are read as one input and foreign keys
@@ -1486,7 +1977,9 @@ async fn extract_dir_merged(
 ) -> AnyResult<ExitCode> {
     #[allow(unused_mut)]
     let mut files = cli::walk_inputs(&args.file)?;
+    let layers = cli::take_layer_bundles(&args.file, &mut files);
     // Notes that leave the result whole (it is not partial for them).
+    #[allow(unused_mut)]
     let mut notes: Vec<String> = Vec::new();
     let dir_name = args
         .file
@@ -1495,9 +1988,11 @@ async fn extract_dir_merged(
         .unwrap_or_default();
     #[cfg(feature = "documents")]
     let mut bundle = {
+        let mut graph = neo4j_bundle(&args.file, &mut files, args.content_type.is_some());
         let (bundle, note) = table_bundle(&args.file, &mut files, args.content_type.is_some());
         notes.extend(note);
-        bundle
+        graph.extend(bundle);
+        graph
     };
     // A folder of tables only is one input, read and written like a ZIP of it: streamed
     // into the output, never parsed back from JSON nor merged, so it takes no more memory.
@@ -1540,6 +2035,9 @@ async fn extract_dir_merged(
             }
         }
     }
+    // The property-graph bytes parsed below do not carry passages. Each extract stores
+    // the prepared IR here so those passages can be put back.
+    options.ir_out = Some(std::sync::Arc::new(std::sync::Mutex::new(None)));
     let target_format = options.output_format;
     let base_iri = options.base_iri.clone();
     let aom_options = ontology_engine::serializer::auto_ontology_mcp::AomSerializeOptions {
@@ -1551,6 +2049,9 @@ async fn extract_dir_merged(
     let source_uri = options.source_uri.clone();
     let schema_warnings = options.schema_warnings.clone();
     let schema_derived_from = options.schema_derived_from.clone();
+    let schema_not_exported = options.schema_not_exported.clone();
+    let schema_contradictions = options.schema_contradictions.clone();
+    let property_rule_added = options.property_rule_added.clone();
     let verification_level = options.verification_level.take();
     let verification_policy = options.verification_policy;
     let user_schema = options.ontology_schema.clone();
@@ -1612,7 +2113,8 @@ async fn extract_dir_merged(
                     ))
                 });
             match res {
-                Ok((res, ir)) => {
+                Ok((res, mut ir)) => {
+                    restore_captured_passages(&mut ir, &options);
                     info!(
                         files = n,
                         entities = ir.entities.len(),
@@ -1636,6 +2138,7 @@ async fn extract_dir_merged(
                 }
                 Err(e) => {
                     // Read one by one instead: each file still gets its facts.
+                    let _ = take_captured_passages(&options);
                     warn!(files = n, error = %e, "table files could not be read together; each read on its own");
                     notes.push(not_joined(n, &e));
                     files.splice(0..0, paths);
@@ -1644,32 +2147,74 @@ async fn extract_dir_merged(
         }
     }
 
-    let note_files = note_bundle(&args.file, &mut files);
-    if !note_files.is_empty() {
-        let n = note_files.len();
-        let res = engine
-            .extract_files_json(note_files, dir_name.clone(), options.clone(), None)
+    // Shapefile layers, each read as one input; facts name their files by folder path.
+    for (rel, layer) in layers {
+        let n = layer.len();
+        let res = extract_layer(engine, layer, rel.clone(), options.clone(), None)
             .await
             .map_err(|e| e.to_string())
-            .and_then(|bytes| {
-                serde_json::from_slice::<ontology_engine::ir::OntologyIR>(&bytes)
+            .and_then(|res| {
+                serde_json::from_slice::<ontology_engine::ir::OntologyIR>(&res.bytes)
                     .map_err(|e| e.to_string())
             });
         match res {
-            Ok(ir) => {
-                info!(
-                    notes = n,
-                    entities = ir.entities.len(),
-                    relations = ir.relations.len(),
-                    "notes of the folder read together"
-                );
-                ok += n;
+            Ok(mut ir) => {
+                restore_captured_passages(&mut ir, &options);
+                info!(layer = %rel, files = n, entities = ir.entities.len(), "layer of the folder read");
+                ok += 1;
                 irs.push(ir);
             }
             Err(e) => {
-                failed += n;
-                warn!(notes = n, error = %e, "notes of the folder could not be read");
-                warnings.push(format!("{n} notes not extracted ({e})"));
+                let dropped = take_captured_passages(&options);
+                failed += 1;
+                warn!(layer = %rel, error = %e, "layer failed");
+                warnings.push(format!("{rel}: not extracted ({e})"));
+                if !dropped.is_empty() {
+                    warnings.push(format!("{rel}: {} passage(s) not carried", dropped.len()));
+                }
+            }
+        }
+    }
+
+    // Notes are read together through the document readers (Obsidian vaults).
+    #[cfg(feature = "documents")]
+    {
+        let note_files = note_bundle(&args.file, &mut files);
+        if !note_files.is_empty() {
+            let n = note_files.len();
+            let res = engine
+                .extract_files_json(note_files, dir_name.clone(), options.clone(), None)
+                .await
+                .map_err(|e| e.to_string())
+                .and_then(|bytes| {
+                    serde_json::from_slice::<ontology_engine::ir::OntologyIR>(&bytes)
+                        .map_err(|e| e.to_string())
+                });
+            match res {
+                Ok(mut ir) => {
+                    restore_captured_passages(&mut ir, &options);
+                    info!(
+                        notes = n,
+                        entities = ir.entities.len(),
+                        relations = ir.relations.len(),
+                        passages = ir.passages.len(),
+                        "notes of the folder read together"
+                    );
+                    ok += n;
+                    irs.push(ir);
+                }
+                Err(e) => {
+                    let dropped = take_captured_passages(&options);
+                    failed += n;
+                    warn!(notes = n, error = %e, "notes of the folder could not be read");
+                    warnings.push(format!("{n} notes not extracted ({e})"));
+                    if !dropped.is_empty() {
+                        warnings.push(format!(
+                            "{} passage(s) from {n} notes not carried",
+                            dropped.len()
+                        ));
+                    }
+                }
             }
         }
     }
@@ -1711,12 +2256,26 @@ async fn extract_dir_merged(
                     .file_name()
                     .map(|n| n.to_string_lossy().into_owned())
                     .unwrap_or_default();
+                #[allow(unused_mut)]
+                let mut file_options = options.clone();
+                #[cfg(feature = "documents")]
+                if user_schema.is_none()
+                    && !args.read_tables_with_model
+                    && engine
+                        .strategies
+                        .read()
+                        .unwrap()
+                        .is_builtin(&file_options.extraction_strategy)
+                    && cli::deterministic_structured_file(&data, Some(&content_type), Some(&name))
+                {
+                    file_options.ontology_schema = None;
+                }
                 extract_one(
                     engine,
                     bytes::Bytes::from(data),
                     name,
                     Some(content_type),
-                    options.clone(),
+                    file_options,
                     args,
                     None,
                 )
@@ -1735,32 +2294,51 @@ async fn extract_dir_merged(
                 }
                 match serde_json::from_slice::<ontology_engine::ir::OntologyIR>(&res.bytes) {
                     Ok(mut ir) => {
+                        restore_captured_passages(&mut ir, &options);
                         ok += 1;
                         stamp_relative_file(&mut ir, &rel);
                         irs.push(ir);
                     }
                     Err(e) => {
+                        let dropped = take_captured_passages(&options);
                         failed += 1;
                         warn!(file = %rel, error = %e, "file result could not be parsed as IR");
                         warnings.push(format!("{rel}: {e}"));
+                        if !dropped.is_empty() {
+                            warnings
+                                .push(format!("{rel}: {} passage(s) not carried", dropped.len()));
+                        }
                     }
                 }
             }
             Err(e) => {
+                let dropped = take_captured_passages(&options);
                 failed += 1;
                 warn!(file = %rel, error = %e, "file failed");
                 warnings.push(format!("{rel}: not extracted ({e})"));
+                if !dropped.is_empty() {
+                    warnings.push(format!("{rel}: {} passage(s) not carried", dropped.len()));
+                }
             }
         }
     }
 
-    let Some(mut merged) = ontology_engine::ir::merge_parts(irs) else {
+    let merged = if user_schema.is_some() {
+        ontology_engine::ir::merge_parts_with_schema(irs)
+    } else {
+        ontology_engine::ir::merge_parts(irs)
+    };
+    let Some(mut merged) = merged else {
         return Err(format!(
             "could not extract any file in {} ({failed} failed, {skipped} skipped)",
             args.file.display()
         )
         .into());
     };
+    // Each file was counted alone; a relation another file states counts too.
+    if let (Some(schema), None) = (&user_schema, &options.entity_typing) {
+        ontology_engine::pipeline::relation_counts::settle(&mut merged, schema);
+    }
     if let Some(level) = verification_level {
         let policy = verification_policy.unwrap_or(VerificationPolicy::Hold);
         let joined_source = source_texts.join("\n");
@@ -1780,7 +2358,9 @@ async fn extract_dir_merged(
     // One line for every file that carried a GPS position, not one per file.
     #[cfg(feature = "documents")]
     ontology_engine::preprocess::media::collapse_location_warnings(&mut merged.meta.warnings);
-    if args.title.is_none() && !dir_name.is_empty() {
+    if let Some(title) = &args.title {
+        merged.source.title.clone_from(title);
+    } else if !dir_name.is_empty() {
         merged.source.title = dir_name;
     }
     if !known_entities.is_empty() {
@@ -1795,6 +2375,15 @@ async fn extract_dir_merged(
     }
     if schema_derived_from.is_some() {
         merged.meta.schema_derived_from = schema_derived_from.clone();
+    }
+    if schema_not_exported.is_some() {
+        merged.meta.schema_not_exported = schema_not_exported.clone();
+    }
+    if !schema_contradictions.is_empty() {
+        merged.meta.schema_contradictions = schema_contradictions.clone();
+    }
+    if !property_rule_added.is_empty() {
+        merged.meta.property_rule_added = property_rule_added.clone();
     }
     if !source_tags.is_empty() {
         merged.meta.source_tags = source_tags.clone();

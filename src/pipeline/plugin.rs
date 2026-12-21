@@ -520,6 +520,7 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
                 keys: Vec::new(),
                 synonyms: Vec::new(),
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -538,6 +539,8 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
         };
         if seen_rel.insert((r.relation_type.clone(), *s, *t)) {
             schema.relation_types.push(RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 iri: None,
                 iri_source: None,
                 same_as: Vec::new(),
@@ -552,6 +555,7 @@ fn observed_schema(entities: &[Entity], relations: &[Relation]) -> OntologySchem
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             });
         }
     }
@@ -713,7 +717,13 @@ pub fn finish_response(
     });
     Ok(OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             source_blake3: Default::default(),
             source_tags: Default::default(),
             verifier: Default::default(),

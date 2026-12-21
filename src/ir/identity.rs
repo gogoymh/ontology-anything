@@ -315,6 +315,7 @@ mod tests {
             map.insert((*k).to_string(), json!(v));
         }
         Entity {
+            typed_by_source: false,
             id: id.to_string(),
             entity_type: ty.to_string(),
             properties: map,
@@ -353,6 +354,7 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -365,6 +367,7 @@ mod tests {
                 target: "Product.name".into(),
                 params: Value::Null,
             }],
+            saved_queries: Vec::new(),
         };
         let entities = [
             make_entity("p1", "Product", &[("name", "Acme Widget")], &["AW"]),
@@ -388,6 +391,7 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -396,6 +400,7 @@ mod tests {
             }],
             relation_types: vec![],
             constraints: vec![],
+            saved_queries: Vec::new(),
         };
         let entities = [
             make_entity(
@@ -454,6 +459,7 @@ mod tests {
                 same_as: vec![],
                 subclass_of: None,
                 disjoint_with: vec![],
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -466,6 +472,7 @@ mod tests {
                 target: "Employee.email".into(),
                 params: Value::Null,
             }],
+            saved_queries: Vec::new(),
         };
         let make_part = |entities: Vec<Entity>| OntologyIR {
             schema: schema.clone(),

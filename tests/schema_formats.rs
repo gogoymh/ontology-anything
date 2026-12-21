@@ -206,13 +206,20 @@ fn each_format_reports_what_it_could_not_read() {
 }
 
 fn extract(schema: &Path) -> (Value, String) {
+    extract_with(schema, Path::new("examples/team.csv"), &[])
+}
+
+fn extract_with(schema: &Path, input: &Path, options: &[&str]) -> (Value, String) {
     let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .env_remove("OPENROUTER_API_KEY")
         .env_remove("ONTOLOGY_CONFIG")
         .env_remove("ONTOLOGY_DEFAULT_STRATEGY")
         .env_remove("RUST_LOG")
-        .args(["extract", "examples/team.csv", "--offline", "-m", "strict"])
+        .arg("extract")
+        .arg(input)
+        .args(options)
+        .args(["--offline", "-m", "strict"])
         .args(["-f", "property_graph", "--schema"])
         .arg(schema)
         .output()
@@ -1502,4 +1509,614 @@ fn schema_derived_from_reaches_meta_only_when_the_schema_has_it() {
         .unwrap()
         .schema_derived_from
         .is_none());
+}
+
+const NOT_EXPORTED: &str = "tests/fixtures/meta_ontology/not_exported/concepts.json";
+const MOL_CARRIABLE: &str = "tests/fixtures/meta_ontology/not_exported/carriable.json";
+
+fn fixture_value(rel: &str) -> (PathBuf, Value) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(rel);
+    let v = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    (path, v)
+}
+
+/// Meta Ontology Lean's `not_exported` block (MOL-121): one warning per left-out rule
+/// kind with its count, naming the key when this schema has one, and one per non-empty
+/// name list. The expected values are the fixture's literals.
+#[test]
+fn not_exported_block_becomes_one_warning_per_kind_and_list() {
+    use ontology_engine::schema::load::{schema_from_value, schema_not_exported};
+    use ontology_engine::schema::ExtractionOptions;
+
+    let (path, concepts) = fixture_value(NOT_EXPORTED);
+    let (_, warnings) = load_schema_with_warnings(&path).unwrap();
+    let want = [
+        "meta-ontology schema: 2 `disj` rules not exported; an Ontology Anything schema can hold them as entity_types[].disjoint_with, the export left them out",
+        "meta-ontology schema: 2 `maxCard` rules not exported; an Ontology Anything schema can hold them as constraints[] kind relation_count params.max, the export left them out",
+        "meta-ontology schema: 5 `sub` rules not exported; an Ontology Anything schema can hold them as entity_types[].subclass_of, the export left them out",
+        "meta-ontology schema: 2 properties with rules but no relation type not exported (without_relation_type): Team.title, Worker.name",
+        "meta-ontology schema: 2 properties with only a domain or only a range not exported (domain_or_range_only): api:Team.title, api:Worker.name",
+    ];
+    assert_eq!(warnings, want, "{warnings:#?}");
+
+    // Every count and name in the block is in a warning.
+    let block = &concepts["not_exported"];
+    for (kind, n) in block["not_carried"].as_object().unwrap() {
+        let line = format!("{n} `{kind}` rules not exported");
+        assert!(warnings.iter().any(|w| w.contains(&line)), "{line}");
+    }
+    for list in ["without_relation_type", "domain_or_range_only"] {
+        for name in block[list].as_array().unwrap() {
+            assert!(
+                warnings.iter().any(|w| w.contains(name.as_str().unwrap())),
+                "{name}"
+            );
+        }
+    }
+    assert!(!warnings.iter().any(|w| w.contains("written_as_any")));
+
+    // The block is kept as written, for `meta.schema_not_exported`.
+    assert_eq!(schema_not_exported(&concepts).as_ref(), Some(block));
+    let (_, w, _) = schema_from_value(&concepts, false).unwrap();
+    assert_eq!(w, want);
+
+    // API options read the same block and warnings, as an object or as text.
+    for schema in [concepts.clone(), Value::String(concepts.to_string())] {
+        let opts = serde_json::json!({"schema_mode": "strict", "ontology_schema": schema});
+        let parsed = ExtractionOptions::parse(&opts.to_string()).unwrap();
+        assert_eq!(parsed.schema_not_exported.as_ref(), Some(block));
+        for w in want {
+            assert!(parsed.schema_warnings.iter().any(|x| x == w), "{w}");
+        }
+    }
+}
+
+/// No block, an empty one, or one that states no loss: no warning, no
+/// `schema_not_exported`, and the same schema as before. Unknown keys are ignored.
+#[test]
+fn not_exported_absent_or_empty_adds_nothing() {
+    use ontology_engine::schema::load::{schema_from_value, schema_not_exported};
+    use ontology_engine::schema::ExtractionOptions;
+
+    let (_, concepts) = fixture_value(NOT_EXPORTED);
+    let (with_block, _, _) = schema_from_value(&concepts, false).unwrap();
+    let mut variants = Vec::new();
+    let mut absent = concepts.clone();
+    absent.as_object_mut().unwrap().remove("not_exported");
+    variants.push(absent);
+    for block in [
+        serde_json::json!({}),
+        serde_json::json!({"carries": concepts["not_exported"]["carries"], "not_carried": {}, "written_as_any": [], "without_relation_type": [], "domain_or_range_only": []}),
+        serde_json::json!({"not_carried": {"sub": 0, "disj": 0}}),
+        serde_json::json!({"future_key": ["x"]}),
+        serde_json::json!("not an object"),
+    ] {
+        let mut v = concepts.clone();
+        v["not_exported"] = block;
+        variants.push(v);
+    }
+    for v in variants {
+        let (schema, warnings, _) = schema_from_value(&v, false).unwrap();
+        assert!(warnings.is_empty(), "{}: {warnings:?}", v["not_exported"]);
+        assert_eq!(schema, with_block);
+        assert!(schema_not_exported(&v).is_none(), "{}", v["not_exported"]);
+        let opts = serde_json::json!({"ontology_schema": v});
+        let parsed = ExtractionOptions::parse(&opts.to_string()).unwrap();
+        assert!(parsed.schema_not_exported.is_none());
+        assert!(
+            parsed.schema_warnings.is_empty(),
+            "{:?}",
+            parsed.schema_warnings
+        );
+    }
+
+    // Unknown keys next to a stated loss: only the known parts are read.
+    let mut v = concepts.clone();
+    v["not_exported"]["future_key"] = serde_json::json!(7);
+    let (_, warnings, _) = schema_from_value(&v, false).unwrap();
+    assert_eq!(warnings.len(), 5, "{warnings:#?}");
+    assert!(!warnings.iter().any(|w| w.contains("future_key")));
+}
+
+/// A long name list shows the first five names and how many are left; a rule kind with
+/// no key here says so.
+#[test]
+fn not_exported_long_lists_show_five_names_and_the_rest() {
+    use ontology_engine::schema::load::schema_from_value;
+
+    let (_, mut concepts) = fixture_value(NOT_EXPORTED);
+    let names: Vec<String> = (1..=8).map(|i| format!("REL_{i}")).collect();
+    concepts["not_exported"]["written_as_any"] = serde_json::json!(names);
+    concepts["not_exported"]["not_carried"]["isA"] = serde_json::json!(555);
+    let (_, warnings, _) = schema_from_value(&concepts, false).unwrap();
+    assert!(
+        warnings.iter().any(|w| w
+            == "meta-ontology schema: 8 relation types written with `*` ends not exported (written_as_any): REL_1, REL_2, REL_3, REL_4, REL_5 and 3 more"),
+        "{warnings:#?}"
+    );
+    assert!(
+        warnings.iter().any(|w| w
+            == "meta-ontology schema: 555 `isA` rules not exported; an Ontology Anything schema has no place for them"),
+        "{warnings:#?}"
+    );
+}
+
+/// The rule kinds MOL lists under `not_carried` that an OA schema has a key for
+/// (`sub`, `disj`, `subProp`, `func` / `maxCard`, `minCard`, `enum`), written in MOL's
+/// export shape: each loads with no warning and the validator enforces it.
+#[test]
+fn mol_carriable_rules_load_without_warning_and_are_enforced() {
+    use ontology_engine::ir::{Entity, Relation};
+    use ontology_engine::pipeline::validator::validate_graph;
+    use ontology_engine::schema::load::MOL_CARRIABLE as KEYS;
+    use ontology_engine::schema::SchemaMode;
+
+    let (path, _) = fixture_value(MOL_CARRIABLE);
+    let (schema, warnings) = load_schema_with_warnings(&path).unwrap();
+    assert!(warnings.is_empty(), "{warnings:#?}");
+
+    let et = |n: &str| schema.entity_types.iter().find(|e| e.name == n).unwrap();
+    let rt = |n: &str| schema.relation_types.iter().find(|r| r.name == n).unwrap();
+    assert_eq!(et("Person").subclass_of.as_deref(), Some("Agent"));
+    assert_eq!(et("Person").disjoint_with, ["Organization"]);
+    assert_eq!(rt("HAS_MOTHER").subclass_of.as_deref(), Some("HAS_PARENT"));
+    assert_eq!(rt("HAS_FATHER").subclass_of.as_deref(), Some("HAS_PARENT"));
+    assert_eq!(rt("HAS_PARENT").cardinality.as_deref(), Some("many_to_one"));
+    assert_eq!(
+        et("Person").properties["status"].enum_values.as_deref(),
+        Some(&["active".to_string(), "retired".to_string()][..])
+    );
+    let rc = schema
+        .constraints
+        .iter()
+        .find(|c| c.kind == "relation_count")
+        .unwrap();
+    assert_eq!(
+        (rc.target.as_str(), &rc.params["min"]),
+        ("Person", &serde_json::json!(1))
+    );
+
+    // The kinds the fixture shows are the ones the loader names as carriable.
+    for kind in [
+        "sub", "disj", "subProp", "func", "maxCard", "minCard", "enum",
+    ] {
+        assert!(KEYS.iter().any(|(k, _)| *k == kind), "{kind}");
+    }
+
+    let ent = |id: &str, ty: &str, props: Value| -> Entity {
+        serde_json::from_value(serde_json::json!({"id": id, "type": ty, "properties": props}))
+            .unwrap()
+    };
+    let rel = |id: &str, ty: &str, s: &str, t: &str| -> Relation {
+        serde_json::from_value(
+            serde_json::json!({"id": id, "type": ty, "source_id": s, "target_id": t}),
+        )
+        .unwrap()
+    };
+    let codes = |es: &[Entity], rs: &[Relation]| -> Vec<String> {
+        let mut v: Vec<String> = validate_graph(&schema, SchemaMode::Strict, es, rs)
+            .into_iter()
+            .map(|v| v.code)
+            .collect();
+        v.sort();
+        v
+    };
+    let ents = vec![
+        ent(
+            "c",
+            "Person",
+            serde_json::json!({"name": "Child", "status": "active"}),
+        ),
+        ent("m", "Person", serde_json::json!({"name": "Mona"})),
+        ent("f", "Person", serde_json::json!({"name": "Fred"})),
+        ent("o", "Organization", serde_json::json!({"name": "Guild"})),
+    ];
+    let member = |p: &str, i: usize| rel(&format!("mem{i}"), "MEMBER_OF", p, "o");
+    let fine: Vec<Relation> = ["c", "m", "f"]
+        .iter()
+        .enumerate()
+        .map(|(i, p)| member(p, i))
+        .chain([rel("r1", "HAS_MOTHER", "c", "m")])
+        .collect();
+    assert!(codes(&ents, &fine).is_empty(), "{:?}", codes(&ents, &fine));
+
+    // disj: a Person and an Organization with the same name.
+    let mut clash = ents.clone();
+    clash.push(ent(
+        "o2",
+        "Organization",
+        serde_json::json!({"name": "Mona"}),
+    ));
+    assert_eq!(codes(&clash, &fine), ["DISJOINT_TYPE_CONFLICT"]);
+
+    // subProp + func: a mother and a father are two HAS_PARENT targets.
+    let mut two_parents = fine.clone();
+    two_parents.push(rel("r2", "HAS_FATHER", "c", "f"));
+    assert_eq!(codes(&ents, &two_parents), ["CARDINALITY_VIOLATION"]);
+
+    // minCard: a Person in no organization.
+    let no_member: Vec<Relation> = fine.iter().filter(|r| r.id != "mem0").cloned().collect();
+    assert_eq!(codes(&ents, &no_member), ["CONSTRAINT_RELATION_COUNT"]);
+
+    // enum: a status outside the list.
+    let mut bad_status = ents.clone();
+    bad_status[0] = ent(
+        "c",
+        "Person",
+        serde_json::json!({"name": "Child", "status": "gone"}),
+    );
+    assert_eq!(codes(&bad_status, &fine), ["ENUM_VIOLATION"]);
+}
+
+/// JSON Schema length, exclusive bounds and `format: email` bind on a strict offline read.
+#[test]
+fn json_schema_facets_bind_offline() {
+    let dir = tempfile::tempdir().unwrap();
+    let schema = dir.path().join("person.schema.json");
+    let csv = dir.path().join("people.csv");
+    std::fs::write(
+        &schema,
+        r#"{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Person",
+  "type": "object",
+  "x-key": "id",
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 40},
+    "age": {"type": "integer", "exclusiveMinimum": 0, "maximum": 120},
+    "email": {"type": "string", "format": "email"}
+  }
+}
+"#,
+    )
+    .unwrap();
+    std::fs::write(
+        &csv,
+        "id,name,age,email\np1,,0,not-an-email\np2,Ada,36,ada@example.com\n",
+    )
+    .unwrap();
+
+    let out = Command::new(env!("CARGO_BIN_EXE_ontology-anything"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("ONTOLOGY_DEFAULT_STRATEGY")
+        .env_remove("RUST_LOG")
+        .args([
+            "extract",
+            "--offline",
+            "-m",
+            "strict",
+            "-f",
+            "property_graph",
+            "--schema",
+        ])
+        .arg(&schema)
+        .arg(&csv)
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
+    assert!(
+        out.status.success(),
+        "extract failed: {stderr}\n{}",
+        String::from_utf8_lossy(&out.stdout)
+    );
+    let v: Value = serde_json::from_slice(&out.stdout).expect("stdout is JSON");
+    let entities = v["entities"].as_array().expect("entities");
+    let p2 = entities
+        .iter()
+        .find(|e| e["properties"]["id"] == "p2")
+        .unwrap_or_else(|| panic!("no p2 entity: {v}"));
+    assert_eq!(p2["properties"]["name"], "Ada");
+    assert_eq!(p2["properties"]["age"], 36);
+    assert_eq!(p2["properties"]["email"], "ada@example.com");
+
+    let held = v["held"].as_array().expect("held");
+    let violation = |prop: &str| -> &Value {
+        held.iter()
+            .find(|h| h["reason"] == "schema_violation" && h["detail"]["property"] == prop)
+            .unwrap_or_else(|| panic!("{prop} not held: {held:#?}"))
+    };
+    let name = violation("name");
+    assert_eq!(name["detail"]["value"], "");
+    assert_eq!(name["detail"]["rule"], "range", "{name}");
+    let age = violation("age");
+    let age_value = &age["detail"]["value"];
+    assert!(
+        age_value == &serde_json::json!(0) || age_value == &serde_json::json!("0"),
+        "{age}"
+    );
+    assert_eq!(age["detail"]["rule"], "range", "{age}");
+    let email = violation("email");
+    assert_eq!(email["detail"]["value"], "not-an-email");
+    assert_eq!(email["detail"]["rule"], "pattern", "{email}");
+    assert!(entities.iter().all(|e| {
+        let props = &e["properties"];
+        props.get("email").is_none_or(|v| v != "not-an-email")
+            && props.get("age").is_none_or(|v| v != 0 && v != "0")
+    }));
+}
+
+#[test]
+fn mol143_reflexive_self_and_inverse_subproperty() {
+    use ontology_engine::ir::OntologyIR;
+    use ontology_engine::schema::OutputFormat;
+    use ontology_engine::serializer::loss_report::serialize_with_loss_report;
+    use serde_json::json;
+
+    let want = json!([
+        ["inverse_of", "_aux:inv:INVITES", {"relation": "INVITES"}],
+        ["reflexive", "KNOWS", null],
+        ["self", "Person", {"relation": "KNOWS"}],
+        ["self", "Team", {"relation": "KNOWS"}],
+        ["self_rev", "Person", {"relation": "KNOWS"}],
+    ]);
+    let assert_inverse = |schema: &OntologySchema| {
+        let aux: Vec<_> = schema
+            .relation_types
+            .iter()
+            .filter(|r| r.name.starts_with("_aux:inv:"))
+            .collect();
+        assert_eq!(aux.len(), 1);
+        assert_eq!(
+            (&*aux[0].name, &*aux[0].source, &*aux[0].target),
+            ("_aux:inv:INVITES", "Team", "Person")
+        );
+        let child = schema
+            .relation_types
+            .iter()
+            .find(|r| r.name == "INVITED_BY")
+            .unwrap();
+        assert_eq!(child.subclass_of.as_deref(), Some("_aux:inv:INVITES"));
+    };
+    for ext in ["ttl", "nt", "owl", "jsonld", "owx", "ofn", "omn"] {
+        let (schema, warnings) = load_schema_with_warnings(&path(&format!("mol143/rules.{ext}")))
+            .unwrap_or_else(|e| panic!("{ext}: {e}"));
+        assert!(warnings.is_empty(), "{ext}: {warnings:?}");
+        assert_eq!(relation_rules(&schema)["constraints"], want, "{ext}");
+        assert_inverse(&schema);
+    }
+
+    let input = std::fs::read_to_string(path("mol143/rules.ttl")).unwrap()
+        + r#"
+        :Team rdfs:subClassOf :Person .
+        :Visitor a owl:Class .
+        [ a owl:Restriction ; owl:onProperty :knows ; owl:hasSelf true ] rdfs:subClassOf :Visitor .
+        :Excluded a owl:Class ;
+            owl:equivalentClass [ a owl:Restriction ; owl:onProperty :knows ; owl:hasSelf false ] .
+        :Complex a owl:Class ;
+            owl:equivalentClass [ owl:intersectionOf (:Person
+                [ a owl:Restriction ; owl:onProperty :knows ; owl:hasSelf true ]) ] .
+        :Unsupported a owl:ObjectProperty ; rdfs:subPropertyOf
+            [ owl:inverseOf [ owl:inverseOf :knows ] ] .
+    "#;
+    let (schema, warnings, _) = schema_from_text(&input, "ttl").unwrap();
+    assert!(
+        warnings
+            .iter()
+            .any(|w| w.contains("Excluded") && w.contains("false")),
+        "{warnings:?}"
+    );
+    assert!(
+        warnings
+            .iter()
+            .any(|w| w.contains("intersectionOf") && w.contains("Complex")),
+        "{warnings:?}"
+    );
+    assert!(
+        warnings
+            .iter()
+            .any(|w| w.contains("subPropertyOf") && w.contains("Unsupported")),
+        "{warnings:?}"
+    );
+    let mut expected = want.as_array().unwrap().clone();
+    expected.push(json!(["self_rev", "Visitor", {"relation": "KNOWS"}]));
+    assert_eq!(relation_rules(&schema)["constraints"], json!(expected));
+
+    let ir: OntologyIR = serde_json::from_value(json!({
+        "meta": {
+            "input_modality": "text", "schema_mode": "strict", "extraction_strategy": "deterministic",
+            "cache_hit": false, "provider": "none", "model_used": "none", "elapsed_ms": 0
+        },
+        "schema": schema,
+        "entities": [{"id": "person", "type": "Person", "properties": {"name": "Ari"}}],
+        "relations": []
+    })).unwrap();
+    let (graph, _) = serialize_with_loss_report(&ir, OutputFormat::PropertyGraph, None);
+    assert_eq!(graph["meta"]["contract_version"], "1.5");
+    assert_eq!(graph["relations"], json!([]));
+    assert!(graph["schema"]["constraints"].as_array().unwrap().contains(
+        &json!({"kind": "self_rev", "target": "Visitor", "params": {"relation": "KNOWS"}})
+    ));
+
+    for (format, ext) in [
+        (OutputFormat::Turtle, "ttl"),
+        (OutputFormat::JsonLd, "jsonld"),
+    ] {
+        let (output, report) = serialize_with_loss_report(&ir, format, None);
+        for feature in ["reflexive", "self", "self_rev", "inverse_of"] {
+            assert!(
+                report.preserved_features.iter().any(|f| f == feature),
+                "{ext}: {report:?}"
+            );
+        }
+        assert!(report.preserves_inheritance, "{ext}: {report:?}");
+        let text = if format == OutputFormat::Turtle {
+            output["content"].as_str().unwrap().to_string()
+        } else {
+            output.to_string()
+        };
+        let (reread, warnings, _) = schema_from_text(&text, ext).unwrap();
+        assert!(warnings.is_empty(), "{ext}: {warnings:?}");
+        assert_eq!(
+            relation_rules(&reread)["constraints"],
+            json!(expected),
+            "{ext}"
+        );
+        assert_inverse(&reread);
+        if format == OutputFormat::Turtle {
+            assert!(
+                !text.contains(" oa:knows ent:") && !text.contains("rdf:Statement"),
+                "{text}"
+            );
+        } else {
+            let nodes = output["@graph"].as_array().unwrap();
+            assert!(nodes
+                .iter()
+                .all(|n| n.get("knows").is_none() && n.get("rdf:predicate").is_none()));
+        }
+    }
+}
+
+#[test]
+fn owl_key_and_data_one_of_losses_reach_all_schema_entry_points() {
+    use ontology_engine::schema::ExtractionOptions;
+
+    let dir = tempfile::tempdir().unwrap();
+    let mut reference_warnings = None;
+    for ext in ["ttl", "owx", "ofn", "omn"] {
+        let file = path(&format!("mol144/keys-and-enums.{ext}"));
+        let (schema, warnings) = load_schema_with_warnings(&file).unwrap();
+        let entity = |name| {
+            schema
+                .entity_types
+                .iter()
+                .find(|ty| ty.name == name)
+                .unwrap()
+        };
+        let person = entity("Person");
+        assert_eq!(person.keys, ["badge"], "{ext}");
+        assert_eq!(entity("Team").keys, ["region", "code"], "{ext}");
+        let rank = &person.properties["rank"];
+        assert_eq!(rank.prop_type, "integer", "{ext}");
+        assert_eq!(
+            rank.enum_values,
+            Some(vec!["1".into(), "2".into()]),
+            "{ext}"
+        );
+        for property in ["status", "empty", "unknown"] {
+            assert_eq!(
+                person.properties[property].enum_values, None,
+                "{ext}: {property}"
+            );
+        }
+        assert_eq!(
+            entity("Palette").properties["name"].enum_values,
+            Some(vec!["Red".into(), "Blue".into()]),
+            "{ext}"
+        );
+
+        assert_eq!(warnings.len(), 5, "{ext}: {warnings:?}");
+        for properties in [&["email"][..], &["handle", "nickname"][..]] {
+            assert!(
+                warnings.iter().any(|w| w.contains("hasKey")
+                    && w.contains("Person")
+                    && properties.iter().all(|name| w.contains(name))),
+                "{ext}: {warnings:?}"
+            );
+        }
+        for property in ["status", "empty", "unknown"] {
+            assert!(
+                warnings
+                    .iter()
+                    .any(|w| w.contains("oneOf") && w.contains(property)),
+                "{ext}: {warnings:?}"
+            );
+        }
+        assert_eq!(
+            reference_warnings.get_or_insert_with(|| warnings.clone()),
+            &warnings,
+            "{ext}"
+        );
+
+        let options = serde_json::json!({
+            "schema_mode": "strict",
+            "ontology_schema": std::fs::read_to_string(&file).unwrap(),
+        });
+        let parsed = ExtractionOptions::parse(&options.to_string()).unwrap();
+        assert_eq!(parsed.schema_warnings, warnings, "{ext}");
+
+        let (out, stderr) = extract_people(dir.path(), &file);
+        let person = out["schema"]["entity_types"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|ty| ty["name"] == "Person")
+            .unwrap();
+        assert_eq!(person["keys"], serde_json::json!(["badge"]), "{ext}");
+        assert_eq!(
+            person["properties"]["rank"]["enum_values"],
+            serde_json::json!(["1", "2"]),
+            "{ext}"
+        );
+        assert_eq!(person["properties"]["rank"]["type"], "integer", "{ext}");
+        for property in ["status", "empty", "unknown"] {
+            assert!(
+                person["properties"][property]["enum_values"].is_null(),
+                "{ext}: {property}"
+            );
+        }
+        for warning in warnings {
+            assert!(stderr.contains(&warning), "{ext}: {stderr}");
+            assert!(
+                out["meta"]["warnings"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|w| w == &warning),
+                "{ext}: {}",
+                out["meta"]["warnings"]
+            );
+        }
+    }
+}
+
+#[test]
+fn mol147_export_round_trip() {
+    use serde_json::json;
+
+    let schema = Path::new("tests/fixtures/meta_ontology/mol147/concepts.json");
+    let export: Value = serde_json::from_slice(&std::fs::read(schema).unwrap()).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("people.csv");
+    std::fs::write(&input, "Person.key\nP1\n").unwrap();
+    let (graph, stderr) = extract_with(schema, &input, &["--loss-report"]);
+    assert_eq!(graph["meta"]["contract_version"], "1.5");
+    assert_eq!(graph["entities"][0]["properties"]["key"], "P1");
+    let constraints = graph["schema"]["constraints"].as_array().unwrap();
+    for rule in [
+        json!({"kind":"reflexive", "target":"KNOWS", "params":null}),
+        json!({"kind":"self", "target":"Person", "params":{"relation":"KNOWS"}}),
+        json!({"kind":"self_rev", "target":"Person", "params":{"relation":"KNOWS"}}),
+    ] {
+        assert!(constraints.contains(&rule), "{constraints:?}");
+    }
+    let relations = graph["schema"]["relation_types"].as_array().unwrap();
+    let relation = |name: &str| relations.iter().find(|r| r["name"] == name).unwrap();
+    assert_eq!(relation("MENTORS")["subclass_of"], "KNOWS");
+    assert!(relation("CRITIQUES")["subclass_of"].is_null());
+
+    let omitted = &export["not_exported"];
+    assert_eq!(omitted["not_carried"], json!({"subProp": 2}));
+    assert_eq!(&graph["meta"]["schema_not_exported"], omitted);
+    let warnings = graph["meta"]["warnings"].as_array().unwrap();
+    assert_eq!(warnings.len(), 1, "{warnings:?}");
+    let warning = warnings[0].as_str().unwrap();
+    assert!(
+        warning.contains("2 `subProp` rules not exported"),
+        "{warning}"
+    );
+    assert!(stderr.contains(warning), "{stderr}");
+
+    let report = stderr
+        .lines()
+        .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+        .find(|v| v["format"] == "property_graph")
+        .expect("CLI loss report");
+    assert_eq!(report["losses"], json!([]));
+    let preserved = report["preserved_features"].as_array().unwrap();
+    for feature in ["inheritance", "reflexive", "self", "self_rev"] {
+        assert!(preserved.contains(&json!(feature)), "{report}");
+    }
 }

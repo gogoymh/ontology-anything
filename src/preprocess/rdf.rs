@@ -538,6 +538,8 @@ pub fn preprocess_rdf(
     );
     let mut part = LocatedInput::new(
         PreprocessedInput {
+            columns: None,
+            table_name: None,
             modality: Modality::Text,
             detected_mime: syntax.mime().to_string(),
             duration_ms: None,
@@ -710,6 +712,7 @@ fn make_entity(s: &Term, ty: String, doc: DocLocator, file: Option<&str>) -> Ent
         properties.insert("iri".to_string(), Value::from(i.clone()));
     }
     Entity {
+        typed_by_source: false,
         id,
         entity_type: ty,
         properties,
@@ -1007,6 +1010,7 @@ fn build(lt: LocatedTriples, syntax: Syntax, file: Option<&str>) -> Prebuilt {
                                 None => {
                                     rel_at.insert(id.clone(), relations.len());
                                     relations.push(Relation {
+                                        roles: Default::default(),
                                         id,
                                         relation_type: ty,
                                         source_id: sid,
@@ -1092,9 +1096,11 @@ fn build(lt: LocatedTriples, syntax: Syntax, file: Option<&str>) -> Prebuilt {
         schema, &entities, &relations, &types, &ids, triples, &rel_names,
     );
     Prebuilt {
+        nested: false,
         passages: Vec::new(),
         source_kind: None,
         original: None,
+        held: Vec::new(),
         entities,
         relations,
         schema: Some(schema),
@@ -1168,6 +1174,7 @@ fn induce_schema(
             same_as: Vec::new(),
             subclass_of: None,
             disjoint_with: Vec::new(),
+            partition_key: Vec::new(),
             implied_name: false,
         });
     }
@@ -1207,6 +1214,8 @@ fn induce_schema(
         }
         let iri = pred_iri.get(&r.relation_type).map(|i| i.to_string());
         schema.relation_types.push(RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             name: r.relation_type.clone(),
             description: None,
             source: st.to_string(),
@@ -1221,6 +1230,7 @@ fn induce_schema(
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         });
     }
     schema

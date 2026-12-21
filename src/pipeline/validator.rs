@@ -1,9 +1,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap, HashSet};
+use tracing::debug;
 
 use crate::ir::identity::name_form;
 use crate::ir::{temporal, Entity, Relation};
+use crate::pipeline::relation_counts::{self, CountRule};
 use crate::schema::{
     Cardinality, ConstraintKind, EntityTypeDef, OntologySchema, PropertyDef, RelationTypeDef,
     SchemaConstraint, SchemaMode,
@@ -145,13 +148,86 @@ pub fn validate_graph(
     }
 
     check_disjoint(schema, entities, &mut violations);
-    check_disjoint_relations(schema, relations, &mut violations);
-    check_cardinality(schema, relations, &mut violations);
+    let (live_entities, live_relations) = current_facts(entities, relations);
+    check_disjoint_relations(schema, &live_relations, &mut violations);
+    check_cardinality(schema, &live_relations, &mut violations);
     for c in &schema.constraints {
-        check_constraint(schema, c, entities, relations, &mut violations);
+        // The logic and count checks read current facts only, as Meta Ontology Lean does
+        // (MOL-116); property checks still look at every stated fact.
+        let current = matches!(
+            ConstraintKind::parse(&c.kind),
+            Some(
+                ConstraintKind::Irreflexive
+                    | ConstraintKind::Asymmetric
+                    | ConstraintKind::PropertyChain
+                    | ConstraintKind::DifferentFrom
+                    | ConstraintKind::RelationCount
+            )
+        );
+        let (es, rs) = if current {
+            (&*live_entities, &*live_relations)
+        } else {
+            (entities, relations)
+        };
+        check_constraint(schema, c, es, rs, &mut violations);
     }
 
     violations
+}
+
+/// The facts that still hold: entities and relations without `status`, minus the relations
+/// whose source or target entity is superseded or retracted. Meta Ontology Lean (MOL-116)
+/// leaves the same facts out of its closed-world check, cardinality, keys and
+/// `different_from`. Borrowed as is when no fact is retired, so such outputs validate
+/// exactly as before.
+fn current_facts<'a>(
+    entities: &'a [Entity],
+    relations: &'a [Relation],
+) -> (Cow<'a, [Entity]>, Cow<'a, [Relation]>) {
+    let retired: HashSet<&str> = entities
+        .iter()
+        .filter(|e| e.status.is_some())
+        .map(|e| e.id.as_str())
+        .collect();
+    if retired.is_empty() && relations.iter().all(|r| r.status.is_none()) {
+        return (Cow::Borrowed(entities), Cow::Borrowed(relations));
+    }
+    let (mut retired_relations, mut with_retired_end) = (0usize, 0usize);
+    let live_relations: Vec<Relation> = relations
+        .iter()
+        .filter(|r| {
+            if r.status.is_some() {
+                retired_relations += 1;
+                false
+            } else if retired.contains(r.source_id.as_str())
+                || retired.contains(r.target_id.as_str())
+            {
+                with_retired_end += 1;
+                false
+            } else {
+                true
+            }
+        })
+        .cloned()
+        .collect();
+    let live_entities: Cow<'a, [Entity]> = if retired.is_empty() {
+        Cow::Borrowed(entities)
+    } else {
+        Cow::Owned(
+            entities
+                .iter()
+                .filter(|e| e.status.is_none())
+                .cloned()
+                .collect(),
+        )
+    };
+    debug!(
+        retired_entities = retired.len(),
+        retired_relations,
+        relations_with_retired_end = with_retired_end,
+        "validator: retired facts left out of cardinality, disjoint relation, asymmetric, irreflexive, property_chain, relation_count and different_from checks"
+    );
+    (live_entities, Cow::Owned(live_relations))
 }
 
 #[derive(Debug, Clone)]
@@ -691,7 +767,7 @@ fn check_properties(
     }
 }
 
-fn enum_allows(allowed: &[String], val: &Value) -> bool {
+pub(crate) fn enum_allows(allowed: &[String], val: &Value) -> bool {
     match val {
         Value::String(s) => allowed.iter().any(|a| a == s),
         Value::Array(items) => items.iter().all(|v| enum_allows(allowed, v)),
@@ -959,9 +1035,13 @@ fn check_constraint(
         }
         // Checked once per relation type in `check_cardinality`.
         ConstraintKind::Cardinality => {}
-        // Each only implies facts (the reverse, the chained or the inverse edge), which are
-        // left to downstream reasoners: no stated fact can break them.
-        ConstraintKind::Symmetric | ConstraintKind::Transitive | ConstraintKind::InverseOf => {}
+        // Downstream reasoners infer the edges and class memberships these axioms imply.
+        ConstraintKind::Symmetric
+        | ConstraintKind::Transitive
+        | ConstraintKind::InverseOf
+        | ConstraintKind::Reflexive
+        | ConstraintKind::SelfRelation
+        | ConstraintKind::SelfRev => {}
         ConstraintKind::Irreflexive => {
             for r in relations
                 .iter()
@@ -1075,13 +1155,10 @@ fn check_constraint(
             }
         }
         ConstraintKind::RelationCount => {
-            let Some(rel) = c.params.get("relation").and_then(Value::as_str) else {
+            let Some(rule) = CountRule::of(c) else {
                 return;
             };
-            let incoming = c.params.get("direction").and_then(Value::as_str) == Some("in");
-            let min = c.params.get("min").and_then(Value::as_u64);
-            let max = c.params.get("max").and_then(Value::as_u64);
-            let class_filter = c.params.get("class").and_then(Value::as_str);
+            let (rel, incoming, class_filter) = (rule.relation, rule.incoming, rule.class);
             let entity_type_by_id: HashMap<&str, &str> = if class_filter.is_some() {
                 entities
                     .iter()
@@ -1109,20 +1186,12 @@ fn check_constraint(
             }
             for e in entities.iter().filter(|e| schema.is_a(&e.entity_type, ty)) {
                 let n = counts.get(e.id.as_str()).copied().unwrap_or(0);
-                let low = min.is_some_and(|m| n < m);
-                let high = max.is_some_and(|m| n > m);
-                if low || high {
+                if rule.min.is_some_and(|m| n < m) || rule.max.is_some_and(|m| n > m) {
                     out.push(violation(
                         "entity",
                         &e.id,
-                        "CONSTRAINT_RELATION_COUNT",
-                        format!(
-                            "entity '{}' of type '{ty}' has {n} '{rel}' edges ({}), allowed {}..={}",
-                            e.id,
-                            if incoming { "in" } else { "out" },
-                            min.map(|m| m.to_string()).unwrap_or_else(|| "0".into()),
-                            max.map(|m| m.to_string()).unwrap_or_else(|| "∞".into())
-                        ),
+                        relation_counts::CODE,
+                        rule.message(&e.id, n),
                     ));
                 }
             }
@@ -2150,5 +2219,115 @@ mod tests {
             rel("r2", "HAS_BROTHER", "b", "a", json!({"valid_from": "2001"})),
         ])
         .is_empty());
+    }
+
+    fn retire<T: serde::Serialize + serde::de::DeserializeOwned>(x: T, status: &str) -> T {
+        let mut v = serde_json::to_value(x).unwrap();
+        v["status"] = json!(status);
+        serde_json::from_value(v).unwrap()
+    }
+
+    /// MOL-116: a superseded or retracted fact, and a relation whose end is one, is left
+    /// out of the logic checks; the same facts without `status` still break the rules.
+    #[test]
+    fn retired_facts_and_relations_ending_at_them_are_left_out_like_mol() {
+        // (a) The corrected HAS_PARENT(b, a) replaces the superseded HAS_PARENT(a, b).
+        let wrong = rel("r1", "HAS_PARENT", "a", "b", json!({}));
+        let right = rel("r2", "HAS_PARENT", "b", "a", json!({}));
+        // Without status: the reverse pair, and HAS_PARENT ∘ HAS_PARENT ⊑ HAS_ANCESTOR loops.
+        assert_eq!(
+            codes(&check(&[wrong.clone(), right.clone()])),
+            [
+                "CONSTRAINT_ASYMMETRIC",
+                "CONSTRAINT_PROPERTY_CHAIN",
+                "CONSTRAINT_PROPERTY_CHAIN"
+            ]
+        );
+        let v = check(&[retire(wrong, "superseded"), right]);
+        assert!(v.is_empty(), "{v:#?}");
+
+        // (c) A superseded HAS_SPOUSE next to the current HAS_PARENT on the same ends.
+        let spouse = rel("r1", "HAS_SPOUSE", "a", "b", json!({}));
+        let parent = rel("r2", "HAS_PARENT", "a", "b", json!({}));
+        assert_eq!(
+            codes(&check(&[spouse.clone(), parent.clone()])),
+            ["DISJOINT_RELATION_CONFLICT"]
+        );
+        let v = check(&[retire(spouse, "superseded"), parent]);
+        assert!(v.is_empty(), "{v:#?}");
+
+        // Irreflexive: a retracted HAS_UNCLE loop.
+        let lp = rel("r1", "HAS_UNCLE", "a", "a", json!({}));
+        assert_eq!(
+            codes(&check(std::slice::from_ref(&lp))),
+            ["CONSTRAINT_IRREFLEXIVE"]
+        );
+        assert!(check(&[retire(lp, "retracted")]).is_empty());
+
+        // Property chain: HAS_PARENT ∘ HAS_BROTHER loops on a, through a superseded
+        // step or through a retracted middle entity.
+        let p = rel("r1", "HAS_PARENT", "a", "b", json!({}));
+        let b = rel("r2", "HAS_BROTHER", "b", "a", json!({}));
+        assert_eq!(
+            codes(&check(&[p.clone(), b.clone()])),
+            ["CONSTRAINT_PROPERTY_CHAIN"]
+        );
+        assert!(check(&[p.clone(), retire(b.clone(), "superseded")]).is_empty());
+        let s = kin_schema();
+        let mut ents = people();
+        ents[1] = retire(ents[1].clone(), "retracted");
+        let v = validate_graph(&s, SchemaMode::Strict, &ents, &[p, b]);
+        assert!(v.is_empty(), "{v:#?}");
+    }
+
+    /// (b) A `many_to_one` edge to a retracted customer no longer takes the order's slot.
+    #[test]
+    fn cardinality_leaves_out_relations_ending_at_a_retired_entity() {
+        let s: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{"name": "Order"}, {"name": "Customer"}],
+            "relation_types": [
+                {"name": "PLACED_BY", "source": "Order", "target": "Customer", "cardinality": "many_to_one"}
+            ]
+        }))
+        .unwrap();
+        let o = ent("o1", "Order", json!({"name": "A-17"}));
+        let ann = ent("c1", "Customer", json!({"name": "Ann Park"}));
+        let ben = ent("c2", "Customer", json!({"name": "Ben Cho"}));
+        let rels = [
+            rel("r1", "PLACED_BY", "o1", "c1", json!({})),
+            rel("r2", "PLACED_BY", "o1", "c2", json!({})),
+        ];
+        let v = validate_graph(
+            &s,
+            SchemaMode::Strict,
+            &[o.clone(), ann.clone(), ben.clone()],
+            &rels,
+        );
+        assert_eq!(codes(&v), ["CARDINALITY_VIOLATION"], "{v:#?}");
+        let v = validate_graph(
+            &s,
+            SchemaMode::Strict,
+            &[o, retire(ann, "retracted"), ben],
+            &rels,
+        );
+        assert!(v.is_empty(), "{v:#?}");
+    }
+
+    /// A retracted entity named by two `different_from` members is not checked.
+    #[test]
+    fn different_from_leaves_out_retired_entities() {
+        let s: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{"name": "Person"}],
+            "constraints": [{"kind": "different_from", "target": "Person", "params": {"members": ["Bob", "Robert"]}}]
+        }))
+        .unwrap();
+        let e: Entity = serde_json::from_value(json!({
+            "id": "p1", "type": "Person", "properties": {"name": "Bob"}, "aliases": ["Robert"]
+        }))
+        .unwrap();
+        let v = validate_graph(&s, SchemaMode::Strict, std::slice::from_ref(&e), &[]);
+        assert_eq!(codes(&v), ["CONSTRAINT_DIFFERENT_FROM"], "{v:#?}");
+        let v = validate_graph(&s, SchemaMode::Strict, &[retire(e, "retracted")], &[]);
+        assert!(v.is_empty(), "{v:#?}");
     }
 }

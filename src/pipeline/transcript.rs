@@ -313,6 +313,7 @@ pub fn offline_facts(
                 let mut properties = BTreeMap::new();
                 properties.insert("name".to_string(), serde_json::Value::from(m.name.clone()));
                 entities.push(Entity {
+                    typed_by_source: false,
                     id: id.clone(),
                     entity_type: m.ty.clone(),
                     properties,
@@ -426,6 +427,7 @@ pub fn offline_facts(
                         None => {
                             rel_at.insert(id.clone(), relations.len());
                             relations.push(Relation {
+                                roles: Default::default(),
                                 id,
                                 relation_type: rname.clone(),
                                 source_id: sid,

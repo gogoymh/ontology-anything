@@ -75,6 +75,7 @@ fn sample_schema() -> OntologySchema {
                 keys: vec!["name".to_string()],
                 synonyms: vec!["인물".to_string()],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -92,6 +93,7 @@ fn sample_schema() -> OntologySchema {
                 keys: vec!["name".to_string()],
                 synonyms: vec!["프로젝트".to_string()],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
                 broad_synonyms: Vec::new(),
@@ -100,6 +102,8 @@ fn sample_schema() -> OntologySchema {
             },
         ],
         relation_types: vec![RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             iri: None,
             iri_source: None,
             same_as: Vec::new(),
@@ -114,8 +118,10 @@ fn sample_schema() -> OntologySchema {
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         }],
         constraints: Vec::new(),
+        saved_queries: Vec::new(),
     }
 }
 
@@ -253,6 +259,22 @@ async fn test_multimodal_four_types_e2e() {
                 "missing provenance on entity in {filename}"
             );
             assert_eq!(provs[0]["modality"], expected_modality);
+            // A fact read from the file's embedded metadata (the encoder tag ffmpeg writes
+            // into the MP4, EXIF, ID3) cites the tag's box path, not a frame or a time: the
+            // tag covers the whole file.
+            if let Some(pointer) = provs[0]["pointer"].as_str() {
+                assert_eq!(provs[0]["file"], filename);
+                assert!(
+                    provs.iter().all(|p| p["verified"] == true),
+                    "metadata fact in {filename} must be verified: {ent}"
+                );
+                assert!(
+                    pointer.contains(':'),
+                    "metadata pointer in {filename} names its container: {pointer}"
+                );
+                assert_eq!(ent["lineage"]["accepted_by"], "symbolic_parser");
+                continue;
+            }
             match expected_modality {
                 "text" => {
                     assert!(provs[0]["char_start"].is_u64());

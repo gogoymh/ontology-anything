@@ -76,7 +76,9 @@ cmd_promote() {
 next_version: $candidate is the default. Bench record rewritten:
   docs/open-benchmark.json
 Now update by hand, then run 'scripts/next_version.sh verify':
-  - README.md: Highlights, How It Works text, public benchmark table, examples
+  - README.md: strategy count in the header table, Swap anything table, the curl example, the scores at the top and Benchmarks summary
+  - scripts/render_benchmark_chart.py: redraws the README chart from docs/open-benchmark.json
+  - docs/how-it-works.md, docs/benchmarks.md (public benchmark table), examples in docs/
   - docs/benchmark-results.md section 0-open
   - skills/ontology-anything/SKILL.md
   - docs/how-it-works.html, then scripts/render_how_it_works.sh
@@ -125,7 +127,7 @@ assert lsha != dsha, "light and dark PNGs are identical (same SHA-256)"
 assert llum > 200, f"light PNG top-left pixel not light (lum={llum:.1f})"
 assert dlum < 50, f"dark PNG top-left pixel not dark (lum={dlum:.1f})"
 PY
-  cargo test --quiet --test docs_sync >&2 || die "README, skill, figure or results page does not match $current"
+  cargo test --quiet --test docs_sync >&2 || die "README, docs, skill, figure or results page does not match $current"
   log "verify: PASS ($current beats $previous; docs, tables and figure match)"
 }
 

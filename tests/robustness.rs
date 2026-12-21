@@ -68,8 +68,8 @@ fn offline_yaml_with_one_record_is_a_table_like_json() {
 
 #[test]
 fn offline_single_column_csv_lists_entities() {
-    let names = offline_names("people.csv", "person\nAlex Chen\nHana Kim\n");
-    assert_eq!(names, ["Alex Chen", "Hana Kim"]);
+    let names = offline_names("people.csv", "person\nAlex Chen\nNaru Sol\n");
+    assert_eq!(names, ["Alex Chen", "Naru Sol"]);
     // Prose without a CSV type is still not mistaken for a one-column table.
     assert!(structured::parse_csv("Alex leads the team.\nHana designs it.\n").is_none());
 }
@@ -187,7 +187,13 @@ fn offline_bibtex_with_multilingual_authors_reads_every_person() {
         .filter(|e| e["type"] == "Person")
         .filter_map(|e| e["properties"]["name"].as_str())
         .collect();
-    for name in ["민수 김", "영희 이", "太郎 田中", "Jürgen Müller", "José Ñúñez"] {
+    for name in [
+        "민수 김",
+        "영희 이",
+        "太郎 田中",
+        "Jürgen Müller",
+        "José Ñúñez",
+    ] {
         assert!(people.contains(&name), "missing {name}: {people:?}");
     }
     let titles: Vec<&str> = doc["entities"]

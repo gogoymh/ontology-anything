@@ -249,6 +249,7 @@ mod tests {
                 serde_json::Value::String(name.to_string()),
             );
             Entity {
+                typed_by_source: false,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -262,7 +263,13 @@ mod tests {
         };
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
                 schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),

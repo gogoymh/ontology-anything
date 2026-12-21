@@ -347,6 +347,7 @@ pub(crate) fn entity(
         same_as: Vec::new(),
         subclass_of: None,
         disjoint_with: Vec::new(),
+        partition_key: Vec::new(),
         implied_name: false,
     }
 }
@@ -358,6 +359,8 @@ pub(crate) fn relation(
     description: &str,
 ) -> RelationTypeDef {
     RelationTypeDef {
+        aliases: Vec::new(),
+        roles: Default::default(),
         name: name.to_string(),
         description: Some(description.to_string()),
         source: source.to_string(),
@@ -372,6 +375,7 @@ pub(crate) fn relation(
         disjoint_with: Vec::new(),
         key_columns: Vec::new(),
         key_name: None,
+        separator: None,
     }
 }
 
@@ -489,6 +493,7 @@ fn media_schema(prebuilt: &Prebuilt) -> OntologySchema {
         entity_types,
         relation_types,
         constraints: Vec::new(),
+        saved_queries: Vec::new(),
     }
 }
 
@@ -496,6 +501,8 @@ fn media_schema(prebuilt: &Prebuilt) -> OntologySchema {
 fn facts_part(modality: Modality, detected_mime: &str) -> LocatedInput {
     LocatedInput::new(
         PreprocessedInput {
+            columns: None,
+            table_name: None,
             modality,
             detected_mime: detected_mime.to_string(),
             duration_ms: None,

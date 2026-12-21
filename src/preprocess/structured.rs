@@ -98,6 +98,8 @@ pub fn preprocess_sqlite(data: &[u8], file: Option<&str>) -> Result<Vec<LocatedI
     );
     let mut part = LocatedInput::new(
         PreprocessedInput {
+            columns: None,
+            table_name: None,
             modality: Modality::Text,
             detected_mime: SQLITE_MIME.to_string(),
             duration_ms: None,
@@ -206,8 +208,22 @@ fn parts_of_entries<B: AsRef<[u8]>>(
     // Obsidian notes are read together, so their links resolve across the vault.
     let mut entries: Vec<(String, B)> = entries.into_iter().collect();
     let outer = file.filter(|_| walk.depth >= 1);
-    if let Some(vault) = super::obsidian::take_vault(&mut entries, outer) {
+    if let Some(vault) = super::obsidian::take_vault(&mut entries, outer, cfg.aom_note_names) {
         parts.push(vault);
+    }
+    // A Shapefile's .shp, .shx, .dbf, .prj and .cpg are one layer, read together.
+    for mut p in super::datafile::take_layers(&mut entries, cfg, &mut warnings) {
+        warnings.append(&mut p.warnings);
+        parts.push(p);
+    }
+    // Neo4j CSV files are read together, so relationships link nodes of other files.
+    match super::graph::take_neo4j(&mut entries) {
+        Some(Ok(graph)) => parts.push(graph),
+        Some(Err(e)) => {
+            warn!(archive = label, error = %e, "neo4j csv files not read");
+            warnings.push(format!("{label}: {e}"));
+        }
+        None => {}
     }
     walk.depth += 1;
     for (entry_path, data) in entries {
@@ -420,7 +436,8 @@ pub fn preprocess_structured(
         .map_err(|e| EngineError::InvalidMedia(format!("cannot read {}: {e}", kind.name())))?;
     let mut parts = Vec::new();
     if !out.graph.is_empty() {
-        let prebuilt = prebuilt_from(&out.graph);
+        let mut prebuilt = prebuilt_from(&out.graph);
+        prebuilt.schema = partitioned_schema(&out.graph, &prebuilt);
         info!(
             kind = kind.name(),
             file = file.unwrap_or(""),
@@ -430,6 +447,8 @@ pub fn preprocess_structured(
         );
         let mut part = LocatedInput::new(
             PreprocessedInput {
+                columns: None,
+                table_name: None,
                 modality: Modality::Text,
                 detected_mime: kind.mime().to_string(),
                 duration_ms: None,
@@ -459,6 +478,61 @@ pub fn preprocess_structured(
         first.title = out.title;
     }
     Ok(parts)
+}
+
+/// When a `Table` node of a SQL dump states `partition_key` (auto-ontology-mcp AOM-243),
+/// the schema of the facts' types in order of first use, the type of that table's rows
+/// carrying the key. `None` when no table is partitioned: the types are then listed as
+/// for any other deterministic result.
+fn partitioned_schema(
+    g: &oa_convert::Graph,
+    prebuilt: &Prebuilt,
+) -> Option<crate::schema::OntologySchema> {
+    let keys: std::collections::HashMap<&str, Vec<String>> = g
+        .nodes
+        .iter()
+        .filter(|n| n.kind == "Table")
+        .filter_map(|n| {
+            let parts: Vec<String> = n
+                .props
+                .get("partition_key")?
+                .as_array()?
+                .iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect();
+            (!parts.is_empty()).then_some((n.name.as_str(), parts))
+        })
+        .collect();
+    if keys.is_empty() {
+        return None;
+    }
+    let mut by_type: std::collections::HashMap<&str, &Vec<String>> =
+        std::collections::HashMap::new();
+    for n in g.nodes.iter().filter(|n| n.kind != "Table") {
+        if let Some(k) = n
+            .props
+            .get("table")
+            .and_then(|t| t.as_str())
+            .and_then(|t| keys.get(t))
+        {
+            by_type.entry(n.kind.as_str()).or_insert(k);
+        }
+    }
+    let mut schema = crate::schema::OntologySchema::default();
+    let mut seen: HashSet<&str> = HashSet::new();
+    for e in &prebuilt.entities {
+        let ty = e.entity_type.as_str();
+        if seen.insert(ty) {
+            let mut def = crate::pipeline::deterministic::entity_def(ty);
+            def.partition_key = by_type.get(ty).map(|k| (*k).clone()).unwrap_or_default();
+            schema.entity_types.push(def);
+        }
+    }
+    info!(
+        partitioned = by_type.len(),
+        "partition keys of SQL tables kept on their entity types"
+    );
+    Some(schema)
 }
 
 /// Graph nodes and edges as entities and relations with stable ids.
@@ -492,6 +566,7 @@ pub fn prebuilt_from(g: &oa_convert::Graph) -> Prebuilt {
             properties.entry(k.clone()).or_insert_with(|| v.clone());
         }
         entities.push(Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -509,6 +584,7 @@ pub fn prebuilt_from(g: &oa_convert::Graph) -> Prebuilt {
         .filter_map(|e| {
             let (s, t) = (ids.get(e.from.as_str())?, ids.get(e.to.as_str())?);
             Some(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,

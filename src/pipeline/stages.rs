@@ -202,7 +202,13 @@ impl ExtractionStrategy for ComposableStrategy {
 
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
                 schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 input_modality: input.modality,
                 schema_mode: options.schema_mode,
                 extraction_strategy: self.name.clone(),

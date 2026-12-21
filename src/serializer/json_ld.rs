@@ -4,8 +4,15 @@
 //!   `held`) to an IRI, so an RDF parser keeps names, values and quotes as literals.
 //! * Entity IRIs are `<base>entity/<stable id>` ([`crate::ir::stable_entity_id`]): the
 //!   same entity gets the same IRI in every document, different ones never share one.
-//! * Each relation is a direct edge on its source node and an `rdf:Statement` node that
-//!   carries its evidence, confidence and properties.
+//! * Each current relation is a direct edge on its source node and an `rdf:Statement`
+//!   node that carries its evidence, confidence and properties.
+//! * A superseded or retracted relation (`fact_status`) is no direct edge: RDF reads an
+//!   edge asserted on its own as current whatever an `rdf:Statement` about it says. It
+//!   lives only in its `rdf:Statement` (`rdf:subject`, `rdf:predicate`, `rdf:object`,
+//!   `fact_status`, `retracted_reason`, provenance, lineage). Meta Ontology Lean's
+//!   `meta-ontology oa-loss` (MOL-122, meta-ontology-lean bb1b0c3f) caught the old output
+//!   asserting a corrected edge as current. A retracted entity keeps its node with
+//!   `fact_status`, which readers take as retired with its facts.
 //! * The schema is declared too, under this run's own vocabulary (`<base>vocab:`):
 //!   `rdfs:Class` per entity type, `owl:ObjectProperty` per relation and
 //!   `owl:DatatypeProperty` per property, with `rdfs:subClassOf`, `rdfs:subPropertyOf`,
@@ -147,14 +154,14 @@ pub(crate) fn write(
     }
     // The run's own terms, where the schema's rules are stated.
     let own_class = |name: &str| format!("{}{name}", ns.vocab);
-    let own_verb = |rel: &str| format!("{}{}", ns.vocab, to_snake_case(rel));
+    let own_verb = |rel: &str| format!("{}{}", ns.vocab, super::relation_local(rel));
     let verb_iri = |rel: &str| -> String {
         ir.schema
             .relation_types
             .iter()
             .find(|r| r.name == rel)
             .and_then(|r| r.iri.clone())
-            .unwrap_or_else(|| format!("{}{}", ns.vocab, to_snake_case(rel)))
+            .unwrap_or_else(|| format!("{}{}", ns.vocab, super::relation_local(rel)))
     };
     for rt in &ir.schema.relation_types {
         context.insert(
@@ -192,13 +199,24 @@ pub(crate) fn write(
     let mut items = Items::new();
 
     let relations = std::mem::take(&mut ir.relations);
+    // Only current relations become direct edges (see the module docs).
     let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
+    let mut statement_only = 0usize;
     for rel in &relations {
+        if rel.status.is_some() {
+            statement_only += 1;
+            continue;
+        }
         outgoing
             .entry(rel.source_id.as_str())
             .or_default()
             .push(rel);
     }
+    tracing::debug!(
+        format = "json_ld",
+        statement_only,
+        "superseded or retracted relations written as rdf:Statement only"
+    );
 
     for ent in std::mem::take(&mut ir.entities) {
         let mut node = Map::new();
@@ -283,6 +301,7 @@ pub(crate) fn write(
     let mut graph: Vec<Value> = Vec::new();
 
     // The schema as RDFS / OWL declarations.
+    let self_rules = super::self_restrictions(&ir.schema);
     for et in &ir.schema.entity_types {
         let mut c = Map::new();
         c.insert("@id".into(), json!(own_class(&et.name)));
@@ -297,9 +316,11 @@ pub(crate) fn write(
         if let Some(d) = &et.description {
             c.insert("rdfs:comment".into(), json!(d));
         }
-        if let Some(p) = &et.subclass_of {
-            c.insert("rdfs:subClassOf".into(), json!({"@id": own_class(p)}));
-        }
+        let mut parents: Vec<_> = et
+            .subclass_of
+            .iter()
+            .map(|p| json!({"@id": own_class(p)}))
+            .collect();
         if !et.disjoint_with.is_empty() {
             let disjoints: Vec<Value> = et
                 .disjoint_with
@@ -322,6 +343,32 @@ pub(crate) fn write(
             eq.push(json!({"@id": i}));
         }
         eq.extend(et.same_as.iter().map(|s| json!({"@id": s})));
+        if let Some(rules) = self_rules.get(et.name.as_str()) {
+            for (relation, directions) in rules {
+                let mut restriction = json!({
+                    "@type": "owl:Restriction",
+                    "owl:onProperty": {"@id": own_verb(relation)},
+                    "owl:hasSelf": true,
+                });
+                if directions.forward && directions.reverse {
+                    eq.push(restriction);
+                } else if directions.forward {
+                    parents.push(restriction);
+                } else {
+                    restriction["rdfs:subClassOf"] = json!({"@id": own_class(&et.name)});
+                    graph.push(restriction);
+                }
+            }
+        }
+        match parents.len() {
+            0 => {}
+            1 => {
+                c.insert("rdfs:subClassOf".into(), parents.pop().unwrap());
+            }
+            _ => {
+                c.insert("rdfs:subClassOf".into(), Value::Array(parents));
+            }
+        }
         if !eq.is_empty() {
             c.insert("owl:equivalentClass".into(), Value::Array(eq));
         }
@@ -441,6 +488,9 @@ pub(crate) fn write(
                 && c.target == rt.name
         }) {
             types.push(json!("owl:AsymmetricProperty"));
+        }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Reflexive) {
+            types.push(json!("owl:ReflexiveProperty"));
         }
         if ir.schema.relation_is(&rt.name, ConstraintKind::Symmetric) {
             types.push(json!("owl:SymmetricProperty"));

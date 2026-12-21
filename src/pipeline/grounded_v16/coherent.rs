@@ -148,6 +148,7 @@ pub fn add_verified_entities(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(sidx).cloned();
         ir.entities.push(Entity {
+            typed_by_source: false,
             lineage: Default::default(),
             status: None,
             retracted_reason: None,
@@ -430,6 +431,7 @@ pub fn apply_matrix_fusion(
         prov.chunk_id = Some(0);
         prov.evidence = raw_sents.get(sidx).cloned();
         ir.relations.push(Relation {
+            roles: Default::default(),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

@@ -592,12 +592,10 @@ fn turtle_json_ld_property_graph_and_aom_outputs_carry_the_rules_and_read_back()
     }
 
     // Formats with no place for them name each rule as lost; Turtle and JSON-LD keep them.
+    // neo4j_csv holds them only in `extensions.custom` of its `schema.ogs.json`, which
+    // Neo4j does not read, so they are `info` losses that say where they are (MOL-122).
     let ir = ir_of(reference);
-    for format in [
-        OutputFormat::GraphMl,
-        OutputFormat::Neo4jCsv,
-        OutputFormat::Mermaid,
-    ] {
+    for format in [OutputFormat::GraphMl, OutputFormat::Mermaid] {
         let r = compute_loss_report(&ir, format, &serialize_ir(&ir, format));
         for f in ["symmetric", "transitive", "inverse_of"] {
             assert!(
@@ -608,6 +606,20 @@ fn turtle_json_ld_property_graph_and_aom_outputs_carry_the_rules_and_read_back()
         }
         let inv = r.losses.iter().find(|l| l.feature == "inverse_of").unwrap();
         assert_eq!(inv.count, 2, "{r:?}");
+    }
+    let r = compute_loss_report(
+        &ir,
+        OutputFormat::Neo4jCsv,
+        &serialize_ir(&ir, OutputFormat::Neo4jCsv),
+    );
+    for f in ["symmetric", "transitive", "inverse_of"] {
+        let loss = r.losses.iter().find(|l| l.feature == f);
+        assert!(
+            loss.is_some_and(|l| l.severity == "info"
+                && l.reason.contains("extensions.custom.ontology_anything")),
+            "neo4j_csv: {f}: {r:?}"
+        );
+        assert!(!r.preserved_features.contains(&f.to_string()), "{r:?}");
     }
     for format in [
         OutputFormat::Turtle,
@@ -653,4 +665,86 @@ fn meta_ontology_lean_reasoner_gap_files_load_with_their_characteristics() {
             .unwrap_or_else(|e| panic!("{file}: {e}"));
         assert_eq!(characteristics(&back.0), want, "{file}: {ttl}");
     }
+}
+
+/// Every constraint as `(kind, target, params)` (absent params as `null`) plus each relation
+/// type's `disjoint_with`, sorted: the rule set a schema states.
+fn rule_set(s: &OntologySchema) -> Vec<(String, String, Value)> {
+    let mut out: Vec<(String, String, Value)> = s
+        .constraints
+        .iter()
+        .map(|c| {
+            let p = match &c.params {
+                Value::Object(m) if m.is_empty() => Value::Null,
+                p => p.clone(),
+            };
+            (c.kind.clone(), c.target.clone(), p)
+        })
+        .chain(
+            s.relation_types
+                .iter()
+                .filter(|r| !r.disjoint_with.is_empty())
+                .map(|r| {
+                    (
+                        "disjoint_with".to_string(),
+                        r.name.clone(),
+                        json!(r.disjoint_with),
+                    )
+                }),
+        )
+        .collect();
+    out.sort_by_key(|(k, t, p)| format!("{k} {t} {p}"));
+    out
+}
+
+/// Meta Ontology Lean's `export --to ontology-anything` (commit d78686c6, MOL-116) of its
+/// pinned copy of this engine's kinship output: `--schema` reads every characteristic it
+/// writes back with no warning, and a `property_graph` extraction with that schema states
+/// the same rules again.
+#[test]
+fn meta_ontology_lean_export_reads_every_characteristic_and_round_trips() {
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/meta_ontology/relation_characteristics/concepts.json");
+    let (s, w) = load_schema_with_warnings(&fixture).unwrap();
+    assert!(w.is_empty(), "{w:?}");
+    // The rules as the fixture states them (MOL contracts/README.md, Contract 1.3).
+    let want: Vec<(String, String, Value)> = vec![
+        ("asymmetric".into(), "HAS_PARENT".into(), Value::Null),
+        (
+            "disjoint_with".into(),
+            "HAS_PARENT".into(),
+            json!(["HAS_SPOUSE"]),
+        ),
+        (
+            "inverse_of".into(),
+            "HAS_CHILD".into(),
+            json!({"relation": "HAS_PARENT"}),
+        ),
+        ("irreflexive".into(), "HAS_PARENT".into(), Value::Null),
+        (
+            "property_chain".into(),
+            "HAS_GREAT_UNCLE".into(),
+            json!({"chain": ["HAS_PARENT", "HAS_PARENT", "HAS_BROTHER"]}),
+        ),
+        (
+            "property_chain".into(),
+            "HAS_UNCLE".into(),
+            json!({"chain": ["HAS_PARENT", "HAS_BROTHER"]}),
+        ),
+        ("symmetric".into(), "KNOWS".into(), Value::Null),
+        ("transitive".into(), "ANCESTOR_OF".into(), Value::Null),
+        ("unique".into(), "Person.name".into(), Value::Null),
+    ];
+    assert_eq!(rule_set(&s), want);
+    assert_eq!(s.inverses_of("HAS_PARENT"), ["HAS_CHILD"]);
+    assert!(s.are_relations_disjoint("HAS_PARENT", "HAS_SPOUSE"));
+
+    let dir = tempfile::tempdir().unwrap();
+    let d = dir.path();
+    let text = extract_as(d, &fixture, "property_graph");
+    let doc: Value = serde_json::from_str(&text).unwrap();
+    let back_path = write(d, "back.json", &doc["schema"].to_string());
+    let (back, w) = load_schema_with_warnings(&back_path).unwrap();
+    assert!(w.is_empty(), "{w:?}");
+    assert_eq!(rule_set(&back), want, "{text}");
 }

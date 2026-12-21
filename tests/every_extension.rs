@@ -6,6 +6,9 @@
 #[path = "../crates/oa-convert/tests/fixtures/mod.rs"]
 mod fixtures;
 
+mod columnar_fixtures;
+mod survey_gis_fixtures;
+
 use serde_json::Value;
 use std::io::Cursor;
 use std::path::Path;
@@ -105,6 +108,7 @@ fn parquet_names() -> Vec<u8> {
 const NO_PERSON: &[&str] = &[
     "py", "pyi", "js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx", "rs", "go", "java", "c",
     "h", "cpp", "cc", "cxx", "hpp", "hh", "cs", "kt", "kts", "swift", "sql", "geojson", "kml",
+    "shp",
 ];
 
 fn sqlite_sample() -> Vec<u8> {
@@ -138,6 +142,11 @@ fn sample(ext: &str) -> Vec<u8> {
         "nq" => b("<http://example.org/alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> <http://example.org/team> .\n<http://example.org/alice> <http://xmlns.com/foaf/0.1/name> \"Alice Park\" <http://example.org/team> .\n"),
         "jsonld" => b(r#"{"@context":{"foaf":"http://xmlns.com/foaf/0.1/"},"@id":"http://example.org/alice","@type":"foaf:Person","foaf:name":"Alice Park"}"#),
         "rdf" | "owl" => b(r#"<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:foaf="http://xmlns.com/foaf/0.1/"><foaf:Person rdf:about="http://example.org/alice"><foaf:name>Alice Park</foaf:name></foaf:Person></rdf:RDF>"#),
+        "graphml" => b(r#"<?xml version="1.0"?><graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="t" for="node" attr.name="type" attr.type="string"/><key id="n" for="node" attr.name="name" attr.type="string"/><graph edgedefault="directed"><node id="a"><data key="t">Person</data><data key="n">Alice Park</data></node></graph></graphml>"#),
+        "gexf" => b(r#"<?xml version="1.0"?><gexf version="1.3"><graph><attributes class="node"><attribute id="0" title="type" type="string"/></attributes><nodes><node id="a" label="Alice Park"><attvalues><attvalue for="0" value="Person"/></attvalues></node></nodes></graph></gexf>"#),
+        "gml" => b("graph [\n  node [ id 1 label \"Alice Park\" type \"Person\" ]\n]\n"),
+        "dot" | "gv" => b("digraph team {\n  a [label=\"Alice Park\", type=Person];\n}\n"),
+        "mmd" | "mermaid" => b("graph LR\n  a[\"Alice Park<br/><i>Person</i>\"]\n"),
         "html" | "htm" => b("<html><head><style>p{}</style></head><body><p>Alice Park leads Project Atlas.</p></body></html>"),
         "xhtml" => b(r#"<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><body><p>Alice Park leads Project Atlas.</p></body></html>"#),
         "png" => image(F::Png),
@@ -184,6 +193,33 @@ fn sample(ext: &str) -> Vec<u8> {
         }
         "sqlite" | "sqlite3" | "db" => sqlite_sample(),
         "parquet" => parquet_names(),
+        "dbf" => survey_gis_fixtures::dbf(
+            &[("NAME", b'C', 20, 0), ("PROJECT", b'C', 10, 0)],
+            &[(false, vec![b(NAME), b("Atlas")])],
+            0x57,
+            0x03,
+        ),
+        "shp" => survey_gis_fixtures::shapefile(1, &[survey_gis_fixtures::Shape::Point(126.978, 37.5665)]).0,
+        "sav" | "zsav" => survey_gis_fixtures::sav(
+            &[
+                survey_gis_fixtures::SavVar { name: "NAME", width: 16, label: None, print: survey_gis_fixtures::A8, missing: vec![] },
+                survey_gis_fixtures::SavVar { name: "PROJECT", width: 8, label: None, print: survey_gis_fixtures::A8, missing: vec![] },
+            ],
+            &[],
+            &[],
+            &[vec![survey_gis_fixtures::SavVal::S(NAME), survey_gis_fixtures::SavVal::S("Atlas")]],
+            ext == "zsav",
+        ),
+        "dta" => survey_gis_fixtures::dta(
+            118,
+            &[
+                survey_gis_fixtures::DtaVar { name: "name", ty: survey_gis_fixtures::DtaTy::Str(16), format: "%16s", value_label: "", label: "" },
+                survey_gis_fixtures::DtaVar { name: "project", ty: survey_gis_fixtures::DtaTy::Str(8), format: "%8s", value_label: "", label: "" },
+            ],
+            &[],
+            &[vec![survey_gis_fixtures::DtaVal::S(NAME), survey_gis_fixtures::DtaVal::S("Atlas")]],
+        ),
+        "avro" | "arrow" | "feather" | "ipc" | "arrows" => columnar_fixtures::name_project(ext, NAME),
         "py" | "pyi" => b("def lead(project):\n    return assign(project)\n\ndef assign(p):\n    return p\n"),
         "js" | "mjs" | "cjs" | "jsx" => b("function lead(p) { return assign(p); }\nfunction assign(p) { return p; }\n"),
         "ts" | "mts" | "cts" | "tsx" => b("export function lead(p: string): string { return assign(p); }\nfunction assign(p: string) { return p; }\n"),
@@ -398,7 +434,7 @@ fn encode_utf16(s: &str, le: bool) -> Vec<u8> {
 fn legacy_encodings_and_bom_parse_offline() {
     let dir = tempfile::tempdir().unwrap();
     let team = std::fs::read_to_string(TEAM).unwrap();
-    let korean = "person,role,project,language,organization\n김하나,디자이너,리뷰 콘솔,TypeScript,개발자 경험\n박민수,엔지니어,온톨로지 엔진,Rust,코어 플랫폼\n";
+    let korean = "person,role,project,language,organization\n솔나루,디자이너,리뷰 콘솔,TypeScript,개발자 경험\n박민수,엔지니어,온톨로지 엔진,Rust,코어 플랫폼\n";
     let (cp949, _, bad) = encoding_rs::EUC_KR.encode(korean);
     assert!(!bad);
     let rows: Vec<Value> = {
@@ -415,8 +451,8 @@ fn legacy_encodings_and_bom_parse_offline() {
             .collect()
     };
     let json = serde_json::to_string(&rows).unwrap();
-    let english = ["Alex Chen", "Hana Kim", "Core Platform Team"];
-    let hangul = ["김하나", "박민수", "코어 플랫폼"];
+    let english = ["Alex Chen", "Naru Sol", "Core Platform Team"];
+    let hangul = ["솔나루", "박민수", "코어 플랫폼"];
     let cases: Vec<(&str, Vec<u8>, &[&str])> = vec![
         ("cp949.csv", cp949.into_owned(), &hangul),
         ("utf16le.csv", encode_utf16(korean, true), &hangul),
@@ -434,7 +470,7 @@ fn legacy_encodings_and_bom_parse_offline() {
         (
             "latin1.tsv",
             encoding_rs::WINDOWS_1252
-                .encode(&team.replace(',', "\t").replace("Hana Kim", "Renée Café"))
+                .encode(&team.replace(',', "\t").replace("Naru Sol", "Renée Café"))
                 .0
                 .into_owned(),
             &["Renée Café", "Alex Chen"],
@@ -489,7 +525,7 @@ fn html_reads_as_text_and_tables_run_offline() {
         offline_team(
             &path,
             &[],
-            &["Alex Chen", "Hana Kim", "Developer Experience"],
+            &["Alex Chen", "Naru Sol", "Developer Experience"],
         );
     }
 }

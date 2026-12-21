@@ -3,6 +3,7 @@ pub mod bundle;
 pub mod deterministic;
 pub mod diagram;
 pub mod direction;
+pub mod entity_typing;
 pub mod evidence_levels;
 pub mod fact_status;
 pub mod grounded_v10;
@@ -21,9 +22,12 @@ pub mod grounded_v6;
 pub mod grounded_v7;
 pub mod grounded_v8;
 pub mod grounded_v9;
+mod junction_rows;
 pub mod lineage;
 pub mod map_reduce_v1;
+pub mod nary;
 pub mod plugin;
+pub mod relation_counts;
 pub mod resolver;
 pub mod routing;
 pub mod schema_driven;
@@ -256,6 +260,12 @@ impl StrategyRegistry {
 
     pub fn default_name(&self) -> &str {
         &self.default_name
+    }
+
+    /// True when `name` is a strategy that ships with the engine (not a plugin, nor a
+    /// custom strategy that replaced a built-in one).
+    pub fn is_builtin(&self, name: &str) -> bool {
+        self.builtin.contains(name)
     }
 
     /// Every registered name, sorted.

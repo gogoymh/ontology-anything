@@ -547,7 +547,14 @@ impl DocArena {
     ) -> usize {
         ctx.metrics.record_evidence_verified();
         let ty_id = self.ent_types.intern(ty);
-        let key = (ty_id, verify::normalize(&name));
+        let mut identity = verify::normalize(&name);
+        if props
+            .iter()
+            .any(|(k, _)| k == "recorded_at" || k == "superseded_at")
+        {
+            identity.push_str(&serde_json::to_string(&props).expect("string properties"));
+        }
+        let key = (ty_id, identity);
         if let Some(&ci) = self.ent_index.get(&key) {
             let c = &mut self.ents[ci];
             let (cur, new) = (c.name.chars().count(), name.chars().count());
@@ -1145,7 +1152,7 @@ impl GroundedV3Strategy {
         {
             let mut led = ledger.lock().unwrap();
             for (t, m) in parsed.tables.iter().zip(&mappings) {
-                for w in structured::mapping_warnings(t, m, schema) {
+                for w in structured::mapping_warnings(&ctx.filename, t, m, schema) {
                     if !led.warnings.contains(&w) {
                         led.warnings.push(w);
                     }
@@ -3127,7 +3134,13 @@ impl GroundedV3Strategy {
             }
         }
         let meta = ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             source_blake3: Default::default(),
             source_tags: Default::default(),
             verifier: Default::default(),
@@ -3252,6 +3265,7 @@ fn resolve_arena(
             prov.push(e.prov.into_prov());
             prov.extend(e.more_prov.into_iter().map(FastProv::into_prov));
             entities.push(Entity {
+                typed_by_source: e.route == Route::Deterministic,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -3275,6 +3289,7 @@ fn resolve_arena(
             prov.push(r.prov.into_prov());
             prov.extend(r.more_prov.into_iter().map(FastProv::into_prov));
             relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -3422,6 +3437,7 @@ fn resolve_arena(
                         }
                     }
                     relations.push(Relation {
+                        roles: Default::default(),
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -3486,6 +3502,9 @@ fn resolve_arena(
         props.insert("name".to_string(), Value::String(canonical));
         prov.shrink_to_fit();
         entities.push(Entity {
+            typed_by_source: members
+                .iter()
+                .any(|&i| arena.ents[i].route == Route::Deterministic),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

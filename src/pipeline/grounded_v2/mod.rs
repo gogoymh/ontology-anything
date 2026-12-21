@@ -1288,7 +1288,13 @@ impl ExtractionStrategy for GroundedV2Strategy {
         };
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
                 schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -2525,6 +2531,7 @@ fn resolve(
                 None => {
                     index.insert((tid, s, d), relations.len());
                     relations.push(Relation {
+                        roles: Default::default(),
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -2599,6 +2606,9 @@ fn resolve(
             );
         }
         entities.push(Entity {
+            typed_by_source: members
+                .iter()
+                .any(|&i| st.ents[i].route == Route::Deterministic),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

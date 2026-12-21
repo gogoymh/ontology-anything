@@ -44,6 +44,7 @@ fn schema() -> OntologySchema {
         keys: vec!["name".into()],
         synonyms: syn.iter().map(|s| s.to_string()).collect(),
         disjoint_with: Vec::new(),
+        partition_key: Vec::new(),
         implied_name: false,
         related_synonyms: Vec::new(),
         broad_synonyms: Vec::new(),
@@ -51,6 +52,8 @@ fn schema() -> OntologySchema {
         label: None,
     };
     let rel = |name: &str, s: &str, t: &str| RelationTypeDef {
+        aliases: Vec::new(),
+        roles: Default::default(),
         iri: None,
         iri_source: None,
         same_as: Vec::new(),
@@ -65,6 +68,7 @@ fn schema() -> OntologySchema {
         key_columns: Vec::new(),
         key_name: None,
         label: None,
+        separator: None,
     };
     OntologySchema {
         entity_types: vec![
@@ -79,6 +83,7 @@ fn schema() -> OntologySchema {
             rel("LEADS", "Person", "Project"),
         ],
         constraints: vec![],
+        saved_queries: Vec::new(),
     }
 }
 

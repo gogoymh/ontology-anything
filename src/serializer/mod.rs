@@ -4,18 +4,58 @@ pub mod json_bytes;
 pub mod json_ld;
 pub mod loss_report;
 pub mod mermaid;
+pub mod nary;
 pub mod neo4j_csv;
 pub mod property_graph;
 mod stream;
 pub mod turtle;
 
+use std::collections::BTreeMap;
 use std::io::Write;
 use std::time::Instant;
 
 use serde_json::Value;
 
 use crate::ir::{OntologyIR, Provenance};
-use crate::schema::OutputFormat;
+use crate::schema::{ConstraintKind, OntologySchema, OutputFormat};
+
+#[derive(Default)]
+struct SelfDirections {
+    forward: bool,
+    reverse: bool,
+}
+
+fn self_restrictions(schema: &OntologySchema) -> BTreeMap<&str, BTreeMap<&str, SelfDirections>> {
+    let mut classes = BTreeMap::<_, BTreeMap<_, SelfDirections>>::new();
+    for c in &schema.constraints {
+        let forward = match ConstraintKind::parse(&c.kind) {
+            Some(ConstraintKind::SelfRelation) => true,
+            Some(ConstraintKind::SelfRev) => false,
+            _ => continue,
+        };
+        if let Some(relation) = c.self_relation() {
+            let directions = classes
+                .entry(c.target.trim())
+                .or_default()
+                .entry(relation)
+                .or_default();
+            if forward {
+                directions.forward = true;
+            } else {
+                directions.reverse = true;
+            }
+        }
+    }
+    classes
+}
+
+fn relation_local(name: &str) -> String {
+    if name.starts_with(crate::schema::turtle::AUX_INVERSE_PREFIX) {
+        name.to_string()
+    } else {
+        crate::pipeline::resolver::to_snake_case(name)
+    }
+}
 
 /// Every distinct place a fact was read from (`page 3`, `00:01:05`...), in provenance order.
 pub(crate) fn fact_locators(prov: &[Provenance]) -> Vec<String> {
@@ -99,7 +139,7 @@ pub enum Layout {
     /// format's envelope `{"content" | "files", "format", "media_type", "meta"}`.
     Envelope,
     /// What a reader opens: the JSON document, or a text format's own text. `neo4j_csv`
-    /// keeps its envelope (one stream cannot hold three files; see [`write_neo4j_files`]).
+    /// keeps its envelope (one stream cannot hold four files; see [`write_neo4j_files`]).
     Raw,
 }
 
@@ -138,6 +178,10 @@ fn write_body(
     out: &mut dyn Write,
 ) -> std::io::Result<()> {
     let base = base_iri.unwrap_or(json_ld::DEFAULT_BASE_IRI);
+    let mut ir = ir;
+    if format != OutputFormat::PropertyGraph {
+        nary::reify(&mut ir, format);
+    }
     match format {
         OutputFormat::PropertyGraph => {
             property_graph::write_consuming_with_lineage(ir, lineage, out)
@@ -183,15 +227,18 @@ fn write_body(
     }
 }
 
-/// Writes `neo4j_csv`'s `nodes.csv`, `relationships.csv` and `meta.json` into `dir`
+/// Writes `neo4j_csv`'s `nodes.csv`, `relationships.csv`, `meta.json` and
+/// `schema.ogs.json` into `dir`
 /// (created when missing) while consuming `ir`.
-pub fn write_neo4j_files(ir: OntologyIR, dir: &std::path::Path) -> std::io::Result<()> {
+pub fn write_neo4j_files(mut ir: OntologyIR, dir: &std::path::Path) -> std::io::Result<()> {
+    nary::reify(&mut ir, OutputFormat::Neo4jCsv);
     let log = Logged::start(OutputFormat::Neo4jCsv, &ir);
     neo4j_csv::write(ir, &mut neo4j_csv::DirFiles { dir })?;
     let bytes = [
         neo4j_csv::NODES_FILE,
         neo4j_csv::RELATIONSHIPS_FILE,
         neo4j_csv::META_FILE,
+        neo4j_csv::OGS_FILE,
     ]
     .iter()
     .filter_map(|f| std::fs::metadata(dir.join(f)).ok())

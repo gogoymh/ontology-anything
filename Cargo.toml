@@ -12,7 +12,7 @@ default-run = "ontology-anything"
 exclude = ["datasets/gold/", "docs/assets/", "target/"]
 
 [workspace]
-members = [".", "crates/oa-convert"]
+members = [".", "crates/oa-convert", "crates/oa-charset", "crates/oa-names"]
 
 # The converter parses large inputs (a 20,000-cue transcript, a 500-page PDF) and every
 # fact id is a BLAKE3 hash; unoptimized, both are 5 to 10x slower in tests and debug
@@ -46,11 +46,18 @@ base64 = "0.22"
 blake3 = "1"
 clap = { version = "4", features = ["derive", "env"] }
 encoding_rs = "0.8"
+# The one text-encoding detector every reader uses (BOM, declared charset, scoring).
+oa-charset = { path = "crates/oa-charset", version = "0.1" }
+# Table, column and foreign-key naming rules, shared with oa-convert and built without it.
+oa-names = { path = "crates/oa-names", version = "0.1" }
 bytes = "1"
 chrono = { version = "0.4", features = ["serde"] }
 futures = "0.3"
 oa-convert = { path = "crates/oa-convert", version = "0.1", optional = true }
 libc = "0.2"
+# `--schema ohi:<namespace>/<name>`: the ohi.dev catalog client (Apache-2.0). Its own HTTP
+# clients are off; `src/ohi.rs` sends its requests with the reqwest above.
+ohi-sdk = { version = "0.19", default-features = false, features = ["serde"] }
 png = "0.18"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff"] }
 prost = "0.13"
@@ -60,6 +67,9 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_yaml = "0.9"
+# SHA-256 fingerprints of saved SQL queries, as auto-ontology-mcp computes them (AOM-299).
+# SHA-256 of a file fetched from ohi.dev, checked against its release (already in the tree).
+sha2 = "0.10"
 strsim = "0.11"
 tempfile = "3"
 thiserror = "2"
@@ -75,18 +85,28 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 unicode-normalization = "0.1"
 uuid = { version = "1", features = ["v4", "serde"] }
-parquet = { version = "60.2.0", default-features = false, features = ["snap", "zstd", "flate2-zlib-rs"] }
+parquet = { version = "60.2.0", default-features = false, features = ["arrow", "json", "snap", "zstd", "flate2-zlib-rs"] }
+# Arrow IPC files (Feather v2) and streams, at the version parquet's `arrow` feature uses.
+arrow-array = { version = "60.2.0", default-features = false }
+arrow-schema = { version = "60.2.0", default-features = false }
+arrow-ipc = { version = "60.2.0", default-features = false, features = ["lz4", "zstd"] }
+# Avro container block codecs (already in the tree through parquet and oa-convert).
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+snap = "1"
+zstd = { version = "0.14", default-features = false }
 
 [build-dependencies]
 protoc-bin-vendored = "3"
 tonic-build = "0.12"
 
 [dev-dependencies]
+# Independent Avro writer for tests/columnar_inputs.rs fixtures.
+apache-avro = { version = "0.23", default-features = false, features = ["snappy", "zstandard"] }
 # Compressed fixtures for tests/compressed_inputs.rs (the same crates oa-convert reads with).
 zstd = { version = "0.14", default-features = false }
 bzip2 = "0.6"
 lzma-rs = "0.3"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 http-body-util = "0.1"
-quick-xml = "0.38"
+quick-xml = "0.41"
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

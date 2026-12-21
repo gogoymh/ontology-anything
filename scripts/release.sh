@@ -48,7 +48,9 @@ fi
 
 # Until the release commit exists, a failure puts every edited file back, so a failed
 # run never leaves a half-bumped tree behind.
-release_files=(Cargo.toml crates/oa-convert/Cargo.toml .claude-plugin/plugin.json Cargo.lock CHANGELOG.md)
+# Every workspace crate under crates/ moves with the release, so a new crate needs no edit here.
+crate_manifests=(crates/*/Cargo.toml)
+release_files=(Cargo.toml "${crate_manifests[@]}" .claude-plugin/plugin.json Cargo.lock CHANGELOG.md CITATION.cff README.md)
 committed=0
 restore() {
   local rc=$?
@@ -59,36 +61,38 @@ restore() {
 }
 trap restore EXIT
 
-python3 - "$version" "$today" <<'PY'
+python3 - "$version" "$today" "${crate_manifests[@]}" <<'PY'
 import json
 import re
 import sys
 from pathlib import Path
 
 version, today = sys.argv[1], sys.argv[2]
-# The oa-convert requirement: `^major.minor` for a normal release. Cargo never matches a
-# pre-release (`0.2.0-rc.1`) against `^0.2`, so a pre-release pins its full version.
+crate_manifests = sys.argv[3:]
+# The requirement on the workspace's own crates (oa-convert, oa-charset, oa-names, ...): `^major.minor`
+# for a normal release. Cargo never matches a pre-release (`0.2.0-rc.1`) against `^0.2`,
+# so a pre-release pins its full version.
 core = version.split("+", 1)[0]
 dep_req = core if "-" in core else ".".join(core.split(".")[:2])
 
 
-def update_cargo_toml(path: Path, update_oa_convert_dep: bool = False) -> None:
+def update_cargo_toml(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     pattern = re.compile(r'(\[package\][^\[]*?^version\s*=\s*")([^"]+)(")', re.MULTILINE | re.DOTALL)
     new_text, count = pattern.subn(rf"\g<1>{version}\g<3>", text, count=1)
     if count != 1:
         raise SystemExit(f"release: failed to update [package].version in {path}")
-    if update_oa_convert_dep:
-        dep_pat = re.compile(
-            r'^(oa-convert\s*=\s*\{\s*path\s*=\s*"crates/oa-convert",\s*version\s*=\s*")([^"]+)(")',
-            re.MULTILINE,
-        )
-        new_text = dep_pat.sub(rf"\g<1>{dep_req}\g<3>", new_text, count=1)
+    # Every path dependency on a workspace crate moves with it.
+    dep_pat = re.compile(
+        r'^(oa-[a-z0-9-]+\s*=\s*\{\s*path\s*=\s*"[^"]+",\s*version\s*=\s*")([^"]+)(")',
+        re.MULTILINE,
+    )
+    new_text = dep_pat.sub(rf"\g<1>{dep_req}\g<3>", new_text)
     path.write_text(new_text, encoding="utf-8")
 
 
-update_cargo_toml(Path("Cargo.toml"), update_oa_convert_dep=True)
-update_cargo_toml(Path("crates/oa-convert/Cargo.toml"))
+for manifest in ["Cargo.toml", *crate_manifests]:
+    update_cargo_toml(Path(manifest))
 
 plugin_path = Path(".claude-plugin/plugin.json")
 plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
@@ -129,11 +133,28 @@ else:
     )
 
 changelog_path.write_text(changelog, encoding="utf-8")
+
+
+# The citation moves with the release: CITATION.cff (GitHub's "Cite this repository") and
+# the README's Citation BibTeX name the same version, release date and year (key included).
+def replace_once(path: Path, pattern: str, value: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    new_text, count = re.subn(pattern, lambda m: m.group(1) + value, text, count=1, flags=re.MULTILINE)
+    if count != 1:
+        raise SystemExit(f"release: failed to update {pattern!r} in {path}")
+    path.write_text(new_text, encoding="utf-8")
+
+
+replace_once(Path("CITATION.cff"), r"^(version:\s*)\S+", version)
+replace_once(Path("CITATION.cff"), r"^(date-released:\s*)\S+", today)
+replace_once(Path("README.md"), r"^(  version = \{)[^}]*", version)
+replace_once(Path("README.md"), r"^(  year    = \{)[^}]*", today[:4])
+replace_once(Path("README.md"), r"^(@software\{ontologyanything)\d{4}", today[:4])
 PY
 
 cargo update --workspace --offline || cargo update --workspace
 
-git add Cargo.toml crates/oa-convert/Cargo.toml .claude-plugin/plugin.json Cargo.lock CHANGELOG.md
+git add "${release_files[@]}"
 git commit -m "chore(release): ${tag}"
 committed=1
 git tag -a "${tag}" -m "Release ${tag}"

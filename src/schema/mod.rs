@@ -5,13 +5,18 @@ use std::collections::{BTreeMap, HashSet};
 use crate::error::{EngineError, Result};
 
 pub mod aom;
+pub mod contradictions;
 pub mod doc_tables;
 pub mod graphql;
 pub mod inline;
 pub mod jsonld;
 pub mod jsonschema;
+pub mod linkml;
+pub mod list_cells;
 pub mod load;
+pub mod ogs;
 pub mod owl;
+pub mod property_rules;
 pub mod prose;
 pub mod rdfxml;
 pub mod shacl;
@@ -210,6 +215,28 @@ pub fn known_entities_from_value(v: Value) -> std::result::Result<Vec<KnownEntit
     let list = match v {
         Value::Null => return Ok(Vec::new()),
         Value::Object(mut m) => {
+            if m.get("format").and_then(Value::as_str) == Some(aom::EXPORT_FORMAT) {
+                let problems = aom::export_problems(&Value::Object(m.clone()));
+                // Only the lists this reader takes stop it; the rest is the schema's business.
+                let (mine, rest): (Vec<String>, Vec<String>) =
+                    problems.into_iter().partition(|p| {
+                        p.starts_with("known_entities") || p.starts_with("retired_entities")
+                    });
+                for p in &rest {
+                    tracing::warn!(problem = %p, "known entities: export_ontology.v1 problem outside the known entities");
+                }
+                if !mine.is_empty() {
+                    tracing::warn!(
+                        problems = mine.len(),
+                        "known entities: export_ontology.v1 document rejected"
+                    );
+                    return Err(format!(
+                        "known entities: does not match export_ontology.v1: {}",
+                        mine.join("; ")
+                    ));
+                }
+                tracing::debug!("known entities: export_ontology.v1 lists checked");
+            }
             if let Some(inner) = m.remove("known_entities") {
                 if inner.is_object() {
                     return known_entities_from_value(inner);
@@ -445,6 +472,20 @@ pub struct ExtractionOptions {
     /// `meta.schema_derived_from`. Read from the schema, never from a request key.
     #[serde(skip)]
     pub schema_derived_from: Option<SchemaLineage>,
+    /// What the schema's export says it left out (its `not_exported`), copied to
+    /// `meta.schema_not_exported`. Read from the schema, never from a request key.
+    #[serde(skip)]
+    pub schema_not_exported: Option<Value>,
+    /// Types and properties of the schema no data can fill ([`contradictions::find`]),
+    /// copied to `meta.schema_contradictions`. Read from the schema, never from a request
+    /// key.
+    #[serde(skip)]
+    pub schema_contradictions: Vec<contradictions::SchemaContradiction>,
+    /// Property `same_as` pairs that add a rule or leave no possible pair
+    /// ([`property_rules::find`]), copied to `meta.property_rule_added`. Read from the
+    /// schema, never from a request key.
+    #[serde(skip)]
+    pub property_rule_added: Vec<property_rules::PropertyRuleAdded>,
     /// Strict mode only: read the input a second time with every relation type's
     /// `source` and `target` hidden (`*`), and hold each relation that read states in the
     /// direction opposite to the schema as `schema_violation`, so a schema with swapped
@@ -497,6 +538,12 @@ pub struct ExtractionOptions {
     /// before the cut with a `meta.warnings` line. Off by default.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub reject_damaged: bool,
+    /// Send a table or a nested document (CSV, TSV, spreadsheets, JSON arrays, nested
+    /// JSON, YAML, TOML, XML) to the model. Off by default: such input is read without a
+    /// model, with or without a schema and whatever the provider, in a few milliseconds
+    /// with line, cell, JSON Pointer and XML path sources.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub read_tables_with_model: bool,
     /// The user's Obsidian vault folder. A Markdown note named by its path in the vault
     /// (`filename` relative to the vault, or an absolute path inside it) gets that path
     /// as `source.original` and `source.kind: note` in `auto_ontology_mcp`, so
@@ -504,10 +551,36 @@ pub struct ExtractionOptions {
     /// read from it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vault_root: Option<String>,
+    /// Read every text input with this encoding (a WHATWG label such as `windows-1251`,
+    /// `shift_jis`, `gbk`, or a code page name such as `cp949`), whatever its bytes or
+    /// declarations say. Left out, the encoding is taken from a BOM, a declared charset
+    /// or detection. The result names it in `meta.source_encoding`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub encoding: Option<String>,
     /// Where the input sits in a vault, as the CLI found it on disk (`--vault-root`,
     /// `AUTO_ONTOLOGY_VAULT`, a folder of notes). Never read from a request.
     #[serde(skip)]
     pub vault: Option<std::sync::Arc<crate::config::VaultContext>>,
+    /// Type a given entity list (`{"entities":[{key, name, description}]}`, a JSON
+    /// array or JSON Lines of those objects) into the schema's classes instead of
+    /// extracting facts: one entity per (key, class), keyed by `key` (see
+    /// [`crate::pipeline::entity_typing`]). Needs `ontology_schema`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entity_typing: Option<EntityTypingOptions>,
+    /// When set, [`crate::api`] stores the prepared IR here and skips the result
+    /// cache. `--merge` uses that IR to put passages back after the property-graph
+    /// round trip, which does not write them. Never read from a request.
+    #[serde(skip)]
+    pub ir_out: Option<std::sync::Arc<std::sync::Mutex<Option<crate::ir::OntologyIR>>>>,
+}
+
+/// Options of the entity-typing path.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EntityTypingOptions {
+    /// Things per model request; `None` or 0 means 45, as Meta Ontology Lean's
+    /// `bench/realdata/assign.py` sends them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub batch_size: Option<usize>,
 }
 
 impl Default for ExtractionOptions {
@@ -528,6 +601,9 @@ impl Default for ExtractionOptions {
             source_tags: BTreeMap::new(),
             schema_warnings: Vec::new(),
             schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             check_direction: false,
             execution_mode: None,
             verification_level: None,
@@ -539,9 +615,45 @@ impl Default for ExtractionOptions {
             current_only: false,
             no_location: false,
             reject_damaged: false,
+            read_tables_with_model: false,
             vault_root: None,
+            encoding: None,
             vault: None,
+            entity_typing: None,
+            ir_out: None,
         }
+    }
+}
+
+/// JSON with every object's keys sorted, so equal values write equal text whatever
+/// order a map (a `HashMap`, an insertion-ordered `Map`) kept them in.
+fn write_canonical(v: &Value, out: &mut String) {
+    match v {
+        Value::Object(map) => {
+            let mut keys: Vec<&String> = map.keys().collect();
+            keys.sort();
+            out.push('{');
+            for (i, k) in keys.into_iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::String(k.clone()).to_string());
+                out.push(':');
+                write_canonical(&map[k], out);
+            }
+            out.push('}');
+        }
+        Value::Array(items) => {
+            out.push('[');
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                write_canonical(item, out);
+            }
+            out.push(']');
+        }
+        other => out.push_str(&other.to_string()),
     }
 }
 
@@ -581,6 +693,96 @@ where
 }
 
 impl ExtractionOptions {
+    /// Digest of every option that can change a result, for the result cache key: the
+    /// options serialized with their object keys sorted, so a new field is keyed without
+    /// anyone listing it. Left out on purpose, each keyed elsewhere or never in a result:
+    /// `ontology_schema` (its canonical hash is keyed), `provider`, `extraction_strategy`
+    /// and `verifier` (the resolved provider, model, strategy and verifier are keyed),
+    /// `loss_report` (kept beside the result under its own key) and `vault` (its digest
+    /// is keyed). `schema_derived_from`, `schema_not_exported`, `schema_contradictions`
+    /// and `property_rule_added` are not serialized, so they are added here.
+    pub fn cache_digest(&self) -> String {
+        // Exhaustive on purpose: a new field fails to compile here until it is placed.
+        let Self {
+            schema_mode: _,
+            output_format: _,
+            extraction_strategy: _,
+            provider: _,
+            ontology_schema: _,
+            source_title: _,
+            source_author: _,
+            source_uri: _,
+            pin_models: _,
+            base_iri: _,
+            known_entities: _,
+            verifier: _,
+            source_tags: _,
+            schema_warnings: _,
+            schema_derived_from,
+            schema_not_exported,
+            schema_contradictions,
+            property_rule_added,
+            check_direction: _,
+            execution_mode: _,
+            verification_level: _,
+            verification_policy: _,
+            prompt_version: _,
+            on_conflict: _,
+            create_missing_refs: _,
+            loss_report: _,
+            current_only: _,
+            no_location: _,
+            reject_damaged: _,
+            read_tables_with_model: _,
+            vault_root: _,
+            encoding: _,
+            vault: _,
+            entity_typing: _,
+            ir_out: _,
+        } = self;
+        const KEYED_ELSEWHERE: [&str; 5] = [
+            "ontology_schema",
+            "provider",
+            "extraction_strategy",
+            "verifier",
+            "loss_report",
+        ];
+        let mut v = serde_json::to_value(self).unwrap_or(Value::Null);
+        if let Value::Object(map) = &mut v {
+            for k in KEYED_ELSEWHERE {
+                map.remove(k);
+            }
+            if let Some(d) = schema_derived_from {
+                map.insert(
+                    "schema_derived_from".into(),
+                    serde_json::to_value(d).unwrap_or_else(|_| Value::String(format!("{d:?}"))),
+                );
+            }
+            if let Some(n) = schema_not_exported {
+                map.insert("schema_not_exported".into(), n.clone());
+            }
+            if !schema_contradictions.is_empty() {
+                map.insert("schema_contradictions".into(), json!(schema_contradictions));
+            }
+            if !property_rule_added.is_empty() {
+                map.insert("property_rule_added".into(), json!(property_rule_added));
+            }
+        }
+        let mut out = String::new();
+        write_canonical(&v, &mut out);
+        blake3::hash(out.as_bytes()).to_hex().to_string()
+    }
+
+    /// The encoding `encoding` names; an unknown label is a bad request.
+    pub fn forced_encoding(&self) -> Result<Option<&'static oa_charset::Encoding>> {
+        let Some(l) = self.encoding.as_deref().filter(|l| !l.trim().is_empty()) else {
+            return Ok(None);
+        };
+        oa_charset::label(l)
+            .map(Some)
+            .ok_or_else(|| EngineError::BadRequest(unknown_encoding(l)))
+    }
+
     /// Defaults for an API request: no strategy named, so the engine's default is used.
     pub fn for_request() -> Self {
         Self {
@@ -622,23 +824,34 @@ impl ExtractionOptions {
         })?;
         let mut parsed = parsed;
         if let Some(s) = parsed.ontology_schema.as_mut() {
+            // Before subtypes copy inherited rules: a rule is named where it is written.
+            let found = contradictions::find(s);
+            let rules = property_rules::find(s);
             s.expand_inheritance();
             parsed.schema_warnings.extend(s.relation_rule_warnings());
+            parsed.schema_warnings.extend(found.warnings);
+            parsed.schema_warnings.extend(rules.warnings);
+            parsed.schema_contradictions = found.items;
+            parsed.property_rule_added = rules.items;
             parsed.schema_warnings.extend(s.unit_warnings());
             // Say what the schema (an export, an OWL file, SQL DDL...) held that it did not read.
             let raw: Option<Value> = serde_json::from_str(t)
                 .ok()
                 .or_else(|| serde_yaml::from_str(t).ok());
             if let Some(v) = raw.as_ref().and_then(|r| r.get("ontology_schema")) {
-                parsed.schema_derived_from = match v {
-                    Value::String(t) if t.contains("\"derived_from\"") => {
+                let origin = match v {
+                    Value::String(t)
+                        if t.contains("\"derived_from\"") || t.contains("\"not_exported\"") =>
+                    {
                         serde_json::from_str::<Value>(t)
-                            .ok()
-                            .and_then(|v| load::schema_lineage(&v))
+                            .map(|v| load::schema_origin(&v))
+                            .unwrap_or_default()
                     }
-                    Value::String(_) => None,
-                    v => load::schema_lineage(v),
+                    Value::String(_) => SchemaOrigin::default(),
+                    v => load::schema_origin(v),
                 };
+                parsed.schema_derived_from = origin.derived_from;
+                parsed.schema_not_exported = origin.not_exported;
                 if let Ok((_, w, _)) = load::schema_from_value(v, false) {
                     for w in w {
                         if !parsed.schema_warnings.contains(&w) {
@@ -652,6 +865,7 @@ impl ExtractionOptions {
     }
 
     pub fn validate(&self) -> Result<()> {
+        self.forced_encoding()?;
         if let Some(i) = self
             .known_entities
             .iter()
@@ -660,6 +874,11 @@ impl ExtractionOptions {
             return Err(EngineError::BadRequest(format!(
                 "known_entities[{i}] needs a non-empty `type` and `name`"
             )));
+        }
+        if self.entity_typing.is_some() && self.ontology_schema.is_none() {
+            return Err(EngineError::BadRequest(
+                "entity_typing needs ontology_schema: the classes to type into".into(),
+            ));
         }
         match self.schema_mode {
             SchemaMode::Strict | SchemaMode::Hybrid => {
@@ -681,6 +900,13 @@ impl ExtractionOptions {
     }
 }
 
+/// The error for an encoding label nobody knows, with labels that work.
+pub fn unknown_encoding(label: &str) -> String {
+    format!(
+        "unknown encoding '{label}': use a WHATWG label or code page name such as windows-1251, koi8-r, shift_jis, euc-jp, gbk, big5, cp949, windows-1250, iso-8859-1 or tis-620"
+    )
+}
+
 /// What a schema file says it was made from: Meta Ontology Lean writes `derived_from`
 /// at the top level of `concepts` and `export --to ontology-anything` outputs. Written
 /// to `meta.schema_derived_from` of a result, only when the schema had it.
@@ -695,6 +921,24 @@ pub struct SchemaLineage {
     pub sources: usize,
 }
 
+/// What a schema document says about where it came from and what it lost on the way:
+/// Meta Ontology Lean's `derived_from` and `not_exported` blocks, each `None` when the
+/// document does not have it.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SchemaOrigin {
+    pub derived_from: Option<SchemaLineage>,
+    /// The `not_exported` block as written (`not_carried` counts by rule kind,
+    /// `written_as_any`, `without_relation_type`, `domain_or_range_only`), for
+    /// `meta.schema_not_exported`. Only when it states a loss.
+    pub not_exported: Option<Value>,
+    /// What of the schema no data can fill, for `meta.schema_contradictions`. Filled by
+    /// [`crate::cli::load_schema_with_lineage`].
+    pub contradictions: Vec<contradictions::SchemaContradiction>,
+    /// Property `same_as` pairs that add a rule or leave no possible pair, for
+    /// `meta.property_rule_added`. Filled by [`crate::cli::load_schema_with_lineage`].
+    pub property_rule_added: Vec<property_rules::PropertyRuleAdded>,
+}
+
 /// Unknown keys are rejected (`cardinalty` would silently turn a constraint off);
 /// [`check_schema_keys`] names the closest known key.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
@@ -706,6 +950,37 @@ pub struct OntologySchema {
     pub relation_types: Vec<RelationTypeDef>,
     #[serde(default)]
     pub constraints: Vec<SchemaConstraint>,
+    /// Saved SQL queries an auto-ontology-mcp export holds (its `example_queries` with
+    /// `sql`, and the `kind: "query"` SQL attributes of its Terms that are not deprecated).
+    /// Written as `schema.saved_queries` only when there is one.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub saved_queries: Vec<SavedQuery>,
+}
+
+/// One saved SQL query: `source` is `example_query` or `sql_attribute`, `term` the Term an
+/// SQL attribute belongs to, and `fingerprint` the [`sql_fingerprint`] of `sql`.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct SavedQuery {
+    pub name: String,
+    pub sql: String,
+    pub source: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub term: Option<String>,
+    pub fingerprint: String,
+}
+
+/// SHA-256 (lowercase hex) of `sql` with every run of whitespace collapsed to one space and
+/// the ends trimmed. auto-ontology-mcp (AOM-299) hashes the sqlglot-normalized form of SQL
+/// that parses and falls back to this same whitespace-collapsed text only when it does not
+/// parse, so the two fingerprints match only for that fallback.
+pub fn sql_fingerprint(sql: &str) -> String {
+    use sha2::{Digest, Sha256};
+    let basis = sql.split_whitespace().collect::<Vec<_>>().join(" ");
+    Sha256::digest(basis.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// Read through [`EntityTypeDefIn`], which rejects unknown keys but accepts the
@@ -761,6 +1036,12 @@ pub struct EntityTypeDef {
     /// Entity types no entity of this type can also be (`owl:disjointWith`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub disjoint_with: Vec<String>,
+    /// The columns or expressions the table's rows are partitioned by (`PARTITION BY RANGE
+    /// (created_at)` -> `["created_at"]`, MySQL `YEAR(created)` kept as its SQL text, as
+    /// auto-ontology-mcp AOM-243 writes `key_parts`). A storage hint, not a rule on the
+    /// facts, so never a `constraints[]` entry; empty when not partitioned or not known.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub partition_key: Vec<String>,
     /// The reader added `name` to `properties`; the schema file declares no such property.
     /// Never written out: `property_graph` in strict mode uses it to leave out a `name`
     /// made from the key.
@@ -798,6 +1079,8 @@ struct EntityTypeDefIn {
     subclass_of: Option<String>,
     #[serde(default)]
     disjoint_with: Vec<String>,
+    #[serde(default)]
+    partition_key: Vec<String>,
     /// Output only (`property_graph` 1.1): derived from the name, so ignored on read.
     #[serde(default, rename = "auto_ontology_mcp")]
     _store_names: Option<serde::de::IgnoredAny>,
@@ -820,6 +1103,7 @@ impl From<EntityTypeDefIn> for EntityTypeDef {
             same_as: d.same_as,
             subclass_of: d.subclass_of,
             disjoint_with: d.disjoint_with,
+            partition_key: d.partition_key,
             implied_name: false,
         }
     }
@@ -871,14 +1155,26 @@ pub struct PropertyDef {
     pub aliases: Vec<String>,
 }
 
+/// A relation type. Read through [`RelationTypeDefIn`]: with `roles` and no `source` /
+/// `target`, the ends are the first two roles' types (the first role's type twice when
+/// there is one role), so every reader that only knows binary relations still finds
+/// both ends.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-#[serde(deny_unknown_fields)]
+#[serde(try_from = "RelationTypeDefIn")]
 pub struct RelationTypeDef {
     pub name: String,
     #[serde(default)]
     pub description: Option<String>,
+    /// The source end. With `roles`, the first role's type.
     pub source: String,
+    /// The target end. With `roles`, the second role's type.
     pub target: String,
+    /// The named ends of an n-ary relation (`property_graph` 1.4): one relation fact
+    /// links one entity (or several, for a `multivalued` role) per role, as Meta
+    /// Ontology Lean (MOL-120) and LinkML `represents_relationship` classes read it.
+    /// Empty for a binary relation, which keeps `source` and `target` only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub roles: Vec<RoleDef>,
     #[serde(default)]
     pub properties: BTreeMap<String, PropertyDef>,
     #[serde(default)]
@@ -887,6 +1183,11 @@ pub struct RelationTypeDef {
     /// (`part of` for `BFO_0000050`, named `PART_OF`); written back as `skos:prefLabel`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+    /// Other names a table column may give the relation's other end (`manager`, `boss`
+    /// for `REPORTS_TO`). Written `aliases` in YAML and JSON, read from `skos:altLabel`
+    /// in OWL and written back as `skos:altLabel`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aliases: Vec<String>,
     /// IRI of this property in a public vocabulary.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iri: Option<String>,
@@ -911,6 +1212,173 @@ pub struct RelationTypeDef {
     /// with `schema.` before a table when the source names one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key_name: Option<String>,
+    /// The mark between several targets written in one table cell (`;`, `|`, `,`,
+    /// `newline`): such a cell is always split, one target per value. Without it a
+    /// column is split only when its values prove a list ([`list_cells`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub separator: Option<String>,
+}
+
+/// One named end of an n-ary relation type: `{name, type, required, multivalued, min,
+/// max}`, as Meta Ontology Lean reads `schema.relation_types[].roles` (`required`
+/// defaults to true, `multivalued` to false).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct RoleDef {
+    pub name: String,
+    /// The entity type the role points to.
+    #[serde(rename = "type")]
+    pub role_type: String,
+    #[serde(default = "yes")]
+    pub required: bool,
+    #[serde(default)]
+    pub multivalued: bool,
+    /// Fewest entities the role takes in one fact.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min: Option<u64>,
+    /// Most entities the role takes in one fact.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max: Option<u64>,
+}
+
+fn yes() -> bool {
+    true
+}
+
+/// [`RelationTypeDef`] as written: `source` and `target` may be left out when `roles`
+/// name the ends.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RelationTypeDefIn {
+    name: String,
+    #[serde(default)]
+    description: Option<String>,
+    #[serde(default)]
+    source: Option<String>,
+    #[serde(default)]
+    target: Option<String>,
+    #[serde(default)]
+    roles: Vec<RoleDef>,
+    #[serde(default)]
+    properties: BTreeMap<String, PropertyDef>,
+    #[serde(default)]
+    cardinality: Option<String>,
+    #[serde(default)]
+    label: Option<String>,
+    #[serde(default)]
+    aliases: Vec<String>,
+    #[serde(default)]
+    iri: Option<String>,
+    #[serde(default)]
+    iri_source: Option<IriSource>,
+    #[serde(default)]
+    same_as: Vec<String>,
+    #[serde(default)]
+    subclass_of: Option<String>,
+    #[serde(default)]
+    disjoint_with: Vec<String>,
+    #[serde(default)]
+    key_columns: Vec<KeyColumn>,
+    #[serde(default)]
+    key_name: Option<String>,
+    #[serde(default)]
+    separator: Option<String>,
+}
+
+impl TryFrom<RelationTypeDefIn> for RelationTypeDef {
+    type Error = String;
+
+    fn try_from(d: RelationTypeDefIn) -> std::result::Result<Self, String> {
+        let role_end = |i: usize| {
+            d.roles
+                .get(i)
+                .or_else(|| d.roles.first())
+                .map(|r| r.role_type.clone())
+        };
+        let source = d.source.clone().or_else(|| role_end(0));
+        let target = d.target.clone().or_else(|| role_end(1));
+        let (Some(source), Some(target)) = (source, target) else {
+            return Err(format!(
+                "relation type '{}' needs `source` and `target`, or `roles`",
+                d.name
+            ));
+        };
+        Ok(Self {
+            name: d.name,
+            description: d.description,
+            source,
+            target,
+            roles: d.roles,
+            properties: d.properties,
+            cardinality: d.cardinality,
+            label: d.label,
+            aliases: d.aliases,
+            iri: d.iri,
+            iri_source: d.iri_source,
+            same_as: d.same_as,
+            subclass_of: d.subclass_of,
+            disjoint_with: d.disjoint_with,
+            key_columns: d.key_columns,
+            key_name: d.key_name,
+            separator: d.separator,
+        })
+    }
+}
+
+impl RelationTypeDef {
+    /// True for an n-ary relation (one with `roles`).
+    pub fn is_nary(&self) -> bool {
+        !self.roles.is_empty()
+    }
+
+    /// The role named `name`.
+    pub fn role(&self, name: &str) -> Option<&RoleDef> {
+        self.roles.iter().find(|r| r.name == name)
+    }
+
+    /// Roles name at least two distinct ends, each an entity type, with `min <= max`;
+    /// `source` and `target` are the first two roles' types.
+    fn validate_roles(&self, entity_names: &HashSet<String>) -> Result<()> {
+        if self.roles.is_empty() {
+            return Ok(());
+        }
+        let bad = |why: String| {
+            Err(EngineError::InvalidSchema(format!(
+                "relation '{}' {why}",
+                self.name
+            )))
+        };
+        if self.roles.len() < 2 {
+            return bad("has one role; a relation with `roles` names at least two".into());
+        }
+        let mut seen = HashSet::new();
+        for r in &self.roles {
+            if r.name.trim().is_empty() {
+                return bad("has a role with no name".into());
+            }
+            if !seen.insert(r.name.as_str()) {
+                return bad(format!("has two roles named '{}'", r.name));
+            }
+            if !entity_names.contains(r.role_type.as_str()) {
+                return bad(format!(
+                    "role '{}' references unknown entity type '{}'",
+                    r.name, r.role_type
+                ));
+            }
+            if let (Some(lo), Some(hi)) = (r.min, r.max) {
+                if lo > hi {
+                    return bad(format!("role '{}' has min {lo} above max {hi}", r.name));
+                }
+            }
+        }
+        if self.source != self.roles[0].role_type || self.target != self.roles[1].role_type {
+            return bad(format!(
+                "has source '{}' and target '{}', but its first two roles are '{}' and '{}' (leave source and target out, or name the roles' types)",
+                self.source, self.target, self.roles[0].role_type, self.roles[1].role_type
+            ));
+        }
+        Ok(())
+    }
 }
 
 /// One column pair of a multi-column foreign key: `source` on the relation's source
@@ -1330,6 +1798,7 @@ impl OntologySchema {
                     )));
                 }
             }
+            rt.validate_roles(&entity_names)?;
             for (prop_name, prop_def) in &rt.properties {
                 if prop_name.trim().is_empty() {
                     return Err(EngineError::InvalidSchema(format!(
@@ -1398,12 +1867,22 @@ impl OntologySchema {
             }
         }
 
+        for c in &self.constraints {
+            let r = c.target.trim();
+            if ConstraintKind::parse(&c.kind) == Some(ConstraintKind::Reflexive)
+                && self.relation_is(r, ConstraintKind::Irreflexive)
+            {
+                return Err(EngineError::InvalidSchema(format!(
+                    "relation type '{r}' cannot be both reflexive and irreflexive"
+                )));
+            }
+        }
+
         Ok(())
     }
 
-    /// True when relation `rel` itself is declared `symmetric` or `transitive`. Unlike
-    /// [`Self::relation_has_constraint`], a parent's characteristic is not passed down: a
-    /// sub-relation of a symmetric or transitive relation need not be either (OWL 2).
+    /// True when relation `rel` itself declares the characteristic. Unlike
+    /// [`Self::relation_has_constraint`], a parent's characteristic is not passed down.
     pub fn relation_is(&self, rel: &str, kind: ConstraintKind) -> bool {
         self.constraints
             .iter()
@@ -1615,6 +2094,19 @@ impl OntologySchema {
                 let raw = c.params.get("cardinality").and_then(Value::as_str);
                 if raw.and_then(Cardinality::parse).is_none() {
                     return bad("params.cardinality must be one_to_one, one_to_many, many_to_one or many_to_many".into());
+                }
+            }
+            ConstraintKind::Reflexive => {
+                if !is_rel || prop.is_some() {
+                    return bad("target must be a relation type".into());
+                }
+            }
+            ConstraintKind::SelfRelation | ConstraintKind::SelfRev => {
+                if !is_entity || prop.is_some() {
+                    return bad("target must be an entity type".into());
+                }
+                if !c.self_relation().is_some_and(|r| rel_names.contains(r)) {
+                    return bad("params.relation must name a relation type".into());
                 }
             }
             ConstraintKind::Irreflexive
@@ -1958,6 +2450,12 @@ pub enum ConstraintKind {
     Cardinality,
     /// Relation `target` never links an entity to itself.
     Irreflexive,
+    /// Every entity is related to itself by relation `target`.
+    Reflexive,
+    /// Every member of class `target` has a self edge in `params.relation`.
+    SelfRelation,
+    /// A self edge in `params.relation` implies membership in class `target`.
+    SelfRev,
     /// Entities of type `target` have `params.min..=params.max` edges of `params.relation`
     /// (`params.direction`: `out` (default) or `in`).
     RelationCount,
@@ -1991,7 +2489,7 @@ pub enum ConstraintKind {
 }
 
 impl ConstraintKind {
-    pub const NAMES: [&'static str; 15] = [
+    pub const NAMES: [&'static str; 18] = [
         "unique",
         "required",
         "enum",
@@ -1999,6 +2497,9 @@ impl ConstraintKind {
         "pattern",
         "cardinality",
         "irreflexive",
+        "reflexive",
+        "self",
+        "self_rev",
         "relation_count",
         "different_from",
         "property_chain",
@@ -2018,6 +2519,9 @@ impl ConstraintKind {
             "pattern" | "regex" => Self::Pattern,
             "cardinality" => Self::Cardinality,
             "irreflexive" | "no_self_loop" => Self::Irreflexive,
+            "reflexive" => Self::Reflexive,
+            "self" => Self::SelfRelation,
+            "self_rev" => Self::SelfRev,
             "relation_count" | "min_relations" | "max_relations" => Self::RelationCount,
             "different_from" | "all_different" => Self::DifferentFrom,
             "property_chain" | "chain" => Self::PropertyChain,
@@ -2064,6 +2568,14 @@ impl SchemaConstraint {
             .get("property")
             .and_then(Value::as_str)
             .or_else(|| self.split_target().1)
+    }
+
+    /// The relation of a `self` or `self_rev` constraint.
+    pub(crate) fn self_relation(&self) -> Option<&str> {
+        self.params
+            .get("relation")
+            .and_then(Value::as_str)
+            .map(str::trim)
     }
 
     /// The other relation type of an `inverse_of` constraint (`params.relation`, or a bare
@@ -2127,7 +2639,12 @@ pub fn is_valid_property_type(t: &str) -> bool {
 }
 
 /// Keys each level of a schema accepts.
-const SCHEMA_KEYS: &[&str] = &["entity_types", "relation_types", "constraints"];
+const SCHEMA_KEYS: &[&str] = &[
+    "entity_types",
+    "relation_types",
+    "constraints",
+    "saved_queries",
+];
 const ENTITY_KEYS: &[&str] = &[
     "name",
     "description",
@@ -2143,6 +2660,7 @@ const ENTITY_KEYS: &[&str] = &[
     "same_as",
     "subclass_of",
     "disjoint_with",
+    "partition_key",
     "auto_ontology_mcp",
 ];
 const RELATION_KEYS: &[&str] = &[
@@ -2160,7 +2678,11 @@ const RELATION_KEYS: &[&str] = &[
     "disjoint_with",
     "key_columns",
     "key_name",
+    "separator",
+    "roles",
+    "aliases",
 ];
+const ROLE_KEYS: &[&str] = &["name", "type", "required", "multivalued", "min", "max"];
 const PROPERTY_KEYS: &[&str] = &[
     "type",
     "required",
@@ -2248,6 +2770,18 @@ pub fn check_schema_keys(raw: &Value) -> std::result::Result<(), String> {
                     check(pd, &property_keys, &format!("{at}.properties.{pn}"));
                 }
             }
+            for (ri, role) in obj
+                .get("roles")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .enumerate()
+            {
+                if let Some(role) = role.as_object() {
+                    let rn = role.get("name").and_then(Value::as_str).unwrap_or("?");
+                    check(role, ROLE_KEYS, &format!("{at}.roles[{ri}] ({rn})"));
+                }
+            }
         }
     }
     for (i, c) in root
@@ -2292,6 +2826,13 @@ fn prune_unknown_keys(v: &mut Value) {
                 for pd in props.values_mut() {
                     if let Some(pd) = pd.as_object_mut() {
                         pd.retain(|k, _| PROPERTY_KEYS.contains(&k.as_str()));
+                    }
+                }
+            }
+            if let Some(Value::Array(roles)) = obj.get_mut("roles") {
+                for role in roles.iter_mut() {
+                    if let Some(role) = role.as_object_mut() {
+                        role.retain(|k, _| ROLE_KEYS.contains(&k.as_str()));
                     }
                 }
             }

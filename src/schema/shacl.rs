@@ -624,6 +624,8 @@ fn read_block(
                 (ty_name.clone(), far_name)
             };
             rts.push(RelationTypeDef {
+                aliases: Vec::new(),
+                roles: Default::default(),
                 name: upper_snake(&local),
                 description: None,
                 source,
@@ -638,6 +640,7 @@ fn read_block(
                 key_columns: Vec::new(),
                 key_name: None,
                 label: None,
+                separator: None,
             });
             rel = Some(rts.len() - 1);
         }
