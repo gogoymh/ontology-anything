@@ -648,6 +648,15 @@ pub fn table_file(data: &[u8], ct: Option<&str>, name: Option<&str>) -> bool {
     })
 }
 
+/// True when every part of `data` is a table or a nested document (plus prebuilt facts or
+/// images), so the engine reads it without a model on its own (`table_only`).
+#[cfg(feature = "documents")]
+pub fn deterministic_structured_file(data: &[u8], ct: Option<&str>, name: Option<&str>) -> bool {
+    let cfg = crate::config::PreprocessingConfig::default();
+    crate::preprocess::preprocess_parts_named(data, ct, name, &cfg)
+        .is_ok_and(|parts| crate::schema::table_induce::table_only(&parts))
+}
+
 /// True when the file holds only tables or nested documents, whose schema is induced
 /// without a model, or a document whose tables are carved out of its prose
 /// ([`crate::schema::doc_tables`]), as the engine reads it offline.
@@ -779,6 +788,23 @@ pub fn load_schema_with_warnings(path: &Path) -> Result<(OntologySchema, Vec<Str
 /// property `same_as` that adds a rule or leaves no possible pair
 /// ([`crate::schema::property_rules::find`]), for `meta.property_rule_added`.
 pub fn load_schema_with_lineage(
+    path: &Path,
+) -> Result<(OntologySchema, Vec<String>, crate::schema::SchemaOrigin)> {
+    // `ohi:w3c/prov-o@2013`: fetch the ontology from ohi.dev (or take it from the cache)
+    // and read the file like any other schema file.
+    let name = path.to_string_lossy();
+    if crate::ohi::is_ohi_ref(&name) {
+        let fetched = crate::ohi::fetch(&name)?;
+        let (schema, mut warnings, origin) = load_schema_file(&fetched.path)?;
+        warnings.extend(fetched.warnings);
+        return Ok((schema, warnings, origin));
+    }
+    load_schema_file(path)
+}
+
+/// [`load_schema_with_lineage`] for a file on disk, even one whose path starts with `ohi:`
+/// (the cache directory can).
+fn load_schema_file(
     path: &Path,
 ) -> Result<(OntologySchema, Vec<String>, crate::schema::SchemaOrigin)> {
     let raw = std::fs::read_to_string(path).map_err(|e| {

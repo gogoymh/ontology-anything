@@ -62,7 +62,7 @@ enum Cmd {
     /// Read a schema in any format (plain English sentences included), check it, and print it
     Schema {
         /// Schema file: YAML, JSON, OWL, SQL DDL, GraphQL, LinkML, Neo4j OGS, ... or plain
-        /// English sentences
+        /// English sentences, or an ontology from ohi.dev (`ohi:w3c/prov-o@2013`)
         file: PathBuf,
         /// Print YAML instead of JSON
         #[arg(long)]
@@ -177,7 +177,8 @@ struct ExtractArgs {
     /// Ontology schema: this engine's JSON or YAML, an auto-ontology-mcp export, or an
     /// ontology in Turtle, N-Triples, RDF/XML (.owl/.rdf), JSON-LD, OWL/XML (.owx), OWL
     /// Functional (.ofn), Manchester (.omn), SQL DDL (.sql), JSON Schema, LinkML or a Neo4j
-    /// OGS model, told apart by content. Defaults the mode to `hybrid`
+    /// OGS model, told apart by content. `ohi:<namespace>/<name>[@version][#format]` fetches
+    /// an ontology from ohi.dev instead. Defaults the mode to `hybrid`
     #[arg(short, long)]
     schema: Option<PathBuf>,
     /// Schema mode [default: hybrid with --schema, auto without]. `open` extracts free of
@@ -256,9 +257,9 @@ struct ExtractArgs {
     /// video give what their EXIF, ID3, Vorbis, MP4 or MOV tags say (when, where, with what, by whom)
     #[arg(long)]
     offline: bool,
-    /// Send tables and nested documents read without a schema (CSV, spreadsheets, JSON,
-    /// YAML, TOML, XML) to the model. Without it they are read without a model, whatever
-    /// the provider, with line, cell and JSON Pointer sources
+    /// Send tables and nested documents (CSV, spreadsheets, JSON, YAML, TOML, XML) to
+    /// the model. Without it they are read without a model, whatever the provider, with
+    /// line, cell, JSON Pointer and XML path sources
     #[arg(long, conflicts_with = "offline")]
     read_tables_with_model: bool,
     /// Leave every position out of photo, audio and video metadata: no GPS coordinates,
@@ -2255,12 +2256,26 @@ async fn extract_dir_merged(
                     .file_name()
                     .map(|n| n.to_string_lossy().into_owned())
                     .unwrap_or_default();
+                #[allow(unused_mut)]
+                let mut file_options = options.clone();
+                #[cfg(feature = "documents")]
+                if user_schema.is_none()
+                    && !args.read_tables_with_model
+                    && engine
+                        .strategies
+                        .read()
+                        .unwrap()
+                        .is_builtin(&file_options.extraction_strategy)
+                    && cli::deterministic_structured_file(&data, Some(&content_type), Some(&name))
+                {
+                    file_options.ontology_schema = None;
+                }
                 extract_one(
                     engine,
                     bytes::Bytes::from(data),
                     name,
                     Some(content_type),
-                    options.clone(),
+                    file_options,
                     args,
                     None,
                 )
@@ -2343,7 +2358,9 @@ async fn extract_dir_merged(
     // One line for every file that carried a GPS position, not one per file.
     #[cfg(feature = "documents")]
     ontology_engine::preprocess::media::collapse_location_warnings(&mut merged.meta.warnings);
-    if args.title.is_none() && !dir_name.is_empty() {
+    if let Some(title) = &args.title {
+        merged.source.title.clone_from(title);
+    } else if !dir_name.is_empty() {
         merged.source.title = dir_name;
     }
     if !known_entities.is_empty() {
