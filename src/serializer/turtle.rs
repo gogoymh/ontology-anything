@@ -4,8 +4,16 @@
 //!   `rdfs:label`, one triple per property value, `oa:alias`, `oa:confidence`, every
 //!   distinct quote the verifier did not reject as `oa:evidence` and every distinct
 //!   source location as `oa:locator` (`page 3`, `page 9`).
-//! * Each relation is a direct triple on its source, plus an `rdf:Statement` with its
-//!   locators, evidence, confidence and properties when it has any.
+//! * Each current relation is a direct triple on its source, plus an `rdf:Statement` with
+//!   its locators, evidence, confidence and properties when it has any.
+//! * A superseded or retracted relation (`status`) is never a direct triple: RDF reads a
+//!   triple asserted on its own as current, and a status on an `rdf:Statement` about it
+//!   does not take it back. It goes out only as an `rdf:Statement` (`rdf:subject`,
+//!   `rdf:predicate`, `rdf:object`) with `oa:factStatus`, `oa:retractedReason`, its
+//!   provenance and lineage, so no RDF reader takes it for a current fact. Meta Ontology
+//!   Lean's `meta-ontology oa-loss` (MOL-122, meta-ontology-lean bb1b0c3f) found the old
+//!   output asserting a corrected `Cleo WORKS_FOR Acme` as current. A retracted entity
+//!   keeps its node with `oa:factStatus`, which readers take as retired with its facts.
 //! * Entities and statements carry their lineage: `oa:source_blake3`, `oa:strategy`,
 //!   `oa:model` and `oa:accepted_by`.
 //! * The run is an `oa:ExtractionRun` node whose properties are `meta`
@@ -20,9 +28,9 @@ use std::collections::HashMap;
 use std::fmt::Write;
 
 use super::json_ld::{xsd_range, Ns};
+use super::stream::TextOut;
 use super::{fact_evidences, fact_locators, meta_pairs};
 use crate::ir::{stable_id_map, stable_relation_id, FactLineage, OntologyIR};
-use crate::pipeline::resolver::to_snake_case;
 use crate::schema::turtle::{OBO_IN_OWL, SKOS};
 use crate::schema::ConstraintKind;
 
@@ -100,6 +108,15 @@ fn term(prefix: &str, ns: &str, name: &str) -> String {
     }
 }
 
+fn relation_term(namespace: &str, name: &str) -> String {
+    let local = super::relation_local(name);
+    if local.starts_with(crate::schema::turtle::AUX_INVERSE_PREFIX) {
+        iri(&format!("{namespace}{local}"))
+    } else {
+        term("oa", namespace, &local)
+    }
+}
+
 /// Objects for one JSON value: arrays repeat the predicate, objects become `rdf:JSON`.
 fn objects(v: &Value, xsd_hint: Option<&str>) -> Vec<String> {
     match v {
@@ -171,28 +188,32 @@ fn status_pos(
 }
 
 /// What else a type goes by, in the predicates Meta Ontology Lean and OBO tools read: the
-/// label text its name was made from as `skos:prefLabel`, exact synonyms as names
-/// (`oboInOwl:hasExactSynonym`) and related ones as `oboInOwl:hasRelatedSynonym`, never as
-/// a name predicate.
+/// label text its name was made from as `skos:prefLabel`, then each oboInOwl synonym
+/// predicate of [`crate::schema::EntityTypeDef::synonym_predicates`]. Exact synonyms are names; related
+/// ones (`oboInOwl:hasRelatedSynonym`, with any `skos:altLabel` read in) are weaker synonym
+/// evidence for Meta Ontology Lean (MOL-99) and never a name predicate; broad and narrow
+/// ones go out as `oboInOwl:hasBroadSynonym` / `oboInOwl:hasNarrowSynonym`, which Meta
+/// Ontology Lean does not read, so they never turn into a synonym match.
 fn name_pos(
     name: &str,
     label: Option<&str>,
-    exact: &[String],
-    related: &[String],
+    synonyms: &[(&str, &[String])],
 ) -> Vec<(String, Vec<String>)> {
-    let lits = |v: &[String]| v.iter().map(|x| literal(x)).collect::<Vec<_>>();
-    vec![
+    let mut pos = vec![(
+        "skos:prefLabel".into(),
+        label
+            .filter(|l| *l != name)
+            .map(literal)
+            .into_iter()
+            .collect(),
+    )];
+    pos.extend(synonyms.iter().map(|(p, v)| {
         (
-            "skos:prefLabel".into(),
-            label
-                .filter(|l| *l != name)
-                .map(literal)
-                .into_iter()
-                .collect(),
-        ),
-        ("oboInOwl:hasExactSynonym".into(), lits(exact)),
-        ("oboInOwl:hasRelatedSynonym".into(), lits(related)),
-    ]
+            format!("oboInOwl:{p}"),
+            v.iter().map(|x| literal(x)).collect::<Vec<_>>(),
+        )
+    }));
+    pos
 }
 
 /// Writes one subject block: `subject p1 o1 , o2 ;\n    p2 o3 .`
@@ -212,8 +233,21 @@ fn block(out: &mut String, subject: &str, pos: &[(String, Vec<String>)]) {
 }
 
 pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
+    let mut bytes = Vec::new();
+    let mut out = TextOut::new(&mut bytes, false);
+    // Writing into a `Vec` cannot fail.
+    let _ = write(ir.clone(), base_iri, &mut out).and_then(|_| out.finish());
+    String::from_utf8(bytes).unwrap_or_default()
+}
+
+/// Writes the Turtle document into `out` while consuming `ir`: each subject block is
+/// written and its fact dropped before the next.
+pub(crate) fn write(
+    mut ir: OntologyIR,
+    base_iri: &str,
+    out: &mut TextOut<'_>,
+) -> std::io::Result<()> {
     let ns = Ns::new(base_iri);
-    let mut out = String::with_capacity(ir.entities.len() * 256 + ir.relations.len() * 192 + 1024);
     out.push_str("# ontology-anything Turtle export\n");
     for (p, i) in [
         ("rdf", RDF),
@@ -233,10 +267,10 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
 
     // The run.
     let mut run: Vec<(String, Vec<String>)> = vec![("a".into(), vec!["oa:ExtractionRun".into()])];
-    for (k, v) in meta_pairs(ir) {
+    for (k, v) in meta_pairs(&ir) {
         run.push((term("oa", &ns.vocab, &k), objects(&v, None)));
     }
-    block(&mut out, "[]", &run);
+    block(out, "[]", &run);
     out.push('\n');
 
     let class = |name: &str| -> String {
@@ -260,7 +294,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             .and_then(|r| r.iri.as_deref())
         {
             Some(i) => iri(i),
-            None => term("oa", &ns.vocab, &to_snake_case(rel)),
+            None => relation_term(&ns.vocab, rel),
         }
     };
     let ranges: HashMap<&str, &'static str> = ir
@@ -271,19 +305,32 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         .map(|(k, d)| (k.as_str(), xsd_range(&d.prop_type)))
         .collect();
 
-    let ids = stable_id_map(ir);
+    let ids = stable_id_map(&ir);
     let node = |id: &str| -> String {
         let s = ids.get(id).map(String::as_str).unwrap_or(id);
         term("ent", &ns.entity, s)
     };
+    let relations = std::mem::take(&mut ir.relations);
+    // Only current relations are asserted as direct triples; a superseded or retracted one
+    // lives in its `rdf:Statement` alone (see the module docs).
     let mut outgoing: HashMap<&str, Vec<&crate::ir::Relation>> = HashMap::new();
-    for r in &ir.relations {
+    let mut statement_only = 0usize;
+    for r in &relations {
+        if r.status.is_some() {
+            statement_only += 1;
+            continue;
+        }
         outgoing.entry(r.source_id.as_str()).or_default().push(r);
     }
+    tracing::debug!(
+        format = "turtle",
+        statement_only,
+        "superseded or retracted relations written as rdf:Statement only"
+    );
 
     // (locators, evidence quotes) written, for the log.
     let mut written = (0usize, 0usize);
-    for e in &ir.entities {
+    for e in std::mem::take(&mut ir.entities) {
         let mut pos: Vec<(String, Vec<String>)> = vec![("a".into(), vec![class(&e.entity_type)])];
         if let Some(n) = e.display_name() {
             pos.push(("rdfs:label".into(), vec![literal(&n)]));
@@ -306,7 +353,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         written.0 += prov[1].1.len();
         written.1 += prov[0].1.len();
         pos.extend(prov);
-        pos.extend(lineage_pos(e.lineage.as_ref()));
+        pos.extend(lineage_pos(e.lineage.as_deref()));
         pos.extend(status_pos(e.status, e.retracted_reason.as_deref()));
         if let Some(rels) = outgoing.get(e.id.as_str()) {
             let mut by_verb: Vec<(String, Vec<String>)> = Vec::new();
@@ -324,12 +371,14 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             }
             pos.extend(by_verb);
         }
-        block(&mut out, &node(&e.id), &pos);
+        block(out, &node(&e.id), &pos);
+        out.spill()?;
     }
+    drop(outgoing);
 
     // Statements keep each relation's locators, evidence and properties.
     let mut statements = 0usize;
-    for r in &ir.relations {
+    for r in relations {
         if r.provenance.is_empty()
             && r.confidence.is_none()
             && r.properties.is_empty()
@@ -358,7 +407,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         written.0 += prov[1].1.len();
         written.1 += prov[0].1.len();
         pos.extend(prov);
-        pos.extend(lineage_pos(r.lineage.as_ref()));
+        pos.extend(lineage_pos(r.lineage.as_deref()));
         pos.extend(status_pos(r.status, r.retracted_reason.as_deref()));
         let stable = |id: &str| ids.get(id).cloned().unwrap_or_else(|| id.to_string());
         let rid = stable_relation_id(
@@ -366,7 +415,8 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             &stable(&r.source_id),
             &stable(&r.target_id),
         );
-        block(&mut out, &term("rel", &ns.relation, &rid), &pos);
+        block(out, &term("rel", &ns.relation, &rid), &pos);
+        out.spill()?;
     }
     tracing::debug!(
         format = "turtle",
@@ -381,14 +431,15 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
     // `owl:equivalentProperty` only and never receive schema rules directly.
     let own_class = |name: &str| term("oa", &ns.vocab, name);
     let own_class_iri = |name: &str| format!("{}{name}", ns.vocab);
-    let own_verb = |rel: &str| term("oa", &ns.vocab, &to_snake_case(rel));
-    let own_verb_iri = |rel: &str| format!("{}{}", ns.vocab, to_snake_case(rel));
+    let own_verb = |rel: &str| relation_term(&ns.vocab, rel);
+    let own_verb_iri = |rel: &str| format!("{}{}", ns.vocab, super::relation_local(rel));
     let own_prop = |prop: &str| term("oa", &ns.vocab, prop);
 
     if !ir.schema.entity_types.is_empty() || !ir.schema.relation_types.is_empty() {
         out.push('\n');
     }
 
+    let self_rules = super::self_restrictions(&ir.schema);
     for et in &ir.schema.entity_types {
         let mut pos: Vec<(String, Vec<String>)> = vec![
             ("a".into(), vec!["rdfs:Class".into(), "owl:Class".into()]),
@@ -397,15 +448,13 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         pos.extend(name_pos(
             &et.name,
             et.label.as_deref(),
-            &et.synonyms,
-            &et.related_synonyms,
+            &et.synonym_predicates(),
         ));
         if let Some(d) = &et.description {
             pos.push(("rdfs:comment".into(), vec![literal(d)]));
         }
-        if let Some(p) = &et.subclass_of {
-            pos.push(("rdfs:subClassOf".into(), vec![own_class(p)]));
-        }
+        let parent_position = pos.len();
+        let mut parents: Vec<_> = et.subclass_of.iter().map(|p| own_class(p)).collect();
         if !et.disjoint_with.is_empty() {
             pos.push((
                 "owl:disjointWith".into(),
@@ -426,10 +475,38 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             eq.push(iri(i));
         }
         eq.extend(et.same_as.iter().map(|s| iri(s)));
+        let subject = own_class(&et.name);
+        let mut reverse = Vec::new();
+        if let Some(rules) = self_rules.get(et.name.as_str()) {
+            for (relation, directions) in rules {
+                let restriction = format!(
+                    "[ a owl:Restriction ; owl:onProperty {} ; owl:hasSelf true ]",
+                    own_verb(relation)
+                );
+                if directions.forward && directions.reverse {
+                    eq.push(restriction);
+                } else if directions.forward {
+                    parents.push(restriction);
+                } else {
+                    reverse.push(restriction);
+                }
+            }
+        }
+        // Keep the original declaration order for classes without self restrictions.
+        if !parents.is_empty() {
+            pos.insert(parent_position, ("rdfs:subClassOf".into(), parents));
+        }
         if !eq.is_empty() {
             pos.push(("owl:equivalentClass".into(), eq));
         }
-        block(&mut out, &own_class(&et.name), &pos);
+        block(out, &subject, &pos);
+        for restriction in reverse {
+            block(
+                out,
+                &restriction,
+                &[("rdfs:subClassOf".into(), vec![subject.clone()])],
+            );
+        }
     }
 
     // One declaration per datatype property name. Multiple domains use `owl:unionOf`,
@@ -440,6 +517,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         domains: Vec<String>,
         ranges: Vec<&'static str>,
         enums: Vec<Option<&'a Vec<String>>>,
+        aliases: Vec<&'a String>,
     }
     let mut props: Vec<DatatypePropDecl<'_>> = Vec::new();
     for et in &ir.schema.entity_types {
@@ -453,12 +531,18 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
                         prop.ranges.push(range);
                     }
                     prop.enums.push(ev);
+                    for a in &pd.aliases {
+                        if !prop.aliases.contains(&a) {
+                            prop.aliases.push(a);
+                        }
+                    }
                 }
                 None => props.push(DatatypePropDecl {
                     name: pn,
                     domains: vec![own_class(&et.name)],
                     ranges: vec![range],
                     enums: vec![ev],
+                    aliases: pd.aliases.iter().collect(),
                 }),
             }
         }
@@ -468,6 +552,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         domains: doms,
         ranges: prop_ranges,
         enums,
+        aliases,
     } in props
     {
         let mut pos: Vec<(String, Vec<String>)> = vec![
@@ -477,6 +562,13 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             ),
             ("rdfs:label".into(), vec![literal(pn)]),
         ];
+        // Other names of the property (table headers, JSON keys) for a lossless reread.
+        if !aliases.is_empty() {
+            pos.push((
+                "skos:altLabel".into(),
+                aliases.iter().map(|a| literal(a)).collect(),
+            ));
+        }
         if let [one] = doms.as_slice() {
             pos.push(("rdfs:domain".into(), vec![one.clone()]));
         } else {
@@ -514,9 +606,10 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         } else if let [one] = prop_ranges.as_slice() {
             pos.push(("rdfs:range".into(), vec![(*one).to_string()]));
         }
-        block(&mut out, &own_prop(pn), &pos);
+        block(out, &own_prop(pn), &pos);
     }
 
+    let inverse_pairs = ir.schema.inverse_pairs();
     for rt in &ir.schema.relation_types {
         let mut types: Vec<String> = vec!["rdf:Property".into(), "owl:ObjectProperty".into()];
         if let Some(card) = ir.schema.cardinality_of(&rt.name) {
@@ -539,11 +632,36 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         }) {
             types.push("owl:AsymmetricProperty".into());
         }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Reflexive) {
+            types.push("owl:ReflexiveProperty".into());
+        }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Symmetric) {
+            types.push("owl:SymmetricProperty".into());
+        }
+        if ir.schema.relation_is(&rt.name, ConstraintKind::Transitive) {
+            types.push("owl:TransitiveProperty".into());
+        }
         let mut pos: Vec<(String, Vec<String>)> = vec![
             ("a".into(), types),
             ("rdfs:label".into(), vec![literal(&rt.name)]),
         ];
-        pos.extend(name_pos(&rt.name, rt.label.as_deref(), &[], &[]));
+        // Each `inverse_of` pair once, on the relation it was stated on.
+        let inverses: Vec<String> = inverse_pairs
+            .iter()
+            .filter(|(a, _)| *a == rt.name)
+            .map(|(_, b)| own_verb(b))
+            .collect();
+        if !inverses.is_empty() {
+            pos.push(("owl:inverseOf".into(), inverses));
+        }
+        pos.extend(name_pos(&rt.name, rt.label.as_deref(), &[]));
+        // Column names for the relation's other end, for a lossless reread.
+        if !rt.aliases.is_empty() {
+            pos.push((
+                "skos:altLabel".into(),
+                rt.aliases.iter().map(|a| literal(a)).collect(),
+            ));
+        }
         if !rt.disjoint_with.is_empty() {
             pos.push((
                 "owl:propertyDisjointWith".into(),
@@ -589,7 +707,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
         if !eq.is_empty() {
             pos.push(("owl:equivalentProperty".into(), eq));
         }
-        block(&mut out, &own_verb(&rt.name), &pos);
+        block(out, &own_verb(&rt.name), &pos);
     }
 
     // Each `different_from` constraint is an `owl:AllDifferent` whose members are
@@ -609,7 +727,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             let id = format!("ind-{individual}");
             let node = term("oa", &ns.vocab, &id);
             block(
-                &mut out,
+                out,
                 &node,
                 &[
                     ("a".into(), vec![own_class(&c.target)]),
@@ -619,7 +737,7 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             refs.push(node);
         }
         block(
-            &mut out,
+            out,
             &format!("_:ad{i}"),
             &[
                 ("a".into(), vec!["owl:AllDifferent".into()]),
@@ -630,8 +748,8 @@ pub fn serialize(ir: &OntologyIR, base_iri: &str) -> String {
             ],
         );
     }
-    write_shapes(&mut out, ir, &ns, &class, &verb, &own_class, &own_prop);
-    out
+    write_shapes(out, &ir, &ns, &class, &verb, &own_class, &own_prop);
+    Ok(())
 }
 
 /// A range bound or `sh:in` value as a Turtle literal of the property's XSD type.
@@ -665,6 +783,8 @@ fn write_shapes(
     }
     let mut written = 0usize;
     for et in &ir.schema.entity_types {
+        // One `# ...` line above the shape per pattern MOL's XPath regex does not read.
+        let mut comments: Vec<String> = Vec::new();
         let blocks: Vec<String> = shapes
             .iter()
             .filter(|s| s.entity_type == et.name)
@@ -685,6 +805,17 @@ fn write_shapes(
                     .get(&s.path)
                     .map(|d| xsd_range(&d.prop_type))
                     .unwrap_or("xsd:string");
+                if let Some(q) = &s.qualified_class {
+                    // A class-qualified `relation_count`: only edges that end at a `q` count.
+                    facets.push(format!("sh:qualifiedValueShape [ sh:class {} ]", class(q)));
+                    if let Some(n) = s.min_count {
+                        facets.push(format!("sh:qualifiedMinCount {n}"));
+                    }
+                    if let Some(n) = s.max_count {
+                        facets.push(format!("sh:qualifiedMaxCount {n}"));
+                    }
+                    return format!("[ {} ]", facets.join(" ; "));
+                }
                 if s.relation {
                     let far = ir
                         .schema
@@ -718,12 +849,34 @@ fn write_shapes(
                     facets.push(format!("sh:{facet} {lit}"));
                 }
                 if let Some(p) = &s.pattern {
+                    let flags = p.get("flags").and_then(Value::as_str);
                     if let Some(re) = p.get("pattern").and_then(Value::as_str) {
                         facets.push(format!("sh:pattern {}", literal(re)));
+                        let unread = crate::schema::shacl::xpath_unread(re, flags);
+                        if !unread.is_empty() {
+                            tracing::warn!(
+                                format = "turtle",
+                                target = %format!("{}.{}", s.entity_type, s.path),
+                                pattern = re,
+                                syntax = %unread.join(", "),
+                                "SHACL: sh:pattern uses syntax outside XPath regex; Meta Ontology Lean will not read it"
+                            );
+                            // One line whatever the schema names hold (as `mermaid::comment`
+                            // and Meta Ontology Lean's `cwCommentText`, MOL-161).
+                            comments.push(format!(
+                                "# sh:pattern on {}.{} uses {}, which XPath regex (Meta Ontology Lean) does not read",
+                                one_line(&s.entity_type),
+                                one_line(&s.path),
+                                one_line(&unread.join(", "))
+                            ));
+                        }
                     }
-                    if let Some(f) = p.get("flags").and_then(Value::as_str) {
+                    if let Some(f) = flags {
                         facets.push(format!("sh:flags {}", literal(f)));
                     }
+                }
+                if let Some((facet, other)) = s.less_than_facet() {
+                    facets.push(format!("sh:{facet} {}", own_prop(other)));
                 }
                 format!("[ {} ]", facets.join(" ; "))
             })
@@ -738,6 +891,10 @@ fn write_shapes(
             targets.push(public);
         }
         let name = crate::schema::shacl::shape_name(&ir.schema, &et.name);
+        for c in &comments {
+            out.push_str(c);
+            out.push('\n');
+        }
         // One block per line: `sh:property [ ... ] ,\n        [ ... ]`.
         let blocks = vec![blocks.join(" ,\n        ")];
         block(
@@ -756,6 +913,11 @@ fn write_shapes(
         property_shapes = shapes.len(),
         "SHACL shapes written"
     );
+}
+
+/// `text` with each `\r` and `\n` as a space, so a `#` comment stays on its line.
+fn one_line(text: &str) -> String {
+    text.replace(['\r', '\n'], " ")
 }
 
 #[cfg(test)]
@@ -1189,6 +1351,7 @@ pub(crate) mod tests {
         let mut rejected = prov(4, "not in the source");
         rejected.verified = Some(false);
         let person = |id: &str, name: &str, provenance: Vec<Provenance>| crate::ir::Entity {
+            typed_by_source: false,
             id: id.into(),
             entity_type: "Person".into(),
             properties: [("name".to_string(), json!(name))].into_iter().collect(),
@@ -1212,6 +1375,7 @@ pub(crate) mod tests {
             person("b", "Bo", vec![prov(3, "Bo")]),
         ];
         ir.relations = vec![crate::ir::Relation {
+            roles: Default::default(),
             id: "r".into(),
             relation_type: "HAS_PARENT".into(),
             source_id: "b".into(),
@@ -1248,5 +1412,38 @@ pub(crate) mod tests {
         assert_eq!(report.provenance_locators.kept, 5, "{report:?}");
         assert_eq!(report.provenance_evidence.kept, 4, "{report:?}");
         assert!(report.lossless, "{report:?}");
+    }
+
+    #[test]
+    fn pattern_comment_stays_on_one_line_for_multiline_schema_names() {
+        let ty = "Doc\n/-x-/\r\nINJECTED";
+        let schema: OntologySchema = serde_json::from_value(json!({
+            "entity_types": [{
+                "name": ty,
+                "properties": {"code\nINJECTED": {"type": "string"}}
+            }],
+            "relation_types": [],
+            "constraints": [{
+                "kind": "pattern",
+                "target": format!("{ty}.code\nINJECTED"),
+                "params": {"pattern": "^\\p{Lu}+$"}
+            }]
+        }))
+        .unwrap();
+        let mut ir = kin_ir();
+        ir.schema = schema;
+        let ttl = serialize(&ir, DEFAULT_BASE_IRI);
+        let comment = ttl
+            .lines()
+            .find(|l| l.starts_with("# sh:pattern on "))
+            .unwrap_or_else(|| panic!("no sh:pattern comment:\n{ttl}"));
+        assert_eq!(
+            comment,
+            "# sh:pattern on Doc /-x-/  INJECTED.code INJECTED uses \\p{..}, which XPath regex (Meta Ontology Lean) does not read"
+        );
+        assert!(
+            !ttl.lines().any(|l| l.trim_start().starts_with("INJECTED")),
+            "{ttl}"
+        );
     }
 }

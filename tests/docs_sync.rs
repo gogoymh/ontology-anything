@@ -16,19 +16,66 @@ fn default_strategy() -> String {
     name
 }
 
+/// The pages the README links to for the details it leaves out.
+const GUIDES: [&str; 10] = [
+    "docs/inputs.md",
+    "docs/schemas.md",
+    "docs/output-formats.md",
+    "docs/how-it-works.md",
+    "docs/extending.md",
+    "docs/api.md",
+    "docs/agents.md",
+    "docs/integrations.md",
+    "docs/benchmarks.md",
+    "docs/development.md",
+];
+
+/// The text of one `## ` section (or `### ` when `start` is one) of a Markdown page, up to the
+/// next heading of the same or a higher level.
+fn section(doc: &str, start: &str) -> String {
+    let level = start
+        .trim_start_matches('\n')
+        .split(' ')
+        .next()
+        .unwrap()
+        .len();
+    let rest = doc
+        .split(start)
+        .nth(1)
+        .unwrap_or_else(|| panic!("no section {start:?}"));
+    let (mut out, mut fence) = (String::new(), false);
+    for line in rest.lines() {
+        fence ^= line.starts_with("```");
+        let hashes = line.chars().take_while(|c| *c == '#').count();
+        if !fence && hashes > 0 && hashes <= level && line[hashes..].starts_with(' ') {
+            break;
+        }
+        out.push_str(line);
+        out.push('\n');
+    }
+    out
+}
+
 #[test]
 fn readme_names_the_default_strategy_everywhere() {
     let d = default_strategy();
     let readme = read("README.md");
-    assert!(readme.contains(&format!("the default `{d}` strategy")));
-    assert!(readme.contains(&format!("alt=\"{d} pipeline")));
-    assert!(readme.contains(&format!("# {d} (default)")));
-    for (i, line) in readme.lines().enumerate() {
-        if let Some(rest) = line.split("\"extraction_strategy\": \"").nth(1) {
-            let used = rest.split('"').next().unwrap();
-            assert_eq!(used, d, "README.md:{} example uses {used}", i + 1);
+    assert!(readme.contains(&format!("`{d}` by default")));
+    assert!(readme.contains(&format!("the default `{d}` scores")));
+    for page in std::iter::once("README.md").chain(GUIDES) {
+        for (i, line) in read(page).lines().enumerate() {
+            if let Some(rest) = line.split("\"extraction_strategy\": \"").nth(1) {
+                let used = rest.split('"').next().unwrap();
+                assert_eq!(used, d, "{page}:{} example uses {used}", i + 1);
+            }
         }
     }
+    assert!(read("docs/development.md").contains(&format!("# {d} (default)")));
+    // The stage details live in docs/how-it-works.md, which the README links to.
+    assert!(readme.contains("(docs/how-it-works.md)"));
+    let readme = read("docs/how-it-works.md");
+    assert!(readme.contains(&format!("the default `{d}` strategy")));
+    assert!(readme.contains(&format!("alt=\"{d} pipeline")));
     if d == "grounded_v17" || d == "grounded_v16" || d == "grounded_v15" || d == "grounded_v14" {
         assert!(readme.contains("**Media consensus (VLM path).**"));
         assert!(readme.contains("transcript-only"));
@@ -233,11 +280,12 @@ fn benchmark_results_match_the_default_strategy_and_readme() {
         }
     }
 
-    let readme = read("README.md");
-    assert!(
-        !readme.contains("### Accuracy, Quality Index & Cold-Cache Efficiency"),
-        "README.md should not include the synthetic gold benchmark section"
-    );
+    for page in ["README.md", "docs/benchmarks.md"] {
+        assert!(
+            !read(page).contains("Accuracy, Quality Index & Cold-Cache Efficiency"),
+            "{page} should not include the synthetic gold benchmark section"
+        );
+    }
 }
 
 /// `1234567.86` with 1 decimal -> "1,234,567.9"; with 0 decimals -> "1,234,568".
@@ -267,9 +315,84 @@ fn grouped_formats_like_the_docs() {
     assert_eq!(grouped(0.0, 0), "0");
 }
 
-/// `docs/open-benchmark.json` records the deterministic public-benchmark metrics; both
-/// `README.md` (`### Public Benchmarks`) and `docs/benchmark-results.md` (`## 0-open. Public
-/// Benchmarks`) must quote those exact numbers for the default strategy.
+/// The numbers on the README's first screen and in its chart are the recorded ones, for the
+/// default strategy and for the `map_reduce_v1` baseline beside it.
+#[test]
+fn readme_headline_and_chart_quote_the_recorded_open_benchmark_results() {
+    let d = default_strategy();
+    let report: serde_json::Value =
+        serde_json::from_str(&read("docs/open-benchmark.json")).unwrap();
+    let row = |s: &str| {
+        let rows = report["rows"].as_array().unwrap();
+        let found = rows.iter().find(|r| r["strategy"] == s);
+        found.unwrap_or_else(|| panic!("no row for {s}"))["by_category"].clone()
+    };
+    let f1 = |r: &serde_json::Value, cat: &str, metric: &str| {
+        format!("{:.3}", r[cat][metric]["f1"].as_f64().unwrap())
+    };
+    let facts = |r: &serde_json::Value| {
+        let sum = |k: &str| -> u64 {
+            let cats = r.as_object().unwrap().values();
+            cats.map(|c| c[k].as_u64().unwrap()).sum()
+        };
+        (sum("unsupported"), sum("output_facts"))
+    };
+    let (ours, base) = (row(&d), row("map_reduce_v1"));
+    let ((bad, all), (bad0, all0)) = (facts(&ours), facts(&base));
+    let all = grouped(all as f64, 0);
+
+    let readme = read("README.md");
+    let hero = readme.split("\n## ").next().unwrap();
+    let shown = [
+        ("redocred", "entities"),
+        ("klue_ner", "entities"),
+        ("redocred", "relations"),
+    ];
+    let cells = |r, bold: &str, pre: &str, post: &str| {
+        shown.map(|(c, m)| format!("{pre}{bold}{}{bold}{post}", f1(r, c, m)))
+    };
+    let ours_line = format!(
+        "| {} | **{bad}** of {all} |",
+        cells(&ours, "**", "", " F1").join(" | ")
+    );
+    let base_line = format!(
+        "| {} | baseline {:.2}% |",
+        cells(&base, "", "baseline ", "").join(" | "),
+        100.0 * bad0 as f64 / all0 as f64
+    );
+    assert!(hero.contains(&ours_line), "README hero lacks {ours_line}");
+    assert!(hero.contains(&base_line), "README hero lacks {base_line}");
+    assert!(
+        hero.contains("(#benchmarks)</sub>"),
+        "the hero links the details"
+    );
+
+    let summary = section(&readme, "\n## Benchmarks\n");
+    for theme in ["light", "dark"] {
+        let path = format!("docs/assets/benchmark-{theme}.svg");
+        assert!(summary.contains(&path), "README Benchmarks lacks {path}");
+        let svg = read(&path);
+        let mut want = vec![format!("({d})"), format!(">of {all}<")];
+        for r in [&ours, &base] {
+            for cat in ["redocred", "klue_ner", "crossre", "redfm"] {
+                want.push(format!(">{}<", f1(r, cat, "entities")));
+                if !r[cat]["relations"].is_null() {
+                    want.push(format!(">{}<", f1(r, cat, "relations")));
+                }
+            }
+        }
+        for w in want {
+            assert!(
+                svg.contains(&w),
+                "{path} lacks {w}: run scripts/render_benchmark_chart.py"
+            );
+        }
+    }
+}
+
+/// `docs/open-benchmark.json` records the deterministic public-benchmark metrics; the README
+/// summary, `docs/benchmarks.md` (`## Public Benchmarks`) and `docs/benchmark-results.md`
+/// (`## 0-open. Public Benchmarks`) must quote those exact numbers for the default strategy.
 #[test]
 fn docs_quote_the_recorded_open_benchmark_results() {
     let d = default_strategy();
@@ -284,21 +407,49 @@ fn docs_quote_the_recorded_open_benchmark_results() {
     let by_cat = &row["by_category"];
     let f3 = |v: &serde_json::Value| format!("{:.3}", v.as_f64().expect("f64 metric"));
 
-    // Verify README.md `### Public Benchmarks` table row for the default strategy.
-    let readme = read("README.md");
-    let readme_open = readme
-        .split("### Public Benchmarks")
-        .nth(1)
-        .and_then(|s| s.split("\n### ").next())
-        .expect("README.md ### Public Benchmarks section");
+    // The README sums the default row up: entity and relation F1 per benchmark.
+    let summary = section(&read("README.md"), "\n## Benchmarks\n");
+    for (label, cat) in [
+        ("Re-DocRED", "redocred"),
+        ("KLUE-NER", "klue_ner"),
+        ("CrossRE", "crossre"),
+        ("RED-FM", "redfm"),
+    ] {
+        let row = summary
+            .lines()
+            .find(|l| l.starts_with(&format!("| {label} (")))
+            .unwrap_or_else(|| panic!("README Benchmarks has no {label} row"));
+        let cells: Vec<&str> = row.trim_matches('|').split('|').map(str::trim).collect();
+        assert_eq!(
+            cells[1],
+            f3(&by_cat[cat]["entities"]["f1"]),
+            "README {label} entity F1"
+        );
+        let rel = &by_cat[cat]["relations"]["f1"];
+        let want_rel = if rel.is_null() {
+            "—".to_string()
+        } else {
+            f3(rel)
+        };
+        assert_eq!(cells[2], want_rel, "README {label} relation F1");
+    }
+    assert!(summary.contains(&format!(
+        "${:.6} per document",
+        row["cost_usd_per_doc"].as_f64().unwrap()
+    )));
+
+    // Verify docs/benchmarks.md `## Public Benchmarks` table row for the default strategy.
+    let readme_open = section(&read("docs/benchmarks.md"), "\n## Public Benchmarks");
     let readme_row = readme_open
         .lines()
         .find(|l| l.starts_with('|') && l.contains(&format!("**`{d}` (default)**")))
-        .unwrap_or_else(|| panic!("README.md public benchmark table has no default row for {d}"));
+        .unwrap_or_else(|| {
+            panic!("docs/benchmarks.md public benchmark table has no default row for {d}")
+        });
     let cells: Vec<&str> = readme_row.split('|').map(str::trim).collect();
     assert!(
         cells.len() >= 12,
-        "unexpected README public benchmark row layout: {readme_row}"
+        "unexpected docs/benchmarks.md public benchmark row layout: {readme_row}"
     );
     let expected_cols = [
         (
@@ -332,7 +483,7 @@ fn docs_quote_the_recorded_open_benchmark_results() {
     for (idx, label, want) in expected_cols {
         assert!(
             cells[idx].contains(&want),
-            "README {label} for {d} is `{}`, docs/open-benchmark.json says `{want}`",
+            "docs/benchmarks.md {label} for {d} is `{}`, docs/open-benchmark.json says `{want}`",
             cells[idx]
         );
     }
@@ -346,7 +497,7 @@ fn docs_quote_the_recorded_open_benchmark_results() {
     let relaxed_plain = cells[9].replace("**", "");
     assert!(
         relaxed_plain.contains(&want_relaxed),
-        "README Relaxed Ent F1 for {d} is `{}`, docs/open-benchmark.json says `{want_relaxed}`",
+        "docs/benchmarks.md Relaxed Ent F1 for {d} is `{}`, docs/open-benchmark.json says `{want_relaxed}`",
         cells[9]
     );
     let mut total_unsupported = 0u64;
@@ -365,13 +516,13 @@ fn docs_quote_the_recorded_open_benchmark_results() {
     );
     assert!(
         cells[10].contains(&combined_ufr) && cells[10].contains(&ko_ufr),
-        "README Unsupported facts for {d} is `{}`, expected `{combined_ufr}` and `{ko_ufr}`",
+        "docs/benchmarks.md Unsupported facts for {d} is `{}`, expected `{combined_ufr}` and `{ko_ufr}`",
         cells[10]
     );
     let want_cost = format!("${:.6}", row["cost_usd_per_doc"].as_f64().expect("cost"));
     assert!(
         cells[11].contains(&want_cost),
-        "README AI cost / doc for {d} is `{}`, docs/open-benchmark.json says `{want_cost}`",
+        "docs/benchmarks.md AI cost / doc for {d} is `{}`, docs/open-benchmark.json says `{want_cost}`",
         cells[11]
     );
 
@@ -448,6 +599,32 @@ fn docs_quote_the_recorded_open_benchmark_results() {
     }
 }
 
+/// The Ontology Trilogy opens the README on purpose, and the sections that sell the
+/// project stay: a 2026-12 trim moved the first to the end and dropped the others.
+#[test]
+fn readme_opens_with_the_trilogy_and_keeps_its_selling_sections() {
+    let readme = read("README.md");
+    let sections: Vec<&str> = readme
+        .lines()
+        .filter_map(|l| l.strip_prefix("## "))
+        .collect();
+    assert_eq!(sections[..2], ["The Ontology Trilogy", "Highlights"]);
+    for want in ["Swap anything", "Works with the trilogy", "Benchmarks"] {
+        assert!(sections.contains(&want), "README lost the {want} section");
+    }
+    let first_link = readme
+        .lines()
+        .find(|l| l.starts_with('[') && !l.starts_with("[!") && l.contains("](#"))
+        .expect("README navigation");
+    assert!(first_link.starts_with("[Trilogy](#the-ontology-trilogy)"));
+    let highlights = section(&readme, "\n## Highlights\n");
+    let rows = highlights.lines().filter(|l| l.starts_with("| **")).count();
+    assert!(rows >= 8, "README Highlights has only {rows} rows");
+    for limit in ["**Known limits.**", "held-out"] {
+        assert!(section(&readme, "\n## Benchmarks\n").contains(limit));
+    }
+}
+
 /// The badge row stays one line of static badges: no live CI status (it shows
 /// "failing" whenever a run breaks) and no benchmark number that can go stale.
 #[test]
@@ -472,9 +649,47 @@ fn readme_badges_fit_on_one_line() {
     }
 }
 
+/// The README header and the PRD goal say in one sentence which inputs Rust
+/// reads with zero model calls and that only facts found in the source stay,
+/// so neither reads as if every input went through a model.
+#[test]
+fn readme_and_prd_state_the_deterministic_first_positioning() {
+    let readme = read("README.md");
+    let header = readme
+        .split("<div align=\"center\">")
+        .nth(1)
+        .and_then(|s| s.split("</div>").next())
+        .expect("README centered header block");
+    let line = "Reads what it can with zero model calls, sends the rest to an LLM, \
+                and keeps only the facts it finds in the source.";
+    assert!(header.contains(line), "README header misses: {line}");
+    for fact in [
+        "provenance for every fact",
+        "stateless Rust microservice",
+        "video",
+    ] {
+        assert!(header.contains(fact), "README header lost: {fact}");
+    }
+
+    let prd = read("docs/prd/어떤-데이터든-간에-온톨로지로-만드는-엔진-만들기.md");
+    let goal = prd
+        .split("### 목표")
+        .nth(1)
+        .and_then(|s| s.lines().find(|l| l.starts_with("**")))
+        .expect("PRD goal sentence");
+    assert!(
+        goal.contains("모델 없이 읽을 수 있는 데이터는 Rust가 결정론적으로 읽고"),
+        "PRD goal misses the deterministic-first sentence: {goal}"
+    );
+    assert!(
+        !goal.contains("AI 모델을 활용해"),
+        "PRD goal still implies every input goes through an AI model: {goal}"
+    );
+}
+
 #[test]
 fn docs_describe_schema_driven_extraction_and_model_choice() {
-    let readme = read("README.md");
+    let readme = read("docs/schemas.md") + &read("docs/api.md");
     let skill = read("skills/ontology-anything/SKILL.md");
     for doc in [&readme, &skill] {
         for kind in ontology_engine::schema::ConstraintKind::NAMES {
@@ -488,8 +703,12 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
         }
         assert!(doc.contains("schema_violation"));
         assert!(doc.contains("--pin-models"));
+        // A declared `unit` converts values or holds them with rule `unit`.
+        assert!(doc.contains("rule `unit`") || doc.contains("rule: unit"));
+        assert!(doc.contains("`Weight (g)`") && doc.contains("`(단위: g)`"));
     }
-    assert!(readme.contains("### Your schema, your model"));
+    assert!(readme.contains("## Your schema, your model"));
+    assert!(read("README.md").contains("(docs/schemas.md)"));
     assert!(readme.contains("**schema-driven path**"));
     assert!(readme.contains("decisions_enabled = false"));
     assert!(readme.contains("OPENROUTER_DECISION_MODEL=off"));
@@ -508,7 +727,7 @@ fn docs_describe_schema_driven_extraction_and_model_choice() {
 }
 
 /// Every output format, listed so that adding an `OutputFormat` variant fails to compile
-/// here until the README's swap section and Highlights row name it too.
+/// here until the README's Outputs table and the swap guide name it too.
 fn every_output_format() -> [ontology_engine::schema::OutputFormat; 7] {
     use ontology_engine::schema::OutputFormat::*;
     let all = [
@@ -531,32 +750,22 @@ fn every_output_format() -> [ontology_engine::schema::OutputFormat; 7] {
 #[test]
 fn readme_sells_swappable_algorithms_and_formats() {
     let readme = read("README.md");
-    let section = |start: &str| -> String {
-        let rest = readme
-            .split(start)
-            .nth(1)
-            .unwrap_or_else(|| panic!("no {start}"));
-        rest.split("\n## ").next().unwrap().to_string()
-    };
-    assert!(readme.contains("[Swap](#swap-anything)"));
-    let swap = section("\n## Swap Anything\n");
-    let highlights = section("\n## Highlights\n");
-    let algo_row = highlights
-        .lines()
-        .find(|l| l.starts_with("| **Swap the algorithm**"))
-        .expect("Highlights row for swapping the algorithm");
-    let format_row = highlights
-        .lines()
-        .find(|l| l.starts_with("| **Swap the output format**"))
-        .expect("Highlights row for swapping the output format");
+    assert!(readme.contains("(docs/extending.md)"));
+    let swap = section(&read("docs/extending.md"), "\n## Swap Anything\n");
+    let readme_swap = section(&readme, "\n## Swap anything\n");
+    let format_row = section(&readme, "\n## Outputs\n");
+    let formats_doc = read("docs/output-formats.md");
 
     // The built-in count and the default stay true as versions ship.
     let builtin = StrategyRegistry::default().names().len();
     let count = format!("{builtin} built-in");
-    assert!(algo_row.contains(&count), "Highlights should say {count}");
+    assert!(
+        readme_swap.contains(&count),
+        "README Swap anything should say {count}"
+    );
     assert!(swap.contains(&count), "Swap Anything should say {count}");
     let d = default_strategy();
-    assert!(algo_row.contains(&format!("`{d}` default")));
+    assert!(readme_swap.contains(&format!("`{d}` by default")));
     assert!(swap.contains(&format!("{d} (default)")));
 
     for f in every_output_format() {
@@ -566,10 +775,10 @@ fn readme_sells_swappable_algorithms_and_formats() {
             "Swap Anything misses {name}"
         );
         assert!(
-            format_row.contains(&format!("-f {name}")),
-            "Highlights misses {name}"
+            format_row.contains(&format!("| `{name}` |")),
+            "README Outputs misses {name}"
         );
-        assert!(section("\n## Output Formats\n").contains(&format!("| `{name}` |")));
+        assert!(formats_doc.contains(&format!("| `{name}` |")));
     }
     for flag in ["--strategy ./my_algo.py", "-f json_ld", "default_strategy"] {
         assert!(swap.contains(flag), "Swap Anything misses {flag}");
@@ -578,6 +787,71 @@ fn readme_sells_swappable_algorithms_and_formats() {
     assert!(
         std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/swap_matrix.rs")).exists()
     );
+}
+
+/// The first screen shows that the input, the algorithm and the output format each swap,
+/// and the Swap anything table lists exactly the choices the code has and the flags and
+/// request keys that pick them.
+#[test]
+fn readme_shows_the_three_swappable_parts_and_only_real_choices() {
+    use ontology_engine::pipeline::verifier::VerifierRegistry;
+
+    let readme = read("README.md");
+    let hero = readme.split("\n## ").next().unwrap();
+    assert!(hero.contains("| 1 · Input | 2 · Algorithm | 3 · Output format |"));
+    let strategies = StrategyRegistry::default().names();
+    assert!(hero.contains(&format!("{} built in", strategies.len())));
+    assert!(hero.contains("| `--strategy` | `-f` |"));
+    assert!(hero.contains("[Swap](#swap-anything)"));
+
+    let swap = section(&readme, "\n## Swap anything\n");
+    let row = |part: &str| {
+        swap.lines()
+            .find(|l| l.starts_with(&format!("| **{part}** |")))
+            .unwrap_or_else(|| panic!("Swap anything has no {part} row"))
+            .to_string()
+    };
+    // Backticked names in the "What you can pick" column.
+    let picks = |row: &str| -> Vec<String> {
+        let cell = row.split('|').nth(2).unwrap();
+        cell.split('`')
+            .skip(1)
+            .step_by(2)
+            .map(String::from)
+            .collect()
+    };
+    assert!(row("Input").contains("(#inputs)"));
+
+    let algorithm = row("Algorithm");
+    for name in picks(&algorithm) {
+        assert!(strategies.contains(&name), "no built-in strategy {name}");
+    }
+    let mut formats = picks(&row("Output format"));
+    let mut want: Vec<String> = every_output_format()
+        .iter()
+        .map(|f| f.as_str().to_string())
+        .collect();
+    formats.sort();
+    want.sort();
+    assert_eq!(formats, want, "Swap anything lists other output formats");
+
+    for name in VerifierRegistry::default()
+        .list()
+        .into_iter()
+        .map(|v| v.name)
+    {
+        assert!(swap.contains(&format!("`{name}`")), "misses {name}");
+    }
+
+    // The request keys the table names are the ones a request is read with.
+    assert!(algorithm.contains("`\"extraction_strategy\"`"));
+    assert!(row("Output format").contains("`\"output_format\"`"));
+    let options: ExtractionOptions = serde_json::from_str(
+        r#"{"extraction_strategy": "grounded_v2", "output_format": "turtle"}"#,
+    )
+    .unwrap();
+    assert_eq!(options.extraction_strategy, "grounded_v2");
+    assert_eq!(options.output_format.as_str(), "turtle");
 }
 
 #[test]
@@ -606,19 +880,18 @@ fn readme_intro_leads_with_what_an_ontology_is_for() {
     );
 }
 
-/// The README's schema robustness table and the full table in
+/// The schema robustness table of `docs/benchmarks.md` and the full table in
 /// `docs/benchmark-results.md` quote `docs/schema-robustness.json`, the file
 /// `ontology_bench --schema-robustness --check --write-results` writes.
 #[test]
 fn docs_quote_the_recorded_schema_robustness_results() {
     let report: serde_json::Value =
         serde_json::from_str(&read("docs/schema-robustness.json")).expect("valid JSON");
-    let readme = read("README.md");
-    let section = readme
-        .split("### Seven Ways to Write the Schema")
-        .nth(1)
-        .and_then(|s| s.split("\n### ").next())
-        .expect("README.md has the schema robustness section");
+    let section = section(
+        &read("docs/benchmarks.md"),
+        "\n## Seven Ways to Write the Schema",
+    );
+    let section = section.as_str();
     let results = read("docs/benchmark-results.md");
     let full = results
         .split("## 0-schema.")
@@ -648,12 +921,14 @@ fn docs_quote_the_recorded_schema_robustness_results() {
                         l.starts_with(&format!("| `{id}` |"))
                     }
             })
-            .unwrap_or_else(|| panic!("README schema robustness table has no row for {id}"));
+            .unwrap_or_else(|| {
+                panic!("docs/benchmarks.md schema robustness table has no row for {id}")
+            });
         let cells: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
         assert_eq!(
             &cells[2..6],
             &[ent.as_str(), rel.as_str(), ufr.as_str(), breaks.as_str()],
-            "README row for {id} drifts from docs/schema-robustness.json"
+            "docs/benchmarks.md row for {id} drifts from docs/schema-robustness.json"
         );
         let full_line = full
             .lines()
@@ -675,7 +950,10 @@ fn docs_quote_the_recorded_schema_robustness_results() {
             "{:.1}%",
             s["worst_share_of_canonical"].as_f64().unwrap() * 100.0
         );
-        for (doc, text) in [("README.md", section), ("docs/benchmark-results.md", full)] {
+        for (doc, text) in [
+            ("docs/benchmarks.md", section),
+            ("docs/benchmark-results.md", full),
+        ] {
             assert!(
                 text.contains(&spread),
                 "{doc} lacks the {label} F1 spread {spread}"
@@ -688,21 +966,17 @@ fn docs_quote_the_recorded_schema_robustness_results() {
     }
 }
 
-/// The README's five-domain table quotes `docs/domain-bench.json` (the run
+/// The five-domain table of `docs/benchmarks.md` quotes `docs/domain-bench.json` (the run
 /// `tests/domain_bench.rs` replays) and the frozen `datasets/domains/baseline.json`.
 #[test]
 fn readme_quotes_the_recorded_domain_results() {
     let now: serde_json::Value = serde_json::from_str(&read("docs/domain-bench.json")).unwrap();
     let before: serde_json::Value =
         serde_json::from_str(&read("datasets/domains/baseline.json")).unwrap();
-    let readme = read("README.md");
-    let section = readme
-        .split("\n### Your Schema, Five Domains")
-        .nth(1)
-        .expect("README.md has the five-domain section")
-        .split("\n### ")
-        .next()
-        .unwrap();
+    let section = section(
+        &read("docs/benchmarks.md"),
+        "\n## Your Schema, Five Domains",
+    );
     let rows: Vec<Vec<String>> = section
         .lines()
         .filter(|l| l.starts_with("| ") && !l.starts_with("| Domain") && !l.starts_with("|---"))
@@ -719,10 +993,9 @@ fn readme_quotes_the_recorded_domain_results() {
     assert_eq!(domains.len(), 5);
     for d in domains {
         let title = d["title"].as_str().unwrap();
-        let row = rows
-            .iter()
-            .find(|r| r[0] == title)
-            .unwrap_or_else(|| panic!("README five-domain table has no row for {title}"));
+        let row = rows.iter().find(|r| r[0] == title).unwrap_or_else(|| {
+            panic!("docs/benchmarks.md five-domain table has no row for {title}")
+        });
         let b = before["domains"]
             .as_array()
             .unwrap()
@@ -752,4 +1025,83 @@ fn readme_quotes_the_recorded_domain_results() {
         mean[6],
         format!("{} (before {})", pct(&now["ufr"]), pct(&before["ufr"]))
     );
+}
+
+#[test]
+fn docs_say_truncated_files_keep_their_complete_start() {
+    let readme = read("docs/inputs.md");
+    let skill = read("skills/ontology-anything/SKILL.md");
+    let main = read("src/main.rs");
+    assert!(main.contains("reject_damaged: bool"), "the CLI flag moved");
+    for (name, doc) in [("docs/inputs.md", &readme), ("SKILL.md", &skill)] {
+        assert!(
+            doc.contains("read up to its last complete record"),
+            "{name} does not say a truncated file keeps its complete start"
+        );
+        assert!(
+            doc.contains("--reject-damaged"),
+            "{name} misses --reject-damaged"
+        );
+        assert!(
+            doc.contains("\"reject_damaged\": true"),
+            "{name} misses the HTTP/gRPC option"
+        );
+    }
+    assert!(
+        ExtractionOptions::parse(r#"{"reject_damaged": true}"#)
+            .unwrap()
+            .reject_damaged
+    );
+}
+
+/// The "Text tables" row of `docs/inputs.md` names every text table shape the reader knows, by
+/// the name `meta.warnings` uses, so neither can change without the other.
+#[test]
+fn readme_lists_every_text_table_shape() {
+    use ontology_engine::pipeline::grounded_v2::structured::text_tables::TextTableKind;
+    let readme = read("docs/inputs.md");
+    let row = readme
+        .lines()
+        .find(|l| l.starts_with("| Text tables |"))
+        .expect("docs/inputs.md has a `Text tables` row");
+    for k in TextTableKind::ALL {
+        assert!(
+            row.contains(k.label()),
+            "docs/inputs.md Text tables row misses `{}`",
+            k.label()
+        );
+    }
+    let skill = read("skills/ontology-anything/SKILL.md");
+    assert!(skill.contains("mysql>") && skill.contains("psql") && skill.contains("fixed-width"));
+}
+
+/// The server's model-free path is documented where service users read: the README's
+/// "Run it as a service" section, `docs/api.md` and the agent skill all name the `offline`
+/// provider and the opt-in that sends tables to the model.
+#[test]
+fn docs_describe_the_server_offline_provider_and_deterministic_first() {
+    let service = section(&read("README.md"), "\n### Run it as a service");
+    let api = section(&read("docs/api.md"), "\n## Run it as a service");
+    let skill = read("skills/ontology-anything/SKILL.md");
+    for (name, doc) in [
+        ("README service section", service.as_str()),
+        ("docs/api.md service section", api.as_str()),
+        ("SKILL.md", skill.as_str()),
+    ] {
+        assert!(
+            doc.contains(r#""provider": {"name": "offline"}"#),
+            "{name} does not name the offline provider"
+        );
+        assert!(
+            doc.contains("read_tables_with_model"),
+            "{name} does not name read_tables_with_model"
+        );
+    }
+    assert!(skill.contains("--read-tables-with-model"));
+    // `offline` is a registered provider, so the example config may pick it.
+    let mut example: ontology_engine::config::EngineConfig =
+        toml::from_str(&read("config.example.toml")).unwrap();
+    example.provider.default_provider = "offline".into();
+    let engine = ontology_engine::api::OntologyEngine::new(example).unwrap();
+    assert_eq!(engine.providers.read().unwrap().default_name(), "offline");
 }

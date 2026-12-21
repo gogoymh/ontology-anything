@@ -547,7 +547,14 @@ impl DocArena {
     ) -> usize {
         ctx.metrics.record_evidence_verified();
         let ty_id = self.ent_types.intern(ty);
-        let key = (ty_id, verify::normalize(&name));
+        let mut identity = verify::normalize(&name);
+        if props
+            .iter()
+            .any(|(k, _)| k == "recorded_at" || k == "superseded_at")
+        {
+            identity.push_str(&serde_json::to_string(&props).expect("string properties"));
+        }
+        let key = (ty_id, identity);
         if let Some(&ci) = self.ent_index.get(&key) {
             let c = &mut self.ents[ci];
             let (cur, new) = (c.name.chars().count(), name.chars().count());
@@ -622,6 +629,8 @@ struct Ledger {
     cache_hits: u64,
     cache_misses: u64,
     model_used: Option<String>,
+    /// `meta.warnings`: what was left out of the input and why.
+    warnings: Vec<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -775,7 +784,7 @@ fn provenance_for(
         start_ms: loc.start_ms,
         end_ms: loc.end_ms,
         evidence: Some(cu.units[unit].text.clone()),
-        bbox: loc.bbox,
+        bbox: loc.bbox.map(Box::new),
         verified: Some(true),
         doc: Default::default(),
     }
@@ -1079,9 +1088,9 @@ impl GroundedV3Strategy {
             .iter()
             .map(|t| {
                 if self.cfg.v12_structured_headers {
-                    structured::deterministic_mapping_v12(&t.headers, schema)
+                    structured::deterministic_mapping_v12_table(t, schema)
                 } else {
-                    structured::deterministic_mapping(&t.headers, schema)
+                    structured::deterministic_mapping_table(t, schema)
                 }
             })
             .collect();
@@ -1138,6 +1147,17 @@ impl GroundedV3Strategy {
                 }
             };
             structured::apply_mapping_answer(&mut mappings, schema, &answer);
+        }
+        // Columns the rules and the model left open, and types no column names.
+        {
+            let mut led = ledger.lock().unwrap();
+            for (t, m) in parsed.tables.iter().zip(&mappings) {
+                for w in structured::mapping_warnings(&ctx.filename, t, m, schema) {
+                    if !led.warnings.contains(&w) {
+                        led.warnings.push(w);
+                    }
+                }
+            }
         }
 
         let mut slot: Vec<usize> = Vec::new();
@@ -3114,11 +3134,18 @@ impl GroundedV3Strategy {
             }
         }
         let meta = ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
+            schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             source_blake3: Default::default(),
             source_tags: Default::default(),
             verifier: Default::default(),
             partial: false,
-            warnings: Vec::new(),
+            warnings: led.warnings.clone(),
             input_modality: input.modality,
             schema_mode: mode,
             extraction_strategy: self.name().to_string(),
@@ -3170,7 +3197,7 @@ impl GroundedV3Strategy {
                 })
             })
             .collect();
-        let source = SourceMetadata { blake3: Default::default(), tags: Default::default(),
+        let source = SourceMetadata { original: None, blake3: Default::default(), tags: Default::default(),
             title: options.source_title.clone().unwrap_or_else(|| ctx.filename.clone()),
             kind: input.modality.as_str().to_string(),
             uri: options.source_uri.clone(),
@@ -3238,6 +3265,7 @@ fn resolve_arena(
             prov.push(e.prov.into_prov());
             prov.extend(e.more_prov.into_iter().map(FastProv::into_prov));
             entities.push(Entity {
+                typed_by_source: e.route == Route::Deterministic,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -3261,6 +3289,7 @@ fn resolve_arena(
             prov.push(r.prov.into_prov());
             prov.extend(r.more_prov.into_iter().map(FastProv::into_prov));
             relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -3408,6 +3437,7 @@ fn resolve_arena(
                         }
                     }
                     relations.push(Relation {
+                        roles: Default::default(),
                         lineage: Default::default(),
                         status: None,
                         retracted_reason: None,
@@ -3472,6 +3502,9 @@ fn resolve_arena(
         props.insert("name".to_string(), Value::String(canonical));
         prov.shrink_to_fit();
         entities.push(Entity {
+            typed_by_source: members
+                .iter()
+                .any(|&i| arena.ents[i].route == Route::Deterministic),
             lineage: Default::default(),
             status: None,
             retracted_reason: None,

@@ -181,8 +181,11 @@ mod tests {
             same_as: vec![],
             subclass_of: None,
             disjoint_with: Vec::new(),
+            partition_key: Vec::new(),
             implied_name: false,
             related_synonyms: Vec::new(),
+            broad_synonyms: Vec::new(),
+            narrow_synonyms: Vec::new(),
             label: None,
         }
     }
@@ -198,6 +201,8 @@ mod tests {
             et("Company", Some("https://example.org/Firm")),
         ];
         s.relation_types = vec![RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             name: "WORKS_FOR".into(),
             description: None,
             source: "Person".into(),
@@ -212,6 +217,7 @@ mod tests {
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         }];
         assert_eq!(link_iris(&mut s), 4);
         let iri = |i: usize| s.entity_types[i].iri.clone();

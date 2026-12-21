@@ -332,6 +332,13 @@ impl GroundedV17Strategy {
     ) -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -351,6 +358,7 @@ impl GroundedV17Strategy {
                 route: Some(Route::Small.as_str().to_string()),
             },
             source: SourceMetadata {
+                original: None,
                 blake3: Default::default(),
                 tags: Default::default(),
                 title: options
@@ -944,6 +952,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -1263,6 +1272,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -1378,13 +1388,16 @@ impl GroundedV17Strategy {
                         let p_best = probs.get(best).copied().unwrap_or(0.0);
                         if p_best >= self.cfg.ko_loc_org_reclass {
                             ir_a.entities[ai].entity_type = best.to_string();
+                            ir_a.entities[ai].typed_by_source = false;
                             if let Some(&bi) = conflict_map.get(&ai) {
                                 ir_b.entities[bi].entity_type = best.to_string();
+                                ir_b.entities[bi].typed_by_source = false;
                             }
                             let nm = norm_name(&entity_name(&ir_a.entities[ai]));
                             for ec in &mut ir_c.entities {
                                 if norm_name(&entity_name(ec)) == nm {
                                     ec.entity_type = best.to_string();
+                                    ec.typed_by_source = false;
                                 }
                             }
                         }
@@ -1933,6 +1946,7 @@ impl GroundedV17Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             fused_relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,

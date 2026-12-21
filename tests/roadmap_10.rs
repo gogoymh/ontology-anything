@@ -71,6 +71,7 @@ fn mk_ent(id: &str, ty: &str, name: &str, extra: serde_json::Value, ev: &str) ->
     p.evidence = Some(ev.into());
     p.verified = Some(true);
     Entity {
+        typed_by_source: false,
         id: id.into(),
         entity_type: ty.into(),
         properties: props,
@@ -102,6 +103,7 @@ fn mk_rel(
     p.evidence = Some(ev.into());
     p.verified = Some(verified);
     Relation {
+        roles: Default::default(),
         id: id.into(),
         relation_type: ty.into(),
         source_id: src.into(),
@@ -118,6 +120,13 @@ fn mk_rel(
 fn mk_ir(schema: OntologySchema, entities: Vec<Entity>, relations: Vec<Relation>) -> OntologyIR {
     OntologyIR {
         meta: ExtractionMeta {
+            source_encoding: None,
+            source_encoding_method: None,
+            entity_typing: None,
+            schema_derived_from: None,
+            schema_not_exported: None,
+            schema_contradictions: Vec::new(),
+            property_rule_added: Vec::new(),
             input_modality: Modality::Text,
             schema_mode: SchemaMode::Strict,
             extraction_strategy: "test".into(),
@@ -1188,6 +1197,8 @@ async fn roadmap_strategies_composable_pipeline_and_ten_x_scorecard() {
     }))
     .unwrap();
     let input = PreprocessedInput {
+        columns: None,
+        table_name: None,
         modality: Modality::Text,
         detected_mime: "text/plain".into(),
         chunks: vec![MultimodalChunk {

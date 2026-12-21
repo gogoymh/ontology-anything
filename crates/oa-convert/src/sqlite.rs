@@ -3,10 +3,10 @@
 //! types, and turns tables, rows and declared foreign keys into a grounded [`Graph`]
 //! with zero C dependencies and zero model calls.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use serde_json::Value;
-use tracing::{debug, info};
+use tracing::info;
 
 use crate::graph::{clip_chars, Graph};
 use crate::Locator;
@@ -14,8 +14,8 @@ use crate::Locator;
 pub const SQLITE_MAGIC: &[u8; 16] = b"SQLite format 3\0";
 pub const SQLITE_MIME: &str = "application/vnd.sqlite3";
 
-const MAX_ROWS_PER_TABLE: usize = 10_000;
-const MAX_TOTAL_ROWS: usize = 50_000;
+pub(crate) const MAX_ROWS_PER_TABLE: usize = 10_000;
+pub(crate) const MAX_TOTAL_ROWS: usize = 50_000;
 const MAX_PAYLOAD_BYTES: usize = 4 << 20;
 const MAX_BTREE_DEPTH: usize = 64;
 
@@ -83,30 +83,35 @@ fn read_varint(buf: &[u8]) -> Option<(u64, usize)> {
 }
 
 #[derive(Debug, Clone)]
-enum SqlVal {
+pub(crate) enum SqlVal {
     Null,
     Int(i64),
     Float(f64),
+    Bool(bool),
     Text(String),
     Blob(usize),
+    Binary(Vec<u8>),
 }
 
 impl SqlVal {
-    fn as_str_lossy(&self) -> Option<String> {
+    pub(crate) fn as_str_lossy(&self) -> Option<String> {
         match self {
-            SqlVal::Null | SqlVal::Blob(_) => None,
+            SqlVal::Null | SqlVal::Blob(_) | SqlVal::Binary(_) => None,
             SqlVal::Int(i) => Some(i.to_string()),
+            SqlVal::Bool(b) => Some(b.to_string()),
             SqlVal::Float(f) => Some(f.to_string()),
             SqlVal::Text(s) => Some(s.clone()),
         }
     }
 
-    fn to_json(&self) -> Option<Value> {
+    pub(crate) fn to_json(&self) -> Option<Value> {
         match self {
             SqlVal::Null => None,
             SqlVal::Int(i) => Some(Value::from(*i)),
+            SqlVal::Bool(b) => Some(Value::from(*b)),
             SqlVal::Float(f) => serde_json::Number::from_f64(*f).map(Value::Number),
             SqlVal::Text(s) => Some(Value::from(clip_chars(s, 500))),
+            SqlVal::Binary(b) => Some(Value::from(format!("<blob {} bytes>", b.len()))),
             SqlVal::Blob(n) => Some(Value::from(format!("<blob {n} bytes>"))),
         }
     }
@@ -205,9 +210,9 @@ fn decode_record(payload: &[u8], encoding: u32) -> Option<Vec<SqlVal>> {
             10 | 11 => SqlVal::Null,
             n if n >= 12 && n % 2 == 0 => {
                 let len = usize::try_from((n - 12) / 2).ok()?;
-                payload.get(dpos..dpos.checked_add(len)?)?;
+                let bytes = payload.get(dpos..dpos.checked_add(len)?)?;
                 dpos += len;
-                SqlVal::Blob(len)
+                SqlVal::Binary(bytes.to_vec())
             }
             n => {
                 let len = usize::try_from((n - 13) / 2).ok()?;
@@ -227,12 +232,17 @@ fn read_cell_payload(
     page: &[u8],
     payload_off: usize,
     payload_size: usize,
+    index: bool,
 ) -> Option<Vec<u8>> {
     if payload_size > MAX_PAYLOAD_BYTES {
         return None;
     }
     let u = hdr.usable_size;
-    let x = u - 35;
+    let x = if index {
+        ((u - 12) * 64 / 255) - 23
+    } else {
+        u - 35
+    };
     let m = ((u - 12) * 32 / 255) - 23;
     let local = if payload_size <= x {
         payload_size
@@ -271,108 +281,95 @@ fn walk_table_btree(
     data: &[u8],
     hdr: &Header,
     page_no: u32,
+    index: bool,
     depth: usize,
     visited: &mut HashSet<u32>,
     limit: usize,
     out: &mut Vec<(i64, Vec<SqlVal>)>,
-    truncated: &mut bool,
+    incomplete: &mut bool,
 ) {
     if depth >= MAX_BTREE_DEPTH || !visited.insert(page_no) || out.len() >= limit {
-        if out.len() >= limit {
-            *truncated = true;
-        }
+        *incomplete = true;
         return;
     }
     let Some(page) = hdr.page(data, page_no) else {
+        *incomplete = true;
         return;
     };
-    let h_off = if page_no == 1 { 100 } else { 0 };
-    if h_off + 8 > page.len() {
-        return;
-    }
-    let ptype = page[h_off];
-    let cell_count = u16::from_be_bytes([page[h_off + 3], page[h_off + 4]]) as usize;
-    match ptype {
-        0x0d => {
-            // Leaf table B-tree page.
-            let ptrs_start = h_off + 8;
-            for i in 0..cell_count {
-                if out.len() >= limit {
-                    *truncated = true;
-                    return;
-                }
-                let p = ptrs_start + i * 2;
-                if p + 2 > page.len() {
-                    break;
-                }
-                let cell_off = u16::from_be_bytes([page[p], page[p + 1]]) as usize;
-                let Some(slice) = page.get(cell_off..) else {
-                    continue;
-                };
-                let Some((psize_u64, n1)) = read_varint(slice) else {
-                    continue;
-                };
-                let Some((rowid_u64, n2)) = read_varint(&slice[n1..]) else {
-                    continue;
-                };
-                let Ok(psize) = usize::try_from(psize_u64) else {
-                    continue;
-                };
-                if let Some(payload) = read_cell_payload(data, hdr, page, cell_off + n1 + n2, psize)
-                {
-                    if let Some(vals) = decode_record(&payload, hdr.encoding) {
-                        out.push((rowid_u64 as i64, vals));
-                    }
-                }
-            }
+    let page = &page[..hdr.usable_size];
+    let h = if page_no == 1 { 100 } else { 0 };
+    let interior = match (index, page[h]) {
+        (true, 2) | (false, 5) => true,
+        (true, 10) | (false, 13) => false,
+        _ => {
+            *incomplete = true;
+            return;
         }
-        0x05 => {
-            // Interior table B-tree page.
-            if h_off + 12 > page.len() {
-                return;
+    };
+    let count = u16::from_be_bytes([page[h + 3], page[h + 4]]) as usize;
+    let pointers = h + if interior { 12 } else { 8 };
+    for i in 0..count {
+        if out.len() >= limit {
+            *incomplete = true;
+            return;
+        }
+        let mut read = || -> Option<()> {
+            let pos = pointers + i * 2;
+            let mut off = u16::from_be_bytes(page.get(pos..pos + 2)?.try_into().ok()?) as usize;
+            if off < pointers + 2 * count {
+                return None;
             }
-            let right_most = u32::from_be_bytes([
-                page[h_off + 8],
-                page[h_off + 9],
-                page[h_off + 10],
-                page[h_off + 11],
-            ]);
-            let ptrs_start = h_off + 12;
-            for i in 0..cell_count {
-                if out.len() >= limit {
-                    *truncated = true;
-                    return;
-                }
-                let p = ptrs_start + i * 2;
-                if p + 2 > page.len() {
-                    break;
-                }
-                let cell_off = u16::from_be_bytes([page[p], page[p + 1]]) as usize;
-                if cell_off + 4 > page.len() {
-                    continue;
-                }
-                let child = u32::from_be_bytes([
-                    page[cell_off],
-                    page[cell_off + 1],
-                    page[cell_off + 2],
-                    page[cell_off + 3],
-                ]);
-                walk_table_btree(data, hdr, child, depth + 1, visited, limit, out, truncated);
-            }
-            if out.len() < limit {
+            if interior {
+                let child = u32::from_be_bytes(page.get(off..off + 4)?.try_into().ok()?);
                 walk_table_btree(
                     data,
                     hdr,
-                    right_most,
+                    child,
+                    index,
                     depth + 1,
                     visited,
                     limit,
                     out,
-                    truncated,
+                    incomplete,
                 );
+                if !index {
+                    return Some(());
+                }
+                off += 4;
             }
+            if out.len() >= limit {
+                return None;
+            }
+            let (size, n) = read_varint(page.get(off..)?)?;
+            off += n;
+            let rowid = if index {
+                0
+            } else {
+                let (id, n) = read_varint(page.get(off..)?)?;
+                off += n;
+                id as i64
+            };
+            let payload = read_cell_payload(data, hdr, page, off, size.try_into().ok()?, index)?;
+            out.push((rowid, decode_record(&payload, hdr.encoding)?));
+            Some(())
+        };
+        if read().is_none() {
+            *incomplete = true;
         }
-        _ => debug!(page_no, ptype, "non-table sqlite page skipped"),
+    }
+    if interior {
+        let child = u32::from_be_bytes(page[h + 8..h + 12].try_into().unwrap());
+        walk_table_btree(
+            data,
+            hdr,
+            child,
+            index,
+            depth + 1,
+            visited,
+            limit,
+            out,
+            incomplete,
+        );
     }
 }
 
@@ -382,9 +379,9 @@ fn walk_table_btree(
 
 #[derive(Debug, Clone)]
 pub(crate) struct ForeignKey {
-    pub col: String,
+    pub cols: Vec<String>,
     pub ref_table: String,
-    pub ref_col: Option<String>,
+    pub ref_cols: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone)]
@@ -392,11 +389,13 @@ pub(crate) struct TableDef {
     pub name: String,
     pub cols: Vec<String>,
     pub pk_cols: Vec<String>,
+    pub without_rowid: bool,
+    pub collated: Vec<String>,
     pub rowid_alias: Option<usize>,
     pub fks: Vec<ForeignKey>,
 }
 
-fn unquote_ident(s: &str) -> String {
+pub(crate) fn unquote_ident(s: &str) -> String {
     let t = s.trim();
     if t.len() >= 2
         && ((t.starts_with('"') && t.ends_with('"'))
@@ -410,7 +409,7 @@ fn unquote_ident(s: &str) -> String {
 }
 
 /// Splits top-level comma-separated clauses inside `(...)`, respecting nested parens and quotes.
-fn split_top_level_commas(s: &str) -> Vec<String> {
+pub(crate) fn split_top_level_commas(s: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut cur = String::new();
     let mut depth = 0usize;
@@ -431,6 +430,10 @@ fn split_top_level_commas(s: &str) -> Vec<String> {
         match c {
             '\'' | '"' | '`' => {
                 quote = Some(c);
+                cur.push(c);
+            }
+            '[' => {
+                quote = Some(']');
                 cur.push(c);
             }
             '(' => {
@@ -463,23 +466,28 @@ fn split_top_level_commas(s: &str) -> Vec<String> {
 }
 
 /// Parses `REFERENCES target [(col)]` inside a clause.
-fn parse_references(clause: &str) -> Option<(String, Option<String>)> {
+fn parse_references(clause: &str) -> Option<(String, Option<Vec<String>>)> {
     let upper = clause.to_ascii_uppercase();
     let idx = upper.find("REFERENCES")?;
     let after = clause[idx + "REFERENCES".len()..].trim_start();
-    let (table_tok, rest) = take_ident(after)?;
+    let (mut table_tok, mut rest) = take_ident(after)?;
+    // `schema.table`: the last part names the table.
+    while let Some(next) = rest.strip_prefix('.') {
+        let Some((t, r)) = take_ident(next) else {
+            break;
+        };
+        (table_tok, rest) = (t, r);
+    }
     let rest = rest.trim_start();
-    let ref_col = if let Some(r) = rest.strip_prefix('(') {
-        let close = r.find(')')?;
-        let first = r[..close].split(',').next()?.trim();
-        Some(unquote_ident(first))
+    let ref_col = if rest.starts_with('(') {
+        Some(paren_idents(rest))
     } else {
         None
     };
     Some((unquote_ident(table_tok), ref_col))
 }
 
-fn take_ident(s: &str) -> Option<(&str, &str)> {
+pub(crate) fn take_ident(s: &str) -> Option<(&str, &str)> {
     let s = s.trim_start();
     if s.is_empty() {
         return None;
@@ -496,79 +504,164 @@ fn take_ident(s: &str) -> Option<(&str, &str)> {
     (end > 0).then_some((&s[..end], &s[end..]))
 }
 
+/// A table-level constraint, as written in `CREATE TABLE` or `ALTER TABLE ... ADD`.
+pub(crate) enum Constraint {
+    ForeignKey(ForeignKey),
+    PrimaryKey(Vec<String>),
+    /// `UNIQUE`, `CHECK`, `EXCLUDE`, a MySQL `KEY`/`INDEX`: nothing rows link by.
+    Other,
+}
+
+/// `rest` after the case-insensitive word `word` and the blanks after it.
+pub(crate) fn strip_word<'a>(s: &'a str, word: &str) -> Option<&'a str> {
+    let head = s.get(..word.len())?;
+    let rest = &s[word.len()..];
+    (head.eq_ignore_ascii_case(word)
+        && rest
+            .chars()
+            .next()
+            .is_none_or(|c| c.is_whitespace() || c == '(' || c == '`' || c == '"'))
+    .then(|| rest.trim_start())
+}
+
+/// The identifiers inside the first `( ... )` of `s`.
+fn paren_idents(s: &str) -> Vec<String> {
+    let Some(p1) = s.find('(') else {
+        return Vec::new();
+    };
+    let Some(p2) = closing_paren(s, p1) else {
+        return Vec::new();
+    };
+    split_top_level_commas(&s[p1 + 1..p2])
+        .iter()
+        .filter_map(|c| take_ident(c).map(|(id, _)| unquote_ident(id)))
+        .collect()
+}
+
+/// Reads one table-level constraint; `None` when `item` is a column definition.
+pub(crate) fn parse_table_constraint(item: &str) -> Option<Constraint> {
+    let named = strip_word(item, "CONSTRAINT");
+    let body = named
+        .map(|after| {
+            take_ident(after)
+                .map(|(_, r)| r.trim_start())
+                .unwrap_or(after)
+        })
+        .unwrap_or(item);
+    if let Some(rest) = strip_word(body, "FOREIGN").and_then(|r| strip_word(r, "KEY")) {
+        let cols = paren_idents(rest);
+        let fk = (!cols.is_empty()).then_some(cols).and_then(|cols| {
+            let close = closing_paren(rest, rest.find('(')?)?;
+            let (ref_table, ref_col) = parse_references(&rest[close + 1..])?;
+            Some(ForeignKey {
+                cols,
+                ref_table,
+                ref_cols: ref_col,
+            })
+        });
+        return Some(fk.map_or(Constraint::Other, Constraint::ForeignKey));
+    }
+    if let Some(rest) = strip_word(body, "PRIMARY").and_then(|r| strip_word(r, "KEY")) {
+        return Some(Constraint::PrimaryKey(paren_idents(rest)));
+    }
+    if ["UNIQUE", "CHECK", "EXCLUDE"]
+        .iter()
+        .any(|w| strip_word(body, w).is_some())
+    {
+        return Some(Constraint::Other);
+    }
+    // MySQL indexes: `KEY idx (a)`, `INDEX (a)`, `FULLTEXT KEY ft (b)`; a column named
+    // `key` has a type after it (`key varchar(10)`), never a blank and then `(`.
+    for w in ["KEY", "INDEX", "FULLTEXT", "SPATIAL"] {
+        if let Some(rest) = strip_word(body, w) {
+            let rest = strip_word(rest, "KEY")
+                .or_else(|| strip_word(rest, "INDEX"))
+                .unwrap_or(rest);
+            let index = rest.starts_with(['(', '`', '"'])
+                || take_ident(rest).is_some_and(|(_, r)| {
+                    r.starts_with(char::is_whitespace) && r.trim_start().starts_with('(')
+                });
+            if index {
+                return Some(Constraint::Other);
+            }
+        }
+    }
+    named.map(|_| Constraint::Other)
+}
+
+/// The byte index of the `)` that closes the `(` at `open`, skipping quoted text.
+pub(crate) fn closing_paren(s: &str, open: usize) -> Option<usize> {
+    let mut depth = 0usize;
+    let mut quote: Option<u8> = None;
+    for (i, &c) in s.as_bytes().iter().enumerate().skip(open) {
+        if let Some(q) = quote {
+            if c == q {
+                quote = None;
+            }
+            continue;
+        }
+        match c {
+            b'[' => quote = Some(b']'),
+            b'\'' | b'"' | b'`' => quote = Some(c),
+            b'(' => depth += 1,
+            b')' => {
+                depth = depth.checked_sub(1)?;
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
 pub(crate) fn parse_create_table(name: &str, sql: &str) -> TableDef {
+    let mut integer_alias_candidates = Vec::new();
     let mut def = TableDef {
         name: name.to_string(),
         cols: Vec::new(),
         pk_cols: Vec::new(),
+        without_rowid: false,
+        collated: Vec::new(),
         rowid_alias: None,
         fks: Vec::new(),
     };
     let Some(open) = sql.find('(') else {
         return def;
     };
-    let Some(close) = sql.rfind(')') else {
+    // The body ends at its own `)`: a `PARTITION BY RANGE (...)` or MySQL partition list
+    // after it holds no columns.
+    let Some(close) = closing_paren(sql, open) else {
         return def;
     };
-    if close <= open {
-        return def;
-    }
     let tail_upper = sql[close + 1..].to_ascii_uppercase();
-    let without_rowid = tail_upper.contains("WITHOUT ROWID");
+    let without_rowid = tail_upper
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .contains("WITHOUT ROWID");
+    def.without_rowid = without_rowid;
     let body = &sql[open + 1..close];
     for raw_item in split_top_level_commas(body) {
         let item = raw_item.trim();
         if item.is_empty() {
             continue;
         }
-        let upper = item.to_ascii_uppercase();
-        // Table-level constraints: CONSTRAINT <name> ... / PRIMARY KEY / FOREIGN KEY / UNIQUE / CHECK
-        let constraint_body = if upper.starts_with("CONSTRAINT ") {
-            let after = item["CONSTRAINT ".len()..].trim_start();
-            take_ident(after)
-                .map(|(_, r)| r.trim_start())
-                .unwrap_or(item)
-        } else {
-            item
-        };
-        let c_upper = constraint_body.to_ascii_uppercase();
-        if c_upper.starts_with("FOREIGN KEY") {
-            if let Some(p1) = constraint_body.find('(') {
-                if let Some(p2) = constraint_body[p1 + 1..].find(')') {
-                    let fk_col = constraint_body[p1 + 1..p1 + 1 + p2]
-                        .split(',')
-                        .next()
-                        .map(unquote_ident)
-                        .unwrap_or_default();
-                    if !fk_col.is_empty() {
-                        if let Some((ref_table, ref_col)) =
-                            parse_references(&constraint_body[p1 + 1 + p2 + 1..])
-                        {
-                            def.fks.push(ForeignKey {
-                                col: fk_col,
-                                ref_table,
-                                ref_col,
-                            });
-                        }
-                    }
-                }
+        match parse_table_constraint(item) {
+            Some(Constraint::ForeignKey(fk)) => {
+                def.fks.push(fk);
+                continue;
             }
-            continue;
-        }
-        if c_upper.starts_with("PRIMARY KEY") {
-            if let Some(p1) = constraint_body.find('(') {
-                if let Some(p2) = constraint_body[p1 + 1..].find(')') {
-                    for c in constraint_body[p1 + 1..p1 + 1 + p2].split(',') {
-                        if let Some((id, _)) = take_ident(c) {
-                            def.pk_cols.push(unquote_ident(id));
-                        }
-                    }
+            Some(Constraint::PrimaryKey(cols)) => {
+                if item.to_ascii_uppercase().contains("COLLATE") {
+                    def.collated.extend(cols.iter().cloned());
                 }
+                def.pk_cols.extend(cols);
+                continue;
             }
-            continue;
-        }
-        if c_upper.starts_with("UNIQUE") || c_upper.starts_with("CHECK") {
-            continue;
+            Some(Constraint::Other) => continue,
+            None => {}
         }
         // Column definition.
         let Some((col_tok, rest)) = take_ident(item) else {
@@ -578,21 +671,29 @@ pub(crate) fn parse_create_table(name: &str, sql: &str) -> TableDef {
         let col_idx = def.cols.len();
         def.cols.push(col_name.clone());
         let rest_upper = rest.to_ascii_uppercase();
+        if rest_upper.contains("COLLATE") {
+            def.collated.push(col_name.clone());
+        }
+        if rest_upper.split_whitespace().next() == Some("INTEGER")
+            && !rest_upper.contains("PRIMARY KEY DESC")
+        {
+            integer_alias_candidates.push(col_idx);
+        }
         if rest_upper.contains("PRIMARY KEY") {
             def.pk_cols.push(col_name.clone());
-            // In SQLite, `INTEGER PRIMARY KEY` (exact type INTEGER, not INT) aliases rowid.
-            let first_type = rest_upper.split_whitespace().next().unwrap_or("");
-            if first_type == "INTEGER" && !without_rowid && !rest_upper.contains("DESC") {
-                def.rowid_alias = Some(col_idx);
-            }
         }
         if let Some((ref_table, ref_col)) = parse_references(rest) {
             def.fks.push(ForeignKey {
-                col: col_name,
+                cols: vec![col_name],
                 ref_table,
-                ref_col,
+                ref_cols: ref_col,
             });
         }
+    }
+    if !without_rowid && def.pk_cols.len() == 1 {
+        def.rowid_alias = integer_alias_candidates
+            .into_iter()
+            .find(|&i| def.cols[i].eq_ignore_ascii_case(&def.pk_cols[0]));
     }
     def
 }
@@ -601,113 +702,19 @@ pub(crate) fn parse_create_table(name: &str, sql: &str) -> TableDef {
 // Naming & graph building
 // ---------------------------------------------------------------------------------------
 
-/// Singular, lower-case form of an English plural (`categories` -> `category`).
-pub fn singularize(word: &str) -> String {
-    let w = word.to_ascii_lowercase();
-    match w.as_str() {
-        "people" => return "person".to_string(),
-        "children" => return "child".to_string(),
-        "men" => return "man".to_string(),
-        "women" => return "woman".to_string(),
-        "status" | "news" | "series" | "species" | "analysis" => return w,
-        _ => {}
-    }
-    if w.len() > 4 && w.ends_with("ies") {
-        format!("{}y", &w[..w.len() - 3])
-    } else if w.len() > 4
-        && (w.ends_with("ches")
-            || w.ends_with("shes")
-            || w.ends_with("xes")
-            || w.ends_with("zes")
-            || w.ends_with("sses"))
-    {
-        w[..w.len() - 2].to_string()
-    } else if w.len() > 2 && w.ends_with('s') && !w.ends_with("ss") && !w.ends_with("us") {
-        w[..w.len() - 1].to_string()
-    } else {
-        w
-    }
-}
+pub use oa_names::{fk_relation_name, singularize, table_entity_type, ROW_NAME_COLUMNS};
 
-/// `order_items` -> `OrderItem`, `customers` -> `Customer`.
-pub fn table_entity_type(table: &str) -> String {
-    let parts: Vec<&str> = table
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|p| !p.is_empty())
-        .collect();
-    if parts.is_empty() {
-        return "Record".to_string();
-    }
-    let last = parts.len() - 1;
-    let mut out = String::new();
-    for (i, p) in parts.iter().enumerate() {
-        let word = if i == last {
-            singularize(p)
-        } else {
-            p.to_ascii_lowercase()
-        };
-        let mut chars = word.chars();
-        if let Some(first) = chars.next() {
-            out.extend(first.to_uppercase());
-            out.push_str(chars.as_str());
-        }
-    }
-    out
-}
+/// Name columns in other languages, tried after [`ROW_NAME_COLUMNS`] when naming a row.
+const LOCAL_NAME_COLUMNS: &[&str] = &["이름", "성명", "名前", "氏名", "姓名", "名称", "nombre"];
 
-/// `customer_id` -> `HAS_CUSTOMER`, `author_id` -> `HAS_AUTHOR`, `org` -> `ORG`.
-pub fn fk_relation_name(fk_col: &str, target_table: &str) -> String {
-    let lower = fk_col.to_ascii_lowercase();
-    let stem = lower
-        .strip_suffix("_id")
-        .or_else(|| lower.strip_suffix("id").filter(|s| s.len() >= 3))
-        .unwrap_or(&lower);
-    let base = if stem.is_empty() || stem == "id" {
-        singularize(target_table)
-    } else {
-        stem.to_string()
-    };
-    let clean: String = base
-        .chars()
-        .map(|c| {
-            if c.is_ascii_alphanumeric() {
-                c.to_ascii_uppercase()
-            } else {
-                '_'
-            }
-        })
-        .collect();
-    let clean = clean.trim_matches('_');
-    if clean.is_empty() {
-        "REFERENCES".to_string()
-    } else {
-        format!("HAS_{clean}")
-    }
-}
-
-/// Column names that hold a row's display name, best first.
-pub const ROW_NAME_COLUMNS: &[&str] = &[
-    "name",
-    "full_name",
-    "fullname",
-    "title",
-    "label",
-    "display_name",
-    "username",
-    "email",
-    "slug",
-    "code",
-    "sku",
-];
-
-fn pick_row_name(
+pub(crate) fn pick_row_name(
     cols: &[String],
     vals: &[SqlVal],
     pk_cols: &[String],
     ty: &str,
     rowid: i64,
 ) -> String {
-    for wanted in ROW_NAME_COLUMNS {
+    for wanted in ROW_NAME_COLUMNS.iter().chain(LOCAL_NAME_COLUMNS) {
         if let Some(i) = cols.iter().position(|c| c.eq_ignore_ascii_case(wanted)) {
             if let Some(s) = vals.get(i).and_then(SqlVal::as_str_lossy) {
                 let s = s.trim();
@@ -731,6 +738,24 @@ fn pick_row_name(
     format!("{ty} #{rowid}")
 }
 
+fn key_value(v: &SqlVal) -> Option<Value> {
+    match v {
+        SqlVal::Binary(bytes) => {
+            use base64::Engine;
+            Some(
+                serde_json::json!({"base64":base64::engine::general_purpose::STANDARD.encode(bytes)}),
+            )
+        }
+        SqlVal::Text(s) => Some(Value::String(s.clone())),
+        SqlVal::Int(n) => Some((*n).into()),
+        SqlVal::Float(f) => serde_json::Number::from_f64(*f).map(Value::Number),
+        _ => None,
+    }
+}
+fn key_tuple(vals: &[SqlVal], indices: &[usize]) -> Option<Vec<Value>> {
+    indices.iter().map(|&i| key_value(vals.get(i)?)).collect()
+}
+
 /// Reads a SQLite 3 database into a deterministic [`Graph`] of row entities and
 /// foreign-key relations (plus schema nodes for empty tables and views).
 pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
@@ -742,6 +767,7 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
         data,
         &hdr,
         1,
+        false,
         0,
         &mut HashSet::new(),
         MAX_ROWS_PER_TABLE,
@@ -781,19 +807,10 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
 
     let mut g = Graph::default();
     let mut total_rows = 0usize;
-    // (table_lower, col_lower, value_str) -> node_key
-    let mut pk_index: HashMap<(String, String, String), String> = HashMap::new();
-    type PendingFk = (
-        String,
-        String,
-        String,
-        String,
-        Option<String>,
-        Locator,
-        String,
-    );
-    // Deferred FK links: (from_key, fk_col, fk_val, target_table, target_col, at, quote)
-    let mut pending_fks: Vec<PendingFk> = Vec::new();
+    if schema_trunc {
+        g.warnings.push("sqlite_schema incomplete".into());
+    }
+    let mut records = HashMap::new();
     // Also track tables that had zero rows so schema-only DBs still emit Table entities.
     let mut table_nodes: HashMap<String, String> = HashMap::new();
     let mut empty_tables: Vec<TableDef> = Vec::new();
@@ -813,6 +830,7 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
             data,
             &hdr,
             *rootpage,
+            tdef.without_rowid,
             0,
             &mut HashSet::new(),
             remaining.min(MAX_ROWS_PER_TABLE),
@@ -821,7 +839,7 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
         );
         if trunc {
             g.warnings.push(format!(
-                "sqlite table `{}` truncated at {} rows",
+                "sqlite table `{}` incomplete after {} readable rows (limit or unreadable page/record)",
                 tdef.name,
                 rows.len()
             ));
@@ -850,14 +868,59 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
 
         let ty = table_entity_type(&tdef.name);
         let t_low = tdef.name.to_ascii_lowercase();
+        let storage_order = if tdef.without_rowid {
+            let primary: Option<Vec<_>> = tdef
+                .pk_cols
+                .iter()
+                .map(|p| tdef.cols.iter().position(|c| c.eq_ignore_ascii_case(p)))
+                .collect();
+            let Some(mut order) = primary.filter(|p| !p.is_empty()) else {
+                g.warnings
+                    .push(format!("unreadable primary key in {}", tdef.name));
+                continue;
+            };
+            let remaining: Vec<_> = (0..tdef.cols.len())
+                .filter(|i| !order.contains(i))
+                .collect();
+            order.extend(remaining);
+            Some(order)
+        } else {
+            None
+        };
         for (rowid, mut vals) in rows {
             if let Some(idx) = tdef.rowid_alias {
                 if idx < vals.len() && matches!(vals[idx], SqlVal::Null) {
                     vals[idx] = SqlVal::Int(rowid);
                 }
             }
+            let mut pointer = None;
+            if let Some(order) = &storage_order {
+                if vals.len() < tdef.pk_cols.len() || vals.len() > order.len() {
+                    g.warnings
+                        .push(format!("unreadable record in {}", tdef.name));
+                    continue;
+                }
+                let key: Option<Vec<_>> = tdef
+                    .pk_cols
+                    .iter()
+                    .zip(&vals)
+                    .map(|(col, v)| Some((col, key_value(v)?)))
+                    .collect();
+                let Some(key) = key else {
+                    g.warnings
+                        .push(format!("unsupported primary key in {}", tdef.name));
+                    continue;
+                };
+                pointer = Some(serde_json::to_string(&key).unwrap());
+                let mut logical = vec![SqlVal::Null; tdef.cols.len()];
+                for (&i, v) in order.iter().zip(vals) {
+                    logical[i] = v;
+                }
+                vals = logical;
+            }
             let loc = Locator {
                 sheet: Some(tdef.name.clone()),
+                pointer: pointer.clone(),
                 line: u32::try_from(rowid).ok().filter(|&r| r > 0),
                 ..Locator::default()
             };
@@ -870,7 +933,10 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
                 .collect::<Vec<_>>()
                 .join(", ");
             let quote = clip_chars(&quote, 240);
-            let key = format!("row:{t_low}:{rowid}");
+            let key = format!(
+                "row:{t_low}:{}",
+                pointer.unwrap_or_else(|| rowid.to_string())
+            );
             let nk = g.node(key, &ty, &name, &loc, &quote);
             g.prop(&nk, "table", tdef.name.as_str());
             for (c, v) in tdef.cols.iter().zip(vals.iter()) {
@@ -881,65 +947,91 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
                     g.prop(&nk, c, jv);
                 }
             }
-            // Index rowid + primary key + all unique-looking id columns for FK lookup.
-            pk_index.insert(
-                (t_low.clone(), "rowid".to_string(), rowid.to_string()),
-                nk.clone(),
-            );
-            for (i, c) in tdef.cols.iter().enumerate() {
-                let c_low = c.to_ascii_lowercase();
-                let is_pk = tdef.pk_cols.iter().any(|p| p.eq_ignore_ascii_case(c)) || c_low == "id";
-                if is_pk {
-                    if let Some(vs) = vals.get(i).and_then(SqlVal::as_str_lossy) {
-                        pk_index.insert((t_low.clone(), c_low, vs), nk.clone());
-                    }
-                }
-            }
-            // Record FK links for second pass (after all tables are indexed).
-            for fk in &tdef.fks {
-                if let Some(i) = tdef
-                    .cols
-                    .iter()
-                    .position(|c| c.eq_ignore_ascii_case(&fk.col))
-                {
-                    if let Some(vs) = vals.get(i).and_then(SqlVal::as_str_lossy) {
-                        pending_fks.push((
-                            nk.clone(),
-                            fk.col.clone(),
-                            vs,
-                            fk.ref_table.clone(),
-                            fk.ref_col.clone(),
-                            loc.clone(),
-                            quote.clone(),
-                        ));
-                    }
-                }
-            }
+            records
+                .entry(t_low.clone())
+                .or_insert_with(Vec::new)
+                .push((nk, vals, loc, quote));
         }
     }
 
-    // Resolve row-level foreign-key edges.
-    let pk_by_table: HashMap<String, String> = tables
-        .iter()
-        .filter_map(|(t, _)| {
-            t.pk_cols
-                .first()
-                .map(|pk| (t.name.to_ascii_lowercase(), pk.to_ascii_lowercase()))
-        })
-        .collect();
-    for (from_key, fk_col, fk_val, ref_table, ref_col, loc, quote) in pending_fks {
-        let rt_low = ref_table.to_ascii_lowercase();
-        let target_col = ref_col
-            .as_deref()
-            .map(str::to_ascii_lowercase)
-            .or_else(|| pk_by_table.get(&rt_low).cloned())
-            .unwrap_or_else(|| "id".to_string());
-        let target = pk_index
-            .get(&(rt_low.clone(), target_col, fk_val.clone()))
-            .or_else(|| pk_index.get(&(rt_low.clone(), "rowid".to_string(), fk_val.clone())));
-        if let Some(to_key) = target {
-            let rel = fk_relation_name(&fk_col, &ref_table);
-            g.edge(&rel, &from_key, to_key, &loc, &quote);
+    for (child, _) in &tables {
+        let Some(rows) = records.get(&child.name.to_ascii_lowercase()) else {
+            continue;
+        };
+        for fk in &child.fks {
+            let parent = tables
+                .iter()
+                .map(|(t, _)| t)
+                .find(|t| t.name.eq_ignore_ascii_case(&fk.ref_table));
+            let targets = fk
+                .ref_cols
+                .as_deref()
+                .or_else(|| parent.map(|t| t.pk_cols.as_slice()))
+                .unwrap_or_default();
+            let positions = |t: &TableDef, names: &[String]| -> Option<Vec<usize>> {
+                names
+                    .iter()
+                    .map(|n| t.cols.iter().position(|c| c.eq_ignore_ascii_case(n)))
+                    .collect()
+            };
+            let mut index = HashMap::new();
+            let mut comparable = false;
+            if let Some(p) = parent {
+                if let Some(indices) = positions(p, targets) {
+                    comparable = targets.len() == fk.cols.len()
+                        && !targets
+                            .iter()
+                            .any(|n| p.collated.iter().any(|c| c.eq_ignore_ascii_case(n)));
+                    for (nk, vals, _, _) in records
+                        .get(&p.name.to_ascii_lowercase())
+                        .into_iter()
+                        .flatten()
+                    {
+                        if let Some(tuple) = key_tuple(vals, &indices) {
+                            index
+                                .entry(tuple)
+                                .and_modify(|id| *id = None)
+                                .or_insert(Some(nk));
+                        }
+                    }
+                }
+            }
+            let source = positions(child, &fk.cols);
+            let mut misses = BTreeMap::new();
+            for (nk, vals, loc, quote) in rows {
+                if source.as_ref().is_some_and(|idx| {
+                    idx.iter()
+                        .any(|&i| matches!(vals.get(i), None | Some(SqlVal::Null)))
+                }) {
+                    continue;
+                }
+                let tuple = source.as_ref().and_then(|idx| key_tuple(vals, idx));
+                let reason = match tuple.and_then(|k| index.get(&k)) {
+                    _ if !comparable => "missing target or unsupported key comparison",
+                    Some(Some(to)) => {
+                        g.edge(
+                            &fk_relation_name(&fk.cols.join("_"), &fk.ref_table),
+                            nk,
+                            to,
+                            loc,
+                            quote,
+                        );
+                        continue;
+                    }
+                    Some(None) => "ambiguous target",
+                    None => "no matching target or unsupported key value",
+                };
+                *misses.entry(reason).or_insert(0usize) += 1;
+            }
+            for (reason, count) in misses {
+                g.warnings.push(format!(
+                    "sqlite {}({}) -> {}({}): {reason} ({count} affected)",
+                    child.name,
+                    fk.cols.join(", "),
+                    fk.ref_table,
+                    targets.join(", ")
+                ));
+            }
         }
     }
 
@@ -954,6 +1046,18 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
         };
         for fk in &tdef.fks {
             let rt_low = fk.ref_table.to_ascii_lowercase();
+            if !tables
+                .iter()
+                .any(|(t, _)| t.name.eq_ignore_ascii_case(&fk.ref_table))
+            {
+                g.warnings.push(format!(
+                    "sqlite {}({}) references missing table {}",
+                    tdef.name,
+                    fk.cols.join(", "),
+                    fk.ref_table
+                ));
+                continue;
+            }
             let to_k = table_nodes.get(&rt_low).cloned().unwrap_or_else(|| {
                 g.node(
                     format!("table:{rt_low}"),
@@ -968,7 +1072,11 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
                 &from_k,
                 &to_k,
                 &loc,
-                &format!("FOREIGN KEY ({}) REFERENCES {}", fk.col, fk.ref_table),
+                &format!(
+                    "FOREIGN KEY ({}) REFERENCES {}",
+                    fk.cols.join(", "),
+                    fk.ref_table
+                ),
             );
         }
     }
@@ -1006,213 +1114,6 @@ pub fn extract(data: &[u8], file: Option<&str>) -> crate::Result<Graph> {
     Ok(g)
 }
 
-/// Parses a `.sql` schema / migration / query script into a deterministic [`Graph`] of
-/// `Table`, `View` and `Function` nodes with `REFERENCES` (foreign keys) and `READS_FROM`
-/// (view/query FROM & JOIN sources) relations and exact 1-based line provenance.
-pub(crate) fn extract_sql_script(
-    text: &str,
-    file: Option<&str>,
-) -> crate::Result<crate::structured::Extracted> {
-    let mut g = Graph::default();
-    let mut stmts: Vec<(u32, String)> = Vec::new();
-    let mut cur = String::new();
-    let mut start_line = 1u32;
-    let mut line = 1u32;
-    let mut in_single = false;
-    let mut in_double = false;
-    let mut chars = text.chars().peekable();
-    while let Some(c) = chars.next() {
-        if !in_single && !in_double && c == '-' && chars.peek() == Some(&'-') {
-            for ch in chars.by_ref() {
-                if ch == '\n' {
-                    line += 1;
-                    cur.push('\n');
-                    break;
-                }
-            }
-            continue;
-        }
-        if !in_single && !in_double && c == '/' && chars.peek() == Some(&'*') {
-            chars.next();
-            while let Some(ch) = chars.next() {
-                if ch == '\n' {
-                    line += 1;
-                }
-                if ch == '*' && chars.peek() == Some(&'/') {
-                    chars.next();
-                    break;
-                }
-            }
-            continue;
-        }
-        if c == '\'' && !in_double {
-            in_single = !in_single;
-        } else if c == '"' && !in_single {
-            in_double = !in_double;
-        }
-        if cur.trim().is_empty() && !c.is_whitespace() && c != ';' {
-            start_line = line;
-        }
-        if c == '\n' {
-            line += 1;
-        }
-        if c == ';' && !in_single && !in_double {
-            let s = std::mem::take(&mut cur);
-            if !s.trim().is_empty() {
-                stmts.push((start_line, s));
-            }
-        } else {
-            cur.push(c);
-        }
-    }
-    if !cur.trim().is_empty() {
-        stmts.push((start_line, cur));
-    }
-
-    let mut known_tables: HashMap<String, String> = HashMap::new();
-    let mut deferred_fks: Vec<(String, String, ForeignKey, Locator)> = Vec::new();
-    let mut deferred_views: Vec<(String, String, Locator)> = Vec::new();
-
-    for (ln, stmt) in &stmts {
-        let trimmed = stmt.trim();
-        let upper = trimmed.to_ascii_uppercase();
-        let loc = Locator {
-            line: Some(*ln),
-            ..Locator::default()
-        };
-        if !upper.starts_with("CREATE ") {
-            continue;
-        }
-        let tokens: Vec<&str> = trimmed.split_whitespace().collect();
-        let mut idx = 1usize;
-        // Skip OR REPLACE, TEMP, TEMPORARY, MATERIALIZED.
-        while idx < tokens.len()
-            && matches!(
-                tokens[idx].to_ascii_uppercase().as_str(),
-                "OR" | "REPLACE" | "TEMP" | "TEMPORARY" | "MATERIALIZED" | "UNIQUE"
-            )
-        {
-            idx += 1;
-        }
-        let Some(obj_kind) = tokens.get(idx).map(|s| s.to_ascii_uppercase()) else {
-            continue;
-        };
-        idx += 1;
-        // Skip IF NOT EXISTS.
-        if tokens
-            .get(idx)
-            .is_some_and(|s| s.eq_ignore_ascii_case("IF"))
-            && tokens
-                .get(idx + 1)
-                .is_some_and(|s| s.eq_ignore_ascii_case("NOT"))
-            && tokens
-                .get(idx + 2)
-                .is_some_and(|s| s.eq_ignore_ascii_case("EXISTS"))
-        {
-            idx += 3;
-        }
-        let Some(raw_name) = tokens.get(idx) else {
-            continue;
-        };
-        let raw_name = raw_name.split('(').next().unwrap_or(raw_name);
-        let name = unquote_ident(raw_name.rsplit('.').next().unwrap_or(raw_name));
-        if name.is_empty() {
-            continue;
-        }
-        let quote = clip_chars(trimmed.lines().next().unwrap_or(trimmed).trim(), 200);
-        match obj_kind.as_str() {
-            "TABLE" => {
-                let def = parse_create_table(&name, trimmed);
-                let tk = g.node(
-                    format!("table:{}", name.to_ascii_lowercase()),
-                    "Table",
-                    &name,
-                    &loc,
-                    &quote,
-                );
-                if !def.cols.is_empty() {
-                    g.prop(&tk, "columns", def.cols.join(", "));
-                }
-                if !def.pk_cols.is_empty() {
-                    g.prop(&tk, "primary_key", def.pk_cols.join(", "));
-                }
-                known_tables.insert(name.to_ascii_lowercase(), tk.clone());
-                for fk in def.fks {
-                    deferred_fks.push((tk.clone(), name.clone(), fk, loc.clone()));
-                }
-            }
-            "VIEW" => {
-                let vk = g.node(
-                    format!("view:{}", name.to_ascii_lowercase()),
-                    "View",
-                    &name,
-                    &loc,
-                    &quote,
-                );
-                deferred_views.push((vk, trimmed.to_string(), loc));
-            }
-            "FUNCTION" | "PROCEDURE" => {
-                g.node(
-                    format!("func:{}", name.to_ascii_lowercase()),
-                    "Function",
-                    &name,
-                    &loc,
-                    &quote,
-                );
-            }
-            _ => {}
-        }
-    }
-
-    for (from_k, _tname, fk, loc) in deferred_fks {
-        let rt_low = fk.ref_table.to_ascii_lowercase();
-        let to_k = known_tables.get(&rt_low).cloned().unwrap_or_else(|| {
-            g.node(
-                format!("table:{rt_low}"),
-                "Table",
-                &fk.ref_table,
-                &loc,
-                &format!("REFERENCES {}", fk.ref_table),
-            )
-        });
-        g.edge(
-            "REFERENCES",
-            &from_k,
-            &to_k,
-            &loc,
-            &format!("FOREIGN KEY ({}) REFERENCES {}", fk.col, fk.ref_table),
-        );
-    }
-
-    for (vk, body, loc) in deferred_views {
-        let words: Vec<&str> = body
-            .split(|c: char| c.is_whitespace() || matches!(c, '(' | ')' | ',' | ';'))
-            .filter(|w| !w.is_empty())
-            .collect();
-        for w in words.windows(2) {
-            if w[0].eq_ignore_ascii_case("FROM") || w[0].eq_ignore_ascii_case("JOIN") {
-                let target = unquote_ident(w[1].rsplit('.').next().unwrap_or(w[1]));
-                let t_low = target.to_ascii_lowercase();
-                if let Some(tk) = known_tables.get(&t_low) {
-                    g.edge("READS_FROM", &vk, tk, &loc, &format!("{} {}", w[0], w[1]));
-                }
-            }
-        }
-    }
-
-    if let Some(f) = file.filter(|f| !f.is_empty()) {
-        g.set_file(f);
-    }
-    if g.is_empty() {
-        return Err(crate::Error::Empty("sql"));
-    }
-    Ok(crate::structured::Extracted {
-        graph: g,
-        prose: Vec::new(),
-        title: None,
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1231,12 +1132,18 @@ mod tests {
         assert_eq!(def.pk_cols, vec!["id"]);
         assert_eq!(def.rowid_alias, Some(0));
         assert_eq!(def.fks.len(), 2);
-        assert_eq!(def.fks[0].col, "order_id");
+        assert_eq!(def.fks[0].cols[0], "order_id");
         assert_eq!(def.fks[0].ref_table, "orders");
-        assert_eq!(def.fks[0].ref_col.as_deref(), Some("id"));
-        assert_eq!(def.fks[1].col, "product_id");
+        assert_eq!(
+            def.fks[0].ref_cols.as_ref().map(|cols| cols[0].as_str()),
+            Some("id")
+        );
+        assert_eq!(def.fks[1].cols[0], "product_id");
         assert_eq!(def.fks[1].ref_table, "products");
-        assert_eq!(def.fks[1].ref_col.as_deref(), Some("sku"));
+        assert_eq!(
+            def.fks[1].ref_cols.as_ref().map(|cols| cols[0].as_str()),
+            Some("sku")
+        );
         assert_eq!(table_entity_type("order_items"), "OrderItem");
         assert_eq!(table_entity_type("categories"), "Category");
         assert_eq!(table_entity_type("people"), "Person");

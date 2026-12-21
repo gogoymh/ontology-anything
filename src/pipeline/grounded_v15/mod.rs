@@ -301,6 +301,13 @@ impl GroundedV15Strategy {
         let mode = DiscourseMode::Snippet;
         let mut ir = OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -320,6 +327,7 @@ impl GroundedV15Strategy {
                 route: Some(Route::Small.as_str().to_string()),
             },
             source: SourceMetadata {
+                original: None,
                 blake3: Default::default(),
                 tags: Default::default(),
                 title: options
@@ -1506,6 +1514,7 @@ impl GroundedV15Strategy {
                 && decision::is_grounded_name(norm_sents, &span).is_some()
             {
                 ir.entities[idx].entity_type = ty;
+                ir.entities[idx].typed_by_source = false;
                 ir.entities[idx]
                     .properties
                     .insert("name".to_string(), serde_json::Value::String(span));
@@ -1521,6 +1530,7 @@ impl GroundedV15Strategy {
                 && decision::is_grounded_name(norm_sents, &s2).is_some()
             {
                 ir.entities[idx].entity_type = ty1;
+                ir.entities[idx].typed_by_source = false;
                 ir.entities[idx]
                     .properties
                     .insert("name".to_string(), serde_json::Value::String(s1));
@@ -1533,6 +1543,7 @@ impl GroundedV15Strategy {
                 let mut props = BTreeMap::new();
                 props.insert("name".to_string(), serde_json::Value::String(s2));
                 ir.entities.push(crate::ir::Entity {
+                    typed_by_source: false,
                     lineage: Default::default(),
                     status: None,
                     retracted_reason: None,
@@ -1807,6 +1818,7 @@ impl GroundedV15Strategy {
                 prov.chunk_id = Some(0);
                 prov.evidence = Some(sent.clone());
                 new_rels.push(crate::ir::Relation {
+                    roles: Default::default(),
                     lineage: Default::default(),
                     status: None,
                     retracted_reason: None,
@@ -1930,6 +1942,7 @@ impl GroundedV15Strategy {
             prov.chunk_id = Some(0);
             prov.evidence = raw_sents.get(sidx).cloned();
             new_rels.push(crate::ir::Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -2098,6 +2111,13 @@ impl GroundedV15Strategy {
                     {
                         let mut router_ir = OntologyIR {
                             meta: ExtractionMeta {
+                                source_encoding: None,
+                                source_encoding_method: None,
+                                entity_typing: None,
+                                schema_derived_from: None,
+                                schema_not_exported: None,
+                                schema_contradictions: Vec::new(),
+                                property_rule_added: Vec::new(),
                                 source_blake3: Default::default(),
                                 source_tags: Default::default(),
                                 verifier: Default::default(),
@@ -2117,6 +2137,7 @@ impl GroundedV15Strategy {
                                 route: Some(Route::Small.as_str().to_string()),
                             },
                             source: SourceMetadata {
+                                original: None,
                                 blake3: Default::default(),
                                 tags: Default::default(),
                                 title: options
@@ -2168,6 +2189,13 @@ impl GroundedV15Strategy {
                         if mode == DiscourseMode::Coherent && self.cfg.coherent_ensemble {
                             let empty_ir = OntologyIR {
                                 meta: ExtractionMeta {
+                                    source_encoding: None,
+                                    source_encoding_method: None,
+                                    entity_typing: None,
+                                    schema_derived_from: None,
+                                    schema_not_exported: None,
+                                    schema_contradictions: Vec::new(),
+                                    property_rule_added: Vec::new(),
                                     source_blake3: Default::default(),
                                     source_tags: Default::default(),
                                     verifier: Default::default(),

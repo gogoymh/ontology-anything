@@ -41,6 +41,13 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
         props.insert("name".to_string(), json!("CustomEntity"));
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -61,6 +68,7 @@ impl ExtractionStrategy for CustomSinglePassStrategy {
             },
             schema: options.ontology_schema.clone().unwrap_or_default(),
             entities: vec![Entity {
+                typed_by_source: false,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -103,6 +111,7 @@ fn strict_schema() -> OntologySchema {
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
     person_props.insert(
@@ -113,6 +122,7 @@ fn strict_schema() -> OntologySchema {
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
 
@@ -125,6 +135,7 @@ fn strict_schema() -> OntologySchema {
             description: None,
             enum_values: None,
             unit: None,
+            aliases: Vec::new(),
         },
     );
 
@@ -141,8 +152,11 @@ fn strict_schema() -> OntologySchema {
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
             EntityTypeDef {
@@ -156,12 +170,17 @@ fn strict_schema() -> OntologySchema {
                 keys: vec!["name".to_string()],
                 synonyms: vec![],
                 disjoint_with: Vec::new(),
+                partition_key: Vec::new(),
                 implied_name: false,
                 related_synonyms: Vec::new(),
+                broad_synonyms: Vec::new(),
+                narrow_synonyms: Vec::new(),
                 label: None,
             },
         ],
         relation_types: vec![RelationTypeDef {
+            aliases: Vec::new(),
+            roles: Default::default(),
             iri: None,
             iri_source: None,
             same_as: Vec::new(),
@@ -176,8 +195,10 @@ fn strict_schema() -> OntologySchema {
             key_columns: Vec::new(),
             key_name: None,
             label: None,
+            separator: None,
         }],
         constraints: vec![],
+        saved_queries: Vec::new(),
     }
 }
 
@@ -1249,6 +1270,7 @@ async fn openrouter_uses_request_or_config_model_and_survives_missing_decisions_
     let resp = svc
         .extract_ontology(tonic::Request::new(
             ontology_engine::api::grpc::pb::ExtractOntologyRequest {
+                encoding: String::new(),
                 data: format!("{SHOP_TEXT} Order ORD-1001 ships soon.").into_bytes(),
                 filename: "order-grpc.txt".into(),
                 content_type: "text/plain".into(),

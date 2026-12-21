@@ -236,6 +236,13 @@ impl GroundedV16Strategy {
     ) -> OntologyIR {
         OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -255,6 +262,7 @@ impl GroundedV16Strategy {
                 route: Some(Route::Small.as_str().to_string()),
             },
             source: SourceMetadata {
+                original: None,
                 blake3: Default::default(),
                 tags: Default::default(),
                 title: options

@@ -1,12 +1,23 @@
 //! Semantic preservation verification and `loss_report` generation across output
 //! formats (`property_graph`, `json_ld`, `turtle`, `auto_ontology_mcp`, `neo4j_csv`,
-//! `graphml`, `mermaid`) (Task 9).
+//! `graphml`, `mermaid`) (Task 9). For `neo4j_csv`, the `ogs` section counts the schema
+//! features its `schema.ogs.json` model keeps, read back from that file.
 //!
 //! Provenance, temporal qualifiers and inheritance are counted fact by fact: the report
 //! takes every distinct source location and quote each fact has in the IR, reads the
 //! serialized output back (JSON formats by structure, text formats fact by fact) and
 //! says how many of them survived (`kept` of `total`). A format that drops one location
 //! of one fact is not lossless.
+//!
+//! A superseded or retracted fact counts as kept only when the output does not read it
+//! as current: Turtle and JSON-LD are read back for a direct triple (edge) of each such
+//! relation, which RDF takes as current whatever an `rdf:Statement` about it says. Schema
+//! rules count as kept only when the format's own readers read them: a rule that only a
+//! side block holds (`extensions.custom.ontology_anything` of a Neo4j OGS model, the
+//! JSON-LD `schema` literal) is listed in `losses` with `info` severity and a reason that
+//! names the block, and the run's `meta` never counts. Meta Ontology Lean's
+//! `meta-ontology oa-loss` (MOL-122, meta-ontology-lean bb1b0c3f) checks these claims
+//! against its own readers.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -75,6 +86,31 @@ pub struct LossReport {
     pub fact_status: Kept,
     pub preserved_features: Vec<String>,
     pub losses: Vec<LossItem>,
+    /// The Neo4j OGS model `neo4j_csv` writes beside its CSV files: per schema feature,
+    /// how many items it keeps.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ogs: Option<OgsReport>,
+}
+
+/// What a Neo4j Ontology Graph Specification model kept of the schema.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OgsReport {
+    pub file: String,
+    pub spec: String,
+    /// Every feature's items are all kept (`kept == total`).
+    pub lossless: bool,
+    /// Per feature: `native` items in Neo4j's own fields, `kept` those plus the ones only
+    /// `extensions.custom.ontology_anything` holds (Neo4j itself does not read it).
+    pub features: Vec<crate::schema::ogs::OgsFeature>,
+}
+
+/// The `schema.ogs.json` text of a `neo4j_csv` output (its envelope or its `files`).
+fn ogs_text(output: &Value) -> Option<&str> {
+    output
+        .get("files")
+        .unwrap_or(output)
+        .get(super::neo4j_csv::OGS_FILE)
+        .and_then(Value::as_str)
 }
 
 /// Serializes `ir` into `format` and computes a [`LossReport`] verifying preservation of
@@ -103,6 +139,9 @@ struct Seen {
     props: HashSet<String>,
     /// The output says whether the fact is superseded or retracted.
     status: bool,
+    /// The output also asserts the relation as a plain current triple or edge (Turtle,
+    /// JSON-LD), which RDF reads as current whatever its statement says.
+    asserted: bool,
 }
 
 impl Seen {
@@ -158,6 +197,9 @@ struct Facts {
     rels: Vec<Seen>,
     /// `(is relation type, type, parent)` links found in the output's schema.
     links: HashSet<(bool, String, String)>,
+    /// Links only a side block holds, which the format's readers skip (`neo4j_csv`:
+    /// `extensions.custom.ontology_anything`).
+    side_links: HashSet<(bool, String, String)>,
 }
 
 impl Facts {
@@ -166,6 +208,7 @@ impl Facts {
             ents: (0..ir.entities.len()).map(|_| Seen::default()).collect(),
             rels: (0..ir.relations.len()).map(|_| Seen::default()).collect(),
             links: HashSet::new(),
+            side_links: HashSet::new(),
         }
     }
 }
@@ -249,18 +292,73 @@ fn local_name(iri: &str) -> &str {
     iri.rsplit([':', '#', '/']).next().unwrap_or(iri)
 }
 
+/// JSON-LD term expansion as far as this crate's documents need it: a context term
+/// (`{"@id": ...}` or a string), a `prefix:local` name, an absolute IRI, else `@vocab`.
+fn expand_term(ctx: Option<&serde_json::Map<String, Value>>, key: &str) -> String {
+    let entry = ctx.and_then(|c| c.get(key));
+    if let Some(id) = entry.and_then(|e| e.get("@id").or(Some(e)).and_then(Value::as_str)) {
+        return id.to_string();
+    }
+    if let Some((p, rest)) = key.split_once(':') {
+        if let Some(ns) = ctx.and_then(|c| c.get(p)).and_then(Value::as_str) {
+            return format!("{ns}{rest}");
+        }
+        return key.to_string();
+    }
+    let vocab = ctx
+        .and_then(|c| c.get("@vocab"))
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    format!("{vocab}{key}")
+}
+
+/// The `@id` of a JSON-LD reference (`{"@id": ...}`) or a plain string.
+fn ref_id(v: &Value) -> Option<&str> {
+    v.get("@id").and_then(Value::as_str).or_else(|| v.as_str())
+}
+
+/// Whether JSON-LD node `node` states `predicate` with object `object` as a direct edge.
+fn json_ld_asserts(
+    ctx: Option<&serde_json::Map<String, Value>>,
+    node: &serde_json::Map<String, Value>,
+    predicate: &str,
+    object: &str,
+) -> bool {
+    node.iter().any(|(k, val)| {
+        !k.starts_with('@')
+            && expand_term(ctx, k) == predicate
+            && match val {
+                Value::Array(items) => items.iter().any(|x| ref_id(x) == Some(object)),
+                other => ref_id(other) == Some(object),
+            }
+    })
+}
+
 fn read_json_ld(ir: &OntologyIR, v: &Value, f: &mut Facts) {
     let ents = index(ir.entities.iter().map(|e| e.id.as_str()));
     let rels = index(ir.relations.iter().map(|r| r.id.as_str()));
-    for node in v
+    let ctx = v.get("@context").and_then(Value::as_object);
+    let graph: Vec<&serde_json::Map<String, Value>> = v
         .get("@graph")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
-    {
-        let Some(obj) = node.as_object() else {
-            continue;
-        };
+        .filter_map(Value::as_object)
+        .collect();
+    let by_iri: HashMap<&str, Vec<&serde_json::Map<String, Value>>> = {
+        let mut m: HashMap<&str, Vec<_>> = HashMap::new();
+        for n in &graph {
+            if n.get("@type").and_then(Value::as_str) == Some("rdf:Statement") {
+                continue;
+            }
+            if let Some(id) = n.get("@id").and_then(Value::as_str) {
+                m.entry(id).or_default().push(*n);
+            }
+        }
+        m
+    };
+    for obj in graph {
+        let mut asserted = false;
         let targets: Vec<&mut Seen> = if let Some(idx) = obj
             .get("entity_id")
             .and_then(Value::as_str)
@@ -281,6 +379,19 @@ fn read_json_ld(ir: &OntologyIR, v: &Value, f: &mut Facts) {
             else {
                 continue;
             };
+            // The triple this statement is about, also asserted on its subject's node?
+            let part = |k: &str| obj.get(k).and_then(ref_id);
+            if let (Some(s), Some(p), Some(o)) = (
+                part("rdf:subject"),
+                part("rdf:predicate"),
+                part("rdf:object"),
+            ) {
+                asserted = by_iri
+                    .get(s)
+                    .into_iter()
+                    .flatten()
+                    .any(|n| json_ld_asserts(ctx, n, p, o));
+            }
             let set: HashSet<usize> = idx.iter().copied().collect();
             f.rels
                 .iter_mut()
@@ -291,13 +402,23 @@ fn read_json_ld(ir: &OntologyIR, v: &Value, f: &mut Facts) {
         } else {
             if let Some(label) = obj.get("rdfs:label").and_then(Value::as_str) {
                 for (key, is_rel) in [("rdfs:subClassOf", false), ("rdfs:subPropertyOf", true)] {
-                    if let Some(p) = obj
-                        .get(key)
-                        .and_then(|p| p.get("@id"))
-                        .and_then(Value::as_str)
+                    let Some(parents) = obj.get(key) else {
+                        continue;
+                    };
+                    let parents = parents
+                        .as_array()
+                        .map_or_else(|| std::slice::from_ref(parents), Vec::as_slice);
+                    for p in parents
+                        .iter()
+                        .filter_map(|p| p.get("@id").and_then(Value::as_str))
                     {
+                        let local = ctx
+                            .and_then(|c| c.get("@vocab"))
+                            .and_then(Value::as_str)
+                            .and_then(|ns| p.strip_prefix(ns))
+                            .unwrap_or_else(|| local_name(p));
                         f.links
-                            .insert((is_rel, label.to_string(), local_name(p).to_string()));
+                            .insert((is_rel, label.to_string(), local.to_string()));
                     }
                 }
             }
@@ -310,6 +431,7 @@ fn read_json_ld(ir: &OntologyIR, v: &Value, f: &mut Facts) {
             }
             seen.props.extend(obj.keys().cloned());
             seen.status |= obj.contains_key("fact_status");
+            seen.asserted |= asserted;
         }
     }
 }
@@ -337,26 +459,8 @@ fn read_aom(ir: &OntologyIR, v: &Value, f: &mut Facts) {
             continue;
         };
         let rows = batch.get("records").and_then(Value::as_array);
-        // Superseded and retracted versions come first in a batch (and some are left out).
-        let keys: Vec<String> = batch
-            .get("entity")
-            .and_then(|t| {
-                v.get("entities")?
-                    .as_array()?
-                    .iter()
-                    .find(|d| d.get("name") == Some(t))
-            })
-            .and_then(|d| d.get("keys")?.as_array().cloned())
-            .unwrap_or_default()
-            .iter()
-            .filter_map(|k| k.as_str().map(str::to_string))
-            .collect();
-        let update = batch
-            .get("on_conflict")
-            .and_then(Value::as_str)
-            .unwrap_or("update")
-            == "update";
-        let order = super::auto_ontology_mcp::record_order(ir, idx, &keys, update);
+        // Current records come first in a batch, superseded and retracted versions after.
+        let order = super::auto_ontology_mcp::record_order(ir, idx);
         for (row, &i) in rows.into_iter().flatten().zip(&order) {
             let Some(row) = row.as_object() else { continue };
             let seen = &mut f.ents[i];
@@ -456,6 +560,29 @@ fn read_aom(ir: &OntologyIR, v: &Value, f: &mut Facts) {
             f.links.insert((false, n.to_string(), p.to_string()));
         }
     }
+    // A relation type's `subclass_of` rides on its source Term as a `relation_type` entry
+    // of `define_entity.ontology.constraints`.
+    for t in v
+        .get("entities")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        for c in t
+            .pointer("/ontology/constraints")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|c| c.get("kind").and_then(Value::as_str) == Some("relation_type"))
+        {
+            if let (Some(n), Some(p)) = (
+                c.get("target").and_then(Value::as_str),
+                c.pointer("/params/subclass_of").and_then(Value::as_str),
+            ) {
+                f.links.insert((true, n.to_string(), p.to_string()));
+            }
+        }
+    }
     for rt in &ir.schema.relation_types {
         let Some(p) = &rt.subclass_of else { continue };
         let term = format!("{} subclass_of {p}", rt.name);
@@ -518,6 +645,32 @@ fn read_turtle(ir: &OntologyIR, text: &str, f: &mut Facts) {
     }
     let sub_class = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
     let sub_property = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
+    // What each statement is about: `rdf:subject`, `rdf:predicate`, `rdf:object`.
+    let rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
+    let mut about: HashMap<&str, [Option<&str>; 3]> = HashMap::new();
+    let mut all: HashSet<(&str, &str, &str)> = HashSet::with_capacity(triples.len());
+    for (s, p, o) in &triples {
+        all.insert((s.as_str(), p.as_str(), o.as_str()));
+        let slot = match p.strip_prefix(rdf) {
+            Some("subject") => 0,
+            Some("predicate") => 1,
+            Some("object") => 2,
+            _ => continue,
+        };
+        about.entry(s.as_str()).or_default()[slot] = Some(o.as_str());
+    }
+    for (stmt, [s, p, o]) in &about {
+        let (Some(s), Some(p), Some(o), Some(targets)) = (s, p, o, subjects.get(*stmt)) else {
+            continue;
+        };
+        if all.contains(&(*s, *p, *o)) {
+            for &(is_rel, i) in targets {
+                if is_rel {
+                    f.rels[i].asserted = true;
+                }
+            }
+        }
+    }
     for (s, p, o) in &triples {
         if p == sub_class || p == sub_property {
             if let (Some(a), Some(b)) = (s.strip_prefix(&oa_ns), o.strip_prefix(&oa_ns)) {
@@ -713,7 +866,33 @@ fn parse_csv(text: &str) -> Vec<Vec<String>> {
     rows
 }
 
+/// `(is relation type, type, parent)` of every `subclass_of` link of a schema.
+fn schema_links(s: &crate::schema::OntologySchema) -> HashSet<(bool, String, String)> {
+    let ents = s
+        .entity_types
+        .iter()
+        .filter_map(|e| Some((false, e.name.clone(), e.subclass_of.clone()?)));
+    let rels = s
+        .relation_types
+        .iter()
+        .filter_map(|r| Some((true, r.name.clone(), r.subclass_of.clone()?)));
+    ents.chain(rels).collect()
+}
+
 fn read_neo4j(ir: &OntologyIR, v: &Value, f: &mut Facts) {
+    // Only Neo4j's own fields count; `extensions.custom.ontology_anything` (which Neo4j
+    // does not read) is noted as a side block.
+    if let Some(text) = ogs_text(v) {
+        if let Ok(native) = crate::schema::ogs::native_schema_from_ogs_text(text) {
+            f.links = schema_links(&native);
+        }
+        if let Ok((full, _)) = crate::schema::ogs::schema_from_ogs_text(text) {
+            f.side_links = schema_links(&full)
+                .into_iter()
+                .filter(|l| !f.links.contains(l))
+                .collect();
+        }
+    }
     let files = v.get("files").unwrap_or(v);
     let file = |name: &str| files.get(name).and_then(Value::as_str).unwrap_or("");
     let ids = stable_id_map(ir);
@@ -886,10 +1065,141 @@ fn count_facts<'a>(
     }
 }
 
+/// What a format's readers read of an output, searched for schema rules, and the side
+/// block (text, where it is) that only this engine reads back.
+struct RuleTexts {
+    native: String,
+    side: Option<(String, &'static str)>,
+}
+
+/// Drops `extensions` blocks at any depth: Neo4j reads none of them.
+fn strip_extensions(v: &mut Value) {
+    match v {
+        Value::Object(m) => {
+            m.remove("extensions");
+            m.values_mut().for_each(strip_extensions);
+        }
+        Value::Array(a) => a.iter_mut().for_each(strip_extensions),
+        _ => {}
+    }
+}
+
+/// A text format's body without the run's meta: the Turtle `oa:ExtractionRun` block,
+/// GraphML graph-level `g_` keys and data, Mermaid `%% meta.` comments.
+fn without_meta(format: OutputFormat, text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut in_run = false;
+    for line in text.lines() {
+        let t = line.trim_start();
+        let skip = match format {
+            OutputFormat::Turtle => {
+                if t.starts_with("[] a oa:ExtractionRun") {
+                    in_run = true;
+                }
+                let was = in_run;
+                if in_run && t.ends_with(" .") {
+                    in_run = false;
+                }
+                was
+            }
+            OutputFormat::GraphMl => {
+                t.starts_with("<data key=\"g_") || t.starts_with("<key id=\"g_")
+            }
+            OutputFormat::Mermaid => t.starts_with("%% meta."),
+            _ => false,
+        };
+        if !skip {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    out
+}
+
+/// The texts the schema-rule checks search (see [`RuleTexts`]). The run's `meta` is never
+/// searched: warnings that name a rule are no rule.
+fn rule_texts(format: OutputFormat, output: &Value) -> RuleTexts {
+    match format {
+        OutputFormat::Turtle | OutputFormat::GraphMl | OutputFormat::Mermaid => RuleTexts {
+            native: text_of(output)
+                .map(|t| without_meta(format, t))
+                .unwrap_or_default(),
+            side: None,
+        },
+        OutputFormat::Neo4jCsv => {
+            let files = output.get("files").unwrap_or(output);
+            let file = |name: &str| files.get(name).and_then(Value::as_str).unwrap_or("");
+            let ogs = ogs_text(output).unwrap_or_default();
+            let mut native_ogs: Value = serde_json::from_str(ogs).unwrap_or(Value::Null);
+            strip_extensions(&mut native_ogs);
+            RuleTexts {
+                native: [
+                    file(super::neo4j_csv::NODES_FILE),
+                    file(super::neo4j_csv::RELATIONSHIPS_FILE),
+                    &native_ogs.to_string(),
+                ]
+                .concat(),
+                side: Some((
+                    ogs.to_string(),
+                    "extensions.custom.ontology_anything of schema.ogs.json, which Neo4j does not read",
+                )),
+            }
+        }
+        OutputFormat::JsonLd => {
+            let (native, side) = json_without(output, "schema");
+            RuleTexts {
+                native,
+                side: side.map(|s| {
+                    (
+                        s,
+                        "the `schema` JSON literal (`@json`), which RDF readers keep as one opaque value",
+                    )
+                }),
+            }
+        }
+        OutputFormat::PropertyGraph | OutputFormat::AutoOntologyMcp => RuleTexts {
+            native: json_without(output, "meta").0,
+            side: None,
+        },
+    }
+}
+
+/// `output` as JSON text without its top-level `meta` and `key`, and the text of `key`.
+fn json_without(output: &Value, key: &str) -> (String, Option<String>) {
+    let Some(m) = output.as_object() else {
+        return (output.to_string(), None);
+    };
+    let mut out = String::from("{");
+    for (k, v) in m.iter().filter(|(k, _)| *k != "meta" && *k != key) {
+        if out.len() > 1 {
+            out.push(',');
+        }
+        out.push_str(&Value::String(k.clone()).to_string());
+        out.push(':');
+        out.push_str(&v.to_string());
+    }
+    out.push('}');
+    (out, m.get(key).map(Value::to_string))
+}
+
 /// Computes a [`LossReport`] by inspecting both the source `ir` and the serialized `output`
 /// (a format's JSON, a text format's envelope, or the bare text of a text format).
 pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value) -> LossReport {
     let fmt = format.as_str();
+    // Outputs other than property_graph hold n-ary facts as reified nodes: the facts are
+    // compared with the IR they were written from.
+    let reified;
+    let mut nary_facts = 0;
+    let ir = if format != OutputFormat::PropertyGraph
+        && ir.schema.relation_types.iter().any(|r| r.is_nary())
+    {
+        let mut copy = ir.clone();
+        nary_facts = super::nary::reify(&mut copy, format);
+        reified = copy;
+        &reified
+    } else {
+        ir
+    };
     let facts = read_output(ir, format, output);
     let norm: fn(&str) -> String = if format == OutputFormat::Mermaid {
         super::mermaid::comment
@@ -917,25 +1227,51 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
         norm,
         &mut c,
     );
-    let mut fact_status = Kept::default();
-    for (has, seen) in ir
-        .entities
+    // A superseded or retracted fact is kept when the output says so and does not also
+    // assert it as current. A plain triple is fine when a current fact states the same.
+    let current: HashSet<(&str, &str, &str)> = ir
+        .relations
         .iter()
-        .map(|e| e.status.is_some())
-        .zip(&facts.ents)
-        .chain(
-            ir.relations
-                .iter()
-                .map(|r| r.status.is_some())
-                .zip(&facts.rels),
-        )
-    {
-        if has {
+        .filter(|r| r.status.is_none())
+        .map(|r| {
+            (
+                r.source_id.as_str(),
+                r.relation_type.as_str(),
+                r.target_id.as_str(),
+            )
+        })
+        .collect();
+    let mut fact_status = Kept::default();
+    let mut read_as_current = 0usize;
+    for (e, seen) in ir.entities.iter().zip(&facts.ents) {
+        if e.status.is_some() {
             fact_status.total += 1;
             fact_status.kept += usize::from(seen.status);
         }
     }
+    for (r, seen) in ir.relations.iter().zip(&facts.rels) {
+        if r.status.is_none() {
+            continue;
+        }
+        fact_status.total += 1;
+        let twin = current.contains(&(
+            r.source_id.as_str(),
+            r.relation_type.as_str(),
+            r.target_id.as_str(),
+        ));
+        if seen.asserted && !twin {
+            read_as_current += 1;
+            tracing::warn!(
+                format = fmt,
+                relation = %r.id,
+                "loss report: a superseded or retracted relation is also asserted as a current triple"
+            );
+        } else {
+            fact_status.kept += usize::from(seen.status);
+        }
+    }
     let mut inheritance = Kept::default();
+    let mut inheritance_side = 0usize;
     let links = ir
         .schema
         .entity_types
@@ -961,13 +1297,18 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
             v
         };
         let parents = forms(parent);
-        let found = forms(name).into_iter().any(|n| {
-            parents
-                .iter()
-                .any(|p| facts.links.contains(&(is_rel, n.clone(), p.clone())))
-        });
-        if found {
+        let names = forms(name);
+        let found_in = |set: &HashSet<(bool, String, String)>| {
+            names.iter().any(|n| {
+                parents
+                    .iter()
+                    .any(|p| set.contains(&(is_rel, n.clone(), p.clone())))
+            })
+        };
+        if found_in(&facts.links) {
             inheritance.kept += 1;
+        } else if found_in(&facts.side_links) {
+            inheritance_side += 1;
         }
     }
     tracing::info!(
@@ -980,12 +1321,17 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
         temporal_total = c.temporal.total,
         inheritance_kept = inheritance.kept,
         inheritance_total = inheritance.total,
+        inheritance_side_only = inheritance_side,
         status_kept = fact_status.kept,
         status_total = fact_status.total,
+        status_read_as_current = read_as_current,
         "loss report: facts counted"
     );
 
-    let raw = output.to_string();
+    let ogs_model = (format == OutputFormat::Neo4jCsv)
+        .then(|| ogs_text(output))
+        .flatten();
+    let texts = rule_texts(format, output);
     let disjoint_count = ir
         .schema
         .entity_types
@@ -998,6 +1344,40 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
 
     let mut preserved = Vec::new();
     let mut losses = Vec::new();
+    if nary_facts > 0 {
+        losses.push(LossItem {
+            feature: "n_ary_relations".into(),
+            count: nary_facts,
+            severity: "info".into(),
+            reason: format!(
+                "{fmt} has no relation with more than two ends: n-ary facts written as nodes with one relation per role (property_graph keeps `roles`)"
+            ),
+        });
+    }
+
+    // auto-ontology-mcp's `add_records` (cc2456aa) has no field for who typed a record:
+    // `_note` and `_evidence` are text and an unknown column is refused. `by: ai:<model>`
+    // tells Meta Ontology Lean (MOL-132) a case cannot ground a match, so its loss is said;
+    // `source`, the reading of a record without `by`, loses nothing.
+    if format == OutputFormat::AutoOntologyMcp {
+        let run = crate::pipeline::lineage::TypedBy::of_meta(&ir.meta);
+        let ai_typed = ir
+            .entities
+            .iter()
+            .filter(|e| crate::pipeline::lineage::TypedBy::of_entity(e, run).is_ai())
+            .count();
+        if ai_typed > 0 {
+            losses.push(LossItem {
+                feature: "entity_typed_by".into(),
+                count: ai_typed,
+                severity: "info".into(),
+                reason: format!(
+                    "{fmt} add_records has no field for who typed a record: `by: ai:<model>` of {ai_typed} entit{} typed by a model is left out (property_graph keeps it; the `_note` lineage keeps the models)",
+                    if ai_typed == 1 { "y" } else { "ies" }
+                ),
+            });
+        }
+    }
 
     // `auto_ontology_mcp` keeps one `_locator` and one `_evidence` per record by contract:
     // what it cannot carry is a warning of the contract, not a serializer bug.
@@ -1036,20 +1416,35 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
     check(
         "fact_status",
         fact_status,
-        format!(
-            "{fmt} format dropped the superseded / retracted status of {} of {} facts, so they read as current",
-            fact_status.missing(),
-            fact_status.total
-        ),
+        if read_as_current > 0 {
+            format!(
+                "{fmt} format reads {} of {} superseded / retracted facts as current ({read_as_current} asserted as plain triples beside their rdf:Statement)",
+                fact_status.missing(),
+                fact_status.total
+            )
+        } else {
+            format!(
+                "{fmt} format dropped the superseded / retracted status of {} of {} facts, so they read as current",
+                fact_status.missing(),
+                fact_status.total
+            )
+        },
     );
     check(
         "inheritance",
         inheritance,
-        format!(
-            "{fmt} format does not encode {} of {} schema subclass_of / subPropertyOf links",
-            inheritance.missing(),
-            inheritance.total
-        ),
+        match (inheritance_side, &texts.side) {
+            (n, Some((_, place))) if n > 0 => format!(
+                "{fmt} format does not encode {} of {} schema subclass_of / subPropertyOf links in fields its readers read; {n} of them are kept only in {place}",
+                inheritance.missing(),
+                inheritance.total
+            ),
+            _ => format!(
+                "{fmt} format does not encode {} of {} schema subclass_of / subPropertyOf links",
+                inheritance.missing(),
+                inheritance.total
+            ),
+        },
     );
     check(
         "provenance_locators",
@@ -1095,23 +1490,70 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
         }
     }
 
-    // Check disjointness preservation
-    if disjoint_count > 0 {
-        let has_disjoint = raw.contains("disjoint_with") || raw.contains("disjointWith");
-        if has_disjoint {
-            preserved.push("disjoint_with".into());
+    // A rule counts as kept only when the text the format's readers read has it; one only
+    // a side block holds is an `info` loss that names the block.
+    let mut rule = |feature: &str, count: usize, marks: &[&str], axiom: &str| {
+        if count == 0 {
+            return;
+        }
+        let native = marks.iter().any(|m| texts.native.contains(m));
+        let side = texts
+            .side
+            .as_ref()
+            .filter(|(t, _)| !native && marks.iter().any(|m| t.contains(m)));
+        tracing::debug!(
+            format = fmt,
+            feature,
+            count,
+            native,
+            side_only = side.is_some(),
+            "loss report: rule checked"
+        );
+        if native {
+            preserved.push(feature.into());
+        } else if let Some((_, place)) = side {
+            losses.push(LossItem {
+                feature: feature.into(),
+                count,
+                severity: "info".into(),
+                reason: format!(
+                    "{fmt} format does not carry {axiom} in fields its readers read: kept only in {place}"
+                ),
+            });
         } else {
             losses.push(LossItem {
-                feature: "disjoint_with".into(),
-                count: disjoint_count,
+                feature: feature.into(),
+                count,
                 severity: "warning".into(),
-                reason: format!("{fmt} format does not carry owl:disjointWith axioms"),
+                reason: format!("{fmt} format does not carry {axiom}"),
             });
         }
-    }
+    };
+    rule(
+        "disjoint_with",
+        disjoint_count,
+        &["\"disjoint_with\"", "disjointWith"],
+        "owl:disjointWith axioms",
+    );
 
     // Relation rules: `disjoint_with` on relation types (`owl:propertyDisjointWith`),
-    // `property_chain` (`owl:propertyChainAxiom`) and `asymmetric` (`owl:AsymmetricProperty`).
+    // `property_chain` (`owl:propertyChainAxiom`), `asymmetric` (`owl:AsymmetricProperty`),
+    // `symmetric`, `transitive` and `inverse_of` (`owl:SymmetricProperty`,
+    // `owl:TransitiveProperty`, `owl:inverseOf`).
+    // `auto_ontology_mcp` keeps the rules and `disjoint_with` of a relation type from a
+    // concrete entity type on that type's Term, and has no Term for one from any type (`*`):
+    // only those are lost, whatever the output's text holds.
+    let aom = format == OutputFormat::AutoOntologyMcp;
+    let from_any_type = |name: &str| {
+        ir.schema
+            .relation_types
+            .iter()
+            .find(|r| r.name == name.trim())
+            .is_some_and(|r| {
+                let src = r.source.trim();
+                src == "*" || !ir.schema.entity_types.iter().any(|e| e.name == src)
+            })
+    };
     let constraint_count = |kind: ConstraintKind| {
         ir.schema
             .constraints
@@ -1142,6 +1584,42 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
             ["AsymmetricProperty", "\"asymmetric\""],
             "owl:AsymmetricProperty axioms",
         ),
+        (
+            "reflexive",
+            constraint_count(ConstraintKind::Reflexive),
+            ["ReflexiveProperty", "\"reflexive\""],
+            "owl:ReflexiveProperty axioms",
+        ),
+        (
+            "self",
+            constraint_count(ConstraintKind::SelfRelation),
+            ["owl:hasSelf", "\"self\""],
+            "forward owl:hasSelf axioms",
+        ),
+        (
+            "self_rev",
+            constraint_count(ConstraintKind::SelfRev),
+            ["owl:hasSelf", "\"self_rev\""],
+            "reverse owl:hasSelf axioms",
+        ),
+        (
+            "symmetric",
+            constraint_count(ConstraintKind::Symmetric),
+            ["SymmetricProperty", "\"symmetric\""],
+            "owl:SymmetricProperty axioms",
+        ),
+        (
+            "transitive",
+            constraint_count(ConstraintKind::Transitive),
+            ["TransitiveProperty", "\"transitive\""],
+            "owl:TransitiveProperty axioms",
+        ),
+        (
+            "inverse_of",
+            ir.schema.inverse_pairs().len(),
+            ["inverseOf", "\"inverse_of\""],
+            "owl:inverseOf axioms",
+        ),
         // A foreign key over several columns: `key_columns` in the schema, or the
         // `foreign_key` rule `auto_ontology_mcp` keeps on the source Term.
         (
@@ -1155,25 +1633,65 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
             "the column pairs of multi-column foreign keys",
         ),
     ];
+    let lost_from_any_type = |feature: &str| -> Option<usize> {
+        let kind = match feature {
+            "property_disjoint_with" => {
+                return Some(
+                    ir.schema
+                        .relation_types
+                        .iter()
+                        .filter(|r| !r.disjoint_with.is_empty() && from_any_type(&r.name))
+                        .count(),
+                )
+            }
+            "property_chain" => ConstraintKind::PropertyChain,
+            "asymmetric" => ConstraintKind::Asymmetric,
+            "reflexive" => ConstraintKind::Reflexive,
+            "symmetric" => ConstraintKind::Symmetric,
+            "transitive" => ConstraintKind::Transitive,
+            _ => return None,
+        };
+        Some(
+            ir.schema
+                .constraints
+                .iter()
+                .filter(|c| ConstraintKind::parse(&c.kind) == Some(kind))
+                .filter(|c| from_any_type(&c.target))
+                .count(),
+        )
+    };
+    let mut aom_rules: Vec<(&str, usize, usize, &str)> = Vec::new();
     for (feature, count, marks, axiom) in relation_rules {
-        if count == 0 {
-            continue;
+        match lost_from_any_type(feature).filter(|_| aom && count > 0) {
+            Some(lost) => aom_rules.push((feature, count, lost, axiom)),
+            None => rule(feature, count, &marks, axiom),
         }
-        if marks.iter().any(|m| raw.contains(m)) {
+    }
+    for (feature, count, lost, axiom) in aom_rules {
+        tracing::debug!(
+            format = fmt,
+            feature,
+            count,
+            lost,
+            "loss report: relation rule on a source Term"
+        );
+        if lost == 0 {
             preserved.push(feature.into());
         } else {
             losses.push(LossItem {
                 feature: feature.into(),
-                count,
+                count: lost,
                 severity: "warning".into(),
-                reason: format!("{fmt} format does not carry {axiom}"),
+                reason: format!(
+                    "{fmt} format carries {axiom} only for relation types from a concrete entity type: {lost} of {count} are on relation types from any type (*)"
+                ),
             });
         }
     }
 
     // Check held facts preservation
     if held_count > 0 {
-        let has_held = raw.contains("\"held\"") || raw.contains("held_facts");
+        let has_held = texts.native.contains("\"held\"") || texts.native.contains("held_facts");
         if has_held {
             preserved.push("held_facts".into());
         } else {
@@ -1190,7 +1708,7 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
 
     // Check proposed_extensions preservation
     if ext_count > 0 {
-        if raw.contains("proposed_extensions") {
+        if texts.native.contains("proposed_extensions") {
             preserved.push("proposed_extensions".into());
         } else {
             losses.push(LossItem {
@@ -1200,6 +1718,43 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
                 reason: format!("{fmt} format does not emit hybrid proposed_extensions"),
             });
         }
+    }
+
+    let ogs = ogs_model.map(|text| {
+        let features = crate::schema::ogs::feature_counts(&ir.schema, text);
+        for feat in features.iter().filter(|x| x.kept < x.total) {
+            losses.push(LossItem {
+                feature: format!("ogs_{}", feat.feature),
+                count: feat.total - feat.kept,
+                severity: "loss".into(),
+                reason: format!(
+                    "{} does not keep {} of {} schema {}",
+                    super::neo4j_csv::OGS_FILE,
+                    feat.total - feat.kept,
+                    feat.total,
+                    feat.feature
+                ),
+            });
+        }
+        for feat in &features {
+            tracing::info!(
+                format = fmt,
+                feature = %feat.feature,
+                kept = feat.kept,
+                native = feat.native,
+                total = feat.total,
+                "loss report: ogs feature counted"
+            );
+        }
+        OgsReport {
+            file: super::neo4j_csv::OGS_FILE.to_string(),
+            spec: crate::schema::ogs::SPEC.to_string(),
+            lossless: features.iter().all(|x| x.kept >= x.total),
+            features,
+        }
+    });
+    if format == OutputFormat::Neo4jCsv && ogs.is_none() {
+        tracing::warn!("loss report: neo4j_csv output has no schema.ogs.json");
     }
 
     let lossless = losses.is_empty();
@@ -1222,6 +1777,7 @@ pub fn compute_loss_report(ir: &OntologyIR, format: OutputFormat, output: &Value
         fact_status,
         preserved_features: preserved,
         losses,
+        ogs,
     }
 }
 
@@ -1235,6 +1791,23 @@ mod tests {
         assert_eq!(rows[0], vec!["a", "b"]);
         assert_eq!(rows[1], vec!["x,1", "say \"hi\"\nok"]);
         assert_eq!(rows[2], vec!["", ""]);
+    }
+
+    #[test]
+    fn rule_texts_skip_the_runs_meta_and_name_side_blocks() {
+        let ttl = "@prefix oa: <urn:x:vocab:> .\n\n[] a oa:ExtractionRun ;\n    oa:warnings \"owl:SymmetricProperty not read\" .\n\noa:knows a owl:ObjectProperty .\n";
+        let t = rule_texts(OutputFormat::Turtle, &Value::String(ttl.into()));
+        assert!(!t.native.contains("SymmetricProperty"), "{}", t.native);
+        assert!(t.native.contains("oa:knows a owl:ObjectProperty"));
+        let mmd = "graph LR\n%% meta.warnings: [\"inverseOf\"]\n  n_a --> n_b\n";
+        let t = rule_texts(OutputFormat::Mermaid, &Value::String(mmd.into()));
+        assert!(!t.native.contains("inverseOf") && t.native.contains("n_a --> n_b"));
+        let ld = serde_json::json!({"@graph": [], "meta": {"warnings": ["\"symmetric\""]},
+            "schema": {"relation_types": [{"name": "R", "disjoint_with": ["S"]}]}});
+        let t = rule_texts(OutputFormat::JsonLd, &ld);
+        assert_eq!(t.native, r#"{"@graph":[]}"#);
+        let (side, place) = t.side.expect("schema literal");
+        assert!(side.contains("\"disjoint_with\"") && place.contains("`schema`"));
     }
 
     #[test]

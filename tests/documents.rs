@@ -277,7 +277,7 @@ async fn xlsx_tables_run_offline_with_sheet_and_cells() {
         .await
         .unwrap();
     assert_eq!(doc["meta"]["ai_calls"], 0);
-    let p = prov(&doc, "Hana Kim");
+    let p = prov(&doc, "Naru Sol");
     assert_eq!(p["sheet"], "Team");
     assert_eq!(p["cell_range"], "A1:E5");
     assert!(doc["relations"].as_array().unwrap().len() >= 8, "{doc:#}");
@@ -329,6 +329,7 @@ async fn http_and_grpc_accept_document_uploads() {
     let pdf = fixtures::pdf(&[Some(&["Bob Lee reviews the plan."])]);
     let resp = client
         .extract_ontology(ExtractOntologyRequest {
+            encoding: String::new(),
             data: pdf,
             filename: "plan.pdf".into(),
             content_type: "application/pdf".into(),

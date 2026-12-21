@@ -305,6 +305,8 @@ struct Ledger {
 }
 
 struct VerifiedEnt {
+    /// Typed by a table or a symbolic rule, not by a model.
+    typed_by_source: bool,
     ty: String,
     name: String,
     aliases: Vec<String>,
@@ -724,9 +726,9 @@ impl GroundedV5Strategy {
             .iter()
             .map(|t| {
                 if self.cfg.v12_structured_headers {
-                    structured::deterministic_mapping_v12(&t.headers, schema)
+                    structured::deterministic_mapping_v12_table(t, schema)
                 } else {
-                    structured::deterministic_mapping(&t.headers, schema)
+                    structured::deterministic_mapping_table(t, schema)
                 }
             })
             .collect();
@@ -877,6 +879,7 @@ impl GroundedV5Strategy {
                                 }
                                 verified_ents.push(VerifiedEnt {
                                     ty: re.entity_type.clone(),
+                                    typed_by_source: true,
                                     name: re.name.value.clone(),
                                     aliases: Vec::new(),
                                     props,
@@ -961,6 +964,7 @@ impl GroundedV5Strategy {
                     props.insert("name".to_string(), Value::String(se.name.clone()));
                     verified_ents.push(VerifiedEnt {
                         ty: se.ty.clone(),
+                        typed_by_source: true,
                         name: se.name,
                         aliases: Vec::new(),
                         props,
@@ -1288,6 +1292,7 @@ impl GroundedV5Strategy {
                         let idx = verified_ents.len();
                         verified_ents.push(VerifiedEnt {
                             ty: canon_ty,
+                            typed_by_source: false,
                             name: canon_name,
                             aliases: grounded_aliases,
                             props: pmap,
@@ -1869,6 +1874,7 @@ impl GroundedV5Strategy {
                             let idx = verified_ents.len();
                             verified_ents.push(VerifiedEnt {
                                 ty: canon_ty,
+                                typed_by_source: false,
                                 name: canon_name,
                                 aliases: grounded_aliases,
                                 props: pmap,
@@ -2128,6 +2134,7 @@ impl GroundedV5Strategy {
             let id = format!("ent_{}", raw_entities.len() + 1);
             id_map.insert(i, id.clone());
             raw_entities.push(Entity {
+                typed_by_source: e.typed_by_source,
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -2149,6 +2156,7 @@ impl GroundedV5Strategy {
                 continue;
             };
             raw_relations.push(Relation {
+                roles: Default::default(),
                 lineage: Default::default(),
                 status: None,
                 retracted_reason: None,
@@ -2212,6 +2220,13 @@ impl GroundedV5Strategy {
 
         Ok(OntologyIR {
             meta: ExtractionMeta {
+                source_encoding: None,
+                source_encoding_method: None,
+                entity_typing: None,
+                schema_derived_from: None,
+                schema_not_exported: None,
+                schema_contradictions: Vec::new(),
+                property_rule_added: Vec::new(),
                 source_blake3: Default::default(),
                 source_tags: Default::default(),
                 verifier: Default::default(),
@@ -2231,6 +2246,7 @@ impl GroundedV5Strategy {
                 ai_calls: Some(l.ai_calls),
             },
             source: SourceMetadata {
+                original: None,
                 blake3: Default::default(),
                 tags: Default::default(),
                 title: options
