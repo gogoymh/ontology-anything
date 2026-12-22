@@ -125,6 +125,20 @@ pub(crate) async fn post_json(
     headers: &[(&str, &str)],
     payload: &Value,
 ) -> Result<(StatusCode, String), CallFailure> {
+    post_json_with_headers(client, url, api_key, headers, payload)
+        .await
+        .map(|(status, text, _)| (status, text))
+}
+
+/// [`post_json`], also returning the response headers, for a gateway that reports
+/// something there (LiteLLM's `x-litellm-response-cost`).
+pub(crate) async fn post_json_with_headers(
+    client: &Client,
+    url: &str,
+    api_key: Option<&str>,
+    headers: &[(&str, &str)],
+    payload: &Value,
+) -> Result<(StatusCode, String, reqwest::header::HeaderMap), CallFailure> {
     let mut rb = client.post(url).json(payload);
     if let Some(key) = api_key {
         rb = rb.bearer_auth(key);
@@ -137,11 +151,12 @@ pub(crate) async fn post_json(
         .await
         .map_err(|e| CallFailure::Retryable(format!("network/timeout error: {e}")))?;
     let status = resp.status();
+    let response_headers = resp.headers().clone();
     let text = resp
         .text()
         .await
         .map_err(|e| CallFailure::Retryable(format!("failed reading response body: {e}")))?;
-    Ok((status, text))
+    Ok((status, text, response_headers))
 }
 
 /// Sorts a non-success status into retryable, budget-wait or fatal. `what` names the
