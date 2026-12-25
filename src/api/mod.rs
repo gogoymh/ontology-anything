@@ -96,6 +96,10 @@ impl OntologyEngine {
             }
             if entry.kind == crate::config::OLLAMA {
                 providers.register(Arc::new(OllamaProvider::new(entry.clone())?));
+            } else if entry.kind == crate::config::LITELLM {
+                providers.register(Arc::new(crate::provider::litellm::LiteLLMProvider::new(
+                    entry.clone(),
+                )?));
             } else {
                 providers.register(Arc::new(OpenAICompatibleProvider::new(entry.clone())?));
             }
