@@ -708,6 +708,28 @@ fn tables_folder() -> tempfile::TempDir {
     dir
 }
 
+/// Windows gives the main thread 1 MB of stack, Linux and macOS 8 MB.
+#[cfg(unix)]
+#[test]
+fn folder_extract_fits_the_main_thread_stack_of_windows() {
+    let dir = tables_folder();
+    let out = Command::new("sh")
+        .args(["-c", "ulimit -s 1024 && exec \"$0\" \"$@\""])
+        .arg(env!("CARGO_BIN_EXE_ontology-anything"))
+        .args(["extract", dir.path().to_str().unwrap(), "--offline"])
+        .env_remove("OPENROUTER_API_KEY")
+        .env_remove("ONTOLOGY_CONFIG")
+        .env_remove("RUST_LOG")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{:?}: {}",
+        out.status,
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
 #[test]
 fn folder_jsonl_wraps_each_engine_result_as_it_is() {
     let dir = tables_folder();

@@ -339,7 +339,10 @@ impl OntologyEngine {
         let len = data.len();
         let kind = input_kind(&filename, content_type.as_deref());
         let content_hash = data.hash();
-        let run = self.extract_unguarded(
+        // Boxed so that callers hold a pointer. In a debug build every async fn above this
+        // one keeps the whole future in its own frame, and together they overflowed the
+        // 1 MB main thread of Windows.
+        let run = Box::pin(self.extract_unguarded(
             data,
             filename,
             content_type,
@@ -347,7 +350,7 @@ impl OntologyEngine {
             enforce_sync_duration,
             sink,
             content_hash.clone(),
-        );
+        ));
         match AssertUnwindSafe(run).catch_unwind().await {
             Ok(res) => res,
             Err(_payload) => Err(self.caught_panic(&kind, len, &content_hash)),
