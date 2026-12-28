@@ -284,6 +284,14 @@ impl Default for ProviderConfig {
 pub const OPENAI_COMPATIBLE: &str = "openai_compatible";
 /// `[[providers]]` kind: an Ollama server over its native `/api/chat`.
 pub const OLLAMA: &str = "ollama";
+/// `[[providers]]` kind: a LiteLLM proxy, an OpenAI-compatible gateway that reports each
+/// call's cost (`provider::litellm`).
+pub const LITELLM: &str = "litellm";
+/// Where `litellm --config config.yaml` listens; a `kind = "litellm"` entry without
+/// `base_url` uses it.
+pub const DEFAULT_LITELLM_URL: &str = "http://localhost:4000/v1";
+/// Env var a `kind = "litellm"` entry reads its key from when it names no `api_key_env`.
+pub const DEFAULT_LITELLM_KEY_ENV: &str = "LITELLM_API_KEY";
 /// Context window (`num_ctx`) a `kind = "ollama"` entry sends when it sets none: Ollama's
 /// own default is small enough to cut extraction prompts silently.
 pub const DEFAULT_OLLAMA_NUM_CTX: u32 = 16_384;
@@ -369,9 +377,15 @@ impl ProviderEntry {
         }
     }
 
-    /// The API key from `api_key_env`, when that names a set, non-empty variable.
+    /// The API key from `api_key_env`, when that names a set, non-empty variable. A
+    /// `kind = "litellm"` entry without one reads `LITELLM_API_KEY`; a proxy started without
+    /// a master key needs none.
     pub fn resolve_api_key(&self) -> Option<String> {
-        let env = self.api_key_env.as_deref()?.trim();
+        let env = match self.api_key_env.as_deref() {
+            Some(env) => env.trim(),
+            None if self.kind == LITELLM => DEFAULT_LITELLM_KEY_ENV,
+            None => return None,
+        };
         if env.is_empty() {
             return None;
         }
@@ -381,7 +395,19 @@ impl ProviderEntry {
     /// `base_url` without surrounding whitespace or trailing slashes: the one address that
     /// requests, the result cache key and `doctor` use, and the one `validate` checks.
     pub fn server_url(&self) -> String {
-        self.base_url.trim().trim_end_matches('/').to_string()
+        let url = self.base_url.trim().trim_end_matches('/');
+        if self.kind != LITELLM {
+            return url.to_string();
+        }
+        // A LiteLLM proxy is often given by its root (`http://localhost:4000`), the way
+        // its docs print it; its OpenAI-compatible API is under `/v1`.
+        if url.is_empty() {
+            DEFAULT_LITELLM_URL.to_string()
+        } else if url.ends_with("/v1") {
+            url.to_string()
+        } else {
+            format!("{url}/v1")
+        }
     }
 
     /// Rejects an entry the engine cannot start with.
@@ -393,9 +419,9 @@ impl ProviderEntry {
                 "[[providers]] entry needs a name".to_string(),
             ));
         }
-        if self.kind != OPENAI_COMPATIBLE && self.kind != OLLAMA {
+        if self.kind != OPENAI_COMPATIBLE && self.kind != OLLAMA && self.kind != LITELLM {
             return Err(EngineError::Config(format!(
-                "[[providers]] '{name}': unknown kind '{}' (supported: {OPENAI_COMPATIBLE}, {OLLAMA})",
+                "[[providers]] '{name}': unknown kind '{}' (supported: {OPENAI_COMPATIBLE}, {OLLAMA}, {LITELLM})",
                 self.kind
             )));
         }
@@ -405,7 +431,8 @@ impl ProviderEntry {
             ("think", self.think.is_some()),
             ("decision_model", self.decision_model.is_some()),
         ];
-        if self.kind == OPENAI_COMPATIBLE {
+        // A LiteLLM proxy speaks the OpenAI-compatible API, so it takes the same keys.
+        if self.kind != OLLAMA {
             if let Some((key, _)) = native_keys.iter().find(|(_, set)| *set) {
                 return Err(EngineError::Config(format!(
                     "[[providers]] '{name}': {key} only applies to kind = \"{OLLAMA}\""

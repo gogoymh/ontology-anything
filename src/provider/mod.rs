@@ -1,4 +1,5 @@
 pub mod cassette;
+pub mod litellm;
 pub mod mock;
 pub mod offline;
 pub mod ollama;
