@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `kind = "trustedrouter"` in `[[providers]]` for the hosted TrustedRouter gateway. It reads `TRUSTEDROUTER_API_KEY`, sends no document without a key, follows no redirects and keeps the gateway's error text out of errors and logs. `doctor` checks the model and the key.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

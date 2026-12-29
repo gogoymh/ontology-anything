@@ -150,6 +150,21 @@ text_model = "qwen3.5:4b"
 
 For `kind = "openai_compatible"`, a server that rejects `response_format: json_schema` is asked for `json_object`, then for plain JSON, once; the provider remembers what worked and logs the switch. `fallback_models` are tried on that same server. `doctor` checks that each `openai_compatible` server answers `GET /models` and serves its `text_model`.
 
+For [TrustedRouter](https://trustedrouter.com/), a hosted gateway, use `kind = "trustedrouter"`:
+
+```toml
+[[providers]]
+name = "trustedrouter"
+kind = "trustedrouter"
+text_model = "google/gemini-3-flash-preview"
+# vision_model = "openai/gpt-4o-mini"      # left out: text_model
+# fallback_models = ["openai/gpt-4o-mini"]
+# api_key_env = "TRUSTEDROUTER_API_KEY"    # the default
+# base_url = "https://api.trustedrouter.com/v1"   # the default
+```
+
+Model ids come from its [public list](https://api.trustedrouter.com/v1/models), and a key from [its console](https://trustedrouter.com/console/api-keys). It takes the `openai_compatible` keys, swaps built-in OpenRouter model ids the same way, and steps down `response_format` the same way. It has no `decision_model`, so extraction stays LLM-only, and it rejects `pin_models`. Without a key the call fails before the document is sent. Redirects are not followed, and an error names the HTTP status, never the gateway's own text. Requests carry `X-Title: ontology-anything`. `doctor` reads the public list without the key and checks the key at `GET /key`.
+
 ## Models
 
 Point `--base-url` at Ollama, vLLM, LM Studio or any OpenAI-compatible server and extract with no API key, nothing leaving your machine. OpenRouter is built in, with `decide()` logprob scoring and the TypeSafe Jev Decisions API. Name more servers as `[[providers]]`, pick one with `--provider`, pin any model with `--model`, or implement `ModelProvider` yourself ([Rust traits](extending.md#rust-traits)).

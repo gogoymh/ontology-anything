@@ -945,17 +945,21 @@ pub fn doctor() -> Vec<Check> {
 
 /// One check a `[[providers]]` entry: `GET {base_url}/models` (`/api/tags` for
 /// `kind = "ollama"`) answers and lists its
-/// `text_model`. Required only for the default provider.
+/// `text_model`. For `kind = "trustedrouter"` the public list is read without a key and the
+/// key is checked at `GET {base_url}/key`. Required only for the default provider.
 pub async fn provider_checks(config: &EngineConfig) -> Vec<Check> {
     let mut checks = Vec::with_capacity(config.providers.len());
     for p in &config.providers {
         let key = p.resolve_api_key();
         let timeout = std::time::Duration::from_secs(5);
         let native = p.kind == crate::config::OLLAMA;
+        let hosted = p.kind == crate::config::TRUSTEDROUTER;
         // The same normalized address the provider sends its requests to.
         let url = p.server_url();
         let listed = if native {
             crate::provider::ollama::list_models(&url, key.as_deref(), timeout).await
+        } else if hosted {
+            crate::provider::openai_compatible::list_trustedrouter_models(&url, timeout).await
         } else {
             crate::provider::openai_compatible::list_models(&url, key.as_deref(), timeout).await
         };
@@ -966,7 +970,27 @@ pub async fn provider_checks(config: &EngineConfig) -> Vec<Check> {
                 models.iter().any(|m| m == &p.text_model)
             }
         };
+        let key_problem = match key.as_deref() {
+            Some(key) if hosted => {
+                crate::provider::openai_compatible::check_trustedrouter_key(&url, key, timeout)
+                    .await
+                    .err()
+                    .map(|e| format!("the key in {} failed: {e}", p.key_env().unwrap_or_default()))
+            }
+            None if hosted => Some(format!("{} is not set", p.key_env().unwrap_or_default())),
+            _ => None,
+        };
         let (ok, detail) = match listed {
+            Ok(models) if serves(&models) && key_problem.is_some() => (
+                false,
+                format!(
+                    "{} at {}: serves {}, but {}",
+                    p.name,
+                    url,
+                    p.text_model,
+                    key_problem.unwrap_or_default()
+                ),
+            ),
             Ok(models) if serves(&models) => (
                 true,
                 format!("{} at {}: reachable, serves {}", p.name, url, p.text_model),

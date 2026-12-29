@@ -284,20 +284,29 @@ impl Default for ProviderConfig {
 pub const OPENAI_COMPATIBLE: &str = "openai_compatible";
 /// `[[providers]]` kind: an Ollama server over its native `/api/chat`.
 pub const OLLAMA: &str = "ollama";
+/// `[[providers]]` kind: the hosted TrustedRouter gateway (OpenAI chat-completions API).
+pub const TRUSTEDROUTER: &str = "trustedrouter";
+/// `base_url` of a `kind = "trustedrouter"` entry that sets none.
+pub const TRUSTEDROUTER_BASE_URL: &str = "https://api.trustedrouter.com/v1";
+/// `api_key_env` of a `kind = "trustedrouter"` entry that sets none.
+pub const TRUSTEDROUTER_API_KEY_ENV: &str = "TRUSTEDROUTER_API_KEY";
 /// Context window (`num_ctx`) a `kind = "ollama"` entry sends when it sets none: Ollama's
 /// own default is small enough to cut extraction prompts silently.
 pub const DEFAULT_OLLAMA_NUM_CTX: u32 = 16_384;
 
-/// One `[[providers]]` entry: a model server, either OpenAI-compatible or a native Ollama.
+/// One `[[providers]]` entry: a model server (OpenAI-compatible or a native Ollama), or the
+/// hosted TrustedRouter gateway.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ProviderEntry {
     pub name: String,
     pub kind: String,
     /// Address up to the API version, e.g. `http://localhost:11434/v1`. For `kind =
-    /// "ollama"` the server root without `/v1`, e.g. `http://localhost:11434`.
+    /// "ollama"` the server root without `/v1`, e.g. `http://localhost:11434`. Optional for
+    /// `kind = "trustedrouter"` ([`TRUSTEDROUTER_BASE_URL`]).
     pub base_url: String,
-    /// Env var holding the API key. Left out or empty, no `Authorization` header is sent.
+    /// Env var holding the API key. Left out or empty, no `Authorization` header is sent,
+    /// except for `kind = "trustedrouter"`, which reads [`TRUSTEDROUTER_API_KEY_ENV`].
     pub api_key_env: Option<String>,
     pub text_model: String,
     /// Model for pictures and video frames; left out, `text_model` is used.
@@ -369,19 +378,38 @@ impl ProviderEntry {
         }
     }
 
-    /// The API key from `api_key_env`, when that names a set, non-empty variable.
-    pub fn resolve_api_key(&self) -> Option<String> {
-        let env = self.api_key_env.as_deref()?.trim();
-        if env.is_empty() {
-            return None;
+    /// The hosted TrustedRouter gateway serving `model`, named `name`.
+    pub fn trustedrouter(name: &str, model: &str) -> Self {
+        Self {
+            name: name.to_string(),
+            kind: TRUSTEDROUTER.to_string(),
+            text_model: model.to_string(),
+            ..Self::default()
         }
-        std::env::var(env).ok().filter(|k| !k.trim().is_empty())
+    }
+
+    /// The env var the API key is read from, when the entry has one.
+    pub fn key_env(&self) -> Option<&str> {
+        let env = self.api_key_env.as_deref().map(str::trim);
+        env.filter(|e| !e.is_empty())
+            .or_else(|| (self.kind == TRUSTEDROUTER).then_some(TRUSTEDROUTER_API_KEY_ENV))
+    }
+
+    /// The API key from [`Self::key_env`], when that names a set, non-empty variable.
+    pub fn resolve_api_key(&self) -> Option<String> {
+        std::env::var(self.key_env()?)
+            .ok()
+            .filter(|k| !k.trim().is_empty())
     }
 
     /// `base_url` without surrounding whitespace or trailing slashes: the one address that
     /// requests, the result cache key and `doctor` use, and the one `validate` checks.
     pub fn server_url(&self) -> String {
-        self.base_url.trim().trim_end_matches('/').to_string()
+        let url = self.base_url.trim().trim_end_matches('/');
+        if url.is_empty() && self.kind == TRUSTEDROUTER {
+            return TRUSTEDROUTER_BASE_URL.to_string();
+        }
+        url.to_string()
     }
 
     /// Rejects an entry the engine cannot start with.
@@ -393,9 +421,9 @@ impl ProviderEntry {
                 "[[providers]] entry needs a name".to_string(),
             ));
         }
-        if self.kind != OPENAI_COMPATIBLE && self.kind != OLLAMA {
+        if ![OPENAI_COMPATIBLE, OLLAMA, TRUSTEDROUTER].contains(&self.kind.as_str()) {
             return Err(EngineError::Config(format!(
-                "[[providers]] '{name}': unknown kind '{}' (supported: {OPENAI_COMPATIBLE}, {OLLAMA})",
+                "[[providers]] '{name}': unknown kind '{}' (supported: {OPENAI_COMPATIBLE}, {OLLAMA}, {TRUSTEDROUTER})",
                 self.kind
             )));
         }
@@ -405,7 +433,7 @@ impl ProviderEntry {
             ("think", self.think.is_some()),
             ("decision_model", self.decision_model.is_some()),
         ];
-        if self.kind == OPENAI_COMPATIBLE {
+        if self.kind != OLLAMA {
             if let Some((key, _)) = native_keys.iter().find(|(_, set)| *set) {
                 return Err(EngineError::Config(format!(
                     "[[providers]] '{name}': {key} only applies to kind = \"{OLLAMA}\""

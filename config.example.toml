@@ -67,6 +67,15 @@ base_backoff_ms = 200
 # num_ctx = 16384                      # left out: 16384
 # keep_alive = "10m"
 # think = false
+#
+# TrustedRouter, a hosted gateway: documents leave the machine, and a key is needed
+# (https://trustedrouter.com/console/api-keys).
+# [[providers]]
+# name = "trustedrouter"
+# kind = "trustedrouter"               # base_url defaults to https://api.trustedrouter.com/v1
+# text_model = "google/gemini-3-flash-preview"   # ids: https://api.trustedrouter.com/v1/models
+# api_key_env = "TRUSTEDROUTER_API_KEY"          # the default
+# fallback_models = ["openai/gpt-4o-mini"]
 
 # Your own extraction algorithms (any language, JSON on stdin/stdout).
 # See examples/plugins/README.md for the protocol.
