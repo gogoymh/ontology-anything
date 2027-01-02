@@ -4,6 +4,8 @@
 
 <img src="docs/assets/banner.gif" alt="8-bit animation: under an aurora sky, text, image, audio and video files stream into the engine, which grows a knowledge graph in rainbow fireworks" width="100%">
 
+<p><a href="https://goyodrive.com/product/preconquer/"><img src="https://raw.githubusercontent.com/preconquer/preconquer/main/assets/icon.png" width="20" height="20" align="middle" alt="Preconquer helm"> Built with Preconquer</a></p>
+
 ### Turn any data into a verified ontology
 
 Text, documents, images, audio, and video become schema-grounded entities and relations,<br>
